@@ -1,4 +1,7 @@
-import type { AnalysisResponse } from '../types/analysis';
+import type { AnalysisResponse, AnalyzeRequest, ExecutionMode } from '../types/analysis';
+
+/** Same-origin API path. In dev, Vite proxies /api to API_PROXY_TARGET; in containers, Pam's proxy does. */
+const API_BASE = '/api/v1';
 
 /** Distinct failure kinds; each renders differently (SRS §6.4, REQ-API-003). Abstentions are NOT failures. */
 export type FailureKind =
@@ -57,6 +60,7 @@ export function extractError(body: unknown): { code: string | null; message: str
 /** Map an HTTP error status + body to a failure. Pure, so fixtures and tests use the same mapping. */
 export function failureFromResponse(status: number, body: unknown): ApiFailure {
   const { code, message } = extractError(body);
+  if (status === 502 || status === 504) return { ...networkFailure(), status, code };
   const kind: FailureKind =
     status === 422 || status === 400
       ? 'validation'
@@ -86,4 +90,75 @@ export function isAnalysisResponse(x: unknown): x is AnalysisResponse {
     typeof x.execution_mode === 'string' &&
     Array.isArray(x.claim_results)
   );
+}
+
+export function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError';
+}
+
+async function readJson(res: Response): Promise<unknown> {
+  try {
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * POST /api/v1/analyze with a single_claim request. Never falls back to fixtures:
+ * an API failure is returned as a failure (REQ-NFR-005). Abort errors are rethrown.
+ */
+export async function analyzeClaim(text: string, signal: AbortSignal): Promise<AnalyzeOutcome> {
+  const request: AnalyzeRequest = { text, input_type: 'single_claim' };
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(request),
+      signal,
+    });
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    return { ok: false, failure: networkFailure() };
+  }
+  const body = await readJson(res);
+  if (res.ok) {
+    return isAnalysisResponse(body)
+      ? { ok: true, response: body }
+      : { ok: false, failure: invalidResponseFailure(res.status) };
+  }
+  return { ok: false, failure: failureFromResponse(res.status, body) };
+}
+
+export interface Readiness {
+  state: 'ready' | 'not_ready' | 'unreachable';
+  mode: ExecutionMode | null;
+  snapshotId: string | null;
+  reason: string | null;
+}
+
+/** GET /api/v1/ready: real-analysis readiness, which is distinct from liveness (REQ-API-002). */
+export async function fetchReadiness(signal?: AbortSignal): Promise<Readiness> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/ready`, { headers: { Accept: 'application/json' }, signal });
+  } catch (error) {
+    if (isAbortError(error)) throw error;
+    return { state: 'unreachable', mode: null, snapshotId: null, reason: 'The API could not be reached.' };
+  }
+  const body = await readJson(res);
+  const record = isRecord(body) ? body : {};
+  const mode = typeof record.mode === 'string' ? (record.mode as ExecutionMode) : null;
+  const snapshotId = typeof record.snapshot_id === 'string' ? record.snapshot_id : null;
+  if (res.ok && record.ready !== false) return { state: 'ready', mode, snapshotId, reason: null };
+  if (res.status !== 503 && res.status >= 500) {
+    return { state: 'unreachable', mode, snapshotId, reason: `The API responded with HTTP ${res.status}.` };
+  }
+  return {
+    state: 'not_ready',
+    mode,
+    snapshotId,
+    reason: extractError(body).message ?? 'The API reports it is not ready for real analysis.',
+  };
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { AnalyzeOutcome, ApiFailure } from '../api/client';
+import { isAbortError, type AnalyzeOutcome, type ApiFailure } from '../api/client';
 import { FailureNotice, Processing } from '../components/AnalysisStatus';
 import ClaimInput from '../components/ClaimInput';
 import ClaimResultCard from '../components/ClaimResultCard';
@@ -19,10 +19,6 @@ interface AnalyzePageProps {
   followExample?: boolean;
   unavailableReason?: string;
   onFailure?: (failure: ApiFailure) => void;
-}
-
-function isAbort(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'AbortError';
 }
 
 /**
@@ -72,7 +68,7 @@ export default function AnalyzePage({
         onFailure?.(outcome.failure);
       }
     } catch (error) {
-      if (isAbort(error)) return;
+      if (isAbortError(error)) return;
       throw error;
     }
   }
