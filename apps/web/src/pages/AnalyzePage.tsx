@@ -1,11 +1,28 @@
-// TODO — Milestone 2
-// Purpose: Main MS2 page: user enters one economic claim, frontend calls the API, result is shown.
-// Owner: Harel
-//
-// Tasks:
-// - Compose ClaimInput, AnalysisStatus, and ClaimResultCard (MS2-021, MS2-022).
-// - Submit a single_claim AnalyzeRequest through api/client.ts; never construct results locally.
-// - Display: interpreted claim, FRED source/series, observations, calculation, and verdict
-//   (Supported / Refuted / Insufficient evidence), or the abstention reason (REQ-UI-002).
-// - Handle empty, loading, validation-error, not-ready (503), unsupported (501), and abstention states (REQ-UI-003, REQ-API-003).
-// - Make the execution mode (fixture / snapshot) unmistakable; fixture output must look synthetic.
+import { useState } from 'react';
+import ClaimInput from '../components/ClaimInput';
+
+const EXAMPLE_CLAIM = 'The unemployment rate increased from 2023 to 2024.';
+
+export default function AnalyzePage() {
+  const [text, setText] = useState('');
+
+  return (
+    <>
+      <div className="page-heading">
+        <p className="eyebrow">A new investigation</p>
+        <h1>What’s the claim?</h1>
+        <p>One claim. Checked against the data.</p>
+      </div>
+      <div className="input-grid">
+        <section className="panel input-panel" aria-label="Claim input">
+          <ClaimInput
+            value={text}
+            onChange={setText}
+            onLoadExample={() => setText(EXAMPLE_CLAIM)}
+            unavailableReason="Analysis isn't connected yet."
+          />
+        </section>
+      </div>
+    </>
+  );
+}

@@ -1,4 +1,5 @@
 import './styles/global.css';
+import AnalyzePage from './pages/AnalyzePage';
 
 export default function App() {
   return (
@@ -9,11 +10,7 @@ export default function App() {
         </div>
       </header>
       <main className="workspace">
-        <div className="page-heading">
-          <p className="eyebrow">A new investigation</p>
-          <h1>What’s the claim?</h1>
-          <p>One claim. Checked against the data.</p>
-        </div>
+        <AnalyzePage />
       </main>
       <footer>
         <span>Antagonist</span>

@@ -1,8 +1,19 @@
-// TODO — Milestone 2
-// Purpose: Displays request lifecycle and system state: idle, loading, error, not ready, unsupported.
-// Owner: Harel
-//
-// Tasks:
-// - Distinguish operational failures (service unavailable or not ready) from semantic abstention (REQ-VER-005).
-// - Show actionable error code/message from the API (REQ-API-003).
-// - Do not rely on color alone to convey status (REQ-NFR-008).
+interface ProcessingProps {
+  onCancel: () => void;
+}
+
+/** Loading state while a request is in flight. No scripted stage messages: the API doesn't report stages. */
+export function Processing({ onCancel }: ProcessingProps) {
+  return (
+    <div className="processing" aria-live="polite">
+      <div className="row spread">
+        <span>Analyzing claim…</span>
+        <button type="button" className="text-button" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
+      <div className="progress-track" role="progressbar" aria-label="Analysis in progress" />
+      <p>Retrieving candidate series, interpreting the claim, and checking the observations.</p>
+    </div>
+  );
+}
