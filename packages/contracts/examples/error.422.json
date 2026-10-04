@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Claim text must not be empty and must be at most 8,000 characters."
+  }
+}

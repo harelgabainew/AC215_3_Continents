@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "NOT_READY",
+    "message": "The retrieval index for the selected snapshot isn't available yet."
+  }
+}
