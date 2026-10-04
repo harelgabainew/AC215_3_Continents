@@ -1,0 +1,3 @@
+# TODO — Milestone 2 · Owner: Martin · Tracker: MS2-012, MS2-013 · REQ-RET-002–004
+# Purpose: embedding model ID/revision/dimension, Chroma collection name, bounded top-K, score type.
+# For MS2: pin the revision; mismatches between query and index embeddings must fail readiness.

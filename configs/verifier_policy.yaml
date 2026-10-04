@@ -1,0 +1,4 @@
+# TODO — Milestone 2 · Owner: Martin (API/verifier lead, D01) · Reviewer: Harel · Tracker: MS2-019 · SRS §7
+# Purpose: versioned numerical policy: enabled predicates (start: higher/lower/unchanged on two exact
+# periods), baseline rules, rounding tolerance rule, reason codes. Changing it bumps the verifier version.
+# Future-gated: absolute change, relative %, annual mean, derived inflation, each enabled only with tests.

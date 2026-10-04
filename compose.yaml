@@ -1,0 +1,24 @@
+# TODO — Milestone 2
+# Purpose: Composed local runtime for the MS2 vertical slice (REQ-OPS-002/003).
+# Owner: Pam; Martin and Harel review
+#
+# Pam's MS2 responsibilities (Guide §9.1, REQ-OPS-001–004):
+# - Python virtual environments
+# - dependency reproducibility (real uv/npm lockfiles, generated not invented)
+# - Docker images
+# - Docker Compose
+# - service networking
+# - volumes
+# - Chroma persistence
+# - environment variables
+# - one-command startup
+# - troubleshooting/runbooks
+#
+# Tasks:
+# - chroma: upstream Chroma server, pinned image, persistent volume (data/chroma), healthcheck.
+# - pipeline: one-shot job; verifies/restores the selected snapshot, builds/verifies the index; must exit successfully.
+# - api: starts after chroma is healthy and the pipeline completed successfully; readiness checks compatibility.
+# - web: new frontend, talking to api over a tested network path.
+# - ml: training job run explicitly (e.g. a profile), never on normal startup (REQ-OPS-007).
+# - Use health and service_completed_successfully conditions, not fixed sleeps (SRS ref T2).
+# - Future milestone: cloud deployment/orchestration is FUT-006, not part of this file.

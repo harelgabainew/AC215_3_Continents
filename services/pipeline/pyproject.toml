@@ -1,0 +1,4 @@
+# TODO — Milestone 2 · Owner: Pam (environment) with Martin · Tracker: MS2-005 · REQ-OPS-001
+# Purpose: pipeline/retrieval dependencies (HTTP client, Chroma client, embedding model).
+# For MS2: declare deps, pin the embedding model revision via config, generate a REAL uv.lock.
+# Placeholder only: no [project] table yet.

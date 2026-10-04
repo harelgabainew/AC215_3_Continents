@@ -1,0 +1,5 @@
+# TODO — Milestone 2 · Owner: Martin · Reviewer: Harel · Tracker: MS2-009 · D02 · REQ-DAT-001
+# Purpose: reviewed FRED indicator catalog: series ID, definition, provider, frequency, units,
+# seasonal adjustment, allowed operations/aggregations, catalog version, review status.
+# For MS2: start with ONE reviewed monthly indicator; expand to a small catalog (~10–20) only after the
+# path works. Starter IDs (UNRATE, CPIAUCSL, GDPC1, FEDFUNDS) are an UNREVIEWED candidate list.

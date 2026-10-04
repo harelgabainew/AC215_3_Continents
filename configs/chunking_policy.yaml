@@ -1,0 +1,3 @@
+# TODO — Milestone 2 · Owner: Martin · Tracker: MS2-012 · REQ-RET-001
+# Purpose: versioned metadata document/chunk policy (tokenizer, size, overlap, carried identity fields)
+# and the rationale for it. Every chunk keeps series + snapshot identity, definition, unit, frequency.

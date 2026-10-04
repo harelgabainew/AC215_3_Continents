@@ -1,0 +1,4 @@
+# TODO — Milestone 2 · Owner: Pam (environment) with API lead (D01) · Tracker: MS2-005 · REQ-OPS-001
+# Purpose: API runtime dependencies (FastAPI, contracts, pipeline retrieval/observation adapters, inference loader).
+# For MS2: declare deps without training-only packages, generate a REAL uv.lock, commit after review.
+# Placeholder only: no [project] table yet.

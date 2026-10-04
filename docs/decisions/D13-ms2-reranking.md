@@ -1,0 +1,22 @@
+# D13 — MS2 candidate reranking
+
+| Field | Value |
+|---|---|
+| Decision ID | D13 |
+| Date | 2026-10-04 |
+| Status | Accepted by Harel on 2026-10-04 · **team confirmation pending**. |
+| Participants | Harel (decided); Martin to confirm |
+
+**Question:** What does `antagonist_pipeline/retrieval/reranker.py` do in MS2?
+
+**Selected option:**
+
+**Rule/metadata compatibility reranking only.** It filters or reorders candidates by units, frequency, geography/population, and time definition (REQ-RET-005). A learned reranker is future work (FUT-001) and must beat the baseline in an evaluation report first.
+
+**Alternatives considered:** Learned cross-encoder reranker in MS2; no reranking.
+
+**Reason and evidence:** REQ-RET-005 requires compatibility checks beyond rank; Guide §5.2 defers learned components until failures are understood.
+
+**Affected requirements/interfaces/tasks:** MS2-012, MS2-013; FUT-001.
+
+**Follow-up owner and review date:** Martin implements; Harel reviews against the evaluation set (MS2-017).

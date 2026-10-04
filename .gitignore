@@ -1,0 +1,23 @@
+# TODO — Milestone 2 · Owner: Pam (with Harel) · Tracker: MS2-005
+# Purpose: keep secrets, bulk data, vector stores, and model weights out of git (Guide §6.4, §8.2; REQ-NFR-002).
+# For MS2: review and extend once real toolchains are chosen (D03).
+#
+# NOTE: the minimal rules below are included deliberately, ahead of real implementation, so that the
+# first `git add` cannot capture secrets or bulk artifacts. Each rule is required by the project documents.
+
+.env
+.env.*
+!.env.example
+
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+data/chroma/*
+!data/chroma/README.md
+artifacts/*
+!artifacts/README.md
+
+.venv/
+__pycache__/
+node_modules/
