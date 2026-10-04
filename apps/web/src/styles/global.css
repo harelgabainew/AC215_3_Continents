@@ -189,6 +189,7 @@ a:hover {
 }
 .about-info summary {
   cursor: pointer;
+  white-space: nowrap;
   list-style: none;
   border-bottom: 1px dotted #acafb5;
 }
@@ -342,6 +343,7 @@ footer {
   padding: 5px 0;
   color: #696f79;
   font-size: 0.875rem;
+  white-space: nowrap;
 }
 .text-button:hover:not(:disabled) {
   color: #24272c;
