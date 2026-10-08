@@ -1,7 +1,5 @@
 # apps/web/src
 
-> **TODO — Milestone 2** · Owner: Harel
+Source for the MS2 frontend. See [`../README.md`](../README.md) for how to run it and how the pieces fit together.
 
-Comment-only placeholders for the rebuilt UI. MS2: `main.tsx`, `App.tsx`, `pages/AnalyzePage.tsx`, `components/*`, `api/client.ts`, `types/analysis.ts`, `utils/formatting.ts`, `styles/`. Future milestone (keep hidden or disabled): `pages/DiscussionPage.tsx`, `pages/EvidenceGraphPage.tsx`, `pages/PerspectivesPage.tsx`.
-
-There is no `package.json` or `tsconfig.json` yet: JSON can't hold comment placeholders, and the manifest/lockfile must come from initializing the React + TypeScript + Vite project for real (D11).
+`pages/DiscussionPage.tsx`, `pages/EvidenceGraphPage.tsx`, and `pages/PerspectivesPage.tsx` are `TODO — Future milestone` placeholders. Nothing imports them, and the MS2 UI shows no controls for them.

@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1.0",
+  "analysis_id": "fixture-analysis-insufficient",
+  "execution_mode": "fixture",
+  "submitted_text": "The synthetic activity index was higher in July 2001 than in June 2001.",
+  "snapshot_id": "fixture-v1",
+  "model_version": "fixture",
+  "claim_results": [
+    {
+      "claim": {
+        "claim_id": "claim-1",
+        "claim_text": "The synthetic activity index was higher in July 2001 than in June 2001.",
+        "metric": "Synthetic activity index",
+        "series_id": "SYNTH_ACTIVITY",
+        "geography": "Fictional",
+        "period_a": "2001-06-01",
+        "period_b": "2001-07-01",
+        "aggregation": "Point comparison of two monthly observations",
+        "operator": "higher",
+        "claimed_quantity": null,
+        "unit": "Index",
+        "unresolved_fields": [],
+        "parser_version": "fixture"
+      },
+      "eligibility": "in_scope",
+      "verdict": "INSUFFICIENT_EVIDENCE",
+      "reasons": [
+        {
+          "code": "MISSING_OBSERVATIONS",
+          "message": "The July 2001 observation is missing from this snapshot, so the comparison can't be computed. A missing value is not treated as zero."
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "obs-synth-2001-06",
+          "series_id": "SYNTH_ACTIVITY",
+          "date": "2001-06-01",
+          "value": "110",
+          "units": "Index",
+          "snapshot_id": "fixture-v1",
+          "source": "Synthetic fixture (not real data)",
+          "provider": "Synthetic fixture",
+          "acquired_at": "2001-08-01T00:00:00Z",
+          "vintage_date": null
+        },
+        {
+          "observation_id": "obs-synth-2001-07",
+          "series_id": "SYNTH_ACTIVITY",
+          "date": "2001-07-01",
+          "value": null,
+          "units": "Index",
+          "snapshot_id": "fixture-v1",
+          "source": "Synthetic fixture (not real data)",
+          "provider": "Synthetic fixture",
+          "acquired_at": "2001-08-01T00:00:00Z",
+          "vintage_date": null
+        }
+      ],
+      "calculation": null,
+      "explanation": "The claim is checkable in principle, but the data needed to compute it is incomplete.",
+      "selected_series": {
+        "series_id": "SYNTH_ACTIVITY",
+        "title": "Synthetic activity index (fixture)",
+        "units": "Index",
+        "frequency": "Monthly",
+        "seasonal_adjustment": "Not applicable (synthetic)",
+        "provider": "Synthetic fixture",
+        "snapshot_id": "fixture-v1",
+        "chunk_id": "fixture-chunk-1",
+        "score": 0.91,
+        "score_type": "cosine similarity (fixture)",
+        "embedding_revision": "fixture",
+        "source_url": null
+      },
+      "grounding": {
+        "implementation": "fixture",
+        "version": "fixture"
+      }
+    }
+  ],
+  "warnings": [
+    "Synthetic fixture response for UI development. Not FRED data and not a model result."
+  ]
+}

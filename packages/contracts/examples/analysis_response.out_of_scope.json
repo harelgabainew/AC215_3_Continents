@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1.0",
+  "analysis_id": "fixture-analysis-out-of-scope",
+  "execution_mode": "fixture",
+  "submitted_text": "That intervention caused the synthetic activity index to rise in June 2001.",
+  "snapshot_id": "fixture-v1",
+  "model_version": "fixture",
+  "claim_results": [
+    {
+      "claim": {
+        "claim_id": "claim-1",
+        "claim_text": "That intervention caused the synthetic activity index to rise in June 2001.",
+        "metric": "Synthetic activity index",
+        "series_id": "SYNTH_ACTIVITY",
+        "geography": "Fictional",
+        "period_a": "2001-05-01",
+        "period_b": "2001-06-01",
+        "aggregation": null,
+        "operator": null,
+        "claimed_quantity": null,
+        "unit": "Index",
+        "unresolved_fields": [],
+        "parser_version": "fixture"
+      },
+      "eligibility": "out_of_scope",
+      "verdict": null,
+      "reasons": [
+        {
+          "code": "CAUSAL_METHOD_REQUIRED",
+          "message": "This is a causal claim. Two observations can show that something changed, not what caused it, and this method doesn't test causes."
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "obs-synth-2001-05",
+          "series_id": "SYNTH_ACTIVITY",
+          "date": "2001-05-01",
+          "value": "100",
+          "units": "Index",
+          "snapshot_id": "fixture-v1",
+          "source": "Synthetic fixture (not real data)",
+          "provider": "Synthetic fixture",
+          "acquired_at": "2001-08-01T00:00:00Z",
+          "vintage_date": null
+        },
+        {
+          "observation_id": "obs-synth-2001-06",
+          "series_id": "SYNTH_ACTIVITY",
+          "date": "2001-06-01",
+          "value": "110",
+          "units": "Index",
+          "snapshot_id": "fixture-v1",
+          "source": "Synthetic fixture (not real data)",
+          "provider": "Synthetic fixture",
+          "acquired_at": "2001-08-01T00:00:00Z",
+          "vintage_date": null
+        }
+      ],
+      "calculation": null,
+      "explanation": "The rise itself can be observed, but the claim is about its cause.",
+      "selected_series": {
+        "series_id": "SYNTH_ACTIVITY",
+        "title": "Synthetic activity index (fixture)",
+        "units": "Index",
+        "frequency": "Monthly",
+        "seasonal_adjustment": "Not applicable (synthetic)",
+        "provider": "Synthetic fixture",
+        "snapshot_id": "fixture-v1",
+        "chunk_id": "fixture-chunk-1",
+        "score": 0.91,
+        "score_type": "cosine similarity (fixture)",
+        "embedding_revision": "fixture",
+        "source_url": null
+      },
+      "grounding": {
+        "implementation": "fixture",
+        "version": "fixture"
+      }
+    }
+  ],
+  "warnings": [
+    "Synthetic fixture response for UI development. Not FRED data and not a model result."
+  ]
+}

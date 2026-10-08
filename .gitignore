@@ -21,3 +21,8 @@ artifacts/*
 .venv/
 __pycache__/
 node_modules/
+
+# Frontend build output (apps/web)
+dist/
+*.tsbuildinfo
+coverage/
