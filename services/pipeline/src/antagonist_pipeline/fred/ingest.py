@@ -1,8 +1,8 @@
 # TODO — Milestone 2
-# Purpose: Acquisition job: fetch catalog series metadata and observations into a staged raw area.
+# Purpose: Acquisition job: fetch catalog series **metadata**, clean it, and write it to the Chroma index.
 # Owner: Martin
 #
 # Tasks:
-# - Save raw provider responses separately from normalized output (REQ-DAT-002).
-# - Incomplete acquisition must not publish a ready snapshot (REQ-DAT-006).
-# - Idempotent re-runs; changed source content yields a new snapshot (REQ-DAT-004).
+# - Metadata only; no observations, raw files, normalized files, or manifests (D14).
+# - A failed run raises an error rather than reporting success (REQ-DAT-006).
+# - Idempotent re-runs: upsert by series ID (REQ-DAT-004).

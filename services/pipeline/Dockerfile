@@ -16,5 +16,5 @@
 #
 # Tasks:
 # - Pinned Python base; uv sync --locked; mounts for data/ and Chroma access (MS2-006).
-# - FRED key injected at runtime only; non-zero exit on incomplete snapshot/index.
+# - FRED key injected at runtime only; non-zero exit on an incomplete index.
 # - Commands and paths come from Martin.

@@ -3,5 +3,5 @@
 # Owner: Martin
 #
 # Tasks:
-# - Normalize whitespace/encoding in metadata text only; never alter numeric observations.
+# - Normalize whitespace/encoding in metadata text only; never alter numeric observation values.
 # - Record the cleaning version so documents are reproducible.

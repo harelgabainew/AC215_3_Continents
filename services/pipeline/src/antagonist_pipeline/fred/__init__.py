@@ -3,4 +3,4 @@
 # Owner: Martin
 #
 # Tasks:
-# - Expose client, catalog, ingest, normalize, observations; no import side effects.
+# - Expose client, catalog, ingest (metadata only), normalize, observations (analysis-time client); no import side effects.

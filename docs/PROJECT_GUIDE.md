@@ -14,7 +14,7 @@
 3. [The full user journey](#journey)
 4. [Architecture: full vision and MS2](#architecture)
 5. [The actual trained model](#trained-model)
-6. [Data, RAG, and versioning](#data)
+6. [Data and RAG](#data)
 7. [What the agents will do later](#agents)
 8. [Repository layout and documentation](#layout)
 9. [Ownership, handoffs, and collaboration](#team)
@@ -112,13 +112,13 @@ The model must expose unresolved fields. A high score for a keyword match is not
 
 ### Step 4 — Retrieve relevant source context
 
-Search the curated metadata collection to find potentially appropriate indicators. The retrieved context includes definitions, frequency, units, seasonal adjustment, source/provider identity, and an immutable snapshot reference.
+Search the curated metadata collection to find potentially appropriate indicators. The retrieved context includes definitions, frequency, units, seasonal adjustment, and source/provider identity.
 
 This is the initial RAG component: metadata ingestion, chunking, embedding, storage in Chroma, and query-to-context retrieval. It is not a free-form web search for a convenient conclusion.
 
 ### Step 5 — Retrieve exact observations
 
-Once the indicator and period interpretation are accepted, use an exact store lookup for the corresponding numeric records. These are not guessed by an LLM or read back from a generated summary.
+Once the indicator and period interpretation are accepted, request the corresponding numeric records directly from FRED's observations endpoint. These are not guessed by an LLM or read back from a generated summary. We do not keep a local copy of observations: FRED revises many series (the Chicago Fed NFCI is re-estimated weekly, GDP and payrolls are revised in later releases), and maintaining an up-to-date, point-in-time store is out of scope (D14). The response records the retrieval time and FRED's realtime range so the result is traceable.
 
 ### Step 6 — Verify the bounded quantitative claim
 
@@ -168,17 +168,16 @@ This is a logical explanation, not a requirement to deploy one service per box. 
 
 ```mermaid
 flowchart LR
-    FRED[FRED] --> JOB[Pipeline job: acquire and normalize]
-    JOB --> SNAP[Versioned metadata and numeric snapshot]
-    SNAP --> INDEX[Chunk and embed metadata]
+    FRED[FRED metadata endpoints] --> JOB[Pipeline job: acquire and normalize metadata]
+    JOB --> INDEX[Clean and embed metadata]
     INDEX --> CHROMA[Chroma collection]
     WEB[New web frontend] --> API[FastAPI]
     API --> CHROMA
     CHROMA --> CAND[Candidate metadata]
     CAND --> MODEL[Grounding inference adapter]
     MODEL --> SPEC[Accepted ClaimSpec or unresolved fields]
-    SPEC --> STORE[Exact observation lookup]
-    SNAP --> STORE
+    SPEC --> STORE[Exact observation request]
+    FREDOBS[FRED observations endpoint] --> STORE
     STORE --> VERIFIER[Deterministic verifier]
     VERIFIER --> RESULT[Evidence and result response]
     RESULT --> WEB
@@ -187,7 +186,7 @@ flowchart LR
 Training is offline relative to web requests:
 
 ```text
-Reviewed source snapshot + catalog
+Reviewed catalog + observations fetched from FRED (values and retrieval time stored with each example)
    → generated claims and verified labels
    → grouped training/development/test splits
    → baseline training and evaluation
@@ -200,8 +199,8 @@ Reviewed source snapshot + catalog
 | Component | Responsibility | Lifecycle | Primary owner |
 |---|---|---|---|
 | `apps/web` | Input, status, interpretations, evidence/result display | Long-running development/static frontend | Harel |
-| `services/api` | Validation, orchestration, inference adapter invocation, observation lookup, verifier, response | Long-running HTTP service | Martin proposed; Harel integration review |
-| `services/pipeline` | Acquisition, normalization, snapshot publication, chunking, embeddings, Chroma population | One-shot/repeatable job | Martin |
+| `services/api` | Validation, orchestration, inference adapter invocation, analysis-time FRED observation requests, verifier, response | Long-running HTTP service | Martin proposed; Harel integration review |
+| `services/pipeline` | Metadata acquisition, cleaning, embeddings, Chroma population; FRED observation client imported by the API | One-shot/repeatable job | Martin |
 | Chroma | Persistent metadata-vector retrieval | Long-running service | Martin implementation; Pam runtime packaging |
 | `ml` | Synthetic generation, baseline training/evaluation, artifact export, inference loader | Explicit training job; inference imported into API | Harel |
 | `packages/contracts` | Agreed types and callable interfaces | Shared dependency, not a server | Harel coordinates; all producers/consumers review |
@@ -217,7 +216,7 @@ A real analysis should identify a compatible set of artifacts:
 code commit
 + contract schema version
 + catalog version
-+ source snapshot ID
++ observation retrieval time (FRED realtime range), per analysis
 + chunking policy version
 + embedding model revision
 + Chroma index/collection version
@@ -273,12 +272,12 @@ p_\theta(s\mid x)=\operatorname{softmax}(W e(x)+b)_s,
 \mathcal L_{series}=-\sum_i\log p_\theta(s_i^*\mid x_i).
 \]
 
-For a later parser, let `z` be the full executable interpretation, `D_v` a versioned observation store, and `V` the validated symbolic verifier:
+For a later parser, let `z` be the full executable interpretation, `D_t` the FRED observations as published at retrieval time `t`, and `V` the validated symbolic verifier:
 
 \[
 \hat z=\operatorname{Ground}_\theta(x,\operatorname{Retrieve}(x)),
 \quad
-E=D_v(\hat z),
+E=D_t(\hat z),
 \quad
 \hat y=V(\hat z,E).
 \]
@@ -289,7 +288,7 @@ Retrieval/model outputs and verifier outputs are different supervised targets. A
 
 ### 5.4 Synthetic data generation
 
-Generate from approved snapshot records and logical forms, not from a request to an LLM to invent economic facts. Store the source observations, semantic form, expected indicator, operator, period, and generator version for each example.
+Generate from real observations fetched from FRED and approved logical forms, not from a request to an LLM to invent economic facts. Store the source observation values with their retrieval time, semantic form, expected indicator, operator, period, and generator version for each example. Because FRED revises series and we keep no local observation store (D14), re-fetch and re-evaluate value-dependent labels before reporting final metrics, and report how many changed.
 
 Construct paraphrases and controlled modifications, then **re-evaluate** them. A changed date or number can still make a true claim. “Increased” and “decreased” do not form a support/refute pair when the values are unchanged. Unsupported/ambiguous examples need their own labels and handling.
 
@@ -316,13 +315,13 @@ Report candidate retrieval accuracy, trained selection accuracy, semantic-field 
 Harel delivers an artifact bundle with a loader, preprocessing/feature version, label map, data/split hashes, compatible catalog, seed/hyperparameters, measured metrics, and known limitations. Martin consumes the inference interface, not a notebook. Pam packages the inference runtime and validates mount/path compatibility. The reviewer runs a small golden set outside the training process.
 
 <a id="data"></a>
-## 6. Data, RAG, and versioning
+## 6. Data and RAG
 
 ### 6.1 Why FRED first
 
 The existing plan deliberately limits the first provider to FRED. It already fits the quantitative-economics domain and exposes metadata and numeric observation endpoints. [F1][F2] Census and USAspending remain future adapter targets; their inclusion in the full vision does not require implementing them before the first working path.
 
-The supplied starter contains a **candidate**, not reviewed/downloaded, catalog with `UNRATE`, `CPIAUCSL`, `GDPC1`, and `FEDFUNDS`. Martin must check definitions, frequencies, permissions, and operation compatibility before use. These identifiers are not evidence that a source snapshot has been downloaded.
+The supplied starter contains a **candidate**, not reviewed/downloaded, catalog with `UNRATE`, `CPIAUCSL`, `GDPC1`, and `FEDFUNDS`. Martin must check definitions, frequencies, permissions, and operation compatibility before use. These identifiers are not evidence that metadata has been downloaded.
 
 For the first vertical slice, select one reviewed, uncomplicated monthly indicator and two explicit periods. Expand toward a small catalog only after acquisition, retrieval, and calculation work. Different frequencies and derived metrics must not be introduced without corresponding semantic tests.
 
@@ -331,28 +330,30 @@ For the first vertical slice, select one reviewed, uncomplicated monthly indicat
 | Data product | Contents | Consumer |
 |---|---|---|
 | Metadata/catalog | Indicator identity, title/notes, frequency, units, adjustment, provider, approved operations | Retriever, grounder, UI |
-| Observation snapshot | Exact numeric/null values, dates, source/vintage/acquisition metadata | Verifier, training generator |
-| Labeled claim dataset | Text, logical form, provenance family, expected grounding, origin, split | Training and evaluation |
+| Analysis-time observations (not stored) | Exact numeric/null values, dates, units, retrieval time, FRED realtime range — requested from FRED per claim | Verifier, training generator |
+| Labeled claim dataset | Text, logical form, provenance family, expected grounding, origin, split, source values with retrieval time | Training and evaluation |
 
-Chroma holds vectors and metadata context for the first product. It does not replace the second product. The third product is not automatically supplied by government APIs; the team must construct and review it.
+Only the first product is acquired and stored by the pipeline, directly in Chroma. Observations are fetched from FRED when needed and are never persisted as a data release: keeping them current would mean re-downloading every revision, and point-in-time vintage tracking is out of scope (D14). Chroma holds vectors and metadata context for the first product; it is never a source of numeric values. The third product is not automatically supplied by government APIs; the team must construct and review it.
 
 ### 6.3 Chunking policy
 
 For a short series description, one semantic document per series may be sufficient. Longer notes can be split into bounded chunks while copying the identifying metadata into every chunk. Document the tokenizer/size/overlap policy, including why it is appropriate. A chunk must not separate a number from the definition that makes it interpretable.
 
-Metadata is the initial retrieval target. Numeric observations stay structured, with exact keys. Retrieving a high-scoring paragraph does not certify that it is complete evidence for every quantitative claim.
+Metadata is the retrieval target. Numeric observations are requested from FRED by exact series ID and date. Retrieving a high-scoring paragraph does not certify that it is complete evidence for every quantitative claim.
 
-### 6.4 Snapshot and index publication
+### 6.4 The Chroma index is the only stored data
 
-The pipeline should stage files, validate them, compute hashes/counts, and only then publish a manifest. The manifest is the ready signal for that data release. Failed acquisition must not leave a partially usable snapshot marked complete.
+The pipeline fetches metadata from FRED, cleans it in memory, embeds it, and upserts it into Chroma by series ID. No raw downloads, normalized files, snapshots, or manifests are kept (D14). A failed run raises an error; it does not report success.
 
-An index manifest identifies the snapshot, chunking policy, embedding revision/dimension, collection, document count, build commit, and time. Changing embeddings requires a compatible rebuild. Store the immutable source files independently of the derived index so an index can be reconstructed.
+The index is identified by its collection name, which names the embedding model, and by the code commit that built it: that commit pins the model revision, the cleaning rules, and the document policy (`configs/chunking_policy.yaml`). Changing the embedding model requires a new collection. To rebuild the index, re-run ingestion; earlier index states are not kept.
 
-The code commit belongs in Git; small manifests and permitted test samples can be tracked. Large raw downloads, vector directories, and model weights belong in ignored local storage or approved artifact storage with versioned references. A manifest must explain how a teammate obtains the artifact; a checksum alone does not make data accessible.
+The code commit belongs in Git. The Chroma directory and model weights stay in ignored local storage; a teammate rebuilds the index by running ingestion with their own FRED key.
 
-### 6.5 Real-source replay is not a fixture
+### 6.5 Live observations, recorded runs, and fixtures
 
-MS2 can use a frozen, genuinely acquired provider snapshot for reproducibility and demonstrations. The UI labels it `snapshot`, displays acquisition/version information, and does not imply up-to-the-second updates. The evaluator must have a documented way to obtain the same permitted artifact.
+Real analysis requests observations from FRED at analysis time (`live` mode). The UI displays the retrieval time so readers know which published values were used. A later run may produce a different verdict if FRED revised the series; that is expected and disclosed, not a reproducibility bug. There is no offline observation replay.
+
+For the demo, a saved real request/response can serve as a backup, explicitly labeled as recorded. It is not a data store and must not be served as a new analysis.
 
 The scaffold's synthetic fixture is different: invented demonstration observations used to test the request/response boundary. It cannot count as retrieval evidence, real training data, or a real verification result.
 
@@ -446,10 +447,8 @@ the-antagonist/
 │
 ├── configs/                        # Reviewed catalog, parser/verifier/model policies
 ├── data/
-│   ├── manifests/                  # Tracked small data/index references
-│   ├── raw/                        # Ignored bulk source content
-│   ├── processed/                  # Ignored normalized artifacts
-│   └── chroma/                     # Ignored local persistence
+│   ├── metadata_ingestion/         # FRED metadata → cleaning → Chroma, search API
+│   └── chroma/                     # Ignored local persistence; the only stored data
 ├── artifacts/                      # Model/evaluation run outputs, not code
 ├── infra/
 │   └── runbooks/                   # Startup, restore, credentials, troubleshooting
@@ -506,7 +505,7 @@ This is organization by function. The three experiment folders provide personal 
 
 ### 8.3 Personal experiment convention
 
-Use a folder such as `experiments/harel/2026-10-08-series-baseline/`. Each experiment should include a short note with the question, data/snapshot, environment/command, result, limitations, and next action. Large inputs/weights remain outside Git.
+Use a folder such as `experiments/harel/2026-10-08-series-baseline/`. Each experiment should include a short note with the question, data, environment/command, result, limitations, and next action. Large inputs/weights remain outside Git.
 
 When an idea is selected, move reusable code into the appropriate package and add tests. Preserve the experimental record, but update production imports to use the package. A teammate must not need the author's private notebook session to run the application.
 
@@ -531,7 +530,7 @@ Harel's migration PR should update the root identity, frontend/API title, README
 
 **Pam:** own the runtime story: virtual environments, dependency pins/locks, Dockerfiles, Compose, networking, mounts, environment examples, and clean-start documentation. Every component owner supplies Pam with actual commands, dependency needs, input/output paths, and readiness requirements.
 
-**Martin:** own data acquisition/preprocessing, source semantics, snapshots, metadata documents/chunks, embeddings, Chroma, and retrieval.
+**Martin:** own metadata acquisition/preprocessing, source semantics, metadata documents/chunks, embeddings, Chroma, retrieval, and the analysis-time FRED observation client. Observations are not downloaded or stored (D14).
 
 The API and deterministic verifier need a named lead. The proposed decomposition of Martin's broad “everything else” responsibility assigns them to **Martin**, with **Harel** reviewing numerical semantics and integration. This is a proposal to confirm in **D01**, not an undocumented workload transfer. Pair or reassign those tasks if Martin's work becomes the critical bottleneck.
 
@@ -539,8 +538,8 @@ The API and deterministic verifier need a named lead. The proposed decomposition
 
 | Producer → consumer | Required deliverable | Acceptance evidence |
 |---|---|---|
-| Martin → Harel | Reviewed catalog and normalized snapshot schema; exact sample observations; supported-operation notes | Harel can generate an example without guessing fields/units |
-| Martin → API/UI | `SeriesCandidate[]` with metadata, score type, snapshot and chunk IDs | Same example query yields traceable context from Chroma |
+| Martin → Harel | Reviewed catalog and normalized metadata schema; observation client returning exact sample observations with retrieval time; supported-operation notes | Harel can generate an example without guessing fields/units |
+| Martin → API/UI | `SeriesCandidate[]` with metadata, score type, and series IDs | Same example query yields traceable context from Chroma |
 | Harel → Martin/API | `ClaimGrounder` loader + model/label/preprocessing version bundle | Golden input produces a valid `ClaimSpec` outside training notebook |
 | Martin/verifier → Harel/UI | `AnalysisResponse` with correct evidence/calculation or explicit reasons | UI renders without reconstructing facts from prose |
 | Component owners → Pam | Build/start commands, manifests, mounts, artifact paths, ports, readiness criteria | Pam reproduces component without author's local environment |
@@ -558,7 +557,7 @@ Agree on fields, modes, errors, and basic interfaces before independent coding. 
 Use `main` as continuously integrated development, with short task branches such as:
 
 ```text
-feat/fred-snapshot
+feat/fred-metadata
 feat/chroma-retrieval
 model/series-baseline
 ui/claim-evidence-view
@@ -588,7 +587,7 @@ The course-aligned foundation is a reproducible, containerized data/retrieval wo
 
 The target demonstration is:
 
-> On a clean teammate checkout, start the selected versioned system with one root command, submit an in-scope claim, retrieve appropriate FRED metadata, load the grounding implementation, look up exact observations, and show a sourced calculation/result or an honest abstention.
+> On a clean teammate checkout, start the selected versioned system with one root command, submit an in-scope claim, retrieve appropriate FRED metadata, load the grounding implementation, fetch exact observations from FRED, and show a sourced calculation/result or an honest abstention.
 
 ### 10.2 What does not belong on the critical path
 
@@ -600,23 +599,23 @@ No Census/USAspending ingestion, OCR, full thread reasoning, trained graph model
 |---|---|---|---|
 | WP1 — Repository/contracts | Harel; all review | Correctly named repo, docs, Pam paths, contracts, issues and workflow | Consumer boundaries agreed; stale names/links controlled; remote setup verified |
 | WP2 — Runtime foundation | Pam | Real lockfiles, first Docker builds, shared mounts/network/readiness plan | At least API/frontend shell runs reproducibly; component requirements documented |
-| WP3 — Real data | Martin | One provider snapshot, reviewed catalog, normalized metadata/observations, manifests | Sample values/units/provenance reviewed; failed acquisition cannot publish readiness |
-| WP4 — Retrieval | Martin | Metadata documents/chunks, embeddings, Chroma index, retrieval adapter | One genuine query retrieves traceable context; snapshot/index revisions recorded |
+| WP3 — Real data | Martin | Reviewed catalog, metadata ingested into Chroma; analysis-time FRED observation client | Sample metadata/units/provenance reviewed; failed acquisition cannot publish readiness; observation fetch failures surface as operational errors |
+| WP4 — Retrieval | Martin | Metadata documents/chunks, embeddings, Chroma index, retrieval adapter | One genuine query retrieves traceable context; code commit and embedding revision recorded |
 | WP5 — Baseline model | Harel; all annotate | Generated dataset, grouped splits, trained selector, report, inference loader | Independent loading and golden-set tests pass; natural and synthetic results separated |
-| WP6 — Verification/API | Martin proposed; Harel review | Observation store, numerical policy, verifier, real analysis orchestration | Correct source-grounded support/refute and abstention paths pass |
+| WP6 — Verification/API | Martin proposed; Harel review | Numerical policy, verifier, real analysis orchestration | Correct source-grounded support/refute and abstention paths pass |
 | WP7 — New frontend | Harel | Input/results UX, typed request/response handling, evidence view | Real backend results render; fixture/error states unmistakable |
-| WP8 — Integration/delivery | Pam runtime; Harel coordination; Martin data | One-command system, clean replay, evidence package, slides | Second-machine rehearsal succeeds and each member explains another component |
+| WP8 — Integration/delivery | Pam runtime; Harel coordination; Martin data | One-command system, clean-checkout reproduction, evidence package, slides | Second-machine rehearsal succeeds and each member explains another component |
 
 ### 10.4 Dependency sequence
 
 ```text
 Name/ownership/contracts
       ↓
-One reviewed catalog + one real snapshot
+One reviewed catalog + real metadata in Chroma
       ↓
 One real Chroma retrieval example
       ↓
-One grounded claim + exact observation lookup
+One grounded claim + exact observations fetched from FRED
       ↓
 One deterministic result/abstention in the new UI
       ↓
@@ -634,10 +633,10 @@ These are internal planning dates, not claims that work already occurred. Update
 | Window | Exit target |
 |---|---|
 | **Oct 4–5** | Name/repo migration; D01 ownership; approved contracts; runtime/catalog/operator decisions; issue assignments |
-| **Oct 6–8** | First real source snapshot and manifests; initial component images; initial labeled fixture UI/API boundary |
+| **Oct 6–8** | First real metadata ingested into Chroma; initial component images; initial labeled fixture UI/API boundary |
 | **Oct 9–11** | Chroma retrieval with saved real input/output; training generator and split protocol; annotation underway |
 | **Oct 12–14** | Grounding baseline report/loader; approved exact comparison and abstention tests; first real result in new UI |
-| **Oct 15–17** | One-command integration; artifact compatibility; second-member replay; error/privacy checks |
+| **Oct 15–17** | One-command integration; artifact compatibility; second-member reproduction; error/privacy checks |
 | **Oct 18–19** | Scope freeze; logs/screenshots/retrieval examples; slides; cross-component rehearsal |
 | **Oct 20** | Final clean-clone smoke test; preserve submission branch/versions; submit the full commit hash before the course deadline |
 
@@ -662,44 +661,44 @@ The course screenshot's Python-container manifest wording should be applied sens
 
 ### 11.2 Proposed one-command execution
 
-`make run` is the target root interface, not a completed capability. After documented prerequisite installation, credentials/artifact access, and mode selection, it should build/start the chosen deployment. A fresh live acquisition can require network/provider access; a replay can use a permitted, previously acquired snapshot and pinned model/index inputs.
+`make run` is the target root interface, not a completed capability. After documented prerequisite installation, credentials/artifact access, and mode selection, it should build/start the chosen deployment. Metadata ingestion and real analysis both require network access and `FRED_API_KEY`: the pipeline for metadata, the API for observations at analysis time (D14). An existing Chroma index and pinned model inputs can be reused without re-ingesting metadata.
 
 A recommended startup dependency is:
 
 ```text
 Chroma healthy
       ↓
-Pipeline verifies/restores the selected snapshot and builds/verifies the index
+Pipeline builds or verifies the Chroma index from FRED metadata
       ↓
 Pipeline job exits successfully and publishes artifact readiness
       ↓
-API verifies compatible catalog/index/model/verifier configuration
+API verifies compatible catalog/index/model/verifier configuration and FRED access (key present, provider reachable)
       ↓
 Frontend can submit real analysis
 ```
 
 Pam should use health and job-completion checks, not fixed sleeps. Compose differentiates healthy dependencies from one-shot services that have completed successfully. [T2] The application still needs clear runtime errors if a service fails after startup.
 
-### 11.3 Fixture, snapshot, live, and disabled modes
+### 11.3 Fixture, live, and disabled modes
 
 | Mode | Meaning | MS2 status |
 |---|---|---|
 | `disabled` | API exists but real analysis is not integrated | Existing starter option |
 | `fixture` | Only an explicitly artificial contract sample works | Existing starter option; never delivery proof of RAG |
-| `snapshot` | A real acquired data release is selected and replayed | Planned primary reproducible analysis mode |
-| `live` | Provider acquisition/current retrieval takes place under documented policy | Optional; do not promise while unimplemented |
+| `snapshot` | A real acquired observation release is replayed | **Dropped by D14**; still in the contract enum until the MS2-004 contract change |
+| `live` | Chroma metadata index; observations fetched from FRED at analysis time | Planned primary real analysis mode (D14) |
 
-A snapshot-first runtime does not mean ingestion is omitted. The evidence package must show the actual acquisition/indexing workflow and how it can be rerun or restored. Cached real data must not be described as newly fetched.
+The evidence package must show the actual metadata acquisition/indexing workflow and how it can be rerun or restored, plus real analyses with their observation retrieval times. A recorded run used as a demo backup must be labeled as recorded, never as newly fetched.
 
 ### 11.4 Configuration and artifacts
 
 The adopted starter currently includes `EF_BACKEND`, `EF_SNAPSHOT_ID`, `FRED_API_KEY`, `CHROMA_HOST`, `CHROMA_PORT`, `CHROMA_COLLECTION`, and `API_TARGET`. These names are implementation inputs from the starter, not a mandate to keep the historic prefix forever. Its `.env.example` is not automatically loaded without runtime wiring.
 
-Before integration, approve additional model/catalog/index manifest locations and timeout settings. Document their consumers and defaults. Do not place secrets in frontend environment variables. Container-internal hostnames and ports are not necessarily browser-accessible URLs; Harel and Pam must test the actual proxy/network path.
+Before integration, approve additional model/catalog locations and timeout settings. Document their consumers and defaults. Do not place secrets in frontend environment variables. Container-internal hostnames and ports are not necessarily browser-accessible URLs; Harel and Pam must test the actual proxy/network path.
 
 ### 11.5 Logging and persistence
 
-Store source snapshots and model artifacts durably across container restarts. Persist Chroma with a documented mount. The API should not modify the selected source snapshot. Logs carry run IDs, stages, versions, durations, and reasons—not source keys or full private discussions.
+Store model artifacts durably across container restarts. Persist Chroma with a documented mount. The API should not modify the Chroma index and does not persist fetched observations beyond the response (an optional short-lived in-process cache is not a store). Logs carry run IDs, stages, versions, durations, and reasons—not source keys or full private discussions.
 
 Model training must be a separate command/job. The normal application startup restores a chosen artifact; it does not retrain just because somebody opens the site.
 
@@ -708,7 +707,7 @@ Model training must be a separate command/job. The normal application startup re
 
 ### 12.1 Test strategy
 
-Unit tests cover parsing/rules, arithmetic, missing data, and version validation. Contract tests cover producer/consumer shapes and prohibited evidence references. Integration tests cover a real indexed snapshot and inference adapter. End-to-end tests cover the new UI/API or HTTP path through real observations. Safety cases cover fixtures, secrets, unsupported inputs, and unavailable dependencies.
+Unit tests cover parsing/rules, arithmetic, missing data, and version validation. Contract tests cover producer/consumer shapes and prohibited evidence references. Integration tests cover a real Chroma index and inference adapter; observation-client tests use recorded FRED responses labeled as test fixtures. End-to-end tests cover the new UI/API or HTTP path through real observations fetched from FRED. Safety cases cover fixtures, secrets, unsupported inputs, and unavailable dependencies.
 
 See **AT-01–AT-15** in the SRS for concrete acceptance scenarios. Their presence in a document does not mean they have been implemented. The tracker links each test result to a commit/run record.
 
@@ -726,9 +725,9 @@ Prepare under `docs/milestones/ms2/evidence/` or a clearly referenced artifact l
 |---|---|
 | Environment/run instructions | A teammate can reproduce prerequisites and the selected startup mode |
 | Running-instance screenshot | Actual local/cloud runtime; no screenshot of a planned architecture presented as execution |
-| Data/index manifests | The source records and embedding/index configuration actually used |
+| Index configuration | Collection name, embedding revision, document policy, and code commit actually used |
 | Ingestion/index logs | Real pipeline execution, counts, validation, and completion |
-| Retrieval input/output | Query and returned contexts with source/snapshot identifiers |
+| Retrieval input/output | Query and returned contexts with source/series identifiers |
 | Real analysis examples | Supported/refuted/abstention outputs using approved semantics and observations |
 | Baseline report/model reference | What was trained, on what split, with what measured results |
 | UI/API evidence | Actual request/response interaction in the rebuilt frontend |
@@ -749,7 +748,7 @@ The published MS2 deadline is **October 20, 2026, 10:00 PM Eastern Time**, with 
 
 Suggested allocation: 2 minutes for problem/scope and architecture; 2 for environments/containers; 3 for data/RAG; 3 for trained baseline and evaluation; 3 for the real end-to-end demonstration; 2 for limitations, next steps, and reproducibility evidence.
 
-Have a saved run available as backup, explicitly marked recorded. During a live provider failure, show the failure or replay the named real snapshot. Never switch to a synthetic answer without declaring it.
+Have a saved run available as backup, explicitly marked recorded. During a live provider failure, show the failure or present the saved run, labeled as recorded. Never switch to a synthetic answer without declaring it.
 
 Every member should explain a component they did not lead: Harel explains the data/version flow, Martin explains model interpretation/limitations, and Pam explains the API/UI data path in addition to runtime setup. Rotate as needed so this is genuine understanding rather than three rehearsed sentences.
 
@@ -786,7 +785,7 @@ The tracker records the open decisions: API/verifier ownership; approved catalog
 | Synthetic language overfits | Group splits, separate origins, review natural examples, report failures without hiding them |
 | Wrong indicator/period selected | Preserve semantic fields; require compatibility; abstain on ambiguity |
 | Numbers correct but proposition changed | Show accepted interpretation and restrict operations; distinguish qualifications from refutations |
-| Data/model/index drift | Compatibility envelope and immutable manifests; explicit rebuild and release selection |
+| Data/model/index drift | Compatibility envelope; collection named after the embedding model; explicit rebuild |
 | Presentation relies on mock answers | Label modes; preserve real source run artifacts; test error/fallback behavior |
 | Environment works only for author | Early Pam integration; real locks; second-machine checks throughout the milestone |
 | Source or privacy restrictions overlooked | Review permitted artifacts and credentials before distribution/public deployment |

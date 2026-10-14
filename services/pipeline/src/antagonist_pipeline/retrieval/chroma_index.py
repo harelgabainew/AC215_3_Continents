@@ -4,5 +4,5 @@
 #
 # Tasks:
 # - Client/server Chroma usage (SRS ref T1); persistence via the documented mount.
-# - Write the index manifest after a successful build (REQ-RET-002).
+# - Name the collection after the embedding model; no separate manifest (REQ-RET-002, D14).
 # - Idempotent rebuilds; no duplicate records (REQ-DAT-004).

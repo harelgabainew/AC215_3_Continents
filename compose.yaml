@@ -16,8 +16,10 @@
 #
 # Tasks:
 # - chroma: upstream Chroma server, pinned image, persistent volume (data/chroma), healthcheck.
-# - pipeline: one-shot job; verifies/restores the selected snapshot, builds/verifies the index; must exit successfully.
+# - pipeline: one-shot job; builds or verifies the Chroma index from FRED metadata; must exit successfully.
+#   Chroma is the only stored data: no observation, raw, or manifest files (D14).
 # - api: starts after chroma is healthy and the pipeline completed successfully; readiness checks compatibility.
+#   Needs FRED_API_KEY and outbound network at runtime: observations are fetched from FRED per claim (D14).
 # - web: new frontend, talking to api over a tested network path.
 # - ml: training job run explicitly (e.g. a profile), never on normal startup (REQ-OPS-007).
 # - Use health and service_completed_successfully conditions, not fixed sleeps (SRS ref T2).

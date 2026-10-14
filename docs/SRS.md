@@ -55,7 +55,7 @@ The course places baseline training under its vision/other-team section. We inde
 
 ### 2.2 MS2 scope
 
-The required integrated path accepts an English single quantitative claim about a reviewed, bounded catalog of U.S. national FRED indicators. It retrieves indicator context from Chroma, grounds the claim, looks up versioned observations, executes a supported comparison, and returns inspectable evidence or an explicit abstention.
+The required integrated path accepts an English single quantitative claim about a reviewed, bounded catalog of U.S. national FRED indicators. It retrieves indicator context from Chroma, grounds the claim, fetches the exact observations from FRED at analysis time, executes a supported comparison, and returns inspectable evidence or an explicit abstention. Only metadata is stored locally, in the Chroma index; observations are not stored, and point-in-time (vintage) reconstruction is out of scope (D14).
 
 Start with exact monthly point comparisons. Annual averages, absolute/percentage changes, and a short-discussion extractor may be added when their semantics and tests are approved. Catalog size, period range, allowed operators, and supported aggregation are configuration, not unlimited promises. A planning range of approximately 10–20 reviewed indicators is proposed; a smaller, well-tested catalog is preferable to unvalidated breadth.
 
@@ -69,7 +69,7 @@ A future capability is not accepted merely because a directory, prompt, or butto
 
 ### 2.4 Non-goals for MS2
 
-MS2 does not promise unrestricted economic questions, all FRED series, cross-provider causal inference, image authenticity assessment, arbitrary web crawling, an autonomous multi-round debate system, graph neural network training, user accounts, public commenting, or production-scale Kubernetes deployment. Future course infrastructure requirements must be reconciled with the then-current rubric rather than assumed from this document.
+MS2 does not promise unrestricted economic questions, all FRED series, a local or point-in-time (vintage) observation store, claims about what was known on a past date, cross-provider causal inference, image authenticity assessment, arbitrary web crawling, an autonomous multi-round debate system, graph neural network training, user accounts, public commenting, or production-scale Kubernetes deployment. Future course infrastructure requirements must be reconciled with the then-current rubric rather than assumed from this document.
 
 <a id="actors"></a>
 ## 3. Actors and ownership
@@ -79,7 +79,7 @@ MS2 does not promise unrestricted economic questions, all FRED series, cross-pro
 | Reader | Submits supported text; inspects interpretations, evidence, calculations, and abstention reasons. Does not alter provider observations. |
 | Harel | Repository setup; model generation/training/evaluation and inference adapter; frontend/UI; coordinates interface integration. |
 | Pam | Environment and dependency management; Docker/Compose; service networking, mounts, runtime startup, and reproducibility runbooks. |
-| Martin | Catalog, acquisition, preprocessing, metadata/chunking, snapshots, embedding/index creation, Chroma, retrieval. |
+| Martin | Catalog, metadata acquisition, preprocessing, metadata/chunking, embedding/index creation, Chroma, retrieval, analysis-time FRED observation client. |
 | API/verifier lead | Proposed: Martin, with Harel as semantics/integration reviewer; confirm decision D01 before treating this as a settled assignment. |
 | Reviewer | Runs or reviews evidence from another member's implementation; checks the consuming component; can explain the design. |
 | TF/evaluator | Uses the documented repository and artifacts, observes the demonstration, and questions all members. |
@@ -92,7 +92,7 @@ Primary ownership is not exclusive code ownership. Every workstream has a handof
 
 ### 4.1 Logical components
 
-The initial deployment has a frontend, an API, a data/index pipeline job, and Chroma. Training is a separately invokable job, not a job that runs on every web request. Contracts are a shared package, not a deployed service. The numerical observation store initially uses normalized snapshot files; a relational database is not a prerequisite for MS2.
+The initial deployment has a frontend, an API, a metadata/index pipeline job, and Chroma. Training is a separately invokable job, not a job that runs on every web request. Contracts are a shared package, not a deployed service. There is no local numerical observation store: the API fetches observations from FRED when a claim is analyzed (D14).
 
 ### 4.2 Important distinctions
 
@@ -102,14 +102,15 @@ The initial deployment has a frontend, an API, a data/index pipeline job, and Ch
 | Grounding | Mapping language to a compatible indicator and executable semantic representation. |
 | Evidence | Retrieved observations and metadata with recorded provenance, not an agent's prose. |
 | Retrieval score | Ranking signal for metadata candidates; not a probability that the claim is true. |
-| Snapshot | An immutable, identified set of acquired source records and associated metadata. |
-| Vintage | A provider-defined historical state/revision of data. Retrieval time alone does not prove historical availability. |
+| Chroma index | The persistent Chroma collection of cleaned, embedded series metadata. It is the only stored data: re-running ingestion updates it in place by series ID, and it contains no observation values (D14). |
+| Vintage | A provider-defined historical state/revision of data. Retrieval time alone does not prove historical availability. Vintage reconstruction is out of scope (D14). |
 | Verification | Applying an approved logical/numerical operation to comparable evidence. |
 | Abstention | A deliberate non-decision because interpretation, evidence, or method is inadequate. |
 | Operational failure | A technical failure such as missing artifacts or unavailable services; not evidence that a claim is false. |
 | Evidence graph | Records linking claims, observations, calculations, and relations. It does not imply a graph neural network. |
 | Synthetic fixture | Clearly artificial data for testing interfaces. Never represented as FRED observations. |
-| Real-source snapshot | Data actually acquired from the provider and frozen for reproducibility; may be replayed without a live request. |
+| Analysis-time observation | A value fetched from FRED for a specific claim, with retrieval time and FRED's `realtime_start`/`realtime_end`. Traceable but not replayable: FRED may later revise it. |
+| Recorded run | A saved real request/response used as a demo backup. It is labeled as recorded and is not a data store. |
 | Natural claim | Claim collected from an actual, attributable source with permission/context recorded. A team-authored example is not relabeled “natural.” |
 
 ### 4.3 Trust boundaries
@@ -141,27 +142,27 @@ User text and external metadata are untrusted content. They cannot change system
 
 A schema supporting `input_type=discussion` is not evidence that discussion extraction works. Until REQ-IN-005 is implemented, that option must be hidden, disabled, or explicitly rejected with an unsupported-capability response.
 
-### 5.3 Data acquisition and versioning
+### 5.3 Data acquisition and storage
 
 | ID | Phase | Requirement and observable acceptance condition |
 |---|---|---|
 | REQ-DAT-001 | M2-C | The ingestion pipeline shall use a reviewed FRED catalog with series identifiers, definitions, provider identity, frequency, units, seasonal adjustment, and allowed verification operations. An unreviewed candidate catalog shall remain labeled as such. |
-| REQ-DAT-002 | M2-C | The pipeline shall save raw provider responses and normalized metadata/observations separately. Missing values shall remain missing; transformations shall have explicit identities and parameters. |
-| REQ-DAT-003 | M2-C | Every usable data release shall have a snapshot manifest identifying acquisition time, selected series/periods, schema/code versions, files, hashes, and record counts. Secrets shall be excluded from recorded requests. |
-| REQ-DAT-004 | M2-C | Re-running the same indexing/preprocessing operation against the same inputs shall not duplicate records. Changed source content shall create a new identified snapshot rather than silently overwrite a cited one. |
-| REQ-DAT-005 | M2-C | Every observation returned to a consumer shall retain series ID, observation period, value/null status, units, provider, snapshot ID, and acquisition time. Historical-vintage claims shall require additional vintage provenance. |
-| REQ-DAT-006 | M2-C | The pipeline shall fail clearly on missing credentials, malformed responses, incomplete acquisition, or incompatible data. Retries shall be bounded and logged; an incomplete snapshot shall not be published as ready. |
+| REQ-DAT-002 | M2-C | The pipeline shall acquire series **metadata** only, clean it in memory, and write it directly to the Chroma index. No raw downloads, normalized files, manifests, or observation values are stored (D14). |
+| REQ-DAT-003 | M2-C | The Chroma index shall be identifiable from its collection name (which names the embedding model) and the code commit that built it (pinned model revision, cleaning rules, document policy). Secrets shall never be stored or logged. |
+| REQ-DAT-004 | M2-C | Re-running ingestion shall not duplicate records: the index is updated in place by series ID. Earlier index states are not kept; reproducing one means rebuilding from the same code commit (D14). |
+| REQ-DAT-005 | M2-C | Every observation returned to a consumer shall be fetched from FRED at analysis time and retain series ID, observation period, value/null status (missing stays missing, never zero), units, provider, retrieval time, and FRED's `realtime_start`/`realtime_end`. Claims about historical vintages (what was known on a past date) are `not_verifiable` in MS2. |
+| REQ-DAT-006 | M2-C | The pipeline and the analysis-time observation client shall fail clearly on missing credentials, malformed responses, unavailable provider, or incompatible data. Retries shall be bounded and logged; a failed ingestion run shall fail visibly rather than report success, and a failed observation fetch is an operational failure, not a verdict. |
 | REQ-DAT-007 | M2-C | Data distribution decisions shall record source-use/attribution review. The existence of a FRED API endpoint shall not be treated as permission to redistribute every underlying series. |
 | REQ-DAT-008 | FUT | Additional providers shall integrate through versioned adapters and documented unit, geography, period, population, revision, and provenance mappings. Multiple hosts of the same underlying observations shall not count as independent corroboration. |
 
-FRED exposes series metadata and observation endpoints. Their current interfaces support the acquisition plan; the exact catalog and downloaded records remain team implementation work. [F1][F2] Source-use review is necessary because provider access does not remove underlying series restrictions. [F3]
+FRED exposes series metadata and observation endpoints. The pipeline uses the metadata endpoints; the API uses the observations endpoint per claim. The exact catalog remains team implementation work. [F1][F2] Series revisions (for example, the weekly re-estimation of the Chicago Fed NFCI) mean an analysis-time value can differ from an earlier one; this is accepted and disclosed rather than tracked (D14). Source-use review is necessary because provider access does not remove underlying series restrictions. [F3]
 
 ### 5.4 Retrieval and grounding
 
 | ID | Phase | Requirement and observable acceptance condition |
 |---|---|---|
-| REQ-RET-001 | M2-C | The pipeline shall create metadata documents/chunks using a documented policy. Each chunk shall retain its series and snapshot identity, definition, unit, and frequency context. |
-| REQ-RET-002 | M2-C | The system shall embed those documents and build a persistent Chroma collection with a manifest for embedding ID/revision/dimension, chunking version, snapshot, collection name, and count. |
+| REQ-RET-001 | M2-C | The pipeline shall create metadata documents/chunks using a documented policy. Each chunk shall retain its series identity, definition, unit, and frequency context. |
+| REQ-RET-002 | M2-C | The system shall embed those documents and build a persistent Chroma collection whose name identifies the embedding model. The model revision and document policy are pinned in code and `configs/chunking_policy.yaml`; no separate manifest is kept (D14). |
 | REQ-RET-003 | M2-C | A query shall retrieve top-K candidate contexts from the real built index, returning scores with their score type and provenance. Save at least one actual query→context artifact and its logs. |
 | REQ-RET-004 | M2-C | Query embeddings and stored document embeddings shall use compatible revisions and dimensions. An incompatible model/index/catalog combination shall fail readiness or analysis rather than continue silently. |
 | REQ-RET-005 | M2-T | Candidate acceptance shall consider semantic compatibility, not rank alone. Similar words shall not override incompatible units, populations, geographic coverage, or time definitions. |
@@ -176,12 +177,12 @@ Chroma is used to retrieve metadata context; it is not the authoritative store o
 
 | ID | Phase | Requirement and observable acceptance condition |
 |---|---|---|
-| REQ-VER-001 | M2-T | Accepted claims shall fetch exact observations from the selected versioned store by indicator and period; approximate text retrieval shall not invent or interpolate factual values. |
+| REQ-VER-001 | M2-T | Accepted claims shall fetch exact observations from FRED by indicator and period at analysis time; approximate text retrieval shall not invent or interpolate factual values. |
 | REQ-VER-002 | M2-T | Every `SUPPORTED` or `REFUTED` quantitative result shall include eligible evidence and a deterministic calculation whose input IDs all exist in the displayed evidence. |
 | REQ-VER-003 | M2-T | Missing values, ambiguous aggregation, unsupported transforms, incomplete required periods, incompatible units, and unsupported zero/negative-baseline operations shall cause clarification or `INSUFFICIENT_EVIDENCE`, with a reason code. |
 | REQ-VER-004 | M2-T | The verifier shall apply the approved arithmetic policies in section 7. Changing a policy shall version the verifier and regenerate affected labels/tests. |
 | REQ-VER-005 | M2-T | The result shall distinguish factual evidence insufficiency from an unavailable service or unimplemented pipeline; technical failures shall not become `REFUTED` results. |
-| REQ-VER-006 | M2-T | One analysis shall use a consistent snapshot identity under contract v0.1.0. Its displayed observations, model/catalog compatibility, and index mapping shall be checked. |
+| REQ-VER-006 | M2-T | One analysis shall use a consistent Chroma index under contract v0.1.0, and all observations in one analysis shall come from the same retrieval. Model/catalog compatibility and index mapping shall be checked. |
 | REQ-VER-007 | FUT | `CONFLICTING` evidence shall be a separate, defined state introduced in a contract update. Different periods/definitions, missing evidence, or one true and one false claim shall not automatically produce this state. |
 
 ### 5.6 API and frontend
@@ -193,8 +194,8 @@ Chroma is used to retrieve metadata context; it is not the authoritative store o
 | REQ-API-003 | M2-C | Errors shall contain an actionable code/message. Invalid shape, unavailable infrastructure, unimplemented features, and successful semantic abstention shall remain distinguishable. |
 | REQ-API-004 | M2-C | The UI and API shall exchange actual requests/responses. A new frontend shell alone, with no backend interaction, shall not constitute the submitted app skeleton. |
 | REQ-UI-001 | M2-C | Harel shall rebuild the UI within this repository, retaining the earlier prototype's intended experience rather than copying scripted answers into a purported real backend. |
-| REQ-UI-002 | M2-T | A result shall display submitted claim, interpreted metric/period/aggregation, evidence values/units, calculation, status/reason, source, and snapshot/model mode. |
-| REQ-UI-003 | M2-C | The UI shall expose empty/loading/error/unsupported states and clearly distinguish `fixture`, `snapshot`, and any later `live` mode. Fixture mode shall be visibly synthetic. |
+| REQ-UI-002 | M2-T | A result shall display submitted claim, interpreted metric/period/aggregation, evidence values/units, calculation, status/reason, source, observation retrieval time, and model mode. |
+| REQ-UI-003 | M2-C | The UI shall expose empty/loading/error/unsupported states and clearly distinguish `fixture`, `live` (real FRED observations at analysis time), and recorded runs. Fixture mode shall be visibly synthetic. |
 | REQ-UI-004 | M2-C | Unimplemented screenshots, discussion features, or agents shall not have controls that appear to perform a real analysis. |
 | REQ-UI-005 | FUT | The discussion interface shall link claim mentions, evidence, opposing cases, and synthesis; users shall be able to inspect evidence without accepting an agent's prose. |
 
@@ -217,9 +218,9 @@ Chroma is used to retrieve metadata context; it is not the authoritative store o
 |---|---|---|
 | REQ-OPS-001 | M2-C | Pam shall document the selected runtime/toolchain and generate actual dependency locks. Each Python container environment shall have a corresponding `pyproject.toml`/uv lock workflow; the frontend shall have its native manifest/lockfile. |
 | REQ-OPS-002 | M2-C | Deployable components shall have Docker build instructions and a composed start-to-finish workflow invoked by one documented root command after stated prerequisites. |
-| REQ-OPS-003 | M2-C | Startup shall distinguish service health from job completion. The API shall not serve real analysis until data/index/model dependencies required by the selected mode are ready. |
-| REQ-OPS-004 | M2-C | Data/index/model persistence, paths, ports, environment variables, and snapshot selection shall be documented and tested on another teammate's clean checkout. |
-| REQ-OPS-005 | M2-C | Logs and evidence artifacts shall record input→output, snapshot/index/model/verifier versions, and actual commands; secrets and unnecessary user text shall be excluded. |
+| REQ-OPS-003 | M2-C | Startup shall distinguish service health from job completion. The API shall not serve real analysis until index/model dependencies and FRED access (key present, provider reachable) required by the selected mode are ready. |
+| REQ-OPS-004 | M2-C | Index/model persistence, paths, ports, environment variables (including the runtime `FRED_API_KEY`) shall be documented and tested on another teammate's clean checkout. |
+| REQ-OPS-005 | M2-C | Logs and evidence artifacts shall record input→output, code commit, index/model/verifier versions, observation retrieval times, and actual commands; secrets and unnecessary user text shall be excluded. |
 | REQ-OPS-006 | M2-C | The milestone evidence package shall include setup/run instructions, instance screenshot, pipeline logs, a retrieval example, app/backend demonstration, slides, and submission commit identification. |
 | REQ-OPS-007 | M2-T | Training/evaluation shall be a repeatable documented job with run metadata. It shall not execute automatically on every app startup or HTTP request. |
 | REQ-OPS-008 | M2-C | A second team member shall demonstrate or explain each major component. Review evidence shall be recorded before submission rehearsal. |
@@ -239,28 +240,28 @@ A schema change must update Python models, generated JSON schema, example payloa
 | Object | Required interpretation |
 |---|---|
 | `AnalyzeRequest` | Text, `single_claim`/`discussion` discriminator, optional reference date; validation does not imply every discriminator is implemented. |
-| `SeriesCandidate` | Indicator metadata/context, units/frequency/adjustment, provider, snapshot, chunk ID, score and score type, embedding revision. |
+| `SeriesCandidate` | Indicator metadata/context, units/frequency/adjustment, provider, chunk ID, score and score type, embedding revision. |
 | `ClaimSpec` | Claim ID/text; metric/series/geography; periods A/B; aggregation/operator/quantity/unit; unresolved fields; parser version. |
-| `Observation` | Observation ID, series, date, decimal/null value, units, snapshot, source, provider, timezone-aware acquisition time, optional vintage date. |
+| `Observation` | Observation ID, series, date, decimal/null value, units, source, provider, timezone-aware acquisition (retrieval) time, FRED `realtime_start`/`realtime_end`. The executable model still has `snapshot_id`; its replacement is a pending contract change (D14, MS2-004). |
 | `Calculation` | Operation, expression, decimal result, unit, evidence IDs, and plain-language interpretation. |
 | `ClaimResult` | Claim specification, eligibility, verdict/null, reasons, observations, optional calculation, and explanation. |
-| `AnalysisResponse` | Schema version, analysis ID, execution mode, submitted text, snapshot ID, model version, claim results, warnings. |
-| `SnapshotManifest` | Snapshot identity and metadata sufficient to identify and check the saved source files. Owners shall inspect the executable fields before extending them. |
+| `AnalysisResponse` | Schema version, analysis ID, execution mode, submitted text, snapshot ID (meaningless under D14; to be removed in the MS2-004 contract change), model version, claim results, warnings. |
+| `SnapshotManifest` | Not used: nothing is snapshotted under D14. To be removed in the MS2-004 contract change. |
 
-Index and model manifests need their own documented schemas. Suggested locations are `data/manifests/` for reviewed data/index references and versioned artifact storage plus small tracked reference files for models.
+Index and model manifests need their own documented schemas. The data side keeps no separate manifest folder: the Chroma collection in `data/chroma/` is the only stored data (D14). Models use versioned artifact storage plus small tracked reference files.
 
 ### 6.3 Implementation interfaces
 
 The starter's logical handoffs are retained:
 
 ```text
-SeriesRetriever.retrieve(text, snapshot_id, top_k) → SeriesCandidate[]
+SeriesRetriever.retrieve(text, top_k) → SeriesCandidate[]
 ClaimGrounder.ground(text, candidates) → ClaimSpec
-ObservationStore.observations(claim, snapshot_id) → Observation[]
+ObservationClient.observations(claim) → Observation[]   # fetched from FRED at analysis time (D14)
 QuantitativeVerifier.verify(claim, evidence) → ClaimResult
 ```
 
-Martin supplies retrieval and observation lookup. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. These are in-process interfaces initially; no additional microservice is required per function.
+Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. These are in-process interfaces initially; no additional microservice is required per function.
 
 The initial synchronous endpoint may be used while inputs and latency are bounded. A queue/job API is a later architecture decision triggered by measured demand, not a prerequisite invented for MS2.
 
@@ -297,7 +298,7 @@ Suggested reason codes include `UNRESOLVED_METRIC`, `UNRESOLVED_PERIOD`, `UNRESO
 
 ### 7.1 Preconditions
 
-Before a verdict, all required semantic fields must be resolved and observations must match the accepted series, population/geography, period, units, transformation, seasonal adjustment, and snapshot. API access to a number does not establish that it is the correct number for the claim.
+Before a verdict, all required semantic fields must be resolved and observations must match the accepted series, population/geography, period, units, transformation, and seasonal adjustment, and come from a single analysis-time retrieval. API access to a number does not establish that it is the correct number for the claim.
 
 The initial catalog shall explicitly declare operations and aggregation allowed per indicator. Do not sum a stock series, average unlike periods without a policy, or treat a price-index level as an inflation rate. A missing or suppressed observation is not zero.
 
@@ -350,7 +351,7 @@ Compare it with an untrained metadata-retrieval baseline on the same catalog and
 
 | ID | Phase | Requirement and observable acceptance condition |
 |---|---|---|
-| REQ-ML-001 | M2-T | Each generated example shall retain source snapshot, logical claim, expected series, temporal/operator fields, generator/template version, and provenance family ID. |
+| REQ-ML-001 | M2-T | Each generated example shall retain the observation values it was generated from with their retrieval time (D14), logical claim, expected series, temporal/operator fields, generator/template version, and provenance family ID. |
 | REQ-ML-002 | M2-T | Every perturbed claim shall be re-executed/reviewed before labeling. Changing a date, geography, number, or operator shall not automatically label it refuted. |
 | REQ-ML-003 | M2-T | Paraphrases, mutations, and examples from the same base observation/logical family shall remain in the same dataset split. Use grouped splits and document overlap checks. |
 | REQ-ML-004 | M2-T | Synthetic, team-authored realistic, and naturally sourced examples shall have separate origin labels and separately reported metrics. |
@@ -381,7 +382,7 @@ A training curve or model score is not proof that the UI, data pipeline, or Comp
 | REQ-NFR-002 | M2-C | Security: keys shall remain server-side and absent from git, container layers, browser bundles, and exported logs; test with dummy sentinel secrets and inspect outputs. |
 | REQ-NFR-003 | M2-C | Input isolation: text/metadata shall be treated as data, not executable instructions. No arbitrary URL fetching, SQL, shell execution, or user-selected filesystem writes. |
 | REQ-NFR-004 | M2-C | Privacy: submission text shall not be retained in analytics/logs by default. Debug retention must be explicit and limited; shared examples must be sanitized and permission-reviewed. |
-| REQ-NFR-005 | M2-C | Reliability: provider/model/index failures shall produce bounded, explainable failures; no hidden fixture fallback. Published manifests shall not point to partial files. |
+| REQ-NFR-005 | M2-C | Reliability: provider/model/index failures shall produce bounded, explainable failures; no hidden fixture fallback. A failed ingestion run shall not report success. |
 | REQ-NFR-006 | M2-C | Observability: runs shall record stage durations, selected versions, outcome and reason, with identifiable but non-sensitive run IDs. |
 | REQ-NFR-007 | M2-C | Maintainability: source acquisition, grounding, observation lookup, verification, and rendering shall be separately testable behind agreed interfaces. |
 | REQ-NFR-008 | M2-C | Usability: main text input, analysis action, results, and errors shall be keyboard-usable; factual statuses shall not rely on color alone. |
@@ -401,7 +402,7 @@ Docker Compose supports health and successful-completion dependency conditions; 
 |---|---|---|---|
 | AT-01 | Identity and repo adoption | New branding/Pam paths correct; historic references identified; no broken imports introduced by a blind rename. | REQ-ID-001–004 |
 | AT-02 | Clean environment/start | Second member runs documented command with declared prerequisites; health/readiness and one-shot jobs behave correctly. | REQ-OPS-001–004, REQ-NFR-001 |
-| AT-03 | Real acquisition and replay | Real source snapshot has traceable raw/normalized files, counts/hashes, no secrets; repeat run avoids duplicates. | REQ-DAT-001–007 |
+| AT-03 | Real metadata acquisition and observation fetch | A real ingestion run fills the Chroma index from FRED metadata with no secrets stored; a repeat run updates records in place without duplicates. An analysis fetches observations from FRED with retrieval time and realtime range recorded; no observation values are stored locally. | REQ-DAT-001–007 |
 | AT-04 | Actual vector retrieval | Query retrieves context from the built Chroma collection; metadata, version, and score type are saved. | REQ-RET-001–004 |
 | AT-05 | Grounding and model loading | Model artifact loads outside notebooks; golden text/candidates produce correct spec or unresolved fields; preprocessing matches training. | REQ-GRD-001–003, REQ-ML-007 |
 | AT-06 | Supported comparison | Approved real claim uses correct observations; displayed formula satisfies predicate; every input ID resolves. | REQ-VER-001–002, REQ-UI-002 |
@@ -409,7 +410,7 @@ Docker Compose supports health and successful-completion dependency conditions; 
 | AT-08 | Semantic abstention | Missing/ambiguous/incompatible evidence produces a reasoned non-decision, not a guess. | REQ-IN-003–004, REQ-VER-003–005 |
 | AT-09 | Operational failure | Missing key/index/model, failed provider, and unimplemented capability produce distinct error/readiness behavior. | REQ-API-002–003, REQ-NFR-005 |
 | AT-10 | Unit/time arithmetic | Fixtures cover period order, monthly/annual ambiguity, missing periods, percentage points, relative change, rounding, zero/negative baseline. Disabled operations abstain. | REQ-VER-004, section 7 |
-| AT-11 | Version mismatch | Incompatible snapshot/index/model fails; synthetic evidence cannot pass as real; calculation cannot cite missing observations. | REQ-VER-006, REQ-RET-004 |
+| AT-11 | Version mismatch | Incompatible index/model fails; synthetic evidence cannot pass as real; calculation cannot cite missing observations. | REQ-VER-006, REQ-RET-004 |
 | AT-12 | UI/API demonstration | New frontend sends actual request and exposes loading/error/result/provenance; fixture indicator is unavoidable. | REQ-API-004, REQ-UI-001–004 |
 | AT-13 | Training and evaluation | Reproducible baseline run with grouped splits, origin labels, artifact, metrics/counts, and error examples. | REQ-ML-001–008, REQ-OPS-007 |
 | AT-14 | Safety and input boundaries | Blank/oversized inputs fail; opinion/causal inputs do not acquire arbitrary factual verdicts; secret sentinel absent from export. | REQ-IN-001–004, REQ-NFR-002–004 |

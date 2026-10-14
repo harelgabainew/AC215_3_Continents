@@ -31,12 +31,11 @@
 | Team roles | Harel: repo/model/frontend; Pam: environments/containers; Martin: data/RAG/Chroma |
 | GitHub remote | **Not provided or verified** in this documentation pass |
 | Current integration commit | **Not recorded** |
-| Real source snapshot | **Not recorded** |
-| Chroma index manifest | **Not recorded** |
+| Real Chroma metadata index | **Not recorded** (the only stored data; observations are fetched from FRED at analysis time — D14) |
 | Trained model artifact | **Not recorded** |
 | Real UI→evidence run | **Not recorded** |
 | Clean-clone one-command run | **Not recorded** |
-| Current blockers/decisions | D01–D09 below need team confirmation or implementation choices |
+| Current blockers/decisions | D01–D09 below and D14 need team confirmation or implementation choices |
 | Documentation state | Four draft documents prepared; team review/adoption still required |
 | MS2 submission | `milestone2` branch; full commit hash on Canvas; published due time October 20, 2026, 10:00 PM Eastern Time; verify current announcements |
 | Next checkpoint | G0: repository, owners, contracts, catalog/operation policy, and toolchain decisions |
@@ -110,12 +109,15 @@ The entries below are **proposed or open**, not already approved agreements.
 | **D03** | Which runtimes, dependency versions, and lock strategy? Preserve starter's compatible range until validated. | Pam + Harel + Martin | Clean install/build proof and actual lockfiles |
 | **D04** | What is baseline B? Proposed fixed embeddings plus a trained linear selector and explicit parsing rules. | Harel + Martin | Training/inference contract, split protocol, and artifact format recorded |
 | **D05** | Which examples are natural, team-authored, and synthetic? What remains held out? | Harel + all annotators | Origin schema, dev/test boundary, annotation instructions approved |
-| **D06** | Where are snapshots/models stored and how can teammates/evaluator access them permissibly? | Martin + Pam; Harel integration | Artifact access instructions, permissions review, hashes and restore test |
+| **D06** | Where are models stored and how can teammates/evaluator access them permissibly? (Data: only the Chroma index, rebuilt by re-running ingestion — D14.) | Martin + Pam; Harel integration | Artifact access instructions, permissions review, hashes and restore test |
 | **D07** | What does Javier expect of the hybrid trained-model contribution at MS2? | Team with Javier | Meeting note or course clarification recorded; plan adjusted if necessary |
 | **D08** | Internal naming migration: keep legacy `ef_*`/`EF_*` temporarily or rename atomically? | Harel + Pam + Martin | One tested decision; no half-renamed imports/settings |
 | **D09** | What resource/time bounds and demo hardware are reasonable after initial measurement? | Pam + Harel + Martin | Measured baseline, selected limits, and error behavior documented |
+| **D14** | Ingest only metadata, straight into Chroma (no raw/processed/manifest files); fetch observations from FRED at analysis time; no point-in-time store. Proposed by Martin. | Martin + Harel + Pam | Team confirmation; contract change for `snapshot_id`/`snapshot` mode (MS2-004) |
 
 **2026-10-04 update:** Harel recorded decisions D01 (Martin leads API + verifier), D08 (`antagonist_*` package names; env-var prefix still open), D10 (MS2 pipeline order), D11 (React + TypeScript + Vite), D12 (FRED-only MS2, restating A06), and D13 (rule-based reranking in MS2) in [`docs/decisions/`](decisions/README.md). Except D12, each awaits confirmation from the other listed participants before it counts as closed.
+
+**2026-10-14 update:** Martin recorded [D14](decisions/D14-metadata-only-ingestion.md): the pipeline ingests only FRED metadata, straight into Chroma (no snapshots, manifests, or raw files); observations are fetched from FRED at analysis time and are not stored; point-in-time (vintage) tracking is out of scope. MS2-010/011 and related requirements were updated. Awaits Harel and Pam's confirmation; the contract change (`snapshot_id`, `snapshot` mode) goes through MS2-004.
 
 Decision record template:
 
@@ -153,17 +155,17 @@ Follow-up owner and review date:
 | MS2-005 | C | Validate runtime/dependency choices; generate real Python locks; coordinate frontend lockfile | Pam / Harel | D03 | PLANNED | Clean installs; manifests/locks committed; versions documented |
 | MS2-006 | C | Build initial API, pipeline, frontend, and training-job container definitions | Pam / component owners | MS2-004–005 | PLANNED | Image builds and component start commands recorded; no secrets in layers |
 | MS2-007 | C | Wire initial Compose networking and root startup command | Pam / Martin | MS2-006 | PLANNED | API/frontend shell and Chroma reachable; incomplete real mode still reports not ready |
-| MS2-008 | C | Validate persistence, pipeline completion, readiness and artifact selection | Pam / Martin + Harel | MS2-007, D06 | PLANNED | Restart/restore tests; selected snapshot/index/model compatibility checked |
+| MS2-008 | C | Validate persistence, pipeline completion, readiness and artifact selection | Pam / Martin + Harel | MS2-007, D06 | PLANNED | Restart/restore tests; index/model compatibility and runtime FRED access checked |
 
 ### 4.3 Data and retrieval
 
 | ID | Phase | Task | Lead / reviewer | Dependencies | Status | Completion evidence |
 |---|---|---|---|---|---|---|
 | MS2-009 | C | Review FRED catalog, definitions, approved periods/operations, provider-use notes | Martin / Harel | D02 | PLANNED | Candidate file replaced/supplemented by a reviewed version, not claimed downloaded by default |
-| MS2-010 | C | Implement real acquisition with validation, raw files, snapshot manifest and bounded errors | Martin / Pam | MS2-009, D06 | PLANNED | Actual provider run logs; complete file hashes/counts; missing-key failure test |
-| MS2-011 | C | Normalize metadata/observations and implement exact versioned observation lookup | Martin / Harel | MS2-004, MS2-010 | PLANNED | Null/unit/date tests; reproducible lookup from the selected snapshot |
-| MS2-012 | C | Build metadata document/chunk policy, embeddings, Chroma collection and index manifest | Martin / Pam | MS2-011 | PLANNED | Actual index build; inherited context; pinned embedding revision/dimension |
-| MS2-013 | C | Implement retrieval adapter and save a genuine query→context example | Martin / Harel | MS2-012 | PLANNED | Candidate IDs/context/scores/snapshot saved; no fixture substitution |
+| MS2-010 | C | Implement real **metadata** acquisition: fetch, clean in memory, write to Chroma; no raw files, manifests, or observation download (D14) | Martin / Pam | MS2-009, D14 | PLANNED | Actual provider run logs; record count in Chroma; missing-key failure test |
+| MS2-011 | C | Normalize metadata and implement the analysis-time FRED observation client (exact series/date request) | Martin / Harel | MS2-004, MS2-010, D14 | PLANNED | Null/unit/date tests against recorded FRED responses; retrieval time and realtime range returned; failures raise operational errors |
+| MS2-012 | C | Build metadata document policy, embeddings, and the Chroma collection (named after the embedding model) | Martin / Pam | MS2-011 | PLANNED | Actual index build; inherited context; pinned embedding revision/dimension |
+| MS2-013 | C | Implement retrieval adapter and save a genuine query→context example | Martin / Harel | MS2-012 | PLANNED | Candidate IDs/context/scores saved; no fixture substitution |
 
 ### 4.4 Model and evaluation
 
@@ -180,7 +182,7 @@ Follow-up owner and review date:
 | ID | Phase | Task | Lead / reviewer | Dependencies | Status | Completion evidence |
 |---|---|---|---|---|---|---|
 | MS2-019 | T | Implement approved numerical policy and deterministic verifier | Martin proposed / Harel | D01, MS2-004, MS2-011 | PLANNED | Support/refute/abstention tests; no invalid denominator/unit/period shortcuts |
-| MS2-020 | T | Integrate retrieval, grounder, observation store and verifier into real API mode | Martin proposed / Harel + Pam | D01, MS2-013, MS2-019; MS2-018 for trained mode | PLANNED | Real response plus failure modes; rule-vs-trained implementation identified |
+| MS2-020 | T | Integrate retrieval, grounder, FRED observation client and verifier into real API mode | Martin proposed / Harel + Pam | D01, MS2-013, MS2-019; MS2-018 for trained mode | PLANNED | Real response plus failure modes; rule-vs-trained implementation identified |
 | MS2-021 | C | Rebuild frontend shell and typed API boundary with explicit fixture behavior | Harel / Pam | MS2-004 | PLANNED | Local UI/API request; branding and status states correct |
 | MS2-022 | T | Render actual interpretations, evidence, calculations, abstention and provenance | Harel / Martin | MS2-020–021 | PLANNED | Real input/output demonstration; disabled future controls; evidence not reconstructed from prose |
 | MS2-023 | T | Connect full real-data vertical slice to selected one-command deployment | Harel coordinates / Pam + Martin | MS2-008, MS2-020, MS2-022 | PLANNED | First real end-to-end run recorded with compatible versions |
@@ -195,7 +197,7 @@ A rule-based first integration is allowed to unblock MS2-020, but its trained-mo
 | MS2-025 | C | Check input boundaries, secret redaction, permissions, fixture isolation and deployment exposure | Pam / Harel + Martin | D06, MS2-023 | PLANNED | Sanitized security/privacy/source-use checklist and failure evidence |
 | MS2-026 | C/T | Assemble run instructions, screenshots, logs, manifests, retrieval/model/result evidence | Harel coordinates / all | MS2-017, MS2-023–025 | PLANNED | Small permitted evidence package; no stale version references |
 | MS2-027 | C | Run cross-component understanding walkthrough | All / each other | MS2-023 | PLANNED | Each member runs/explains another workstream; gaps recorded |
-| MS2-028 | C | Prepare and rehearse 15-minute slides/demo and backup real snapshot replay | Harel coordinates / all | MS2-026–027 | PLANNED | Rehearsal record; honest implemented/deferred distinction |
+| MS2-028 | C | Prepare and rehearse 15-minute slides/demo and a backup recorded real run | Harel coordinates / all | MS2-026–027 | PLANNED | Rehearsal record; honest implemented/deferred distinction |
 | MS2-029 | C | Clean-clone rehearsal, final checks, and submission-branch freeze | Pam / Harel + Martin | MS2-024–028 | PLANNED | Second-machine proof; `milestone2` points at intended evaluated commit |
 | MS2-030 | C | Submit full hash on Canvas and record receipt/reference | Harel / team verifies | MS2-029 | PLANNED | Actual submitted hash and submission confirmation; no self-referential hash editing |
 | MS2-031 | S | Optional bounded short-discussion extraction and claim list | Harel + Martin / Pam | Core G3 passed; explicit scope approval | DEFERRED | Original spans, supported limit, per-claim handling; no claim of complete extraction |
@@ -208,7 +210,7 @@ The `C/T` rows aggregate both course-aligned evidence and the team's additional 
 | Gate | Proposed window | Exit condition | Evidence link | State |
 |---|---|---|---|---|
 | **G0 — Agreement** | Oct 4–5 | Repo identity/owners/contracts/catalog-operation/toolchain decisions recorded | Not yet available | NOT PASSED |
-| **G1 — Real data** | Oct 6–8 | One reviewed real snapshot with normalized records, manifest, and error tests | Not yet available | NOT PASSED |
+| **G1 — Real data** | Oct 6–8 | Real metadata ingested into Chroma, with error tests; observation client fetches real values | Not yet available | NOT PASSED |
 | **G2 — Real retrieval** | Oct 9–11 | Query retrieves source-linked context through a built Chroma index | Not yet available | NOT PASSED |
 | **G3 — Real application slice** | Oct 12–14 | New UI/API shows correct evidence/calculation or justified abstention; baseline artifact demonstrable | Not yet available | NOT PASSED |
 | **G4 — Reproducibility** | Oct 15–17 | Selected versions run from a teammate's clean checkout using the root command | Not yet available | NOT PASSED |
@@ -227,9 +229,8 @@ A date passing does not mark a gate passed. If a gate slips, record the blocker,
 | Code | Not recorded | Remote not provided | Not recorded | UNVERIFIED |
 | Contract schema | Starter v0.1.0; adoption/revision pending | Supplied archive `packages/contracts/` | Structure inspected during documentation preparation | SCAFFOLD ONLY |
 | Reviewed catalog | Not recorded | Planned `configs/` | Not recorded | NOT BUILT |
-| Real source snapshot | Not recorded | Planned artifact storage + `data/manifests/` reference | Not recorded | NOT BUILT |
-| Chroma index | Not recorded | Planned index manifest and persistence | Not recorded | NOT BUILT |
-| Embedding revision | Not selected/recorded | Configuration decision pending | Not recorded | OPEN |
+| Chroma index | Not recorded | `data/chroma/` (the only stored data) | Not recorded | NOT BUILT |
+| Embedding revision | EmbeddingGemma 2 @ `914f7f8` | Pinned in `data/metadata_ingestion/chroma_store.py` | Martin, 2026-10-14 | SELECTED |
 | Grounding artifact | Not trained/recorded | Planned artifact storage | Not recorded | NOT BUILT |
 | Verifier policy | Proposed point-comparison first | D02, SRS section 7 | Team approval pending | PROPOSED |
 | Runtime image set | Not built/recorded | Pam's packaging work | Not recorded | NOT BUILT |
@@ -245,7 +246,8 @@ Goal:
 Producer and consumer:
 Code commit / PR:
 Contract version:
-Snapshot and catalog:
+Catalog and index code commit:
+Observation retrieval time(s):
 Index/embedding revision:
 Model or explicit rule-baseline revision:
 Verifier policy revision:
@@ -264,7 +266,7 @@ Next action:
 
 ### 6.3 Handoff checklist
 
-- [ ] Martin → Harel: reviewed catalog/schema and actual sample observations.
+- [ ] Martin → Harel: reviewed catalog/schema and an observation client returning actual sample observations.
 - [ ] Harel → Martin: loadable model/grounding interface and versioned label/preprocessing bundle.
 - [ ] Martin → Harel: actual response contract with provenance and operational/semantic failures.
 - [ ] All component owners → Pam: dependencies, start commands, mounts, ports, and readiness requirements.
@@ -285,13 +287,13 @@ These boxes start unchecked because adoption/integration evidence has not been r
 | EXP-003 | Synthetic training generalizes to separately sourced natural claims | Harel + annotators | Not created | **Unmeasured** | PLANNED |
 | EXP-004 | Explicit ambiguity/operation gates avoid invalid numerical verdicts | Harel + Martin | Test fixtures and real examples to be created | **Unmeasured** | PLANNED |
 
-Experiment record fields: hypothesis; implementation/commit; catalog/snapshot; data origins and split hashes; hyperparameters/seed; hardware/runtime; training command; metric definitions; measured results with counts; representative errors; artifact reference; interpretation; next action. An expectation belongs under hypothesis, not result.
+Experiment record fields: hypothesis; implementation/commit; catalog; data origins and split hashes; hyperparameters/seed; hardware/runtime; training command; metric definitions; measured results with counts; representative errors; artifact reference; interpretation; next action. An expectation belongs under hypothesis, not result.
 
 ### 7.2 Dataset origins and split tracking
 
 | Dataset | Origin definition | Actual count | Split/family policy | State |
 |---|---|---|---|---|
-| Synthetic training claims | Generated from approved logical forms and real snapshots | **Not recorded** | Group paraphrases/mutations/base observation family | PLANNED |
+| Synthetic training claims | Generated from approved logical forms and real FRED observations (values + retrieval time stored per example; re-check before reporting — D14) | **Not recorded** | Group paraphrases/mutations/base observation family | PLANNED |
 | Synthetic validation/test | Held-out grouped examples, not copies of training variants | **Not recorded** | Hashes and overlap audit required | PLANNED |
 | Team-authored challenge set | Human-written by the team to resemble ordinary language | **Not recorded** | Label honestly; use as declared development/challenge data | PLANNED |
 | Natural development set | Attributable source claims used for iteration | **Not recorded** | Separate from final test; context/permission documented | PLANNED |
@@ -322,12 +324,13 @@ These are anticipated risks, **not assertions that a failure has occurred**.
 | R04 | Synthetic paraphrase/template leakage inflates results | Harel | Family-grouped splits, origin labels, overlap audit | WATCH |
 | R05 | Natural evaluation lacks enough usable examples | All annotators | Start collection early; report actual counts; preserve source context | WATCH |
 | R06 | Wrong unit, period, transformation, or indicator | Martin + Harel | Catalog rules, visible interpretation, abstention, targeted tests | WATCH |
-| R07 | Provider, index, or model unavailable during demo | Pam + Martin | Versioned permitted replay, explicit failure, no hidden synthetic fallback | WATCH |
+| R07 | Provider, index, or model unavailable during demo | Pam + Martin | Recorded real run as labeled backup, explicit failure, no hidden synthetic fallback | WATCH |
 | R08 | Source/data redistribution or credential constraints unresolved | Martin + Pam | Close D06 and provider-use review before sharing artifacts | OPEN DECISION |
 | R09 | Old prototype/scaffold gets mistaken for live functionality | Harel | Mode labels; real run records; disabled future features | WATCH |
 | R10 | Team cannot explain another component | All | Cross-review and walkthrough before rehearsal | WATCH |
-| R11 | Snapshot/model/index silently diverge | Martin + Harel + Pam | Compatibility manifest and readiness tests | WATCH |
+| R11 | Model/index silently diverge | Martin + Harel + Pam | Collection name tied to the embedding model; readiness tests | WATCH |
 | R12 | Anti-confirmation-bias benefit overstated | All | Separate intended design, technical proxy metrics, and human outcomes | WATCH |
+| R13 | FRED revisions change a verdict between runs, or FRED is unreachable/rate-limited at analysis time (D14) | Martin | Show retrieval time and realtime range; treat fetch failures as operational errors; re-check value-dependent labels before reporting | WATCH |
 
 Blocker record template:
 
@@ -385,7 +388,7 @@ Avoid updates such as “worked on model” without an artifact or next handoff.
 |---|---|---|---|---|
 | Harel | Training, split discipline, inference, and frontend contracts | Martin or Pam | Not recorded | PENDING |
 | Pam | Environments, images, Compose, persistence, readiness | Harel or Martin | Not recorded | PENDING |
-| Martin | Source semantics, snapshots, chunking, embeddings, retrieval | Harel or Pam | Not recorded | PENDING |
+| Martin | Source semantics, chunking, embeddings, retrieval, FRED observation client | Harel or Pam | Not recorded | PENDING |
 | Rotating | End-to-end path outside each person's primary area | All | Not recorded | PENDING |
 
 <a id="future"></a>

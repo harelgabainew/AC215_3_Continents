@@ -1,18 +1,14 @@
-# data — versioned data products
+# data — FRED metadata index
 
-> **TODO — Milestone 2** · Owner: Martin · Runtime/storage: Pam · Guide §6.2–6.4 · D06
+> **TODO — Milestone 2** · Owner: Martin · Runtime/storage: Pam · D06, D14
 
-Small manifests and the exploratory code/notebook below are tracked here. Bulk content is git-ignored and gets restored from approved storage (D06).
+FRED **metadata** is fetched, cleaned in memory, embedded, and written straight into Chroma. Nothing else is saved: there are no raw downloads, normalized files, or manifest folders. Observations are fetched from FRED at analysis time and never stored ([D14](../docs/decisions/D14-metadata-only-ingestion.md)).
 
 | Subdirectory | Tracked? | Contents |
 |---|---|---|
-| `manifests/` | yes | Snapshot and index manifests (references, hashes, counts) |
-| `raw/` | no | Raw provider responses |
-| `processed/` | no | Normalized metadata/observations |
-| `chroma/` | no | Local Chroma persistence |
-| `metadata_ingestion/` | yes, source only | FRED popularity discovery, metadata retrieval, and an unexecuted exploration notebook |
+| `metadata_ingestion/` | yes, source only | FRED metadata download, note cleaning, Chroma store, search API, and an exploration notebook |
+| `chroma/` | no | Local Chroma database: the only persisted data |
 
-Start with [metadata_ingestion](metadata_ingestion/README.md) to explore the 50 most
-popular FRED series. Keep credentials and executed provider outputs out of git.
+To rebuild the index, run the [notebook](metadata_ingestion/README.md) again: it downloads the metadata and upserts it by series ID. Keep credentials and notebook outputs out of git.
 
-The location of the labeled claim dataset (the third data product) depends on D05/D06; record it here once decided. Do not commit provider data before the source-use review (REQ-DAT-007).
+The location of the labeled claim dataset depends on D05/D06; record it here once decided. Do not commit provider data before the source-use review (REQ-DAT-007).
