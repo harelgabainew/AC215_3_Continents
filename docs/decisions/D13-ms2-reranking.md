@@ -7,7 +7,7 @@
 | Status | Accepted by Harel on 2026-10-04 · **team confirmation pending**. |
 | Participants | Harel (decided); Martin to confirm |
 
-**Question:** What does `antagonist_pipeline/retrieval/reranker.py` do in MS2?
+**Question:** What reranking does retrieval do in MS2? (Now in `services/rag_api`; originally planned as `antagonist_pipeline/retrieval/reranker.py`.)
 
 **Selected option:**
 

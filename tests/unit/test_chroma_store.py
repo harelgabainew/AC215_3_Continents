@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import torch
 
-from data.metadata_ingestion.chroma_store import (
+from services.rag_api.chroma_store import (
     MODEL,
     NOTES_MAX_WORDS,
     REVISION,
@@ -13,7 +13,7 @@ from data.metadata_ingestion.chroma_store import (
     build_document,
 )
 
-MODULE = "data.metadata_ingestion.chroma_store"
+MODULE = "services.rag_api.chroma_store"
 
 
 class ChromaStoreTests(unittest.TestCase):

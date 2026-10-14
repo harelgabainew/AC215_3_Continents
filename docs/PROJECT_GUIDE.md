@@ -168,11 +168,11 @@ This is a logical explanation, not a requirement to deploy one service per box. 
 
 ```mermaid
 flowchart LR
-    FRED[FRED metadata endpoints] --> JOB[Pipeline job: acquire and normalize metadata]
-    JOB --> INDEX[Clean and embed metadata]
-    INDEX --> CHROMA[Chroma collection]
+    FRED[FRED metadata endpoints] --> JOB[Ingestion notebook: acquire, clean, embed]
+    JOB --> CHROMA[Chroma collection]
     WEB[New web frontend] --> API[FastAPI]
-    API --> CHROMA
+    API --> RAG[RAG API: POST /search]
+    RAG --> CHROMA
     CHROMA --> CAND[Candidate metadata]
     CAND --> MODEL[Grounding inference adapter]
     MODEL --> SPEC[Accepted ClaimSpec or unresolved fields]
@@ -200,13 +200,13 @@ Reviewed catalog + observations fetched from FRED (values and retrieval time sto
 |---|---|---|---|
 | `apps/web` | Input, status, interpretations, evidence/result display | Long-running development/static frontend | Harel |
 | `services/api` | Validation, orchestration, inference adapter invocation, analysis-time FRED observation requests, verifier, response | Long-running HTTP service | Martin proposed; Harel integration review |
-| `services/pipeline` | Metadata acquisition, cleaning, embeddings, Chroma population; FRED observation client imported by the API | One-shot/repeatable job | Martin |
-| Chroma | Persistent metadata-vector retrieval | Long-running service | Martin implementation; Pam runtime packaging |
+| `services/rag_api` | Metadata acquisition, cleaning, and embedding into Chroma (notebook, run beforehand); `POST /search` over Chroma | Long-running HTTP service | Martin |
+| Chroma | Persistent metadata-vector retrieval, embedded in the RAG API (files in `data/chroma`) | Library, not a separate server | Martin implementation; Pam runtime packaging |
 | `ml` | Synthetic generation, baseline training/evaluation, artifact export, inference loader | Explicit training job; inference imported into API | Harel |
 | `packages/contracts` | Agreed types and callable interfaces | Shared dependency, not a server | Harel coordinates; all producers/consumers review |
 | `infra` / Compose | Images, environments, networking, storage, startup/readiness | Deployment configuration | Pam |
 
-The API can import retrieval/observation adapters from the pipeline package. They must not require training dependencies or trigger ingestion as an import side effect. Training dependencies stay out of the API image unless needed for inference.
+The API calls the RAG API over HTTP for retrieval and owns the FRED observation client. Neither may require training dependencies or trigger ingestion as a side effect. Training dependencies stay out of the API image unless needed for inference.
 
 ### 4.4 A compatibility envelope
 
@@ -427,8 +427,7 @@ the-antagonist/
 │   │   ├── pyproject.toml
 │   │   ├── uv.lock                 # Resolve and commit
 │   │   └── Dockerfile
-│   └── pipeline/
-│       ├── src/                    # Acquisition, normalize, chunk, index, retrieval
+│   └── rag_api/                    # FRED metadata → Chroma (notebook), POST /search
 │       ├── pyproject.toml
 │       ├── uv.lock
 │       └── Dockerfile
@@ -447,7 +446,6 @@ the-antagonist/
 │
 ├── configs/                        # Reviewed catalog, parser/verifier/model policies
 ├── data/
-│   ├── metadata_ingestion/         # FRED metadata → cleaning → Chroma, search API
 │   └── chroma/                     # Ignored local persistence; the only stored data
 ├── artifacts/                      # Model/evaluation run outputs, not code
 ├── infra/
@@ -495,7 +493,7 @@ This is organization by function. The three experiment folders provide personal 
 |---|---|---|
 | `apps/web` | Components, API client, UI tests, display logic | Source API secrets, model training, copied fixture “facts” |
 | `services/api` | Request/response orchestration and serving logic | Training notebooks, uncontrolled downloads at import time |
-| `services/pipeline` | Reusable data/retrieval clients and CLI jobs | Private experiment-specific logic needed by production |
+| `services/rag_api` | FRED metadata ingestion, cleaning, retrieval, and its search API | Private experiment-specific logic needed by production |
 | `ml` | Reproducible training/evaluation and inference code | Bulk weights committed to Git |
 | `packages/contracts` | Shared boundary definitions | Frontend components or provider credentials |
 | `configs` | Reviewed non-secret settings and allowed operations | Untracked hard-coded machine paths |
@@ -661,16 +659,14 @@ The course screenshot's Python-container manifest wording should be applied sens
 
 ### 11.2 Proposed one-command execution
 
-`make run` is the target root interface, not a completed capability. After documented prerequisite installation, credentials/artifact access, and mode selection, it should build/start the chosen deployment. Metadata ingestion and real analysis both require network access and `FRED_API_KEY`: the pipeline for metadata, the API for observations at analysis time (D14). An existing Chroma index and pinned model inputs can be reused without re-ingesting metadata.
+`make run` is the target root interface, not a completed capability. After documented prerequisite installation, credentials/artifact access, and mode selection, it should build/start the chosen deployment. Metadata ingestion and real analysis both require network access and `FRED_API_KEY`: the ingestion notebook for metadata, the API for observations at analysis time (D14). An existing Chroma index and pinned model inputs can be reused without re-ingesting metadata.
 
 A recommended startup dependency is:
 
 ```text
-Chroma healthy
+Chroma index filled beforehand by the ingestion notebook
       ↓
-Pipeline builds or verifies the Chroma index from FRED metadata
-      ↓
-Pipeline job exits successfully and publishes artifact readiness
+RAG API healthy (model loaded, index readable)
       ↓
 API verifies compatible catalog/index/model/verifier configuration and FRED access (key present, provider reachable)
       ↓

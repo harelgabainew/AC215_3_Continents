@@ -6,9 +6,8 @@ FRED **metadata** is fetched, cleaned in memory, embedded, and written straight 
 
 | Subdirectory | Tracked? | Contents |
 |---|---|---|
-| `metadata_ingestion/` | yes, source only | FRED metadata download, note cleaning, Chroma store, search API, and an exploration notebook |
 | `chroma/` | no | Local Chroma database: the only persisted data |
 
-To rebuild the index, run the [notebook](metadata_ingestion/README.md) again: it downloads the metadata and upserts it by series ID. Keep credentials and notebook outputs out of git.
+The code that fills and searches it lives in [services/rag_api](../services/rag_api/README.md). To rebuild the index, run its notebook again: it downloads the metadata and upserts it by series ID. Keep credentials and notebook outputs out of git.
 
 The location of the labeled claim dataset depends on D05/D06; record it here once decided. Do not commit provider data before the source-use review (REQ-DAT-007).

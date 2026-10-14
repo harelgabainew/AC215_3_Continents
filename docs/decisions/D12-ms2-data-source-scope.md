@@ -11,7 +11,7 @@
 
 **Selected option:**
 
-**FRED only.** Census, USAspending, BLS, and BEA remain comment-only `TODO — Future milestone` placeholders in `antagonist_pipeline/providers/` (FUT-004). BLS/BEA come only from the archived 2026-09-24 TDD; the current docs name Census and USAspending.
+**FRED only.** Census, USAspending, BLS, and BEA remain future work (FUT-004); their placeholders were removed with `services/pipeline` on 2026-10-14. BLS/BEA come only from the archived 2026-09-24 TDD; the current docs name Census and USAspending.
 
 **Alternatives considered:** Adding a second provider in MS2.
 

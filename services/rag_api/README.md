@@ -1,4 +1,7 @@
-# FRED metadata and search
+# RAG API — FRED metadata search
+
+Retrieves candidate FRED series for a claim. The notebook downloads FRED metadata
+and fills the Chroma database in `data\chroma`; the API searches it.
 
 Open [explore_fred_metadata.ipynb](explore_fred_metadata.ipynb), select the
 `the-antagonist` kernel, and run it with this folder as the working directory.
@@ -29,7 +32,7 @@ Clear notebook outputs before committing.
 From the repository root, with the `the-antagonist` environment activated:
 
 ```powershell
-python -m uvicorn data.metadata_ingestion.api:app --port 8001
+python -m uvicorn services.rag_api.api:app --port 8001
 ```
 
 Open http://127.0.0.1:8001/docs to try `POST /search` with
@@ -51,8 +54,8 @@ Populate `data\chroma` with the notebook first, and stop any local API that has
 the database open. From this folder:
 
 ```powershell
-docker build -t antagonist-search .
-docker run -p 8001:8001 -v "${PWD}\..\chroma:/app/data/chroma" -v hf-cache:/root/.cache/huggingface antagonist-search
+docker build -t rag_api .
+docker run -p 8001:8001 -v "${PWD}\..\..\data\chroma:/app/data/chroma" -v hf-cache:/root/.cache/huggingface rag_api
 ```
 
 The first start downloads the model (~1 GB) into the `hf-cache` volume; later

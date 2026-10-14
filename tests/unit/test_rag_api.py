@@ -3,9 +3,9 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from data.metadata_ingestion.api import app
+from services.rag_api.api import app
 
-MODULE = "data.metadata_ingestion.api"
+MODULE = "services.rag_api.api"
 
 
 class MetadataApiTests(unittest.TestCase):

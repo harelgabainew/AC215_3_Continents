@@ -1,6 +1,6 @@
 # Owner: Martin · Tracker: MS2-012 · REQ-RET-001
-# Metadata document policy. Implemented in data/metadata_ingestion/chroma_store.py (build_document)
-# and data/metadata_ingestion/cleaning.py (clean_notes).
+# Metadata document policy. Implemented in services/rag_api/chroma_store.py (build_document)
+# and services/rag_api/cleaning.py (clean_notes).
 
 version: 1
 chunking: none            # one document per FRED series

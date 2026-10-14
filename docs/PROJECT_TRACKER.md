@@ -230,7 +230,7 @@ A date passing does not mark a gate passed. If a gate slips, record the blocker,
 | Contract schema | Starter v0.1.0; adoption/revision pending | Supplied archive `packages/contracts/` | Structure inspected during documentation preparation | SCAFFOLD ONLY |
 | Reviewed catalog | Not recorded | Planned `configs/` | Not recorded | NOT BUILT |
 | Chroma index | Not recorded | `data/chroma/` (the only stored data) | Not recorded | NOT BUILT |
-| Embedding revision | EmbeddingGemma 2 @ `914f7f8` | Pinned in `data/metadata_ingestion/chroma_store.py` | Martin, 2026-10-14 | SELECTED |
+| Embedding revision | EmbeddingGemma 2 @ `914f7f8` | Pinned in `services/rag_api/chroma_store.py` | Martin, 2026-10-14 | SELECTED |
 | Grounding artifact | Not trained/recorded | Planned artifact storage | Not recorded | NOT BUILT |
 | Verifier policy | Proposed point-comparison first | D02, SRS section 7 | Team approval pending | PROPOSED |
 | Runtime image set | Not built/recorded | Pam's packaging work | Not recorded | NOT BUILT |

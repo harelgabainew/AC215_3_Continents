@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, Field, StringConstraints
 
-from data.metadata_ingestion.chroma_store import FredVectorStore
+from services.rag_api.chroma_store import FredVectorStore
 
 
 @asynccontextmanager
@@ -13,7 +13,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="FRED series search", lifespan=lifespan)
+app = FastAPI(title="RAG API", lifespan=lifespan)
 
 
 class SearchRequest(BaseModel):

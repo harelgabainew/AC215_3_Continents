@@ -4,7 +4,7 @@ import chromadb
 import torch
 from sentence_transformers import SentenceTransformer
 
-from data.metadata_ingestion.cleaning import clean_notes
+from services.rag_api.cleaning import clean_notes
 
 MODEL = "google/embeddinggemma-2"
 REVISION = "914f7f89142e33e77833254d9c9b90c3cef7303b"
@@ -22,7 +22,8 @@ def build_document(item: dict[str, object]) -> str:
 
 
 class FredVectorStore:
-    def __init__(self, path: str | Path = Path(__file__).parent.parent / "chroma") -> None:
+    # Default: <repository root>/data/chroma (also /app/data/chroma in the container).
+    def __init__(self, path: str | Path = Path(__file__).parents[2] / "data" / "chroma") -> None:
         # Without these two settings the model also loads its unused vision and audio
         # weights (744M instead of 271M parameters) and runs in bfloat16.
         self.model = SentenceTransformer(

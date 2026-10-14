@@ -1,6 +1,6 @@
 # TODO — Milestone 2
 # Purpose: ObservationClient: fetch exact observations from FRED at analysis time (D14). No local store.
-# Owner: Martin; Harel reviews
+# Owner: Martin; Harel reviews · Called by the API once per claim.
 #
 # Tasks:
 # - ObservationClient.observations(claim) -> Observation[] (SRS §6.3).

@@ -64,7 +64,7 @@ the-antagonist/
 ├── CONTRIBUTING.md                 # Collaboration rules; adopt/update from starter
 ├── apps/web/                       # New frontend; Harel
 ├── services/api/                   # HTTP API, orchestration, verifier
-├── services/pipeline/              # Ingest, normalize, chunk, index, retrieve; Martin
+├── services/rag_api/               # RAG API: FRED metadata → Chroma, POST /search; Martin
 ├── ml/                             # Generation, training, evaluation, inference; Harel
 ├── packages/contracts/             # Shared types, schemas, interfaces, examples
 ├── configs/                        # Reviewed catalog and non-secret configuration

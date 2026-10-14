@@ -15,10 +15,10 @@
 # - troubleshooting/runbooks
 #
 # Tasks:
-# - chroma: upstream Chroma server, pinned image, persistent volume (data/chroma), healthcheck.
-# - pipeline: one-shot job; builds or verifies the Chroma index from FRED metadata; must exit successfully.
+# - rag_api: services/rag_api image (POST /search). Mounts data/chroma, filled beforehand by the
+#   notebook, and an hf-cache volume for the model weights. Chroma runs embedded; no separate server.
 #   Chroma is the only stored data: no observation, raw, or manifest files (D14).
-# - api: starts after chroma is healthy and the pipeline completed successfully; readiness checks compatibility.
+# - api: starts after rag_api is healthy and calls it for retrieval; readiness checks compatibility.
 #   Needs FRED_API_KEY and outbound network at runtime: observations are fetched from FRED per claim (D14).
 # - web: new frontend, talking to api over a tested network path.
 # - ml: training job run explicitly (e.g. a profile), never on normal startup (REQ-OPS-007).

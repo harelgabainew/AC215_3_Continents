@@ -92,7 +92,7 @@ Primary ownership is not exclusive code ownership. Every workstream has a handof
 
 ### 4.1 Logical components
 
-The initial deployment has a frontend, an API, a metadata/index pipeline job, and Chroma. Training is a separately invokable job, not a job that runs on every web request. Contracts are a shared package, not a deployed service. There is no local numerical observation store: the API fetches observations from FRED when a claim is analyzed (D14).
+The initial deployment has a frontend, an API, and the RAG API, which embeds Chroma. The Chroma index is filled beforehand by the RAG API's ingestion notebook. Training is a separately invokable job, not a job that runs on every web request. Contracts are a shared package, not a deployed service. There is no local numerical observation store: the API fetches observations from FRED when a claim is analyzed (D14).
 
 ### 4.2 Important distinctions
 
@@ -171,7 +171,7 @@ FRED exposes series metadata and observation endpoints. The pipeline uses the me
 | REQ-GRD-003 | M2-T | The API shall call the inference interface rather than a training notebook. Rule-based fallback, trained-model use, and fixture behavior shall be distinguishable in run metadata/UI disclosures. |
 | REQ-GRD-004 | FUT | Multi-task parsing/retrieval and claim–evidence aggregation shall be introduced through documented experiments and versioned contracts, not by changing the meaning of existing confidence or label fields silently. |
 
-Chroma is used to retrieve metadata context; it is not the authoritative store of numerical truth. The chosen deployment uses its client/server pattern. [T1]
+Chroma is used to retrieve metadata context; it is not the authoritative store of numerical truth. It runs embedded in the RAG API (persistent local files), not as a separate server. [T1]
 
 ### 5.5 Numerical verification and abstention
 
@@ -261,7 +261,7 @@ ObservationClient.observations(claim) → Observation[]   # fetched from FRED at
 QuantitativeVerifier.verify(claim, evidence) → ClaimResult
 ```
 
-Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. These are in-process interfaces initially; no additional microservice is required per function.
+Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. Retrieval is served by the RAG API (`services/rag_api`, `POST /search`), which the API calls over HTTP; the other interfaces are in-process.
 
 The initial synchronous endpoint may be used while inputs and latency are bounded. A queue/job API is a later architecture decision triggered by measured demand, not a prerequisite invented for MS2.
 

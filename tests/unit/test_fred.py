@@ -5,10 +5,10 @@ import unittest
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
 
-from data.metadata_ingestion.fred import get_popular_series, get_series_metadata
+from services.rag_api.fred import get_popular_series, get_series_metadata
 
 API_KEY = "a" * 32
-MODULE = "data.metadata_ingestion.fred"
+MODULE = "services.rag_api.fred"
 
 
 def mock_response(payload: object) -> MagicMock:

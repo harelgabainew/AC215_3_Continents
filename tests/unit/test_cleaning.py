@@ -1,6 +1,6 @@
 import unittest
 
-from data.metadata_ingestion.cleaning import clean_notes
+from services.rag_api.cleaning import clean_notes
 
 
 class CleanNotesTests(unittest.TestCase):

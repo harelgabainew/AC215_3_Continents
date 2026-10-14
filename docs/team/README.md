@@ -48,7 +48,7 @@ Responsibilities:
 Confirmed active areas:
 
 ```text
-services/pipeline/
+services/rag_api/
 data/
 experiments/martin/
 packages/contracts/    ← shared
@@ -93,7 +93,6 @@ root pyproject.toml
 
 apps/web/Dockerfile
 services/api/Dockerfile
-services/pipeline/Dockerfile
 ml/Dockerfile
 
 component pyproject.toml files
@@ -209,7 +208,7 @@ Notes:
 |---|---|---|
 | `apps/web/` | Harel | team |
 | `ml/` | Harel | team |
-| `services/pipeline/` | Martin | Harel |
+| `services/rag_api/` (incl. its Dockerfile) | Martin | Harel, Pam |
 | `services/api/` | Pending D01 | team |
 | Dockerfiles / `infra/` / `compose.yaml` / `Makefile` | Pam | team |
 | root `pyproject.toml` | Pam | team |
@@ -228,7 +227,6 @@ These exist only to keep the long-term architecture visible:
 services/agents/
 services/api/.../discussion/
 services/api/.../multimodal/
-services/pipeline/.../providers/
 future frontend pages
 docs/milestones/ms3/
 docs/milestones/ms4/
@@ -254,13 +252,13 @@ grep -rl "TODO — Milestone 2" apps/web ml packages/contracts
 Martin:
 
 ```bash
-grep -rl "TODO — Milestone 2" services/pipeline services/api packages/contracts
+grep -rl "TODO — Milestone 2" services/rag_api services/api packages/contracts
 ```
 
 Pam:
 
 ```bash
-grep -rl "TODO — Milestone 2" infra apps/web/Dockerfile services/api/Dockerfile services/pipeline/Dockerfile ml/Dockerfile .
+grep -rl "TODO — Milestone 2" infra apps/web/Dockerfile services/api/Dockerfile ml/Dockerfile .
 ```
 
 Pam's command also searches the whole repository root, so it lists files outside her ownership. When the two disagree, the ownership map above decides.
