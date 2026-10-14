@@ -49,7 +49,7 @@ class FredVectorStore:
                 }
                 for item in series
             ],
-            embeddings=self.model.encode(documents),
+            embeddings=self.model.encode(documents, show_progress_bar=True),
         )
 
     def search(self, text: str, top_k: int = 5):

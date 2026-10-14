@@ -62,7 +62,7 @@ class ChromaStoreTests(unittest.TestCase):
         self.model.encode.return_value = vectors
         self.store.add(series)
 
-        self.model.encode.assert_called_once_with(documents)
+        self.model.encode.assert_called_once_with(documents, show_progress_bar=True)
         kwargs = self.collection.upsert.call_args.kwargs
         self.assertEqual(kwargs["ids"], ["UNRATE", "GDPC1"])
         self.assertEqual(kwargs["documents"], documents)
