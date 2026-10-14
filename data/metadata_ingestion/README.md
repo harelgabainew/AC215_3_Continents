@@ -42,3 +42,18 @@ The model loads once at startup. The API uses the existing database; populate
 it with the notebook first. No FRED API key or separate Chroma server is needed
 to search. Keep this local prototype on localhost and use one worker to avoid
 loading multiple copies of the model.
+
+## Docker
+
+The image contains the code and its dependencies (`pyproject.toml`, `uv.lock`),
+but not the Chroma database or the model weights: both are mounted as volumes.
+Populate `data\chroma` with the notebook first, and stop any local API that has
+the database open. From this folder:
+
+```powershell
+docker build -t antagonist-search .
+docker run -p 8001:8001 -v "${PWD}\..\chroma:/app/data/chroma" -v hf-cache:/root/.cache/huggingface antagonist-search
+```
+
+The first start downloads the model (~1 GB) into the `hf-cache` volume; later
+starts reuse it. After changing dependencies in `pyproject.toml`, run `uv lock`.

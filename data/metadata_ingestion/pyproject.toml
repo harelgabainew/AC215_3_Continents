@@ -1,0 +1,29 @@
+[project]
+name = "fred-metadata-search"
+version = "0.1.0"
+requires-python = "==3.14.*"
+# Versions match the conda environment the code was tested in.
+dependencies = [
+    "chromadb==1.5.9",
+    "fastapi==0.142.2",
+    # pillow and torchvision: imported by the EmbeddingGemma 2 loader, even for text only.
+    "pillow==12.3.0",
+    "sentence-transformers==6.1.0",
+    "torch==2.13.0",
+    "torchvision",  # the version matching torch 2.13 is pinned in uv.lock
+    "transformers==5.19.0",
+    "uvicorn==0.54.0",
+]
+
+[tool.uv]
+package = false  # an application, not a library to install
+
+# CPU-only PyTorch: the default build pulls in ~2 GB of GPU libraries we never use.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
