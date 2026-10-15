@@ -15,7 +15,7 @@
 # - troubleshooting/runbooks
 #
 # Tasks:
-# - run: build/start the selected mode via compose.yaml after documented prerequisites (credentials, snapshot selection, model artifact location).
+# - run: build/start the selected mode via compose.yaml after documented prerequisites (FRED credentials for pipeline and API, model artifact location; D14).
 # - test: run root test suites (unit, contracts, integration, smoke).
 # - smoke: run scripts/smoke_test.py against a running stack.
 # - Not implemented; must not fall back to fixture output when real mode is selected.

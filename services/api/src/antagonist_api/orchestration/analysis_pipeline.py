@@ -1,13 +1,13 @@
 # TODO — Milestone 2
-# Purpose: Run one single-claim analysis end to end within one consistent snapshot.
+# Purpose: Run one single-claim analysis end to end with one consistent Chroma index and one observation retrieval.
 # Owner: Martin (API/verifier lead, D01); Harel reviews semantics/integration
 #
 # Locked MS2 call order (decision D10, docs/decisions/D10-ms2-pipeline-order.md; SRS §6.3):
 #   AnalyzeRequest
 #     -> raw claim embedding + Chroma retrieval
-#     -> SeriesRetriever.retrieve(text, snapshot_id, top_k)  -> SeriesCandidate[]
+#     -> SeriesRetriever.retrieve(text, top_k)               -> SeriesCandidate[]
 #     -> ClaimGrounder.ground(text, candidates)              -> ClaimSpec
-#     -> ObservationStore.observations(claim, snapshot_id)   -> Observation[]
+#     -> ObservationClient.observations(claim)               -> Observation[]  (FRED at analysis time, D14)
 #     -> QuantitativeVerifier.verify(claim, evidence)        -> ClaimResult
 #     -> AnalysisResponse
 #

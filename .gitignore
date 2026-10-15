@@ -9,12 +9,7 @@
 .env.*
 !.env.example
 
-data/raw/*
-!data/raw/README.md
-data/processed/*
-!data/processed/README.md
-data/chroma/*
-!data/chroma/README.md
+services/rag_api/chroma/
 artifacts/*
 !artifacts/README.md
 

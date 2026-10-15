@@ -5,7 +5,7 @@
 Offline training job plus an inference loader that the API imports. Training never runs on app startup or on a request.
 
 **To complete for MS2:**
-- Synthetic claim generator built from approved snapshot records and logical forms. Every mutation is re-executed before it gets a label.
+- Synthetic claim generator built from real FRED observations (values and retrieval time stored per example) and logical forms. Every mutation is re-executed before it gets a label.
 - Origin labels (`synthetic` / `team_authored` / `natural`) and family-grouped splits with an overlap audit.
 - Annotation protocol and a natural evaluation set (planning target 30–50; report the actual count).
 - Baseline B: a trained indicator selector (e.g. linear classifier over fixed embeddings) plus explicit date/operator rules (D04).

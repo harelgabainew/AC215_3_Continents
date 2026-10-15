@@ -26,7 +26,7 @@ Claim Grounding Model
   - identify operator
   - identify quantity if present
         ↓
-Exact FRED observation lookup
+Exact FRED observation lookup (requested from FRED at analysis time — D14)
         ↓
 Deterministic verifier
         ↓

@@ -22,11 +22,13 @@ Build one small, real, reproducible path:
 Text claim
   → candidate FRED metadata retrieved through Chroma
   → Claim Grounding Model / explicitly identified baseline parser
-  → exact lookup of versioned observations
+  → exact observations requested from FRED at analysis time (not stored locally)
   → deterministic comparison or justified abstention
   → API response containing evidence and calculation
   → new web interface
 ```
+
+Only FRED **metadata** is ingested, straight into the Chroma index, which is the only stored data. Observations are fetched from FRED when a claim is analyzed; we keep no local observation store and do not reconstruct point-in-time vintages, because series such as the Chicago Fed NFCI are revised continually (decision [D14](docs/decisions/D14-metadata-only-ingestion.md), team confirmation pending).
 
 For MS2, the minimum integrated input is **one quantitative claim**. A bounded short-discussion mode is a stretch extension after that path works. FRED is the first data source. Other providers, screenshot extraction, advanced graph models, discussion accounts, and the three-agent workflow are deferred—not abandoned.
 
@@ -38,7 +40,7 @@ Our team also plans a small trained grounding baseline and a held-out evaluation
 |---|---|
 | **Harel** | Repository/GitHub setup; model training, evaluation, and inference adapter; new frontend and UI/UX |
 | **Pam** | Virtual environments, dependency reproducibility, Docker, Compose, runtime configuration, and startup documentation |
-| **Martin** | Data acquisition and preprocessing; snapshots; metadata/chunking; embeddings; RAG and Chroma retrieval |
+| **Martin** | FRED metadata acquisition and preprocessing; metadata/chunking; embeddings; RAG and Chroma retrieval; analysis-time FRED observation client |
 
 The detailed plan **proposes Martin** as lead for API orchestration and the deterministic verifier, with Harel reviewing semantics and integration. This makes the “everything else” work explicit, but the team must confirm capacity and ownership before parallel implementation. See decision **D01** in the [tracker](docs/PROJECT_TRACKER.md#decisions). Every component must have a reviewer who can run and explain it.
 
@@ -62,11 +64,10 @@ the-antagonist/
 ├── CONTRIBUTING.md                 # Collaboration rules; adopt/update from starter
 ├── apps/web/                       # New frontend; Harel
 ├── services/api/                   # HTTP API, orchestration, verifier
-├── services/pipeline/              # Ingest, normalize, chunk, index, retrieve; Martin
+├── services/rag_api/               # RAG API: FRED metadata → Chroma, POST /search; Martin
 ├── ml/                             # Generation, training, evaluation, inference; Harel
 ├── packages/contracts/             # Shared types, schemas, interfaces, examples
 ├── configs/                        # Reviewed catalog and non-secret configuration
-├── data/                           # Small tracked manifests; bulk data ignored
 ├── artifacts/                      # Local/generated models and reports; ignored by default
 ├── infra/                          # Pam's deployment material and runbooks
 ├── experiments/{harel,pam,martin}/  # Personal investigations; never runtime dependencies
@@ -133,7 +134,7 @@ The proposed root command is:
 make run
 ```
 
-**Not yet implemented for real analysis.** Pam will wire it to build/start the services and prepare or restore the explicitly selected data/index artifacts. Prerequisites, secrets, snapshot selection, model artifact location, and network access must be documented. A real provider snapshot may be replayed offline when permitted and labeled `snapshot`; fabricated fixture output must never substitute for it.
+**Not yet implemented for real analysis.** Pam will wire it to build/start the services and prepare or restore the explicitly selected data/index artifacts. Prerequisites, secrets, model artifact location, and network access must be documented. Real analysis needs `FRED_API_KEY` and network access at runtime because observations are fetched from FRED per claim (D14). A saved real run may be shown as a demo backup only when labeled as recorded; fabricated fixture output must never substitute for it.
 
 Do not expose the unauthenticated starter publicly. Keep FRED keys server-side and out of commits, logs, images, and frontend variables. See the guide for the provider-terms review and deployment gate.
 

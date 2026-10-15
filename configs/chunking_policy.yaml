@@ -1,3 +1,15 @@
-# TODO — Milestone 2 · Owner: Martin · Tracker: MS2-012 · REQ-RET-001
-# Purpose: versioned metadata document/chunk policy (tokenizer, size, overlap, carried identity fields)
-# and the rationale for it. Every chunk keeps series + snapshot identity, definition, unit, frequency.
+# Owner: Martin · Tracker: MS2-012 · REQ-RET-001
+# Metadata document policy. Implemented in services/rag_api/chroma_store.py (build_document)
+# and services/rag_api/cleaning.py (clean_notes).
+
+version: 1
+chunking: none            # one document per FRED series
+document: "title: <title> | text: Units: <units>. Frequency: <frequency>. <seasonal adjustment>. <notes>"
+notes:
+  cleaning: drop sentences about licensing, contacts, data availability, and source codes; remove links and HTML tags
+  max_words: 150          # applied after cleaning
+
+# Why no chunking: the retriever returns series, not passages. Most FRED notes are short
+# (median ~70 words over the 50 indexed series), and the definition comes first. Long notes
+# are mostly license text (ICE BofA: ~1,000 words, ~half of it legal terms), which would only
+# add noise as separate chunks.

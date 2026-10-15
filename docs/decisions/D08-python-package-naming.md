@@ -16,7 +16,7 @@ Each Python component uses a `src/` layout with one named package:
 | Component | Package path | Import |
 |---|---|---|
 | API | `services/api/src/antagonist_api/` | `from antagonist_api ...` |
-| Pipeline | `services/pipeline/src/antagonist_pipeline/` | `from antagonist_pipeline.retrieval import ...` |
+| RAG API | `services/rag_api/` (flat, no `src/`; superseded `services/pipeline` on 2026-10-14) | `from services.rag_api.chroma_store import ...` |
 | ML | `ml/src/antagonist_ml/` | `from antagonist_ml ...` |
 | Contracts | `packages/contracts/src/antagonist_contracts/` | `from antagonist_contracts import ClaimSpec` |
 

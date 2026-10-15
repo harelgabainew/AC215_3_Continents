@@ -15,6 +15,6 @@
 # - troubleshooting/runbooks
 #
 # Tasks:
-# - Pinned base; uv sync --locked; mounts for snapshot inputs and artifacts/ (MS2-006, MS2-016).
+# - Pinned base; uv sync --locked; mounts for artifacts/ (MS2-006, MS2-016).
 # - Never started as part of normal app startup (REQ-OPS-007).
 # - Training command comes from Harel.

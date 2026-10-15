@@ -1,5 +1,5 @@
 # TODO — Milestone 2 · Owner: Harel · Tracker: MS2-001 · Guide §9.4
 # Purpose: review ownership by path (apps/web, ml → Harel; infra, compose, Dockerfiles → Pam;
-# services/pipeline, configs catalog → Martin; services/api → Martin (D01); packages/contracts → all).
+# services/rag_api, configs catalog → Martin; services/api → Martin (D01); packages/contracts → all).
 # For MS2: add REAL GitHub handles only after the remote exists and accounts are invited.
 # A template here is not an activated permission policy.

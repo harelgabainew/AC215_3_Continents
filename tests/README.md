@@ -6,7 +6,7 @@
 |---|---|
 | `unit/` | Parsing rules, arithmetic, missing data, version validation |
 | `contracts/` | Producer/consumer shapes; schema ↔ example ↔ model agreement |
-| `integration/` | Real indexed snapshot, retrieval adapter, inference loader |
+| `integration/` | Real Chroma index, retrieval adapter, inference loader |
 | `e2e/` | UI/API or HTTP path through real observations |
 | `smoke/` | Clean-checkout start, health/readiness, one-command run |
 

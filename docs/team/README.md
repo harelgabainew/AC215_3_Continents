@@ -48,7 +48,7 @@ Responsibilities:
 Confirmed active areas:
 
 ```text
-services/pipeline/
+services/rag_api/
 data/
 experiments/martin/
 packages/contracts/    ← shared
@@ -56,10 +56,10 @@ packages/contracts/    ← shared
 
 Responsibilities:
 
-- FRED ingestion
+- FRED metadata ingestion (no observation download — D14)
 - FRED catalog
 - normalization
-- data snapshots/versioning
+- analysis-time FRED observation client
 - metadata documents
 - embeddings
 - Chroma
@@ -93,7 +93,6 @@ root pyproject.toml
 
 apps/web/Dockerfile
 services/api/Dockerfile
-services/pipeline/Dockerfile
 ml/Dockerfile
 
 component pyproject.toml files
@@ -184,7 +183,7 @@ Claim Grounding Model
   - identify operator
   - identify quantity if present
         ↓
-Exact FRED observation lookup
+Exact FRED observation lookup (fetched from FRED at analysis time, not stored — D14)
         ↓
 Deterministic verification
         ↓
@@ -209,7 +208,7 @@ Notes:
 |---|---|---|
 | `apps/web/` | Harel | team |
 | `ml/` | Harel | team |
-| `services/pipeline/` | Martin | Harel |
+| `services/rag_api/` (incl. its Dockerfile) | Martin | Harel, Pam |
 | `services/api/` | Pending D01 | team |
 | Dockerfiles / `infra/` / `compose.yaml` / `Makefile` | Pam | team |
 | root `pyproject.toml` | Pam | team |
@@ -228,7 +227,6 @@ These exist only to keep the long-term architecture visible:
 services/agents/
 services/api/.../discussion/
 services/api/.../multimodal/
-services/pipeline/.../providers/
 future frontend pages
 docs/milestones/ms3/
 docs/milestones/ms4/
@@ -254,13 +252,13 @@ grep -rl "TODO — Milestone 2" apps/web ml packages/contracts
 Martin:
 
 ```bash
-grep -rl "TODO — Milestone 2" services/pipeline services/api packages/contracts
+grep -rl "TODO — Milestone 2" services/rag_api services/api packages/contracts
 ```
 
 Pam:
 
 ```bash
-grep -rl "TODO — Milestone 2" infra apps/web/Dockerfile services/api/Dockerfile services/pipeline/Dockerfile ml/Dockerfile .
+grep -rl "TODO — Milestone 2" infra apps/web/Dockerfile services/api/Dockerfile ml/Dockerfile .
 ```
 
 Pam's command also searches the whole repository root, so it lists files outside her ownership. When the two disagree, the ownership map above decides.
@@ -303,7 +301,7 @@ Primary ownership means **implementation responsibility**, not exclusive knowled
 
 ## 9. Decision status
 
-There are currently **6 decision records**. Counting the index README, `docs/decisions/` contains **7 files**.
+There are currently **7 decision records**. Counting the index README, `docs/decisions/` contains **8 files**.
 
 ```text
 D01 — API/verifier ownership
@@ -312,9 +310,10 @@ D10 — MS2 pipeline order
 D11 — React + TypeScript + Vite
 D12 — FRED-only MS2 evidence source
 D13 — rule-based MS2 reranking
+D14 — metadata-only ingestion; observations fetched from FRED at analysis time (Martin)
 ```
 
-> These were accepted by Harel but still require team confirmation where the decision record says so.
+> D01–D13 were accepted by Harel and D14 by Martin, but they still require team confirmation where the decision record says so.
 
 None of them is closed automatically. Check each record's status line in `docs/decisions/`.
 

@@ -14,7 +14,6 @@ The full logical architecture is in Guide §4.1. Future components are documente
 - `services/agents/`
 - `services/api/src/antagonist_api/discussion/`
 - `services/api/src/antagonist_api/multimodal/`
-- `services/pipeline/src/antagonist_pipeline/providers/`
 - `apps/web/src/pages/{Discussion,EvidenceGraph,Perspectives}Page.tsx`
 
 Guide §8.1 cautions against empty services for future ideas, so these must stay inert until promoted (Tracker §10).
