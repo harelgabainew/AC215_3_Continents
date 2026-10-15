@@ -7,7 +7,7 @@
 #     -> raw claim embedding + Chroma retrieval
 #     -> SeriesRetriever.retrieve(text, top_k)               -> SeriesCandidate[]
 #     -> ClaimGrounder.ground(text, candidates)              -> ClaimSpec
-#     -> ObservationClient.observations(claim)               -> Observation[]  (FRED at analysis time, D14)
+#     -> RAG API GET /data/{series_id}?start&end              -> observations (live from FRED, D14)
 #     -> QuantitativeVerifier.verify(claim, evidence)        -> ClaimResult
 #     -> AnalysisResponse
 #

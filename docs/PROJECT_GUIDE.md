@@ -199,14 +199,14 @@ Reviewed catalog + observations fetched from FRED (values and retrieval time sto
 | Component | Responsibility | Lifecycle | Primary owner |
 |---|---|---|---|
 | `apps/web` | Input, status, interpretations, evidence/result display | Long-running development/static frontend | Harel |
-| `services/api` | Validation, orchestration, inference adapter invocation, analysis-time FRED observation requests, verifier, response | Long-running HTTP service | Martin proposed; Harel integration review |
-| `services/rag_api` | Metadata acquisition, cleaning, and embedding into Chroma (notebook, run beforehand); `POST /search` over Chroma | Long-running HTTP service | Martin |
+| `services/api` | Validation, orchestration, inference adapter invocation, verifier, response; calls the RAG API for candidates and observations | Long-running HTTP service | Martin proposed; Harel integration review |
+| `services/rag_api` | Metadata acquisition, cleaning, and embedding into Chroma (notebook, run beforehand); `POST /search` over Chroma; `GET /data` for live FRED observations | Long-running HTTP service | Martin |
 | Chroma | Persistent metadata-vector retrieval, embedded in the RAG API (files in `services/rag_api/chroma`) | Library, not a separate server | Martin implementation; Pam runtime packaging |
 | `ml` | Synthetic generation, baseline training/evaluation, artifact export, inference loader | Explicit training job; inference imported into API | Harel |
 | `packages/contracts` | Agreed types and callable interfaces | Shared dependency, not a server | Harel coordinates; all producers/consumers review |
 | `infra` / Compose | Images, environments, networking, storage, startup/readiness | Deployment configuration | Pam |
 
-The API calls the RAG API over HTTP for retrieval and owns the FRED observation client. Neither may require training dependencies or trigger ingestion as a side effect. Training dependencies stay out of the API image unless needed for inference.
+The API calls the RAG API over HTTP for retrieval (`POST /search`) and observations (`GET /data`). Neither may require training dependencies or trigger ingestion as a side effect. Training dependencies stay out of the API image unless needed for inference.
 
 ### 4.4 A compatibility envelope
 
@@ -658,7 +658,7 @@ The course screenshot's Python-container manifest wording should be applied sens
 
 ### 11.2 Proposed one-command execution
 
-`make run` is the target root interface, not a completed capability. After documented prerequisite installation, credentials/artifact access, and mode selection, it should build/start the chosen deployment. Metadata ingestion and real analysis both require network access and `FRED_API_KEY`: the ingestion notebook for metadata, the API for observations at analysis time (D14). An existing Chroma index and pinned model inputs can be reused without re-ingesting metadata.
+`make run` is the target root interface, not a completed capability. After documented prerequisite installation, credentials/artifact access, and mode selection, it should build/start the chosen deployment. Metadata ingestion and real analysis both require network access and `FRED_API_KEY`: the ingestion notebook for metadata, the RAG API for observations at analysis time (D14). An existing Chroma index and pinned model inputs can be reused without re-ingesting metadata.
 
 A recommended startup dependency is:
 

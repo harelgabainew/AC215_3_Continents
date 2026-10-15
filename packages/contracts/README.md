@@ -6,7 +6,7 @@ A shared dependency, not a deployed service. Python package: `antagonist_contrac
 
 **To complete for MS2:**
 - Adopt/freeze `AnalyzeRequest`, `SeriesCandidate`, `ClaimSpec`, `Observation`, `Calculation`, `ClaimResult`, `AnalysisResponse`, and `SnapshotManifest`.
-- Interfaces: `SeriesRetriever`, `ClaimGrounder`, `ObservationClient` (fetches from FRED at analysis time, D14; renamed from `ObservationStore` pending MS2-004), `QuantitativeVerifier`.
+- Interfaces: `SeriesRetriever`, `ClaimGrounder`, observations via the RAG API's `GET /data` (live from FRED, D14; replaces `ObservationStore` pending MS2-004), `QuantitativeVerifier`.
 - Approve the reason-code enum, execution modes, and API error shapes.
 - Add index-manifest and model-manifest schemas.
 - Every schema change updates the Python models, generated JSON schema, examples, producer/consumer tests, and frontend handling in one PR.

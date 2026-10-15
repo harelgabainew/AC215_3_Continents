@@ -30,7 +30,8 @@ LINKS_AND_TAGS = re.compile(r"\s*\(https?://[^)]*\)|https?://\S+|<[^>]+>")
 SENTENCE_END = re.compile(r"\n+|(?<=[a-z0-9)][.!?])\s*(?=[A-Z])")
 
 
-def clean_notes(notes: str) -> str:
+def clean_notes(notes: str) -> list[str]:
+    """The sentences of the notes that describe the series, with whitespace collapsed."""
     text = LINKS_AND_TAGS.sub("", notes.replace("�", ""))
-    sentences = SENTENCE_END.split(text)
-    return " ".join(s for s in sentences if not BOILERPLATE.search(s.strip()))
+    sentences = (" ".join(s.split()) for s in SENTENCE_END.split(text))
+    return [s for s in sentences if s and not BOILERPLATE.search(s)]

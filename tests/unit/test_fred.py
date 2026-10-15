@@ -2,10 +2,11 @@
 
 import json
 import unittest
+from datetime import date
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlsplit
 
-from services.rag_api.fred import get_popular_series, get_series_metadata
+from services.rag_api.fred import get_data, get_popular_series, get_series_metadata
 
 API_KEY = "a" * 32
 MODULE = "services.rag_api.fred"
@@ -61,6 +62,37 @@ class MetadataIngestionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "FRED_API_KEY"):
                 get_popular_series()
         urlopen.assert_not_called()
+
+    @patch(f"{MODULE}.urlopen")
+    def test_data_keeps_missing_values_missing(self, urlopen: MagicMock) -> None:
+        urlopen.return_value = mock_response({
+            "realtime_start": "2026-10-14",
+            "realtime_end": "2026-10-14",
+            "observations": [
+                {"date": "2024-12-24", "value": "4.59"},
+                {"date": "2024-12-25", "value": "."},
+            ],
+        })
+        data = get_data(" DGS10 ", date(2024, 12, 24), date(2024, 12, 25), api_key=API_KEY)
+        self.assertEqual(
+            data["observations"],
+            [{"date": "2024-12-24", "value": "4.59"}, {"date": "2024-12-25", "value": None}],
+        )
+        self.assertEqual((data["series_id"], data["realtime_start"]), ("DGS10", "2026-10-14"))
+        self.assertIn("retrieved_at", data)
+        url, = urlopen.call_args.args
+        self.assertEqual(urlsplit(url).path, "/fred/series/observations")
+        self.assertEqual(
+            parse_qs(urlsplit(url).query),
+            {
+                "series_id": ["DGS10"],
+                "observation_start": ["2024-12-24"],
+                "observation_end": ["2024-12-25"],
+                "api_key": [API_KEY],
+                "file_type": ["json"],
+            },
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

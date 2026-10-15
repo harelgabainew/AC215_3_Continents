@@ -257,11 +257,11 @@ The starter's logical handoffs are retained:
 ```text
 SeriesRetriever.retrieve(text, top_k) → SeriesCandidate[]
 ClaimGrounder.ground(text, candidates) → ClaimSpec
-ObservationClient.observations(claim) → Observation[]   # fetched from FRED at analysis time (D14)
+RAG API GET /data/{series_id}?start&end → observations   # live from FRED, never stored (D14)
 QuantitativeVerifier.verify(claim, evidence) → ClaimResult
 ```
 
-Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. Retrieval is served by the RAG API (`services/rag_api`, `POST /search`), which the API calls over HTTP; the other interfaces are in-process.
+Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. Retrieval and observations are served by the RAG API (`services/rag_api`: `POST /search`, `GET /data`), which the API calls over HTTP; grounding and verification are in-process.
 
 The initial synchronous endpoint may be used while inputs and latency are bounded. A queue/job API is a later architecture decision triggered by measured demand, not a prerequisite invented for MS2.
 

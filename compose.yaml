@@ -15,11 +15,11 @@
 # - troubleshooting/runbooks
 #
 # Tasks:
-# - rag_api: services/rag_api image (POST /search). Mounts services/rag_api/chroma, filled beforehand by the
+# - rag_api: services/rag_api image (POST /search, GET /data). Reads FRED_API_KEY from services/rag_api/.env
+#   (--env-file / env_file; never in git or the image) and needs outbound network to FRED. Mounts services/rag_api/chroma, filled beforehand by the
 #   notebook, and an hf-cache volume for the model weights. Chroma runs embedded; no separate server.
 #   Chroma is the only stored data: no observation, raw, or manifest files (D14).
-# - api: starts after rag_api is healthy and calls it for retrieval; readiness checks compatibility.
-#   Needs FRED_API_KEY and outbound network at runtime: observations are fetched from FRED per claim (D14).
+# - api: starts after rag_api is healthy and calls it for retrieval and observations; readiness checks compatibility.
 # - web: new frontend, talking to api over a tested network path.
 # - ml: training job run explicitly (e.g. a profile), never on normal startup (REQ-OPS-007).
 # - Use health and service_completed_successfully conditions, not fixed sleeps (SRS ref T2).

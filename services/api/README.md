@@ -10,7 +10,7 @@ Long-running FastAPI service. It validates requests, orchestrates retrieval → 
 - Keep error classes distinct: 422 validation, 501 unimplemented, 503 dependency/not-ready, 200 including semantic abstention.
 - Deterministic verifier: exact point comparisons first (higher/lower/unchanged); further operators only behind approved gates (SRS §7).
 - Abstention reason codes; technical failures never become `REFUTED`.
-- Readiness checks index/model/verifier compatibility and FRED access (`FRED_API_KEY` present, provider reachable); no hidden fixture fallback.
+- Readiness checks index/model/verifier compatibility and that the RAG API is reachable; no hidden fixture fallback.
 - FRED unavailable, timeout, or rate limit at analysis time → 503, never a verdict.
 - Run logging: run ID, stage durations, versions, outcome; no secrets or unnecessary user text.
 - Call the grounding **inference interface**, never a notebook; disclose rule-based vs trained vs fixture.

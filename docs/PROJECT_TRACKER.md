@@ -163,7 +163,7 @@ Follow-up owner and review date:
 |---|---|---|---|---|---|---|
 | MS2-009 | C | Review FRED catalog, definitions, approved periods/operations, provider-use notes | Martin / Harel | D02 | PLANNED | Candidate file replaced/supplemented by a reviewed version, not claimed downloaded by default |
 | MS2-010 | C | Implement real **metadata** acquisition: fetch, clean in memory, write to Chroma; no raw files, manifests, or observation download (D14) | Martin / Pam | MS2-009, D14 | PLANNED | Actual provider run logs; record count in Chroma; missing-key failure test |
-| MS2-011 | C | Normalize metadata and implement the analysis-time FRED observation client (exact series/date request) | Martin / Harel | MS2-004, MS2-010, D14 | PLANNED | Null/unit/date tests against recorded FRED responses; retrieval time and realtime range returned; failures raise operational errors |
+| MS2-011 | C | Normalize metadata and implement live observations in the RAG API, `GET /data` (exact series/date request) | Martin / Harel | MS2-004, MS2-010, D14 | PLANNED | Null/unit/date tests against recorded FRED responses; retrieval time and realtime range returned; failures raise operational errors |
 | MS2-012 | C | Build metadata document policy, embeddings, and the Chroma collection (named after the embedding model) | Martin / Pam | MS2-011 | PLANNED | Actual index build; inherited context; pinned embedding revision/dimension |
 | MS2-013 | C | Implement retrieval adapter and save a genuine query→context example | Martin / Harel | MS2-012 | PLANNED | Candidate IDs/context/scores saved; no fixture substitution |
 
