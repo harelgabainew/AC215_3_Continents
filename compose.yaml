@@ -15,7 +15,7 @@
 # - troubleshooting/runbooks
 #
 # Tasks:
-# - rag_api: services/rag_api image (POST /search). Mounts data/chroma, filled beforehand by the
+# - rag_api: services/rag_api image (POST /search). Mounts services/rag_api/chroma, filled beforehand by the
 #   notebook, and an hf-cache volume for the model weights. Chroma runs embedded; no separate server.
 #   Chroma is the only stored data: no observation, raw, or manifest files (D14).
 # - api: starts after rag_api is healthy and calls it for retrieval; readiness checks compatibility.

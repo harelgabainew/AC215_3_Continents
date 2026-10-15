@@ -22,8 +22,7 @@ def build_document(item: dict[str, object]) -> str:
 
 
 class FredVectorStore:
-    # Default: <repository root>/data/chroma (also /app/data/chroma in the container).
-    def __init__(self, path: str | Path = Path(__file__).parents[2] / "data" / "chroma") -> None:
+    def __init__(self, path: str | Path = Path(__file__).parent / "chroma") -> None:
         # Without these two settings the model also loads its unused vision and audio
         # weights (744M instead of 271M parameters) and runs in bfloat16.
         self.model = SentenceTransformer(

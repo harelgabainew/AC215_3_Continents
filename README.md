@@ -68,7 +68,6 @@ the-antagonist/
 ├── ml/                             # Generation, training, evaluation, inference; Harel
 ├── packages/contracts/             # Shared types, schemas, interfaces, examples
 ├── configs/                        # Reviewed catalog and non-secret configuration
-├── data/                           # FRED metadata ingestion code; Chroma index (ignored)
 ├── artifacts/                      # Local/generated models and reports; ignored by default
 ├── infra/                          # Pam's deployment material and runbooks
 ├── experiments/{harel,pam,martin}/  # Personal investigations; never runtime dependencies

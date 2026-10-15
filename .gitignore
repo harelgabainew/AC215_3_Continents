@@ -9,8 +9,7 @@
 .env.*
 !.env.example
 
-data/chroma/*
-!data/chroma/README.md
+services/rag_api/chroma/
 artifacts/*
 !artifacts/README.md
 

@@ -248,7 +248,7 @@ A schema change must update Python models, generated JSON schema, example payloa
 | `AnalysisResponse` | Schema version, analysis ID, execution mode, submitted text, snapshot ID (meaningless under D14; to be removed in the MS2-004 contract change), model version, claim results, warnings. |
 | `SnapshotManifest` | Not used: nothing is snapshotted under D14. To be removed in the MS2-004 contract change. |
 
-Index and model manifests need their own documented schemas. The data side keeps no separate manifest folder: the Chroma collection in `data/chroma/` is the only stored data (D14). Models use versioned artifact storage plus small tracked reference files.
+Index and model manifests need their own documented schemas. The data side keeps no separate manifest folder: the Chroma collection in `services/rag_api/chroma/` is the only stored data (D14). Models use versioned artifact storage plus small tracked reference files.
 
 ### 6.3 Implementation interfaces
 

@@ -201,7 +201,7 @@ Reviewed catalog + observations fetched from FRED (values and retrieval time sto
 | `apps/web` | Input, status, interpretations, evidence/result display | Long-running development/static frontend | Harel |
 | `services/api` | Validation, orchestration, inference adapter invocation, analysis-time FRED observation requests, verifier, response | Long-running HTTP service | Martin proposed; Harel integration review |
 | `services/rag_api` | Metadata acquisition, cleaning, and embedding into Chroma (notebook, run beforehand); `POST /search` over Chroma | Long-running HTTP service | Martin |
-| Chroma | Persistent metadata-vector retrieval, embedded in the RAG API (files in `data/chroma`) | Library, not a separate server | Martin implementation; Pam runtime packaging |
+| Chroma | Persistent metadata-vector retrieval, embedded in the RAG API (files in `services/rag_api/chroma`) | Library, not a separate server | Martin implementation; Pam runtime packaging |
 | `ml` | Synthetic generation, baseline training/evaluation, artifact export, inference loader | Explicit training job; inference imported into API | Harel |
 | `packages/contracts` | Agreed types and callable interfaces | Shared dependency, not a server | Harel coordinates; all producers/consumers review |
 | `infra` / Compose | Images, environments, networking, storage, startup/readiness | Deployment configuration | Pam |
@@ -428,6 +428,7 @@ the-antagonist/
 │   │   ├── uv.lock                 # Resolve and commit
 │   │   └── Dockerfile
 │   └── rag_api/                    # FRED metadata → Chroma (notebook), POST /search
+│       ├── chroma/                 # Ignored local persistence; the only stored data
 │       ├── pyproject.toml
 │       ├── uv.lock
 │       └── Dockerfile
@@ -445,8 +446,6 @@ the-antagonist/
 │   └── pyproject.toml
 │
 ├── configs/                        # Reviewed catalog, parser/verifier/model policies
-├── data/
-│   └── chroma/                     # Ignored local persistence; the only stored data
 ├── artifacts/                      # Model/evaluation run outputs, not code
 ├── infra/
 │   └── runbooks/                   # Startup, restore, credentials, troubleshooting
