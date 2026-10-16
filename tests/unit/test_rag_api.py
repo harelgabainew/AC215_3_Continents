@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 from services.rag_api.api import app
 from services.rag_api.chroma_store import REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
+from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
 
 MODULE = "services.rag_api.api"
 
@@ -16,12 +17,16 @@ class MetadataApiTests(unittest.TestCase):
         self.store_factory = store_patch.start()
         self.addCleanup(store_patch.stop)
         self.store = self.store_factory.return_value
-        self.store.search.return_value = {
-            "ids": [["UNRATE"]],
-            "documents": [["title: Unemployment Rate | text: Labor market data."]],
-            "metadatas": [[{"title": "Unemployment Rate", "units": "Percent"}]],
-            "distances": [[0.1]],
-        }
+        self.store.search.return_value = [
+            {
+                "id": "UNRATE",
+                "chunk_id": "UNRATE#1",
+                "document": "title: Unemployment Rate | text: Labor market data.",
+                "metadata": {"title": "Unemployment Rate", "units": "Percent"},
+                "distance": 0.1,
+                "match_type": "semantic",
+            }
+        ]
         self.client = self.enterContext(TestClient(app))
 
     def test_search_returns_flat_records(self) -> None:
@@ -32,11 +37,13 @@ class MetadataApiTests(unittest.TestCase):
             [
                 {
                     "id": "UNRATE",
+                    "chunk_id": "UNRATE#1",
                     "document": "title: Unemployment Rate | text: Labor market data.",
                     "metadata": {"title": "Unemployment Rate", "units": "Percent"},
                     "distance": 0.1,
                     "embedding_revision": REVISION,
                     "catalog_fingerprint": FINGERPRINT,
+                    "document_version": DOCUMENT_VERSION,
                     "match_type": "semantic",
                 }
             ],
@@ -76,11 +83,18 @@ class MetadataApiTests(unittest.TestCase):
     def test_readiness_requires_ingested_series(self) -> None:
         self.store.collection.get.return_value = {"ids": []}
         self.assertEqual(self.client.get("/ready").status_code, 503)
-        self.store.collection.get.return_value = {"ids": list(IDS)}
-        self.store.collection.count.return_value = len(IDS)
+        self.store.collection.get.return_value = {"ids": list(EXPECTED_IDS)}
+        self.store.collection.count.return_value = len(EXPECTED_IDS)
         response = self.client.get("/ready")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["embedding_revision"], REVISION)
+        self.assertEqual(response.json()["count"], len(IDS))
+        self.assertEqual(response.json()["chunk_count"], len(EXPECTED_IDS))
+        missing_later_chunk = next(key for key in EXPECTED_IDS if key.endswith("#1"))
+        self.store.collection.get.return_value = {
+            "ids": list(EXPECTED_IDS - {missing_later_chunk})
+        }
+        self.assertEqual(self.client.get("/ready").status_code, 503)
 
     def test_embedding_features_use_pinned_normalized_query_encoder(self):
         self.store.model.encode_query.return_value.tolist.return_value = [[1.0, 0.0]]

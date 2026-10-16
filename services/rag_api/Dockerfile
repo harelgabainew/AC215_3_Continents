@@ -7,6 +7,7 @@ RUN uv sync --project services/rag_api --locked --no-dev
 COPY services/rag_api services/rag_api
 COPY configs/fred_catalog.json configs/fred_catalog.json
 COPY configs/catalog.yaml configs/catalog.yaml
+COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app"
 EXPOSE 8001
 CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
@@ -14,4 +15,4 @@ CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0",
 FROM runtime AS tests
 RUN uv sync --project services/rag_api --locked
 COPY tests tests
-CMD ["python", "-m", "pytest", "-q", "tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py", "tests/unit/test_rag_api.py", "tests/unit/test_ingest.py"]
+CMD ["python", "-m", "pytest", "-q", "tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py", "tests/unit/test_rag_api.py", "tests/unit/test_ingest.py", "tests/integration/test_chunked_store.py"]

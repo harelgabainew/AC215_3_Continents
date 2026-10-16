@@ -1,5 +1,7 @@
 # The Antagonist — Living Project Tracker
 
+**October 16 integration update:** [D19](decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
+
 **Version 1.0 · Baseline prepared October 4, 2026**  
 **Repository:** `the-antagonist` · **Team:** Harel, Pam, Martin  
 **Related:** [README](../README.md), [SRS](SRS.md), [project guide](PROJECT_GUIDE.md).

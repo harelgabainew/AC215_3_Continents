@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from services.rag_api.chroma_store import FredVectorStore, REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
+from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
 
 
 @asynccontextmanager
@@ -52,7 +53,7 @@ def embed(body: EmbedRequest, request: Request):
 def ready(request: Request):
     store = request.app.state.store
     records = store.collection.get(include=[])
-    if set(records["ids"]) != IDS:
+    if set(records["ids"]) != EXPECTED_IDS:
         return JSONResponse(
             status_code=503,
             content={
@@ -62,7 +63,9 @@ def ready(request: Request):
         )
     return {
         "ready": True,
-        "count": store.collection.count(),
+        "count": len(IDS),
+        "chunk_count": store.collection.count(),
+        "document_version": DOCUMENT_VERSION,
         "embedding_revision": REVISION,
         "catalog_fingerprint": FINGERPRINT,
     }
@@ -78,23 +81,10 @@ def search(body: SearchRequest, request: Request) -> list[dict]:
     )
     return [
         {
-            "id": series_id,
-            "document": document,
-            "metadata": metadata,
-            "distance": distance,
+            **record,
             "embedding_revision": REVISION,
             "catalog_fingerprint": FINGERPRINT,
-            "match_type": results.get(
-                "match_types",
-                [[results.get("match_type", "semantic")] * len(results["ids"][0])],
-            )[0][i],
+            "document_version": DOCUMENT_VERSION,
         }
-        for i, (series_id, document, metadata, distance) in enumerate(
-            zip(
-                results["ids"][0],
-                results["documents"][0],
-                results["metadatas"][0],
-                results["distances"][0],
-            )
-        )
+        for record in results
     ]

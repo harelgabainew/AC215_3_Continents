@@ -1,5 +1,7 @@
 # The Antagonist
 
+Metadata retrieval now uses sentence chunks while retaining the pinned catalog, exact-ID lookup and API-owned observation validation. See [D19](docs/decisions/D19-chunked-metadata-integration.md) and the [RAG setup](services/rag_api/README.md).
+
 Evidence-grounded checking of quantitative economic claims.
 
 The working app supports **exact observation comparisons for 1,000 popular FRED

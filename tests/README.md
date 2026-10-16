@@ -25,9 +25,11 @@ Alternatively run `npm test` and `npm run build` inside `apps/web`.
 | `unit/test_grounding_evaluation.py` | Development evaluation and retrieval-failure accounting |
 | `unit/test_verifier.py` | Exact decimal predicates; units, geography, period, missing data and provenance checks |
 | `unit/test_observations.py` | Official HTTP request, missing values, corrupt payloads, sanitized provider failures |
-| `unit/test_retrieval_adapter.py` | Catalog and embedding revision compatibility, malformed responses |
-| `unit/test_fred.py`, `test_cleaning.py`, `test_chroma_store.py`, `test_rag_api.py`, `test_ingest.py` | Martin's metadata/RAG path, readiness and idempotent ingestion |
+| `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
+| `unit/test_fred.py`, `test_cleaning.py`, `test_chroma_store.py`, `test_rag_api.py`, `test_ingest.py` | Sentence chunks, distinct-series search, full-chunk readiness and resumable ingestion |
 | `contracts/` | Pydantic contracts, decimal strings, JSON schema and fixture agreement |
+| `integration/test_chunked_store.py` | Real temporary Chroma with an offline fake encoder; stale-chunk replacement and distinct-series retrieval |
+| `integration/test_catalog_retrieval.py` | Opt-in live checks of all 1,000 exact IDs and distinct semantic results with chunk provenance |
 | `integration/test_analysis_pipeline.py` | API + real parser/verifier, with only external dependencies mocked |
 | `e2e/test_claim_to_verdict.py` | Opt-in HTTP through the web proxy, real embeddings/Chroma and FRED |
 | `apps/web/src/**/*.test.*` | API failure mapping, verdicts, synthetic states and recorded real response rendering |

@@ -16,7 +16,9 @@ for record in SNAPSHOT["series"]:
     reviewed = CONFIG["series"].get(series_id, {})
     for field in ("title", "units", "frequency", "seasonal_adjustment"):
         if field in reviewed and record[field] != reviewed[field]:
-            raise ValueError(f"Reviewed {series_id} {field} differs from the metadata catalog")
+            raise ValueError(
+                f"Reviewed {series_id} {field} differs from the metadata catalog"
+            )
     SERIES[series_id] = {
         **record,
         "provider": "FRED",
@@ -35,6 +37,9 @@ CATALOG = {
     "series": SERIES,
     "metadata_version": SNAPSHOT["version"],
     "fingerprint": FINGERPRINT,
+    "document_version": yaml.safe_load(
+        (ROOT / "configs/chunking_policy.yaml").read_text(encoding="utf-8")
+    )["document_version"],
 }
 
 

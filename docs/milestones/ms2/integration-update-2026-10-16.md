@@ -1,5 +1,7 @@
 # FRED verification and verdict-model integration — October 16, 2026
 
+**October 16 integration update:** [D19](../../decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
+
 This update takes the project from a metadata/RAG service and frontend scaffold
 to a working quantitative-claim pipeline. It builds on Martin's merged FRED
 metadata acquisition, cleaning, embeddings and Chroma search. Harel's requested

@@ -4,6 +4,7 @@ Coordinator: Harel. The bounded live FRED path, calculations and model baselines
 are implemented. Broader milestone acceptance, team review and submission are
 still separate tasks.
 
+- [Chunked retrieval integration](chunked-retrieval-integration.md): PR #3 resolution, index migration and validation.
 - [October 16 integration summary](integration-update-2026-10-16.md): complete change summary, validation and fresh-checkout instructions.
 - [1,000-series expansion](fred-1000-expansion.md): metadata catalog, examples and exact-ID execution.
 - [Calculations and series selector](calculations-and-selector.md): numerical policies and optional upstream model.

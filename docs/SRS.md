@@ -1,5 +1,7 @@
 # The Antagonist — Software Requirements Specification
 
+**October 16 integration update:** [D19](decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
+
 | Document field | Value |
 |---|---|
 | Document ID | ANT-SRS |

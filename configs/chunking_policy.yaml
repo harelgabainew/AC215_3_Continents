@@ -1,15 +1,20 @@
 # Owner: Martin · Tracker: MS2-012 · REQ-RET-001
-# Metadata document policy. Implemented in services/rag_api/chroma_store.py (build_document)
-# and services/rag_api/cleaning.py (clean_notes).
+# Metadata chunking policy. Implemented in services/rag_api/chunking.py,
+# chroma_store.py (search), and cleaning.py (clean_notes).
 
-version: 1
-chunking: none            # one document per FRED series
-document: "title: <title> | text: Units: <units>. Frequency: <frequency>. <seasonal adjustment>. <notes>"
+version: 2
+document_version: sentence-notes120-overlap1-v2
+chunk: "title: <title> | text: Units: <units>. Frequency: <frequency>. <seasonal adjustment>. <notes part>"
 notes:
   cleaning: drop sentences about licensing, contacts, data availability, and source codes; remove links and HTML tags
-  max_words: 150          # applied after cleaning
+  split: at sentence boundaries, never inside a sentence
+  max_words: 120          # per notes part, header excluded; a longer single sentence becomes its own chunk
+  overlap: 1 sentence     # each chunk starts with the previous chunk's last sentence, if it fits
+ids: "<series id>#<chunk number>"
+search: top_k distinct series, each represented by its closest chunk
 
-# Why no chunking: the retriever returns series, not passages. Most FRED notes are short
-# (median ~70 words over the 50 indexed series), and the definition comes first. Long notes
-# are mostly license text (ICE BofA: ~1,000 words, ~half of it legal terms), which would only
-# add noise as separate chunks.
+# Why: nothing in the notes is lost to truncation, and every chunk repeats the title, units,
+# frequency, and seasonal adjustment, so it always says which series it describes
+# (REQ-RET-001). Splitting only between sentences keeps a number with its definition.
+# Short notes give one chunk per series. max_words is to be compared (e.g. 80, 120, 200,
+# and a single unsplit document) on recall@5 over a set of test claims.

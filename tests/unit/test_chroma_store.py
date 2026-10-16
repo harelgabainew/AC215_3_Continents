@@ -6,14 +6,14 @@ import numpy as np
 import torch
 
 from services.rag_api.chroma_store import (
-    MODEL,
     INDEX_METADATA,
     COLLECTION,
-    NOTES_MAX_WORDS,
+    MODEL,
     REVISION,
     FredVectorStore,
-    build_document,
 )
+
+from services.rag_api.chunking import CHUNK_WORDS, build_chunks, chunk_sentences
 
 MODULE = "services.rag_api.chroma_store"
 
@@ -31,7 +31,6 @@ class ChromaStoreTests(unittest.TestCase):
         )
         self.collection.metadata = INDEX_METADATA
         self.store = FredVectorStore(Path("test_chroma"))
-        self.collection.count.return_value = 50
         self.model = self.model_factory.return_value
 
     def test_text_only_cpu_model_and_cosine_collection(self) -> None:
@@ -48,23 +47,7 @@ class ChromaStoreTests(unittest.TestCase):
             metadata=INDEX_METADATA,
         )
 
-    def test_rejects_incompatible_index(self) -> None:
-        self.collection.metadata = {"embedding_revision": "old"}
-        with self.assertRaisesRegex(RuntimeError, "Incompatible index"):
-            FredVectorStore(Path("test_chroma"))
-
-    def test_empty_index_does_not_query(self) -> None:
-        self.collection.count.return_value = 0
-        self.assertEqual(self.store.search("jobs")["ids"], [[]])
-        self.collection.query.assert_not_called()
-        self.model.encode_query.assert_not_called()
-
-    def test_search_clamps_to_available_records(self) -> None:
-        self.collection.count.return_value = 1
-        self.store.search("jobs", top_k=5)
-        self.assertEqual(self.collection.query.call_args.kwargs["n_results"], 1)
-
-    def test_upsert_stores_documents_metadata_and_vectors(self) -> None:
+    def test_add_stores_one_chunk_per_part_of_the_notes(self) -> None:
         series = [
             {
                 "id": "UNRATE",
@@ -86,83 +69,152 @@ class ChromaStoreTests(unittest.TestCase):
         self.store.add(series)
 
         self.model.encode.assert_called_once_with(documents, show_progress_bar=True)
-        kwargs = self.collection.upsert.call_args.kwargs
-        self.assertEqual(kwargs["ids"], ["UNRATE", "GDPC1"])
+        self.collection.delete.assert_called_once_with(
+            where={"series_id": {"$in": ["UNRATE", "GDPC1"]}}
+        )
+        kwargs = self.collection.add.call_args.kwargs
+        self.assertEqual(kwargs["ids"], ["UNRATE#0", "GDPC1#0"])
         self.assertEqual(kwargs["documents"], documents)
         self.assertEqual(
             kwargs["metadatas"],
             [
                 {
+                    "series_id": "UNRATE",
                     "title": "Unemployment Rate",
                     "units": "Percent",
                     "frequency": "Monthly",
                     "seasonal_adjustment": "Seasonally Adjusted",
                 },
-                {"title": "Real GDP"},
+                {"series_id": "GDPC1", "title": "Real GDP"},
             ],
         )
         self.assertIs(kwargs["embeddings"], vectors)
 
-    def test_document_truncates_notes_and_collapses_whitespace(self) -> None:
-        notes = "word\n\n" * (NOTES_MAX_WORDS + 10)
-        document = build_document({"title": "Long", "notes": notes})
+    def test_chunks_overlap_by_one_sentence_and_respect_the_limit(self) -> None:
+        sentences = ["one two three.", "four five six.", "seven eight nine."]
         self.assertEqual(
-            document, "title: Long | text: " + " ".join(["word"] * NOTES_MAX_WORDS)
+            chunk_sentences(sentences, max_words=6),
+            ["one two three. four five six.", "four five six. seven eight nine."],
         )
 
-    def test_search_uses_query_prompt_and_reuses_model(self) -> None:
-        vector = np.ones((1, 768), dtype=np.float32)
-        self.model.encode_query.return_value = vector
-        self.collection.query.return_value = {"ids": [["UNRATE"]]}
+    def test_long_sentence_becomes_its_own_chunk(self) -> None:
+        long = " ".join(["word"] * 10) + "."
         self.assertEqual(
-            self.store.search("labor market", top_k=3),
-            {"ids": [["UNRATE"]]},
+            chunk_sentences(["short.", long, "end."], max_words=5),
+            ["short.", long, "end."],
         )
-        self.model.encode_query.assert_called_once_with(["labor market"])
-        self.assertIs(
-            self.collection.query.call_args.kwargs["query_embeddings"], vector
+
+    def test_every_chunk_repeats_the_series_header(self) -> None:
+        notes = " ".join(f"Sentence number {i} is here." for i in range(60))
+        chunks = build_chunks({"title": "Long", "units": "Percent", "notes": notes})
+        self.assertGreater(len(chunks), 1)
+        for chunk in chunks:
+            self.assertTrue(
+                chunk.startswith("title: Long | text: Units: Percent. Sentence")
+            )
+            self.assertLessEqual(
+                len(chunk.split()), CHUNK_WORDS + 6
+            )  # + the header words
+
+    def test_search_returns_top_k_distinct_series(self) -> None:
+        self.collection.count.return_value = 100
+        self.collection.query.return_value = {
+            "ids": [["UNRATE#1", "UNRATE#0", "PAYEMS#0"]],
+            "documents": [["unrate 1", "unrate 0", "payems 0"]],
+            "metadatas": [
+                [
+                    {"series_id": "UNRATE"},
+                    {"series_id": "UNRATE"},
+                    {"series_id": "PAYEMS"},
+                ]
+            ],
+            "distances": [[0.1, 0.2, 0.3]],
+        }
+        results = self.store.search("jobs", top_k=2)
+        self.assertEqual([r["id"] for r in results], ["UNRATE", "PAYEMS"])
+        self.assertEqual(results[0]["chunk_id"], "UNRATE#1")
+        self.assertEqual(self.collection.query.call_args.kwargs["n_results"], 8)
+        self.model.encode_query.assert_called_once_with(["jobs"])
+
+    def test_search_asks_for_more_chunks_until_it_has_top_k_series(self) -> None:
+        self.collection.count.return_value = 100
+        one_series = {
+            "ids": [["A#0"]],
+            "documents": [["a"]],
+            "metadatas": [[{"series_id": "A"}]],
+            "distances": [[0.1]],
+        }
+        two_series = {
+            "ids": [["A#0", "B#0"]],
+            "documents": [["a", "b"]],
+            "metadatas": [[{"series_id": "A"}, {"series_id": "B"}]],
+            "distances": [[0.1, 0.2]],
+        }
+        self.collection.query.side_effect = [one_series, two_series]
+        self.assertEqual(
+            [r["id"] for r in self.store.search("jobs", top_k=2)], ["A", "B"]
         )
-        self.assertEqual(self.collection.query.call_args.kwargs["n_results"], 3)
-        self.model_factory.assert_called_once()
+        self.assertEqual(
+            [c.kwargs["n_results"] for c in self.collection.query.call_args_list],
+            [8, 16],
+        )
+
+    def test_search_on_empty_database_returns_nothing(self) -> None:
+        self.collection.count.return_value = 0
+        self.assertEqual(self.store.search("jobs"), [])
+        self.collection.query.assert_not_called()
 
     def test_sdk_failure_is_not_silenced(self) -> None:
         self.model.encode.side_effect = RuntimeError("Embedding failed")
         with self.assertRaisesRegex(RuntimeError, "Embedding failed"):
             self.store.add([{"id": "UNRATE", "title": "Unemployment Rate"}])
-        self.collection.upsert.assert_not_called()
+        self.collection.add.assert_not_called()
 
-    def test_explicit_id_uses_exact_index_record(self) -> None:
-        self.collection.get.return_value = {
-            "ids": ["UNRATE"],
-            "documents": ["doc"],
-            "metadatas": [{}],
-        }
-        result = self.store.search("UNRATE increased from 2024-05-01 to 2024-06-01.")
-        self.assertEqual(result["ids"], [["UNRATE"]])
-        self.assertEqual(result["match_type"], "exact_id")
+
+class IndexCompatibilityTests(unittest.TestCase):
+    setUp = ChromaStoreTests.setUp
+
+    def test_rejects_incompatible_index(self):
+        self.collection.metadata = {"embedding_revision": "old"}
+        with self.assertRaisesRegex(RuntimeError, "Incompatible index"):
+            FredVectorStore(Path("test_chroma"))
+
+    def test_empty_search_does_not_encode(self):
+        self.collection.count.return_value = 0
+        self.assertEqual(self.store.search("jobs"), [])
         self.model.encode_query.assert_not_called()
 
-    def test_reviewed_alias_has_priority_over_semantic_neighbors(self) -> None:
+    def test_explicit_id_uses_first_chunk_without_encoding(self):
         self.collection.get.return_value = {
-            "ids": ["UNRATE"],
+            "ids": ["UNRATE#0"],
             "documents": ["national"],
-            "metadatas": [{}],
+            "metadatas": [{"series_id": "UNRATE"}],
         }
-        self.collection.query.return_value = {
-            "ids": [["A", "B", "C"]],
-            "documents": [["a", "b", "c"]],
-            "metadatas": [[{}, {}, {}]],
-            "distances": [[0.1, 0.2, 0.3]],
+        result = self.store.search("The UNRATE increased from May 2024 to June 2024.")
+        self.assertEqual(result[0]["id"], "UNRATE")
+        self.assertEqual(result[0]["chunk_id"], "UNRATE#0")
+        self.assertEqual(result[0]["match_type"], "exact_id")
+        self.model.encode_query.assert_not_called()
+        self.collection.get.assert_called_once_with(
+            ids=["UNRATE#0"], include=["documents", "metadatas"]
+        )
+
+    def test_alias_priority_preserves_distinct_series_and_chunk_ids(self):
+        self.collection.get.return_value = {
+            "ids": ["UNRATE#0"],
+            "documents": ["national"],
+            "metadatas": [{"series_id": "UNRATE"}],
         }
-        result = self.store.search(
-            "The U.S. unemployment rate increased from May 2024 to June 2024.", top_k=3
-        )
-        self.assertEqual(result["ids"], [["UNRATE", "A", "B"]])
-        self.assertEqual(
-            result["match_types"], [["reviewed_alias", "semantic", "semantic"]]
-        )
-        self.assertEqual(result["distances"], [[0.0, 0.1, 0.2]])
-        self.model.encode_query.assert_called_once()
+        neighbors = [
+            {"id": "PAYEMS", "chunk_id": "PAYEMS#2", "match_type": "semantic"},
+            {"id": "UNRATE", "chunk_id": "UNRATE#1", "match_type": "semantic"},
+            {"id": "CPIAUCSL", "chunk_id": "CPIAUCSL#0", "match_type": "semantic"},
+        ]
+        with patch.object(self.store, "semantic_search", return_value=neighbors):
+            rows = self.store.search("The U.S. unemployment rate increased.", top_k=3)
+        self.assertEqual([row["id"] for row in rows], ["UNRATE", "PAYEMS", "CPIAUCSL"])
+        self.assertEqual(rows[0]["match_type"], "reviewed_alias")
+        self.assertEqual(rows[1]["chunk_id"], "PAYEMS#2")
 
 
 if __name__ == "__main__":

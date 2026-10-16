@@ -1,5 +1,7 @@
 # The Antagonist — Project and Implementation Guide
 
+**October 16 integration update:** [D19](decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
+
 **Version 1.0 · October 4, 2026 · Team: Harel, Pam, Martin**
 
 **Repository:** `the-antagonist`, used for MS2 and every later milestone.  

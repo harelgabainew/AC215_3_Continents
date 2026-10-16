@@ -1,39 +1,33 @@
 from pathlib import Path
+import hashlib
+import json
 
 import chromadb
 import torch
 from sentence_transformers import SentenceTransformer
 
-from services.rag_api.cleaning import clean_notes
 from services.rag_api.catalog import FINGERPRINT, IDS, ALIASES
+from services.rag_api.chunking import build_chunks, DOCUMENT_VERSION, POLICY
 
 MODEL = "google/embeddinggemma-2"
 REVISION = "914f7f89142e33e77833254d9c9b90c3cef7303b"
-NOTES_MAX_WORDS = 150
 INDEX_METADATA = {
     "embedding_revision": REVISION,
-    "document_version": "title-fields-notes150-v1",
+    "document_version": DOCUMENT_VERSION,
     "catalog_fingerprint": FINGERPRINT,
+    "chunking_fingerprint": hashlib.sha256(
+        json.dumps(POLICY, sort_keys=True).encode()
+    ).hexdigest(),
 }
-COLLECTION = f"fred_series_{FINGERPRINT[:16]}"
-
-
-def build_document(item: dict[str, object]) -> str:
-    fields = [
-        f"Units: {item['units']}." if item.get("units") else "",
-        f"Frequency: {item['frequency']}." if item.get("frequency") else "",
-        f"{item['seasonal_adjustment']}." if item.get("seasonal_adjustment") else "",
-        " ".join(clean_notes(str(item.get("notes") or "")).split()[:NOTES_MAX_WORDS]),
-    ]
-    return f"title: {item['title']} | text: " + " ".join(
-        field for field in fields if field
-    )
+# Policy and encoder changes get a separate collection; preserve old indexes.
+INDEX_HASH = hashlib.sha256(
+    json.dumps(INDEX_METADATA, sort_keys=True).encode()
+).hexdigest()
+COLLECTION = f"fred_series_{FINGERPRINT[:16]}_{INDEX_HASH[:16]}"
 
 
 class FredVectorStore:
     def __init__(self, path: str | Path = Path(__file__).parent / "chroma") -> None:
-        # Without these two settings the model also loads its unused vision and audio
-        # weights (744M instead of 271M parameters) and runs in bfloat16.
         self.model = SentenceTransformer(
             MODEL,
             revision=REVISION,
@@ -48,68 +42,92 @@ class FredVectorStore:
             metadata=INDEX_METADATA,
         )
         if self.collection.metadata != INDEX_METADATA:
-            raise RuntimeError(
-                "Incompatible index metadata; use a fresh index for this embedding revision."
-            )
+            raise RuntimeError("Incompatible index metadata; build a fresh index.")
 
     def add(self, series: list[dict[str, object]]) -> None:
-        documents = [build_document(item) for item in series]
-        self.collection.upsert(
-            ids=[str(item["id"]) for item in series],
-            documents=documents,
-            metadatas=[
-                {
-                    key: str(item[key])
-                    for key in ("title", "units", "frequency", "seasonal_adjustment")
-                    if item.get(key) is not None
-                }
-                for item in series
-            ],
-            embeddings=self.model.encode(documents, show_progress_bar=True),
-        )
-
-    def semantic_search(self, text: str, top_k: int = 5):
-        count = self.collection.count()
-        if not count:
-            return {
-                "ids": [[]],
-                "documents": [[]],
-                "metadatas": [[]],
-                "distances": [[]],
+        if not series:
+            return
+        ids, documents, metadatas = [], [], []
+        for item in series:
+            metadata = {
+                key: str(item[key])
+                for key in ("title", "units", "frequency", "seasonal_adjustment")
+                if item.get(key) is not None
             }
-        return self.collection.query(
-            query_embeddings=self.model.encode_query([text]),
-            n_results=min(top_k, count),
+            for number, chunk in enumerate(build_chunks(item)):
+                ids.append(f"{item['id']}#{number}")
+                documents.append(chunk)
+                metadatas.append({"series_id": str(item["id"]), **metadata})
+        embeddings = self.model.encode(documents, show_progress_bar=True)
+        # Encode before changing storage. Interrupted writes are repaired by ingestion.
+        self.collection.delete(
+            where={"series_id": {"$in": [str(item["id"]) for item in series]}}
+        )
+        self.collection.add(
+            ids=ids, documents=documents, metadatas=metadatas, embeddings=embeddings
         )
 
-    def search(self, text: str, top_k: int = 5):
+    def semantic_search(self, text: str, top_k: int = 5) -> list[dict]:
+        """Return distinct series, each represented by its closest metadata chunk."""
+        total = self.collection.count()
+        if total == 0:
+            return []
+        embedding = self.model.encode_query([text])
+        n_results = top_k * 4
+        while True:
+            results = self.collection.query(
+                query_embeddings=embedding, n_results=min(n_results, total)
+            )
+            best = {}
+            for chunk_id, document, metadata, distance in zip(
+                results["ids"][0],
+                results["documents"][0],
+                results["metadatas"][0],
+                results["distances"][0],
+            ):
+                best.setdefault(
+                    metadata["series_id"],
+                    {
+                        "id": metadata["series_id"],
+                        "chunk_id": chunk_id,
+                        "document": document,
+                        "metadata": metadata,
+                        "distance": distance,
+                        "match_type": "semantic",
+                    },
+                )
+            if len(best) >= top_k or n_results >= total:
+                return list(best.values())[:top_k]
+            n_results *= 2
+
+    def exact_series(self, series_id: str, match_type: str) -> list[dict]:
+        # Every chunk repeats the metadata header. Use the first for a rule match.
+        records = self.collection.get(
+            ids=[f"{series_id}#0"], include=["documents", "metadatas"]
+        )
+        if not records["ids"]:
+            return []
+        return [
+            {
+                "id": series_id,
+                "chunk_id": records["ids"][0],
+                "document": records["documents"][0],
+                "metadata": records["metadatas"][0],
+                "distance": 0.0,
+                "match_type": match_type,
+            }
+        ]
+
+    def search(self, text: str, top_k: int = 5) -> list[dict]:
         words = text.strip().split()
+        if not words:
+            return []
         token = (
             words[1] if words[0].lower() == "the" and len(words) > 1 else words[0]
         ).upper()
         if token in IDS:
-            records = self.collection.get(
-                ids=[token], include=["documents", "metadatas"]
-            )
-            return {
-                "ids": [records["ids"]],
-                "documents": [records["documents"]],
-                "metadatas": [records["metadatas"]],
-                "distances": [[0.0] * len(records["ids"])],
-                "match_type": "exact_id",
-            }
-        count = self.collection.count()
-        if count == 0:
-            return {
-                "ids": [[]],
-                "documents": [[]],
-                "metadatas": [[]],
-                "distances": [[]],
-            }
-        embedding = self.model.encode_query([text])
-        results = self.collection.query(
-            query_embeddings=embedding, n_results=min(top_k, count)
-        )
+            return self.exact_series(token, "exact_id")
+        results = self.semantic_search(text, top_k)
         normalized = " ".join(text.lower().split()).removeprefix("the ")
         alias_id = next(
             (
@@ -121,16 +139,9 @@ class FredVectorStore:
         )
         if not alias_id:
             return results
-        exact = self.collection.get(ids=[alias_id], include=["documents", "metadatas"])
-        if not exact["ids"]:
-            return results
-        keep = [
-            i for i, series_id in enumerate(results["ids"][0]) if series_id != alias_id
-        ][: top_k - 1]
-        combined = {
-            key: [[exact[key][0]] + [results[key][0][i] for i in keep]]
-            for key in ("ids", "documents", "metadatas")
-        }
-        combined["distances"] = [[0.0] + [results["distances"][0][i] for i in keep]]
-        combined["match_types"] = [["reviewed_alias"] + ["semantic"] * len(keep)]
-        return combined
+        exact = self.exact_series(alias_id, "reviewed_alias")
+        return (
+            (exact + [row for row in results if row["id"] != alias_id])[:top_k]
+            if exact
+            else results
+        )

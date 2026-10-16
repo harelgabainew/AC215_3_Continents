@@ -8,6 +8,8 @@ from antagonist_api.catalog import CATALOG
 def record(candidate):
     return {
         "id": candidate.series_id,
+        "chunk_id": f"{candidate.series_id}#2",
+        "document_version": CATALOG["document_version"],
         "document": "test document",
         "distance": 0.2,
         "metadata": {
@@ -36,6 +38,7 @@ def test_calls_real_boundary_and_keeps_distance(monkeypatch, candidate):
     rows = SeriesRetriever("http://rag").retrieve("claim")
     assert calls[0][0] == "http://rag/search"
     assert calls[0][1]["json"] == {"query": "claim", "top_k": 5}
+    assert rows[0].chunk_id == "UNRATE#2"
     assert rows[0].score == 0.2
     assert "lower is closer" in rows[0].score_type
     assert rows[0].snapshot_id is None
@@ -75,5 +78,24 @@ def test_malformed_metadata_is_operational_error(monkeypatch, candidate):
 @pytest.mark.parametrize("body", [{}, [{}], None])
 def test_malformed_search_is_an_operational_error(monkeypatch, body):
     monkeypatch.setattr(httpx, "post", lambda *a, **k: reply(body))
+    with pytest.raises(DependencyUnavailable):
+        SeriesRetriever().retrieve("claim")
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("document_version", "old"),
+        ("catalog_fingerprint", "old"),
+        ("chunk_id", "PAYEMS#0"),
+        ("chunk_id", "UNRATE"),
+        ("chunk_id", "UNRATE#-1"),
+        ("chunk_id", None),
+    ],
+)
+def test_rejects_incompatible_chunk_provenance(monkeypatch, candidate, field, value):
+    row = record(candidate)
+    row[field] = value
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: reply([row]))
     with pytest.raises(DependencyUnavailable):
         SeriesRetriever().retrieve("claim")

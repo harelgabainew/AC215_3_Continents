@@ -39,6 +39,19 @@ class SeriesRetriever:
                     )
                 if record["catalog_fingerprint"] != CATALOG["fingerprint"]:
                     raise ValueError("Metadata catalog differs from the running API")
+                if record["document_version"] != CATALOG["document_version"]:
+                    raise ValueError("Document policy differs from the running API")
+                chunk_id = record["chunk_id"]
+                if not isinstance(chunk_id, str):
+                    raise ValueError("Invalid chunk ID")
+                prefix, separator, number = chunk_id.rpartition("#")
+                if (
+                    prefix != series_id
+                    or not separator
+                    or not number.isascii()
+                    or not number.isdecimal()
+                ):
+                    raise ValueError("Invalid chunk ID")
                 if any(
                     meta.get(k) != approved[k]
                     for k in ("title", "units", "frequency", "seasonal_adjustment")
@@ -52,7 +65,7 @@ class SeriesRetriever:
                         frequency=meta["frequency"],
                         seasonal_adjustment=meta["seasonal_adjustment"],
                         provider=approved["provider"],
-                        chunk_id=series_id,
+                        chunk_id=chunk_id,
                         score=record["distance"],
                         score_type={
                             "exact_id": "exact series ID match",
