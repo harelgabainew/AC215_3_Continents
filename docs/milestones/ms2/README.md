@@ -1,7 +1,18 @@
 # MS2 — FRED-first reproducible vertical slice
 
-> **TODO — Milestone 2** · Coordinator: Harel · Tracker: MS2-026 – MS2-030 · Gates G0–G6
+Coordinator: Harel. The bounded live FRED path, calculations and model baselines
+are implemented. Broader milestone acceptance, team review and submission are
+still separate tasks.
+
+- [October 16 integration summary](integration-update-2026-10-16.md): complete change summary, validation and fresh-checkout instructions.
+- [1,000-series expansion](fred-1000-expansion.md): metadata catalog, examples and exact-ID execution.
+- [Calculations and series selector](calculations-and-selector.md): numerical policies and optional upstream model.
+- [Four-class verdict model](verdict-model.md): primary learned target, shadow inference and evaluation limits.
+- [Recorded evidence](evidence/README.md): source-backed checks and synthetic evaluation reports.
 
 Due (published, checked 2026-10-04): **October 20, 2026, 10:00 PM ET**. Submit the `milestone2` branch and its full commit hash on Canvas, plus a 15-minute team presentation. Re-check Canvas/Ed.
 
-For MS2: fill in the milestone record (Tracker §10), link to `evidence/`, the slides, and the scope disclosures. Record the submitted hash outside the frozen tree (Guide §12.4).
+Remaining submission work: fill in the milestone record (Tracker §10), finalize
+slides and scope disclosures, and record the submitted hash outside the frozen
+tree (Guide §12.4). Publishing development work to `main` is not the milestone
+submission or team acceptance.

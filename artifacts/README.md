@@ -1,5 +1,17 @@
-# artifacts
+# Local model artifacts
 
-> **TODO — Milestone 2** · Owner: Harel (models/eval) · Pam (storage/mounts) · D06 · REQ-ML-007
+This directory holds generated model JSON, feature caches and evaluation runs.
+These outputs are ignored by Git; a fresh checkout must run training before
+enabling either model path. The API mounts this directory read-only.
 
-Git-ignored local outputs: model bundles, evaluation runs, generated reports. Weights never go into git. Tracked reference files and the model-manifest location will be decided under D06. No model has been trained, so there are no artifacts yet.
+| Output | Purpose | Reproduce from the repository root |
+|---|---|---|
+| `verdict-v1/model.json`, `evaluation.json` | Four-class decision-tree verdict baseline, shadow mode | `docker compose --profile training run --build --rm train-verdict` |
+| `series-selector-v1/model.json`, `evaluation.json` | Optional logistic-regression series selector | Start `rag_api`, then `docker compose --profile training run --build --rm train` |
+
+Both models have been trained and tested locally. Small, sanitized evaluation
+reports and recorded HTTP responses are tracked under
+[`docs/milestones/ms2/evidence`](../docs/milestones/ms2/evidence/README.md).
+Training data and provenance live in [`ml/data/training`](../ml/data/training/README.md).
+Runtime observation histories are not stored here. Model distribution/storage
+beyond reproducible local training still requires the team's D06 decision.

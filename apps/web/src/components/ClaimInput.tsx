@@ -35,7 +35,7 @@ export default function ClaimInput({
   return (
     <>
       <div className="panel-title">
-        <span className="small-label">Write one economic claim, or try an example.</span>
+        <span className="small-label">Compare two observations, or choose a FRED example below.</span>
         <button type="button" className="text-button" onClick={onLoadExample} disabled={disabled}>
           <span aria-hidden="true">↺</span>
           Load example
@@ -50,7 +50,7 @@ export default function ClaimInput({
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}
         disabled={disabled}
-        placeholder="e.g. The unemployment rate increased from 2023 to 2024."
+        placeholder="e.g. The U.S. unemployment rate increased from May 2024 to June 2024."
         aria-invalid={overLimit}
         aria-describedby="claim-count"
       />

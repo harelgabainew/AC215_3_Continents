@@ -1,0 +1,489 @@
+{
+  "checked_at": "2026-10-15T18:28:33.853277+00:00",
+  "responses": [
+    {
+      "schema_version": "0.5.0",
+      "analysis_id": "4eecf824-a335-4579-abc3-1844416e7bd6",
+      "execution_mode": "live",
+      "submitted_text": "UNRATE increased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "tree-verdict-8d99ff641f5bcd5d",
+      "verifier_version": "fred-calculations-3",
+      "catalog_version": "fred-calculations-3",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "UNRATE increased from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-calculation-rules-3"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T18:28:27.494793Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T18:28:27.494793Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 > 3.9",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "Exact observations: 2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 is true."
+          },
+          "explanation": "Exact observations: 2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 is true.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-calculation-rules-3"
+          },
+          "verdict_model": {
+            "verdict": "SUPPORTED",
+            "model_version": "tree-verdict-8d99ff641f5bcd5d",
+            "mode": "shadow"
+          }
+        }
+      ],
+      "warnings": [
+        "The four-class verdict model runs in shadow mode for evaluation; the displayed verdict comes from the deterministic verifier.",
+        "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+        "Series selection, dates and operations use explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.5.0",
+      "analysis_id": "c8744a95-579a-4d12-a2ad-d67784c8bd91",
+      "execution_mode": "live",
+      "submitted_text": "UNRATE decreased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "tree-verdict-8d99ff641f5bcd5d",
+      "verifier_version": "fred-calculations-3",
+      "catalog_version": "fred-calculations-3",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "UNRATE decreased from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": "lower",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-calculation-rules-3"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T18:28:29.867960Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T18:28:29.867960Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 < 3.9",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "Exact observations: 2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 < 3.9 is false."
+          },
+          "explanation": "Exact observations: 2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 < 3.9 is false.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-calculation-rules-3"
+          },
+          "verdict_model": {
+            "verdict": "REFUTED",
+            "model_version": "tree-verdict-8d99ff641f5bcd5d",
+            "mode": "shadow"
+          }
+        }
+      ],
+      "warnings": [
+        "The four-class verdict model runs in shadow mode for evaluation; the displayed verdict comes from the deterministic verifier.",
+        "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+        "Series selection, dates and operations use explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.5.0",
+      "analysis_id": "626669ed-db24-4df4-ad6b-c862a471d882",
+      "execution_mode": "live",
+      "submitted_text": "UNRATE increased from May 2098 to June 2098.",
+      "snapshot_id": null,
+      "model_version": "tree-verdict-8d99ff641f5bcd5d",
+      "verifier_version": "fred-calculations-3",
+      "catalog_version": "fred-calculations-3",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "UNRATE increased from May 2098 to June 2098.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2098-05-01",
+            "period_b": "2098-06-01",
+            "aggregation": "Exact observation comparison",
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-calculation-rules-3"
+          },
+          "eligibility": "in_scope",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "reasons": [
+            {
+              "code": "MISSING_OBSERVATIONS",
+              "message": "Both exact dated observations are required; no nearest-date substitution is made."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Both exact dated observations are required; no nearest-date substitution is made.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-calculation-rules-3"
+          },
+          "verdict_model": {
+            "verdict": "NO_CONCLUSION",
+            "model_version": "tree-verdict-8d99ff641f5bcd5d",
+            "mode": "shadow"
+          }
+        }
+      ],
+      "warnings": [
+        "The four-class verdict model runs in shadow mode for evaluation; the displayed verdict comes from the deterministic verifier.",
+        "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+        "Series selection, dates and operations use explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.5.0",
+      "analysis_id": "bf2f7d21-37b4-458f-801a-d970380be2df",
+      "execution_mode": "live",
+      "submitted_text": "Unemployment increased recently.",
+      "snapshot_id": null,
+      "model_version": "tree-verdict-8d99ff641f5bcd5d",
+      "verifier_version": "fred-calculations-3",
+      "catalog_version": "fred-calculations-3",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "Unemployment increased recently.",
+            "metric": null,
+            "series_id": null,
+            "geography": null,
+            "period_a": null,
+            "period_b": null,
+            "aggregation": null,
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": null,
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": null,
+            "unresolved_fields": [
+              "interpretation"
+            ],
+            "parser_version": "fred-calculation-rules-3"
+          },
+          "eligibility": "ambiguous",
+          "verdict": null,
+          "reasons": [
+            {
+              "code": "UNRESOLVED_INTERPRETATION",
+              "message": "Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported.",
+          "selected_series": null,
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-calculation-rules-3"
+          },
+          "verdict_model": {
+            "verdict": "NO_CONCLUSION",
+            "model_version": "tree-verdict-8d99ff641f5bcd5d",
+            "mode": "shadow"
+          }
+        }
+      ],
+      "warnings": [
+        "The four-class verdict model runs in shadow mode for evaluation; the displayed verdict comes from the deterministic verifier.",
+        "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+        "Series selection, dates and operations use explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.5.0",
+      "analysis_id": "969e7785-b694-44bf-a4d2-31a840735e8b",
+      "execution_mode": "live",
+      "submitted_text": "Policy caused unemployment to rise.",
+      "snapshot_id": null,
+      "model_version": "tree-verdict-8d99ff641f5bcd5d",
+      "verifier_version": "fred-calculations-3",
+      "catalog_version": "fred-calculations-3",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "Policy caused unemployment to rise.",
+            "metric": null,
+            "series_id": null,
+            "geography": null,
+            "period_a": null,
+            "period_b": null,
+            "aggregation": null,
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": null,
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": null,
+            "unresolved_fields": [
+              "interpretation"
+            ],
+            "parser_version": "fred-calculation-rules-3"
+          },
+          "eligibility": "ambiguous",
+          "verdict": null,
+          "reasons": [
+            {
+              "code": "UNRESOLVED_INTERPRETATION",
+              "message": "Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported.",
+          "selected_series": null,
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-calculation-rules-3"
+          },
+          "verdict_model": {
+            "verdict": "OUT_OF_SCOPE",
+            "model_version": "tree-verdict-8d99ff641f5bcd5d",
+            "mode": "shadow"
+          }
+        }
+      ],
+      "warnings": [
+        "The four-class verdict model runs in shadow mode for evaluation; the displayed verdict comes from the deterministic verifier.",
+        "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+        "Series selection, dates and operations use explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.5.0",
+      "analysis_id": "6410e39c-a793-4fa9-80d9-2e80faf22891",
+      "execution_mode": "live",
+      "submitted_text": "GDP annual average increased from 2023 to 2024.",
+      "snapshot_id": null,
+      "model_version": "tree-verdict-8d99ff641f5bcd5d",
+      "verifier_version": "fred-calculations-3",
+      "catalog_version": "fred-calculations-3",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "GDP annual average increased from 2023 to 2024.",
+            "metric": null,
+            "series_id": null,
+            "geography": null,
+            "period_a": null,
+            "period_b": null,
+            "aggregation": null,
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": null,
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": null,
+            "unresolved_fields": [
+              "period_a",
+              "period_b"
+            ],
+            "parser_version": "fred-calculation-rules-3"
+          },
+          "eligibility": "ambiguous",
+          "verdict": null,
+          "reasons": [
+            {
+              "code": "UNRESOLVED_INTERPRETATION",
+              "message": "Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported.",
+          "selected_series": null,
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-calculation-rules-3"
+          },
+          "verdict_model": {
+            "verdict": "OUT_OF_SCOPE",
+            "model_version": "tree-verdict-8d99ff641f5bcd5d",
+            "mode": "shadow"
+          }
+        }
+      ],
+      "warnings": [
+        "The four-class verdict model runs in shadow mode for evaluation; the displayed verdict comes from the deterministic verifier.",
+        "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+        "Series selection, dates and operations use explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    }
+  ]
+}

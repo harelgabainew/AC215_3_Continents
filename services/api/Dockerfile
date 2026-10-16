@@ -1,20 +1,21 @@
-# TODO — Milestone 2
-# Purpose: Container image for the FastAPI service.
-# Owner: Pam
-#
-# Pam's MS2 responsibilities (Guide §9.1, REQ-OPS-001–004):
-# - Python virtual environments
-# - dependency reproducibility (real uv/npm lockfiles, generated not invented)
-# - Docker images
-# - Docker Compose
-# - service networking
-# - volumes
-# - Chroma persistence
-# - environment variables
-# - one-command startup
-# - troubleshooting/runbooks
-#
-# Tasks:
-# - Pinned Python base; uv sync --locked; healthcheck on /api/v1/health (MS2-006).
-# - Mount (do not bake) data, index, and model artifacts; no secrets in layers.
-# - No training-only dependencies unless inference needs them.
+FROM python:3.13-slim AS runtime
+COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+WORKDIR /app
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
+COPY packages/contracts packages/contracts
+COPY ml ml
+COPY configs configs
+COPY services/api services/api
+RUN uv sync --project services/api --locked --no-dev
+ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app/services/api/src"
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "antagonist_api.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+
+FROM runtime AS tests
+RUN uv sync --project services/api --locked
+COPY tests tests
+COPY pytest.ini pytest.ini
+COPY scripts scripts
+COPY services/rag_api/fred.py services/rag_api/fred.py
+COPY services/rag_api/cleaning.py services/rag_api/cleaning.py
+CMD ["python", "-m", "pytest", "-q", "tests/unit", "--ignore=tests/unit/test_chroma_store.py", "--ignore=tests/unit/test_rag_api.py", "--ignore=tests/unit/test_ingest.py", "tests/contracts", "tests/integration/test_analysis_pipeline.py"]

@@ -1,0 +1,181 @@
+from datetime import datetime, timezone
+import httpx
+import pytest
+from antagonist_api.errors import DependencyUnavailable
+from antagonist_api.observations import ObservationClient
+from antagonist_api.catalog import CATALOG
+
+
+def payload(period, value="3.9"):
+    today = datetime.now(timezone.utc).date().isoformat()
+    return {
+        "units": "lin",
+        "count": 1,
+        "realtime_start": today,
+        "realtime_end": today,
+        "observations": [
+            {
+                "date": period,
+                "value": value,
+                "realtime_start": today,
+                "realtime_end": today,
+            }
+        ],
+    }
+
+
+def response(body):
+    return httpx.Response(
+        200,
+        json=body,
+        request=httpx.Request(
+            "GET", "https://api.stlouisfed.org/fred/series/observations"
+        ),
+    )
+
+
+def test_fetches_only_two_points_and_preserves_provenance(monkeypatch, claim):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(kwargs["params"])
+        period = kwargs["params"]["observation_start"]
+        return response(payload(period, "3.9" if period == claim.period_a else "4.1"))
+
+    monkeypatch.setattr(httpx, "get", get)
+    rows = ObservationClient("test-secret").observations(claim)
+    assert [row.value for row in rows] == ["3.9", "4.1"]
+    assert rows[0].acquired_at == rows[1].acquired_at
+    assert rows[0].acquired_at.tzinfo
+    assert len(calls) == 2
+    assert {item["observation_start"] for item in calls} == {
+        claim.period_a,
+        claim.period_b,
+    }
+    for params in calls:
+        assert params["observation_start"] == params["observation_end"]
+        assert params["series_id"] == "UNRATE" and params["units"] == "lin"
+        assert "frequency" not in params
+    assert "realtime_start" not in calls[0]
+    assert (
+        calls[1]["realtime_start"] == calls[1]["realtime_end"] == rows[0].realtime_start
+    )
+
+
+def test_missing_is_not_zero(monkeypatch, claim):
+    monkeypatch.setattr(
+        httpx,
+        "get",
+        lambda *a, **k: response(payload(k["params"]["observation_start"], ".")),
+    )
+    assert all(
+        row.value is None for row in ObservationClient("key").observations(claim)
+    )
+
+
+def test_no_observation_is_not_an_outage(monkeypatch, claim):
+    monkeypatch.setattr(
+        httpx,
+        "get",
+        lambda *a, **k: response(
+            {**payload(claim.period_a), "count": 0, "observations": []}
+        ),
+    )
+    assert ObservationClient("key").observations(claim) == []
+
+
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "oops", "-1", "101", 3.9])
+def test_corrupt_unrate_values_are_operational_errors(monkeypatch, claim, value):
+    monkeypatch.setattr(
+        httpx,
+        "get",
+        lambda *a, **k: response(payload(k["params"]["observation_start"], value)),
+    )
+    with pytest.raises(DependencyUnavailable):
+        ObservationClient("key").observations(claim)
+
+
+@pytest.mark.parametrize(
+    "series_id,value", [("PAYEMS", "159000"), ("CPIAUCSL", "313.5"), ("T10Y2Y", "-0.4")]
+)
+def test_other_units_and_negative_spreads_are_preserved(
+    monkeypatch, claim, series_id, value
+):
+    claim.series_id = series_id
+    monkeypatch.setattr(
+        httpx,
+        "get",
+        lambda *a, **k: response(payload(k["params"]["observation_start"], value)),
+    )
+    rows = ObservationClient("key").observations(claim)
+    assert (
+        rows[0].value == value
+        and rows[0].units == CATALOG["series"][series_id]["units"]
+    )
+
+
+def test_provider_failure_redacts_key(monkeypatch, claim):
+    def fail(*a, **k):
+        raise httpx.ConnectError("https://fred.example/?api_key=VERY_SECRET")
+
+    monkeypatch.setattr(httpx, "get", fail)
+    with pytest.raises(DependencyUnavailable) as error:
+        ObservationClient("VERY_SECRET").observations(claim)
+    assert "VERY_SECRET" not in str(error.value) and error.value.__suppress_context__
+
+
+def test_missing_key_does_not_request(monkeypatch, claim):
+    monkeypatch.setattr(
+        httpx, "get", lambda *a, **k: pytest.fail("Network must not run")
+    )
+    with pytest.raises(DependencyUnavailable):
+        ObservationClient("").observations(claim)
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "duplicate",
+        "truncated",
+        "transformed",
+        "bad_realtime",
+        "wrong_date",
+        "wrong_vintage",
+    ],
+)
+def test_incomplete_or_inconsistent_payload(monkeypatch, claim, kind):
+    body = payload(claim.period_a)
+    if kind == "duplicate":
+        body["observations"] *= 2
+        body["count"] = 2
+    if kind == "truncated":
+        body["count"] = 3
+    if kind == "transformed":
+        body["units"] = "pch"
+    if kind == "bad_realtime":
+        body["observations"][0]["realtime_start"] = "not-a-date"
+    if kind == "wrong_date":
+        body["observations"][0]["date"] = "1900-01-01"
+    if kind == "wrong_vintage":
+        body["observations"][0]["realtime_start"] = "2020-01-01"
+    monkeypatch.setattr(httpx, "get", lambda *a, **k: response(body))
+    with pytest.raises(DependencyUnavailable):
+        ObservationClient("key").observations(claim)
+
+
+def test_second_request_uses_provider_date_not_the_machine_date(monkeypatch, claim):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(kwargs["params"])
+        body = payload(kwargs["params"]["observation_start"])
+        body["realtime_start"] = body["realtime_end"] = "2024-12-31"
+        body["observations"][0]["realtime_start"] = body["observations"][0][
+            "realtime_end"
+        ] = "2024-12-31"
+        return response(body)
+
+    monkeypatch.setattr(httpx, "get", get)
+    rows = ObservationClient("key").observations(claim)
+    assert calls[1]["realtime_start"] == "2024-12-31"
+    assert all(row.realtime_start == "2024-12-31" for row in rows)

@@ -1,0 +1,161 @@
+{
+  "model_version": "tree-verdict-8d99ff641f5bcd5d",
+  "model": "DecisionTreeClassifier",
+  "mode": "shadow",
+  "target": [
+    "SUPPORTED",
+    "REFUTED",
+    "NO_CONCLUSION",
+    "OUT_OF_SCOPE"
+  ],
+  "dataset_sha256": "18e43e931042935111d01def32384f0887ef574100df4eef7d2cbd6c932bc661",
+  "splits": {
+    "train": {
+      "count": 810,
+      "labels": {
+        "REFUTED": 332,
+        "SUPPORTED": 166,
+        "NO_CONCLUSION": 168,
+        "OUT_OF_SCOPE": 144
+      },
+      "source_pairs": 24,
+      "families": 8
+    },
+    "validation": {
+      "count": 192,
+      "labels": {
+        "REFUTED": 76,
+        "SUPPORTED": 38,
+        "NO_CONCLUSION": 42,
+        "OUT_OF_SCOPE": 36
+      },
+      "source_pairs": 6,
+      "families": 2
+    },
+    "test": {
+      "count": 204,
+      "labels": {
+        "SUPPORTED": 42,
+        "REFUTED": 84,
+        "NO_CONCLUSION": 42,
+        "OUT_OF_SCOPE": 36
+      },
+      "source_pairs": 6,
+      "families": 2
+    }
+  },
+  "selected": {
+    "max_depth": 8,
+    "validation_macro_f1": 1.0
+  },
+  "trials": [
+    {
+      "max_depth": 3,
+      "validation_macro_f1": 0.546106848536516
+    },
+    {
+      "max_depth": 5,
+      "validation_macro_f1": 0.8544987922705315
+    },
+    {
+      "max_depth": 8,
+      "validation_macro_f1": 1.0
+    },
+    {
+      "max_depth": 12,
+      "validation_macro_f1": 1.0
+    }
+  ],
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.16",
+  "source_hashes": {
+    "ml/src/antagonist_ml/verdict.py": "3b876ea23b8f69e9940694f35b0f31e3f3c0c8c987c70ef6089634e9e2c7233e",
+    "ml/src/antagonist_ml/training/train_verdict.py": "511fe3abd2617bacc52f9ebfa7ddf99601a7ae372b8cb7cef649b39fa477fe3b",
+    "ml/src/antagonist_ml/data/verdict_dataset.py": "9c7b151fa93dfe08174139649be7c7f01b17ee1d97e2c88c14894a1c486bf07d",
+    "services/api/src/antagonist_api/verification/quantitative_verifier.py": "780594d982834305da471433b41b7bc83ea3f32174597887dfeb9a209b4e5e84"
+  },
+  "test": {
+    "count": 204,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "labels": [
+      "NO_CONCLUSION",
+      "OUT_OF_SCOPE",
+      "REFUTED",
+      "SUPPORTED"
+    ],
+    "confusion_matrix": [
+      [
+        42,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        36,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        84,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        42
+      ]
+    ],
+    "per_class": {
+      "NO_CONCLUSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 42.0
+      },
+      "OUT_OF_SCOPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 36.0
+      },
+      "REFUTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 84.0
+      },
+      "SUPPORTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 42.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 204.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 204.0
+      }
+    },
+    "errors": []
+  },
+  "limitations": [
+    "Synthetic claims and controlled mutations; not a human-reviewed golden set.",
+    "Structured-interpretation evaluation, not an end-to-end language benchmark.",
+    "Approximates the existing verifier from engineered arithmetic and capability features.",
+    "Shares scenario templates across date-family splits; tests numeric and source-pair holdout only.",
+    "Leaf frequencies are uncalibrated scores, not probabilities of truth."
+  ]
+}

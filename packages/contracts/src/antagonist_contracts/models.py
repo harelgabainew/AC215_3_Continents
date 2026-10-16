@@ -1,0 +1,126 @@
+"""Shared contracts. Decimal values travel as strings, never floats."""
+
+from typing import Annotated, Literal
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
+
+SCHEMA_VERSION = "0.5.0"
+DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class AnalyzeRequest(Contract):
+    text: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)
+    ]
+    input_type: Literal["single_claim", "discussion"] = "single_claim"
+    reference_date: str | None = None
+
+
+class Reason(Contract):
+    code: str
+    message: str
+
+
+class SeriesCandidate(Contract):
+    series_id: str
+    title: str
+    units: str
+    frequency: str
+    seasonal_adjustment: str
+    provider: str
+    chunk_id: str
+    score: float = Field(allow_inf_nan=False)
+    score_type: str
+    embedding_revision: str
+    source_url: str | None = None
+    # Compatibility with the original synthetic examples; live data has no snapshot.
+    snapshot_id: str | None = None
+
+
+class ClaimSpec(Contract):
+    claim_id: str = "claim-1"
+    claim_text: str
+    metric: str | None = None
+    series_id: str | None = None
+    geography: str | None = None
+    period_a: str | None = None
+    period_b: str | None = None
+    aggregation: str | None = None
+    transformation: Literal["absolute_change", "relative_percent_change"] = (
+        "absolute_change"
+    )
+    comparison_basis: Literal["point", "year_over_year"] = "point"
+    operator: str | None = None
+    claimed_quantity: DecimalText | None = None
+    claimed_quantity_unit: str | None = None
+    unit: str | None = None
+    unresolved_fields: list[str] = Field(default_factory=list)
+    parser_version: str
+
+
+class Observation(Contract):
+    observation_id: str
+    series_id: str
+    date: str
+    value: DecimalText | None
+    units: str
+    source: str
+    provider: str
+    acquired_at: AwareDatetime
+    realtime_start: str | None = None
+    realtime_end: str | None = None
+    frequency: str | None = None
+    seasonal_adjustment: str | None = None
+    geography: str | None = None
+    source_url: str | None = None
+    snapshot_id: str | None = None
+    vintage_date: str | None = None
+
+
+class Calculation(Contract):
+    operation: str
+    expression: str
+    result: DecimalText
+    unit: str
+    evidence_ids: list[str]
+    interpretation: str
+
+
+class GroundingInfo(Contract):
+    implementation: Literal["rule_baseline", "trained_model", "fixture"]
+    version: str
+
+
+class VerdictPrediction(Contract):
+    verdict: Literal["SUPPORTED", "REFUTED", "NO_CONCLUSION", "OUT_OF_SCOPE"]
+    model_version: str
+    mode: Literal["shadow"] = "shadow"
+
+
+class ClaimResult(Contract):
+    claim: ClaimSpec
+    eligibility: Literal["in_scope", "ambiguous", "out_of_scope", "not_verifiable"]
+    verdict: Literal["SUPPORTED", "REFUTED", "INSUFFICIENT_EVIDENCE"] | None
+    reasons: list[Reason] = Field(default_factory=list)
+    observations: list[Observation] = Field(default_factory=list)
+    calculation: Calculation | None = None
+    explanation: str
+    selected_series: SeriesCandidate | None = None
+    grounding: GroundingInfo | None = None
+    verdict_model: VerdictPrediction | None = None
+
+
+class AnalysisResponse(Contract):
+    schema_version: str = SCHEMA_VERSION
+    analysis_id: str
+    execution_mode: Literal["disabled", "fixture", "snapshot", "live"]
+    submitted_text: str
+    snapshot_id: str | None = None
+    model_version: str | None = None
+    verifier_version: str | None = None
+    catalog_version: str | None = None
+    claim_results: list[ClaimResult]
+    warnings: list[str] = Field(default_factory=list)

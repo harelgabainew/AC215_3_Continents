@@ -34,6 +34,7 @@ interface ClaimResultCardProps {
 export default function ClaimResultCard({ result, response, headingRef }: ClaimResultCardProps) {
   const { claim, selected_series: series } = result;
   const frequency = series?.frequency ?? null;
+  const annual = claim.aggregation?.startsWith('Calendar-year');
   const provider = series?.provider ?? result.observations[0]?.provider ?? null;
   const seriesId = series?.series_id ?? claim.series_id;
   const isFred = /\bFRED\b/i.test(`${provider ?? ''} ${result.observations[0]?.source ?? ''}`);
@@ -41,15 +42,20 @@ export default function ClaimResultCard({ result, response, headingRef }: ClaimR
   const interpretation: { text: string; unresolved?: boolean }[] = [];
   if (seriesId) interpretation.push({ text: seriesId });
   if (frequency) interpretation.push({ text: frequency.toLowerCase() });
+  if (annual) interpretation.push({ text: 'annual average · 12 months per year' });
+  if (claim.comparison_basis === 'year_over_year') interpretation.push({ text: 'year-over-year' });
+  if (claim.transformation === 'relative_percent_change') interpretation.push({ text: 'relative percentage change' });
   if (claim.period_a || claim.period_b) {
     interpretation.push({
-      text: `${formatPeriod(claim.period_a, frequency)} → ${formatPeriod(claim.period_b, frequency)}`,
+      text: annual
+        ? `${claim.period_a?.slice(0, 4)} → ${claim.period_b?.slice(0, 4)}`
+        : `${formatPeriod(claim.period_a, frequency)} → ${formatPeriod(claim.period_b, frequency)}`,
     });
   }
   const operator = operatorLabel(claim.operator);
   if (operator) interpretation.push({ text: `comparison: ${operator}` });
   if (claim.claimed_quantity) {
-    interpretation.push({ text: `claimed: ${claim.claimed_quantity} ${formatUnit(claim.unit)}`.trim() });
+    interpretation.push({ text: `claimed: ${claim.claimed_quantity} ${formatUnit(claim.claimed_quantity_unit ?? claim.unit)}`.trim() });
   }
   for (const field of claim.unresolved_fields) {
     interpretation.push({ text: `unresolved: ${humanizeField(field)}`, unresolved: true });
@@ -66,12 +72,20 @@ export default function ClaimResultCard({ result, response, headingRef }: ClaimR
   if (claim.aggregation) provenance.push(['Comparison policy', claim.aggregation]);
   if (snapshotId) provenance.push(['Data snapshot', snapshotId]);
   if (firstObservation) provenance.push(['Acquired', formatTimestamp(firstObservation.acquired_at)]);
+  if (firstObservation?.realtime_start && firstObservation.realtime_end) {
+    provenance.push(['FRED realtime interval', `${firstObservation.realtime_start} to ${firstObservation.realtime_end}`]);
+  }
+  if (response.verifier_version) provenance.push(['Verifier version', response.verifier_version]);
+  if (response.catalog_version) provenance.push(['Catalog version', response.catalog_version]);
   if (series) {
     provenance.push(['Retrieval score', String(series.score), `${series.score_type}; a ranking score, not a probability`]);
     provenance.push(['Embedding revision', series.embedding_revision]);
   }
   if (result.grounding) {
     provenance.push(['Grounded by', `${GROUNDING_LABELS[result.grounding.implementation] ?? result.grounding.implementation} · ${result.grounding.version}`]);
+  }
+  if (result.verdict_model) {
+    provenance.push(['Verdict model (evaluation only)', `${result.verdict_model.verdict} · ${result.verdict_model.model_version}`, 'The deterministic verifier supplies the displayed verdict.']);
   }
   provenance.push(['Parser version', claim.parser_version]);
   provenance.push(['Analysis ID', response.analysis_id]);

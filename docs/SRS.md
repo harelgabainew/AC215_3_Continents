@@ -14,6 +14,13 @@
 
 ## Contents
 
+**2026-10-15 modeling clarification:** [D18](decisions/D18-verdict-model-target.md)
+supersedes the baseline plan's series-selection target as the primary learned
+task: classify SUPPORTED, REFUTED, NO_CONCLUSION or OUT_OF_SCOPE using the claim
+interpretation and evidence. Harel explicitly retained the deterministic verifier
+as the final authority while evaluating the model. The earlier series selector
+may remain an upstream helper. See [implementation and limits](milestones/ms2/verdict-model.md).
+
 1. [Purpose and product definition](#purpose)
 2. [Scope and delivery phases](#scope)
 3. [Actors and ownership](#actors)

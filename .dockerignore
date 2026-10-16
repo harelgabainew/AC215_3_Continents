@@ -1,4 +1,14 @@
-# TODO — Milestone 2 · Owner: Pam · Tracker: MS2-006
-# Purpose: keep build contexts small and keep secrets/bulk data out of image layers (REQ-NFR-002).
-# For MS2: exclude .env files, services/rag_api/chroma, artifacts, experiments/, node_modules,
-# virtual environments, and git metadata once the per-component build contexts are decided.
+.git
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+services/rag_api/chroma
+artifacts
+experiments
+**/*.ipynb

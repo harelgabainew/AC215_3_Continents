@@ -1,14 +1,32 @@
-# packages/contracts — shared types, schemas, interfaces
+# Shared contracts
 
-> **TODO — Milestone 2** · Coordinator: Harel · Reviewers: all producers/consumers · Tracker: MS2-004 · SRS §6
+`antagonist_contracts` is a Python dependency, not a service. Executable definitions
+are in `src/antagonist_contracts/models.py`. The API uses v0.5.0; TypeScript mirrors
+it in `apps/web/src/types/analysis.ts`.
 
-A shared dependency, not a deployed service. Python package: `antagonist_contracts` (D08), at `src/antagonist_contracts/`. If the starter's `ef_contracts` v0.1.0 is recovered, port its definitions here as the executable starting point instead of rewriting them.
+`ClaimResult.verdict_model` optionally records the separate four-class prediction
+and artifact version in shadow mode. The existing deterministic `verdict` and
+`eligibility` fields remain authoritative; model predictions never replace them.
 
-**To complete for MS2:**
-- Adopt/freeze `AnalyzeRequest`, `SeriesCandidate`, `ClaimSpec`, `Observation`, `Calculation`, `ClaimResult`, `AnalysisResponse`, and `SnapshotManifest`.
-- Interfaces: `SeriesRetriever`, `ClaimGrounder`, `ObservationClient` (fetches from FRED at analysis time, D14; renamed from `ObservationStore` pending MS2-004), `QuantitativeVerifier`.
-- Approve the reason-code enum, execution modes, and API error shapes.
-- Add index-manifest and model-manifest schemas.
-- Every schema change updates the Python models, generated JSON schema, examples, producer/consumer tests, and frontend handling in one PR.
+Decimal values are strings. Missing observations are null. Amount claims have
+an explicit claimed_quantity_unit.
+`transformation` distinguishes absolute from relative percentage change;
+`comparison_basis` identifies a monthly year-over-year comparison. Annual means
+are explicit in `aggregation` and link all 24 source observations. Live responses carry
+FRED realtime dates and acquisition timestamps, catalog/parser/verifier versions,
+and the retrieved series and embedding revision. Snapshot fields are nullable
+for compatibility with the explicitly synthetic v0.1 examples; live responses
+never claim to use an observation snapshot.
 
-**Future milestone:** `CONFLICTING` verdict, discussion/claim-span objects, evidence package/graph and agent case schemas.
+Regenerate schemas after changing models:
+
+```powershell
+uv run --project services/api --locked python scripts/export_contract_schema.py
+```
+
+Contract tests check schema/model agreement and all legacy fixture examples.
+The recorded real response is `docs/milestones/ms2/evidence/unrate-live.json`.
+It is test/demo evidence only, never an application fallback.
+
+Future discussion, snapshot manifest and trained-model manifest designs remain
+outside this first implementation.

@@ -40,7 +40,7 @@ export default function EvidenceTable({ observations, calculation, series, opera
                 {usedIds.size > 0 && !usedIds.has(o.observation_id) ? ' · not used in calculation' : ''}
               </span>
               {value === null ? (
-                <strong className="missing">Missing in snapshot</strong>
+                <strong className="missing">Missing observation</strong>
               ) : (
                 <strong>
                   {value}

@@ -4,9 +4,51 @@
 **Repository:** `the-antagonist` · **Team:** Harel, Pam, Martin  
 **Related:** [README](../README.md), [SRS](SRS.md), [project guide](PROJECT_GUIDE.md).
 
+**2026-10-16 integration update:** The current implementation includes 1,000 FRED
+series / 3,000 executable templates, live bounded observations, exact numerical
+verification, expanded calculations, an optional series selector, and a
+four-class verdict model running beside the authoritative verifier. See the
+[complete change summary](milestones/ms2/integration-update-2026-10-16.md) and
+[verdict model report](milestones/ms2/verdict-model.md).
+Release checks: 3,203 API/contract/integration tests, 30 RAG tests, two ML
+training/export tests, and 32 frontend tests passed; Docker images built.
+All three live smoke commands passed: 13 catalog comparisons, six amount claims,
+three original abstentions, 12 expanded-calculation cases and six shadow-model
+cases covering all four labels. These are development checks, not human acceptance.
+The Docker builds and offline suites also passed from a clean archive of the
+staged source, without `.env`, model artifacts or local databases. The catalog
+fingerprint was verified unchanged in that archive.
+Human-reviewed evaluation, team acceptance, another-machine rehearsal and the
+milestone presentation/submission remain pending. The dated notes and planning
+tables below are historical context, not a claim that this implemented slice
+is still a scaffold. The integration is prepared for `main`; Git history records
+the publication commit.
+
+**2026-10-15 implementation update:** Harel's branch `feat/unrate-first-example` now implements the bounded UNRATE live path: Martin's retrieval, rule grounding, official FRED observations, deterministic verification, frontend, Docker and tests. [Validation and recorded evidence](milestones/ms2/unrate-first-slice.md) and [D15 scope](decisions/D15-unrate-first-slice.md) supersede the scaffold-only baseline below for this slice. Reviewers: Martin (data/semantics), Pam (runtime). MS2-004/006/011/019–024 have implementation evidence for this subset and await review; the broader catalog, trained model, complete acceptance suite and second-machine rehearsal remain unfinished. No new commit/PR or teammate sign-off is claimed.
+
 > This document follows the project across **all milestones**. It is a manually maintained team record—not an automatic GitHub monitor. Initial implementation tasks are **PLANNED**, not completed. The existence of a scaffold, specification, or prior prototype is not evidence that the new live pipeline works. Update a status only when the linked evidence supports it.
 
 ## Contents
+
+**2026-10-15 model target correction:** Harel specified a four-class verdict model
+and explicitly retained the deterministic verifier as the final authority during
+evaluation. [D18](decisions/D18-verdict-model-target.md) and the
+[verdict pilot report](milestones/ms2/verdict-model.md) document the trained
+decision-tree baseline, 1,206 synthetic cases, shadow API integration, Docker
+training and validation. The earlier series selector remains a helper.
+Independent human evaluation remains pending.
+
+**2026-10-15 calculations/model update:** [D17](decisions/D17-calculations-and-selector.md)
+and the [implementation report](milestones/ms2/calculations-and-selector.md)
+supersede the untrained-baseline status for this bounded pilot. Percent changes,
+monthly year-over-year and complete annual means are implemented. The 288-case
+synthetic dataset, grouped splits, trained/exported three-series selector,
+retrieval comparison, inference integration and training Docker job provide
+implementation evidence for MS2-015–018. Human/natural evaluation, broader scope,
+team review, clean-checkout rehearsal and submission remain pending. Existing
+PLANNED table rows below are historical until reconciled with team review.
+
+**2026-10-15 expansion:** [D16](decisions/D16-fred-1000-examples.md) and the [1,000-series report](milestones/ms2/fred-1000-expansion.md) record Harel's authorized extension: 1,000 indexed metadata records, 3,000 executable templates, three reviewed natural-language series, quantity units, a development evaluation, and live numerical checks. No trained-model or held-out acceptance is claimed; Martin/Pam review remains pending.
 
 1. [Dashboard and baseline](#dashboard)
 2. [How to update this tracker](#maintenance)

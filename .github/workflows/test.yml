@@ -1,0 +1,21 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: API, contracts, grounding and verifier
+        run: |
+          docker build --target tests -f services/api/Dockerfile -t antagonist-api-tests .
+          docker run --rm antagonist-api-tests
+      - name: Metadata retrieval and ingestion
+        run: |
+          docker build --target tests -f services/rag_api/Dockerfile -t antagonist-rag-tests .
+          docker run --rm antagonist-rag-tests
+      - name: Frontend tests, typecheck and production build
+        run: docker build -f apps/web/Dockerfile -t antagonist-web .
+      - name: Offline model training and exported inference
+        run: |
+          docker build --target tests -f ml/Dockerfile -t antagonist-ml-tests .
+          docker run --rm antagonist-ml-tests

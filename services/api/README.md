@@ -1,18 +1,42 @@
-# services/api — HTTP API, orchestration, verifier
+# Analysis API
 
-> **TODO — Milestone 2** · Lead: **Martin (D01)** · Reviewer: Harel (semantics/integration), Pam (runtime) · Tracker: MS2-019, MS2-020 · SRS: REQ-API-*, REQ-VER-*, REQ-IN-001–004
+The implemented path is metadata retrieval -> rule or trained series selection
+with explicit date/operator rules -> two bounded official FRED requests ->
+deterministic comparison, across a pinned 1,000-series catalog.
+UNRATE, PAYEMS and CPIAUCSL also support reviewed natural-language aliases and amount claims.
 
-Long-running FastAPI service. It validates requests, orchestrates retrieval → grounding → exact observation request to FRED (D14) → deterministic verification, and returns a versioned `AnalysisResponse`.
+- `GET /api/v1/health`: process liveness, no external requests.
+- `GET /api/v1/ready`: executes the example through retrieval and FRED; 503 until it works.
+- `POST /api/v1/analyze`: one text claim; returns contract v0.5.0.
+- `GET /api/v1/examples`: all 1,000 series with three executable examples each; no numeric values.
+- 422: invalid request; 501: discussion input; 503: dependency failure.
+- 200: supported/refuted claim or a reasoned abstention. Service failure never becomes a verdict.
 
-**To complete for MS2:**
-- `GET /api/v1/health` (liveness), `GET /api/v1/ready` (real-analysis readiness with a reason; 503 until ready), `POST /api/v1/analyze`.
-- Accept only implemented modes; reject `input_type=discussion` with an unsupported-capability response until REQ-IN-005.
-- Keep error classes distinct: 422 validation, 501 unimplemented, 503 dependency/not-ready, 200 including semantic abstention.
-- Deterministic verifier: exact point comparisons first (higher/lower/unchanged); further operators only behind approved gates (SRS §7).
-- Abstention reason codes; technical failures never become `REFUTED`.
-- Readiness checks index/model/verifier compatibility and FRED access (`FRED_API_KEY` present, provider reachable); no hidden fixture fallback.
-- FRED unavailable, timeout, or rate limit at analysis time → 503, never a verdict.
-- Run logging: run ID, stage durations, versions, outcome; no secrets or unnecessary user text.
-- Call the grounding **inference interface**, never a notebook; disclose rule-based vs trained vs fixture.
+Start everything from the repository root with `docker compose up --build -d`.
+The API is at http://127.0.0.1:8002/docs; the frontend uses its same-origin proxy.
 
-**Future milestone:** agent orchestration over the shared evidence package (FUT-003), discussion/partial-result semantics (FUT-002), `CONFLICTING` verdict (REQ-VER-007), queue/async API only if measured demand justifies it.
+For local API development while Docker serves retrieval:
+
+```powershell
+$env:PYTHONPATH = 'services/api/src'
+$env:RAG_API_URL = 'http://127.0.0.1:8001'
+uv run --project services/api --locked --env-file .env python -m uvicorn antagonist_api.main:app --port 8003
+```
+
+The server reads `FRED_API_KEY` from its environment. It does not read or expose
+the root .env itself. Compose and the explicit uv flag load that file.
+For local development, override `GROUNDING_MODEL_PATH` with the absolute host
+model path; `/app/artifacts/...` is a Docker-only path. Also override
+`VERDICT_MODEL_PATH` if enabled. See the root training guide.
+
+`VERDICT_MODEL_PATH` enables a four-label classifier in shadow mode. Its prediction
+is returned separately as `claim_results[].verdict_model`; it cannot override the
+deterministic verdict. [Training, semantics and limits](../../docs/milestones/ms2/verdict-model.md).
+
+New calculations: positive-baseline relative percentages, monthly year-over-year
+comparisons, and complete calendar-year means for the three reviewed monthly
+series. Missing months abstain. A configured model must load and match the
+catalog/embedding versions; missing or incompatible artifacts return 503.
+
+Current scope and validation evidence: [1,000-series expansion](../../docs/milestones/ms2/fred-1000-expansion.md).
+Tests: [root test guide](../../tests/README.md).

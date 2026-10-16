@@ -1,0 +1,2171 @@
+{
+  "checked_at": "2026-10-15T17:14:15.152593+00:00",
+  "base_url": "http://127.0.0.1:5175",
+  "readiness": {
+    "ready": true,
+    "mode": "live",
+    "series_count": 1000,
+    "natural_language_series": [
+      "UNRATE",
+      "PAYEMS",
+      "CPIAUCSL"
+    ]
+  },
+  "comparisons": [
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "00d497ba-7492-418e-85e6-e8a193ff3fa7",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:43.817134Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:43.817134Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 > 3.9",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 is true."
+          },
+          "explanation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 is true.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "cc0ac434-98d8-4ff6-a37a-1ed44b9397bf",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. unemployment rate decreased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. unemployment rate decreased from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "lower",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:45.390823Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:45.390823Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 < 3.9",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 < 3.9 is false."
+          },
+          "explanation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 < 3.9 is false.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "0b2d7594-45ea-4b9e-a810-8d5566d064cf",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. unemployment rate was unchanged from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. unemployment rate was unchanged from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "unchanged",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:46.946165Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:46.946165Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 = 3.9",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 = 3.9 is false."
+          },
+          "explanation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 = 3.9 is false.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "b2221df6-c280-4363-a99a-377a6b537a90",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. total nonfarm payroll employment increased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. total nonfarm payroll employment increased from May 2024 to June 2024.",
+            "metric": "All Employees, Total Nonfarm",
+            "series_id": "PAYEMS",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Thousands of Persons",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "PAYEMS:2024-05-01",
+              "series_id": "PAYEMS",
+              "date": "2024-05-01",
+              "value": "157608",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:48.537384Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "PAYEMS:2024-06-01",
+              "series_id": "PAYEMS",
+              "date": "2024-06-01",
+              "value": "157695",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:48.537384Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "157695 > 157608",
+            "expression": "157695 - 157608",
+            "result": "87",
+            "unit": "Thousands of Persons",
+            "evidence_ids": [
+              "PAYEMS:2024-05-01",
+              "PAYEMS:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 > 157608 is true."
+          },
+          "explanation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 > 157608 is true.",
+          "selected_series": {
+            "series_id": "PAYEMS",
+            "title": "All Employees, Total Nonfarm",
+            "units": "Thousands of Persons",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "PAYEMS",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "d461335e-32b6-4756-b4be-ef27170947fb",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. total nonfarm payroll employment decreased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. total nonfarm payroll employment decreased from May 2024 to June 2024.",
+            "metric": "All Employees, Total Nonfarm",
+            "series_id": "PAYEMS",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "lower",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Thousands of Persons",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "PAYEMS:2024-05-01",
+              "series_id": "PAYEMS",
+              "date": "2024-05-01",
+              "value": "157608",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:50.082838Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "PAYEMS:2024-06-01",
+              "series_id": "PAYEMS",
+              "date": "2024-06-01",
+              "value": "157695",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:50.082838Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "157695 < 157608",
+            "expression": "157695 - 157608",
+            "result": "87",
+            "unit": "Thousands of Persons",
+            "evidence_ids": [
+              "PAYEMS:2024-05-01",
+              "PAYEMS:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 < 157608 is false."
+          },
+          "explanation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 < 157608 is false.",
+          "selected_series": {
+            "series_id": "PAYEMS",
+            "title": "All Employees, Total Nonfarm",
+            "units": "Thousands of Persons",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "PAYEMS",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "143715eb-ffc6-415e-b120-b5f6f75772da",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. total nonfarm payroll employment was unchanged from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. total nonfarm payroll employment was unchanged from May 2024 to June 2024.",
+            "metric": "All Employees, Total Nonfarm",
+            "series_id": "PAYEMS",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "unchanged",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Thousands of Persons",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "PAYEMS:2024-05-01",
+              "series_id": "PAYEMS",
+              "date": "2024-05-01",
+              "value": "157608",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:51.955447Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "PAYEMS:2024-06-01",
+              "series_id": "PAYEMS",
+              "date": "2024-06-01",
+              "value": "157695",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:51.955447Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "157695 = 157608",
+            "expression": "157695 - 157608",
+            "result": "87",
+            "unit": "Thousands of Persons",
+            "evidence_ids": [
+              "PAYEMS:2024-05-01",
+              "PAYEMS:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 = 157608 is false."
+          },
+          "explanation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 = 157608 is false.",
+          "selected_series": {
+            "series_id": "PAYEMS",
+            "title": "All Employees, Total Nonfarm",
+            "units": "Thousands of Persons",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "PAYEMS",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "7b8d6244-9a0f-4bc1-aeea-9bb3a205f76f",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. consumer price index increased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. consumer price index increased from May 2024 to June 2024.",
+            "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "series_id": "CPIAUCSL",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Index 1982-1984=100",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "CPIAUCSL:2024-05-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-05-01",
+              "value": "313.175",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:53.471241Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "CPIAUCSL:2024-06-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-06-01",
+              "value": "313.044",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:53.471241Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "313.044 > 313.175",
+            "expression": "313.044 - 313.175",
+            "result": "-0.131",
+            "unit": "index points",
+            "evidence_ids": [
+              "CPIAUCSL:2024-05-01",
+              "CPIAUCSL:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 > 313.175 is false."
+          },
+          "explanation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 > 313.175 is false.",
+          "selected_series": {
+            "series_id": "CPIAUCSL",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "CPIAUCSL",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "9cd13823-e206-4ca0-927e-468d9abeb610",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. consumer price index decreased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. consumer price index decreased from May 2024 to June 2024.",
+            "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "series_id": "CPIAUCSL",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "lower",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Index 1982-1984=100",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "CPIAUCSL:2024-05-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-05-01",
+              "value": "313.175",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:55.073493Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "CPIAUCSL:2024-06-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-06-01",
+              "value": "313.044",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:55.073493Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "313.044 < 313.175",
+            "expression": "313.044 - 313.175",
+            "result": "-0.131",
+            "unit": "index points",
+            "evidence_ids": [
+              "CPIAUCSL:2024-05-01",
+              "CPIAUCSL:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 < 313.175 is true."
+          },
+          "explanation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 < 313.175 is true.",
+          "selected_series": {
+            "series_id": "CPIAUCSL",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "CPIAUCSL",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "5712b57a-400b-4564-bc99-399ed6940bef",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. consumer price index was unchanged from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. consumer price index was unchanged from May 2024 to June 2024.",
+            "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "series_id": "CPIAUCSL",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "unchanged",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Index 1982-1984=100",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "CPIAUCSL:2024-05-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-05-01",
+              "value": "313.175",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:56.850630Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "CPIAUCSL:2024-06-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-06-01",
+              "value": "313.044",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:13:56.850630Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "313.044 = 313.175",
+            "expression": "313.044 - 313.175",
+            "result": "-0.131",
+            "unit": "index points",
+            "evidence_ids": [
+              "CPIAUCSL:2024-05-01",
+              "CPIAUCSL:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 = 313.175 is false."
+          },
+          "explanation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 = 313.175 is false.",
+          "selected_series": {
+            "series_id": "CPIAUCSL",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "CPIAUCSL",
+            "score": 0.0,
+            "score_type": "reviewed metric alias match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "a059f8a2-af03-4078-a8c3-7ad957c33a8e",
+      "execution_mode": "live",
+      "submitted_text": "DGS10 increased from 2024-05-01 to 2024-06-03.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "DGS10 increased from 2024-05-01 to 2024-06-03.",
+            "metric": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",
+            "series_id": "DGS10",
+            "geography": "As defined by the FRED series",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-03",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "DGS10:2024-05-01",
+              "series_id": "DGS10",
+              "date": "2024-05-01",
+              "value": "4.63",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:13:58.613607Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Daily",
+              "seasonal_adjustment": "Not Seasonally Adjusted",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/DGS10",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "DGS10:2024-06-03",
+              "series_id": "DGS10",
+              "date": "2024-06-03",
+              "value": "4.41",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:13:58.613607Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Daily",
+              "seasonal_adjustment": "Not Seasonally Adjusted",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/DGS10",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.41 > 4.63",
+            "expression": "4.41 - 4.63",
+            "result": "-0.22",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "DGS10:2024-05-01",
+              "DGS10:2024-06-03"
+            ],
+            "interpretation": "2024-06-03: 4.41 Percent versus 2024-05-01: 4.63 Percent. The comparison 4.41 > 4.63 is false."
+          },
+          "explanation": "2024-06-03: 4.41 Percent versus 2024-05-01: 4.63 Percent. The comparison 4.41 > 4.63 is false.",
+          "selected_series": {
+            "series_id": "DGS10",
+            "title": "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity, Quoted on an Investment Basis",
+            "units": "Percent",
+            "frequency": "Daily",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "provider": "FRED",
+            "chunk_id": "DGS10",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/DGS10",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "2d8e58c2-3938-41e9-a29c-05e4da6db16d",
+      "execution_mode": "live",
+      "submitted_text": "ICSA increased from 2024-05-04 to 2024-06-01.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "ICSA increased from 2024-05-04 to 2024-06-01.",
+            "metric": "Initial Claims",
+            "series_id": "ICSA",
+            "geography": "As defined by the FRED series",
+            "period_a": "2024-05-04",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Number",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "ICSA:2024-05-04",
+              "series_id": "ICSA",
+              "date": "2024-05-04",
+              "value": "230000",
+              "units": "Number",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:14:00.451507Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Weekly, Ending Saturday",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/ICSA",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "ICSA:2024-06-01",
+              "series_id": "ICSA",
+              "date": "2024-06-01",
+              "value": "227000",
+              "units": "Number",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:14:00.451507Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Weekly, Ending Saturday",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/ICSA",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "227000 > 230000",
+            "expression": "227000 - 230000",
+            "result": "-3000",
+            "unit": "Number",
+            "evidence_ids": [
+              "ICSA:2024-05-04",
+              "ICSA:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 227000 Number versus 2024-05-04: 230000 Number. The comparison 227000 > 230000 is false."
+          },
+          "explanation": "2024-06-01: 227000 Number versus 2024-05-04: 230000 Number. The comparison 227000 > 230000 is false.",
+          "selected_series": {
+            "series_id": "ICSA",
+            "title": "Initial Claims",
+            "units": "Number",
+            "frequency": "Weekly, Ending Saturday",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED",
+            "chunk_id": "ICSA",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/ICSA",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "295badd3-57b4-4a9a-9e23-f94770603cff",
+      "execution_mode": "live",
+      "submitted_text": "GDPC1 increased from 2024-01-01 to 2024-04-01.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "GDPC1 increased from 2024-01-01 to 2024-04-01.",
+            "metric": "Real Gross Domestic Product",
+            "series_id": "GDPC1",
+            "geography": "As defined by the FRED series",
+            "period_a": "2024-01-01",
+            "period_b": "2024-04-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Billions of Chained 2017 Dollars",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "GDPC1:2024-01-01",
+              "series_id": "GDPC1",
+              "date": "2024-01-01",
+              "value": "23115.975",
+              "units": "Billions of Chained 2017 Dollars",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:14:02.976794Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Quarterly",
+              "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/GDPC1",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "GDPC1:2024-04-01",
+              "series_id": "GDPC1",
+              "date": "2024-04-01",
+              "value": "23320.074",
+              "units": "Billions of Chained 2017 Dollars",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:14:02.976794Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Quarterly",
+              "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/GDPC1",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "23320.074 > 23115.975",
+            "expression": "23320.074 - 23115.975",
+            "result": "204.099",
+            "unit": "Billions of Chained 2017 Dollars",
+            "evidence_ids": [
+              "GDPC1:2024-01-01",
+              "GDPC1:2024-04-01"
+            ],
+            "interpretation": "2024-04-01: 23320.074 Billions of Chained 2017 Dollars versus 2024-01-01: 23115.975 Billions of Chained 2017 Dollars. The comparison 23320.074 > 23115.975 is true."
+          },
+          "explanation": "2024-04-01: 23320.074 Billions of Chained 2017 Dollars versus 2024-01-01: 23115.975 Billions of Chained 2017 Dollars. The comparison 23320.074 > 23115.975 is true.",
+          "selected_series": {
+            "series_id": "GDPC1",
+            "title": "Real Gross Domestic Product",
+            "units": "Billions of Chained 2017 Dollars",
+            "frequency": "Quarterly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "provider": "FRED",
+            "chunk_id": "GDPC1",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/GDPC1",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "20e2028f-1732-4be6-b46b-dfe2f8f14d88",
+      "execution_mode": "live",
+      "submitted_text": "FYFSD increased from 1901-06-30 to 2025-09-30.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "FYFSD increased from 1901-06-30 to 2025-09-30.",
+            "metric": "Federal Surplus or Deficit [-]",
+            "series_id": "FYFSD",
+            "geography": "As defined by the FRED series",
+            "period_a": "1901-06-30",
+            "period_b": "2025-09-30",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Millions of Dollars",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "FYFSD:1901-06-30",
+              "series_id": "FYFSD",
+              "date": "1901-06-30",
+              "value": "63",
+              "units": "Millions of Dollars",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:14:04.738551Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Annual, Fiscal Year",
+              "seasonal_adjustment": "Not Seasonally Adjusted",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/FYFSD",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "FYFSD:2025-09-30",
+              "series_id": "FYFSD",
+              "date": "2025-09-30",
+              "value": "-1774684.0",
+              "units": "Millions of Dollars",
+              "source": "FRED series/observations API",
+              "provider": "FRED",
+              "acquired_at": "2026-10-15T17:14:04.738551Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Annual, Fiscal Year",
+              "seasonal_adjustment": "Not Seasonally Adjusted",
+              "geography": "As defined by the FRED series",
+              "source_url": "https://fred.stlouisfed.org/series/FYFSD",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "-1774684.0 > 63",
+            "expression": "-1774684.0 - 63",
+            "result": "-1774747.0",
+            "unit": "Millions of Dollars",
+            "evidence_ids": [
+              "FYFSD:1901-06-30",
+              "FYFSD:2025-09-30"
+            ],
+            "interpretation": "2025-09-30: -1774684.0 Millions of Dollars versus 1901-06-30: 63 Millions of Dollars. The comparison -1774684.0 > 63 is false."
+          },
+          "explanation": "2025-09-30: -1774684.0 Millions of Dollars versus 1901-06-30: 63 Millions of Dollars. The comparison -1774684.0 > 63 is false.",
+          "selected_series": {
+            "series_id": "FYFSD",
+            "title": "Federal Surplus or Deficit [-]",
+            "units": "Millions of Dollars",
+            "frequency": "Annual, Fiscal Year",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "provider": "FRED",
+            "chunk_id": "FYFSD",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/FYFSD",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    }
+  ],
+  "amount_claims": [
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "d5c48daa-d2c7-470e-a526-3b90f434a14c",
+      "execution_mode": "live",
+      "submitted_text": "UNRATE increased by 0.2 percentage points from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "UNRATE increased by 0.2 percentage points from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": "0.2",
+            "claimed_quantity_unit": "percentage points",
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:06.299192Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:06.299192Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 > 3.9 and change 0.2 = claimed 0.2 percentage points",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 and change 0.2 = claimed 0.2 percentage points is true."
+          },
+          "explanation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 and change 0.2 = claimed 0.2 percentage points is true.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "01c4ea63-af49-43cc-9896-7ddf8d36db4e",
+      "execution_mode": "live",
+      "submitted_text": "UNRATE increased by 1.2 percentage points from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "UNRATE increased by 1.2 percentage points from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": "1.2",
+            "claimed_quantity_unit": "percentage points",
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:07.499831Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:07.499831Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "4.1 > 3.9 and change 0.2 = claimed 1.2 percentage points",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 and change 0.2 = claimed 1.2 percentage points is false."
+          },
+          "explanation": "2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 and change 0.2 = claimed 1.2 percentage points is false.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "28df385c-e5b7-483a-b29d-e3f757390547",
+      "execution_mode": "live",
+      "submitted_text": "PAYEMS increased by 87 thousand persons from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "PAYEMS increased by 87 thousand persons from May 2024 to June 2024.",
+            "metric": "All Employees, Total Nonfarm",
+            "series_id": "PAYEMS",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": "87",
+            "claimed_quantity_unit": "thousand persons",
+            "unit": "Thousands of Persons",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "PAYEMS:2024-05-01",
+              "series_id": "PAYEMS",
+              "date": "2024-05-01",
+              "value": "157608",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:08.802420Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "PAYEMS:2024-06-01",
+              "series_id": "PAYEMS",
+              "date": "2024-06-01",
+              "value": "157695",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:08.802420Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "157695 > 157608 and change 87 = claimed 87 Thousands of Persons",
+            "expression": "157695 - 157608",
+            "result": "87",
+            "unit": "Thousands of Persons",
+            "evidence_ids": [
+              "PAYEMS:2024-05-01",
+              "PAYEMS:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 > 157608 and change 87 = claimed 87 Thousands of Persons is true."
+          },
+          "explanation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 > 157608 and change 87 = claimed 87 Thousands of Persons is true.",
+          "selected_series": {
+            "series_id": "PAYEMS",
+            "title": "All Employees, Total Nonfarm",
+            "units": "Thousands of Persons",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "PAYEMS",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "a5d77e6b-d710-49a3-822b-0eb00aaca5c8",
+      "execution_mode": "live",
+      "submitted_text": "PAYEMS increased by 88 thousand persons from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "PAYEMS increased by 88 thousand persons from May 2024 to June 2024.",
+            "metric": "All Employees, Total Nonfarm",
+            "series_id": "PAYEMS",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "higher",
+            "claimed_quantity": "88",
+            "claimed_quantity_unit": "thousand persons",
+            "unit": "Thousands of Persons",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "PAYEMS:2024-05-01",
+              "series_id": "PAYEMS",
+              "date": "2024-05-01",
+              "value": "157608",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:10.228961Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "PAYEMS:2024-06-01",
+              "series_id": "PAYEMS",
+              "date": "2024-06-01",
+              "value": "157695",
+              "units": "Thousands of Persons",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:10.228961Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "157695 > 157608 and change 87 = claimed 88 Thousands of Persons",
+            "expression": "157695 - 157608",
+            "result": "87",
+            "unit": "Thousands of Persons",
+            "evidence_ids": [
+              "PAYEMS:2024-05-01",
+              "PAYEMS:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 > 157608 and change 87 = claimed 88 Thousands of Persons is false."
+          },
+          "explanation": "2024-06-01: 157695 Thousands of Persons versus 2024-05-01: 157608 Thousands of Persons. The comparison 157695 > 157608 and change 87 = claimed 88 Thousands of Persons is false.",
+          "selected_series": {
+            "series_id": "PAYEMS",
+            "title": "All Employees, Total Nonfarm",
+            "units": "Thousands of Persons",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "PAYEMS",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "a5cfb8ad-d538-47d4-9199-75134e041e80",
+      "execution_mode": "live",
+      "submitted_text": "CPIAUCSL decreased by 0.131 index points from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "CPIAUCSL decreased by 0.131 index points from May 2024 to June 2024.",
+            "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "series_id": "CPIAUCSL",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "lower",
+            "claimed_quantity": "0.131",
+            "claimed_quantity_unit": "index points",
+            "unit": "Index 1982-1984=100",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "CPIAUCSL:2024-05-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-05-01",
+              "value": "313.175",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:11.985141Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "CPIAUCSL:2024-06-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-06-01",
+              "value": "313.044",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:11.985141Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "313.044 < 313.175 and change -0.131 = claimed -0.131 index points",
+            "expression": "313.044 - 313.175",
+            "result": "-0.131",
+            "unit": "index points",
+            "evidence_ids": [
+              "CPIAUCSL:2024-05-01",
+              "CPIAUCSL:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 < 313.175 and change -0.131 = claimed -0.131 index points is true."
+          },
+          "explanation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 < 313.175 and change -0.131 = claimed -0.131 index points is true.",
+          "selected_series": {
+            "series_id": "CPIAUCSL",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "CPIAUCSL",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "e7c5a4ec-1c30-4956-9e30-ead49afb343a",
+      "execution_mode": "live",
+      "submitted_text": "CPIAUCSL decreased by 1.131 index points from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "CPIAUCSL decreased by 1.131 index points from May 2024 to June 2024.",
+            "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "series_id": "CPIAUCSL",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Exact observation comparison",
+            "operator": "lower",
+            "claimed_quantity": "1.131",
+            "claimed_quantity_unit": "index points",
+            "unit": "Index 1982-1984=100",
+            "unresolved_fields": [],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "CPIAUCSL:2024-05-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-05-01",
+              "value": "313.175",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:13.465922Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "CPIAUCSL:2024-06-01",
+              "series_id": "CPIAUCSL",
+              "date": "2024-06-01",
+              "value": "313.044",
+              "units": "Index 1982-1984=100",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T17:14:13.465922Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "313.044 < 313.175 and change -0.131 = claimed -1.131 index points",
+            "expression": "313.044 - 313.175",
+            "result": "-0.131",
+            "unit": "index points",
+            "evidence_ids": [
+              "CPIAUCSL:2024-05-01",
+              "CPIAUCSL:2024-06-01"
+            ],
+            "interpretation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 < 313.175 and change -0.131 = claimed -1.131 index points is false."
+          },
+          "explanation": "2024-06-01: 313.044 Index 1982-1984=100 versus 2024-05-01: 313.175 Index 1982-1984=100. The comparison 313.044 < 313.175 and change -0.131 = claimed -1.131 index points is false.",
+          "selected_series": {
+            "series_id": "CPIAUCSL",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "CPIAUCSL",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    }
+  ],
+  "abstentions": [
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "dc7893c3-d787-466e-818c-bc09e768071c",
+      "execution_mode": "live",
+      "submitted_text": "Unemployment improved last year.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "Unemployment improved last year.",
+            "metric": null,
+            "series_id": null,
+            "geography": null,
+            "period_a": null,
+            "period_b": null,
+            "aggregation": null,
+            "operator": null,
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": null,
+            "unresolved_fields": [
+              "interpretation"
+            ],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "ambiguous",
+          "verdict": null,
+          "reasons": [
+            {
+              "code": "UNRESOLVED_INTERPRETATION",
+              "message": "Use a catalog series ID and two explicit observation dates, or a supported U.S. unemployment, payroll or CPI example. Unsupported wording is not interpreted."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Use a catalog series ID and two explicit observation dates, or a supported U.S. unemployment, payroll or CPI example. Unsupported wording is not interpreted.",
+          "selected_series": null,
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "25708725-b67c-449a-8556-2e6e9ba0ba65",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. inflation rate increased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. inflation rate increased from May 2024 to June 2024.",
+            "metric": null,
+            "series_id": null,
+            "geography": null,
+            "period_a": null,
+            "period_b": null,
+            "aggregation": null,
+            "operator": null,
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": null,
+            "unresolved_fields": [
+              "series_id"
+            ],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "ambiguous",
+          "verdict": null,
+          "reasons": [
+            {
+              "code": "UNRESOLVED_INTERPRETATION",
+              "message": "Use a catalog series ID and two explicit observation dates, or a supported U.S. unemployment, payroll or CPI example. Unsupported wording is not interpreted."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Use a catalog series ID and two explicit observation dates, or a supported U.S. unemployment, payroll or CPI example. Unsupported wording is not interpreted.",
+          "selected_series": null,
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.3.0",
+      "analysis_id": "60d7c649-e07f-4078-b81f-8e691521a183",
+      "execution_mode": "live",
+      "submitted_text": "PAYEMS increased by 2 percent from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "fred-point-rules-2",
+      "verifier_version": "exact-points-2",
+      "catalog_version": "fred-points-2",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "PAYEMS increased by 2 percent from May 2024 to June 2024.",
+            "metric": null,
+            "series_id": null,
+            "geography": null,
+            "period_a": null,
+            "period_b": null,
+            "aggregation": null,
+            "operator": null,
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": null,
+            "unresolved_fields": [
+              "claimed_quantity_unit"
+            ],
+            "parser_version": "fred-point-rules-2"
+          },
+          "eligibility": "ambiguous",
+          "verdict": null,
+          "reasons": [
+            {
+              "code": "UNRESOLVED_INTERPRETATION",
+              "message": "Use a catalog series ID and two explicit observation dates, or a supported U.S. unemployment, payroll or CPI example. Unsupported wording is not interpreted."
+            }
+          ],
+          "observations": [],
+          "calculation": null,
+          "explanation": "Use a catalog series ID and two explicit observation dates, or a supported U.S. unemployment, payroll or CPI example. Unsupported wording is not interpreted.",
+          "selected_series": null,
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "fred-point-rules-2"
+          }
+        }
+      ],
+      "warnings": [
+        "Exact observation comparisons across the FRED catalog. Natural-language aliases and amount claims are supported for UNRATE, PAYEMS and CPIAUCSL. Grounding uses explicit rules.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    }
+  ]
+}

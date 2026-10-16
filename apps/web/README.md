@@ -1,5 +1,9 @@
 # apps/web — The Antagonist frontend (MS2)
 
+Expansion: **Explore examples** searches 1,000 FRED series and includes percent-change, year-over-year and annual-average starters. Contract v0.4.0 displays the calculation basis and whether rules or the trained selector answered. Numerical values load only on Analyze.
+
+Current live stack: run `docker compose up --build -d` from the root and open http://127.0.0.1:5175. The frontend Dockerfile builds/tests React and serves it through Nginx, which proxies `/api` to the analysis API. UNRATE monthly comparisons are implemented; see the [root quickstart](../../README.md).
+
 Owner: Harel · Reviewer: Pam · Tracker: MS2-021, MS2-022 · SRS: REQ-UI-001–004, REQ-API-004, REQ-NFR-008
 
 One page: the user writes one economic claim and the API returns a result. The page shows the interpretation, observations, calculation, verdict (or a reasoned non-decision), and provenance. Its look follows the earlier Antagonist MVP (`mvps/antagonist-mvp`), but the old app's scripted behaviour was not carried over. See [`docs/product/ui-decisions.md`](../../docs/product/ui-decisions.md).
@@ -47,7 +51,7 @@ npm run preview        # serve dist/ locally (also proxies /api)
 
 ## What the API must return
 
-The page renders `AnalysisResponse` as drafted in [`src/types/analysis.ts`](src/types/analysis.ts). That shape is a **draft pending MS2-004** (Harel + Martin); fields marked *Proposed* aren't in the SRS object list yet. Readiness: `GET /api/v1/ready` → `200 {ready: true, mode, snapshot_id}` or `503 {ready: false, reason}`.
+The page renders contract v0.2.0 from [`src/types/analysis.ts`](src/types/analysis.ts), matching the Python models and generated JSON schemas. Live observations carry acquisition time and FRED realtime dates; legacy synthetic snapshot fields are optional. Readiness returns `200 {ready: true, mode: "live"}` after a real probe; failures return 503 with a reason or structured error. Wider team contract review remains pending.
 
 ## Layout
 

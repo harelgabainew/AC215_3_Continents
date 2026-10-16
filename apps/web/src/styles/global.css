@@ -827,3 +827,10 @@ textarea[aria-invalid='true'] {
     scroll-behavior: auto !important;
   }
 }
+
+.example-picker { margin-top: 22px; padding-top: 18px; border-top: 1px solid #ddd; }
+.example-picker summary { cursor: pointer; font-size: .85rem; }
+.example-picker label { display: block; margin-top: 14px; font-size: .8rem; }
+.example-picker input, .example-picker select { display: block; width: 100%; margin-top: 6px; padding: 9px; border: 1px solid #ccc; border-radius: 4px; background: white; color: #222; font: inherit; }
+.example-picker p { font-size: .8rem; line-height: 1.5; margin: 12px 0; }
+.example-starters { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }

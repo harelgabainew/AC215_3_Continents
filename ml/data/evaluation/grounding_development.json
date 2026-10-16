@@ -1,0 +1,315 @@
+[
+  {
+    "id": "UNRATE-1",
+    "origin": "developer_authored",
+    "text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "UNRATE-2",
+    "origin": "developer_authored",
+    "text": "The US unemployment rate decreased from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "lower",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "UNRATE-3",
+    "origin": "developer_authored",
+    "text": "The U.S. unemployment rate was unchanged from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "unchanged",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "UNRATE-4",
+    "origin": "developer_authored",
+    "text": "The U.S. unemployment rate was higher in June 2024 than in May 2024.",
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "UNRATE-5",
+    "origin": "developer_authored",
+    "text": "UNRATE decreased from 2024-05-01 to 2024-06-01.",
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "lower",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "UNRATE-6",
+    "origin": "developer_authored",
+    "text": "The U.S. unemployment rate increased by 0.2 percentage points from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": "0.2",
+      "claimed_quantity_unit": "percentage points"
+    }
+  },
+  {
+    "id": "PAYEMS-1",
+    "origin": "developer_authored",
+    "text": "The U.S. total nonfarm payroll employment increased from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "PAYEMS-2",
+    "origin": "developer_authored",
+    "text": "The US total nonfarm payroll employment decreased from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "lower",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "PAYEMS-3",
+    "origin": "developer_authored",
+    "text": "The U.S. total nonfarm payroll employment was unchanged from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "unchanged",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "PAYEMS-4",
+    "origin": "developer_authored",
+    "text": "The U.S. total nonfarm payroll employment was higher in June 2024 than in May 2024.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "PAYEMS-5",
+    "origin": "developer_authored",
+    "text": "PAYEMS decreased from 2024-05-01 to 2024-06-01.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "lower",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "PAYEMS-6",
+    "origin": "developer_authored",
+    "text": "The U.S. total nonfarm payroll employment increased by 200000 jobs from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": "200000",
+      "claimed_quantity_unit": "jobs"
+    }
+  },
+  {
+    "id": "CPIAUCSL-1",
+    "origin": "developer_authored",
+    "text": "The U.S. consumer price index increased from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "CPIAUCSL",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "CPIAUCSL-2",
+    "origin": "developer_authored",
+    "text": "The US consumer price index decreased from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "CPIAUCSL",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "lower",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "CPIAUCSL-3",
+    "origin": "developer_authored",
+    "text": "The U.S. consumer price index was unchanged from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "CPIAUCSL",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "unchanged",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "CPIAUCSL-4",
+    "origin": "developer_authored",
+    "text": "The U.S. consumer price index was higher in June 2024 than in May 2024.",
+    "expected": {
+      "series_id": "CPIAUCSL",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "CPIAUCSL-5",
+    "origin": "developer_authored",
+    "text": "CPIAUCSL decreased from 2024-05-01 to 2024-06-01.",
+    "expected": {
+      "series_id": "CPIAUCSL",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "lower",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
+  },
+  {
+    "id": "CPIAUCSL-6",
+    "origin": "developer_authored",
+    "text": "The U.S. consumer price index increased by 0.2 index points from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "CPIAUCSL",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": "0.2",
+      "claimed_quantity_unit": "index points"
+    }
+  },
+  {
+    "id": "unsupported-1",
+    "origin": "developer_authored",
+    "text": "U.S. employment increased from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-2",
+    "origin": "developer_authored",
+    "text": "The unemployment rate increased from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-3",
+    "origin": "developer_authored",
+    "text": "The U.S. inflation rate increased from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-4",
+    "origin": "developer_authored",
+    "text": "The U.S. unemployment rate did not increase from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-5",
+    "origin": "developer_authored",
+    "text": "The U.S. consumer price index increased every month from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-6",
+    "origin": "developer_authored",
+    "text": "The U.S. total nonfarm payroll employment increased because of the president.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-7",
+    "origin": "developer_authored",
+    "text": "The U.S. unemployment rate increased from 2023 to 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-8",
+    "origin": "developer_authored",
+    "text": "PAYEMS increased by 2 percent from May 2024 to June 2024.",
+    "expected": {
+      "series_id": "PAYEMS",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": "2",
+      "claimed_quantity_unit": "percent"
+    }
+  },
+  {
+    "id": "unsupported-9",
+    "origin": "developer_authored",
+    "text": "CPIAUCSL increased by 2 percentage points from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-10",
+    "origin": "developer_authored",
+    "text": "The California unemployment rate increased from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-11",
+    "origin": "developer_authored",
+    "text": "The U.S. youth unemployment rate increased from May 2024 to June 2024.",
+    "expected": null
+  },
+  {
+    "id": "unsupported-12",
+    "origin": "developer_authored",
+    "text": "First estimate of UNRATE increased from May 2024 to June 2024.",
+    "expected": null
+  }
+]

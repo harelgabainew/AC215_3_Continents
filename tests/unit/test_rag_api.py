@@ -4,6 +4,8 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from services.rag_api.api import app
+from services.rag_api.chroma_store import REVISION
+from services.rag_api.catalog import IDS, FINGERPRINT
 
 MODULE = "services.rag_api.api"
 
@@ -33,6 +35,9 @@ class MetadataApiTests(unittest.TestCase):
                     "document": "title: Unemployment Rate | text: Labor market data.",
                     "metadata": {"title": "Unemployment Rate", "units": "Percent"},
                     "distance": 0.1,
+                    "embedding_revision": REVISION,
+                    "catalog_fingerprint": FINGERPRINT,
+                    "match_type": "semantic",
                 }
             ],
         )
@@ -67,6 +72,48 @@ class MetadataApiTests(unittest.TestCase):
         self.store.search.side_effect = RuntimeError("Embedding failed")
         with self.assertRaisesRegex(RuntimeError, "Embedding failed"):
             self.client.post("/search", json={"query": "jobs"})
+
+    def test_readiness_requires_ingested_series(self) -> None:
+        self.store.collection.get.return_value = {"ids": []}
+        self.assertEqual(self.client.get("/ready").status_code, 503)
+        self.store.collection.get.return_value = {"ids": list(IDS)}
+        self.store.collection.count.return_value = len(IDS)
+        response = self.client.get("/ready")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["embedding_revision"], REVISION)
+
+    def test_embedding_features_use_pinned_normalized_query_encoder(self):
+        self.store.model.encode_query.return_value.tolist.return_value = [[1.0, 0.0]]
+        response = self.client.post(
+            "/embed", json={"texts": ["U.S. unemployment rate"]}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["feature_version"], "normalized-query-subject-v1"
+        )
+        self.assertEqual(response.json()["embedding_revision"], REVISION)
+        self.store.model.encode_query.assert_called_once_with(
+            ["U.S. unemployment rate"],
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
+
+    def test_embedding_batch_is_bounded(self):
+        for texts in ([], [""], ["x"] * 33):
+            self.assertEqual(
+                self.client.post("/embed", json={"texts": texts}).status_code, 422
+            )
+
+    def test_raw_semantic_evaluation_does_not_use_alias_priority(self):
+        self.store.semantic_search.return_value = self.store.search.return_value
+        self.assertEqual(
+            self.client.post(
+                "/search", json={"query": "UNRATE", "semantic_only": True}
+            ).status_code,
+            200,
+        )
+        self.store.semantic_search.assert_called_once_with("UNRATE", top_k=5)
+        self.store.search.assert_not_called()
 
 
 if __name__ == "__main__":

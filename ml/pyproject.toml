@@ -1,4 +1,24 @@
-# TODO — Milestone 2 · Owner: Harel (deps) with Pam (environment) · Tracker: MS2-005, MS2-016 · REQ-OPS-001
-# Purpose: training/evaluation dependencies, kept separate from the API image.
-# For MS2: choose ML stack (D04), validate against the Python range (D03), generate a REAL uv.lock.
-# Placeholder only: no [project] table yet.
+[project]
+name = "antagonist-ml"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "antagonist-contracts",
+    "httpx==0.28.1",
+    "pyyaml==6.0.2",
+]
+
+[project.optional-dependencies]
+training = [
+    "scikit-learn==1.9.1",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv.sources]
+antagonist-contracts = { path = "../packages/contracts", editable = true }
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
