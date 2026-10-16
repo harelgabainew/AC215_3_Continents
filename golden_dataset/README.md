@@ -1,0 +1,66 @@
+# Golden claim dataset
+
+| File | What it is |
+| --- | --- |
+| `golden_claims.jsonl` | The dataset: `id`, `claim`, `label` (`SUPPORTED`, `REFUTED`, `NO_CONCLUSION`, `OUT_OF_SCOPE`). |
+| `checks.jsonl` | How each claim (same `id`) is checked: series, periods, and comparison. |
+| [`verify_claims.py`](verify_claims.py) | Checks every claim and writes its label; its docstring states all rules. |
+
+Every label is computed from the series in our Chroma database (the pinned catalog
+`configs/fred_catalog.json`, which ingestion indexes) and observations fetched from FRED (D14);
+none is written by hand. Verify again from the repository root (needs `FRED_API_KEY`); it
+reports any label that changed:
+
+```
+uv run --no-project python -m golden_dataset.verify_claims
+```
+
+It needs only the Python standard library. Tests:
+`uv run --no-project --with pytest python -m pytest tests/unit/test_golden_dataset.py`.
+
+## Labels
+
+| Label | Contract (`eligibility`, `verdict`) | Meaning |
+| --- | --- | --- |
+| `SUPPORTED` / `REFUTED` | `in_scope`, same verdict | Every reading of the claim gives this verdict. |
+| `NO_CONCLUSION` | `in_scope`, `INSUFFICIENT_EVIDENCE` | Missing or unpublished data, or a percentage change from a negative baseline. |
+| `OUT_OF_SCOPE` | `out_of_scope`, `null` | The claim's series is not in the catalog. |
+
+## Writing a check
+
+A side is `[series ID, period]`; `a` is the reference side, `b` the side the claim is about.
+
+```json
+{"id": "...", "kind": "compare", "op": "higher", "readings": [{"a": ["UNRATE", "2007-10"], "b": ["UNRATE", "2009-10"]}]}
+{"id": "...", "kind": "value", "cmp": "about", "quantity": "34", "readings": [{"at": ["GFDEBTN", "2023Q4"], "scale": "1000000"}]}
+{"id": "...", "kind": "change", "direction": "fell", "cmp": "more", "quantity": "20", "readings": [{"a": ["PAYEMS", "2020-03"], "b": ["PAYEMS", "2020-04"], "measure": "abs", "scale": "1000"}]}
+{"id": "...", "kind": "outside_catalog", "absent": ["VTUR"], "absent_titles": [["Vermont"]]}
+```
+
+- `op`: `higher` (b > a), `lower`, `same`. `cmp`: `about`, `above`, `below`, `equal` for a value;
+  `about`, `more`, `less` for a change. `measure`: `pp`, `pct`, or `abs` (with `scale`).
+- `transform`: `level` (default) or `yoy_pct`. `scale`: series units per claim unit.
+- `convert`: a factor for `a` that declares two series' units comparable.
+- `expect`: what the claim is meant to test, `decided` (default) or a reason code such as
+  `MISSING_OBSERVATIONS`; verification stops if the result disagrees.
+- `note`: optional explanation (revisions, licensing windows).
+
+Word conventions used by the checks:
+
+- "unemployment": UNRATE. "jobs" / "payrolls": PAYEMS.
+- "inflation": year-over-year change of headline CPI, read both seasonally adjusted (CPIAUCSL)
+  and unadjusted (CPIAUCNS); "core inflation" likewise with CPILFESL / CPILFENS.
+  "Consumer prices" (a level or a change) uses the same two CPI series.
+- "home prices": Case-Shiller national index, seasonally adjusted and unadjusted.
+- "oil": WTI and Brent. "mortgage rates": the 30-year fixed average (MORTGAGE30US).
+- "the federal funds rate": FEDFUNDS for a month, DFF for a day.
+- "the national debt" / "total public debt": GFDEBTN. A deficit is a negative FYFSD or
+  BOPGSTB value, so "a larger deficit" is a lower value.
+- A change stated in "%" on a series in percent is read both as percentage points and as percent.
+
+## Before use
+
+- Labels reflect FRED when last verified; verify again before reporting results. FRED serves
+  only ten years of the S&P 500 and three of ICE BofA data, so claims on those can expire.
+- All claims are team-authored; this is not the natural-claim set of REQ-ML-005.
+- Claims that share observations should stay in the same split (REQ-ML-003).
