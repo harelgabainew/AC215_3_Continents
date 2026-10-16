@@ -34,9 +34,15 @@ def get_series_metadata(series_id: str, *, api_key: str | None = None) -> dict:
     return request("series", {"series_id": series_id.strip()}, api_key)["seriess"][0]
 
 
-def get_data(series_id: str, start: date, end: date, *, api_key: str | None = None) -> dict:
+def get_data(
+    series_id: str, start: date, end: date, *, api_key: str | None = None
+) -> dict:
     """Observations of one series between two dates, as FRED publishes them now (D14)."""
-    params = {"series_id": series_id.strip(), "observation_start": start, "observation_end": end}
+    params = {
+        "series_id": series_id.strip(),
+        "observation_start": start,
+        "observation_end": end,
+    }
     response = request("series/observations", params, api_key)
     return {
         "series_id": series_id.strip(),
@@ -46,7 +52,10 @@ def get_data(series_id: str, start: date, end: date, *, api_key: str | None = No
         "realtime_end": response["realtime_end"],
         # Values stay strings to keep exact decimals; FRED's "." means missing, never zero.
         "observations": [
-            {"date": item["date"], "value": None if item["value"] == "." else item["value"]}
+            {
+                "date": item["date"],
+                "value": None if item["value"] == "." else item["value"],
+            }
             for item in response["observations"]
         ],
     }

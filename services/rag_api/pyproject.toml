@@ -13,7 +13,11 @@ dependencies = [
     "torchvision",  # the version matching torch 2.13 is pinned in uv.lock
     "transformers==5.19.0",
     "uvicorn==0.54.0",
+    "pyyaml==6.0.2",
 ]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "httpx==0.28.1"]
 
 [tool.uv]
 package = false  # an application, not a library to install

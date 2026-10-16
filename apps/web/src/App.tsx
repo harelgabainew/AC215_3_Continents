@@ -10,7 +10,7 @@ type FixtureModule = typeof import('./fixtures/scenarios');
 /** Explicit opt-in only. Anything other than "true" means real API only, with no fixture fallback. */
 const FIXTURES_ENABLED = import.meta.env.VITE_ENABLE_FIXTURES === 'true';
 
-const EXAMPLE_CLAIM = 'The unemployment rate increased from 2023 to 2024.';
+const EXAMPLE_CLAIM = 'The U.S. unemployment rate increased from May 2024 to June 2024.';
 
 export default function App() {
   const [fixtures, setFixtures] = useState<FixtureModule | null>(null);
@@ -69,7 +69,7 @@ export default function App() {
         <span>
           {FIXTURES_ENABLED
             ? 'Fixture mode · synthetic responses · not FRED evidence'
-            : 'Quantitative claims checked against versioned FRED data'}
+            : '1,000 FRED series · exact observation comparisons'}
         </span>
       </footer>
     </div>

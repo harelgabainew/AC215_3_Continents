@@ -1,0 +1,101 @@
+"""Fetch only the two points or two calendar years needed by a claim."""
+
+import os
+from datetime import date, datetime, timezone
+from decimal import Decimal, InvalidOperation
+import httpx
+from antagonist_contracts import ClaimSpec, Observation
+from antagonist_ml.periods import observation_groups
+from .catalog import CATALOG, valid_value
+from .errors import DependencyUnavailable
+
+
+class ObservationClient:
+    def __init__(self, api_key: str | None = None):
+        self.api_key = api_key if api_key is not None else os.getenv("FRED_API_KEY", "")
+
+    def observations(self, claim: ClaimSpec) -> list[Observation]:
+        if not self.api_key:
+            raise DependencyUnavailable(
+                "FRED_API_KEY is missing from the server environment."
+            )
+        meta = CATALOG["series"][claim.series_id]
+        acquired = datetime.now(timezone.utc)
+        realtime = {}
+        result = []
+        try:
+            for periods in observation_groups(claim):
+                response = httpx.get(
+                    "https://api.stlouisfed.org/fred/series/observations",
+                    params={
+                        "api_key": self.api_key,
+                        "series_id": claim.series_id,
+                        "file_type": "json",
+                        "observation_start": periods[0],
+                        "observation_end": periods[-1],
+                        **realtime,
+                        "units": "lin",
+                        "sort_order": "asc",
+                    },
+                    timeout=30,
+                )
+                response.raise_for_status()
+                payload = response.json()
+                interval = {
+                    key: payload[key] for key in ("realtime_start", "realtime_end")
+                }
+                if date.fromisoformat(interval["realtime_start"]) > date.fromisoformat(
+                    interval["realtime_end"]
+                ) or (realtime and interval != realtime):
+                    raise ValueError("Unexpected realtime interval")
+                # Pin the second point to FRED's first response, including across midnight.
+                realtime = interval
+                rows = payload["observations"]
+                if (
+                    not isinstance(rows, list)
+                    or payload.get("units") != "lin"
+                    or int(payload["count"]) != len(rows)
+                    or len(rows) > len(periods)
+                    or len({row["date"] for row in rows}) != len(rows)
+                ):
+                    raise ValueError("Unexpected observation response")
+                for row in rows:
+                    period = row["date"]
+                    if period not in periods:
+                        raise ValueError("Unexpected observation date")
+                    value = row["value"]
+                    if value == ".":
+                        value = None
+                    elif not isinstance(value, str) or not valid_value(
+                        Decimal(value), meta
+                    ):
+                        raise ValueError("Invalid observation value")
+                    start, end = row["realtime_start"], row["realtime_end"]
+                    if (start, end) != (
+                        realtime["realtime_start"],
+                        realtime["realtime_end"],
+                    ):
+                        raise ValueError("Unexpected realtime interval")
+                    result.append(
+                        Observation(
+                            observation_id=f"{claim.series_id}:{period}",
+                            series_id=claim.series_id,
+                            date=period,
+                            value=value,
+                            units=meta["units"],
+                            source="FRED series/observations API",
+                            provider=meta["provider"],
+                            acquired_at=acquired,
+                            realtime_start=start,
+                            realtime_end=end,
+                            frequency=meta["frequency"],
+                            seasonal_adjustment=meta["seasonal_adjustment"],
+                            geography=meta["geography"],
+                            source_url=meta["source_url"],
+                        )
+                    )
+            return result
+        except (httpx.HTTPError, ValueError, KeyError, TypeError, InvalidOperation):
+            raise DependencyUnavailable(
+                "FRED could not return valid observations. Check the server key, network connection and provider availability."
+            ) from None

@@ -1,5 +1,7 @@
 # The Antagonist — Software Requirements Specification
 
+**October 16 integration update:** [D19](decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
+
 | Document field | Value |
 |---|---|
 | Document ID | ANT-SRS |
@@ -13,6 +15,13 @@
 > **Interpretation:** “shall” specifies required behavior at the requirement's delivery phase. It does not state that the behavior is implemented. Full-product requirements are not all due in MS2. Proposed owners and unresolved technical choices remain explicit in the tracker. This document is an engineering specification, not the course rubric.
 
 ## Contents
+
+**2026-10-15 modeling clarification:** [D18](decisions/D18-verdict-model-target.md)
+supersedes the baseline plan's series-selection target as the primary learned
+task: classify SUPPORTED, REFUTED, NO_CONCLUSION or OUT_OF_SCOPE using the claim
+interpretation and evidence. Harel explicitly retained the deterministic verifier
+as the final authority while evaluating the model. The earlier series selector
+may remain an upstream helper. See [implementation and limits](milestones/ms2/verdict-model.md).
 
 1. [Purpose and product definition](#purpose)
 2. [Scope and delivery phases](#scope)
@@ -257,11 +266,11 @@ The starter's logical handoffs are retained:
 ```text
 SeriesRetriever.retrieve(text, top_k) → SeriesCandidate[]
 ClaimGrounder.ground(text, candidates) → ClaimSpec
-RAG API GET /data/{series_id}?start&end → observations   # live from FRED, never stored (D14)
+ObservationClient.observations(claim) → Observation[]   # fetched from FRED at analysis time (D14)
 QuantitativeVerifier.verify(claim, evidence) → ClaimResult
 ```
 
-Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. Retrieval and observations are served by the RAG API (`services/rag_api`: `POST /search`, `GET /data`), which the API calls over HTTP; grounding and verification are in-process.
+Martin supplies retrieval and the analysis-time observation client. Harel supplies grounding and inference loading. The verifier/API lead is confirmed through D01. Pam makes dependencies reachable and version-consistent at runtime. Retrieval is served by the RAG API (`services/rag_api`, `POST /search`), which the API calls over HTTP; the other interfaces are in-process.
 
 The initial synchronous endpoint may be used while inputs and latency are bounded. A queue/job API is a later architecture decision triggered by measured demand, not a prerequisite invented for MS2.
 

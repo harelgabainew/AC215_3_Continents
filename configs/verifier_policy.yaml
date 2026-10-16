@@ -1,4 +1,10 @@
-# TODO — Milestone 2 · Owner: Martin (API/verifier lead, D01) · Reviewer: Harel · Tracker: MS2-019 · SRS §7
-# Purpose: versioned numerical policy: enabled predicates (start: higher/lower/unchanged on two exact
-# periods), baseline rules, rounding tolerance rule, reason codes. Changing it bumps the verifier version.
-# Future-gated: absolute change, relative %, annual mean, derived inflation, each enabled only with tests.
+version: fred-calculations-3
+operators: [higher, lower, unchanged]
+arithmetic: exact_rational_from_decimal_observations
+require_chronological_periods: true
+missing_observation: abstain
+quantity_claims: explicit_units_for_reviewed_series
+annual_aggregation: calendar_year_mean_requires_12_months_reviewed_series_only
+relative_percentage_change: positive_baseline_only
+percentage_rounding: half_up_to_claim_decimal_places_max_6
+display_decimal_places: 6

@@ -1,12 +1,12 @@
-import io
 import unittest
-from datetime import date
-from unittest.mock import MagicMock, patch
-from urllib.error import HTTPError
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from services.rag_api.api import app
+from services.rag_api.chroma_store import REVISION
+from services.rag_api.catalog import IDS, FINGERPRINT
+from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
 
 MODULE = "services.rag_api.api"
 
@@ -20,18 +20,34 @@ class MetadataApiTests(unittest.TestCase):
         self.store.search.return_value = [
             {
                 "id": "UNRATE",
-                "chunk_id": "UNRATE#0",
+                "chunk_id": "UNRATE#1",
                 "document": "title: Unemployment Rate | text: Labor market data.",
-                "metadata": {"series_id": "UNRATE", "title": "Unemployment Rate"},
+                "metadata": {"title": "Unemployment Rate", "units": "Percent"},
                 "distance": 0.1,
+                "match_type": "semantic",
             }
         ]
         self.client = self.enterContext(TestClient(app))
 
-    def test_search_returns_the_store_results(self) -> None:
+    def test_search_returns_flat_records(self) -> None:
         response = self.client.post("/search", json={"query": "US unemployment rate"})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), self.store.search.return_value)
+        self.assertEqual(
+            response.json(),
+            [
+                {
+                    "id": "UNRATE",
+                    "chunk_id": "UNRATE#1",
+                    "document": "title: Unemployment Rate | text: Labor market data.",
+                    "metadata": {"title": "Unemployment Rate", "units": "Percent"},
+                    "distance": 0.1,
+                    "embedding_revision": REVISION,
+                    "catalog_fingerprint": FINGERPRINT,
+                    "document_version": DOCUMENT_VERSION,
+                    "match_type": "semantic",
+                }
+            ],
+        )
         self.store.search.assert_called_once_with("US unemployment rate", top_k=5)
 
     def test_query_is_trimmed_and_store_is_reused(self) -> None:
@@ -64,25 +80,54 @@ class MetadataApiTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Embedding failed"):
             self.client.post("/search", json={"query": "jobs"})
 
-    @patch(f"{MODULE}.get_data")
-    def test_data_returns_fred_observations(self, get_data: MagicMock) -> None:
-        get_data.return_value = {"series_id": "UNRATE", "observations": []}
-        response = self.client.get("/data/UNRATE", params={"start": "2023-01-01", "end": "2023-04-01"})
+    def test_readiness_requires_ingested_series(self) -> None:
+        self.store.collection.get.return_value = {"ids": []}
+        self.assertEqual(self.client.get("/ready").status_code, 503)
+        self.store.collection.get.return_value = {"ids": list(EXPECTED_IDS)}
+        self.store.collection.count.return_value = len(EXPECTED_IDS)
+        response = self.client.get("/ready")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"series_id": "UNRATE", "observations": []})
-        get_data.assert_called_once_with("UNRATE", date(2023, 1, 1), date(2023, 4, 1))
+        self.assertEqual(response.json()["embedding_revision"], REVISION)
+        self.assertEqual(response.json()["count"], len(IDS))
+        self.assertEqual(response.json()["chunk_count"], len(EXPECTED_IDS))
+        missing_later_chunk = next(key for key in EXPECTED_IDS if key.endswith("#1"))
+        self.store.collection.get.return_value = {
+            "ids": list(EXPECTED_IDS - {missing_later_chunk})
+        }
+        self.assertEqual(self.client.get("/ready").status_code, 503)
 
-    def test_data_rejects_malformed_dates(self) -> None:
-        response = self.client.get("/data/UNRATE", params={"start": "January", "end": "2023-04-01"})
-        self.assertEqual(response.status_code, 422)
+    def test_embedding_features_use_pinned_normalized_query_encoder(self):
+        self.store.model.encode_query.return_value.tolist.return_value = [[1.0, 0.0]]
+        response = self.client.post(
+            "/embed", json={"texts": ["U.S. unemployment rate"]}
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["feature_version"], "normalized-query-subject-v1"
+        )
+        self.assertEqual(response.json()["embedding_revision"], REVISION)
+        self.store.model.encode_query.assert_called_once_with(
+            ["U.S. unemployment rate"],
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        )
 
-    @patch(f"{MODULE}.get_data")
-    def test_data_passes_on_fred_rejections(self, get_data: MagicMock) -> None:
-        body = io.BytesIO(b'{"error_code": 400, "error_message": "Bad Request. The series does not exist."}')
-        get_data.side_effect = HTTPError("https://fred.example", 400, "Bad Request", {}, body)
-        response = self.client.get("/data/NOPE", params={"start": "2023-01-01", "end": "2023-04-01"})
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.json(), {"detail": "Bad Request. The series does not exist."})
+    def test_embedding_batch_is_bounded(self):
+        for texts in ([], [""], ["x"] * 33):
+            self.assertEqual(
+                self.client.post("/embed", json={"texts": texts}).status_code, 422
+            )
+
+    def test_raw_semantic_evaluation_does_not_use_alias_priority(self):
+        self.store.semantic_search.return_value = self.store.search.return_value
+        self.assertEqual(
+            self.client.post(
+                "/search", json={"query": "UNRATE", "semantic_only": True}
+            ).status_code,
+            200,
+        )
+        self.store.semantic_search.assert_called_once_with("UNRATE", top_k=5)
+        self.store.search.assert_not_called()
 
 
 if __name__ == "__main__":

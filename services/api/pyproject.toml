@@ -1,4 +1,18 @@
-# TODO — Milestone 2 · Owner: Pam (environment) with API lead (D01) · Tracker: MS2-005 · REQ-OPS-001
-# Purpose: API runtime dependencies (FastAPI, contracts, an HTTP client for the RAG API, inference loader).
-# For MS2: declare deps without training-only packages, generate a REAL uv.lock, commit after review.
-# Placeholder only: no [project] table yet.
+[project]
+name = "antagonist-api"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "antagonist-contracts", "antagonist-ml", "fastapi==0.142.2",
+  "uvicorn==0.54.0", "httpx==0.28.1", "pyyaml==6.0.2",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+antagonist-contracts = { path = "../../packages/contracts", editable = true }
+antagonist-ml = { path = "../../ml", editable = true }

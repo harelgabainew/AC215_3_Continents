@@ -1,5 +1,49 @@
-# TODO — Milestone 2 · Owner: Martin · Reviewer: Harel · Tracker: MS2-009 · D02 · REQ-DAT-001
-# Purpose: reviewed FRED indicator catalog: series ID, definition, provider, frequency, units,
-# seasonal adjustment, allowed operations/aggregations, catalog version, review status.
-# For MS2: start with ONE reviewed monthly indicator; expand to a small catalog (~10–20) only after the
-# path works. Starter IDs (UNRATE, CPIAUCSL, GDPC1, FEDFUNDS) are an UNREVIEWED candidate list.
+version: fred-calculations-3
+embedding_revision: 914f7f89142e33e77833254d9c9b90c3cef7303b
+metadata_file: fred_catalog.json
+series:
+  UNRATE:
+    annual_average: true
+    title: Unemployment Rate
+    units: Percent
+    frequency: Monthly
+    seasonal_adjustment: Seasonally Adjusted
+    provider: FRED / U.S. Bureau of Labor Statistics
+    geography: United States
+    aliases: [U.S. unemployment rate, US unemployment rate, United States unemployment rate, U.S. seasonally adjusted unemployment rate]
+    minimum: "0"
+    maximum: "100"
+    difference_unit: percentage points
+    quantity_units:
+      percentage points: "1"
+      percentage point: "1"
+  PAYEMS:
+    annual_average: true
+    title: All Employees, Total Nonfarm
+    units: Thousands of Persons
+    frequency: Monthly
+    seasonal_adjustment: Seasonally Adjusted
+    provider: FRED / U.S. Bureau of Labor Statistics
+    geography: United States
+    aliases: [U.S. total nonfarm payroll employment, US total nonfarm payroll employment, United States total nonfarm payroll employment, U.S. nonfarm payroll employment]
+    minimum: "0"
+    difference_unit: Thousands of Persons
+    quantity_units:
+      jobs: "0.001"
+      persons: "0.001"
+      thousand jobs: "1"
+      thousand persons: "1"
+  CPIAUCSL:
+    annual_average: true
+    title: "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average"
+    units: Index 1982-1984=100
+    frequency: Monthly
+    seasonal_adjustment: Seasonally Adjusted
+    provider: FRED / U.S. Bureau of Labor Statistics
+    geography: United States
+    aliases: [U.S. consumer price index, US consumer price index, United States consumer price index, U.S. CPI index]
+    minimum: "0"
+    difference_unit: index points
+    quantity_units:
+      index points: "1"
+      index point: "1"

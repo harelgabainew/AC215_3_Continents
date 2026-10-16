@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { isAbortError, type AnalyzeOutcome, type ApiFailure } from '../api/client';
 import { FailureNotice, Processing } from '../components/AnalysisStatus';
 import ClaimInput from '../components/ClaimInput';
+import ExamplePicker from '../components/ExamplePicker';
 import ClaimResultCard from '../components/ClaimResultCard';
 import type { AnalysisResponse } from '../types/analysis';
 
@@ -98,6 +99,7 @@ export default function AnalyzePage({
             disabled={busy}
             unavailableReason={unavailableReason}
           />
+          {!followExample && <ExamplePicker onSelect={setText} disabled={busy} />}
           {busy && <Processing onCancel={cancel} />}
           {!analyze && unavailableReason && (
             <div className="notice">

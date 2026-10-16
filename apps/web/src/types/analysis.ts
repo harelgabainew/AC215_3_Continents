@@ -1,13 +1,6 @@
-/**
- * Frontend mirror of the shared MS2 contract (SRS §6.2, contract v0.1.0).
- *
- * DRAFT for MS2-004: Harel + Martin must agree on this shape, and the Python models in
- * packages/contracts/src/antagonist_contracts must match it exactly. Fields marked
- * "Proposed" are not in the SRS object list yet and need that review before the API
- * relies on them. Any change here goes in the same PR as the matching contract change.
- */
+/** Mirror of packages/contracts models, v0.5.0; also renders the legacy synthetic examples. */
 
-export const SCHEMA_VERSION = '0.1.0';
+export const SCHEMA_VERSION = '0.5.0';
 
 export type InputType = 'single_claim' | 'discussion';
 
@@ -55,9 +48,12 @@ export interface ClaimSpec {
   period_b: string | null;
   /** Comparison policy, e.g. "December-to-December point comparison". Decided by the API (D02), never the UI. */
   aggregation: string | null;
+  transformation?: 'absolute_change' | 'relative_percent_change';
+  comparison_basis?: 'point' | 'year_over_year';
   operator: string | null;
   /** Decimal as a string, to keep exact precision. */
   claimed_quantity: string | null;
+  claimed_quantity_unit?: string | null;
   unit: string | null;
   unresolved_fields: string[];
   parser_version: string;
@@ -70,12 +66,18 @@ export interface Observation {
   /** Decimal as a string; null means missing (never zero). */
   value: string | null;
   units: string;
-  snapshot_id: string;
+  snapshot_id?: string | null;
   source: string;
   provider: string;
   /** Timezone-aware ISO timestamp. */
   acquired_at: string;
   vintage_date?: string | null;
+  realtime_start?: string | null;
+  realtime_end?: string | null;
+  frequency?: string | null;
+  seasonal_adjustment?: string | null;
+  geography?: string | null;
+  source_url?: string | null;
 }
 
 export interface Calculation {
@@ -95,7 +97,7 @@ export interface SeriesCandidate {
   frequency: string;
   seasonal_adjustment: string;
   provider: string;
-  snapshot_id: string;
+  snapshot_id?: string | null;
   chunk_id: string;
   /** Ranking score from retrieval. Not a probability that the claim is true. */
   score: number;
@@ -123,6 +125,12 @@ export interface ClaimResult {
   selected_series?: SeriesCandidate | null;
   /** Proposed: grounding implementation disclosure. */
   grounding?: GroundingInfo | null;
+  /** Evaluation only; never replaces the verifier's displayed verdict. */
+  verdict_model?: {
+    verdict: 'SUPPORTED' | 'REFUTED' | 'NO_CONCLUSION' | 'OUT_OF_SCOPE';
+    model_version: string;
+    mode: 'shadow';
+  } | null;
 }
 
 export interface AnalysisResponse {
@@ -130,8 +138,10 @@ export interface AnalysisResponse {
   analysis_id: string;
   execution_mode: ExecutionMode;
   submitted_text: string;
-  snapshot_id: string | null;
+  snapshot_id?: string | null;
   model_version: string | null;
+  verifier_version?: string | null;
+  catalog_version?: string | null;
   claim_results: ClaimResult[];
   warnings: string[];
 }

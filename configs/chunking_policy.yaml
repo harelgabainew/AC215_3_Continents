@@ -1,8 +1,9 @@
 # Owner: Martin · Tracker: MS2-012 · REQ-RET-001
-# Metadata chunking policy. Implemented in services/rag_api/chroma_store.py (build_chunks,
-# chunk_sentences, search) and services/rag_api/cleaning.py (clean_notes).
+# Metadata chunking policy. Implemented in services/rag_api/chunking.py,
+# chroma_store.py (search), and cleaning.py (clean_notes).
 
 version: 2
+document_version: sentence-notes120-overlap1-v2
 chunk: "title: <title> | text: Units: <units>. Frequency: <frequency>. <seasonal adjustment>. <notes part>"
 notes:
   cleaning: drop sentences about licensing, contacts, data availability, and source codes; remove links and HTML tags

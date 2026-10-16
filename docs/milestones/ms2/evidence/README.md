@@ -1,5 +1,21 @@
-# MS2 evidence package
+# Recorded evidence
 
-> **TODO — Milestone 2** · Coordinator: Harel · All contribute · Guide §12.3 · REQ-OPS-006
+[Chunked retrieval integration](chunked-retrieval-live.json) records the October 16 live index, all-series lookup checks, FRED calculation checks and shadow-model labels after PR #3 integration. It is an integration regression record, not a retrieval-quality benchmark.
 
-Small, sanitized, committed artifacts only: run instructions, running-instance screenshot, index configuration (collection name, embedding revision, code commit), ingestion/index logs, retrieval input/output, real analysis examples (supported/refuted/abstention), baseline report reference, UI/API evidence, test/rehearsal report, slides. Nothing has been produced yet.
+- `unrate-live.json`: original one-series run (historical contract v0.2).
+- `fred-1000-live.json`: expanded real numerical checks through the web proxy.
+- `grounding-before-alias-priority.json`: development failures found with 1,000 semantic candidates.
+- `grounding-development.json`: development results after adding reviewed-name priority.
+- `calculations-model-live.json`: percentage, year-over-year, annual-mean and selector checks before the verdict model was added.
+- `series-selector-evaluation.json`: grouped synthetic selector evaluation.
+- `series-selector-pipeline.json`: retrieval and full-pipeline comparison using recorded FRED evidence.
+- `verdict-model-evaluation.json`: four-class verdict model's synthetic evaluation, split and source hashes.
+- `verdict-model-live.json`: live checks covering all four shadow-model labels.
+- `verdict-calculations-live.json`: extended calculation/abstention checks with the final verdict model.
+
+These are explicitly recorded test/demo artifacts, never live API fallbacks.
+They contain no keys. Current metadata and generated examples contain no
+numerical observations. Recorded response files do contain the dated observations
+used for their checks. Synthetic scores are not independent human-evaluation
+results. See [the expansion report](../fred-1000-expansion.md) and
+[verdict report](../verdict-model.md).

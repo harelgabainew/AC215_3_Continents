@@ -1,0 +1,4 @@
+# Preserve the exact metadata bytes: their hash identifies the index and models.
+# Git must not change this fingerprint when checking out on another OS.
+configs/fred_catalog.json -text whitespace=cr-at-eol
+ml/data/examples/*.jsonl text eol=lf

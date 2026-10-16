@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "text": {
+      "maxLength": 8000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "input_type": {
+      "default": "single_claim",
+      "enum": [
+        "single_claim",
+        "discussion"
+      ],
+      "title": "Input Type",
+      "type": "string"
+    },
+    "reference_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Date"
+    }
+  },
+  "required": [
+    "text"
+  ],
+  "title": "AnalyzeRequest",
+  "type": "object"
+}

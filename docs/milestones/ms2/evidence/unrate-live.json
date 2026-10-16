@@ -1,0 +1,376 @@
+{
+  "checked_at": "2026-10-15T14:39:06.779564+00:00",
+  "base_url": "http://127.0.0.1:5175",
+  "readiness": {
+    "ready": true,
+    "mode": "live",
+    "supported_series": [
+      "UNRATE"
+    ]
+  },
+  "comparisons": [
+    {
+      "schema_version": "0.2.0",
+      "analysis_id": "dd48d6ec-7154-4bfa-8ecc-9ee1f31c82da",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "unrate-rules-1",
+      "verifier_version": "monthly-points-1",
+      "catalog_version": "unrate-1",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Monthly point comparison",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "unrate-rules-1"
+          },
+          "eligibility": "in_scope",
+          "verdict": "SUPPORTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T14:39:05.194848Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T14:39:05.194848Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "higher: b > a",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06: 4.1% versus 2024-05: 3.9%. The comparison 4.1 > 3.9 is true."
+          },
+          "explanation": "2024-06: 4.1% versus 2024-05: 3.9%. The comparison 4.1 > 3.9 is true.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.31307339668273926,
+            "score_type": "cosine distance (lower is closer)",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "unrate-rules-1"
+          }
+        }
+      ],
+      "warnings": [
+        "First version: UNRATE monthly point comparisons only. Grounding uses explicit rules; no custom model has been trained.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.2.0",
+      "analysis_id": "d68c4652-4766-4ec4-b384-587132a6ed34",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. unemployment rate decreased from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "unrate-rules-1",
+      "verifier_version": "monthly-points-1",
+      "catalog_version": "unrate-1",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. unemployment rate decreased from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Monthly point comparison",
+            "operator": "lower",
+            "claimed_quantity": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "unrate-rules-1"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T14:39:05.962611Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T14:39:05.962611Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "lower: b < a",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06: 4.1% versus 2024-05: 3.9%. The comparison 4.1 < 3.9 is false."
+          },
+          "explanation": "2024-06: 4.1% versus 2024-05: 3.9%. The comparison 4.1 < 3.9 is false.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.32484352588653564,
+            "score_type": "cosine distance (lower is closer)",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "unrate-rules-1"
+          }
+        }
+      ],
+      "warnings": [
+        "First version: UNRATE monthly point comparisons only. Grounding uses explicit rules; no custom model has been trained.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    },
+    {
+      "schema_version": "0.2.0",
+      "analysis_id": "4d768325-3a75-48e6-a736-093ceacebacb",
+      "execution_mode": "live",
+      "submitted_text": "The U.S. unemployment rate was unchanged from May 2024 to June 2024.",
+      "snapshot_id": null,
+      "model_version": "unrate-rules-1",
+      "verifier_version": "monthly-points-1",
+      "catalog_version": "unrate-1",
+      "claim_results": [
+        {
+          "claim": {
+            "claim_id": "claim-1",
+            "claim_text": "The U.S. unemployment rate was unchanged from May 2024 to June 2024.",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2024-05-01",
+            "period_b": "2024-06-01",
+            "aggregation": "Monthly point comparison",
+            "operator": "unchanged",
+            "claimed_quantity": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "unrate-rules-1"
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2024-05-01",
+              "series_id": "UNRATE",
+              "date": "2024-05-01",
+              "value": "3.9",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T14:39:06.701486Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2024-06-01",
+              "series_id": "UNRATE",
+              "date": "2024-06-01",
+              "value": "4.1",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-10-15T14:39:06.701486Z",
+              "realtime_start": "2026-10-15",
+              "realtime_end": "2026-10-15",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "unchanged: b = a",
+            "expression": "4.1 - 3.9",
+            "result": "0.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2024-05-01",
+              "UNRATE:2024-06-01"
+            ],
+            "interpretation": "2024-06: 4.1% versus 2024-05: 3.9%. The comparison 4.1 = 3.9 is false."
+          },
+          "explanation": "2024-06: 4.1% versus 2024-05: 3.9%. The comparison 4.1 = 3.9 is false.",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE",
+            "score": 0.31978607177734375,
+            "score_type": "cosine distance (lower is closer)",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null
+          },
+          "grounding": {
+            "implementation": "rule_baseline",
+            "version": "unrate-rules-1"
+          }
+        }
+      ],
+      "warnings": [
+        "First version: UNRATE monthly point comparisons only. Grounding uses explicit rules; no custom model has been trained.",
+        "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+      ]
+    }
+  ],
+  "unsupported": {
+    "schema_version": "0.2.0",
+    "analysis_id": "e951acbf-0ce2-4f1e-9531-1e09114d762a",
+    "execution_mode": "live",
+    "submitted_text": "Unemployment improved last year.",
+    "snapshot_id": null,
+    "model_version": "unrate-rules-1",
+    "verifier_version": "monthly-points-1",
+    "catalog_version": "unrate-1",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "claim-1",
+          "claim_text": "Unemployment improved last year.",
+          "metric": null,
+          "series_id": null,
+          "geography": null,
+          "period_a": null,
+          "period_b": null,
+          "aggregation": null,
+          "operator": null,
+          "claimed_quantity": null,
+          "unit": null,
+          "unresolved_fields": [
+            "interpretation"
+          ],
+          "parser_version": "unrate-rules-1"
+        },
+        "eligibility": "ambiguous",
+        "verdict": null,
+        "reasons": [
+          {
+            "code": "UNRESOLVED_INTERPRETATION",
+            "message": "Use an explicit U.S. unemployment rate comparison between two named months. Unsupported wording is not interpreted."
+          }
+        ],
+        "observations": [],
+        "calculation": null,
+        "explanation": "Use an explicit U.S. unemployment rate comparison between two named months. Unsupported wording is not interpreted.",
+        "selected_series": null,
+        "grounding": {
+          "implementation": "rule_baseline",
+          "version": "unrate-rules-1"
+        }
+      }
+    ],
+    "warnings": [
+      "First version: UNRATE monthly point comparisons only. Grounding uses explicit rules; no custom model has been trained.",
+      "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # D01 — API orchestration and verifier ownership
 
+Update 2026-10-15: [D15](D15-unrate-first-slice.md) records Harel taking the bounded first UNRATE verifier/integration slice under this decision's fallback. Wider team ownership confirmation remains pending.
+
 | Field | Value |
 |---|---|
 | Decision ID | D01 |

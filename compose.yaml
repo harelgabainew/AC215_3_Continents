@@ -1,26 +1,115 @@
-# TODO — Milestone 2
-# Purpose: Composed local runtime for the MS2 vertical slice (REQ-OPS-002/003).
-# Owner: Pam; Martin and Harel review
-#
-# Pam's MS2 responsibilities (Guide §9.1, REQ-OPS-001–004):
-# - Python virtual environments
-# - dependency reproducibility (real uv/npm lockfiles, generated not invented)
-# - Docker images
-# - Docker Compose
-# - service networking
-# - volumes
-# - Chroma persistence
-# - environment variables
-# - one-command startup
-# - troubleshooting/runbooks
-#
-# Tasks:
-# - rag_api: services/rag_api image (POST /search, GET /data). Reads FRED_API_KEY from services/rag_api/.env
-#   (--env-file / env_file; never in git or the image) and needs outbound network to FRED. Mounts services/rag_api/chroma, filled beforehand by the
-#   notebook, and an hf-cache volume for the model weights. Chroma runs embedded; no separate server.
-#   Chroma is the only stored data: no observation, raw, or manifest files (D14).
-# - api: starts after rag_api is healthy and calls it for retrieval and observations; readiness checks compatibility.
-# - web: new frontend, talking to api over a tested network path.
-# - ml: training job run explicitly (e.g. a profile), never on normal startup (REQ-OPS-007).
-# - Use health and service_completed_successfully conditions, not fixed sleeps (SRS ref T2).
-# - Future milestone: cloud deployment/orchestration is FUT-006, not part of this file.
+name: the-antagonist
+services:
+  ingest:
+    image: the-antagonist-rag
+    build:
+      context: .
+      dockerfile: services/rag_api/Dockerfile
+      target: runtime
+    volumes:
+      - chroma:/app/services/rag_api/chroma
+      - hf-cache:/root/.cache/huggingface
+    command: ["python", "-m", "services.rag_api.ingest"]
+
+  rag_api:
+    image: the-antagonist-rag
+    build:
+      context: .
+      dockerfile: services/rag_api/Dockerfile
+      target: runtime
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+    volumes:
+      - chroma:/app/services/rag_api/chroma
+      - hf-cache:/root/.cache/huggingface
+    ports: ["127.0.0.1:8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/ready', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: runtime
+    environment:
+      FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY in the root .env}
+      RAG_API_URL: http://rag_api:8001
+      GROUNDING_MODEL_PATH: ${GROUNDING_MODEL_PATH:-}
+      VERDICT_MODEL_PATH: ${VERDICT_MODEL_PATH:-}
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    depends_on:
+      rag_api:
+        condition: service_healthy
+    ports: ["127.0.0.1:8002:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:5175:80"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  api-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: tests
+
+  rag-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: services/rag_api/Dockerfile
+      target: tests
+
+  train:
+    profiles: [training]
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      target: runtime
+    depends_on:
+      rag_api:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+
+  ml-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      target: tests
+
+  train-verdict:
+    profiles: [training]
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      target: runtime
+    volumes:
+      - ./artifacts:/app/artifacts
+    command: ["python", "-m", "antagonist_ml.training.train_verdict"]
+
+volumes:
+  chroma:
+  hf-cache:

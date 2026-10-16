@@ -1,21 +1,23 @@
-# TODO — Milestone 2
-# Purpose: Documented root shortcuts; make run is the target one-command start.
-# Owner: Pam
-#
-# Pam's MS2 responsibilities (Guide §9.1, REQ-OPS-001–004):
-# - Python virtual environments
-# - dependency reproducibility (real uv/npm lockfiles, generated not invented)
-# - Docker images
-# - Docker Compose
-# - service networking
-# - volumes
-# - Chroma persistence
-# - environment variables
-# - one-command startup
-# - troubleshooting/runbooks
-#
-# Tasks:
-# - run: build/start the selected mode via compose.yaml after documented prerequisites (FRED credentials for pipeline and API, model artifact location; D14).
-# - test: run root test suites (unit, contracts, integration, smoke).
-# - smoke: run scripts/smoke_test.py against a running stack.
-# - Not implemented; must not fall back to fixture output when real mode is selected.
+.PHONY: run stop test smoke train train-verdict
+
+run:
+	docker compose up --build -d
+
+stop:
+	docker compose down
+
+test:
+	docker compose --profile test run --build --rm api-tests
+	docker compose --profile test run --build --rm rag-tests
+	docker compose --profile test run --build --rm ml-tests
+	docker compose build web
+
+smoke:
+	python scripts/smoke_test.py
+	uv run --project services/api --locked python scripts/smoke_calculations.py
+
+train:
+	docker compose --profile training run --build --rm train
+
+train-verdict:
+	docker compose --profile training run --build --rm train-verdict

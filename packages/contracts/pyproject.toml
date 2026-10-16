@@ -1,3 +1,9 @@
-# TODO — Milestone 2 · Owner: Pam (environment) with Harel · Tracker: MS2-004, MS2-005
-# Purpose: installable shared contracts package consumed by api, pipeline, ml, and tests.
-# For MS2: adopt the starter's manifest if recovered; otherwise declare minimal deps. Placeholder only.
+[project]
+name = "antagonist-contracts"
+version = "0.5.0"
+requires-python = ">=3.13,<3.15"
+dependencies = ["pydantic==2.11.7"]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"

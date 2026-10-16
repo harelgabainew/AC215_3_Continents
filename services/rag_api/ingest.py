@@ -1,27 +1,36 @@
-"""Fill the Chroma database with the most popular FRED series.
+"""Build the pinned metadata index explicitly; numerical observations are never ingested."""
 
-Run from the repository root (or as the container command), with FRED_API_KEY set:
-    python -m services.rag_api.ingest --limit 1000
-Stop the search API first: two processes must not open the same database.
-"""
-
-import argparse
-
+from services.rag_api.catalog import RECORDS, IDS
 from services.rag_api.chroma_store import FredVectorStore
-from services.rag_api.fred import get_popular_series
+from services.rag_api.chunking import EXPECTED_CHUNKS, EXPECTED_IDS
 
 
-def main(argv: list[str] | None = None) -> FredVectorStore:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--limit", type=int, default=1000, help="number of series (FRED allows 1-1000)")
-    args = parser.parse_args(argv)
-
-    series = get_popular_series(args.limit)
-    print(f"Fetched {len(series)} series from FRED.")
+def main():
     store = FredVectorStore()
-    store.add(series)
-    print(f"The database now holds {store.collection.count()} chunks.")
-    return store  # the notebook keeps using it, so the model loads only once
+    existing = set(store.collection.get(include=[])["ids"])
+    if existing == EXPECTED_IDS:
+        print(f"Reusing {len(IDS)} series; index unchanged.")
+        return store
+    if existing - EXPECTED_IDS:
+        raise RuntimeError(
+            "Index does not match the pinned catalog: unexpected chunks."
+        )
+    # This collection is tied to the metadata hash. Failed initial builds can resume;
+    # the API requires the complete catalog before reporting ready.
+    remaining = [
+        record for record in RECORDS if not EXPECTED_CHUNKS[record["id"]] <= existing
+    ]
+    complete = len(IDS) - len(remaining)
+    for offset in range(0, len(remaining), 32):
+        store.add(remaining[offset : offset + 32])
+        print(
+            f"Indexed {min(complete + offset + 32, len(IDS))}/{len(IDS)} series.",
+            flush=True,
+        )
+    if set(store.collection.get(include=[])["ids"]) != EXPECTED_IDS:
+        raise RuntimeError("Index does not match the pinned catalog.")
+    print(f"Ready: {len(IDS)} series indexed.")
+    return store
 
 
 if __name__ == "__main__":

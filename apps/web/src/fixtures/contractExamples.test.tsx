@@ -40,7 +40,7 @@ describe('contract examples', () => {
     expect(html).toContain(verdictDisplay(result.verdict, result.eligibility).label);
     expect(html).toContain('FIXTURE · synthetic');
     if (result.observations.some((o) => o.value === null)) {
-      expect(html).toContain('Missing in snapshot');
+      expect(html).toContain('Missing observation');
     }
   });
 

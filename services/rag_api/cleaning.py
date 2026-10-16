@@ -3,23 +3,25 @@ import re
 # Sentences in FRED notes about licensing, contacts, or data availability rather
 # than what the series measures. Any sentence matching one of these is dropped.
 BOILERPLATE = re.compile(
-    "|".join([
-        r"copyright",
-        r"reprinted with permission",
-        r"written (approval|permission)",
-        r"terms of use",
-        r"ice data",
-        r"top level data",
-        r"^starting (in|with)",
-        r"for (more|further) information",
-        r"for questions",
-        r"please (visit|see|contact)",
-        r"the source code is",
-        r"data is delayed",
-        r"go to the source",
-        r"cited as follows",
-        r"accessed on",
-    ]),
+    "|".join(
+        [
+            r"copyright",
+            r"reprinted with permission",
+            r"written (approval|permission)",
+            r"terms of use",
+            r"ice data",
+            r"top level data",
+            r"^starting (in|with)",
+            r"for (more|further) information",
+            r"for questions",
+            r"please (visit|see|contact)",
+            r"the source code is",
+            r"data is delayed",
+            r"go to the source",
+            r"cited as follows",
+            r"accessed on",
+        ]
+    ),
     re.IGNORECASE,
 )
 LINKS_AND_TAGS = re.compile(r"\s*\(https?://[^)]*\)|https?://\S+|<[^>]+>")

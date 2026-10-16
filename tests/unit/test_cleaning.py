@@ -25,7 +25,10 @@ class CleanNotesTests(unittest.TestCase):
             "The Labor Force Participation Rate is defined by the Current Population Survey."
         )
         self.assertNotIn("source code", " ".join(clean_notes(notes)))
-        self.assertIn("The Labor Force Participation Rate is defined", " ".join(clean_notes(notes)))
+        self.assertIn(
+            "The Labor Force Participation Rate is defined",
+            " ".join(clean_notes(notes)),
+        )
 
     def test_removes_links_and_keeps_abbreviations_whole(self) -> None:
         notes = (

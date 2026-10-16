@@ -6,13 +6,14 @@ import numpy as np
 import torch
 
 from services.rag_api.chroma_store import (
-    CHUNK_WORDS,
+    INDEX_METADATA,
+    COLLECTION,
     MODEL,
     REVISION,
     FredVectorStore,
-    build_chunks,
-    chunk_sentences,
 )
+
+from services.rag_api.chunking import CHUNK_WORDS, build_chunks, chunk_sentences
 
 MODULE = "services.rag_api.chroma_store"
 
@@ -25,8 +26,11 @@ class ChromaStoreTests(unittest.TestCase):
         self.model_factory = model_patch.start()
         self.addCleanup(client_patch.stop)
         self.addCleanup(model_patch.stop)
+        self.collection = (
+            self.client_factory.return_value.get_or_create_collection.return_value
+        )
+        self.collection.metadata = INDEX_METADATA
         self.store = FredVectorStore(Path("test_chroma"))
-        self.collection = self.client_factory.return_value.get_or_create_collection.return_value
         self.model = self.model_factory.return_value
 
     def test_text_only_cpu_model_and_cosine_collection(self) -> None:
@@ -38,8 +42,9 @@ class ChromaStoreTests(unittest.TestCase):
         )
         self.client_factory.assert_called_once_with(path="test_chroma")
         self.client_factory.return_value.get_or_create_collection.assert_called_once_with(
-            name="fred_series_embeddinggemma2",
+            name=COLLECTION,
             configuration={"hnsw": {"space": "cosine"}},
+            metadata=INDEX_METADATA,
         )
 
     def test_add_stores_one_chunk_per_part_of_the_notes(self) -> None:
@@ -64,7 +69,9 @@ class ChromaStoreTests(unittest.TestCase):
         self.store.add(series)
 
         self.model.encode.assert_called_once_with(documents, show_progress_bar=True)
-        self.collection.delete.assert_called_once_with(where={"series_id": {"$in": ["UNRATE", "GDPC1"]}})
+        self.collection.delete.assert_called_once_with(
+            where={"series_id": {"$in": ["UNRATE", "GDPC1"]}}
+        )
         kwargs = self.collection.add.call_args.kwargs
         self.assertEqual(kwargs["ids"], ["UNRATE#0", "GDPC1#0"])
         self.assertEqual(kwargs["documents"], documents)
@@ -92,22 +99,35 @@ class ChromaStoreTests(unittest.TestCase):
 
     def test_long_sentence_becomes_its_own_chunk(self) -> None:
         long = " ".join(["word"] * 10) + "."
-        self.assertEqual(chunk_sentences(["short.", long, "end."], max_words=5), ["short.", long, "end."])
+        self.assertEqual(
+            chunk_sentences(["short.", long, "end."], max_words=5),
+            ["short.", long, "end."],
+        )
 
     def test_every_chunk_repeats_the_series_header(self) -> None:
         notes = " ".join(f"Sentence number {i} is here." for i in range(60))
         chunks = build_chunks({"title": "Long", "units": "Percent", "notes": notes})
         self.assertGreater(len(chunks), 1)
         for chunk in chunks:
-            self.assertTrue(chunk.startswith("title: Long | text: Units: Percent. Sentence"))
-            self.assertLessEqual(len(chunk.split()), CHUNK_WORDS + 6)  # + the header words
+            self.assertTrue(
+                chunk.startswith("title: Long | text: Units: Percent. Sentence")
+            )
+            self.assertLessEqual(
+                len(chunk.split()), CHUNK_WORDS + 6
+            )  # + the header words
 
     def test_search_returns_top_k_distinct_series(self) -> None:
         self.collection.count.return_value = 100
         self.collection.query.return_value = {
             "ids": [["UNRATE#1", "UNRATE#0", "PAYEMS#0"]],
             "documents": [["unrate 1", "unrate 0", "payems 0"]],
-            "metadatas": [[{"series_id": "UNRATE"}, {"series_id": "UNRATE"}, {"series_id": "PAYEMS"}]],
+            "metadatas": [
+                [
+                    {"series_id": "UNRATE"},
+                    {"series_id": "UNRATE"},
+                    {"series_id": "PAYEMS"},
+                ]
+            ],
             "distances": [[0.1, 0.2, 0.3]],
         }
         results = self.store.search("jobs", top_k=2)
@@ -118,7 +138,12 @@ class ChromaStoreTests(unittest.TestCase):
 
     def test_search_asks_for_more_chunks_until_it_has_top_k_series(self) -> None:
         self.collection.count.return_value = 100
-        one_series = {"ids": [["A#0"]], "documents": [["a"]], "metadatas": [[{"series_id": "A"}]], "distances": [[0.1]]}
+        one_series = {
+            "ids": [["A#0"]],
+            "documents": [["a"]],
+            "metadatas": [[{"series_id": "A"}]],
+            "distances": [[0.1]],
+        }
         two_series = {
             "ids": [["A#0", "B#0"]],
             "documents": [["a", "b"]],
@@ -126,8 +151,13 @@ class ChromaStoreTests(unittest.TestCase):
             "distances": [[0.1, 0.2]],
         }
         self.collection.query.side_effect = [one_series, two_series]
-        self.assertEqual([r["id"] for r in self.store.search("jobs", top_k=2)], ["A", "B"])
-        self.assertEqual([c.kwargs["n_results"] for c in self.collection.query.call_args_list], [8, 16])
+        self.assertEqual(
+            [r["id"] for r in self.store.search("jobs", top_k=2)], ["A", "B"]
+        )
+        self.assertEqual(
+            [c.kwargs["n_results"] for c in self.collection.query.call_args_list],
+            [8, 16],
+        )
 
     def test_search_on_empty_database_returns_nothing(self) -> None:
         self.collection.count.return_value = 0
@@ -139,6 +169,52 @@ class ChromaStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Embedding failed"):
             self.store.add([{"id": "UNRATE", "title": "Unemployment Rate"}])
         self.collection.add.assert_not_called()
+
+
+class IndexCompatibilityTests(unittest.TestCase):
+    setUp = ChromaStoreTests.setUp
+
+    def test_rejects_incompatible_index(self):
+        self.collection.metadata = {"embedding_revision": "old"}
+        with self.assertRaisesRegex(RuntimeError, "Incompatible index"):
+            FredVectorStore(Path("test_chroma"))
+
+    def test_empty_search_does_not_encode(self):
+        self.collection.count.return_value = 0
+        self.assertEqual(self.store.search("jobs"), [])
+        self.model.encode_query.assert_not_called()
+
+    def test_explicit_id_uses_first_chunk_without_encoding(self):
+        self.collection.get.return_value = {
+            "ids": ["UNRATE#0"],
+            "documents": ["national"],
+            "metadatas": [{"series_id": "UNRATE"}],
+        }
+        result = self.store.search("The UNRATE increased from May 2024 to June 2024.")
+        self.assertEqual(result[0]["id"], "UNRATE")
+        self.assertEqual(result[0]["chunk_id"], "UNRATE#0")
+        self.assertEqual(result[0]["match_type"], "exact_id")
+        self.model.encode_query.assert_not_called()
+        self.collection.get.assert_called_once_with(
+            ids=["UNRATE#0"], include=["documents", "metadatas"]
+        )
+
+    def test_alias_priority_preserves_distinct_series_and_chunk_ids(self):
+        self.collection.get.return_value = {
+            "ids": ["UNRATE#0"],
+            "documents": ["national"],
+            "metadatas": [{"series_id": "UNRATE"}],
+        }
+        neighbors = [
+            {"id": "PAYEMS", "chunk_id": "PAYEMS#2", "match_type": "semantic"},
+            {"id": "UNRATE", "chunk_id": "UNRATE#1", "match_type": "semantic"},
+            {"id": "CPIAUCSL", "chunk_id": "CPIAUCSL#0", "match_type": "semantic"},
+        ]
+        with patch.object(self.store, "semantic_search", return_value=neighbors):
+            rows = self.store.search("The U.S. unemployment rate increased.", top_k=3)
+        self.assertEqual([row["id"] for row in rows], ["UNRATE", "PAYEMS", "CPIAUCSL"])
+        self.assertEqual(rows[0]["match_type"], "reviewed_alias")
+        self.assertEqual(rows[1]["chunk_id"], "PAYEMS#2")
 
 
 if __name__ == "__main__":

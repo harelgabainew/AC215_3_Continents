@@ -43,7 +43,9 @@ export default function TopBar({ fixtureMode, readiness, onRecheck }: TopBarProp
           <summary>How it works</summary>
           <p>
             Your claim is matched to candidate FRED series, interpreted as an exact comparison, and checked with a
-            deterministic calculation on a versioned data snapshot. Every result shows its data and arithmetic. Claims
+            deterministic calculation on live FRED observations. Use explicit IDs for 1,000 series, or natural-language
+            examples for U.S. unemployment, nonfarm payroll employment and the consumer price index.
+            Every result shows its data and arithmetic. Claims
             the method can’t check get a reason, not a guess. This page doesn’t store what you type.
           </p>
         </details>
