@@ -1,0 +1,174 @@
+{"id": "unrate-2007-vs-2009", "claim": "The unemployment rate was higher in October 2009 than in October 2007.", "label": "SUPPORTED"}
+{"id": "unrate-2019-vs-2020-feb", "claim": "The unemployment rate was higher in February 2020 than in February 2019.", "label": "REFUTED"}
+{"id": "unrate-2022-vs-2023-jan", "claim": "The unemployment rate was higher in January 2023 than in January 2022.", "label": "REFUTED"}
+{"id": "unrate-apr-mar-2020-higher", "claim": "The unemployment rate was higher in April 2020 than in March 2020.", "label": "SUPPORTED"}
+{"id": "unrate-apr-mar-2020-lower", "claim": "Unemployment fell from March 2020 to April 2020.", "label": "REFUTED"}
+{"id": "civpart-2020-vs-2023", "claim": "The labor force participation rate was higher in February 2020 than in February 2023.", "label": "SUPPORTED"}
+{"id": "emratio-covid", "claim": "The employment-population ratio rose between February 2020 and April 2020.", "label": "REFUTED"}
+{"id": "u6-2019-vs-2022", "claim": "The U-6 unemployment rate, which adds marginally attached and involuntary part-time workers, was lower in December 2022 than in December 2019.", "label": "SUPPORTED"}
+{"id": "jolts-2022-vs-2024", "claim": "There were more job openings in December 2024 than in December 2022.", "label": "REFUTED"}
+{"id": "payems-2020-vs-2021", "claim": "Nonfarm payroll employment rose between January 2020 and January 2021.", "label": "REFUTED"}
+{"id": "ccsa-covid", "claim": "Continued unemployment claims were lower in the week ending May 9, 2020 than in the week ending March 14, 2020.", "label": "REFUTED"}
+{"id": "eggs-2022-vs-2023", "claim": "Egg prices were higher in December 2023 than in December 2022.", "label": "REFUTED"}
+{"id": "shelter-2023-vs-2024", "claim": "Shelter prices fell between June 2023 and June 2024.", "label": "REFUTED"}
+{"id": "fedfunds-2007-vs-2023", "claim": "The effective federal funds rate was higher in August 2023 than in August 2007.", "label": "SUPPORTED"}
+{"id": "fedfunds-2020", "claim": "The federal funds rate was higher in April 2020 than in January 2020.", "label": "REFUTED"}
+{"id": "fedfunds-2022", "claim": "The federal funds rate was lower in December 2022 than in January 2022.", "label": "REFUTED"}
+{"id": "dgs2-2022-vs-2023", "claim": "The 2-year Treasury yield was higher on March 8, 2023 than on March 8, 2022.", "label": "SUPPORTED"}
+{"id": "dgs30-2022-vs-2023", "claim": "The 30-year Treasury yield was lower on October 19, 2023 than on October 19, 2022.", "label": "REFUTED"}
+{"id": "mortgage30-2021-vs-2023", "claim": "The average 30-year fixed mortgage rate was higher in the week of October 26, 2023 than in the week of January 7, 2021.", "label": "SUPPORTED"}
+{"id": "mortgage15-2023-vs-2024", "claim": "The average 15-year fixed mortgage rate rose between the weeks of October 26, 2023 and January 4, 2024.", "label": "REFUTED"}
+{"id": "hy-spread-2024-vs-2025", "claim": "The high-yield corporate bond spread was wider on April 8, 2025 than on December 31, 2024.", "label": "SUPPORTED"}
+{"id": "sofr-2022-vs-2023", "claim": "The Secured Overnight Financing Rate was higher on July 3, 2023 than on July 1, 2022.", "label": "SUPPORTED"}
+{"id": "gdpc1-rebound", "claim": "Real GDP was lower in the third quarter of 2020 than in the second quarter of 2020.", "label": "REFUTED"}
+{"id": "gdpc1-gfc", "claim": "Real GDP was lower in the fourth quarter of 2009 than in the fourth quarter of 2007.", "label": "SUPPORTED"}
+{"id": "indpro-covid", "claim": "Industrial production rose between December 2019 and April 2020.", "label": "REFUTED"}
+{"id": "houst-2022-vs-2023", "claim": "Housing starts were higher in December 2023 than in April 2022.", "label": "REFUTED"}
+{"id": "permit-2022-vs-2023", "claim": "Fewer building permits were issued in January 2023 than in January 2022.", "label": "SUPPORTED"}
+{"id": "umcsent-2019-vs-2022", "claim": "Consumer sentiment was higher in June 2022 than in June 2019.", "label": "REFUTED"}
+{"id": "dspi-2021-vs-2022", "claim": "Real disposable personal income was higher in June 2022 than in March 2021.", "label": "REFUTED"}
+{"id": "m2-2020-vs-2022", "claim": "The M2 money supply was larger in April 2022 than in February 2020.", "label": "SUPPORTED"}
+{"id": "walcl-2022-vs-2024", "claim": "The Federal Reserve's balance sheet was larger on January 3, 2024 than on April 13, 2022.", "label": "REFUTED"}
+{"id": "debt-2019-vs-2023", "claim": "Total public debt was lower at the end of 2023 than at the end of 2019.", "label": "REFUTED"}
+{"id": "deficit-fy2019-vs-fy2020", "claim": "The federal deficit was larger in fiscal year 2020 than in fiscal year 2019.", "label": "SUPPORTED"}
+{"id": "deficit-fy2021-vs-fy2022", "claim": "The federal deficit was larger in fiscal year 2022 than in fiscal year 2021.", "label": "REFUTED"}
+{"id": "trade-deficit-2019-vs-2022", "claim": "The U.S. trade deficit in goods and services was larger in March 2022 than in March 2019.", "label": "SUPPORTED"}
+{"id": "djia-covid", "claim": "The Dow Jones Industrial Average closed higher on March 23, 2020 than on February 12, 2020.", "label": "REFUTED"}
+{"id": "vix-covid", "claim": "The VIX was lower on March 16, 2020 than on January 2, 2020.", "label": "REFUTED"}
+{"id": "wti-2021-vs-2022", "claim": "WTI crude oil was more expensive on June 8, 2022 than on June 8, 2021.", "label": "SUPPORTED"}
+{"id": "brent-2022-vs-2023", "claim": "Brent crude cost more on December 1, 2023 than on December 1, 2022.", "label": "REFUTED"}
+{"id": "bitcoin-2021-vs-2022", "claim": "Bitcoin was worth more on December 31, 2022 than on December 31, 2021.", "label": "REFUTED"}
+{"id": "yen-2022", "claim": "The dollar strengthened against the yen between January 3, 2022 and October 20, 2022.", "label": "SUPPORTED"}
+{"id": "euro-2022", "claim": "The euro gained against the dollar between January 3, 2022 and September 27, 2022.", "label": "REFUTED"}
+{"id": "japan-gdp-covid", "claim": "Japan's real GDP was lower in the second quarter of 2020 than in the fourth quarter of 2019.", "label": "SUPPORTED"}
+{"id": "ecb-2021-vs-2023", "claim": "The ECB's deposit facility rate was higher on December 31, 2023 than on December 31, 2021.", "label": "SUPPORTED"}
+{"id": "bund-2021-vs-2023", "claim": "Germany's 10-year government bond yield was lower in October 2023 than in October 2021.", "label": "REFUTED"}
+{"id": "homeownership-2016-vs-2020", "claim": "The homeownership rate was higher in the second quarter of 2020 than in the second quarter of 2016.", "label": "SUPPORTED"}
+{"id": "rental-vacancy-2019-vs-2021", "claim": "The rental vacancy rate was higher in the fourth quarter of 2021 than in the fourth quarter of 2019.", "label": "REFUTED"}
+{"id": "cc-delinquency-2021-vs-2023", "claim": "The delinquency rate on credit card loans was higher in the fourth quarter of 2023 than in the fourth quarter of 2021.", "label": "SUPPORTED"}
+{"id": "tx-vs-ca-2023", "claim": "Texas had lower unemployment than California in June 2023.", "label": "SUPPORTED"}
+{"id": "fl-vs-ny-2023", "claim": "Florida's unemployment rate was higher than New York's in December 2023.", "label": "REFUTED"}
+{"id": "hispanic-vs-white-2024", "claim": "Hispanic unemployment was higher than white unemployment in March 2024.", "label": "SUPPORTED"}
+{"id": "youth-vs-overall-2023", "claim": "The unemployment rate for 16- to 24-year-olds was lower than the overall unemployment rate in July 2023.", "label": "REFUTED"}
+{"id": "black-vs-overall-2023", "claim": "Black unemployment was higher than overall unemployment in May 2023.", "label": "SUPPORTED"}
+{"id": "2y-vs-10y-2023", "claim": "The 2-year Treasury yield was higher than the 10-year yield on July 3, 2023.", "label": "SUPPORTED"}
+{"id": "10y-vs-3m-2023", "claim": "The 10-year Treasury yield was higher than the 3-month yield on March 1, 2023.", "label": "REFUTED"}
+{"id": "mortgage15-vs-30-2024", "claim": "The 15-year fixed mortgage rate was higher than the 30-year rate in the week of January 4, 2024.", "label": "REFUTED"}
+{"id": "brent-vs-wti-2023", "claim": "Brent crude cost more than WTI crude on June 1, 2023.", "label": "SUPPORTED"}
+{"id": "core-vs-headline-2023", "claim": "Core inflation was higher than headline inflation in June 2023.", "label": "SUPPORTED"}
+{"id": "pce-vs-cpi-2022", "claim": "PCE inflation was higher than CPI inflation in June 2022.", "label": "REFUTED"}
+{"id": "openings-vs-unemployed-2022", "claim": "There were more job openings than unemployed people in March 2022.", "label": "SUPPORTED"}
+{"id": "openings-vs-unemployed-2020", "claim": "There were more job openings than unemployed people in April 2020.", "label": "REFUTED"}
+{"id": "dff-vs-dgs10-2023", "claim": "On August 1, 2023, the effective federal funds rate was higher than the 10-year Treasury yield.", "label": "SUPPORTED"}
+{"id": "gdp-vs-potential-2020", "claim": "Real GDP was below real potential GDP in the second quarter of 2020.", "label": "SUPPORTED"}
+{"id": "debt-vs-gdp-2023", "claim": "Total public debt was larger than annual GDP in the fourth quarter of 2023.", "label": "SUPPORTED"}
+{"id": "wages-vs-prices-2023", "claim": "Average hourly earnings grew faster than consumer prices in the year to June 2023.", "label": "SUPPORTED"}
+{"id": "wages-vs-prices-2022", "claim": "Average hourly earnings grew faster than consumer prices in the year to June 2022.", "label": "REFUTED"}
+{"id": "euro-vs-us-inflation-2022", "claim": "Euro area inflation was higher than U.S. inflation in October 2022.", "label": "SUPPORTED"}
+{"id": "inflation-jun-2022-vs-2021", "claim": "Inflation was higher in June 2022 than in June 2021.", "label": "SUPPORTED"}
+{"id": "inflation-jun-2023-vs-2022", "claim": "Inflation was higher in June 2023 than in June 2022.", "label": "REFUTED"}
+{"id": "inflation-dec-2019-vs-2020", "claim": "Inflation was lower in December 2020 than in December 2019.", "label": "SUPPORTED"}
+{"id": "core-inflation-dec-2023", "claim": "Core inflation was lower in December 2023 than in December 2022.", "label": "SUPPORTED"}
+{"id": "home-price-growth-2021-vs-2023", "claim": "Year-over-year home price growth was higher in June 2023 than in June 2021.", "label": "REFUTED"}
+{"id": "pce-inflation-above-8-2022", "claim": "PCE inflation was above 8% in June 2022.", "label": "REFUTED"}
+{"id": "core-pce-below-2-2019", "claim": "Core PCE inflation was below 2% in December 2019.", "label": "SUPPORTED"}
+{"id": "euro-inflation-above-10-2022", "claim": "Euro area inflation was above 10% in October 2022.", "label": "SUPPORTED"}
+{"id": "inflation-below-3.5-2024", "claim": "Inflation was below 3.5% in June 2024.", "label": "SUPPORTED"}
+{"id": "shelter-inflation-above-9-2023", "claim": "Shelter prices were up more than 9% from a year earlier in June 2023.", "label": "REFUTED"}
+{"id": "ppi-yoy-negative-2023", "claim": "Producer prices for all commodities were lower in June 2023 than a year earlier.", "label": "SUPPORTED"}
+{"id": "worldbank-inflation-2021-vs-2022", "claim": "According to the World Bank's annual measure, U.S. consumer price inflation was higher in 2022 than in 2021.", "label": "SUPPORTED"}
+{"id": "worldbank-inflation-2020", "claim": "The World Bank's annual measure of U.S. consumer price inflation was above 2% in 2020.", "label": "REFUTED"}
+{"id": "michigan-expectations-2022", "claim": "In April 2022, consumers in the University of Michigan survey expected inflation of more than 5% over the next year.", "label": "SUPPORTED"}
+{"id": "breakeven-2022", "claim": "The 10-year breakeven inflation rate was above 3.5% on April 21, 2022.", "label": "REFUTED"}
+{"id": "inflation-9.1-jun-2022-nsa", "claim": "Non-seasonally-adjusted CPI inflation was 9.1% in June 2022.", "label": "SUPPORTED"}
+{"id": "unrate-14.8-2020", "claim": "The unemployment rate was 14.8% in April 2020.", "label": "SUPPORTED"}
+{"id": "unrate-3.9-2019", "claim": "The unemployment rate was 3.9% in December 2019.", "label": "REFUTED"}
+{"id": "fedfunds-5.33-2023", "claim": "The effective federal funds rate was 5.33% in December 2023.", "label": "SUPPORTED"}
+{"id": "dgs10-4.5-2023", "claim": "The 10-year Treasury yield was 4.5% on October 19, 2023.", "label": "REFUTED"}
+{"id": "wti-negative-37-2020", "claim": "WTI crude oil settled at about -$37 a barrel on April 20, 2020.", "label": "SUPPORTED"}
+{"id": "debt-34t-2023", "claim": "Total public debt was about $34 trillion at the end of 2023.", "label": "SUPPORTED"}
+{"id": "eggs-6.23-2025", "claim": "A dozen large eggs cost $6.23 on average in March 2025.", "label": "SUPPORTED"}
+{"id": "gas-5-2022", "claim": "Regular gas averaged about $5 a gallon in the week of June 13, 2022.", "label": "SUPPORTED"}
+{"id": "mortgage-7.79-2023", "claim": "The average 30-year fixed mortgage rate was 7.79% in the week of October 26, 2023.", "label": "SUPPORTED"}
+{"id": "unrate-above-9.5-2009", "claim": "The unemployment rate was above 9.5% in October 2009.", "label": "SUPPORTED"}
+{"id": "unrate-below-3-2023", "claim": "The unemployment rate was below 3% in May 2023.", "label": "REFUTED"}
+{"id": "unrate-below-5-2021", "claim": "Unemployment was below 5% in June 2021.", "label": "REFUTED"}
+{"id": "fedfunds-above-5.5-2023", "claim": "The federal funds rate was above 5.5% in August 2023.", "label": "REFUTED"}
+{"id": "fedfunds-above-1-2021", "claim": "The federal funds rate was above 1% in December 2021.", "label": "REFUTED"}
+{"id": "dgs10-above-1-2020", "claim": "The 10-year Treasury yield was above 1% on August 4, 2020.", "label": "REFUTED"}
+{"id": "mortgage-above-8-2023", "claim": "The average 30-year fixed mortgage rate topped 8% in the week of October 26, 2023.", "label": "REFUTED"}
+{"id": "gas-above-4-2023", "claim": "Regular gas cost more than $4 a gallon in the week of June 12, 2023.", "label": "REFUTED"}
+{"id": "wti-above-10-2020", "claim": "WTI crude oil stayed above $10 a barrel on April 20, 2020.", "label": "REFUTED"}
+{"id": "oil-above-80-2023", "claim": "Oil cost more than $80 a barrel on September 1, 2023.", "label": "SUPPORTED"}
+{"id": "bitcoin-above-60k-2021", "claim": "Bitcoin was above $60,000 on November 9, 2021.", "label": "SUPPORTED"}
+{"id": "bitcoin-below-15k-2022", "claim": "Bitcoin was below $15,000 on December 31, 2022.", "label": "REFUTED"}
+{"id": "vix-above-90-2020", "claim": "The VIX closed above 90 on March 16, 2020.", "label": "REFUTED"}
+{"id": "sp500-above-5000-2023", "claim": "The S&P 500 closed above 5,000 on December 29, 2023.", "label": "REFUTED"}
+{"id": "dow-above-40000-2024", "claim": "The Dow closed above 40,000 on May 17, 2024.", "label": "SUPPORTED"}
+{"id": "gdp-shrank-2022q1", "claim": "Real GDP shrank in the first quarter of 2022.", "label": "SUPPORTED"}
+{"id": "gdp-shrank-2023q3", "claim": "Real GDP shrank in the third quarter of 2023.", "label": "REFUTED"}
+{"id": "gdp-above-40-2020q3", "claim": "Real GDP grew at an annualized rate of more than 40% in the third quarter of 2020.", "label": "REFUTED"}
+{"id": "debt-gdp-above-100-2019", "claim": "Federal debt was more than 100% of GDP in the fourth quarter of 2019.", "label": "SUPPORTED"}
+{"id": "deficit-above-3t-fy2020", "claim": "The federal deficit exceeded $3 trillion in fiscal year 2020.", "label": "SUPPORTED"}
+{"id": "deficit-above-1t-fy2019", "claim": "The federal deficit exceeded $1 trillion in fiscal year 2019.", "label": "REFUTED"}
+{"id": "nber-recession-2020", "claim": "The U.S. was in a recession in April 2020, according to the NBER's dating.", "label": "SUPPORTED"}
+{"id": "nber-recession-2019", "claim": "The U.S. was in a recession in June 2019, according to the NBER's dating.", "label": "REFUTED"}
+{"id": "bund-negative-2019", "claim": "Germany's 10-year government bond yield was negative in August 2019.", "label": "SUPPORTED"}
+{"id": "ecb-positive-2021", "claim": "The ECB's deposit facility rate was positive on June 30, 2021.", "label": "REFUTED"}
+{"id": "rental-vacancy-below-5-2021", "claim": "The rental vacancy rate was below 5% in the fourth quarter of 2021.", "label": "REFUTED"}
+{"id": "hy-spread-below-3-2024", "claim": "The high-yield corporate bond spread was below 3 percentage points on December 31, 2024.", "label": "SUPPORTED"}
+{"id": "euro-below-parity-2022", "claim": "The euro was worth less than one dollar on September 27, 2022.", "label": "SUPPORTED"}
+{"id": "yield-curve-inverted-2023", "claim": "The yield curve was inverted on March 1, 2023.", "label": "SUPPORTED"}
+{"id": "unrate-rose-2pct-2020", "claim": "Unemployment rose 2% between January and June 2020.", "label": "REFUTED"}
+{"id": "unrate-rose-7.4pp-2020", "claim": "The unemployment rate rose 7.4 percentage points from January to June 2020.", "label": "SUPPORTED"}
+{"id": "unrate-fell-3pp-2020-2021", "claim": "The unemployment rate fell by more than 3 percentage points between April 2020 and April 2021.", "label": "SUPPORTED"}
+{"id": "unrate-fell-less-1pp-2023", "claim": "The unemployment rate fell by less than 1 percentage point between December 2022 and December 2023.", "label": "REFUTED"}
+{"id": "civpart-fell-2pct-2020", "claim": "The labor force participation rate fell 2% between February 2020 and April 2020.", "label": "REFUTED"}
+{"id": "cpi-rose-6pct-2021", "claim": "Consumer prices rose more than 6% between December 2020 and December 2021.", "label": "SUPPORTED"}
+{"id": "payems-jan-2024", "claim": "Employers added more than 300,000 jobs in January 2024.", "label": "REFUTED"}
+{"id": "payems-apr-2020", "claim": "The economy lost more than 20 million jobs in April 2020.", "label": "SUPPORTED"}
+{"id": "payems-2023", "claim": "The economy added more than 4 million jobs between December 2022 and December 2023.", "label": "REFUTED"}
+{"id": "bitcoin-doubled-2024", "claim": "Bitcoin more than doubled in value between December 31, 2023 and December 31, 2024.", "label": "SUPPORTED"}
+{"id": "ethereum-fell-60-2022", "claim": "Ethereum lost more than 60% of its value between November 8, 2021 and November 8, 2022.", "label": "SUPPORTED"}
+{"id": "sp500-fell-25-2022", "claim": "The S&P 500 fell more than 25% between January 3, 2022 and October 12, 2022.", "label": "SUPPORTED"}
+{"id": "nasdaq-fell-33-2022", "claim": "The Nasdaq Composite fell about 33% between December 31, 2021 and December 30, 2022.", "label": "SUPPORTED"}
+{"id": "dgs10-rose-5pp", "claim": "The 10-year Treasury yield rose by more than 5 percentage points between August 4, 2020 and October 19, 2023.", "label": "REFUTED"}
+{"id": "fedfunds-rose-5pp", "claim": "The federal funds rate rose by about 5 percentage points between January 2022 and August 2023.", "label": "SUPPORTED"}
+{"id": "gas-fell-2-2022", "claim": "Gas prices fell by more than $2 a gallon between the weeks of June 13, 2022 and December 26, 2022.", "label": "REFUTED"}
+{"id": "eggs-fell-half-2023", "claim": "Egg prices fell by more than half between January 2023 and January 2024.", "label": "REFUTED"}
+{"id": "walcl-shrank-1t", "claim": "The Fed's balance sheet shrank by more than $1 trillion between April 13, 2022 and January 3, 2024.", "label": "SUPPORTED"}
+{"id": "psavert-fell-20pp", "claim": "The personal saving rate fell by more than 20 percentage points between April 2020 and April 2022.", "label": "SUPPORTED"}
+{"id": "debt-rose-12t", "claim": "Total public debt rose by more than $12 trillion between the end of 2019 and the end of 2023.", "label": "REFUTED"}
+{"id": "ahe-rose-8-2021-2023", "claim": "Average hourly earnings rose more than 8% between January 2021 and January 2023.", "label": "SUPPORTED"}
+{"id": "fedfunds-same-2023-2024", "claim": "The effective federal funds rate was the same in September 2023 as in June 2024.", "label": "SUPPORTED"}
+{"id": "fed-target-5.5-2023", "claim": "The upper limit of the federal funds target range was 5.5% on December 31, 2023.", "label": "SUPPORTED"}
+{"id": "fed-target-0.5-2021", "claim": "The upper limit of the federal funds target range was 0.5% on June 30, 2021.", "label": "REFUTED"}
+{"id": "unrate-oct-2025", "claim": "Unemployment was lower in October 2025 than in September 2025.", "label": "NO_CONCLUSION"}
+{"id": "unrate-value-oct-2025", "claim": "The unemployment rate was 4.4% in October 2025.", "label": "NO_CONCLUSION"}
+{"id": "civpart-oct-2025", "claim": "The labor force participation rate was higher in October 2025 than in October 2024.", "label": "NO_CONCLUSION"}
+{"id": "black-unrate-oct-2025", "claim": "Black unemployment rose between September 2025 and October 2025.", "label": "NO_CONCLUSION"}
+{"id": "cpi-oct-2025", "claim": "Consumer prices were higher in October 2025 than in September 2025.", "label": "NO_CONCLUSION"}
+{"id": "inflation-oct-2025", "claim": "Inflation was higher in October 2025 than in September 2025.", "label": "NO_CONCLUSION"}
+{"id": "core-inflation-oct-2025", "claim": "Core inflation was lower in October 2025 than in October 2024.", "label": "NO_CONCLUSION"}
+{"id": "eggs-oct-2025", "claim": "Egg prices were higher in October 2025 than in September 2025.", "label": "NO_CONCLUSION"}
+{"id": "dgs10-christmas-2023", "claim": "The 10-year Treasury yield was higher on December 25, 2023 than on December 22, 2023.", "label": "NO_CONCLUSION"}
+{"id": "dgs10-july4-2024", "claim": "The 10-year Treasury yield was higher on July 4, 2024 than on July 3, 2024.", "label": "NO_CONCLUSION"}
+{"id": "sp500-thanksgiving-2023", "claim": "The S&P 500 closed higher on November 23, 2023 than on November 22, 2023.", "label": "NO_CONCLUSION"}
+{"id": "wti-new-year-2024", "claim": "WTI crude was more expensive on January 1, 2024 than on December 29, 2023.", "label": "NO_CONCLUSION"}
+{"id": "sp500-2013-vs-2014", "claim": "The S&P 500 closed higher on December 31, 2014 than on December 31, 2013.", "label": "NO_CONCLUSION"}
+{"id": "hy-spread-covid", "claim": "The high-yield corporate bond spread was wider on March 23, 2020 than on February 14, 2020.", "label": "NO_CONCLUSION"}
+{"id": "netexp-rose-10pct", "claim": "Net exports rose 10% from the first to the second quarter of 2023.", "label": "NO_CONCLUSION"}
+{"id": "wti-rose-100pct-2020-2021", "claim": "WTI crude prices rose more than 100% between April 20, 2020 and April 20, 2021.", "label": "NO_CONCLUSION"}
+{"id": "trade-balance-rose-20pct", "claim": "The U.S. trade balance rose 20% between March 2022 and March 2023.", "label": "NO_CONCLUSION"}
+{"id": "budget-balance-rose-40pct", "claim": "The federal budget balance rose by more than 40% between fiscal year 2021 and fiscal year 2022.", "label": "NO_CONCLUSION"}
+{"id": "vermont-unrate", "claim": "Unemployment in Vermont was lower in June 2024 than in June 2023.", "label": "OUT_OF_SCOPE"}
+{"id": "wyoming-unrate", "claim": "Wyoming's unemployment rate was below 4% in June 2024.", "label": "OUT_OF_SCOPE"}
+{"id": "teen-unrate", "claim": "Teen unemployment was higher in June 2020 than in June 2019.", "label": "OUT_OF_SCOPE"}
+{"id": "women-unrate", "claim": "Women's unemployment rate was lower than men's in June 2023.", "label": "OUT_OF_SCOPE"}
+{"id": "asian-unrate", "claim": "Asian American unemployment was below 3% in May 2023.", "label": "OUT_OF_SCOPE"}
+{"id": "germany-unrate", "claim": "Germany's unemployment rate was lower in June 2024 than in June 2019.", "label": "OUT_OF_SCOPE"}
+{"id": "canada-unrate", "claim": "Canada's unemployment rate was higher than the U.S. rate in June 2024.", "label": "OUT_OF_SCOPE"}
+{"id": "germany-cpi", "claim": "Germany's inflation rate was higher than the euro area's in October 2022.", "label": "OUT_OF_SCOPE"}
+{"id": "uk-cpi", "claim": "UK inflation was above 10% in October 2022.", "label": "OUT_OF_SCOPE"}
+{"id": "apple-revenue", "claim": "Apple's revenue grew in 2024.", "label": "OUT_OF_SCOPE"}
+{"id": "tesla-stock", "claim": "Tesla's stock price doubled in 2023.", "label": "OUT_OF_SCOPE"}

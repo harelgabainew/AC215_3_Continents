@@ -18,4 +18,5 @@ COPY pytest.ini pytest.ini
 COPY scripts scripts
 COPY services/rag_api/fred.py services/rag_api/fred.py
 COPY services/rag_api/cleaning.py services/rag_api/cleaning.py
+COPY golden_dataset golden_dataset
 CMD ["python", "-m", "pytest", "-q", "tests/unit", "--ignore=tests/unit/test_chroma_store.py", "--ignore=tests/unit/test_rag_api.py", "--ignore=tests/unit/test_ingest.py", "tests/contracts", "tests/integration/test_analysis_pipeline.py"]

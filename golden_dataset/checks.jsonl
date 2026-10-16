@@ -1,0 +1,174 @@
+{"id": "unrate-2007-vs-2009", "kind": "compare", "op": "higher", "readings": [{"a": ["UNRATE", "2007-10"], "b": ["UNRATE", "2009-10"]}]}
+{"id": "unrate-2019-vs-2020-feb", "kind": "compare", "op": "higher", "readings": [{"a": ["UNRATE", "2019-02"], "b": ["UNRATE", "2020-02"]}]}
+{"id": "unrate-2022-vs-2023-jan", "kind": "compare", "op": "higher", "readings": [{"a": ["UNRATE", "2022-01"], "b": ["UNRATE", "2023-01"]}]}
+{"id": "unrate-apr-mar-2020-higher", "kind": "compare", "op": "higher", "readings": [{"a": ["UNRATE", "2020-03"], "b": ["UNRATE", "2020-04"]}]}
+{"id": "unrate-apr-mar-2020-lower", "kind": "compare", "op": "lower", "readings": [{"a": ["UNRATE", "2020-03"], "b": ["UNRATE", "2020-04"]}]}
+{"id": "civpart-2020-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["CIVPART", "2023-02"], "b": ["CIVPART", "2020-02"]}]}
+{"id": "emratio-covid", "kind": "compare", "op": "higher", "readings": [{"a": ["EMRATIO", "2020-02"], "b": ["EMRATIO", "2020-04"]}]}
+{"id": "u6-2019-vs-2022", "kind": "compare", "op": "lower", "readings": [{"a": ["U6RATE", "2019-12"], "b": ["U6RATE", "2022-12"]}]}
+{"id": "jolts-2022-vs-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["JTSJOL", "2022-12"], "b": ["JTSJOL", "2024-12"]}]}
+{"id": "payems-2020-vs-2021", "kind": "compare", "op": "higher", "readings": [{"a": ["PAYEMS", "2020-01"], "b": ["PAYEMS", "2021-01"]}]}
+{"id": "ccsa-covid", "kind": "compare", "op": "lower", "readings": [{"a": ["CCSA", "2020-03-14"], "b": ["CCSA", "2020-05-09"]}]}
+{"id": "eggs-2022-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["APU0000708111", "2022-12"], "b": ["APU0000708111", "2023-12"]}]}
+{"id": "shelter-2023-vs-2024", "kind": "compare", "op": "lower", "readings": [{"a": ["CUSR0000SAH1", "2023-06"], "b": ["CUSR0000SAH1", "2024-06"]}]}
+{"id": "fedfunds-2007-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["FEDFUNDS", "2007-08"], "b": ["FEDFUNDS", "2023-08"]}]}
+{"id": "fedfunds-2020", "kind": "compare", "op": "higher", "readings": [{"a": ["FEDFUNDS", "2020-01"], "b": ["FEDFUNDS", "2020-04"]}]}
+{"id": "fedfunds-2022", "kind": "compare", "op": "lower", "readings": [{"a": ["FEDFUNDS", "2022-01"], "b": ["FEDFUNDS", "2022-12"]}]}
+{"id": "dgs2-2022-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DGS2", "2022-03-08"], "b": ["DGS2", "2023-03-08"]}]}
+{"id": "dgs30-2022-vs-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["DGS30", "2022-10-19"], "b": ["DGS30", "2023-10-19"]}]}
+{"id": "mortgage30-2021-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["MORTGAGE30US", "2021-01-07"], "b": ["MORTGAGE30US", "2023-10-26"]}]}
+{"id": "mortgage15-2023-vs-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["MORTGAGE15US", "2023-10-26"], "b": ["MORTGAGE15US", "2024-01-04"]}]}
+{"id": "hy-spread-2024-vs-2025", "kind": "compare", "op": "higher", "readings": [{"a": ["BAMLH0A0HYM2", "2024-12-31"], "b": ["BAMLH0A0HYM2", "2025-04-08"]}], "note": "FRED serves a rolling three-year window of ICE BofA data; this claim leaves it at the end of 2027."}
+{"id": "sofr-2022-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["SOFR", "2022-07-01"], "b": ["SOFR", "2023-07-03"]}]}
+{"id": "gdpc1-rebound", "kind": "compare", "op": "lower", "readings": [{"a": ["GDPC1", "2020Q2"], "b": ["GDPC1", "2020Q3"]}]}
+{"id": "gdpc1-gfc", "kind": "compare", "op": "lower", "readings": [{"a": ["GDPC1", "2007Q4"], "b": ["GDPC1", "2009Q4"]}]}
+{"id": "indpro-covid", "kind": "compare", "op": "higher", "readings": [{"a": ["INDPRO", "2019-12"], "b": ["INDPRO", "2020-04"]}]}
+{"id": "houst-2022-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["HOUST", "2022-04"], "b": ["HOUST", "2023-12"]}]}
+{"id": "permit-2022-vs-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["PERMIT", "2022-01"], "b": ["PERMIT", "2023-01"]}]}
+{"id": "umcsent-2019-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["UMCSENT", "2019-06"], "b": ["UMCSENT", "2022-06"]}]}
+{"id": "dspi-2021-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["DSPIC96", "2021-03"], "b": ["DSPIC96", "2022-06"]}]}
+{"id": "m2-2020-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["M2SL", "2020-02"], "b": ["M2SL", "2022-04"]}]}
+{"id": "walcl-2022-vs-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["WALCL", "2022-04-13"], "b": ["WALCL", "2024-01-03"]}]}
+{"id": "debt-2019-vs-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["GFDEBTN", "2019Q4"], "b": ["GFDEBTN", "2023Q4"]}]}
+{"id": "deficit-fy2019-vs-fy2020", "kind": "compare", "op": "lower", "readings": [{"a": ["FYFSD", "2019"], "b": ["FYFSD", "2020"]}], "note": "A larger deficit is a lower (more negative) FYFSD value."}
+{"id": "deficit-fy2021-vs-fy2022", "kind": "compare", "op": "lower", "readings": [{"a": ["FYFSD", "2021"], "b": ["FYFSD", "2022"]}], "note": "A larger deficit is a lower (more negative) FYFSD value."}
+{"id": "trade-deficit-2019-vs-2022", "kind": "compare", "op": "lower", "readings": [{"a": ["BOPGSTB", "2019-03"], "b": ["BOPGSTB", "2022-03"]}], "note": "A larger deficit is a lower (more negative) BOPGSTB value."}
+{"id": "djia-covid", "kind": "compare", "op": "higher", "readings": [{"a": ["DJIA", "2020-02-12"], "b": ["DJIA", "2020-03-23"]}]}
+{"id": "vix-covid", "kind": "compare", "op": "lower", "readings": [{"a": ["VIXCLS", "2020-01-02"], "b": ["VIXCLS", "2020-03-16"]}]}
+{"id": "wti-2021-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["DCOILWTICO", "2021-06-08"], "b": ["DCOILWTICO", "2022-06-08"]}]}
+{"id": "brent-2022-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DCOILBRENTEU", "2022-12-01"], "b": ["DCOILBRENTEU", "2023-12-01"]}]}
+{"id": "bitcoin-2021-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["CBBTCUSD", "2021-12-31"], "b": ["CBBTCUSD", "2022-12-31"]}]}
+{"id": "yen-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["DEXJPUS", "2022-01-03"], "b": ["DEXJPUS", "2022-10-20"]}], "note": "DEXJPUS is yen per dollar, so a stronger dollar is a higher value."}
+{"id": "euro-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["DEXUSEU", "2022-01-03"], "b": ["DEXUSEU", "2022-09-27"]}], "note": "DEXUSEU is dollars per euro, so a stronger euro is a higher value."}
+{"id": "japan-gdp-covid", "kind": "compare", "op": "lower", "readings": [{"a": ["JPNRGDPEXP", "2019Q4"], "b": ["JPNRGDPEXP", "2020Q2"]}]}
+{"id": "ecb-2021-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["ECBDFR", "2021-12-31"], "b": ["ECBDFR", "2023-12-31"]}]}
+{"id": "bund-2021-vs-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["IRLTLT01DEM156N", "2021-10"], "b": ["IRLTLT01DEM156N", "2023-10"]}]}
+{"id": "homeownership-2016-vs-2020", "kind": "compare", "op": "higher", "readings": [{"a": ["RHORUSQ156N", "2016Q2"], "b": ["RHORUSQ156N", "2020Q2"]}]}
+{"id": "rental-vacancy-2019-vs-2021", "kind": "compare", "op": "higher", "readings": [{"a": ["RRVRUSQ156N", "2019Q4"], "b": ["RRVRUSQ156N", "2021Q4"]}]}
+{"id": "cc-delinquency-2021-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DRCCLACBS", "2021Q4"], "b": ["DRCCLACBS", "2023Q4"]}]}
+{"id": "tx-vs-ca-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["CAUR", "2023-06"], "b": ["TXUR", "2023-06"]}]}
+{"id": "fl-vs-ny-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["NYUR", "2023-12"], "b": ["FLUR", "2023-12"]}]}
+{"id": "hispanic-vs-white-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["LNS14000003", "2024-03"], "b": ["LNS14000009", "2024-03"]}]}
+{"id": "youth-vs-overall-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["UNRATE", "2023-07"], "b": ["LNS14024887", "2023-07"]}]}
+{"id": "black-vs-overall-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["UNRATE", "2023-05"], "b": ["LNS14000006", "2023-05"]}]}
+{"id": "2y-vs-10y-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DGS10", "2023-07-03"], "b": ["DGS2", "2023-07-03"]}]}
+{"id": "10y-vs-3m-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DGS3MO", "2023-03-01"], "b": ["DGS10", "2023-03-01"]}]}
+{"id": "mortgage15-vs-30-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["MORTGAGE30US", "2024-01-04"], "b": ["MORTGAGE15US", "2024-01-04"]}]}
+{"id": "brent-vs-wti-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DCOILWTICO", "2023-06-01"], "b": ["DCOILBRENTEU", "2023-06-01"]}]}
+{"id": "core-vs-headline-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2023-06"], "b": ["CPILFESL", "2023-06"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2023-06"], "b": ["CPILFENS", "2023-06"], "transform": "yoy_pct"}]}
+{"id": "pce-vs-cpi-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2022-06"], "b": ["PCEPI", "2022-06"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2022-06"], "b": ["PCEPI", "2022-06"], "transform": "yoy_pct"}]}
+{"id": "openings-vs-unemployed-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["UNEMPLOY", "2022-03"], "b": ["JTSJOL", "2022-03"], "convert": "1"}], "note": "Both series count thousands (of persons, of job openings)."}
+{"id": "openings-vs-unemployed-2020", "kind": "compare", "op": "higher", "readings": [{"a": ["UNEMPLOY", "2020-04"], "b": ["JTSJOL", "2020-04"], "convert": "1"}], "note": "Both series count thousands (of persons, of job openings)."}
+{"id": "dff-vs-dgs10-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DGS10", "2023-08-01"], "b": ["DFF", "2023-08-01"]}]}
+{"id": "gdp-vs-potential-2020", "kind": "compare", "op": "lower", "readings": [{"a": ["GDPPOT", "2020Q2"], "b": ["GDPC1", "2020Q2"]}]}
+{"id": "debt-vs-gdp-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["GDP", "2023Q4"], "b": ["GFDEBTN", "2023Q4"], "convert": "1000"}], "note": "GDP is in billions (annual rate), debt in millions."}
+{"id": "wages-vs-prices-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2023-06"], "b": ["CES0500000003", "2023-06"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2023-06"], "b": ["CES0500000003", "2023-06"], "transform": "yoy_pct"}]}
+{"id": "wages-vs-prices-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2022-06"], "b": ["CES0500000003", "2022-06"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2022-06"], "b": ["CES0500000003", "2022-06"], "transform": "yoy_pct"}]}
+{"id": "euro-vs-us-inflation-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2022-10"], "b": ["CP0000EZ19M086NEST", "2022-10"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2022-10"], "b": ["CP0000EZ19M086NEST", "2022-10"], "transform": "yoy_pct"}]}
+{"id": "inflation-jun-2022-vs-2021", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2021-06"], "b": ["CPIAUCSL", "2022-06"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2021-06"], "b": ["CPIAUCNS", "2022-06"], "transform": "yoy_pct"}]}
+{"id": "inflation-jun-2023-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2022-06"], "b": ["CPIAUCSL", "2023-06"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2022-06"], "b": ["CPIAUCNS", "2023-06"], "transform": "yoy_pct"}]}
+{"id": "inflation-dec-2019-vs-2020", "kind": "compare", "op": "lower", "readings": [{"a": ["CPIAUCSL", "2019-12"], "b": ["CPIAUCSL", "2020-12"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2019-12"], "b": ["CPIAUCNS", "2020-12"], "transform": "yoy_pct"}]}
+{"id": "core-inflation-dec-2023", "kind": "compare", "op": "lower", "readings": [{"a": ["CPILFESL", "2022-12"], "b": ["CPILFESL", "2023-12"], "transform": "yoy_pct"}, {"a": ["CPILFENS", "2022-12"], "b": ["CPILFENS", "2023-12"], "transform": "yoy_pct"}]}
+{"id": "home-price-growth-2021-vs-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["CSUSHPISA", "2021-06"], "b": ["CSUSHPISA", "2023-06"], "transform": "yoy_pct"}, {"a": ["CSUSHPINSA", "2021-06"], "b": ["CSUSHPINSA", "2023-06"], "transform": "yoy_pct"}]}
+{"id": "pce-inflation-above-8-2022", "kind": "value", "cmp": "above", "quantity": "8", "readings": [{"at": ["PCEPI", "2022-06"], "transform": "yoy_pct"}]}
+{"id": "core-pce-below-2-2019", "kind": "value", "cmp": "below", "quantity": "2", "readings": [{"at": ["PCEPILFE", "2019-12"], "transform": "yoy_pct"}]}
+{"id": "euro-inflation-above-10-2022", "kind": "value", "cmp": "above", "quantity": "10", "readings": [{"at": ["CP0000EZ19M086NEST", "2022-10"], "transform": "yoy_pct"}]}
+{"id": "inflation-below-3.5-2024", "kind": "value", "cmp": "below", "quantity": "3.5", "readings": [{"at": ["CPIAUCSL", "2024-06"], "transform": "yoy_pct"}, {"at": ["CPIAUCNS", "2024-06"], "transform": "yoy_pct"}]}
+{"id": "shelter-inflation-above-9-2023", "kind": "value", "cmp": "above", "quantity": "9", "readings": [{"at": ["CUSR0000SAH1", "2023-06"], "transform": "yoy_pct"}]}
+{"id": "ppi-yoy-negative-2023", "kind": "value", "cmp": "below", "quantity": "0", "readings": [{"at": ["PPIACO", "2023-06"], "transform": "yoy_pct"}]}
+{"id": "worldbank-inflation-2021-vs-2022", "kind": "compare", "op": "higher", "readings": [{"a": ["FPCPITOTLZGUSA", "2021"], "b": ["FPCPITOTLZGUSA", "2022"]}]}
+{"id": "worldbank-inflation-2020", "kind": "value", "cmp": "above", "quantity": "2", "readings": [{"at": ["FPCPITOTLZGUSA", "2020"]}]}
+{"id": "michigan-expectations-2022", "kind": "value", "cmp": "above", "quantity": "5", "readings": [{"at": ["MICH", "2022-04"]}]}
+{"id": "breakeven-2022", "kind": "value", "cmp": "above", "quantity": "3.5", "readings": [{"at": ["T10YIE", "2022-04-21"]}]}
+{"id": "inflation-9.1-jun-2022-nsa", "kind": "value", "cmp": "about", "quantity": "9.1", "readings": [{"at": ["CPIAUCNS", "2022-06"], "transform": "yoy_pct"}]}
+{"id": "unrate-14.8-2020", "kind": "value", "cmp": "about", "quantity": "14.8", "readings": [{"at": ["UNRATE", "2020-04"]}]}
+{"id": "unrate-3.9-2019", "kind": "value", "cmp": "about", "quantity": "3.9", "readings": [{"at": ["UNRATE", "2019-12"]}]}
+{"id": "fedfunds-5.33-2023", "kind": "value", "cmp": "about", "quantity": "5.33", "readings": [{"at": ["FEDFUNDS", "2023-12"]}]}
+{"id": "dgs10-4.5-2023", "kind": "value", "cmp": "about", "quantity": "4.5", "readings": [{"at": ["DGS10", "2023-10-19"]}]}
+{"id": "wti-negative-37-2020", "kind": "value", "cmp": "about", "quantity": "-37", "readings": [{"at": ["DCOILWTICO", "2020-04-20"]}]}
+{"id": "debt-34t-2023", "kind": "value", "cmp": "about", "quantity": "34", "readings": [{"at": ["GFDEBTN", "2023Q4"], "scale": "1000000"}], "note": "GFDEBTN is in millions; a trillion is 1,000,000 millions."}
+{"id": "eggs-6.23-2025", "kind": "value", "cmp": "about", "quantity": "6.23", "readings": [{"at": ["APU0000708111", "2025-03"]}]}
+{"id": "gas-5-2022", "kind": "value", "cmp": "about", "quantity": "5", "readings": [{"at": ["GASREGW", "2022-06-13"]}]}
+{"id": "mortgage-7.79-2023", "kind": "value", "cmp": "about", "quantity": "7.79", "readings": [{"at": ["MORTGAGE30US", "2023-10-26"]}]}
+{"id": "unrate-above-9.5-2009", "kind": "value", "cmp": "above", "quantity": "9.5", "readings": [{"at": ["UNRATE", "2009-10"]}]}
+{"id": "unrate-below-3-2023", "kind": "value", "cmp": "below", "quantity": "3", "readings": [{"at": ["UNRATE", "2023-05"]}]}
+{"id": "unrate-below-5-2021", "kind": "value", "cmp": "below", "quantity": "5", "readings": [{"at": ["UNRATE", "2021-06"]}]}
+{"id": "fedfunds-above-5.5-2023", "kind": "value", "cmp": "above", "quantity": "5.5", "readings": [{"at": ["FEDFUNDS", "2023-08"]}]}
+{"id": "fedfunds-above-1-2021", "kind": "value", "cmp": "above", "quantity": "1", "readings": [{"at": ["FEDFUNDS", "2021-12"]}]}
+{"id": "dgs10-above-1-2020", "kind": "value", "cmp": "above", "quantity": "1", "readings": [{"at": ["DGS10", "2020-08-04"]}]}
+{"id": "mortgage-above-8-2023", "kind": "value", "cmp": "above", "quantity": "8", "readings": [{"at": ["MORTGAGE30US", "2023-10-26"]}]}
+{"id": "gas-above-4-2023", "kind": "value", "cmp": "above", "quantity": "4", "readings": [{"at": ["GASREGW", "2023-06-12"]}]}
+{"id": "wti-above-10-2020", "kind": "value", "cmp": "above", "quantity": "10", "readings": [{"at": ["DCOILWTICO", "2020-04-20"]}]}
+{"id": "oil-above-80-2023", "kind": "value", "cmp": "above", "quantity": "80", "readings": [{"at": ["DCOILWTICO", "2023-09-01"]}, {"at": ["DCOILBRENTEU", "2023-09-01"]}]}
+{"id": "bitcoin-above-60k-2021", "kind": "value", "cmp": "above", "quantity": "60000", "readings": [{"at": ["CBBTCUSD", "2021-11-09"]}]}
+{"id": "bitcoin-below-15k-2022", "kind": "value", "cmp": "below", "quantity": "15000", "readings": [{"at": ["CBBTCUSD", "2022-12-31"]}]}
+{"id": "vix-above-90-2020", "kind": "value", "cmp": "above", "quantity": "90", "readings": [{"at": ["VIXCLS", "2020-03-16"]}]}
+{"id": "sp500-above-5000-2023", "kind": "value", "cmp": "above", "quantity": "5000", "readings": [{"at": ["SP500", "2023-12-29"]}]}
+{"id": "dow-above-40000-2024", "kind": "value", "cmp": "above", "quantity": "40000", "readings": [{"at": ["DJIA", "2024-05-17"]}]}
+{"id": "gdp-shrank-2022q1", "kind": "value", "cmp": "below", "quantity": "0", "readings": [{"at": ["A191RL1Q225SBEA", "2022Q1"]}]}
+{"id": "gdp-shrank-2023q3", "kind": "value", "cmp": "below", "quantity": "0", "readings": [{"at": ["A191RL1Q225SBEA", "2023Q3"]}]}
+{"id": "gdp-above-40-2020q3", "kind": "value", "cmp": "above", "quantity": "40", "readings": [{"at": ["A191RL1Q225SBEA", "2020Q3"]}]}
+{"id": "debt-gdp-above-100-2019", "kind": "value", "cmp": "above", "quantity": "100", "readings": [{"at": ["GFDEGDQ188S", "2019Q4"]}]}
+{"id": "deficit-above-3t-fy2020", "kind": "value", "cmp": "below", "quantity": "-3", "readings": [{"at": ["FYFSD", "2020"], "scale": "1000000"}], "note": "A deficit above $3 trillion is an FYFSD value below -3 trillion (FYFSD is in millions)."}
+{"id": "deficit-above-1t-fy2019", "kind": "value", "cmp": "below", "quantity": "-1", "readings": [{"at": ["FYFSD", "2019"], "scale": "1000000"}], "note": "A deficit above $1 trillion is an FYFSD value below -1 trillion (FYFSD is in millions)."}
+{"id": "nber-recession-2020", "kind": "value", "cmp": "equal", "quantity": "1", "readings": [{"at": ["USREC", "2020-04"]}]}
+{"id": "nber-recession-2019", "kind": "value", "cmp": "equal", "quantity": "1", "readings": [{"at": ["USREC", "2019-06"]}]}
+{"id": "bund-negative-2019", "kind": "value", "cmp": "below", "quantity": "0", "readings": [{"at": ["IRLTLT01DEM156N", "2019-08"]}]}
+{"id": "ecb-positive-2021", "kind": "value", "cmp": "above", "quantity": "0", "readings": [{"at": ["ECBDFR", "2021-06-30"]}]}
+{"id": "rental-vacancy-below-5-2021", "kind": "value", "cmp": "below", "quantity": "5", "readings": [{"at": ["RRVRUSQ156N", "2021Q4"]}]}
+{"id": "hy-spread-below-3-2024", "kind": "value", "cmp": "below", "quantity": "3", "readings": [{"at": ["BAMLH0A0HYM2", "2024-12-31"]}], "note": "FRED serves a rolling three-year window of ICE BofA data; this claim leaves it at the end of 2027."}
+{"id": "euro-below-parity-2022", "kind": "value", "cmp": "below", "quantity": "1", "readings": [{"at": ["DEXUSEU", "2022-09-27"]}]}
+{"id": "yield-curve-inverted-2023", "kind": "value", "cmp": "below", "quantity": "0", "readings": [{"at": ["T10Y2Y", "2023-03-01"]}, {"at": ["T10Y3M", "2023-03-01"]}]}
+{"id": "unrate-rose-2pct-2020", "kind": "change", "cmp": "about", "direction": "rose", "quantity": "2", "readings": [{"a": ["UNRATE", "2020-01"], "b": ["UNRATE", "2020-06"], "measure": "pp"}, {"a": ["UNRATE", "2020-01"], "b": ["UNRATE", "2020-06"], "measure": "pct"}]}
+{"id": "unrate-rose-7.4pp-2020", "kind": "change", "cmp": "about", "direction": "rose", "quantity": "7.4", "readings": [{"a": ["UNRATE", "2020-01"], "b": ["UNRATE", "2020-06"], "measure": "pp"}]}
+{"id": "unrate-fell-3pp-2020-2021", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "3", "readings": [{"a": ["UNRATE", "2020-04"], "b": ["UNRATE", "2021-04"], "measure": "pp"}]}
+{"id": "unrate-fell-less-1pp-2023", "kind": "change", "cmp": "less", "direction": "fell", "quantity": "1", "readings": [{"a": ["UNRATE", "2022-12"], "b": ["UNRATE", "2023-12"], "measure": "pp"}]}
+{"id": "civpart-fell-2pct-2020", "kind": "change", "cmp": "about", "direction": "fell", "quantity": "2", "readings": [{"a": ["CIVPART", "2020-02"], "b": ["CIVPART", "2020-04"], "measure": "pp"}, {"a": ["CIVPART", "2020-02"], "b": ["CIVPART", "2020-04"], "measure": "pct"}]}
+{"id": "cpi-rose-6pct-2021", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "6", "readings": [{"a": ["CPIAUCSL", "2020-12"], "b": ["CPIAUCSL", "2021-12"], "measure": "pct"}, {"a": ["CPIAUCNS", "2020-12"], "b": ["CPIAUCNS", "2021-12"], "measure": "pct"}]}
+{"id": "payems-jan-2024", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "300000", "readings": [{"a": ["PAYEMS", "2023-12"], "b": ["PAYEMS", "2024-01"], "measure": "abs", "scale": "0.001"}], "note": "The first release said 353,000; later revisions lowered it. Checked against current data (D14)."}
+{"id": "payems-apr-2020", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "20", "readings": [{"a": ["PAYEMS", "2020-03"], "b": ["PAYEMS", "2020-04"], "measure": "abs", "scale": "1000"}]}
+{"id": "payems-2023", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "4", "readings": [{"a": ["PAYEMS", "2022-12"], "b": ["PAYEMS", "2023-12"], "measure": "abs", "scale": "1000"}]}
+{"id": "bitcoin-doubled-2024", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "100", "readings": [{"a": ["CBBTCUSD", "2023-12-31"], "b": ["CBBTCUSD", "2024-12-31"], "measure": "pct"}]}
+{"id": "ethereum-fell-60-2022", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "60", "readings": [{"a": ["CBETHUSD", "2021-11-08"], "b": ["CBETHUSD", "2022-11-08"], "measure": "pct"}]}
+{"id": "sp500-fell-25-2022", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "25", "readings": [{"a": ["SP500", "2022-01-03"], "b": ["SP500", "2022-10-12"], "measure": "pct"}]}
+{"id": "nasdaq-fell-33-2022", "kind": "change", "cmp": "about", "direction": "fell", "quantity": "33", "readings": [{"a": ["NASDAQCOM", "2021-12-31"], "b": ["NASDAQCOM", "2022-12-30"], "measure": "pct"}]}
+{"id": "dgs10-rose-5pp", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "5", "readings": [{"a": ["DGS10", "2020-08-04"], "b": ["DGS10", "2023-10-19"], "measure": "pp"}]}
+{"id": "fedfunds-rose-5pp", "kind": "change", "cmp": "about", "direction": "rose", "quantity": "5", "readings": [{"a": ["FEDFUNDS", "2022-01"], "b": ["FEDFUNDS", "2023-08"], "measure": "pp"}]}
+{"id": "gas-fell-2-2022", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "2", "readings": [{"a": ["GASREGW", "2022-06-13"], "b": ["GASREGW", "2022-12-26"], "measure": "abs", "scale": "1"}]}
+{"id": "eggs-fell-half-2023", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "50", "readings": [{"a": ["APU0000708111", "2023-01"], "b": ["APU0000708111", "2024-01"], "measure": "pct"}]}
+{"id": "walcl-shrank-1t", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "1", "readings": [{"a": ["WALCL", "2022-04-13"], "b": ["WALCL", "2024-01-03"], "measure": "abs", "scale": "1000000"}]}
+{"id": "psavert-fell-20pp", "kind": "change", "cmp": "more", "direction": "fell", "quantity": "20", "readings": [{"a": ["PSAVERT", "2020-04"], "b": ["PSAVERT", "2022-04"], "measure": "pp"}]}
+{"id": "debt-rose-12t", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "12", "readings": [{"a": ["GFDEBTN", "2019Q4"], "b": ["GFDEBTN", "2023Q4"], "measure": "abs", "scale": "1000000"}]}
+{"id": "ahe-rose-8-2021-2023", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "8", "readings": [{"a": ["CES0500000003", "2021-01"], "b": ["CES0500000003", "2023-01"], "measure": "pct"}]}
+{"id": "fedfunds-same-2023-2024", "kind": "compare", "op": "same", "readings": [{"a": ["FEDFUNDS", "2023-09"], "b": ["FEDFUNDS", "2024-06"]}]}
+{"id": "fed-target-5.5-2023", "kind": "value", "cmp": "equal", "quantity": "5.5", "readings": [{"at": ["DFEDTARU", "2023-12-31"]}]}
+{"id": "fed-target-0.5-2021", "kind": "value", "cmp": "equal", "quantity": "0.5", "readings": [{"at": ["DFEDTARU", "2021-06-30"]}]}
+{"id": "unrate-oct-2025", "kind": "compare", "op": "lower", "readings": [{"a": ["UNRATE", "2025-09"], "b": ["UNRATE", "2025-10"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "unrate-value-oct-2025", "kind": "value", "cmp": "about", "quantity": "4.4", "readings": [{"at": ["UNRATE", "2025-10"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "civpart-oct-2025", "kind": "compare", "op": "higher", "readings": [{"a": ["CIVPART", "2024-10"], "b": ["CIVPART", "2025-10"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "black-unrate-oct-2025", "kind": "compare", "op": "higher", "readings": [{"a": ["LNS14000006", "2025-09"], "b": ["LNS14000006", "2025-10"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "cpi-oct-2025", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2025-09"], "b": ["CPIAUCSL", "2025-10"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "inflation-oct-2025", "kind": "compare", "op": "higher", "readings": [{"a": ["CPIAUCSL", "2025-09"], "b": ["CPIAUCSL", "2025-10"], "transform": "yoy_pct"}, {"a": ["CPIAUCNS", "2025-09"], "b": ["CPIAUCNS", "2025-10"], "transform": "yoy_pct"}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "core-inflation-oct-2025", "kind": "compare", "op": "lower", "readings": [{"a": ["CPILFESL", "2024-10"], "b": ["CPILFESL", "2025-10"], "transform": "yoy_pct"}, {"a": ["CPILFENS", "2024-10"], "b": ["CPILFENS", "2025-10"], "transform": "yoy_pct"}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "eggs-oct-2025", "kind": "compare", "op": "higher", "readings": [{"a": ["APU0000708111", "2025-09"], "b": ["APU0000708111", "2025-10"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "dgs10-christmas-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["DGS10", "2023-12-22"], "b": ["DGS10", "2023-12-25"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "dgs10-july4-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["DGS10", "2024-07-03"], "b": ["DGS10", "2024-07-04"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "sp500-thanksgiving-2023", "kind": "compare", "op": "higher", "readings": [{"a": ["SP500", "2023-11-22"], "b": ["SP500", "2023-11-23"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "wti-new-year-2024", "kind": "compare", "op": "higher", "readings": [{"a": ["DCOILWTICO", "2023-12-29"], "b": ["DCOILWTICO", "2024-01-01"]}], "expect": "MISSING_OBSERVATIONS"}
+{"id": "sp500-2013-vs-2014", "kind": "compare", "op": "higher", "readings": [{"a": ["SP500", "2013-12-31"], "b": ["SP500", "2014-12-31"]}], "expect": "MISSING_OBSERVATIONS", "note": "FRED serves only the last ten years of the S&P 500 (from 2016-10-17 at build time)."}
+{"id": "hy-spread-covid", "kind": "compare", "op": "higher", "readings": [{"a": ["BAMLH0A0HYM2", "2020-02-14"], "b": ["BAMLH0A0HYM2", "2020-03-23"]}], "expect": "MISSING_OBSERVATIONS", "note": "FRED serves a rolling three-year window of ICE BofA data (from 2023-10-17 at build time)."}
+{"id": "netexp-rose-10pct", "kind": "change", "cmp": "about", "direction": "rose", "quantity": "10", "readings": [{"a": ["NETEXP", "2023Q1"], "b": ["NETEXP", "2023Q2"], "measure": "pct"}], "expect": "NEGATIVE_BASELINE_UNSUPPORTED"}
+{"id": "wti-rose-100pct-2020-2021", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "100", "readings": [{"a": ["DCOILWTICO", "2020-04-20"], "b": ["DCOILWTICO", "2021-04-20"], "measure": "pct"}], "expect": "NEGATIVE_BASELINE_UNSUPPORTED"}
+{"id": "trade-balance-rose-20pct", "kind": "change", "cmp": "about", "direction": "rose", "quantity": "20", "readings": [{"a": ["BOPGSTB", "2022-03"], "b": ["BOPGSTB", "2023-03"], "measure": "pct"}], "expect": "NEGATIVE_BASELINE_UNSUPPORTED"}
+{"id": "budget-balance-rose-40pct", "kind": "change", "cmp": "more", "direction": "rose", "quantity": "40", "readings": [{"a": ["FYFSD", "2021"], "b": ["FYFSD", "2022"], "measure": "pct"}], "expect": "NEGATIVE_BASELINE_UNSUPPORTED"}
+{"id": "vermont-unrate", "kind": "outside_catalog", "absent": ["VTUR"], "absent_titles": [["Vermont"]]}
+{"id": "wyoming-unrate", "kind": "outside_catalog", "absent": ["WYUR"], "absent_titles": [["Wyoming"]]}
+{"id": "teen-unrate", "kind": "outside_catalog", "absent": ["LNS14000012"], "absent_titles": [["nemploy", "16-19|teen"]], "note": "Hard case: Chroma has the 16-24 rate (LNS14024887), which is not the teen (16-19) rate."}
+{"id": "women-unrate", "kind": "outside_catalog", "absent": ["LNS14000002"], "absent_titles": [["nemploy", "women|female"]]}
+{"id": "asian-unrate", "kind": "outside_catalog", "absent": ["LNS14032183"], "absent_titles": [["nemploy", "asian"]]}
+{"id": "germany-unrate", "kind": "outside_catalog", "absent": ["LRHUTTTTDEM156S"], "absent_titles": [["German", "nemploy"]]}
+{"id": "canada-unrate", "kind": "outside_catalog", "absent": ["LRUNTTTTCAM156S"], "absent_titles": [["Canada", "nemploy"]]}
+{"id": "germany-cpi", "kind": "outside_catalog", "absent": ["DEUCPIALLMINMEI"], "absent_titles": [["German", "consumer price|inflation|harmonized"]]}
+{"id": "uk-cpi", "kind": "outside_catalog", "absent": ["GBRCPIALLMINMEI"], "absent_titles": [["United Kingdom", "consumer price|inflation|harmonized"]]}
+{"id": "apple-revenue", "kind": "outside_catalog", "absent_titles": [["Apple"]], "note": "No FRED series covers company revenue; checked by title only."}
+{"id": "tesla-stock", "kind": "outside_catalog", "absent_titles": [["Tesla"]], "note": "No FRED series covers single stocks; checked by title only."}
