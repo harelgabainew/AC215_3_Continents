@@ -5,7 +5,7 @@ import {
   checkReadiness,
   LIVE_EXAMPLE,
   submitSingleClaim,
-} from '../lib/live-api.ts';
+} from '../api/client.ts';
 import { receipt, annualReceipt, observation } from './live-fixtures.mjs';
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {

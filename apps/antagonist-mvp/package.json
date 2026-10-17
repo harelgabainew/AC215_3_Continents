@@ -1,5 +1,5 @@
 {
-  "name": "evidence-forum-mvp",
+  "name": "antagonist-web",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -9,7 +9,11 @@
     "dev": "vinext dev --hostname 127.0.0.1 --port 5176",
     "build": "vinext build",
     "start": "vite preview",
-    "lint": "oxlint",
+    "lint": "node scripts/lint-active.mjs",
+    "lint:all": "oxlint",
+    "test:browser": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
     "format": "oxfmt",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit"

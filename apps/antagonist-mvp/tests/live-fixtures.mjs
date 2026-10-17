@@ -1,4 +1,4 @@
-import { LIVE_EXAMPLE } from '../lib/live-api.ts';
+import { LIVE_EXAMPLE } from '../api/client.ts';
 
 /** Synthetic API-shaped test data only; never imported by the app. */
 export const observation = (overrides = {}) => ({

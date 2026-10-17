@@ -7,7 +7,7 @@ import {
   liveGraph,
   matchesReviewFilter,
   perspectivePackage,
-} from '../lib/live-review.ts';
+} from '../features/review/model.ts';
 import { annualReceipt, receipt } from './live-fixtures.mjs';
 import { loadComponent } from './render-component.mjs';
 
@@ -17,7 +17,7 @@ const contextFor = (response) => ({
   originalText: response.submitted_text,
 });
 const noop = () => {};
-const url = new URL('../components/live-workspace.tsx', import.meta.url);
+const url = new URL('../features/workspace/LiveWorkspace.tsx', import.meta.url);
 const Workspace = await loadComponent(url);
 const EvidenceMap = await loadComponent(url, 'LiveEvidenceMap');
 const renderWorkspace = (response, overrides = {}) =>

@@ -1,4 +1,4 @@
-import { isLiveAnalysis, type LiveAnalysis } from './live-analysis.ts';
+import { isLiveAnalysis, type LiveAnalysis } from './contracts.ts';
 
 /** Single-claim transport. No fixture fallback or browser-side verification. */
 export const MAX_CLAIM_LENGTH = 8000;

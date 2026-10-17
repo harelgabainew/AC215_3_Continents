@@ -1,10 +1,10 @@
-import { Fragment } from 'react';
 import {
   sourceUrl,
   verdictDisplay,
   type LiveAnalysis,
   type Observation,
-} from '../lib/live-analysis.ts';
+} from '@/api/contracts';
+import { Fragment } from 'react';
 
 const FRED_NOTICE =
   'This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.';

@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, RotateCcw } from 'lucide-react';
 import {
   checkReadiness,
   isAbortError,
   LIVE_EXAMPLE,
   MAX_CLAIM_LENGTH,
   submitSingleClaim,
-} from '@/lib/live-api';
-import type { LiveAnalysis } from '@/lib/live-analysis';
+} from '@/api/client';
+import type { LiveAnalysis } from '@/api/contracts';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 type Submission =
   | { kind: 'idle' | 'loading' | 'cancelled' }

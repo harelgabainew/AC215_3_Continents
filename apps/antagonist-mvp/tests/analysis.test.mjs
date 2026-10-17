@@ -10,7 +10,7 @@ import {
   evidenceCatalog,
   demoText,
   demoQuestion,
-} from '../lib/analysis.ts';
+} from '../demo/analysis.ts';
 test('example deduplicates repeated claims while preserving every source', () => {
   const a = analyze(demoText, demoQuestion);
   assert.equal(a.segments.length, 6);

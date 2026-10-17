@@ -2,16 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import {
-  isLiveAnalysis,
-  sourceUrl,
-  verdictDisplay,
-} from '../lib/live-analysis.ts';
+import { isLiveAnalysis, sourceUrl, verdictDisplay } from '../api/contracts.ts';
 import { annualReceipt, observation, receipt } from './live-fixtures.mjs';
 import { loadComponent } from './render-component.mjs';
 
 const LiveClaimReview = await loadComponent(
-  new URL('../components/live-claim-review.tsx', import.meta.url),
+  new URL('../features/evidence/LiveClaimReview.tsx', import.meta.url),
 );
 const render = (response) => {
   assert.ok(

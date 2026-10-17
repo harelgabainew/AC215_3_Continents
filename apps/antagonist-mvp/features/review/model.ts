@@ -1,4 +1,4 @@
-import { verdictDisplay, type LiveAnalysis } from './live-analysis.ts';
+import { verdictDisplay, type LiveAnalysis } from '../../api/contracts.ts';
 
 /** User-supplied review context stays separate from the verified claim. */
 export interface ReviewContext {
