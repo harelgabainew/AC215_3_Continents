@@ -1,0 +1,4 @@
+# Frozen dataset hashes identify this exact experiment. Preserve newline bytes.
+data/*.jsonl -text whitespace=cr-at-eol
+# Training provenance also records code hashes.
+*.py text eol=lf

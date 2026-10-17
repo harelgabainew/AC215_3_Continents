@@ -1,0 +1,159 @@
+{
+  "audited_at": "2026-10-17T17:20:58.217634+00:00",
+  "files_audited": [
+    "runs/downstream/production-http.jsonl",
+    "runs/downstream/production-summary.json",
+    "downstream.py"
+  ],
+  "harness_valid": true,
+  "request_contract": "Only text is required. input_type defaults to single_claim; reference_date and time_zone are forwarded. No confirmation or selected-series request field exists.",
+  "summary_null_label": "NEEDS_CLARIFICATION is the harness label for null verdict. All observed null-verdict responses have eligibility=ambiguous; this is not an HTTP or missing-confirmation failure.",
+  "rejection_breakdown": {
+    "team_authored_golden": {
+      "total": 174,
+      "http_errors": 0,
+      "unresolved_fields": {
+        "series_id": 32,
+        "interpretation": 141,
+        "none": 1
+      },
+      "eligibility": {
+        "ambiguous": 173,
+        "in_scope": 1
+      }
+    },
+    "agent_authored_independent_challenge": {
+      "total": 112,
+      "http_errors": 0,
+      "unresolved_fields": {
+        "series_id": 29,
+        "interpretation": 78,
+        "none": 3,
+        "period_a,period_b": 2
+      },
+      "eligibility": {
+        "ambiguous": 109,
+        "in_scope": 3
+      }
+    }
+  },
+  "retrieval_vs_grounding": {
+    "golden": {
+      "single_target_answerable": 131,
+      "target_in_top5": 98,
+      "no_verdict_despite_target_in_top5": 97
+    },
+    "challenge": {
+      "single_target_answerable": 72,
+      "target_in_top5": 57,
+      "no_verdict_despite_target_in_top5": 55
+    }
+  },
+  "numeric_outputs": [
+    {
+      "id": "golden-dgs30-2022-vs-2023",
+      "text": "The 30-year Treasury yield was lower on October 19, 2023 than on October 19, 2022.",
+      "verdict": "REFUTED",
+      "expected_status": "answerable",
+      "core_spec_match": true,
+      "fetched_values_match_issued_verdict": true,
+      "observations": {
+        "2022-10-19": "4.15",
+        "2023-10-19": "5.11"
+      },
+      "selected_series": "DGS30",
+      "note": "Core specification matches the frozen answerable annotation."
+    },
+    {
+      "id": "challenge-068",
+      "text": "The U.S. seasonally adjusted unemployment rate rose from January 2024 to last month.",
+      "verdict": "SUPPORTED",
+      "expected_status": "answerable",
+      "core_spec_match": true,
+      "fetched_values_match_issued_verdict": true,
+      "observations": {
+        "2024-01-01": "3.7",
+        "2024-02-01": "3.9"
+      },
+      "selected_series": "UNRATE",
+      "note": "Core specification matches the frozen answerable annotation."
+    },
+    {
+      "id": "challenge-069",
+      "text": "The U.S. 30-year Treasury yield was lower today than yesterday.",
+      "verdict": "SUPPORTED",
+      "expected_status": "answerable",
+      "core_spec_match": true,
+      "fetched_values_match_issued_verdict": true,
+      "observations": {
+        "2024-01-10": "4.20",
+        "2024-01-11": "4.18"
+      },
+      "selected_series": "DGS30",
+      "note": "Core specification matches the frozen answerable annotation."
+    },
+    {
+      "id": "challenge-090",
+      "text": "The U.S. headline consumer price index rose from January 2024 to February 2024.",
+      "verdict": "SUPPORTED",
+      "expected_status": "ambiguous",
+      "core_spec_match": null,
+      "fetched_values_match_issued_verdict": true,
+      "observations": {
+        "2024-01-01": "309.698",
+        "2024-02-01": "310.967"
+      },
+      "selected_series": "CPIAUCSL",
+      "note": "Challenge policy requires adjustment clarification; production selects canonical seasonally adjusted CPI. This is a default-policy difference, not an observed false arithmetic verdict."
+    }
+  ],
+  "challenge090_adjustment_sensitivity": {
+    "CPIAUCSL": {
+      "observations": {
+        "2024-01-01": "309.698",
+        "2024-02-01": "310.967"
+      },
+      "direction": "higher",
+      "retrieved_at": "2026-10-17T17:04:55+00:00"
+    },
+    "CPIAUCNS": {
+      "observations": {
+        "2024-01-01": "308.417",
+        "2024-02-01": "310.326"
+      },
+      "direction": "higher",
+      "retrieved_at": "2026-10-17T17:04:54+00:00"
+    }
+  },
+  "representative_live_probes": [
+    {
+      "text": "UNRATE increased from January 2024 to February 2024.",
+      "verdict": "SUPPORTED",
+      "series_id": "UNRATE",
+      "grounding": "rule_baseline",
+      "observation_count": 2
+    },
+    {
+      "text": "DGS2 was higher on January 11, 2024 than on January 10, 2024.",
+      "verdict": "REFUTED",
+      "series_id": "DGS2",
+      "grounding": "rule_baseline",
+      "observation_count": 2
+    },
+    {
+      "text": "The U.S. unemployment rate was higher in October 2009 than in October 2007.",
+      "verdict": "SUPPORTED",
+      "series_id": "UNRATE",
+      "grounding": "trained_model",
+      "observation_count": 2
+    }
+  ],
+  "probe_provenance": "Three additional read-only analytical HTTP requests used the same text/reference_date/time_zone payload structure. Results summarized from tool output; these are diagnostics, not additions to the frozen286-row benchmark.",
+  "conclusions": [
+    "The closed full-match grammar is the largest coverage constraint:219/286 requests fail interpretation grammar.",
+    "The three-series production pilot plus explicit subject-scope guards rejects61 more series interpretations; the two remaining temporal rejections are monthly-as-daily and future periods.",
+    "Broad semantic retrieval does not automatically authorize a series or a calculation. Better retrieval alone will not fix the grammar and grounding boundary.",
+    "Three outputs have comparable gold core specifications and all three match. The fourth adopts a canonical CPI adjustment default against a stricter ambiguity annotation; both CPI adjustment readings rise for these dates.",
+    "Production observations and deterministic verdicts are separate from the shadow verdict model. Experimental A/B/C/D models were not installed in this HTTP path."
+  ]
+}

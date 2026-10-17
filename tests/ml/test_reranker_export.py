@@ -1,0 +1,57 @@
+"""Artifact export never mutates experiments or overwrites existing versions."""
+
+import hashlib
+import json
+
+import pytest
+
+from antagonist_ml.catalog import CATALOG
+from antagonist_ml.training.export_reranker import MODEL_FILES, export
+
+
+@pytest.fixture
+def experiment(tmp_path):
+    run = tmp_path / "run"
+    source = run / "crossencoder/model"
+    source.mkdir(parents=True)
+    for name in MODEL_FILES:
+        (source / name).write_bytes(name.encode())
+    training = {
+        "signature": {"catalog_sha256": CATALOG["fingerprint"],
+                      "document_version": CATALOG["document_version"], "max_length": 256,
+                      "input_sha256": {"training.jsonl": "fixture"}, "seed": 42, "epochs": 3},
+        "current_rag_service": {"embedding_revision": CATALOG["embedding_revision"]},
+        "trained_weights_sha256": {"crossencoder": hashlib.sha256((source / "model.safetensors").read_bytes()).hexdigest()},
+        "model_revisions": {"model": "pinned"}, "training_queries": 10,
+    }
+    (run / "manifest.json").write_text(json.dumps(training))
+    return run
+
+
+def test_export_copies_complete_checkpoint_and_publishes_manifest(experiment, tmp_path):
+    output = tmp_path / "export"
+    manifest = export(experiment, output)
+    assert set(manifest["files"]) == set(MODEL_FILES)
+    assert manifest["training"]["seed"] == 42
+    for name in MODEL_FILES:
+        assert (output / name).read_bytes() == (experiment / "crossencoder/model" / name).read_bytes()
+        assert hashlib.sha256((output / name).read_bytes()).hexdigest() == manifest["files"][name]
+    assert json.loads((output / "manifest.json").read_text()) == manifest
+    with pytest.raises(FileExistsError):
+        export(experiment, output)
+
+
+def test_export_rejects_changed_weights_before_creating_output(experiment, tmp_path):
+    (experiment / "crossencoder/model/model.safetensors").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="weights"):
+        export(experiment, tmp_path / "export")
+    assert not (tmp_path / "export").exists()
+
+
+def test_export_rejects_incompatible_training_catalog(experiment, tmp_path):
+    file = experiment / "manifest.json"
+    manifest = json.loads(file.read_text())
+    manifest["signature"]["catalog_sha256"] = "old"
+    file.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="incompatible"):
+        export(experiment, tmp_path / "export")

@@ -1,5 +1,13 @@
 # The Antagonist — Project and Implementation Guide
 
+**October 17 reranker update:** the trained cross-encoder from Harel's
+[A/B/C/D experiments](../experiments/harel/semantic-grounding-2026-10/README.md)
+has an optional CPU shadow integration in RAG. It logs candidate-order comparisons
+without changing the live analysis path. [D21](decisions/D21-shadow-series-reranker.md)
+and the [integration report](milestones/ms2/reranker-shadow.md) refine the original
+learned-reranker deferral below. Active selection and other experimental models
+remain deferred; this is not broader milestone acceptance.
+
 **October 17 frontend update:** `apps/web` is the canonical review workspace,
 with live single-claim analysis, evidence inspection and explicit discussion/image
 demos. The legacy frontend and approved unused components/dependencies were

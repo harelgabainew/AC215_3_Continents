@@ -1,0 +1,22 @@
+{
+  "dataset": "semantic-grounding-independent-challenge-v1",
+  "frozen_on": "2026-10-17",
+  "authorship": "Independently agent-authored, not human-reviewed and not naturally occurring claims.",
+  "purpose": "Evaluation only; never train, select hyperparameters or tune thresholds on these rows.",
+  "status_counts": {
+    "answerable": 72,
+    "ambiguous": 20,
+    "unsupported_inference": 10,
+    "out_of_coverage": 10
+  },
+  "total": 112,
+  "unique_answerable_series": 67,
+  "challenge_sha256": "7a7788877760dea492e650161d3f73011a17cfaf6170aba9d70555f64798d765",
+  "catalog_sha256": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+  "ground_truth_limit": "Series and specification labels are independently authored interpretations. Verdicts are deliberately omitted and require live or frozen FRED observations. Nonanswerable classes are experimental policy labels, not production eligibility labels.",
+  "official_methodology_urls": [
+    "https://fred.stlouisfed.org/docs/api/fred/series.html",
+    "https://fred.stlouisfed.org/docs/api/fred/series_observations.html",
+    "https://www.bls.gov/cps/definitions.htm"
+  ]
+}

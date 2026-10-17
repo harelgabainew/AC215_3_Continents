@@ -14,5 +14,12 @@ The browser additionally checks generated transport types against the exported
 schemas, then validates network fields and evidence references at runtime.
 See [contracts](../../packages/contracts/README.md) for the coordinated update commands.
 
+The optional RAG reranker validates all checkpoint file hashes, catalog identity,
+encoder revision, document policy and inference settings before loading locally.
+A failed shadow artifact reports `/ready.reranker.available: false` without
+invalidating a complete index. The analysis API's configured selector/verdict
+artifacts retain their existing fail-readiness behavior. See the
+[recorded shadow validation](../milestones/ms2/reranker-shadow.md).
+
 Shared workstream: Martin, Harel and Pam. Broader reproducibility acceptance
 remains separate from these implemented compatibility checks.

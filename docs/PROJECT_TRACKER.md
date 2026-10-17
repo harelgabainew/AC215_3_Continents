@@ -1,5 +1,15 @@
 # The Antagonist — Living Project Tracker
 
+**October 17 model handoff:** [D21](decisions/D21-shadow-series-reranker.md) and the
+[shadow integration report](milestones/ms2/reranker-shadow.md) record A's trained
+cross-encoder running optionally inside RAG. The default is off; shadow mode logs
+alternative rankings without changing search responses or analyses. Local checks
+passed: 61 RAG, 3,260 API/contract/verifier, five ML/export and two actual-checkpoint
+tests; six searches, ten analyses and twelve concurrent requests preserved their
+baseline behavior. [A/B/C/D experiment results](../experiments/harel/semantic-grounding-2026-10/README.md)
+include regressions and unsafe interpretation errors. Automatic selection, B/C/D
+deployment, independent human evaluation and Martin/Pam acceptance remain pending.
+
 **October 17 frontend update:** `apps/web` is the canonical review workspace,
 with live single-claim analysis, evidence inspection and explicit discussion/image
 demos. The legacy frontend and approved unused components/dependencies were
@@ -277,6 +287,13 @@ A date passing does not mark a gate passed. If a gate slips, record the blocker,
 
 ### 6.1 Current compatible artifact set
 
+The table below is the original planning register, not the current runtime
+inventory. Current catalog/model identities are in the
+[technical architecture](architecture/current-technical-architecture.md#8-compatibility-and-provenance)
+and [shadow integration evidence](milestones/ms2/evidence/reranker-shadow-live.json).
+The added artifact is `artifacts/series-reranker-v1/`, version
+`cross-encoder-16cd8f0835fdc919`; it is exported locally and ignored by Git.
+
 | Artifact | ID/version | Location/access | Verified by/date | Status |
 |---|---|---|---|---|
 | Code | Not recorded | Remote not provided | Not recorded | UNVERIFIED |
@@ -332,6 +349,13 @@ These boxes start unchecked because adoption/integration evidence has not been r
 ## 7. Experiment and dataset register
 
 ### 7.1 Experiment log
+
+**Recorded October 17:** the [semantic-grounding investigation](../experiments/harel/semantic-grounding-2026-10/README.md)
+tests A/B retrieval models and classical/neural C/D interpretation models with
+recorded splits and actual FRED checks. A alone has an optional shadow loader;
+the [runtime evaluation](milestones/ms2/reranker-shadow.md) rechecks 224 frozen
+examples on CPU. These results supplement the original planned experiments
+below; they do not complete a human-reviewed natural-language benchmark.
 
 | Run ID | Hypothesis / comparison | Owner | Data/split | Result | Status |
 |---|---|---|---|---|---|

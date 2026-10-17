@@ -38,6 +38,9 @@ build-only advisory exception and image-update procedure are in the
 [frontend maintenance guide](../apps/web/README.md#dependency-and-image-maintenance).
 Release counts and validation scope are recorded in the
 [October 17 update](../docs/milestones/ms2/frontend-integration-2026-10-17.md).
+The later [shadow reranker validation](../docs/milestones/ms2/reranker-shadow.md)
+records the updated backend/model suite counts, real checkpoint tests and live
+before/after comparison; frontend behavior and test scope were unchanged.
 
 ## Test map
 
@@ -53,6 +56,9 @@ Release counts and validation scope are recorded in the
 | `unit/test_verifier.py` | Exact decimal predicates; units, geography, period, missing data and provenance checks |
 | `unit/test_observations.py` | Official HTTP request, missing values, corrupt payloads, sanitized provider failures |
 | `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
+| `unit/test_reranker.py`, additional `test_rag_api.py` cases | Shadow isolation, rule priority, stable ordering, file hashes, failure fallback and nonblocking concurrency |
+| `ml/test_reranker_export.py` | Complete immutable checkpoint export and recorded-weight validation |
+| `integration/test_reranker_runtime.py` | Opt-in real CPU checkpoint parity and frozen policy evaluation; skipped in ordinary CI without local weights |
 | `unit/test_fred.py`, `test_cleaning.py`, `test_chroma_store.py`, `test_rag_api.py`, `test_ingest.py` | Sentence chunks, distinct-series search, full-chunk readiness and resumable ingestion |
 | `contracts/` | Pydantic contracts, decimal strings, JSON schema and fixture agreement |
 | `integration/test_chunked_store.py` | Real temporary Chroma with an offline fake encoder; stale-chunk replacement and distinct-series retrieval |
@@ -84,3 +90,9 @@ python scripts/smoke_test.py --output docs/milestones/ms2/evidence/fred-1000-liv
 Offline fixtures are synthetic unless explicitly identified as the recorded live
 run. They never serve real API requests. Other comment-only scaffolding under
 tests is still future work, not additional passing coverage.
+
+`fixtures/reranker_parity.json` is a recorded experiment fixture: real FRED
+metadata paired with frozen model outputs. It is an inference parity check, not
+an independent quality benchmark. `scripts/smoke_reranker.py` separately compares
+real HTTP results before/after shadow activation and exercises concurrent calls.
+See the [reranker validation and commands](../docs/milestones/ms2/reranker-shadow.md).

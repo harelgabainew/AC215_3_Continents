@@ -20,9 +20,13 @@ services:
     depends_on:
       ingest:
         condition: service_completed_successfully
+    environment:
+      RERANKER_MODE: ${RERANKER_MODE:-off}
+      RERANKER_MODEL_PATH: ${RERANKER_MODEL_PATH:-/app/artifacts/series-reranker-v1}
     volumes:
       - chroma:/app/services/rag_api/chroma
       - hf-cache:/root/.cache/huggingface
+      - ./artifacts:/app/artifacts:ro
     ports: ["127.0.0.1:8001:8001"]
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/ready', timeout=5)"]
