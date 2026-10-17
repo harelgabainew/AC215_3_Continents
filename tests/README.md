@@ -24,7 +24,7 @@ docker compose -p antagonist-frontend-check -f tests/frontend_integration/compos
 docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml down --volumes
 ```
 
-The first suite runs seven workflows on desktop and mobile Chromium (14 checks)
+The first suite runs eight workflows on desktop and mobile Chromium (16 checks)
 with Linux visual references and intercepted API responses. The second runs one
 real browser → Nginx → FastAPI → parser/verifier smoke test with synthetic external
 sources. Its separate Compose project has no host ports, live volumes or credentials.

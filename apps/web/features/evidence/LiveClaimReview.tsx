@@ -114,6 +114,9 @@ export default function LiveClaimReview({
         )}
         <Metadata
           rows={[
+            ['Reference date', response.time_context?.reference_date],
+            ['Time zone', response.time_context?.time_zone],
+            ['Analyzed at', response.time_context?.analyzed_at],
             ['Measure', series?.title ?? claim.metric],
             ['Series', claim.series_id],
             ['Geography', claim.geography],
@@ -142,6 +145,25 @@ export default function LiveClaimReview({
             ['Units', claim.unit],
           ]}
         />
+        {claim.resolved_periods.length > 0 && (
+          <ul aria-label="Resolved dates">
+            {claim.resolved_periods.map((period, index) => (
+              <li key={`${index}-${period.expression}`}>
+                {period.expression}: {period.start}
+                {period.end !== period.start ? ` to ${period.end}` : ''} (
+                {period.granularity.replaceAll('_', ' ')})
+              </li>
+            ))}
+          </ul>
+        )}
+        {response.time_context && (
+          <p className="demo-note">
+            Dates are interpreted using the recorded reference date. Weeks start
+            on Monday. Evidence uses currently published observations, including
+            revisions; unavailable dates are never replaced with the latest
+            available value.
+          </p>
+        )}
       </details>
 
       <section

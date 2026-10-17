@@ -1,6 +1,6 @@
 # Contracts and interfaces
 
-The current analysis contract is **v0.5.0**. See
+The current analysis contract is **v0.6.0**. See
 [Interfaces and response structure](current-technical-architecture.md#7-interfaces-and-response-structure)
 for endpoints and fields, and
 [Verdicts, abstentions and failures](claim-verification-flow.md#6-verdicts-abstentions-and-failures)

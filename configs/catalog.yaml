@@ -1,7 +1,9 @@
-version: fred-calculations-3
+version: fred-calculations-4
 embedding_revision: 914f7f89142e33e77833254d9c9b90c3cef7303b
 metadata_file: fred_catalog.json
 series:
+  DGS30:
+    aliases: [30-year Treasury yield, U.S. 30-year Treasury yield, US 30-year Treasury yield]
   UNRATE:
     annual_average: true
     title: Unemployment Rate

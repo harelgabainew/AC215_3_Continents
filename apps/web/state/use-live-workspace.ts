@@ -95,7 +95,17 @@ export function useLiveWorkspace(props: LiveWorkspaceProps) {
     setSaving(true);
     setError('');
     try {
-      const next = await submitSingleClaim(draft, controller.signal);
+      // Keep relative wording anchored while editing an existing analysis.
+      const next = await submitSingleClaim(
+        draft,
+        controller.signal,
+        response.time_context
+          ? {
+              reference_date: response.time_context.reference_date,
+              time_zone: response.time_context.time_zone,
+            }
+          : {},
+      );
       if (controller.signal.aborted || active.current !== controller) return;
       onReplace(next);
       setEditing(false);

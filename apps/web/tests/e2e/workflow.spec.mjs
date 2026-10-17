@@ -26,6 +26,63 @@ async function analyze(page) {
   ).toBeVisible();
 }
 
+test('historical reference survives rechecking and resolved dates are inspectable', async ({
+  page,
+}) => {
+  const sent = [];
+  await prepare(page);
+  await page.route('**/api/v1/analyze', async (route) => {
+    const body = route.request().postDataJSON();
+    sent.push(body);
+    const response = receipt({}, body.text);
+    response.time_context = {
+      analyzed_at: '2026-10-17T12:00:00Z',
+      reference_date: body.reference_date,
+      time_zone: body.time_zone,
+      reference_source: 'user_supplied',
+      week_starts_on: 'Monday',
+      observation_policy: 'exact_periods',
+    };
+    response.claim_results[0].claim.resolved_periods = [
+      {
+        expression: 'last month',
+        start: '2024-06-01',
+        end: '2024-06-30',
+        granularity: 'month',
+      },
+    ];
+    await route.fulfill({ json: response });
+  });
+  await page
+    .getByText('Reference date for a historical claim', { exact: true })
+    .click();
+  await page.getByLabel('Original claim date (optional)').fill('2024-07-15');
+  await page
+    .getByLabel('Economic claim', { exact: true })
+    .fill('UNRATE rose from May 2024 to last month.');
+  await analyze(page);
+  expect(sent[0].reference_date).toBe('2024-07-15');
+  expect(sent[0].time_zone).toBe('UTC');
+  await page.getByRole('button', { name: /Inspect Unemployment rate/ }).click();
+  await page
+    .getByText('How the claim was interpreted', { exact: true })
+    .click();
+  await expect(
+    page.getByText('last month: 2024-06-01 to 2024-06-30 (month)', {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Edit C1', exact: true }).click();
+  await page
+    .locator('#live-edit-claim')
+    .fill('UNRATE fell from May 2024 to last month.');
+  await page.getByRole('button', { name: 'Save claim', exact: true }).click();
+  await expect(page.locator('#live-edit-claim')).toBeHidden();
+  expect(sent[1].reference_date).toBe('2024-07-15');
+  expect(sent[1].time_zone).toBe('UTC');
+});
+
 test('visual baseline: input, claim review, evidence map, drawer and perspectives', async ({
   page,
 }) => {

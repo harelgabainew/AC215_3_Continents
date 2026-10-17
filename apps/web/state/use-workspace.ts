@@ -44,6 +44,7 @@ export function useWorkspace() {
     liveIncluded,
   } = workflow;
   const [selected, setSelected] = useState('C1');
+  const [liveReferenceDate, setLiveReferenceDate] = useState('');
   const setAnalysis = (analysis: Analysis) =>
     dispatch({ type: 'demo-edit', analysis });
   const setLiveText = (text: string) => dispatch({ type: 'live-text', text });
@@ -166,6 +167,7 @@ export function useWorkspace() {
     }
   }
   function newInvestigation(mode: InputMode) {
+    setLiveReferenceDate('');
     cancel();
     dispatch({ type: 'reset', mode });
     setText('');
@@ -298,6 +300,8 @@ export function useWorkspace() {
     evidenceIds,
     setEvidenceIds,
     liveText,
+    liveReferenceDate,
+    setLiveReferenceDate,
     setLiveText,
     liveAnalysis,
     clearLiveAnalysis,

@@ -5,6 +5,7 @@ import os
 from antagonist_contracts import AnalysisResponse, GroundingInfo, VerdictPrediction
 from antagonist_ml.inference.grounding import ClaimGrounder, PARSER_VERSION
 from antagonist_ml.inference.loader import load_selector
+from antagonist_ml.inference.time_resolution import time_context
 from antagonist_ml.features import FeatureUnavailable
 from antagonist_ml.verdict import load_verdict_model
 from ..errors import DependencyUnavailable
@@ -45,14 +46,17 @@ class AnalysisPipeline:
             except ValueError as error:
                 self.verdict_model_error = str(error)
 
-    def analyze(self, text: str) -> AnalysisResponse:
+    def analyze(
+        self, text: str, *, reference_date=None, time_zone="UTC", now=None
+    ) -> AnalysisResponse:
+        context = time_context(reference_date, time_zone, now)
         if self.grounder_error:
             raise DependencyUnavailable(self.grounder_error)
         if self.verdict_model_error:
             raise DependencyUnavailable(self.verdict_model_error)
         candidates = self.retriever.retrieve(text)
         try:
-            claim = self.grounder.ground(text, candidates)
+            claim = self.grounder.ground(text, candidates, context=context)
         except FeatureUnavailable as error:
             raise DependencyUnavailable(str(error)) from None
         if claim.unresolved_fields == ["retrieval_candidate"]:
@@ -91,6 +95,7 @@ class AnalysisPipeline:
             analysis_id=str(uuid4()),
             execution_mode="live",
             submitted_text=text,
+            time_context=context,
             model_version=self.verdict_model.version
             if self.verdict_model is not None
             else result.grounding.version,

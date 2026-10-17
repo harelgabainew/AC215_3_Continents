@@ -4,10 +4,13 @@ The implemented path is metadata retrieval -> rule or trained series selection
 with explicit date/operator rules -> two bounded official FRED requests ->
 deterministic comparison, across a pinned 1,000-series catalog.
 UNRATE, PAYEMS and CPIAUCSL also support reviewed natural-language aliases and amount claims.
+DGS30 additionally accepts reviewed 30-year Treasury yield aliases. Relative dates
+use one captured reference date and IANA time zone per analysis; ambiguous ranges
+abstain. See [grounding time context](../../docs/milestones/ms2/grounding-time-context.md).
 
 - `GET /api/v1/health`: process liveness, no external requests.
 - `GET /api/v1/ready`: executes the example through retrieval and FRED; 503 until it works.
-- `POST /api/v1/analyze`: one text claim; returns contract v0.5.0.
+- `POST /api/v1/analyze`: one text claim; returns contract v0.6.0.
 - `GET /api/v1/examples`: all 1,000 series with three executable examples each; no numeric values.
 - 422: invalid request; 501: discussion input; 503: dependency failure.
 - 200: supported/refuted claim or a reasoned abstention. Service failure never becomes a verdict.

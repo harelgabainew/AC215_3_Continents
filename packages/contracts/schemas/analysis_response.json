@@ -308,6 +308,25 @@
         "parser_version": {
           "title": "Parser Version",
           "type": "string"
+        },
+        "resolved_periods": {
+          "items": {
+            "$ref": "#/$defs/ResolvedPeriod"
+          },
+          "title": "Resolved Periods",
+          "type": "array"
+        },
+        "temporal_issue": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temporal Issue"
         }
       },
       "required": [
@@ -514,6 +533,44 @@
       "title": "Reason",
       "type": "object"
     },
+    "ResolvedPeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "title": "Expression",
+          "type": "string"
+        },
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "granularity": {
+          "enum": [
+            "day",
+            "month",
+            "year",
+            "week",
+            "rolling_days"
+          ],
+          "title": "Granularity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression",
+        "start",
+        "end",
+        "granularity"
+      ],
+      "title": "ResolvedPeriod",
+      "type": "object"
+    },
     "SeriesCandidate": {
       "additionalProperties": false,
       "properties": {
@@ -597,6 +654,53 @@
       "title": "SeriesCandidate",
       "type": "object"
     },
+    "TimeContext": {
+      "additionalProperties": false,
+      "properties": {
+        "analyzed_at": {
+          "format": "date-time",
+          "title": "Analyzed At",
+          "type": "string"
+        },
+        "reference_date": {
+          "format": "date",
+          "title": "Reference Date",
+          "type": "string"
+        },
+        "time_zone": {
+          "title": "Time Zone",
+          "type": "string"
+        },
+        "reference_source": {
+          "enum": [
+            "submission",
+            "user_supplied"
+          ],
+          "title": "Reference Source",
+          "type": "string"
+        },
+        "week_starts_on": {
+          "const": "Monday",
+          "default": "Monday",
+          "title": "Week Starts On",
+          "type": "string"
+        },
+        "observation_policy": {
+          "const": "exact_periods",
+          "default": "exact_periods",
+          "title": "Observation Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analyzed_at",
+        "reference_date",
+        "time_zone",
+        "reference_source"
+      ],
+      "title": "TimeContext",
+      "type": "object"
+    },
     "VerdictPrediction": {
       "additionalProperties": false,
       "properties": {
@@ -632,7 +736,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "default": "0.5.0",
+      "default": "0.6.0",
       "title": "Schema Version",
       "type": "string"
     },
@@ -715,6 +819,17 @@
       },
       "title": "Warnings",
       "type": "array"
+    },
+    "time_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimeContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     }
   },
   "required": [

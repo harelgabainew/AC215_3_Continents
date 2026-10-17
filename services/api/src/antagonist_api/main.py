@@ -38,9 +38,9 @@ def create_app(pipeline: AnalysisPipeline | None = None) -> FastAPI:
             "ready": True,
             "mode": "live",
             "series_count": len(CATALOG["series"]),
-            "natural_language_series": list(
-                CATALOG["series"][key]["id"] for key in ("UNRATE", "PAYEMS", "CPIAUCSL")
-            ),
+            "natural_language_series": [
+                key for key, meta in CATALOG["series"].items() if meta.get("aliases")
+            ],
         }
 
     @app.get("/api/v1/examples")
@@ -62,7 +62,11 @@ def create_app(pipeline: AnalysisPipeline | None = None) -> FastAPI:
                     }
                 },
             )
-        return app.state.pipeline.analyze(request.text)
+        return app.state.pipeline.analyze(
+            request.text,
+            reference_date=request.reference_date,
+            time_zone=request.time_zone,
+        )
 
     return app
 

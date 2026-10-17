@@ -19,6 +19,7 @@
     "reference_date": {
       "anyOf": [
         {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
           "type": "string"
         },
         {
@@ -27,6 +28,11 @@
       ],
       "default": null,
       "title": "Reference Date"
+    },
+    "time_zone": {
+      "default": "UTC",
+      "title": "Time Zone",
+      "type": "string"
     }
   },
   "required": [

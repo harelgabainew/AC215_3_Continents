@@ -17,6 +17,33 @@ const render = (response) => {
   return renderToStaticMarkup(createElement(LiveClaimReview, { response }));
 };
 
+test('resolved dates disclose the clock and do not imply historical vintage data', () => {
+  const response = receipt();
+  response.time_context = {
+    analyzed_at: '2026-10-17T12:00:00Z',
+    reference_date: '2024-07-15',
+    time_zone: 'Asia/Jerusalem',
+    reference_source: 'user_supplied',
+    week_starts_on: 'Monday',
+    observation_policy: 'exact_periods',
+  };
+  response.claim_results[0].claim.resolved_periods = [
+    {
+      expression: 'last month',
+      start: '2024-06-01',
+      end: '2024-06-30',
+      granularity: 'month',
+    },
+  ];
+  const html = render(response);
+  assert.match(html, /Asia\/Jerusalem/);
+  assert.match(html, /2024-07-15/);
+  assert.match(html, /last month: 2024-06-01 to 2024-06-30/);
+  assert.match(html, /including revisions/);
+  response.time_context.time_zone = 3;
+  assert.equal(isLiveAnalysis(response), false);
+});
+
 test('authoritative outcomes and non-decisions have distinct labels', () => {
   for (const [eligibility, verdict, expected] of [
     ['in_scope', 'SUPPORTED', 'Supported'],

@@ -88,7 +88,7 @@ and screenshot tabs run explicitly labeled browser demos instead. Readiness and
 analysis requests have 30- and 90-second deadlines, respectively. Cancellation is
 separate from timeout, and analysis POST requests are not automatically retried.
 
-The text must contain 1–8,000 characters after trimming. Invalid requests return 422. A `discussion` input returns 501 because extracting multiple claims is not implemented. The accepted `reference_date` field does not enable relative-date interpretation in the current pipeline.
+The text must contain 1–8,000 characters after trimming. Invalid requests return 422. A `discussion` input returns 501 because extracting multiple claims is not implemented. The validated `reference_date` and IANA `time_zone` anchor relative expressions. The API captures one clock value, returns its time context and resolved periods, and rejects ambiguous ranges or frequency mismatches before fetching observations. See [grounding time context](../milestones/ms2/grounding-time-context.md).
 
 Models are loaded when the API starts. If a configured artifact could not be loaded or was incompatible, this request returns 503 before retrieval. Leaving a model path empty deliberately disables that optional model.
 
@@ -128,7 +128,7 @@ For the running example, the important fields are:
 
 Month names become the observation dates used by monthly series. An ISO date on a quarterly series selects its published quarterly observation; the system does not calculate that quarter from monthly data.
 
-With the rule baseline, explicit IDs and reviewed aliases identify the series. If the selector model is enabled, non-ID subjects go through the guarded three-series classifier, including reviewed aliases. A prediction that conflicts with a reviewed alias is rejected. Explicit catalog IDs always bypass the selector. Dates, operations and units still use rules in either mode.
+With the rule baseline, explicit IDs and reviewed aliases identify the series. If the selector model is enabled, non-ID subjects go through the guarded three-series classifier, including reviewed aliases. A prediction that conflicts with a reviewed alias is rejected. Explicit catalog IDs and the newly reviewed DGS30 Treasury aliases bypass the selector. The latter use exact rules because the trained pilot covers only the original three monthly series. Dates, operations and units still use rules in either mode.
 
 ### Step 4 — Require metadata evidence for the selected series
 

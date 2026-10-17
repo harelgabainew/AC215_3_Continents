@@ -6,6 +6,7 @@ packages use `uv run --project services/api --locked python scripts/<name>.py`.
 | Script | Purpose | External access |
 |---|---|---|
 | `smoke_test.py` | Live catalog, direction and quantity checks through the web proxy | Running API/RAG and FRED |
+| `smoke_grounding_time.py` | Relative dates, Treasury wording and conservative date/frequency abstentions; `--in-process` validates before replacing the app | Running RAG and FRED; API/web for default HTTP mode |
 | `smoke_calculations.py` | Percentage, year-over-year, annual mean and abstention checks | Running API/RAG and FRED |
 | `smoke_verdict_model.py` | All four shadow-model labels; verifier stays authoritative | Running stack with verdict model enabled |
 | `export_contract_schema.py` | Export JSON schemas from the Python contracts | None |

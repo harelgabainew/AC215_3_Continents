@@ -1,18 +1,16 @@
 """Closed, full-match grammar. Explicit IDs work across the catalog; aliases are reviewed."""
 
-import calendar
 import re
 from datetime import date
 from antagonist_contracts import ClaimSpec, SeriesCandidate
 from antagonist_ml.catalog import CATALOG
 from antagonist_ml.periods import ANNUAL_MEAN
+from .time_resolution import PERIOD, RELATIVE, resolve_period, observation_date
 
-PARSER_VERSION = "fred-calculation-rules-3"
+PARSER_VERSION = "fred-calculation-rules-4"
 EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
-MONTHS = {name.lower(): i for i, name in enumerate(calendar.month_name) if name}
-PERIOD = r"(?:[A-Za-z]+\s+\d{4}|\d{4}-\d{2}(?:-\d{2})?)"
 SUBJECT = r"(?P<subject>.+?)"
-VERB = r"(?P<op>increased|decreased|was unchanged|stayed the same)"
+VERB = r"(?P<op>increased|decreased|rose|fell|went up|went down|was unchanged|stayed the same)"
 AMOUNT = r"(?:\s+by\s+(?P<quantity>\d+(?:\.\d+)?)(?:\s*(?P<quantity_unit>%|percent|[A-Za-z ]+?)))?"
 FORWARD = re.compile(
     rf"{SUBJECT}\s+{VERB}{AMOUNT}"
@@ -20,7 +18,7 @@ FORWARD = re.compile(
     re.IGNORECASE,
 )
 ANNUAL = re.compile(
-    rf"{SUBJECT}\s+annual average\s+{VERB}{AMOUNT}\s+from\s+(?P<a>\d{{4}})\s+to\s+(?P<b>\d{{4}})\.?",
+    rf"{SUBJECT}\s+annual average\s+{VERB}{AMOUNT}\s+from\s+(?P<a>{PERIOD})\s+to\s+(?P<b>{PERIOD})\.?",
     re.IGNORECASE,
 )
 YEAR_OVER_YEAR = re.compile(
@@ -28,13 +26,21 @@ YEAR_OVER_YEAR = re.compile(
     re.IGNORECASE,
 )
 COMPARISON = re.compile(
-    rf"{SUBJECT}\s+was\s+(?P<op>higher|lower)\s+in\s+(?P<b>{PERIOD})\s+than\s+(?:in\s+)?(?P<a>{PERIOD})\.?",
+    rf"{SUBJECT}\s+(?:was|is)\s+(?P<op>higher|lower)\s+(?:(?:in|on)\s+)?(?P<b>{PERIOD})\s+than\s+(?:(?:in|on)\s+)?(?P<a>{PERIOD})\.?",
+    re.IGNORECASE,
+)
+WINDOW = re.compile(
+    rf"{SUBJECT}\s+{VERB}{AMOUNT}\s+(?:(?:during|over|in)\s+)?(?P<window>{RELATIVE})\.?",
     re.IGNORECASE,
 )
 OPERATORS = {
     "increased": "higher",
+    "rose": "higher",
+    "went up": "higher",
     "higher": "higher",
     "decreased": "lower",
+    "fell": "lower",
+    "went down": "lower",
     "lower": "lower",
     "was unchanged": "unchanged",
     "stayed the same": "unchanged",
@@ -42,14 +48,7 @@ OPERATORS = {
 
 
 def month_date(value: str) -> str:
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
-        return date.fromisoformat(value).isoformat()
-    if re.fullmatch(r"\d{4}-\d{2}", value):
-        year, month = map(int, value.split("-"))
-    else:
-        name, year_text = value.lower().split()
-        month, year = MONTHS[name], int(year_text)
-    return date(year, month, 1).isoformat()
+    return resolve_period(value).start.isoformat()
 
 
 def normalize_subject(text):
@@ -63,6 +62,7 @@ def parse_form(text):
         ("year_over_year", YEAR_OVER_YEAR),
         ("point", FORWARD),
         ("point", COMPARISON),
+        ("window", WINDOW),
     ):
         match = pattern.fullmatch(normalized)
         if match:
@@ -79,18 +79,27 @@ class ClaimGrounder:
             for alias in [series_id, *meta.get("aliases", [])]:
                 self.subjects[normalize_subject(alias)] = series_id
 
-    def ground(self, text: str, candidates: list[SeriesCandidate]) -> ClaimSpec:
+    def ground(
+        self, text: str, candidates: list[SeriesCandidate], *, context=None
+    ) -> ClaimSpec:
         claim = ClaimSpec(claim_text=text, parser_version=PARSER_VERSION)
         kind, match = parse_form(text)
         if not match:
             claim.unresolved_fields = ["interpretation"]
+            if re.search(r"\b(latest|currently|as of)\b", text, re.I):
+                claim.temporal_issue = "Specify observation dates or months. Latest-available substitution and historical-vintage verification are not enabled."
             return claim
         subject = normalize_subject(match["subject"])
         reviewed_id = self.subjects.get(subject)
         explicit_id = (
             subject.upper() if subject.upper() in self.catalog["series"] else None
         )
-        model_used = self.selector is not None and explicit_id is None
+        # The three-series selector cannot classify newly reviewed Treasury aliases.
+        model_used = (
+            self.selector is not None
+            and explicit_id is None
+            and reviewed_id not in {"DGS30"}
+        )
         if model_used:
             claim.parser_version = f"{PARSER_VERSION}+{self.selector.version}"
             series_id = self.selector.select(subject)
@@ -104,25 +113,46 @@ class ClaimGrounder:
             return claim
         meta = self.catalog["series"][series_id]
         try:
+            if kind == "window":
+                claim.resolved_periods = [resolve_period(match["window"], context)]
+                raise ValueError(
+                    "The period is resolved, but the comparison is ambiguous. Specify starting and ending observations; weekly averages and end-of-week comparisons are not enabled."
+                )
             if kind == "annual":
-                if not meta.get("annual_average") or meta["frequency_short"] != "M":
-                    raise ValueError()
-                a, b = [date(int(match[key]), 1, 1).isoformat() for key in ("a", "b")]
+                claim.resolved_periods = [
+                    resolve_period(match[key], context) for key in ("a", "b")
+                ]
+                a, b = [
+                    observation_date(p, meta, annual=True, context=context)
+                    for p in claim.resolved_periods
+                ]
             elif kind == "year_over_year":
                 if meta["frequency_short"] != "M":
-                    raise ValueError()
-                end = date.fromisoformat(month_date(match["b"]))
-                if end.day != 1:
-                    raise ValueError()
+                    raise ValueError(
+                        "Year-over-year comparisons require a monthly series."
+                    )
+                resolved = resolve_period(match["b"], context)
+                claim.resolved_periods = [resolved]
+                end = date.fromisoformat(
+                    observation_date(resolved, meta, context=context)
+                )
                 a, b = end.replace(year=end.year - 1).isoformat(), end.isoformat()
-            elif meta["frequency_short"] != "M" and any(
-                not re.fullmatch(r"\d{4}-\d{2}-\d{2}", match[key]) for key in ("a", "b")
-            ):
-                raise ValueError()
             else:
-                a, b = month_date(match["a"]), month_date(match["b"])
-        except (ValueError, KeyError):
+                claim.resolved_periods = [
+                    resolve_period(match[key], context) for key in ("a", "b")
+                ]
+                a, b = [
+                    observation_date(p, meta, context=context)
+                    for p in claim.resolved_periods
+                ]
+        except (ValueError, KeyError, IndexError, OverflowError) as error:
             claim.unresolved_fields = ["period_a", "period_b"]
+            claim.temporal_issue = (
+                str(error)
+                if isinstance(error, ValueError) and str(error)
+                else "Use valid calendar dates and supported comparison periods."
+            )
+            claim.series_id, claim.metric = series_id, meta["title"]
             return claim
         needs_candidate = not any(c.series_id == series_id for c in candidates)
         if needs_candidate and not model_used:

@@ -20,7 +20,7 @@ export type ClaimResult = WireClaimResult & {
 };
 export type Verdict = NonNullable<ClaimResult['verdict']>;
 export type LiveAnalysis = AnalysisResponse & {
-  schema_version: '0.5.0';
+  schema_version: '0.6.0';
   execution_mode: 'live';
   claim_results: [ClaimResult];
   warnings: string[];
@@ -43,7 +43,7 @@ const optionalText = (v: Record<string, unknown>, fields: string[]) =>
 export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
   if (
     !record(value) ||
-    value.schema_version !== '0.5.0' ||
+    value.schema_version !== '0.6.0' ||
     value.execution_mode !== 'live' ||
     !string(value.analysis_id) ||
     !value.analysis_id.trim() ||
@@ -60,6 +60,18 @@ export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
   )
     return false;
   const result = value.claim_results[0];
+  const context = value.time_context;
+  if (
+    context != null &&
+    (!record(context) ||
+      !textFields(context, ['analyzed_at', 'reference_date', 'time_zone']) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(String(context.reference_date)) ||
+      !Number.isFinite(Date.parse(String(context.analyzed_at))) ||
+      !oneOf(context.reference_source, ['submission', 'user_supplied']) ||
+      context.week_starts_on !== 'Monday' ||
+      context.observation_policy !== 'exact_periods')
+  )
+    return false;
   if (
     !record(result) ||
     !record(result.claim) ||
@@ -97,6 +109,23 @@ export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
     ].every((key) => nullableString(claim[key])) ||
     !(claim.claimed_quantity === null || decimal(claim.claimed_quantity)) ||
     !strings(claim.unresolved_fields) ||
+    !nullableString(claim.temporal_issue) ||
+    !Array.isArray(claim.resolved_periods) ||
+    !claim.resolved_periods.every(
+      (period) =>
+        record(period) &&
+        textFields(period, ['expression', 'start', 'end']) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(String(period.start)) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(String(period.end)) &&
+        String(period.start) <= String(period.end) &&
+        oneOf(period.granularity, [
+          'day',
+          'month',
+          'year',
+          'week',
+          'rolling_days',
+        ]),
+    ) ||
     !oneOf(claim.transformation, [
       'absolute_change',
       'relative_percent_change',

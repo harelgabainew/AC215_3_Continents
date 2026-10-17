@@ -34,6 +34,8 @@ export default function InputScreen({
     image,
     imageName,
     liveText,
+    liveReferenceDate,
+    setLiveReferenceDate,
     setLiveText,
     clearLiveAnalysis,
     acceptLiveResult,
@@ -114,6 +116,8 @@ export default function InputScreen({
                 {mode === 'claim' && (
                   <SingleClaimInput
                     text={liveText}
+                    referenceDate={liveReferenceDate}
+                    onReferenceDate={setLiveReferenceDate}
                     onChange={setLiveText}
                     onStart={clearLiveAnalysis}
                     onResult={acceptLiveResult}

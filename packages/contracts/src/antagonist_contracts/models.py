@@ -1,9 +1,18 @@
 """Shared contracts. Decimal values travel as strings, never floats."""
 
 from typing import Annotated, Literal
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, StringConstraints
+from datetime import date
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 
-SCHEMA_VERSION = "0.5.0"
+SCHEMA_VERSION = "0.6.0"
 DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
 
 
@@ -16,7 +25,44 @@ class AnalyzeRequest(Contract):
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)
     ]
     input_type: Literal["single_claim", "discussion"] = "single_claim"
-    reference_date: str | None = None
+    reference_date: (
+        Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}$")] | None
+    ) = None
+    time_zone: str = "UTC"
+
+    @field_validator("reference_date")
+    @classmethod
+    def valid_reference_date(cls, value):
+        if value is not None:
+            date.fromisoformat(value)
+        return value
+
+    @field_validator("time_zone")
+    @classmethod
+    def valid_time_zone(cls, value):
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValueError(
+                "Use a named IANA time zone, for example Asia/Jerusalem."
+            ) from None
+        return value
+
+
+class TimeContext(Contract):
+    analyzed_at: AwareDatetime
+    reference_date: date
+    time_zone: str
+    reference_source: Literal["submission", "user_supplied"]
+    week_starts_on: Literal["Monday"] = "Monday"
+    observation_policy: Literal["exact_periods"] = "exact_periods"
+
+
+class ResolvedPeriod(Contract):
+    expression: str
+    start: date
+    end: date
+    granularity: Literal["day", "month", "year", "week", "rolling_days"]
 
 
 class Reason(Contract):
@@ -59,6 +105,8 @@ class ClaimSpec(Contract):
     unit: str | None = None
     unresolved_fields: list[str] = Field(default_factory=list)
     parser_version: str
+    resolved_periods: list[ResolvedPeriod] = Field(default_factory=list)
+    temporal_issue: str | None = None
 
 
 class Observation(Contract):
@@ -124,3 +172,4 @@ class AnalysisResponse(Contract):
     catalog_version: str | None = None
     claim_results: list[ClaimResult]
     warnings: list[str] = Field(default_factory=list)
+    time_context: TimeContext | None = None

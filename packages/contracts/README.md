@@ -1,10 +1,12 @@
 # Shared contracts
 
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
-are in `src/antagonist_contracts/models.py`. The API uses v0.5.0. Frontend transport
+are in `src/antagonist_contracts/models.py`. The API uses v0.6.0. Frontend transport
 types in `apps/web/api/generated/` are generated from the exported JSON schemas;
 `apps/web/api/contracts.ts` narrows those types and validates incoming fields and
 evidence references at runtime.
+
+Requests accept a validated optional `reference_date` and IANA `time_zone` (default UTC). Responses preserve `time_context`; claims include `resolved_periods` and an optional `temporal_issue`. These fields explain relative dates and ambiguous intervals without asserting historical data vintages. See the [grounding time guide](../../docs/milestones/ms2/grounding-time-context.md).
 
 `ClaimResult.verdict_model` optionally records the separate four-class prediction
 and artifact version in shadow mode. The existing deterministic `verdict` and

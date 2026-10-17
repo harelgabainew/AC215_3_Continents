@@ -17,6 +17,19 @@ const json = (body, status = 200) =>
   });
 const signal = () => new AbortController().signal;
 
+test('historical reference date and time zone travel with the claim', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (_url, options) => {
+    const body = JSON.parse(options.body);
+    assert.equal(body.reference_date, '2024-07-15');
+    assert.equal(body.time_zone, 'Asia/Jerusalem');
+    return json(receipt());
+  });
+  await submitSingleClaim(LIVE_EXAMPLE, signal(), {
+    reference_date: '2024-07-15',
+    time_zone: 'Asia/Jerusalem',
+  });
+});
+
 test('analysis and readiness deadlines abort requests with a distinct retryable error', async (t) => {
   for (const [invoke, timeout] of [
     [(signal) => submitSingleClaim(LIVE_EXAMPLE, signal), ANALYSIS_TIMEOUT_MS],
@@ -109,6 +122,7 @@ test('submits only one trimmed claim to the same-origin API and preserves the re
     assert.deepEqual(JSON.parse(options.body), {
       text: LIVE_EXAMPLE,
       input_type: 'single_claim',
+      time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
     return json(expected);
   });

@@ -45,7 +45,7 @@ async function readJson(response: Response): Promise<unknown> {
 function failure(response: Response): ApiError {
   const message =
     response.status === 400 || response.status === 422
-      ? 'The claim could not be submitted. Use 1–8,000 characters.'
+      ? 'The claim could not be submitted. Use 1–8,000 characters, a valid reference date and a named time zone.'
       : response.status === 501
         ? 'This input is not supported by the analysis service.'
         : response.status === 503
@@ -96,6 +96,7 @@ async function request(
 export async function submitSingleClaim(
   text: string,
   signal: AbortSignal,
+  context: { reference_date?: string; time_zone?: string } = {},
 ): Promise<LiveAnalysis> {
   const submittedText = text.trim();
   if (!submittedText || submittedText.length > MAX_CLAIM_LENGTH) {
@@ -104,6 +105,11 @@ export async function submitSingleClaim(
   const payload: AnalyzeRequest = {
     text: submittedText,
     input_type: 'single_claim',
+    time_zone:
+      context.time_zone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+    ...(context.reference_date
+      ? { reference_date: context.reference_date }
+      : {}),
   };
   const { response, body } = await request(
     'analyze',

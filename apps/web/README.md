@@ -71,7 +71,7 @@ The approved dependency cleanup is recorded in the component review. Interface f
 
 ## Current integration: single claim → Claims & evidence
 
-The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.5.0` result and keeps the full response in memory. There is no fixture fallback.
+The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.6.0` result and keeps the full response in memory. There is no fixture fallback.
 
 A successful request opens the original **Claims & evidence** layout: question subtitle, Claim review/Evidence map tabs, All/With evidence/Unresolved filters, Edit and Include controls, verdict/explanation, compact evidence row and Original comment disclosure. Clicking the evidence row or map node opens the evidence drawer. Calculation, interpretation, per-observation provenance, processing versions and limitations are expandable. Decimal strings and missing values are preserved; calculations are displayed as supplied by the backend, never recomputed. Two observations use the paired layout; longer sets show every observation in a table.
 
@@ -82,6 +82,10 @@ Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous i
 **Include** controls the shared evidence selection without changing the verdict. Evidence-map nodes trace the single submitted claim and actual observations; they do not imply that discussion extraction occurred.
 
 **Compare the cases** and **Perspectives** remain accessible for live results. The original two-column case layout, shared-source inspector, Swap sides, limitations, Arbiter synthesis section, claim breakdown and navigation remain present. Each missing generator is identified in place. Included observations are available equally to both sides, but no supporting/opposing arguments or synthesis are fabricated. Original scripted Perspectives remain available in demo mode. WebMCP tools still operate on the demo only.
+
+## Relative and historical dates
+
+Single-claim requests include the browser time zone. The optional historical reference date anchors words such as today, yesterday and last month. The API returns its captured clock, reference date and resolved periods; inspect them under **How the claim was interpreted**. Inline rechecking keeps that reference date. Monthly/daily mismatches and ambiguous weekly ranges explain why clarification is needed. Missing observations are never replaced by nearby dates, and an old reference date does not request old data vintages. See the [grounding time guide](../../docs/milestones/ms2/grounding-time-context.md) for supported grammar and boundaries.
 
 ## Feature support and remaining backend gaps
 
@@ -149,11 +153,11 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-`npm run check` verifies generated contracts and formatting, then runs full-frontend lint (warnings fail), TypeScript across the whole app, 63 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
+`npm run check` verifies generated contracts and formatting, then runs full-frontend lint (warnings fail), TypeScript across the whole app, 65 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
 
 The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. The redundant `lint:all` alias was removed; use `npm run lint`.
 
-Playwright runs seven workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, discussion demo, screenshot/manual transcription demo, reset behavior, and unresolved filters. Twelve screenshots per operating system protect the input, claim review, map, drawer, Perspectives and demo review. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
+Playwright runs eight workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, discussion demo, screenshot/manual transcription demo, reset behavior, unresolved filters, and historical-reference preservation across rechecks. Twelve screenshots per operating system protect the input, claim review, map, drawer, Perspectives and demo review. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
 
 CI compares Linux screenshots in the pinned Playwright 1.64.1 Noble image, matching the package version. Windows references preserve the original pre-refactor appearance. Run the same container checks locally from the repository root:
 

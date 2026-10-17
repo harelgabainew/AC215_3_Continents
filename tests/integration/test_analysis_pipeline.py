@@ -35,7 +35,11 @@ def test_full_request_preserves_text_evidence_and_provenance(setup):
     assert result["grounding"]["implementation"] == "rule_baseline"
     retriever.retrieve.assert_called_once_with(EXAMPLE)
     observations.observations.assert_called_once()
-    assert api.get("/api/v1/ready").json()["ready"] is True
+    readiness = api.get("/api/v1/ready").json()
+    assert readiness["ready"] is True
+    assert set(readiness["natural_language_series"]) == {
+        "UNRATE", "PAYEMS", "CPIAUCSL", "DGS30"
+    }
 
 
 def test_opposite_claim_is_refuted(setup):

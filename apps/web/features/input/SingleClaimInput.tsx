@@ -24,6 +24,8 @@ interface SingleClaimInputProps {
   onChange: (text: string) => void;
   onStart: () => void;
   onResult: (response: LiveAnalysis) => void;
+  referenceDate: string;
+  onReferenceDate: (value: string) => void;
 }
 
 /** Keeps live requests separate from the existing demo's Analysis state. */
@@ -32,6 +34,8 @@ export default function SingleClaimInput({
   onChange,
   onStart,
   onResult,
+  referenceDate,
+  onReferenceDate,
 }: SingleClaimInputProps) {
   const [submission, setSubmission] = useState<Submission>({ kind: 'idle' });
   const [connection, setConnection] = useState<Connection>({
@@ -78,7 +82,9 @@ export default function SingleClaimInput({
     onStart();
     setSubmission({ kind: 'loading' });
     try {
-      const response = await submitSingleClaim(text, controller.signal);
+      const response = await submitSingleClaim(text, controller.signal, {
+        reference_date: referenceDate,
+      });
       if (!controller.signal.aborted && active.current === controller) {
         setSubmission({ kind: 'idle' });
         setConnection({ kind: 'ready' });
@@ -158,10 +164,28 @@ export default function SingleClaimInput({
         }}
       />
       <p id="live-claim-help" className="demo-note">
-        Submit one economic claim with explicit dates to review its verdict and
-        source evidence. Unclear claims may need clarification before they can
-        be checked.
+        Use exact dates or relative periods such as yesterday or last month.
+        Relative dates use your browser’s time zone. Missing observations are
+        never replaced with a nearby date.
       </p>
+      <details className="live-disclosure">
+        <summary>Reference date for a historical claim</summary>
+        <label className="field-label" htmlFor="live-reference-date">
+          Original claim date (optional)
+        </label>
+        <input
+          id="live-reference-date"
+          type="date"
+          value={referenceDate}
+          disabled={busy}
+          onChange={(event) => onReferenceDate(event.target.value)}
+        />
+        <p className="demo-note">
+          Leave blank to use the submission date. This interprets words such as
+          “today”; evidence still uses currently published data, including
+          revisions.
+        </p>
+      </details>
       <div className="input-bottom">
         <span id="live-claim-count">
           {text.length.toLocaleString()} / 8,000 characters

@@ -18,7 +18,7 @@ def claim_problem(claim: ClaimSpec) -> Reason | None:
     if claim.unresolved_fields:
         return Reason(
             code="UNRESOLVED_INTERPRETATION",
-            message="Use a catalog series ID or a supported U.S. unemployment, payroll or CPI description with explicit dates. Annual averages and monthly year-over-year forms are also supported.",
+            message=claim.temporal_issue or "Use a catalog series ID or a reviewed economic measure with explicit or unambiguous relative dates. Annual averages and monthly year-over-year forms are also supported.",
         )
     if claim.series_id not in CATALOG["series"]:
         return Reason(

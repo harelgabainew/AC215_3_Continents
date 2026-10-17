@@ -222,7 +222,7 @@ The full analysis readiness probe makes live FRED requests. A healthy API contai
 
 `/search` also accepts `semantic_only: true` for retrieval evaluation. The current application does not have a RAG `/data` route; the analysis API owns live observations.
 
-The public analysis contract is **v0.5.0**. Decimal values travel as strings, preserving their source precision.
+The public analysis contract is **v0.6.0**. Decimal values travel as strings, preserving their source precision.
 
 | Response part | What the reader can inspect |
 |---|---|
@@ -250,9 +250,9 @@ The pipeline checks that its parts agree before using their output:
 | FRED → observation client | Requested dates, raw units mode, response counts, duplicates, decimal values and realtime consistency |
 | Evidence → verifier | Exact required observations, matching series/units/definition, value bounds and common acquisition/realtime provenance |
 
-FRED's observation response supplies dates, values and realtime information. Series units, geography, frequency and adjustment are attached from the pinned catalog; they are not independently rediscovered from each numeric response. For most explicit-ID series, geography remains “as defined by the FRED series”; the three reviewed aliases have more specific definitions.
+FRED's observation response supplies dates, values and realtime information. Series units, geography, frequency and adjustment are attached from the pinned catalog; they are not independently rediscovered from each numeric response. For most explicit-ID series, geography remains “as defined by the FRED series”; the three monthly pilot series have more specific definitions.
 
-At this baseline, the metadata export is `fred-popular-1000-2026-10-15`, semantic/verifier policy is `fred-calculations-3`, parser is `fred-calculation-rules-3`, and document policy is `sentence-notes120-overlap1-v2`. The encoder revision is pinned in the [store](../../services/rag_api/chroma_store.py).
+At this baseline, the metadata export is `fred-popular-1000-2026-10-15`, catalog policy is `fred-calculations-4`, numerical verifier policy remains `fred-calculations-3`, parser is `fred-calculation-rules-4`, and document policy is `sentence-notes120-overlap1-v2`. The encoder revision is pinned in the [store](../../services/rag_api/chroma_store.py).
 
 Not every identifier appears in every response. In particular, the analysis envelope's `catalog_version` is the semantic policy version. Full catalog/index identity is available in RAG readiness and saved run evidence; the Git commit comes from the checkout. The response is not a self-contained archive of code, models and observations.
 
@@ -263,7 +263,7 @@ The observation client pins the second request to the first response's realtime 
 | Capability | Current boundary |
 |---|---|
 | Higher/lower/unchanged comparison | Explicit IDs across all 1,000 catalog series, with valid exact observation dates |
-| Natural-language subjects | Reviewed aliases for three series; optional guarded three-series selector |
+| Natural-language subjects | Reviewed aliases for UNRATE, PAYEMS, CPIAUCSL and DGS30; optional guarded three-series selector |
 | Absolute amount of change | Reviewed unit mappings for UNRATE, PAYEMS and CPIAUCSL |
 | Relative percentage change | Supported grammar and catalog series; requires a positive starting value |
 | Year-over-year comparison | Monthly series, comparing the same month one year apart |
@@ -273,7 +273,7 @@ The observation client pins the second request to the first response's realtime 
 
 The supported examples are described in the [flow document](claim-verification-flow.md#5-calculation-rules-with-examples). Indexing 1,000 series does not mean unrestricted wording or every statistical operation is supported.
 
-Not implemented in this request path: arbitrary web-source fact checking, causal or forecast verification, historical first-release claims, cross-series arithmetic, relative dates, discussion claim extraction, automated screenshot/OCR analysis, multi-agent debate, accounts or a discussion backend. The browser retains discussion and image-preview/manual-transcription demos, plus the live evidence map and Perspectives shell; their presence does not imply backend extraction or generated cases.
+Not implemented in this request path: arbitrary web-source fact checking, causal or forecast verification, historical first-release claims, cross-series arithmetic, ambiguous weekly aggregation, discussion claim extraction, automated screenshot/OCR analysis, multi-agent debate, accounts or a discussion backend. The browser retains discussion and image-preview/manual-transcription demos, plus the live evidence map and Perspectives shell; their presence does not imply backend extraction or generated cases.
 
 ## 10. Tests, evidence and team responsibilities
 

@@ -5,6 +5,7 @@ are implemented. Broader milestone acceptance, team review and submission are
 still separate tasks.
 
 - [October 17 frontend release](frontend-integration-2026-10-17.md): canonical review workspace, cleanup, reliability checks and remaining backend gaps.
+- [Grounding time context](grounding-time-context.md): relative dates, expanded wording, exact-period safeguards, model compatibility and real-data checks.
 - [Current technical architecture](../../architecture/current-technical-architecture.md): readable component, storage, model and deployment guide.
 - [Whole pipeline logic and flow](../../architecture/claim-verification-flow.md): decision diagrams and a worked claim-to-verdict example.
 - [Chunked retrieval integration](chunked-retrieval-integration.md): PR #3 resolution, index migration and validation.

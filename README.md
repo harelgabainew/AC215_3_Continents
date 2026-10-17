@@ -10,6 +10,7 @@ amount-of-change claims are also supported for U.S. unemployment (UNRATE),
 nonfarm payroll employment (PAYEMS), and the consumer price index (CPIAUCSL).
 It also supports relative percentage changes, monthly year-over-year comparisons,
 and complete calendar-year averages for those three reviewed monthly series.
+Reviewed 30-year Treasury yield names also resolve to DGS30.
 A trained three-series selector is available alongside the rule baseline.
 The main learned target is now a **four-class verdict model**, evaluated beside
 the authoritative deterministic verifier. [Model, dataset and commands](docs/milestones/ms2/verdict-model.md).
@@ -90,10 +91,12 @@ all 12 monthly observations per calendar year; incomplete years abstain.
 The default grounder uses rules. With `GROUNDING_MODEL_PATH` configured, a small
 trained classifier selects among UNRATE, PAYEMS, CPIAUCSL and rejection; explicit
 catalog IDs still use exact rules. Date/operator parsing and semantic scope
-guards remain explicit. Relative dates, causality, unrestricted paraphrases and
+guards remain explicit. Causality, unrestricted paraphrases and
 historical first-release claims remain unsupported. Indexed metadata describes
 each series; an explicit ID does not assert that every series measures the same
 population, calendar or economic concept.
+
+Relative dates and expanded wording are supported with explicit time context: [grounding time guide](docs/milestones/ms2/grounding-time-context.md). The API captures the submission clock and browser time zone; a historical reference date can be supplied. Date ranges without an agreed comparison, incomplete periods and daily wording for monthly series abstain. Missing dates never select the nearest available observation.
 
 ## Data flow and storage
 
@@ -105,7 +108,7 @@ Claim -> metadata retrieval -> rule or trained series selection + date/operator 
 ```
 
 - `configs/fred_catalog.json`: the 1,000-series metadata export, ranked by popularity.
-- `configs/catalog.yaml`: reviewed aliases, definitions and units for the first three series.
+- `configs/catalog.yaml`: reviewed aliases (including DGS30), with detailed definitions and amount units for the three monthly pilot series.
 - `ml/data/examples/fred_popular_1000.jsonl`: 3,000 generated claims with grounding labels.
 - `the-antagonist_chroma`: metadata, documents and embeddings. No observation histories.
 - `the-antagonist_hf-cache`: embedding model files.
