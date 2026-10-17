@@ -4,7 +4,7 @@
 
 This document explains the system that is implemented. Read the companion [pipeline logic and flow](claim-verification-flow.md) to follow one claim through it. Counts and recorded results below describe this code baseline and its saved evidence; they are not a new live-service check.
 
-**Jump to:** [Architecture diagram](#2-runtime-architecture) · [Stored data](#3-what-data-is-stored-and-where) · [Models](#5-the-three-models-have-different-jobs) · [Docker and startup](#6-containers-connections-and-startup) · [Interfaces](#7-interfaces-and-response-structure) · [Supported scope](#9-implemented-scope-and-current-limits).
+**Jump to:** [Architecture diagram](#2-runtime-architecture) · [Stored data](#3-what-data-is-stored-and-where) · [Models](#5-the-models-have-different-jobs) · [Docker and startup](#6-containers-connections-and-startup) · [Interfaces](#7-interfaces-and-response-structure) · [Supported scope](#9-implemented-scope-and-current-limits).
 
 ## 1. What we have built
 
@@ -42,22 +42,23 @@ flowchart TB
     USER["User's browser<br/>React interface"]
     WEB["Web container<br/>Nginx: static files and API proxy"]
     API["Analysis API container<br/>Grounding, FRED client, verifier<br/>Optional model inference"]
-    RAG["Metadata RAG container<br/>Embedding model and search"]
+    RAG["Metadata RAG container<br/>Embedding model, search<br/>Optional shadow reranker"]
     INDEX[("Persistent Chroma<br/>Metadata chunks and vectors")]
     FRED["External FRED API<br/>Numerical observations"]
-    ART[("Local model artifacts<br/>Optional JSON models")]
+    ART[("Local model artifacts<br/>JSON models and reranker weights")]
 
     USER -->|"HTTP requests"| WEB
     WEB -->|"/api/*"| API
     API <-->|"Series candidates; optional subject embeddings"| RAG
     RAG -->|"Read indexed metadata"| INDEX
+    ART -->|"Read-only shadow checkpoint"| RAG
     API <-->|"Required observation dates only"| FRED
     ART -.->|"Read at API startup"| API
 ```
 
 The browser communicates with the web container on one origin. Nginx forwards `/api/` requests to the analysis API. That API coordinates the work and returns one structured response.
 
-Chroma is an embedded persistent store opened by the RAG process. There is no separate Chroma server container. Grounding, numerical verification and optional model inference run inside the analysis API process; they are not separate HTTP services.
+Chroma is an embedded persistent store opened by the RAG process. There is no separate Chroma server container. Grounding, numerical verification, selector and verdict-model inference run inside the analysis API process. Optional shadow reranking runs inside RAG; none requires another HTTP service.
 
 ### Components and their boundaries
 
@@ -72,6 +73,7 @@ Chroma is an embedded persistent store opened by the RAG process. There is no se
 | Observation client | Request the exact FRED dates/windows and validate the response | [ObservationClient](../../services/api/src/antagonist_api/observations.py) |
 | Deterministic verifier | Validate evidence, calculate exactly, and return a verdict or reasoned abstention | [QuantitativeVerifier](../../services/api/src/antagonist_api/verification/quantitative_verifier.py) |
 | Shadow verdict model | Predict one of four labels from structured claim/evidence features | [VerdictClassifier](../../ml/src/antagonist_ml/verdict.py) |
+| Shadow series reranker | Compare claim/candidate metadata and log an alternative order without changing search output | [Reranker](../../services/rag_api/reranker.py) |
 | Shared contracts | Define the typed data exchanged by the API and frontend | [Python contracts](../../packages/contracts/src/antagonist_contracts/models.py), [generated transport types](../../apps/web/api/generated/analysis_response.ts) and [runtime validation](../../apps/web/api/contracts.ts) |
 
 ### Canonical frontend boundaries
@@ -112,6 +114,7 @@ also remains unconnected. See the [frontend capability table](../../apps/web/REA
 | 3,000 executable claim templates | [ml/data/examples/fred_popular_1000.jsonl](../../ml/data/examples/fred_popular_1000.jsonl) | Yes | Three direction examples per series; no assumed truth verdict |
 | Labeled training data and recorded source values | [ml/data/training](../../ml/data/training/README.md) | Yes | Reproduce the selector and verdict experiments |
 | Trained JSON models and local reports | `artifacts/series-selector-v1/` and `artifacts/verdict-v1/` | No | Load optional inference models |
+| Cross-encoder checkpoint and manifest | `artifacts/series-reranker-v1/` | No | Optional CPU shadow ranking inside RAG |
 | Small saved evaluation/live-response reports | [MS2 evidence directory](../milestones/ms2/evidence/README.md) | Yes | Record what a particular test run observed |
 | Values fetched during an analysis | API request memory, then the response displayed by the browser | No automatic application persistence | Evidence for this request |
 | FRED API key and local settings | Repository-root `.env` | No | Server configuration |
@@ -144,13 +147,14 @@ The response includes a `chunk_id`, such as `UNRATE#0`. A distance measures simi
 
 Ingestion reuses an index whose expected chunk IDs are complete. If a series is missing a chunk, ingestion rebuilds that series. Unexpected IDs cause an error. Catalog, encoder or chunk-policy changes select a new collection, preserving earlier collections. Stop the running RAG service before a separate ingestion process opens the same embedded store; follow the [RAG run instructions](../../services/rag_api/README.md).
 
-## 5. The three models have different jobs
+## 5. The models have different jobs
 
 | Model | Input and output | Where it runs | Status |
 |---|---|---|---|
 | Frozen `google/embeddinggemma-2` encoder | Text to a 768-dimensional vector | RAG service and ingestion | Required for semantic retrieval; downloaded at a pinned revision |
 | Logistic-regression series selector | Subject embedding to UNRATE, PAYEMS, CPIAUCSL or rejection | Analysis API; uses RAG `/embed` | Optional upstream helper |
 | Decision-tree verdict classifier | 14 structured claim/evidence features to a four-class verdict | Analysis API | Optional, evaluation only |
+| Fine-tuned MiniLM cross-encoder | Claim plus candidate metadata to an uncalibrated ranking score | RAG service, CPU | Optional shadow logs; does not alter candidates or verdicts |
 
 The selector does not decide truth. It helps interpret a limited set of natural-language subjects. Explicit series IDs bypass it. Date, operation, unit and population checks remain rule-based. The selector also applies explicit scope guards and abstention thresholds; it cannot turn the catalog into unrestricted natural-language coverage.
 
@@ -167,6 +171,15 @@ Both pilots derive from recorded evidence for the three reviewed series. The ver
 
 The API loads portable JSON artifacts once at startup. Scikit-learn is used for training, not serving. There is no automatic training, retraining or user-feedback loop during analysis.
 
+The cross-encoder comes from the frozen [semantic-grounding experiment](../../experiments/harel/semantic-grounding-2026-10/README.md).
+`antagonist_ml.training.export_reranker` packages its weights, tokenizer and
+configuration with file hashes and catalog/document compatibility. RAG loads it
+once from a read-only mount. It compares at most five candidates, preserving
+reviewed aliases in the proposed order, but returns the original `/search` body.
+Concurrent shadow calls are skipped while one scoring call is running; errors
+are recorded without disabling ordinary retrieval. Scores remain in logs, not
+in `SeriesCandidate.score`, which retains its original distance semantics.
+
 ## 6. Containers, connections and startup
 
 The deployed topology is defined in [compose.yaml](../../compose.yaml).
@@ -182,7 +195,7 @@ The deployed topology is defined in [compose.yaml](../../compose.yaml).
 
 Inside Docker, Nginx reaches `http://api:8000`; the analysis API reaches `http://rag_api:8001`. Host ports are bound to loopback. This is the implemented local deployment, not a public hosted service.
 
-Startup order is **ingestion succeeds → RAG becomes healthy → API becomes healthy → web starts**. The named volumes preserve the index and encoder cache between ordinary stops. API artifacts are mounted read-only; training jobs mount the same host artifact directory with write access.
+Startup order is **ingestion succeeds → RAG becomes healthy → API becomes healthy → web starts**. The named volumes preserve the index and encoder cache between ordinary stops. API and RAG artifacts are mounted read-only; training jobs mount the same host artifact directory with write access.
 
 ### Configuration
 
@@ -192,8 +205,10 @@ Startup order is **ingestion succeeds → RAG becomes healthy → API becomes he
 | `RAG_API_URL` | Analysis API | RAG address, set by Compose |
 | `GROUNDING_MODEL_PATH` | Analysis API | Optional selector artifact; empty means rule grounding |
 | `VERDICT_MODEL_PATH` | Analysis API | Optional verdict artifact; empty means no shadow prediction |
+| `RERANKER_MODE` | RAG | `off` (default) or `shadow`; active selection is not implemented |
+| `RERANKER_MODEL_PATH` | RAG | Exported checkpoint directory; defaults to `/app/artifacts/series-reranker-v1` |
 
-With Docker, model paths refer to `/app/artifacts/.../model.json`. A direct host launch needs host paths. A nonempty model path pointing to a missing or incompatible artifact makes analysis/readiness fail; it does not silently disable the configured model.
+With Docker, analysis-model paths refer to `/app/artifacts/.../model.json`; the reranker uses a checkpoint directory. A direct host launch needs host paths. A nonempty analysis-model path pointing to a missing or incompatible artifact makes analysis/readiness fail. The optional RAG shadow artifact instead reports `available: false` and an error type under `/ready.reranker`, leaving ordinary retrieval usable. Verify that field explicitly when enabling shadow mode.
 
 For exact commands, use the maintained [root quickstart](../../README.md#run) and [model setup](../../README.md#train-and-enable-the-verdict-model).
 
@@ -203,7 +218,7 @@ For exact commands, use the maintained [root quickstart](../../README.md#run) an
 |---|---|
 | Web `/healthz` and `/` | Nginx health check and the static frontend; neither proves API readiness |
 | Analysis `/api/v1/health` | The API process can answer a liveness request; this is its Docker health check |
-| RAG `/ready` | The selected collection contains exactly the expected chunk IDs; also reports versions and counts |
+| RAG `/ready` | The selected collection contains exactly the expected chunk IDs; also reports versions, counts and separate shadow availability |
 | Analysis `/api/v1/ready` | A real example traverses retrieval, grounding, FRED and verification, including configured models |
 
 The full analysis readiness probe makes live FRED requests. A healthy API container alone does not prove that live verification works. RAG readiness checks completeness of IDs, not a fresh numerical comparison of every stored vector.

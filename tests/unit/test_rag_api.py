@@ -1,5 +1,5 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from fastapi.testclient import TestClient
 
@@ -7,12 +7,16 @@ from services.rag_api.api import app
 from services.rag_api.chroma_store import REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
 from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
+from services.rag_api.reranker import ShadowReranker
 
 MODULE = "services.rag_api.api"
 
 
 class MetadataApiTests(unittest.TestCase):
     def setUp(self) -> None:
+        env_patch = patch.dict("os.environ", {"RERANKER_MODE": "off"})
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
         store_patch = patch(f"{MODULE}.FredVectorStore")
         self.store_factory = store_patch.start()
         self.addCleanup(store_patch.stop)
@@ -128,6 +132,26 @@ class MetadataApiTests(unittest.TestCase):
         )
         self.store.semantic_search.assert_called_once_with("UNRATE", top_k=5)
         self.store.search.assert_not_called()
+
+    def test_shadow_success_and_failure_preserve_the_entire_search_response(self):
+        self.store.search.return_value *= 2
+        baseline = self.client.post("/search", json={"query": "jobs"}).json()
+        scorer = Mock(version="test-model")
+        scorer.rank.return_value = {"original_order": ["A", "B"], "proposed_order": ["B", "A"], "scores": []}
+        app.state.reranker = ShadowReranker("shadow", scorer)
+        self.assertEqual(self.client.post("/search", json={"query": "jobs"}).json(), baseline)
+        scorer.rank.side_effect = RuntimeError("inference failed")
+        self.assertEqual(self.client.post("/search", json={"query": "jobs"}).json(), baseline)
+        self.assertEqual(app.state.reranker.status()["counts"], {"compared": 1, "failed": 1})
+
+    def test_optional_shadow_failure_does_not_fail_catalog_readiness(self):
+        self.store.collection.get.return_value = {"ids": list(EXPECTED_IDS)}
+        self.store.collection.count.return_value = len(EXPECTED_IDS)
+        app.state.reranker = ShadowReranker("shadow", error="FileNotFoundError")
+        response = self.client.get("/ready")
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.json()["reranker"]["available"])
+        self.assertTrue(response.json()["ready"])
 
 
 if __name__ == "__main__":

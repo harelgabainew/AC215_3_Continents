@@ -30,10 +30,13 @@ Use **Single claim** for backend analysis. **Discussion · Demo** and
 **Screenshot · Demo** are explicit browser demos; there is no fixture/live
 environment switch and failures do not activate demo data.
 
-Optional model paths are empty by default. Follow the
+Optional analysis-API model paths are empty by default. Follow the
 [root model instructions](../../README.md#train-and-enable-the-verdict-model)
 to train and enable them. A configured missing/incompatible artifact fails
-readiness.
+readiness. The separate RAG reranker defaults to `RERANKER_MODE=off`;
+its optional shadow artifact may be unavailable while ordinary retrieval stays
+ready. Check `/ready.reranker.available` when enabling it. Follow the
+[reranker setup and rollback](../../services/rag_api/README.md#optional-shadow-reranker).
 
 `docker compose down` stops the stack and retains named volumes. Avoid
 `--volumes` on the live stack when preserving the Chroma index/model cache.

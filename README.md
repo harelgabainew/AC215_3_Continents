@@ -158,6 +158,14 @@ The 30-example rule evaluation remains a development regression set. The trained
 pilot has grouped synthetic validation/test splits; independent human evaluation
 and broader language/calculation coverage remain unfinished.
 
+## Optional shadow reranker
+
+The RAG service can load the trained cross-encoder and log an alternative order
+for its five candidates. Search responses, grounding, calculations and verdicts
+remain unchanged. It defaults to off and needs an exported local checkpoint.
+See [export, enable and rollback](services/rag_api/README.md#optional-shadow-reranker)
+and [the integration validation](docs/milestones/ms2/reranker-shadow.md).
+
 ## Train and enable the verdict model
 
 The main model predicts SUPPORTED, REFUTED, NO_CONCLUSION or OUT_OF_SCOPE from

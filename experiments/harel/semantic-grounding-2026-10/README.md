@@ -1,5 +1,11 @@
 # Semantic grounding experiments - October 17, 2026
 
+**Follow-up:** A's frozen checkpoint now has an optional
+[RAG shadow integration](../../../docs/milestones/ms2/reranker-shadow.md).
+It records alternative rankings while preserving application results. The report
+below describes the original experiment before that integration; B/C/D remain
+experimental and automatic reranker-based selection is still deferred.
+
 **The cross-encoder reranker is the best candidate for further investigation. None of these experiments is ready for automatic production selection.** The trained retriever improves the authored challenge but regresses on other sources; extraction and ambiguity models expose substantial interpretation errors. Correct arithmetic does not make a wrong interpretation safe.
 
 The previously approved reference-time/relative-date grounding work was published to `main` as [ca25e86](https://github.com/harelgabainew/the-antagonist/commit/ca25e8695f4c2d25272128a10bc327f0bf3e49ed). This investigation is isolated on `experiments/semantic-grounding-models`. No experimental weights, selection logic or dependencies were installed in the application, and no existing model was removed.

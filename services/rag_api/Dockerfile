@@ -15,4 +15,4 @@ CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0",
 FROM runtime AS tests
 RUN uv sync --project services/rag_api --locked
 COPY tests tests
-CMD ["python", "-m", "pytest", "-q", "tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py", "tests/unit/test_rag_api.py", "tests/unit/test_ingest.py", "tests/integration/test_chunked_store.py"]
+CMD ["python", "-m", "pytest", "-q", "tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py", "tests/unit/test_rag_api.py", "tests/unit/test_reranker.py", "tests/unit/test_ingest.py", "tests/integration/test_chunked_store.py", "tests/integration/test_reranker_runtime.py"]

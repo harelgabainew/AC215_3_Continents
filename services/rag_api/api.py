@@ -8,11 +8,13 @@ from pydantic import BaseModel, Field, StringConstraints
 from services.rag_api.chroma_store import FredVectorStore, REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
 from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
+from services.rag_api.reranker import ShadowReranker
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.store = FredVectorStore()  # loads the model once, at startup
+    app.state.reranker = ShadowReranker.from_env(REVISION)
     yield
 
 
@@ -68,6 +70,7 @@ def ready(request: Request):
         "document_version": DOCUMENT_VERSION,
         "embedding_revision": REVISION,
         "catalog_fingerprint": FINGERPRINT,
+        "reranker": request.app.state.reranker.status(),
     }
 
 
@@ -78,6 +81,9 @@ def search(body: SearchRequest, request: Request) -> list[dict]:
         store.semantic_search(body.query, top_k=body.top_k)
         if body.semantic_only
         else store.search(body.query, top_k=body.top_k)
+    )
+    request.app.state.reranker.observe(
+        body.query, results, semantic_only=body.semantic_only
     )
     return [
         {

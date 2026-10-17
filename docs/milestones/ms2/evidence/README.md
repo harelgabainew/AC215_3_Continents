@@ -12,6 +12,7 @@
 - `verdict-model-evaluation.json`: four-class verdict model's synthetic evaluation, split and source hashes.
 - `verdict-model-live.json`: live checks covering all four shadow-model labels.
 - `verdict-calculations-live.json`: extended calculation/abstention checks with the final verdict model.
+- [reranker-shadow-live.json](reranker-shadow-live.json): trained cross-encoder artifact hashes, CPU ranking evaluation, unchanged live responses and shadow logs; see the [integration report](../reranker-shadow.md).
 
 These are explicitly recorded test/demo artifacts, never live API fallbacks.
 They contain no keys. Current metadata and generated examples contain no

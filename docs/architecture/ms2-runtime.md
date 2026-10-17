@@ -14,3 +14,11 @@ runbooks. The isolated browser/API test stack is described in the
 [frontend guide](../../apps/web/README.md#production-path-smoke-test).
 
 An independent setup rehearsal on another machine remains separate acceptance work.
+
+The RAG container also supports an optional CPU cross-encoder in `off` or `shadow`
+mode. It mounts `artifacts/` read-only, loads once, and records alternative rankings
+without changing `/search` results or analysis behavior. Only one shadow scoring
+call runs at a time; overlapping calls skip it. RAG index readiness remains
+independent of optional shadow availability. Inspect `/ready.reranker` explicitly.
+See [operation and rollback](../../services/rag_api/README.md#optional-shadow-reranker)
+and [integration evidence](../milestones/ms2/reranker-shadow.md).
