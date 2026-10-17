@@ -165,6 +165,9 @@ for its five candidates. Search responses, grounding, calculations and verdicts
 remain unchanged. It defaults to off and needs an exported local checkpoint.
 See [export, enable and rollback](services/rag_api/README.md#optional-shadow-reranker)
 and [the integration validation](docs/milestones/ms2/reranker-shadow.md).
+[D21](docs/decisions/D21-shadow-series-reranker.md) records the shadow-only decision;
+the [A/B/C/D experiments](experiments/harel/semantic-grounding-2026-10/README.md)
+retain methods, datasets, improvements and failures. B/C/D are not runtime models.
 
 ## Train and enable the verdict model
 

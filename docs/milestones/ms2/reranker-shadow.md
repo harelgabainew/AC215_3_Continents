@@ -11,6 +11,11 @@ the existing bounded selector; candidate order alone does not expand coverage.
 The model's weaker performance on official prose remains a reason to evaluate
 further before giving it selection authority.
 
+[D21](../../decisions/D21-shadow-series-reranker.md) records the decision and
+review boundaries. [Martin's handoff](../../team/MARTIN.md#october-17-reranker-handoff-from-harel)
+identifies the retrieval changes to review; [Pam's handoff](../../team/PAM.md#october-17-reranker-runtime-handoff)
+covers runtime setup and remaining acceptance.
+
 ## Implementation and ownership
 
 | Location | Role |

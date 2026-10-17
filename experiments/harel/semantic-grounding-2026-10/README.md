@@ -8,7 +8,7 @@ experimental and automatic reranker-based selection is still deferred.
 
 **The cross-encoder reranker is the best candidate for further investigation. None of these experiments is ready for automatic production selection.** The trained retriever improves the authored challenge but regresses on other sources; extraction and ambiguity models expose substantial interpretation errors. Correct arithmetic does not make a wrong interpretation safe.
 
-The previously approved reference-time/relative-date grounding work was published to `main` as [ca25e86](https://github.com/harelgabainew/the-antagonist/commit/ca25e8695f4c2d25272128a10bc327f0bf3e49ed). This investigation is isolated on `experiments/semantic-grounding-models`. No experimental weights, selection logic or dependencies were installed in the application, and no existing model was removed.
+The previously approved reference-time/relative-date grounding work was published to `main` as [ca25e86](https://github.com/harelgabainew/the-antagonist/commit/ca25e8695f4c2d25272128a10bc327f0bf3e49ed). This investigation was recorded at `19ee48a` on `experiments/semantic-grounding-models`, before the separate shadow integration at `6f27e45`. At that experimental baseline, no experimental weights, selection logic or dependencies were installed in the application, and no existing model was removed. Publishing these experiment files alongside the integration does not deploy B/C/D.
 
 ## What was tested
 

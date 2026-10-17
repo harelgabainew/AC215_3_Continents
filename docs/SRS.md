@@ -1,5 +1,12 @@
 # The Antagonist — Software Requirements Specification
 
+**October 17 reranker implementation note:** [D21](decisions/D21-shadow-series-reranker.md)
+permits optional learned shadow scoring inside RAG. `/search` still returns the
+original candidate records; analysis contracts and verifier authority are
+unchanged. The [validation report](milestones/ms2/reranker-shadow.md) records
+implementation evidence, not completion of FUT-001 or approval for automatic
+series selection. The dated requirements baseline below is retained.
+
 **October 17 frontend update:** `apps/web` is the canonical review workspace,
 with live single-claim analysis, evidence inspection and explicit discussion/image
 demos. The legacy frontend and approved unused components/dependencies were

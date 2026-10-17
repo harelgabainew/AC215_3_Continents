@@ -1,6 +1,6 @@
 # The Antagonist: current technical architecture
 
-**Audience:** Harel and the project team. **Code reviewed:** backend baseline `9567808` and canonical frontend through `e2ba56c`, October 17, 2026.
+**Audience:** Harel and the project team. **Updated through:** reference-time grounding `ca25e86` and shadow reranker integration `6f27e45`, October 17, 2026. Earlier frontend validation is linked in section 10.
 
 This document explains the system that is implemented. Read the companion [pipeline logic and flow](claim-verification-flow.md) to follow one claim through it. Counts and recorded results below describe this code baseline and its saved evidence; they are not a new live-service check.
 
@@ -232,7 +232,7 @@ The full analysis readiness probe makes live FRED requests. A healthy API contai
 | Browser/developer → analysis API | `GET /api/v1/ready`, `GET /api/v1/health` | Readiness and liveness |
 | Analysis API → RAG | `POST /search` | Up to `top_k` distinct series; default 5 |
 | Selector training/inference → RAG | `POST /embed` | Normalized subject/query embeddings and compatibility information |
-| Docker/developer → RAG | `GET /ready` | Index completeness and versions |
+| Docker/developer → RAG | `GET /ready` | Index completeness, versions and separate shadow-reranker availability/counters |
 | Analysis API → FRED | `GET /fred/series/observations` | Values within the two required date windows |
 
 `/search` also accepts `semantic_only: true` for retrieval evaluation. The current application does not have a RAG `/data` route; the analysis API owns live observations.

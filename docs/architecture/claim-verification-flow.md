@@ -1,6 +1,6 @@
 # The Antagonist: whole pipeline logic and flow
 
-**Audience:** Harel and the project team. **Code reviewed:** backend baseline `9567808` and canonical frontend through `e2ba56c`, October 17, 2026.
+**Audience:** Harel and the project team. **Updated through:** reference-time grounding `ca25e86` and shadow reranker integration `6f27e45`, October 17, 2026.
 
 This guide follows the implemented logic from preparing metadata to showing a claim's result. For containers, storage locations, interfaces and component responsibilities, read the [technical architecture](current-technical-architecture.md).
 
@@ -105,6 +105,13 @@ Semantic search returns distinct series, represented by their closest chunks. It
 For the example, the reviewed alias points to `UNRATE`, with chunk `UNRATE#0`. The API checks the returned metadata, catalog fingerprint, embedding revision and document version. An incompatible retrieval response is a 503 failure.
 
 The retrieved information says **“UNRATE is a candidate and this is its definition.”** It does not contain the May/June numerical evidence or a truth label.
+
+When `RERANKER_MODE=shadow`, RAG also scores the claim against up to five original
+candidate documents with the trained cross-encoder. It logs a proposed order,
+preserving exact-ID/reviewed-alias priority, but returns the original candidates
+unchanged. The grounder below does not select a series just because it ranks
+first. This diagnostic branch adds no frontend fields or verdict authority.
+See [implementation, timing and validation](../milestones/ms2/reranker-shadow.md).
 
 ### Step 3 — Ground the whole sentence
 

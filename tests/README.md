@@ -38,6 +38,9 @@ build-only advisory exception and image-update procedure are in the
 [frontend maintenance guide](../apps/web/README.md#dependency-and-image-maintenance).
 Release counts and validation scope are recorded in the
 [October 17 update](../docs/milestones/ms2/frontend-integration-2026-10-17.md).
+The later [shadow reranker validation](../docs/milestones/ms2/reranker-shadow.md)
+records the updated backend/model suite counts, real checkpoint tests and live
+before/after comparison; frontend behavior and test scope were unchanged.
 
 ## Test map
 

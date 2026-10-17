@@ -1,7 +1,8 @@
 # Architecture guides
 
-Start with these two guides, checked against backend baseline `9567808` and
-canonical frontend `e2ba56c` on October 17, 2026:
+Start with these two guides, updated through reference-time grounding `ca25e86`
+and shadow reranker integration `6f27e45` on October 17, 2026. Earlier frontend
+validation is recorded in the release report linked below.
 
 | Guide | What it explains |
 |---|---|
@@ -14,6 +15,11 @@ The [integration summary](../milestones/ms2/integration-update-2026-10-16.md)
 records backend integration; the [October 17 frontend release](../milestones/ms2/frontend-integration-2026-10-17.md)
 records the canonical interface and validation; the [root README](../../README.md)
 contains setup commands.
+
+The [shadow reranker report](../milestones/ms2/reranker-shadow.md) records the
+latest model handoff: scoring runs inside RAG, while the original candidate
+response and analysis behavior remain authoritative. Experimental B/C/D models
+are not installed in the application.
 
 ## Future architecture
 
