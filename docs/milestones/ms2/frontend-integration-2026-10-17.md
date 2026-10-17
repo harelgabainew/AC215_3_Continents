@@ -58,6 +58,14 @@ run for the publication commit. Branch protection returned 403 under the current
 private-repository plan; workflows run, but required-check enforcement is not
 configured.
 
+## Subsequent directory review and cleanup
+
+After the original release, the directory walkthrough removed unused Cyrillic, extended Cyrillic and Vietnamese font assets and their CSS/manifest entries (`e702174`). Latin/extended Latin fonts, Mono symbols and both licenses remain; other characters use fallback fonts. The walkthrough also removed an empty local `hooks/` directory and disposable `.vinext/` and TypeScript caches. Those local-only deletions do not appear in Git and caches may regenerate.
+
+The [frontend README](../../../apps/web/README.md#frontend-root-files) documents each root file, supporting directories and safe cleanup. The [component review](../../engineering/frontend-component-review.md#directory-walkthrough-and-font-cleanup-2026-10-17) records the approved scope. Existing workflows, demos, dependencies and screenshot references remain unchanged. The validation table above records the original release; use the Actions run for the cleanup publication commit for its own CI results.
+
+Cleanup validation on October 17: the pinned Node 22 Docker build passed contract drift, formatting, lint, type checking, all 63 unit/render tests and static export. All 14 pinned Linux Chromium workflows passed against unchanged screenshot references, and the isolated Nginx/API smoke test passed. The dependency audit passed with the existing temporary `braces` exception. These checks used synthetic test sources, not a fresh live-provider verification.
+
 ## Remaining limits
 
 The existing backend does not yet generate supporting/opposing arguments or

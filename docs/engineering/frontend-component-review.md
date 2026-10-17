@@ -4,6 +4,14 @@ Status: user-approved cleanup completed. **53 unused components were removed; `n
 
 The canonical frontend is `apps/web`. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged. Import reachability was checked from application entry points, including both live and demo flows.
 
+## Directory walkthrough and font cleanup (2026-10-17)
+
+The subsequent frontend walkthrough removed six Cyrillic, extended Cyrillic and Vietnamese font files, their `@font-face` rules and their manifest entries (`e702174`). Five files remain: Latin and extended Latin for Geist and Geist Mono, plus Geist Mono symbols. Both licenses remain. Other characters use available fallback fonts; accepted input text is not restricted.
+
+The empty local `hooks/` directory, obsolete `.vinext/` font cache and `tsconfig.tsbuildinfo` cache were also removed. These paths contained no tracked changes to publish. Framework/type caches can reappear when tools run. Existing custom hooks remain in `state/` and `demo/`; reports, tests and versioned screenshot references were retained.
+
+The [frontend guide](../../apps/web/README.md#frontend-root-files) now inventories root configuration files and explains [generated files and safe cleanup](../../apps/web/README.md#generated-files-and-safe-cleanup). No application workflow, backend integration, dependency version or screenshot baseline changed during this walkthrough.
+
 ## Components currently used
 
 Six UI files remain in active use: `button`, `checkbox`, `collapsible`, `progress`, `sheet`, and `tabs`. Shared styling/utilities and the Base UI library support these components. They are retained.
@@ -126,7 +134,7 @@ The active combined claim review, original-comment disclosure, evidence drawer/m
 
 ## Quality checks
 
-Visual comparison exposed an existing build-time font download failure on Windows. The exact validated Geist assets are now served locally from `public/fonts/`, with their licenses and hashes. `app/fonts.css` preserves the original font metrics and subsets, so fresh builds no longer silently change typography when Google Fonts is unavailable.
+Visual comparison exposed an existing build-time font download failure on Windows. The retained validated Geist assets are now served locally from `public/fonts/`, with their licenses and hashes. `app/fonts.css` preserves the original font metrics for the retained subsets, so fresh builds no longer silently change their typography when Google Fonts is unavailable. The subsequent approved subset cleanup is recorded in the directory walkthrough above.
 
 The previous active-import-only lint script has been removed. `npm run lint` now checks the whole remaining frontend with warnings treated as failures, including the reserved navigation menu. The redundant `lint:all` alias was removed; there is no longer a deferred unused-template lint exception. TypeScript, unit/render tests, builds and the desktop/mobile browser checks continue to run in CI.
 
