@@ -38,7 +38,7 @@ The backend's searchable examples catalog is not yet connected to this interface
 
 See the [frontend guide](apps/web/README.md) for development, containers and browser
 tests, and the [component/CSS review](docs/engineering/frontend-component-review.md)
-for retained items awaiting a decision. The previous frontend is preserved in
+for the completed cleanup and retained components. The previous frontend is preserved in
 `apps/web-legacy`.
 
 | Component | Dockerfile | Local endpoint |

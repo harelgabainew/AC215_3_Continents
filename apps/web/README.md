@@ -2,7 +2,7 @@
 
 `apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the existing Antagonist API for single claims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is preserved in `apps/web-legacy`; the original external MVP is unchanged.
 
-The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. All 60 UI components, their existing dependencies and the stylesheet are retained. See the [54-component inventory and CSS review](../../docs/engineering/frontend-component-review.md) before deciding on removals.
+The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
 ## Code boundaries
 
@@ -14,10 +14,12 @@ The integrated interface was committed before restructuring (`26120bc`), with pr
 | `state/` | Live request lifecycle, editing, selection and workspace navigation |
 | `api/` | HTTP access, readiness, cancellation, validation and the v0.5.0 contract mirror |
 | `demo/` | Original fixtures, demo calculations, scripted cases and optional WebMCP tools |
-| `components/ui/` | Shared UI primitives, including retained templates pending review |
+| `components/ui/` | Six active UI primitives and the navigation menu reserved for future use |
 | `tests/` | Unit/render checks and browser workflows with visual references |
 
-Live results never pass through the demo calculations, scripted cases or synthesis. No backend capabilities were added by this restructuring. Vinext remains the build framework; framework migration and dependency pruning are separate decisions.
+Live results never pass through the demo calculations, scripted cases or synthesis. No backend capabilities were added by this restructuring. Vinext remains the build framework; framework migration is outside this cleanup.
+
+The approved dependency cleanup is recorded in the component review. Interface fonts are pinned locally in `public/fonts/`, with licenses and hashes, so builds and browsers do not need Google Fonts access to preserve the validated typography.
 
 ## Current integration: single claim → Claims & evidence
 
@@ -99,9 +101,9 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-`npm run check` runs active-code lint (warnings fail), TypeScript across the whole app, 55 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
+`npm run check` runs full-frontend lint (warnings fail), TypeScript across the whole app, 55 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
 
-The lint gate follows imports from screens, state, API, demo, tests and configuration, including every used UI primitive. `npm run lint:all` separately audits all retained templates; 19 existing findings in unused templates/hooks are deferred until the component review. Importing one of these components automatically brings it into the active lint gate.
+The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. `npm run lint:all` remains an alias for the same complete check.
 
 Playwright runs seven workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, discussion demo, screenshot/manual transcription demo, reset behavior, and unresolved filters. Twelve screenshots per operating system protect the input, claim review, map, drawer, Perspectives and demo review. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
 
