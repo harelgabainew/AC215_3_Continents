@@ -1,0 +1,23 @@
+{
+  "dataset": "official-release-convenience-sample-v1",
+  "acquired_on": "2026-10-17",
+  "total": 24,
+  "source_count": 4,
+  "status_counts": {
+    "answerable": 22,
+    "ambiguous": 1,
+    "out_of_coverage": 1
+  },
+  "sha256": "8decba1aaaf5b8351d76793322b8fe83455d7adc879ae28656fc9884fa626edd",
+  "authorship": "Excerpts written by BLS or BEA, not generated or paraphrased; series and sufficiency annotations made by an agent without independent human review.",
+  "acquisition": "All 24 normalized excerpts were programmatically confirmed as contiguous substrings of retrieved primary-source page text via web.run. Direct BLS urllib downloads returned 403; web retrieval succeeded. BEA direct retrieval also succeeded.",
+  "use": "Held-out qualitative retrieval and capability testing only; never use for training or hyperparameter selection. This tiny nonrandom convenience sample is not a representative natural-user benchmark.",
+  "numerical_limit": "No supported/refuted labels inferred from official authorship. Claims describe historical publication vintages and rounded changes; latest revised FRED observations alone cannot adjudicate all original release claims.",
+  "spec_policy": "spec=null on every row because directional point comparisons would silently omit quantities, compound assertions, revision comparisons or annualization. source_reading preserves richer annotated operations without pretending current evaluator support.",
+  "source_urls": [
+    "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0",
+    "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024",
+    "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+    "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+  ]
+}

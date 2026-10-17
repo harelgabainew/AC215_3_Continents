@@ -1,0 +1,134 @@
+[
+  {
+    "dataset": "challenge.jsonl",
+    "system": "minilm_untuned",
+    "clusters": 67,
+    "top1_difference": -0.125,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.26251644736842106,
+      0.0273972602739726
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "challenge.jsonl",
+    "system": "minilm_finetuned",
+    "clusters": 67,
+    "top1_difference": 0.1527777777777778,
+    "paired_series_cluster_bootstrap_95pct": [
+      0.013884132420091323,
+      0.2876712328767123
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "challenge.jsonl",
+    "system": "finetuned_cross_current_rag_top5",
+    "clusters": 67,
+    "top1_difference": 0.19444444444444445,
+    "paired_series_cluster_bootstrap_95pct": [
+      0.07883935585231736,
+      0.3194444444444444
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "challenge.jsonl",
+    "system": "finetuned_cross_fusion_top20",
+    "clusters": 67,
+    "top1_difference": 0.1388888888888889,
+    "paired_series_cluster_bootstrap_95pct": [
+      0.0,
+      0.28169014084507044
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "golden.jsonl",
+    "system": "minilm_untuned",
+    "clusters": 62,
+    "top1_difference": -0.09923664122137404,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.21706268958543984,
+      0.005989838504808555
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "golden.jsonl",
+    "system": "minilm_finetuned",
+    "clusters": 62,
+    "top1_difference": -0.015267175572519083,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.11539855072463769,
+      0.08130081300813008
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "golden.jsonl",
+    "system": "finetuned_cross_current_rag_top5",
+    "clusters": 62,
+    "top1_difference": 0.061068702290076333,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.029133352370074243,
+      0.1526744062765055
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "golden.jsonl",
+    "system": "finetuned_cross_fusion_top20",
+    "clusters": 62,
+    "top1_difference": 0.09923664122137404,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.04816810344827586,
+      0.2312510629251701
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "official_releases.jsonl",
+    "system": "minilm_untuned",
+    "clusters": 20,
+    "top1_difference": -0.14285714285714285,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.4,
+      0.09101731601731543
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "official_releases.jsonl",
+    "system": "minilm_finetuned",
+    "clusters": 20,
+    "top1_difference": -0.23809523809523808,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.45,
+      0.0
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "official_releases.jsonl",
+    "system": "finetuned_cross_current_rag_top5",
+    "clusters": 20,
+    "top1_difference": -0.047619047619047616,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.23809523809523808,
+      0.15
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  },
+  {
+    "dataset": "official_releases.jsonl",
+    "system": "finetuned_cross_fusion_top20",
+    "clusters": 20,
+    "top1_difference": 0.047619047619047616,
+    "paired_series_cluster_bootstrap_95pct": [
+      -0.14303571428571427,
+      0.25
+    ],
+    "note": "Descriptive convenience-sample uncertainty, clustered by target series; not population generalization or multiple-comparison corrected."
+  }
+]

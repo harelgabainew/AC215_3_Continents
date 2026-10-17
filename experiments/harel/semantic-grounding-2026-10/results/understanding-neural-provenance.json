@@ -1,0 +1,162 @@
+{
+  "protocol": {
+    "recorded_at": "2026-10-17T17:21:39.569721+00:00",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 16,
+    "max_length": 192,
+    "encoder_learning_rate": 2e-05,
+    "head_learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "loss": "mean C categorical CE + balanced D CE + BIO CE (O weight 0.1)",
+    "selection": "maximize validation 0.5 * C core exact match + 0.5 * D fixed-four-class macro-F1; earliest epoch on tie",
+    "threshold": "highest validation answerable recall with at most 5% nonanswerable false acceptance; lowest threshold on tie",
+    "train_rows": 1800,
+    "validation_rows": 494,
+    "data_sha256": "047cda8240d82e834ae6fb8ad12dd52391eec3dfe24ff7d28a4a9f2bfbb3e7b7",
+    "code_sha256": "6456119cbf6d3be07f560aadce156d32b44098b10e6b8d51b66b0dc9dc44bb10",
+    "exploratory_after_classical_tests": true,
+    "external_tests_used_for_hyperparameters": false,
+    "note": "One prespecified small-transformer comparison after classical results were known. Reused external tests are not a new independent confirmation."
+  },
+  "selection": {
+    "recorded_at": "2026-10-17T17:21:39.569721+00:00",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 16,
+    "max_length": 192,
+    "encoder_learning_rate": 2e-05,
+    "head_learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "loss": "mean C categorical CE + balanced D CE + BIO CE (O weight 0.1)",
+    "selection": "maximize validation 0.5 * C core exact match + 0.5 * D fixed-four-class macro-F1; earliest epoch on tie",
+    "threshold": 0.25,
+    "train_rows": 1800,
+    "validation_rows": 494,
+    "data_sha256": "047cda8240d82e834ae6fb8ad12dd52391eec3dfe24ff7d28a4a9f2bfbb3e7b7",
+    "code_sha256": "6456119cbf6d3be07f560aadce156d32b44098b10e6b8d51b66b0dc9dc44bb10",
+    "exploratory_after_classical_tests": true,
+    "external_tests_used_for_hyperparameters": false,
+    "note": "One prespecified small-transformer comparison after classical results were known. Reused external tests are not a new independent confirmation.",
+    "selected_epoch": 3,
+    "threshold_trials": [
+      {
+        "threshold": 0.25,
+        "unsupported_accept_rate": 0.021739130434782608,
+        "answerable_recall": 1.0
+      },
+      {
+        "threshold": 0.4,
+        "unsupported_accept_rate": 0.014492753623188406,
+        "answerable_recall": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 0.9971910112359551
+      },
+      {
+        "threshold": 0.9,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 0.9466292134831461
+      },
+      {
+        "threshold": 0.95,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 0.8651685393258427
+      },
+      {
+        "threshold": 1.01,
+        "unsupported_accept_rate": 0.0,
+        "answerable_recall": 0.0
+      }
+    ],
+    "model_sha256": "af01710f0cba6304205cbf3d9ba50320d896a936a9902dcde8a17ac76790fa89",
+    "encoder_before_sha256": "45a3f1a3de9850015587100bbeb583128c8f61e91987e5fad4252142bbb1fd47",
+    "encoder_after_sha256": "7f89cac4384144aa36ccd754cb465aabf8640edb00500c89bdd27a61d54800b5",
+    "encoder_weights_changed": true,
+    "trainable_parameters": 22812546,
+    "training_seconds": 13.968244900024729,
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "frozen_at": "2026-10-17T17:21:54.677348+00:00"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.6439534457383957,
+      "validation_C_core_exact": 0.12359550561797752,
+      "validation_C_full_exact": 0.028089887640449437,
+      "validation_D_macro_f1": 0.9619160260201065,
+      "selection_score": 0.5427557658190421,
+      "elapsed_seconds": 4.888832500000717
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8032234675061386,
+      "validation_C_core_exact": 0.27247191011235955,
+      "validation_C_full_exact": 0.20786516853932585,
+      "validation_D_macro_f1": 1.0,
+      "selection_score": 0.6362359550561798,
+      "elapsed_seconds": 9.069164600019576
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.44296084252078977,
+      "validation_C_core_exact": 0.3061797752808989,
+      "validation_C_full_exact": 0.2640449438202247,
+      "validation_D_macro_f1": 0.9905240826589141,
+      "selection_score": 0.6483519289699065,
+      "elapsed_seconds": 13.337815200007753
+    }
+  ],
+  "inference_invariance": {
+    "gold_label_removal_invariance_checks": 10,
+    "passed": true,
+    "fields_checked": [
+      "learned_spec",
+      "learned_status",
+      "status_probabilities"
+    ]
+  },
+  "evaluation_artifacts": {
+    "development-test": {
+      "metrics_sha256": "7ba903ffc3e2d080d57c7ce706a419b1fc9147ae052d8f6e76b7791a15d6a8a8",
+      "predictions_sha256": "b88120d2770b64cbea1a5c192dbb4ffae5ca3ea79ddf0e51b52a3c59021b3934"
+    },
+    "challenge": {
+      "metrics_sha256": "44d9ecd321694810f0fc75ec07281c825b7882a2e492d76fe4cf6b02301f68d6",
+      "predictions_sha256": "218faab974425d9e82e2ceb41c197cb69ad55a07a65334e1d7192e7e0eb51fec"
+    },
+    "golden": {
+      "metrics_sha256": "7d4513adeb03381ed908ca60e567d335806e820b74cc4e34ea911d41084c5b6b",
+      "predictions_sha256": "d405b3987716756496c12107d7bd567c99f86806052f5d0c003a47ec59cf3c93"
+    },
+    "official-releases": {
+      "metrics_sha256": "8c76558aae6d5e2d5bbf399cd7820efad4d86e78016bf7c6ec574e7b9e94c7a8",
+      "predictions_sha256": "7ba1b67147f74c6413a5b43d980b54557546252423600a5a7c63bd44c100b168"
+    }
+  },
+  "classical_helper_sha256": "271bc8262d18e1df161e087c1e12d3e2dba48c55e90bc43a32d61bea374dcc1c",
+  "training_code_unchanged": true,
+  "closed_label_series_classification": true,
+  "unseen_series_ids_not_predictable": true
+}
