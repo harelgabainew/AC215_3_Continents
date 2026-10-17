@@ -1,6 +1,6 @@
 # Antagonist frontend
 
-`apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the existing Antagonist API for single claims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is preserved in `apps/web-legacy`; the original external MVP is unchanged.
+`apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the existing Antagonist API for single claims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
@@ -73,7 +73,7 @@ docker compose build web
 docker compose up -d --no-deps web
 ```
 
-The frontend build runs lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The preserved `apps/web-legacy` is excluded from the Docker build context and is a reference/rollback copy, not a second active service.
+The frontend build runs lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The unused legacy frontend was removed after reference and baseline checks; Git commit `a9f62a7` preserves it.
 
 ## Demo walkthrough
 
@@ -103,7 +103,7 @@ npm run test:browser
 
 `npm run check` runs full-frontend lint (warnings fail), TypeScript across the whole app, 55 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
 
-The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. `npm run lint:all` remains an alias for the same complete check.
+The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. The redundant `lint:all` alias was removed; use `npm run lint`.
 
 Playwright runs seven workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, discussion demo, screenshot/manual transcription demo, reset behavior, and unresolved filters. Twelve screenshots per operating system protect the input, claim review, map, drawer, Perspectives and demo review. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
 
@@ -122,7 +122,7 @@ Node 24.3.0 on this Windows host reported a native libuv shutdown assertion afte
 
 ## Next integration boundary
 
-Discussion extraction, opinion classification, competing interpretations, OCR, source fetching and generated perspectives/synthesis need backend development. The frontend controls are retained with their current capability boundaries. `demo/analysis.ts` owns the demo fixtures. The backend's searchable examples catalog is not yet connected to this interface; the original picker remains available as reference in `apps/web-legacy`.
+Discussion extraction, opinion classification, competing interpretations, OCR, source fetching and generated perspectives/synthesis need backend development. The frontend controls are retained with their current capability boundaries. `demo/analysis.ts` owns the demo fixtures. The backend's searchable examples catalog is not yet connected to this interface; the original picker can be recovered from `a9f62a7:apps/web-legacy/src/components/ExamplePicker.tsx`.
 
 ## Counterpoint design
 

@@ -1,6 +1,6 @@
 ﻿@import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+@import './control-variants.css';
 @import './fonts.css';
 @theme inline {
   --color-background: var(--background);

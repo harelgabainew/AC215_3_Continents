@@ -12,7 +12,6 @@
 **/test-results
 **/playwright-report
 **/*.tsbuildinfo
-apps/web-legacy
 **/__pycache__
 **/.pytest_cache
 **/*.pyc

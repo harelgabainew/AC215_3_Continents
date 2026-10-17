@@ -2,7 +2,7 @@
 
 Status: user-approved cleanup completed. **53 unused components were removed; `navigation-menu.tsx` is retained for possible future use.** The baseline before cleanup is commit `e5d11b3`.
 
-The canonical frontend is `apps/web`. The previous frontend is preserved in `apps/web-legacy`; the original external MVP is unchanged. Import reachability was checked from application entry points, including both live and demo flows.
+The canonical frontend is `apps/web`. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged. Import reachability was checked from application entry points, including both live and demo flows.
 
 ## Components currently used
 
@@ -107,7 +107,7 @@ Twelve direct dependencies were removed and the lockfile regenerated:
 
 The unused Cloudflare ambient type registration was removed from `tsconfig.json`. The lockfile contains 127 fewer package entries, with no upgrades to retained package versions.
 
-Shared dependencies remain where needed: `@base-ui/react`, `class-variance-authority`, `clsx`, `lucide-react`, `tailwind-merge`, Tailwind, `tw-animate-css` and `shadcn/tailwind.css` support active components or the reserved navigation menu. Vinext, React and its Vite/RSC peers remain required by the current framework. The type-aware lint and browser-test dependencies also remain.
+Shared dependencies remain where needed: `@base-ui/react`, `class-variance-authority`, `clsx`, `lucide-react`, `tailwind-merge`, Tailwind, `tw-animate-css` and the local `app/control-variants.css` support active components or the reserved navigation menu. Vinext, React and its Vite/RSC peers remain required by the current framework. The type-aware lint and browser-test dependencies also remain.
 
 ## Obsolete layout CSS removed
 
@@ -128,4 +128,4 @@ The active combined claim review, original-comment disclosure, evidence drawer/m
 
 Visual comparison exposed an existing build-time font download failure on Windows. The exact validated Geist assets are now served locally from `public/fonts/`, with their licenses and hashes. `app/fonts.css` preserves the original font metrics and subsets, so fresh builds no longer silently change typography when Google Fonts is unavailable.
 
-The previous active-import-only lint script has been removed. `npm run lint` now checks the whole remaining frontend with warnings treated as failures, including the reserved navigation menu. `npm run lint:all` is a compatibility alias for the same complete check; there is no longer a deferred unused-template lint exception. TypeScript, unit/render tests, builds and the desktop/mobile browser checks continue to run in CI.
+The previous active-import-only lint script has been removed. `npm run lint` now checks the whole remaining frontend with warnings treated as failures, including the reserved navigation menu. The redundant `lint:all` alias was removed; there is no longer a deferred unused-template lint exception. TypeScript, unit/render tests, builds and the desktop/mobile browser checks continue to run in CI.
