@@ -1,16 +1,19 @@
-FROM node:24.3.0-bookworm-slim AS build
+FROM node:22.23.3-bookworm-slim AS build
 WORKDIR /app/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund
 COPY apps/web ./
-COPY packages/contracts/examples /app/packages/contracts/examples
-COPY docs/milestones/ms2/evidence/unrate-live.json /app/docs/milestones/ms2/evidence/unrate-live.json
-COPY docs/milestones/ms2/evidence/fred-1000-live.json /app/docs/milestones/ms2/evidence/fred-1000-live.json
-COPY docs/milestones/ms2/evidence/calculations-model-live.json /app/docs/milestones/ms2/evidence/calculations-model-live.json
-ENV VITE_ENABLE_FIXTURES=false
-RUN npm test && npm run build
+RUN npm run check
 
-FROM nginx:1.28-alpine AS runtime
+# The same browser/OS image is used for visual baselines and CI comparisons.
+FROM mcr.microsoft.com/playwright:v1.64.1-noble AS browser-tests
+WORKDIR /app/apps/web
+COPY --from=build /app/apps/web ./
+ENV CI=true
+CMD ["npm", "run", "test:browser"]
+
+FROM nginxinc/nginx-unprivileged:1.28-alpine AS runtime
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/apps/web/dist /usr/share/nginx/html
-EXPOSE 80
+COPY --from=build /app/apps/web/dist/client /usr/share/nginx/html
+EXPOSE 8080
+HEALTHCHECK --interval=15s --timeout=5s --retries=5 CMD wget -q --spider http://127.0.0.1:8080/healthz || exit 1

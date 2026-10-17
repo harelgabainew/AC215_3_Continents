@@ -31,8 +31,15 @@ docker compose up --build -d
 python scripts/smoke_test.py
 ```
 
-Open **http://127.0.0.1:5175**. Use **Load example**, or open **Explore examples**,
-search by series name/ID, choose increased/decreased/unchanged, then analyze.
+Open **http://127.0.0.1:5175**. The canonical interface is `apps/web`: submit a
+**Single claim** (or use **Load example**) to review the verdict, evidence map,
+calculations and provenance. Discussion and screenshot modes are explicitly demos.
+The backend's searchable examples catalog is not yet connected to this interface.
+
+See the [frontend guide](apps/web/README.md) for development, containers and browser
+tests, and the [component/CSS review](docs/engineering/frontend-component-review.md)
+for retained items awaiting a decision. The previous frontend is preserved in
+`apps/web-legacy`.
 
 | Component | Dockerfile | Local endpoint |
 |---|---|---|

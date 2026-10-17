@@ -57,12 +57,13 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+      target: runtime
     depends_on:
       api:
         condition: service_healthy
-    ports: ["127.0.0.1:5175:80"]
+    ports: ["127.0.0.1:5175:8080"]
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
       interval: 15s
       timeout: 5s
       retries: 5

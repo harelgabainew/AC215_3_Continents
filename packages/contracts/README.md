@@ -2,7 +2,7 @@
 
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
 are in `src/antagonist_contracts/models.py`. The API uses v0.5.0; TypeScript mirrors
-it in `apps/web/src/types/analysis.ts`.
+it in `apps/web/api/contracts.ts`.
 
 `ClaimResult.verdict_model` optionally records the separate four-class prediction
 and artifact version in shadow mode. The existing deterministic `verdict` and

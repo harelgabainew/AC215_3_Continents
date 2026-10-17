@@ -5,6 +5,14 @@
 **/.venv
 **/node_modules
 **/dist
+**/.next
+**/.vinext
+**/.wrangler
+**/coverage
+**/test-results
+**/playwright-report
+**/*.tsbuildinfo
+apps/web-legacy
 **/__pycache__
 **/.pytest_cache
 **/*.pyc

@@ -1,71 +1,127 @@
-# apps/web — The Antagonist frontend (MS2)
+# Antagonist frontend
 
-Expansion: **Explore examples** searches 1,000 FRED series and includes percent-change, year-over-year and annual-average starters. Contract v0.4.0 displays the calculation basis and whether rules or the trained selector answered. Numerical values load only on Analyze.
+`apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the existing Antagonist API for single claims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is preserved in `apps/web-legacy`; the original external MVP is unchanged.
 
-Current live stack: run `docker compose up --build -d` from the root and open http://127.0.0.1:5175. The frontend Dockerfile builds/tests React and serves it through Nginx, which proxies `/api` to the analysis API. UNRATE monthly comparisons are implemented; see the [root quickstart](../../README.md).
+The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. All 60 UI components, their existing dependencies and the stylesheet are retained. See the [54-component inventory and CSS review](../../docs/engineering/frontend-component-review.md) before deciding on removals.
 
-Owner: Harel · Reviewer: Pam · Tracker: MS2-021, MS2-022 · SRS: REQ-UI-001–004, REQ-API-004, REQ-NFR-008
+## Code boundaries
 
-One page: the user writes one economic claim and the API returns a result. The page shows the interpretation, observations, calculation, verdict (or a reasoned non-decision), and provenance. Its look follows the earlier Antagonist MVP (`mvps/antagonist-mvp`), but the old app's scripted behaviour was not carried over. See [`docs/product/ui-decisions.md`](../../docs/product/ui-decisions.md).
+| Directory | Responsibility |
+| --- | --- |
+| `app/` | Framework entry points, layout and existing global styles |
+| `features/` | Input, review, evidence and Perspectives screens; workspace composition |
+| `features/review/model.ts` | Pure mapping of authoritative API results into the review model |
+| `state/` | Live request lifecycle, editing, selection and workspace navigation |
+| `api/` | HTTP access, readiness, cancellation, validation and the v0.5.0 contract mirror |
+| `demo/` | Original fixtures, demo calculations, scripted cases and optional WebMCP tools |
+| `components/ui/` | Shared UI primitives, including retained templates pending review |
+| `tests/` | Unit/render checks and browser workflows with visual references |
 
-Stack: React + TypeScript + Vite ([D11](../../docs/decisions/D11-frontend-framework.md)), plain CSS, self-hosted Geist fonts, Vitest. No UI or icon libraries.
+Live results never pass through the demo calculations, scripted cases or synthesis. No backend capabilities were added by this restructuring. Vinext remains the build framework; framework migration and dependency pruning are separate decisions.
 
-## Run
+## Current integration: single claim → Claims & evidence
 
-Node version: see [`.node-version`](.node-version) (24.3.0, verified locally; Pam to confirm for containers).
+The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.5.0` result and keeps the full response in memory. There is no fixture fallback.
 
-```bash
-cd apps/web
-npm ci                 # install exactly what package-lock.json pins
-npm run dev            # http://localhost:5173, proxies /api → API_PROXY_TARGET (default http://localhost:8000)
+A successful request opens the original **Claims & evidence** layout: question subtitle, Claim review/Evidence map tabs, All/With evidence/Unresolved filters, Edit and Include controls, verdict/explanation, compact evidence row and Original comment disclosure. Clicking the evidence row or map node opens the evidence drawer. Calculation, interpretation, per-observation provenance, processing versions and limitations are expandable. Decimal strings and missing values are preserved; calculations are displayed as supplied by the backend, never recomputed. Two observations use the paired layout; longer sets show every observation in a table.
+
+Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous interpretation shows **Needs clarification**. Explicit out-of-scope or not-verifiable eligibility is displayed if the API supplies it, but is never inferred from the shadow model. Opinion and Context-dependent remain demo-only labels. Experimental model predictions appear only in provenance, labeled evaluation-only, and never replace the verifier result.
+
+**Edit** opens an inline editor. **Save claim** re-runs the existing API and replaces the claim/evidence together only when successful. Pending or failed drafts do not inherit the old verdict. Cancelling preserves the previous verified wording. The original input is retained separately for traceability. **Edit input** returns to the input screen with optional central question and source URL; these are local review context, not additional verification inputs. Source URLs are references and are not fetched. Changing input modes or reloading discards the live result; cancelling stops the browser from waiting but does not guarantee that the backend stops its work.
+
+**Include** controls the shared evidence selection without changing the verdict. Evidence-map nodes trace the single submitted claim and actual observations; they do not imply that discussion extraction occurred.
+
+**Compare the cases** and **Perspectives** remain accessible for live results. The original two-column case layout, shared-source inspector, Swap sides, limitations, Arbiter synthesis section, claim breakdown and navigation remain present. Each missing generator is identified in place. Included observations are available equally to both sides, but no supporting/opposing arguments or synthesis are fabricated. Original scripted Perspectives remain available in demo mode. WebMCP tools still operate on the demo only.
+
+## Feature support and remaining backend gaps
+
+| Feature | Current behavior | Backend gap |
+| --- | --- | --- |
+| Review, filters, evidence drawer | Live verdict/explanation/observations, full provenance and calculations | No new endpoint needed |
+| Evidence map | Built in the browser from the real response and user context | No new endpoint needed |
+| Edit and recheck | Save calls the existing single-claim endpoint | No separate edit endpoint needed |
+| Include, shared-source selection, Swap sides | Local workspace controls; preserve the authoritative verdict | Agents still need to consume this selection |
+| Original comment, question and source URL | Preserved locally; original text survives inline edits | URL fetching and source-content verification are absent |
+| Supporting/opposing cases | Full UI retained with actual shared evidence and explicit unavailable state | Support and Refute agents are TODOs in `services/agents/` |
+| Arbiter synthesis | Section and claim breakdown retained; generated synthesis unavailable | Arbiter is a TODO in `services/agents/arbiter.py` |
+| Opinion | Existing demo behavior retained | No live opinion classifier |
+| Context-dependent | Existing demo behavior retained; ambiguous live input shows Needs clarification | No comparison of competing interpretations/definitions |
+| Discussion extraction/grouping | Existing discussion demo retained | API accepts only a single claim; extraction and source-span/dedup handling are not implemented |
+| Screenshots | Image preview and manual transcription demo retained | OCR/image analysis and live discussion processing are not implemented |
+
+Try: **The U.S. unemployment rate increased from May 2024 to June 2024.** A valid analysis can also report ambiguity or insufficient evidence; receiving an analysis does not mean that the claim was supported.
+
+## Run locally
+
+Use Node.js 22 and npm, from `apps/web`. The container pins Node 22.23.3. The existing backend must be running at `http://127.0.0.1:8002`.
+
+```sh
+npm ci
+npm run dev
 ```
 
-Fixture mode, for UI work without the API:
+Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `npm start`. Both local servers forward `/api` to the backend. Set the server-side `API_PROXY_TARGET` environment variable before starting if the API uses another address. No FRED credentials belong in this frontend.
 
-```bash
-VITE_ENABLE_FIXTURES=true npm run dev
+`npm start` uses Vite's local preview server. Production uses the exported `dist/client` files served by unprivileged Nginx on port 8080, with same-origin `/api` forwarding to `api:8000`. Docker Compose exposes it at http://127.0.0.1:5175. Browser assets contain no API credentials.
+
+From the repository root, with the existing API stack running:
+
+```sh
+docker compose build web
+docker compose up -d --no-deps web
 ```
 
-Fixture mode shows an unmissable **FIXTURE MODE** banner and a scenario picker (supported / refuted / insufficient / not checkable / 422 / 503). Its payloads come from [`packages/contracts/examples`](../../packages/contracts/examples) and are synthetic. With fixtures off, the page talks only to the real API, and an API failure is shown as a failure, never replaced by fixture data. The default build contains no fixture data; fixtures are dynamically imported only when the flag is `true`.
+The frontend build runs lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The preserved `apps/web-legacy` is excluded from the Docker build context and is a reference/rollback copy, not a second active service.
 
-Other commands:
+## Demo walkthrough
 
-```bash
-npm run typecheck      # tsc --noEmit
-npm test               # vitest run
-npm run build          # typecheck + production build → dist/
-npm run preview        # serve dist/ locally (also proxies /api)
+1. Select **Discussion · Demo**, keep the preloaded discussion and click **Analyze discussion**.
+2. In **Claims & evidence**, read each claim's verdict, explanation and evidence values together. Open an evidence row for calculations and provenance, or expand the original comments. Edit wording or exclude a claim from perspectives here. Filters and the **Evidence map** offer alternate ways to inspect the same analysis.
+3. Open **Compare the cases**. Both scripted cases receive the same included evidence IDs. Click a citation to inspect the corresponding evidence, or a claim in the synthesis to return directly to its explanation. Swap positions to demonstrate that display order does not change synthesis.
+4. Start a new discussion.
+
+**Screenshot · Demo** supports a local image preview and manual transcription (PNG/JPEG/WebP, 5 MB maximum); automated OCR is not connected.
+
+## Demo capabilities and limitations
+
+- Real: editable inputs, sentence/clause heuristics, exact normalized deduplication, original-text tracing, claim inclusion controls, deterministic arithmetic, graph construction, all four factual verdict states plus opinion, dynamic shared evidence pool, inspection/navigation, responsive UI.
+- Simulated: three bundled evidence fixtures, five staged progress messages, example-question support/refute arguments and synthesis. FRED-style unemployment numbers mirror the worked training example; Census-style income numbers are invented for demonstrating nominal/real differences. No claim is represented as verified public data.
+- Unknown claims abstain. Changing a recognized claim invalidates its previous evidence unless the edited wording matches another fixture. No percentage is presented as calibrated confidence.
+- Custom central questions intentionally receive no fabricated opposing cases or generated synthesis.
+- Discussion and screenshot demos do not call live data connectors, trained models, LLM agents or automated OCR. Their calculations and cases still use the bundled fixtures.
+- Demo text and images stay in the browser and are not retained across reloads. Only the **Single claim** tab sends text to the backend.
+
+## Validation
+
+```sh
+npm run check
+npx playwright install chromium
+npm run test:browser
 ```
 
-## Container handoff (for Pam)
+`npm run check` runs active-code lint (warnings fail), TypeScript across the whole app, 55 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
 
-| Item | Value |
-|---|---|
-| Install | `npm ci` (lockfile committed; don't regenerate during builds) |
-| Build | `npm run build` → static files in `apps/web/dist/` |
-| Runtime | Static files only. No Node server needed in production. |
-| API path | The page calls same-origin **`/api/v1/...`** (`/ready`, `/analyze`). Whatever serves `dist/` must proxy `/api` to the API service. |
-| Build-time env | `VITE_ENABLE_FIXTURES`: leave unset/`false` for any real or submitted build. |
-| Dev-only env | `API_PROXY_TARGET`: dev/preview proxy target, never sent to the browser. See `.env.example`. |
-| Secrets | None. The frontend never holds FRED keys or other credentials (REQ-NFR-002). |
+The lint gate follows imports from screens, state, API, demo, tests and configuration, including every used UI primitive. `npm run lint:all` separately audits all retained templates; 19 existing findings in unused templates/hooks are deferred until the component review. Importing one of these components automatically brings it into the active lint gate.
 
-## What the API must return
+Playwright runs seven workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, discussion demo, screenshot/manual transcription demo, reset behavior, and unresolved filters. Twelve screenshots per operating system protect the input, claim review, map, drawer, Perspectives and demo review. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
 
-The page renders contract v0.2.0 from [`src/types/analysis.ts`](src/types/analysis.ts), matching the Python models and generated JSON schemas. Live observations carry acquisition time and FRED realtime dates; legacy synthetic snapshot fields are optional. Readiness returns `200 {ready: true, mode: "live"}` after a real probe; failures return 503 with a reason or structured error. Wider team contract review remains pending.
+CI compares Linux screenshots in the pinned Playwright 1.64.1 Noble image, matching the package version. Windows references preserve the original pre-refactor appearance. Run the same container checks locally from the repository root:
 
-## Layout
-
-```text
-src/
-├── main.tsx, App.tsx          app shell, fixture switch, readiness
-├── pages/AnalyzePage.tsx      the single MS2 page
-├── components/                ClaimInput, AnalysisStatus, ClaimResultCard, EvidenceTable,
-│                              VerdictBadge, SourceBadge, TopBar, FixtureBanner
-├── api/client.ts              HTTP client + failure mapping
-├── fixtures/scenarios.ts      fixture scenarios (dev only, flag-gated)
-├── types/analysis.ts          contract mirror (draft)
-├── utils/formatting.ts        display-only formatting
-└── styles/global.css          visual system (ported from the MVP)
+```sh
+docker build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .
+docker run --rm --init --ipc=host antagonist-browser-tests
 ```
 
-Future milestone pages (`pages/DiscussionPage.tsx`, `EvidenceGraphPage.tsx`, `PerspectivesPage.tsx`) remain comment-only placeholders and aren't shown in the UI.
+`make test-web-browser` runs those two commands. CI uploads the HTML report and failure traces. Screenshot updates are an explicit review step (`npm run test:visual:update`), never part of CI; update Linux references inside the same pinned image and inspect the resulting changes before committing. `PLAYWRIGHT_BASE_URL` can point the suite at an already-running frontend instead of its temporary preview server.
+
+The optional WebMCP tools (`analyze_demo_discussion`, `read_demo_analysis`) use the same React state and validate their inputs. They feature-detect browser support. The browser workflow is tested; the experimental WebMCP interface itself has not been exercised in a browser exposing that API.
+
+Node 24.3.0 on this Windows host reported a native libuv shutdown assertion after Vinext finished exporting. Build with Node 22 LTS when using this environment.
+
+## Next integration boundary
+
+Discussion extraction, opinion classification, competing interpretations, OCR, source fetching and generated perspectives/synthesis need backend development. The frontend controls are retained with their current capability boundaries. `demo/analysis.ts` owns the demo fixtures. The backend's searchable examples catalog is not yet connected to this interface; the original picker remains available as reference in `apps/web-legacy`.
+
+## Counterpoint design
+
+Antagonist uses a neutral, typography-led interface. The Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.

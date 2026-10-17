@@ -14,8 +14,32 @@ jobs:
           docker build --target tests -f services/rag_api/Dockerfile -t antagonist-rag-tests .
           docker run --rm antagonist-rag-tests
       - name: Frontend tests, typecheck and production build
-        run: docker build -f apps/web/Dockerfile -t antagonist-web .
+        run: docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
       - name: Offline model training and exported inference
         run: |
           docker build --target tests -f ml/Dockerfile -t antagonist-ml-tests .
           docker run --rm antagonist-ml-tests
+
+  frontend-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build frontend and pinned browser environment
+        run: docker build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .
+      - name: Workflow and visual regression checks
+        run: docker run --name antagonist-browser-results --init --ipc=host antagonist-browser-tests
+      - name: Collect browser reports
+        if: always()
+        run: |
+          mkdir -p artifacts/frontend-browser
+          docker cp antagonist-browser-results:/app/apps/web/playwright-report artifacts/frontend-browser/ || true
+          docker cp antagonist-browser-results:/app/apps/web/test-results artifacts/frontend-browser/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-browser-report
+          path: artifacts/frontend-browser
+          retention-days: 14
+      - name: Remove test container
+        if: always()
+        run: docker rm -f antagonist-browser-results || true
