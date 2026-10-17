@@ -14,8 +14,14 @@ A trained three-series selector is available alongside the rule baseline.
 The main learned target is now a **four-class verdict model**, evaluated beside
 the authoritative deterministic verifier. [Model, dataset and commands](docs/milestones/ms2/verdict-model.md).
 
-See the [October 16 integration summary](docs/milestones/ms2/integration-update-2026-10-16.md)
-for what changed, validation, and remaining work.
+See the [October 17 frontend release](docs/milestones/ms2/frontend-integration-2026-10-17.md)
+for the canonical review workspace, cleanup and validation. The
+[October 16 integration summary](docs/milestones/ms2/integration-update-2026-10-16.md)
+records the preceding backend/model integration.
+
+To understand how the implemented system fits together, read the
+[technical architecture](docs/architecture/current-technical-architecture.md)
+and [pipeline logic and flow](docs/architecture/claim-verification-flow.md).
 
 ## Run
 

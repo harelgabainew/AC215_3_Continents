@@ -1,8 +1,10 @@
 # Shared contracts
 
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
-are in `src/antagonist_contracts/models.py`. The API uses v0.5.0; TypeScript mirrors
-it in `apps/web/api/contracts.ts`.
+are in `src/antagonist_contracts/models.py`. The API uses v0.5.0. Frontend transport
+types in `apps/web/api/generated/` are generated from the exported JSON schemas;
+`apps/web/api/contracts.ts` narrows those types and validates incoming fields and
+evidence references at runtime.
 
 `ClaimResult.verdict_model` optionally records the separate four-class prediction
 and artifact version in shadow mode. The existing deterministic `verdict` and
@@ -23,6 +25,20 @@ Regenerate schemas after changing models:
 ```powershell
 uv run --project services/api --locked python scripts/export_contract_schema.py
 ```
+
+Then regenerate and check the frontend consumer:
+
+```powershell
+Push-Location apps/web
+npm run contracts:generate
+npm run check
+Pop-Location
+```
+
+Commit the models, schema exports and generated TypeScript together. The generator
+records a schema hash so constraints that TypeScript cannot express still trigger
+drift failures. Do not edit generated files manually. Run the backend contract
+tests as well: `uv run --project services/api --locked python -m pytest -q tests/contracts`.
 
 Contract tests check schema/model agreement and all legacy fixture examples.
 The recorded real response is `docs/milestones/ms2/evidence/unrate-live.json`.

@@ -11,8 +11,35 @@ docker compose --profile test run --build --rm ml-tests
 docker compose build web
 ```
 
-The web image runs Vitest and TypeScript/build checks before producing its Nginx runtime.
-Alternatively run `npm test` and `npm run build` inside `apps/web`.
+The web image runs contract drift, formatting, lint, TypeScript, Node's built-in
+unit/render tests and the static production build before producing its Nginx
+runtime. Use Node 22 with `npm ci` and `npm run check` inside `apps/web`.
+
+## Frontend workflow and production-path checks
+
+```powershell
+docker build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .
+docker run --rm --init --ipc=host antagonist-browser-tests
+docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml up --build --abort-on-container-exit --exit-code-from browser
+docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml down --volumes
+```
+
+The first suite runs seven workflows on desktop and mobile Chromium (14 checks)
+with Linux visual references and intercepted API responses. The second runs one
+real browser → Nginx → FastAPI → parser/verifier smoke test with synthetic external
+sources. Its separate Compose project has no host ports, live volumes or credentials.
+Neither suite proves live FRED availability. Inspect intentional screenshot changes
+in the pinned browser image before updating references.
+
+The [CI workflow](../.github/workflows/test.yml) runs `offline`, `frontend-browser`,
+`frontend-integration` and `frontend-security`. The last job audits npm dependencies
+and scans the shipped image for high/critical vulnerabilities. The temporary
+build-only advisory exception and image-update procedure are in the
+[frontend maintenance guide](../apps/web/README.md#dependency-and-image-maintenance).
+Release counts and validation scope are recorded in the
+[October 17 update](../docs/milestones/ms2/frontend-integration-2026-10-17.md).
+
+## Test map
 
 | Location | What actually runs |
 |---|---|
@@ -32,7 +59,9 @@ Alternatively run `npm test` and `npm run build` inside `apps/web`.
 | `integration/test_catalog_retrieval.py` | Opt-in live checks of all 1,000 exact IDs and distinct semantic results with chunk provenance |
 | `integration/test_analysis_pipeline.py` | API + real parser/verifier, with only external dependencies mocked |
 | `e2e/test_claim_to_verdict.py` | Opt-in HTTP through the web proxy, real embeddings/Chroma and FRED |
-| `apps/web/src/**/*.test.*` | API failure mapping, verdicts, synthetic states and recorded real response rendering |
+| `apps/web/tests/*.test.mjs` | 63 Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
+| `apps/web/tests/e2e/` | Desktop/mobile Chromium workflows and Windows/Linux visual references; intercepted API responses |
+| `apps/web/tests/integration/`, `tests/frontend_integration/` | Isolated production frontend/proxy/API smoke test with synthetic external dependencies |
 
 Live checks require the running stack and a valid server-side FRED key:
 

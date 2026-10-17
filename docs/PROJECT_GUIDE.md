@@ -1,5 +1,14 @@
 # The Antagonist — Project and Implementation Guide
 
+**October 17 frontend update:** `apps/web` is the canonical review workspace,
+with live single-claim analysis, evidence inspection and explicit discussion/image
+demos. The legacy frontend and approved unused components/dependencies were
+removed after baseline checks; demos and the reserved navigation menu remain.
+[D20](decisions/D20-canonical-frontend.md) and the
+[release record](milestones/ms2/frontend-integration-2026-10-17.md) supersede earlier
+frontend plans below. Generated perspectives, extraction and OCR remain backend
+gaps. Broader team acceptance and milestone submission are still separate tasks.
+
 **October 16 integration update:** [D19](decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
 
 **Version 1.0 · October 4, 2026 · Team: Harel, Pam, Martin**

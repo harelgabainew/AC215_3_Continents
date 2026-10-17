@@ -1,5 +1,16 @@
 # Contracts and interfaces
 
-> **TODO — Milestone 2** · Coordinator: Harel · MS2-004 · SRS §6
+The current analysis contract is **v0.5.0**. See
+[Interfaces and response structure](current-technical-architecture.md#7-interfaces-and-response-structure)
+for endpoints and fields, and
+[Verdicts, abstentions and failures](claim-verification-flow.md#6-verdicts-abstentions-and-failures)
+for their user-facing meanings.
 
-Document the adopted v0.1.0 objects, the four logical interfaces, modes, error semantics, reason codes, and the schema-change procedure. Keep this in sync with `packages/contracts`.
+The deterministic `verdict` and optional four-class `verdict_model` remain
+separate. Decimal values are transmitted as strings. Operational failures are
+HTTP errors, not claim verdicts.
+
+Canonical definitions: [Python models](../../packages/contracts/src/antagonist_contracts/models.py),
+[generated transport types](../../apps/web/api/generated/analysis_response.ts) and [runtime validation](../../apps/web/api/contracts.ts), and
+[contract package instructions](../../packages/contracts/README.md).
+Coordinator: Harel.

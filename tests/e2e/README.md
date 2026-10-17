@@ -1,7 +1,21 @@
-# tests/e2e
+# Live HTTP end-to-end checks
 
-> **TODO — Milestone 2** · AT-06, AT-07, AT-08, AT-12
+`test_claim_to_verdict.py` exercises the running web proxy and real analysis API,
+RAG and FRED. It is opt-in and needs the complete stack and a server-side FRED key:
 
-One supported, one refuted, and one justified-abstention real-data case through the new UI/API, with a visible mode indicator.
+```powershell
+$env:ANTAGONIST_LIVE_TESTS = '1'
+uv run --project services/api --locked python -m pytest -q tests/e2e
+Remove-Item Env:ANTAGONIST_LIVE_TESTS
+```
 
-**Future milestone:** AT-F01 (shared-evidence agents cite valid IDs; calculations survive narrative errors).
+These are HTTP tests, not browser tests. Values may change with FRED revisions.
+The [test guide](../README.md) also documents:
+
+- `apps/web/tests/e2e/`: desktop/mobile Chromium workflows and visual regression,
+  with intercepted API responses.
+- `apps/web/tests/integration/` plus `tests/frontend_integration/`: one isolated
+  browser-to-Nginx-to-FastAPI check using synthetic external sources.
+
+Offline browser checks cannot establish live provider availability. Generated
+agent arguments and synthesis remain future capabilities, outside this coverage.

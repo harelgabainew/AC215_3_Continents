@@ -1,5 +1,9 @@
-# infra/runbooks
+# Operating runbooks
 
-> **TODO — Milestone 2** · Owner: Pam
+- [Startup](startup.md): complete local stack, ports, health and readiness.
+- [Troubleshooting](troubleshooting.md): common failures and recovery.
+- [Credentials](credentials.md): server-side key setup and handling.
+- [Index/model recovery](restore.md): rebuilding generated state and locating model instructions.
 
-Step-by-step operating instructions that someone other than the author can follow: `startup.md`, `restore.md`, `credentials.md`, `troubleshooting.md`.
+Runtime workstream: Pam, with Martin for retrieval and Harel for models.
+Independent recovery/setup rehearsal remains acceptance work.

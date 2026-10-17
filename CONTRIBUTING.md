@@ -1,13 +1,36 @@
 # Contributing to The Antagonist
 
-> **TODO — Milestone 2** · Owner: Harel (repo setup) · Reviewer: Pam · Tracker: MS2-001, MS2-002
+Work in the `the-antagonist` repository. Use a focused branch and review the diff
+before publication to `main`. Keep changes within the agreed scope and distinguish
+implemented behavior from demos, historical results and planned capabilities.
 
-Collaboration rules for the long-lived `the-antagonist` repository. Adopt/update from the starter's CONTRIBUTING file if it is recovered.
+## Validation before publication
 
-**To complete for MS2:**
-- Short-lived task branches (`feat/…`, `model/…`, `ui/…`, `infra/…`) with reviewed PRs into `main` (Guide §9.4).
-- Contract-change rule: the affected producer and consumer review the same PR (Guide §9.3, SRS §6.1).
-- Definition of done and status vocabulary (Tracker §2).
-- Experiment-folder rules: no production imports from `experiments/` (REQ-ID-004).
-- `milestone2` submission-branch procedure and the no-self-referential-hash rule (Guide §12.4).
-- Secrets policy: no keys in git, images, logs, or frontend variables (REQ-NFR-002).
+Run the relevant checks in the [test guide](tests/README.md). The four CI jobs are
+`offline`, `frontend-browser`, `frontend-integration` and `frontend-security`.
+For frontend changes, run `npm run check` and `npm run audit:check` in `apps/web`,
+then the pinned browser checks and isolated production-path smoke test. Review
+intentional screenshot changes; CI must not regenerate its own baselines.
+
+GitHub Actions runs on pushes and pull requests. On October 17, 2026, the private
+repository's plan returned HTTP 403 for branch protection. Required-check merge
+enforcement is therefore not configured; verify checks manually before publishing.
+Do not describe repository settings as enforced until they are enabled.
+
+## Contracts, dependencies and documentation
+
+- Update contract producers and consumers together, including schema exports,
+  generated frontend types and their checks. See [contracts](packages/contracts/README.md).
+- Use committed uv/npm lockfiles. Review dependency and digest changes along with
+  their consumers; keep the reserved navigation menu and optional demo WebMCP tools
+  unless their removal is explicitly agreed.
+- Update current setup, architecture and capability documentation with behavior
+  changes. Preserve dated results as history and link their replacement.
+- Keep secrets out of Git, images, frontend variables and logs. Do not import
+  production code from `experiments/`.
+- Record actual test evidence and limitations. Synthetic tests do not prove live
+  provider health, independent model accuracy or teammate approval.
+
+Publishing to `main` is separate from milestone submission. Follow
+[the project guide's submission procedure](docs/PROJECT_GUIDE.md) for the frozen
+`milestone2` branch and record its submitted hash outside that frozen tree.

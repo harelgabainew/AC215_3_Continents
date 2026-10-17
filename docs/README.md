@@ -1,13 +1,23 @@
-# docs — documentation index
+# Documentation index
 
-> **TODO — Milestone 2** · Coordinator: Harel · Tracker: MS2-002 · Guide §8.4
+Start with the [root README](../README.md) for setup and supported claims, the
+[October 17 frontend release](milestones/ms2/frontend-integration-2026-10-17.md) for
+the canonical interface and checks, and the
+[October 16 backend/model integration](milestones/ms2/integration-update-2026-10-16.md)
+for the preceding implementation record.
 
-Start with the [current integration summary](milestones/ms2/integration-update-2026-10-16.md)
-and [root README](../README.md) for implemented behavior, setup and validation.
-The [SRS](SRS.md), [project guide](PROJECT_GUIDE.md) and
-[tracker](PROJECT_TRACKER.md) originated from the planning baseline and now link
-to implementation decisions and evidence. Team review/adoption and the broader
-milestone acceptance tasks remain open; historical planned rows are not the
-current implementation status.
+| Guide | Purpose |
+|---|---|
+| [Technical architecture](architecture/current-technical-architecture.md) | Components, storage, frontend boundaries, models, containers and interfaces |
+| [Pipeline logic and flow](architecture/claim-verification-flow.md) | Request decisions, calculations, verdict meanings and worked examples |
+| [Frontend guide](../apps/web/README.md) | Live/demo capabilities, code layout, local development and browser checks |
+| [Engineering](engineering/README.md) | Environment, cleanup decisions and maintenance |
+| [Test guide](../tests/README.md) | Offline, browser, isolated integration and opt-in live checks |
+| [Startup](../infra/runbooks/startup.md) and [troubleshooting](../infra/runbooks/troubleshooting.md) | Local Docker operation |
+| [Decisions](decisions/README.md) | Implementation choices and superseded records |
 
-Subfolders: `product/`, `architecture/`, `engineering/`, `team/`, `research/`, `decisions/`, `meetings/`, `references/`, `archive/`, `milestones/ms1–ms5/`.
+The [SRS](SRS.md), [project guide](PROJECT_GUIDE.md) and [tracker](PROJECT_TRACKER.md)
+retain their dated planning baseline and link to subsequent implementation
+evidence. Planned rows are not current runtime status. Publishing development
+work does not establish team acceptance, independent evaluation or milestone
+submission.

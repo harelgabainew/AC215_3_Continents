@@ -149,7 +149,7 @@ There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8c
 
 CI also scans the shipped Nginx image with digest-pinned Trivy and fails on high/critical findings, including those without fixes. Node, Playwright and Nginx base images are pinned by digest. Review updates monthly and when advisories appear: resolve the desired tag with `docker buildx imagetools inspect`, update its digest, rebuild, run both browser suites, and rerun the container scan before committing. Keep the Playwright image version aligned with its npm package; review screenshot changes explicitly.
 
-The checks are named `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. Changes are maintained on `refactor/canonical-frontend`.
+The checks are named `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The work was developed on `refactor/canonical-frontend`; the [October 17 release record](../../docs/milestones/ms2/frontend-integration-2026-10-17.md) describes the publication scope and validation.
 
 ## Next integration boundary
 

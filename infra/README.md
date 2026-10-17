@@ -1,21 +1,16 @@
-# infra — runtime, containers, runbooks
+# Runtime, containers and runbooks
 
-> **TODO — Milestone 2** · Owner: Pam · Tracker: MS2-005 – MS2-008, MS2-025, MS2-029 · SRS: REQ-OPS-001–005, REQ-NFR-001/002
+Component Dockerfiles live beside `apps/web`, `services/api`, `services/rag_api`
+and `ml`; root `compose.yaml` and `Makefile` provide the local runtime/test entry
+points. The frontend is a static export served by unprivileged Nginx, alongside
+the analysis API and persistent metadata RAG service.
 
-Pam's deployment material. Component Dockerfiles live next to each component (`apps/web`, `services/api`, `services/rag_api`, `ml`); `compose.yaml` and `Makefile` are at the repo root; runbooks are in `runbooks/`.
+- [Startup](runbooks/startup.md): prerequisites, ports and readiness.
+- [Troubleshooting](runbooks/troubleshooting.md): observable failures and recovery.
+- [Environment setup](../docs/engineering/environment-setup.md): tested runtimes and lock workflows.
+- [Runtime architecture](../docs/architecture/ms2-runtime.md): service relationships, volumes and jobs.
+- [Tests](../tests/README.md): isolated checks and opt-in live validation.
 
-Pam's MS2 responsibilities (Guide §9.1, REQ-OPS-001–004):
-- Python virtual environments
-- dependency reproducibility (real uv/npm lockfiles, generated not invented)
-- Docker images
-- Docker Compose
-- service networking
-- volumes
-- Chroma persistence
-- environment variables
-- one-command startup
-- troubleshooting/runbooks
-
-Do not build or run containers until the components have real commands.
-
-**Future milestone:** cloud deployment, IaC, Kubernetes, monitoring, artifact promotion/rollback (FUT-006, REQ-OPS-009, REQ-NFR-011). Add these subdirectories only when the work exists.
+Pam's runtime workstream and independent setup acceptance remain separate from
+these implemented workflows. Cloud hosting, Kubernetes, monitoring and automated
+artifact promotion remain future work.

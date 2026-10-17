@@ -227,13 +227,13 @@ These exist only to keep the long-term architecture visible:
 services/agents/
 services/api/.../discussion/
 services/api/.../multimodal/
-future frontend pages
+future backend capabilities for discussion and perspectives
 docs/milestones/ms3/
 docs/milestones/ms4/
 docs/milestones/ms5/
 ```
 
-The future frontend pages are `DiscussionPage.tsx`, `EvidenceGraphPage.tsx`, and `PerspectivesPage.tsx`. Census, USAspending, BLS, and BEA are also future placeholders.
+The canonical frontend now contains the review workspace, evidence map and Perspectives navigation in `apps/web/features/`. Discussion and screenshot modes remain browser demos; live extraction, generated arguments and synthesis need backend implementation. See [D20](../decisions/D20-canonical-frontend.md). Census, USAspending, BLS, and BEA connectors remain future placeholders.
 
 **FRED is the only production evidence source for MS2.**
 

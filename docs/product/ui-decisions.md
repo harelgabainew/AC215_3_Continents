@@ -1,20 +1,27 @@
-# UI decisions — MS2 frontend
+# Current UI decisions
 
-Owner: Harel · REQ-UI-001–004, REQ-NFR-008 · Recorded 2026-10-04
+Owner: Harel · Updated October 17, 2026 · [D20](../decisions/D20-canonical-frontend.md)
+supersedes the original one-page frontend decision.
 
-| Topic | Decision |
+| Topic | Implemented behavior |
 |---|---|
-| Framework | React + TypeScript + Vite ([D11](../decisions/D11-frontend-framework.md)) |
-| Look and feel | Follows the earlier Antagonist MVP (`mvps/antagonist-mvp`): Geist type, quiet monochrome palette, thin borders, `antagonist.` wordmark, eyebrow + large question heading, 650px centred column, MVP evidence card (value pair + thin bars, mono "reproducible calculation" box, "Definition & provenance"). Scripted behaviour and fixture "facts" were not carried over. |
-| Styling | Plain CSS (`apps/web/src/styles/global.css`), ported tokens only. No Tailwind, no component library, no icon library; text symbols (✓ × ! ○ → ›) instead. |
-| Layout | One page. The result appears below the input, and the input stays editable so a reworded claim can be re-checked. No stepper, tabs, sidebar, graph, or export. |
-| Future features | Nothing shown for discussion, screenshot, evidence graph, or Perspectives/agents in MS2. Not even disabled controls. |
-| Interpretation | "Interpreted as" shows only fields returned by the API (series, frequency, periods, comparison operator, claimed quantity, unresolved fields). The UI never decides how a claim is interpreted (e.g. December-to-December vs annual average; that's D02). |
-| Verdict states | ✓ Supported · × Refuted · ! Insufficient evidence · ○ Not checkable by this method (out_of_scope, null verdict) · ○ Not a checkable factual claim (not_verifiable) · ? Needs clarification (ambiguous). Symbol + text + muted colour, never colour alone. |
-| Scores | Retrieval score is labelled as a ranking score, not a probability. No "confidence %" (REQ-ML-009). |
-| Failures vs results | Abstentions are results (HTTP 200). 422 validation, 501 unsupported, 503 not ready, network/proxy failures, and malformed responses each get their own notice, worded as "not a verdict on your claim". |
-| Mode indicator | Header shows readiness (Ready / Not ready / API unreachable) with text + dot, and the mode label. Each result carries its own mode tag from `execution_mode`. |
-| Fixture mode | Only with `VITE_ENABLE_FIXTURES=true`: dashed warm FIXTURE MODE banner, scenario picker, synthetic payloads from `packages/contracts/examples`. Never a fallback; excluded from the default build. |
-| Loading | A plain "Analyzing…" with an indeterminate bar and Cancel. No fake stage-by-stage progress. |
-| Accessibility | Keyboard-usable (Ctrl/⌘+Enter submits), visible focus rings, result heading receives focus, `aria-live` for status, reduced-motion respected. |
-| Attribution | FRED notice shown on any result whose provider/source is FRED (Guide §6.6). |
+| Canonical app | `apps/web`; React/TypeScript with Vinext/Vite static export, served by unprivileged Nginx |
+| Styling | Existing Tailwind/global styles, locally pinned licensed fonts, Base UI primitives and Lucide icons; approved unused layout/template styles removed |
+| Workspace | Input → Claims & evidence → Perspectives, with claim review and evidence-map tabs |
+| Live input | Single claim calls the existing backend; a local example fills the input. The backend searchable examples picker is not connected. |
+| Review controls | Filters, inline edits/rechecks, inclusion, original input, evidence map and detailed evidence sheet are retained |
+| Interpretation and calculation | Render authoritative API fields and evidence IDs; no browser recalculation of live truth |
+| Verdicts | Supported, Refuted, Insufficient evidence and eligibility-specific notices; ambiguous input shows Needs clarification. Opinion and Context-dependent remain demo-only classifications. |
+| Perspectives | Live included evidence and navigation work; generated opposing cases and synthesis show unavailable states until backend support exists |
+| Discussion and screenshot | Explicit demos retain fixture analysis, scripted cases, image preview and manual transcription; no live extraction or automated OCR |
+| Errors | HTTP/network/validation failures stay distinct from verdicts; no automatic demo fallback. Readiness/analysis deadlines are 30/90 seconds with separate cancellation. |
+| Recovery and persistence | Render boundary offers reload; workspace state is in memory and reload clears it |
+| Provenance | Source links, observations, calculation, definitions and optional shadow-model prediction remain inspectable; scores are not truth probabilities |
+| Export | JSON export and its unused code were removed at the user's request |
+| Retained optional code | `navigation-menu.tsx` reserved for future use; feature-detected demo WebMCP tools remain |
+| Browser checks | Targeted desktop/mobile Chromium workflows and visual references; no additional browser engines or accessibility framework |
+
+Live evidence never passes through scripted demo calculations or synthesis.
+Keyboard/focus and reduced-motion behavior remain part of the existing interface.
+See the [frontend guide](../../apps/web/README.md) for the full capability/gap table,
+source organization and test commands.

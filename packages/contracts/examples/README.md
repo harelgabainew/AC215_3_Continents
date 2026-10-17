@@ -1,12 +1,12 @@
 # packages/contracts/examples
 
-> **Milestone 2 · DRAFT pending MS2-004 review (Harel + Martin)**
+> Legacy synthetic contract fixtures, retained for compatibility tests.
 
 Synthetic example payloads for contract tests and UI development. **None of this is real data.**
 
 - Every response uses `execution_mode: "fixture"`, provider `Synthetic fixture`, and the fictional series `SYNTH_ACTIVITY`. Following SRS §7.4, real-looking series IDs (e.g. `UNRATE`) are never paired with invented values.
 - The values (May 100, June 110, July missing) come from the SRS's own illustration.
-- Fields marked "Proposed" in `apps/web/src/types/analysis.ts` (`selected_series`, `grounding`, `source_url`, the readiness and error bodies) are draft additions to the SRS object list.
+- Current v0.5.0 live definitions and generated frontend types are documented in the [contract guide](../README.md); these older examples do not define the live integration.
 
 | File | Scenario |
 |---|---|
@@ -17,4 +17,4 @@ Synthetic example payloads for contract tests and UI development. **None of this
 | `error.422.json` | Invalid request body |
 | `error.503.json` | System not ready for real analysis |
 
-The frontend uses these only when `VITE_ENABLE_FIXTURES=true`, which shows an unmissable FIXTURE banner. Its tests also check that every calculation cites only observations present in the same response (REQ-VER-002).
+The canonical frontend accepts live v0.5.0 responses for Single claim. Its explicit discussion/screenshot demos use `apps/web/demo/`; the removed legacy fixture-mode switch is no longer used. These contract fixtures remain test evidence, never a live API fallback. Frontend checks verify that calculations cite observations in the same response (REQ-VER-002).

@@ -4,7 +4,7 @@
 |---|---|
 | Decision ID | D11 |
 | Date | 2026-10-04 |
-| Status | Accepted by Harel on 2026-10-04 · **team confirmation pending** (frontend runtime is part of D03: Harel + Pam). |
+| Status | Superseded on 2026-10-17 by [D20](D20-canonical-frontend.md). The original decision below is retained as history. |
 | Participants | Harel (decided); Pam to confirm build/runtime fit |
 
 **Question:** Which framework and toolchain for the rebuilt frontend in `apps/web`?
