@@ -1,5 +1,7 @@
 name: Tests
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   offline:
     runs-on: ubuntu-latest
@@ -43,3 +45,49 @@ jobs:
       - name: Remove test container
         if: always()
         run: docker rm -f antagonist-browser-results || true
+
+  frontend-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Production Nginx and API smoke test with isolated test sources
+        run: >-
+          docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml
+          up --build --abort-on-container-exit --exit-code-from browser
+      - name: Collect integration report and logs
+        if: always()
+        run: |
+          mkdir -p artifacts/frontend-integration
+          docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml logs --no-color > artifacts/frontend-integration/containers.log
+          docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml cp browser:/app/apps/web/playwright-report artifacts/frontend-integration/ || true
+          docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml cp browser:/app/apps/web/test-results artifacts/frontend-integration/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-integration-report
+          path: artifacts/frontend-integration
+          retention-days: 14
+      - name: Remove isolated stack
+        if: always()
+        run: docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml down --volumes
+
+  frontend-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit frontend dependencies
+        run: |
+          docker build --target build -f apps/web/Dockerfile -t antagonist-web-build .
+          docker run --rm antagonist-web-build npm run audit:check
+      - name: Scan shipped Nginx image
+        run: |
+          docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
+          mkdir -p artifacts/frontend-security
+          docker save antagonist-web -o artifacts/frontend-security/image.tar
+          docker run --rm -v "$PWD/artifacts/frontend-security:/scan" aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222 image --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output /scan/container-scan.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-container-scan
+          path: artifacts/frontend-security/container-scan.json
+          retention-days: 14

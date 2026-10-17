@@ -6,16 +6,16 @@ The integrated interface was committed before restructuring (`26120bc`), with pr
 
 ## Code boundaries
 
-| Directory | Responsibility |
-| --- | --- |
-| `app/` | Framework entry points, layout and existing global styles |
-| `features/` | Input, review, evidence and Perspectives screens; workspace composition |
-| `features/review/model.ts` | Pure mapping of authoritative API results into the review model |
-| `state/` | Live request lifecycle, editing, selection and workspace navigation |
-| `api/` | HTTP access, readiness, cancellation, validation and the v0.5.0 contract mirror |
-| `demo/` | Original fixtures, demo calculations, scripted cases and optional WebMCP tools |
-| `components/ui/` | Six active UI primitives and the navigation menu reserved for future use |
-| `tests/` | Unit/render checks and browser workflows with visual references |
+| Directory                  | Responsibility                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `app/`                     | Framework entry points, layout and existing global styles                                                         |
+| `features/`                | Input, review, evidence and Perspectives screens; workspace composition                                           |
+| `features/review/model.ts` | Pure mapping of authoritative API results into the review model                                                   |
+| `state/`                   | Live request lifecycle, editing, selection and workspace navigation                                               |
+| `api/`                     | HTTP access, readiness, cancellation, validation and the generated backend transport types and runtime validation |
+| `demo/`                    | Original fixtures, demo calculations, scripted cases and optional WebMCP tools                                    |
+| `components/ui/`           | Six active UI primitives and the navigation menu reserved for future use                                          |
+| `tests/`                   | Unit/render checks and browser workflows with visual references                                                   |
 
 Live results never pass through the demo calculations, scripted cases or synthesis. No backend capabilities were added by this restructuring. Vinext remains the build framework; framework migration is outside this cleanup.
 
@@ -37,19 +37,19 @@ Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous i
 
 ## Feature support and remaining backend gaps
 
-| Feature | Current behavior | Backend gap |
-| --- | --- | --- |
-| Review, filters, evidence drawer | Live verdict/explanation/observations, full provenance and calculations | No new endpoint needed |
-| Evidence map | Built in the browser from the real response and user context | No new endpoint needed |
-| Edit and recheck | Save calls the existing single-claim endpoint | No separate edit endpoint needed |
-| Include, shared-source selection, Swap sides | Local workspace controls; preserve the authoritative verdict | Agents still need to consume this selection |
-| Original comment, question and source URL | Preserved locally; original text survives inline edits | URL fetching and source-content verification are absent |
-| Supporting/opposing cases | Full UI retained with actual shared evidence and explicit unavailable state | Support and Refute agents are TODOs in `services/agents/` |
-| Arbiter synthesis | Section and claim breakdown retained; generated synthesis unavailable | Arbiter is a TODO in `services/agents/arbiter.py` |
-| Opinion | Existing demo behavior retained | No live opinion classifier |
-| Context-dependent | Existing demo behavior retained; ambiguous live input shows Needs clarification | No comparison of competing interpretations/definitions |
-| Discussion extraction/grouping | Existing discussion demo retained | API accepts only a single claim; extraction and source-span/dedup handling are not implemented |
-| Screenshots | Image preview and manual transcription demo retained | OCR/image analysis and live discussion processing are not implemented |
+| Feature                                      | Current behavior                                                                | Backend gap                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Review, filters, evidence drawer             | Live verdict/explanation/observations, full provenance and calculations         | No new endpoint needed                                                                         |
+| Evidence map                                 | Built in the browser from the real response and user context                    | No new endpoint needed                                                                         |
+| Edit and recheck                             | Save calls the existing single-claim endpoint                                   | No separate edit endpoint needed                                                               |
+| Include, shared-source selection, Swap sides | Local workspace controls; preserve the authoritative verdict                    | Agents still need to consume this selection                                                    |
+| Original comment, question and source URL    | Preserved locally; original text survives inline edits                          | URL fetching and source-content verification are absent                                        |
+| Supporting/opposing cases                    | Full UI retained with actual shared evidence and explicit unavailable state     | Support and Refute agents are TODOs in `services/agents/`                                      |
+| Arbiter synthesis                            | Section and claim breakdown retained; generated synthesis unavailable           | Arbiter is a TODO in `services/agents/arbiter.py`                                              |
+| Opinion                                      | Existing demo behavior retained                                                 | No live opinion classifier                                                                     |
+| Context-dependent                            | Existing demo behavior retained; ambiguous live input shows Needs clarification | No comparison of competing interpretations/definitions                                         |
+| Discussion extraction/grouping               | Existing discussion demo retained                                               | API accepts only a single claim; extraction and source-span/dedup handling are not implemented |
+| Screenshots                                  | Image preview and manual transcription demo retained                            | OCR/image analysis and live discussion processing are not implemented                          |
 
 Try: **The U.S. unemployment rate increased from May 2024 to June 2024.** A valid analysis can also report ambiguity or insufficient evidence; receiving an analysis does not mean that the claim was supported.
 
@@ -73,7 +73,7 @@ docker compose build web
 docker compose up -d --no-deps web
 ```
 
-The frontend build runs lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The unused legacy frontend was removed after reference and baseline checks; Git commit `a9f62a7` preserves it.
+The frontend build checks contract drift, formatting, lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The unused legacy frontend was removed after reference and baseline checks; Git commit `a9f62a7` preserves it.
 
 ## Demo walkthrough
 
@@ -101,7 +101,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-`npm run check` runs full-frontend lint (warnings fail), TypeScript across the whole app, 55 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
+`npm run check` verifies generated contracts and formatting, then runs full-frontend lint (warnings fail), TypeScript across the whole app, 63 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
 
 The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. The redundant `lint:all` alias was removed; use `npm run lint`.
 
@@ -119,6 +119,37 @@ docker run --rm --init --ipc=host antagonist-browser-tests
 The optional WebMCP tools (`analyze_demo_discussion`, `read_demo_analysis`) use the same React state and validate their inputs. They feature-detect browser support. The browser workflow is tested; the experimental WebMCP interface itself has not been exercised in a browser exposing that API.
 
 Node 24.3.0 on this Windows host reported a native libuv shutdown assertion after Vinext finished exporting. Build with Node 22 LTS when using this environment.
+
+## Reliability and maintenance
+
+- `api/generated/` comes from the backend JSON schemas in `packages/contracts/schemas/`. Run `npm run contracts:generate` after updating the backend schema exports. `npm run contracts:check` fails on drift, including schema constraints that TypeScript cannot express. Backend contract tests separately check the schemas against Pydantic. The existing runtime field and evidence-reference guards remain in `api/contracts.ts`; generated types alone do not validate network responses.
+- Requests have deadlines covering both headers and response bodies: 30 seconds for readiness, 90 seconds for analysis. Timeouts ask the user to retry; explicit cancellation remains distinct. No automatic POST retry or fixture fallback is added. Cancellation does not guarantee that server work stops.
+- `state/workflow.ts` owns typed input modes, stages and coupled result/reset transitions. Presentation toggles remain local. Inline rechecking preserves original text and inclusion while replacing the complete verified receipt.
+- `WorkspaceBoundary.tsx` catches client render failures and offers a reload. Reloading clears the in-memory workspace. Request errors remain in the input/editor. No telemetry service is introduced.
+- `npm run format:check` enforces the existing formatter. Generated types have their own exact generation check and are excluded from formatting. `npm run format` applies formatting.
+
+### Production-path smoke test
+
+The existing desktop/mobile Chromium workflows and screenshot references are unchanged. One isolated smoke test additionally exercises the built Nginx frontend, its same-origin proxy, real FastAPI request/response validation, parser and verifier. Only retrieval and observation dependencies are substituted with explicitly synthetic test sources. This does not prove live RAG/FRED availability.
+
+From the repository root:
+
+```sh
+docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml up --build --abort-on-container-exit --exit-code-from browser
+docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml down --volumes
+```
+
+The isolated stack exposes no host ports, mounts no live data and needs no credentials. Its API entry point lives under `tests/frontend_integration/` and is absent from the production API image. CI retains its reports/logs. No additional browser engines or accessibility test framework were added.
+
+### Dependency and image maintenance
+
+`npm run audit:check` checks the complete npm dependency tree and rejects unexcepted high/critical advisories. React/RSC and Vite received patch updates; targeted overrides update `image-size`, `tinypool` and `esbuild` without replacing Vinext. Review/remove overrides when their parent dependencies incorporate the fixes. The schema generator is a development-only dependency.
+
+There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) in `braces`, for which no patched version was available on 2026-10-17. It processes repository globs during builds and is absent from the shipped static/Nginx image. The exception expires on **2026-11-16**; it does not suppress other advisories. Do not expose development servers publicly or add untrusted glob inputs. This is a documented remaining dependency issue, not a zero-vulnerability claim.
+
+CI also scans the shipped Nginx image with digest-pinned Trivy and fails on high/critical findings, including those without fixes. Node, Playwright and Nginx base images are pinned by digest. Review updates monthly and when advisories appear: resolve the desired tag with `docker buildx imagetools inspect`, update its digest, rebuild, run both browser suites, and rerun the container scan before committing. Keep the Playwright image version aligned with its npm package; review screenshot changes explicitly.
+
+The checks are named `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. Changes are maintained on `refactor/canonical-frontend`.
 
 ## Next integration boundary
 

@@ -1,0 +1,36 @@
+# Isolated test project: no host ports, credentials, live stack or data volumes.
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: services/api/Dockerfile
+      target: tests
+    environment:
+      PYTHONPATH: /app/tests/frontend_integration:/app/services/api/src
+    command: [python, -m, uvicorn, api:app, --host, 0.0.0.0, --port, '8000', --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=5)"]
+      interval: 3s
+      timeout: 6s
+      retries: 20
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+    depends_on:
+      api:
+        condition: service_healthy
+  browser:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+      target: browser-tests
+    environment:
+      PLAYWRIGHT_BASE_URL: http://web:8080
+    depends_on:
+      web:
+        condition: service_healthy
+    init: true
+    shm_size: 1gb
+    command: [npm, run, test:integration]

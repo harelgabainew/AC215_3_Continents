@@ -9,26 +9,18 @@ import { useWorkspace } from '@/state/use-workspace';
 export default function Workspace() {
   const workspace = useWorkspace();
   const {
-    setText,
-    setQuestion,
-    setSourceUrl,
     mode,
-    setMode,
     step,
     analysis,
-    setAnalysis,
     busy,
     error,
     editId,
-    setImage,
-    setImageName,
-    setLiveText,
     liveAnalysis,
-    setLiveAnalysis,
     liveContext,
-    setLiveContext,
     liveIncluded,
     setLiveIncluded,
+    replaceLiveResult,
+    newInvestigation,
     liveEditing,
     setLiveEditing,
     headingRef,
@@ -64,7 +56,9 @@ export default function Workspace() {
                 !!editId ||
                 (mode === 'claim' ? i > 0 && !liveAnalysis : i > 0 && !analysis)
               }
-              onClick={() => go(i)}
+              onClick={() => {
+                if (i === 0 || i === 1 || i === 2) go(i);
+              }}
               className={`workflow-step ${i === step ? 'current' : ''} ${(mode === 'claim' ? liveAnalysis : analysis) && i < step ? 'done' : ''}`}
               aria-current={i === step ? 'step' : undefined}
             >
@@ -96,26 +90,10 @@ export default function Workspace() {
             step={step}
             headingRef={headingRef}
             onInclude={setLiveIncluded}
-            onReplace={(response) => {
-              setLiveAnalysis(response);
-              setLiveText(response.submitted_text);
-            }}
+            onReplace={replaceLiveResult}
             onNavigate={go}
             onLockChange={setLiveEditing}
-            onNew={() => {
-              setLiveText('');
-              setLiveAnalysis(null);
-              setLiveContext({ question: '', sourceUrl: '', originalText: '' });
-              setLiveIncluded(true);
-              setText('');
-              setQuestion('');
-              setSourceUrl('');
-              setAnalysis(null);
-              setMode('claim');
-              setImage(null);
-              setImageName('');
-              go(0);
-            }}
+            onNew={() => newInvestigation('claim')}
           />
         ) : (
           <DemoWorkspace workspace={workspace} />

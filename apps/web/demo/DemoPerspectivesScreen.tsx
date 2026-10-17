@@ -23,14 +23,8 @@ export default function DemoPerspectivesScreen({
   workspace: WorkspaceState;
 }) {
   const {
-    setText,
-    setQuestion,
-    setSourceUrl,
-    setMode,
     analysis,
-    setAnalysis,
-    setImage,
-    setImageName,
+    newInvestigation,
     reverse,
     synthesisOpen,
     setSynthesisOpen,
@@ -228,16 +222,7 @@ export default function DemoPerspectivesScreen({
         </button>
         <button
           className="primary"
-          onClick={() => {
-            setText('');
-            setQuestion('');
-            setSourceUrl('');
-            setAnalysis(null);
-            setMode('discussion');
-            setImage(null);
-            setImageName('');
-            go(0);
-          }}
+          onClick={() => newInvestigation('discussion')}
         >
           New discussion
           <ArrowRight size={16} />

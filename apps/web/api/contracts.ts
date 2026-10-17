@@ -1,104 +1,30 @@
-/** Live subset of packages/contracts schema 0.5.0. Decimal strings stay strings. */
-export type Verdict = 'SUPPORTED' | 'REFUTED' | 'INSUFFICIENT_EVIDENCE';
-export type Eligibility =
-  | 'in_scope'
-  | 'ambiguous'
-  | 'out_of_scope'
-  | 'not_verifiable';
+import type {
+  AnalysisResponse,
+  ClaimResult as WireClaimResult,
+  ClaimSpec as WireClaimSpec,
+} from './generated/analysis_response.ts';
+export type {
+  Calculation,
+  Observation,
+  Eligibility,
+  SeriesCandidate as Series,
+} from './generated/analysis_response.ts';
 
-export interface ClaimSpec {
-  claim_id: string;
-  claim_text: string;
-  metric: string | null;
-  series_id: string | null;
-  geography: string | null;
-  period_a: string | null;
-  period_b: string | null;
-  aggregation: string | null;
-  transformation: 'absolute_change' | 'relative_percent_change';
-  comparison_basis: 'point' | 'year_over_year';
-  operator: string | null;
-  claimed_quantity: string | null;
-  claimed_quantity_unit: string | null;
-  unit: string | null;
-  unresolved_fields: string[];
-  parser_version: string;
-}
-
-export interface Observation {
-  observation_id: string;
-  series_id: string;
-  date: string;
-  value: string | null;
-  units: string;
-  source: string;
-  provider: string;
-  acquired_at: string;
-  realtime_start?: string | null;
-  realtime_end?: string | null;
-  frequency?: string | null;
-  seasonal_adjustment?: string | null;
-  geography?: string | null;
-  source_url?: string | null;
-  snapshot_id?: string | null;
-  vintage_date?: string | null;
-}
-
-export interface Calculation {
-  operation: string;
-  expression: string;
-  result: string;
-  unit: string;
-  evidence_ids: string[];
-  interpretation: string;
-}
-
-export interface Series {
-  series_id: string;
-  title: string;
-  units: string;
-  frequency: string;
-  seasonal_adjustment: string;
-  provider: string;
-  source_url?: string | null;
-  chunk_id: string;
-  score: number;
-  score_type: string;
-  embedding_revision: string;
-}
-
-export interface ClaimResult {
+// The view accepts the fully populated, live, single-claim subset checked below.
+export type ClaimSpec = Required<WireClaimSpec>;
+export type ClaimResult = WireClaimResult & {
   claim: ClaimSpec;
-  eligibility: Eligibility;
-  verdict: Verdict | null;
-  reasons: { code: string; message: string }[];
-  observations: Observation[];
-  calculation: Calculation | null;
-  explanation: string;
-  selected_series?: Series | null;
-  grounding?: {
-    implementation: 'rule_baseline' | 'trained_model' | 'fixture';
-    version: string;
-  } | null;
-  verdict_model?: {
-    verdict: 'SUPPORTED' | 'REFUTED' | 'NO_CONCLUSION' | 'OUT_OF_SCOPE';
-    model_version: string;
-    mode: 'shadow';
-  } | null;
-}
-
-export interface LiveAnalysis {
+  reasons: NonNullable<WireClaimResult['reasons']>;
+  observations: NonNullable<WireClaimResult['observations']>;
+  calculation: NonNullable<WireClaimResult['calculation']> | null;
+};
+export type Verdict = NonNullable<ClaimResult['verdict']>;
+export type LiveAnalysis = AnalysisResponse & {
   schema_version: '0.5.0';
-  analysis_id: string;
   execution_mode: 'live';
-  submitted_text: string;
   claim_results: [ClaimResult];
   warnings: string[];
-  model_version?: string | null;
-  verifier_version?: string | null;
-  catalog_version?: string | null;
-  snapshot_id?: string | null;
-}
+};
 
 const record = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);

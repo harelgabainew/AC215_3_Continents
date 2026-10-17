@@ -28,7 +28,6 @@ export default function InputScreen({
     sourceUrl,
     setSourceUrl,
     mode,
-    setMode,
     busy,
     phase,
     setError,
@@ -36,12 +35,11 @@ export default function InputScreen({
     imageName,
     liveText,
     setLiveText,
-    setLiveAnalysis,
+    clearLiveAnalysis,
+    acceptLiveResult,
     liveContext,
     setLiveContext,
-    setLiveIncluded,
     headingRef,
-    go,
     run,
     cancel,
     changeMode,
@@ -73,7 +71,7 @@ export default function InputScreen({
                 className="text-button"
                 disabled={busy}
                 onClick={() => {
-                  setMode('discussion');
+                  changeMode('discussion');
                   setText(demoText);
                   setQuestion(demoQuestion);
                   setSourceUrl('');
@@ -116,20 +114,9 @@ export default function InputScreen({
                 {mode === 'claim' && (
                   <SingleClaimInput
                     text={liveText}
-                    onChange={(value) => {
-                      setLiveText(value);
-                      setLiveAnalysis(null);
-                    }}
-                    onStart={() => setLiveAnalysis(null)}
-                    onResult={(response) => {
-                      setLiveAnalysis(response);
-                      setLiveContext((current) => ({
-                        ...current,
-                        originalText: response.submitted_text,
-                      }));
-                      setLiveIncluded(true);
-                      go(1);
-                    }}
+                    onChange={setLiveText}
+                    onStart={clearLiveAnalysis}
+                    onResult={acceptLiveResult}
                   />
                 )}
               </TabsContent>
@@ -184,10 +171,7 @@ export default function InputScreen({
                   value={liveContext.question}
                   maxLength={500}
                   onChange={(event) =>
-                    setLiveContext((current) => ({
-                      ...current,
-                      question: event.target.value,
-                    }))
+                    setLiveContext({ question: event.target.value })
                   }
                 />
                 <p className="small-label">
@@ -209,10 +193,7 @@ export default function InputScreen({
                     value={liveContext.sourceUrl}
                     maxLength={2000}
                     onChange={(event) =>
-                      setLiveContext((current) => ({
-                        ...current,
-                        sourceUrl: event.target.value,
-                      }))
+                      setLiveContext({ sourceUrl: event.target.value })
                     }
                   />
                   <p className="small-label">

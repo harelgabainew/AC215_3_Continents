@@ -178,24 +178,53 @@ test('screenshots retain local preview and manual transcription demo', async ({
   await expect(page.locator('.claim-conclusion')).toContainText('Supported');
 });
 
-test('new investigation stays in live mode and clears the previous result', async ({ page }) => {
+test('new investigation stays in live mode and clears the previous result', async ({
+  page,
+}) => {
   await prepare(page);
   await analyze(page);
   await page.getByRole('button', { name: 'Compare the cases' }).click();
-  await page.getByRole('button', { name: 'New discussion', exact: true }).click();
-  await expect(page.getByRole('tab', { name: 'Single claim', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByLabel('Economic claim', { exact: true })).toHaveValue('');
-  await expect(page.getByRole('button', { name: 'Claims & evidence', exact: true })).toBeDisabled();
+  await page
+    .getByRole('button', { name: 'New discussion', exact: true })
+    .click();
+  await expect(
+    page.getByRole('tab', { name: 'Single claim', exact: true }),
+  ).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByLabel('Economic claim', { exact: true })).toHaveValue(
+    '',
+  );
+  await expect(
+    page.getByRole('button', { name: 'Claims & evidence', exact: true }),
+  ).toBeDisabled();
 });
 
-test('unresolved claims have no invented evidence and work with review filters', async ({ page }) => {
-  await prepare(page, text => receipt({ eligibility: 'ambiguous', verdict: null, observations: [], calculation: null, explanation: 'Specify the measure and dates.' }, text));
+test('unresolved claims have no invented evidence and work with review filters', async ({
+  page,
+}) => {
+  await prepare(page, (text) =>
+    receipt(
+      {
+        eligibility: 'ambiguous',
+        verdict: null,
+        observations: [],
+        calculation: null,
+        explanation: 'Specify the measure and dates.',
+      },
+      text,
+    ),
+  );
   await analyze(page);
-  await expect(page.locator('.claim-conclusion .verdict')).toContainText('Needs clarification');
-  await page.getByRole('button', { name: 'With evidence', exact: true }).click();
+  await expect(page.locator('.claim-conclusion .verdict')).toContainText(
+    'Needs clarification',
+  );
+  await page
+    .getByRole('button', { name: 'With evidence', exact: true })
+    .click();
   await expect(page.locator('#live-review-title')).toBeHidden();
   await page.getByRole('button', { name: 'Unresolved', exact: true }).click();
   await expect(page.locator('#live-review-title')).toBeVisible();
   await page.getByRole('tab', { name: 'Evidence map' }).click();
-  await expect(page.getByRole('button', { name: 'No factual evidence · inspect reasons' })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'No factual evidence · inspect reasons' }),
+  ).toBeVisible();
 });

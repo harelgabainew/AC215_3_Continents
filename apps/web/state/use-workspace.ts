@@ -1,5 +1,4 @@
 'use client';
-import { LIVE_EXAMPLE } from '@/api/client';
 import type { LiveAnalysis } from '@/api/contracts';
 import {
   analyze,
@@ -11,7 +10,13 @@ import {
   type Analysis,
 } from '@/demo/analysis';
 import type { ReviewContext } from '@/features/review/model';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import {
+  initialWorkflow,
+  workflowReducer,
+  type Stage,
+  type InputMode,
+} from './workflow';
 import { flushSync } from 'react-dom';
 
 import { useDemoTools } from '@/demo/use-demo-tools';
@@ -28,10 +33,31 @@ export function useWorkspace() {
   const [text, setText] = useState(demoText),
     [question, setQuestion] = useState(demoQuestion),
     [sourceUrl, setSourceUrl] = useState('');
-  const [mode, setMode] = useState('claim'),
-    [step, setStep] = useState(0),
-    [analysis, setAnalysis] = useState<Analysis | null>(null),
-    [selected, setSelected] = useState('C1');
+  const [workflow, dispatch] = useReducer(workflowReducer, initialWorkflow);
+  const {
+    mode,
+    step,
+    analysis,
+    liveAnalysis,
+    liveText,
+    liveContext,
+    liveIncluded,
+  } = workflow;
+  const [selected, setSelected] = useState('C1');
+  const setAnalysis = (analysis: Analysis) =>
+    dispatch({ type: 'demo-edit', analysis });
+  const setLiveText = (text: string) => dispatch({ type: 'live-text', text });
+  const clearLiveAnalysis = () => dispatch({ type: 'live-clear' });
+  const acceptLiveResult = (response: LiveAnalysis) => {
+    dispatch({ type: 'live-result', response });
+    go(1);
+  };
+  const replaceLiveResult = (response: LiveAnalysis) =>
+    dispatch({ type: 'live-result', response, replace: true });
+  const setLiveContext = (context: Partial<ReviewContext>) =>
+    dispatch({ type: 'context', context });
+  const setLiveIncluded = (included: boolean) =>
+    dispatch({ type: 'include', included });
   const [busy, setBusy] = useState(false),
     [phase, setPhase] = useState(0),
     [error, setError] = useState(''),
@@ -43,14 +69,6 @@ export function useWorkspace() {
     [imageName, setImageName] = useState(''),
     [reverse, setReverse] = useState(false);
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
-  const [liveText, setLiveText] = useState(LIVE_EXAMPLE);
-  const [liveAnalysis, setLiveAnalysis] = useState<LiveAnalysis | null>(null);
-  const [liveContext, setLiveContext] = useState<ReviewContext>({
-    question: '',
-    sourceUrl: '',
-    originalText: '',
-  });
-  const [liveIncluded, setLiveIncluded] = useState(true);
   const [liveEditing, setLiveEditing] = useState(false);
   const [synthesisOpen, setSynthesisOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -72,14 +90,12 @@ export function useWorkspace() {
   useDemoTools(analysis, (next, text, question) => {
     if (timer.current) clearInterval(timer.current);
     flushSync(() => {
-      setMode('discussion');
-      setLiveAnalysis(null);
+      dispatch({ type: 'demo-result', analysis: next, mode: 'discussion' });
       setText(text);
       setQuestion(question);
-      setAnalysis(next);
       setEvidenceIds([]);
       setSynthesisOpen(false);
-      setStep(1);
+      dispatch({ type: 'navigate', step: 1 });
       setFilter('All');
       setEditId(null);
       setSelected('C1');
@@ -88,8 +104,8 @@ export function useWorkspace() {
       setError('');
     });
   });
-  function go(n: number) {
-    setStep(n);
+  function go(n: Stage) {
+    dispatch({ type: 'navigate', step: n });
     setEditId(null);
     setError('');
     window.scrollTo({
@@ -115,7 +131,7 @@ export function useWorkspace() {
         p++;
         if (p >= phaseLabels.length) {
           if (timer.current) clearInterval(timer.current);
-          setAnalysis(next);
+          dispatch({ type: 'demo-result', analysis: next, mode });
           setEvidenceIds([]);
           setSynthesisOpen(false);
           setSelected('C1');
@@ -135,11 +151,12 @@ export function useWorkspace() {
     setPhase(0);
   }
   function changeMode(value: unknown) {
-    const m = String(value);
-    setMode(m);
+    if (value !== 'claim' && value !== 'discussion' && value !== 'image')
+      return;
+    const m = value;
+    cancel();
+    dispatch({ type: 'mode', mode: m });
     setError('');
-    setAnalysis(null);
-    setLiveAnalysis(null);
     setEvidenceIds([]);
     setSynthesisOpen(false);
     if (m === 'image') setText('');
@@ -147,6 +164,21 @@ export function useWorkspace() {
       setText(demoText);
       setQuestion(demoQuestion);
     }
+  }
+  function newInvestigation(mode: InputMode) {
+    cancel();
+    dispatch({ type: 'reset', mode });
+    setText('');
+    setQuestion('');
+    setSourceUrl('');
+    if (imageRef.current) URL.revokeObjectURL(imageRef.current);
+    imageRef.current = null;
+    setImage(null);
+    setImageName('');
+    setEvidenceIds([]);
+    setSynthesisOpen(false);
+    setReverse(false);
+    go(0);
   }
   function upload(file?: File) {
     if (!file) return;
@@ -191,7 +223,7 @@ export function useWorkspace() {
       setSelected(id);
       setView('ledger');
       setFilter('All');
-      setStep(1);
+      dispatch({ type: 'navigate', step: 1 });
       setEditId(null);
       setError('');
     });
@@ -238,9 +270,7 @@ export function useWorkspace() {
     sourceUrl,
     setSourceUrl,
     mode,
-    setMode,
     step,
-    setStep,
     analysis,
     setAnalysis,
     selected,
@@ -270,7 +300,10 @@ export function useWorkspace() {
     liveText,
     setLiveText,
     liveAnalysis,
-    setLiveAnalysis,
+    clearLiveAnalysis,
+    acceptLiveResult,
+    replaceLiveResult,
+    newInvestigation,
     liveContext,
     setLiveContext,
     liveIncluded,

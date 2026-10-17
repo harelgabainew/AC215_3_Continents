@@ -1,7 +1,10 @@
 import { isLiveAnalysis, type LiveAnalysis } from './contracts.ts';
+import type { AnalyzeRequest } from './generated/analyze_request.ts';
 
 /** Single-claim transport. No fixture fallback or browser-side verification. */
 export const MAX_CLAIM_LENGTH = 8000;
+export const ANALYSIS_TIMEOUT_MS = 90_000;
+export const READINESS_TIMEOUT_MS = 30_000;
 export const LIVE_EXAMPLE =
   'The U.S. unemployment rate increased from May 2024 to June 2024.';
 
@@ -12,6 +15,13 @@ export class ApiError extends Error {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+  }
+}
+
+export class ApiTimeoutError extends ApiError {
+  constructor() {
+    super('The analysis service took too long to respond. Please retry.');
+    this.name = 'ApiTimeoutError';
   }
 }
 
@@ -46,14 +56,40 @@ function failure(response: Response): ApiError {
   return new ApiError(message, response.status);
 }
 
-async function request(path: string, options: RequestInit): Promise<Response> {
+async function request(
+  path: string,
+  options: RequestInit,
+  signal: AbortSignal,
+  timeout: number,
+): Promise<{ response: Response; body: unknown }> {
+  signal.throwIfAborted();
+  const controller = new AbortController();
+  const cancel = () => controller.abort(signal.reason);
+  signal.addEventListener('abort', cancel, { once: true });
+  const timer = setTimeout(
+    () => controller.abort(new ApiTimeoutError()),
+    timeout,
+  );
   try {
-    return await fetch(`/api/v1/${path}`, options);
+    const response = await fetch(`/api/v1/${path}`, {
+      ...options,
+      signal: controller.signal,
+    });
+    if (!response.ok) throw failure(response);
+    const body = await readJson(response);
+    controller.signal.throwIfAborted();
+    return { response, body };
   } catch (error) {
-    if (isAbortError(error)) throw error;
+    // Explicit cancellation takes precedence, even when a late result arrives.
+    signal.throwIfAborted();
+    if (controller.signal.aborted) throw controller.signal.reason;
+    if (isAbortError(error) || error instanceof ApiError) throw error;
     throw new ApiError(
       'The analysis service could not be reached. Please retry.',
     );
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', cancel);
   }
 }
 
@@ -65,15 +101,23 @@ export async function submitSingleClaim(
   if (!submittedText || submittedText.length > MAX_CLAIM_LENGTH) {
     throw new ApiError('Enter a claim of 1–8,000 characters.', 422);
   }
-  const response = await request('analyze', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ text: submittedText, input_type: 'single_claim' }),
+  const payload: AnalyzeRequest = {
+    text: submittedText,
+    input_type: 'single_claim',
+  };
+  const { response, body } = await request(
+    'analyze',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    },
     signal,
-  });
-  if (!response.ok) throw failure(response);
-  const body = await readJson(response);
-  signal.throwIfAborted();
+    ANALYSIS_TIMEOUT_MS,
+  );
   if (
     !isLiveAnalysis(body) ||
     body.submitted_text !== submittedText ||
@@ -88,13 +132,14 @@ export async function submitSingleClaim(
 }
 
 export async function checkReadiness(signal: AbortSignal): Promise<void> {
-  const response = await request('ready', {
-    headers: { Accept: 'application/json' },
+  const { response, body } = await request(
+    'ready',
+    {
+      headers: { Accept: 'application/json' },
+    },
     signal,
-  });
-  if (!response.ok) throw failure(response);
-  const body = await readJson(response);
-  signal.throwIfAborted();
+    READINESS_TIMEOUT_MS,
+  );
   if (!isRecord(body) || body.ready !== true || body.mode !== 'live') {
     throw new ApiError(
       'The service has not confirmed that live analysis is ready.',

@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   ApiError,
+  ApiTimeoutError,
+  ANALYSIS_TIMEOUT_MS,
+  READINESS_TIMEOUT_MS,
   checkReadiness,
   LIVE_EXAMPLE,
   submitSingleClaim,
@@ -13,6 +16,72 @@ const json = (body, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 const signal = () => new AbortController().signal;
+
+test('analysis and readiness deadlines abort requests with a distinct retryable error', async (t) => {
+  for (const [invoke, timeout] of [
+    [(signal) => submitSingleClaim(LIVE_EXAMPLE, signal), ANALYSIS_TIMEOUT_MS],
+    [checkReadiness, READINESS_TIMEOUT_MS],
+  ]) {
+    await t.test(String(timeout), async (t) => {
+      t.mock.timers.enable({ apis: ['setTimeout'] });
+      let requestSignal;
+      t.mock.method(globalThis, 'fetch', (_url, { signal }) => {
+        requestSignal = signal;
+        return new Promise((_resolve, reject) => {
+          signal.addEventListener('abort', () => reject(signal.reason), {
+            once: true,
+          });
+        });
+      });
+      const pending = invoke(signal());
+      const rejected = assert.rejects(pending, ApiTimeoutError);
+      t.mock.timers.tick(timeout);
+      await rejected;
+      assert.equal(requestSignal.aborted, true);
+    });
+  }
+});
+
+test('the deadline also covers a stalled response body', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  t.mock.method(globalThis, 'fetch', async (_url, { signal }) => ({
+    ok: true,
+    status: 200,
+    json: () =>
+      new Promise((_resolve, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), {
+          once: true,
+        });
+      }),
+  }));
+  const pending = submitSingleClaim(LIVE_EXAMPLE, signal());
+  const rejected = assert.rejects(pending, ApiTimeoutError);
+  await Promise.resolve();
+  t.mock.timers.tick(ANALYSIS_TIMEOUT_MS);
+  await rejected;
+});
+
+test('completed requests release their deadline and cancelled requests never start', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  let requestSignal;
+  const fetchMock = t.mock.method(
+    globalThis,
+    'fetch',
+    async (_url, { signal }) => {
+      requestSignal = signal;
+      return json(receipt());
+    },
+  );
+  await submitSingleClaim(LIVE_EXAMPLE, signal());
+  t.mock.timers.tick(ANALYSIS_TIMEOUT_MS);
+  assert.equal(requestSignal.aborted, false);
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(submitSingleClaim(LIVE_EXAMPLE, controller.signal), {
+    name: 'AbortError',
+  });
+  assert.equal(fetchMock.mock.callCount(), 1);
+});
 
 test('submits only one trimmed claim to the same-origin API and preserves the response', async (t) => {
   const expected = receipt({
@@ -36,7 +105,7 @@ test('submits only one trimmed claim to the same-origin API and preserves the re
     assert.equal(url, '/api/v1/analyze');
     assert.equal(options.method, 'POST');
     assert.equal(options.headers['Content-Type'], 'application/json');
-    assert.equal(options.signal, abortSignal);
+    assert.equal(options.signal.aborted, false);
     assert.deepEqual(JSON.parse(options.body), {
       text: LIVE_EXAMPLE,
       input_type: 'single_claim',
