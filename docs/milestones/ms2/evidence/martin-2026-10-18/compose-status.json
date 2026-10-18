@@ -1,0 +1,117 @@
+﻿[
+    {
+        "Command":  "\"python -m uvicorn a…\"",
+        "CreatedAt":  "2026-10-18 11:01:13 -0300 -03",
+        "Engine":  "",
+        "ExitCode":  0,
+        "Health":  "healthy",
+        "ID":  "dd99ca850abc",
+        "Image":  "the-antagonist-api",
+        "Labels":  "desktop.docker.io/ports.scheme=v2,desktop.docker.io/ports/8000/tcp=127.0.0.1:8002,com.docker.compose.container-number=1,com.docker.compose.depends_on=rag_api:service_healthy:false,com.docker.compose.image=sha256:7fb66b888be3a6edc71a9130f5aaa3b267883586d1139e14ebbe571034159305,com.docker.compose.project.working_dir=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist,com.docker.compose.service=api,com.docker.compose.version=5.5.1,com.docker.compose.config-hash=8c83dba0ea992b9b3f4412a2c89eb1ab570933f7c102d0b87565c15374319f9e,com.docker.compose.oneoff=False,com.docker.compose.project=the-antagonist,com.docker.compose.project.config_files=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist\\compose.yaml",
+        "LocalVolumes":  "0",
+        "Mounts":  "",
+        "Name":  "the-antagonist-api-1",
+        "Names":  "the-antagonist-api-1",
+        "Networks":  "the-antagonist_default",
+        "Ports":  "127.0.0.1:8002-\u003e8000/tcp",
+        "Project":  "the-antagonist",
+        "Publishers":  [
+                           {
+                               "URL":  "127.0.0.1",
+                               "TargetPort":  8000,
+                               "PublishedPort":  8002,
+                               "Protocol":  "tcp"
+                           }
+                       ],
+        "RunningFor":  "18 minutes ago",
+        "Service":  "api",
+        "Size":  "0B",
+        "State":  "running",
+        "Status":  "Up 3 minutes (healthy)"
+    },
+    {
+        "Command":  "\"python -m services.…\"",
+        "CreatedAt":  "2026-10-18 11:01:12 -0300 -03",
+        "Engine":  "",
+        "ExitCode":  0,
+        "Health":  "",
+        "ID":  "f102aa6e3f26",
+        "Image":  "the-antagonist-rag",
+        "Labels":  "com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist,com.docker.compose.service=ingest,com.docker.compose.version=5.5.1,desktop.docker.io/ports.scheme=v2,com.docker.compose.config-hash=e843220f2253448e94d3b4cd0397bdb275332f7e612d4432f2100bb15d4888ea,com.docker.compose.container-number=1,com.docker.compose.depends_on=,com.docker.compose.image=sha256:0b671be3abadf9428bb3603051b13c193547d6e8a96442e13de3905ffe12e3ee,com.docker.compose.project=the-antagonist,com.docker.compose.project.config_files=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist\\compose.yaml",
+        "LocalVolumes":  "2",
+        "Mounts":  "the-antagonist…,the-antagonist…",
+        "Name":  "the-antagonist-ingest-1",
+        "Names":  "the-antagonist-ingest-1",
+        "Networks":  "the-antagonist_default",
+        "Ports":  "",
+        "Project":  "the-antagonist",
+        "Publishers":  [
+
+                       ],
+        "RunningFor":  "18 minutes ago",
+        "Service":  "ingest",
+        "Size":  "0B",
+        "State":  "exited",
+        "Status":  "Exited (0) 3 minutes ago"
+    },
+    {
+        "Command":  "\"python -m uvicorn s…\"",
+        "CreatedAt":  "2026-10-18 11:01:13 -0300 -03",
+        "Engine":  "",
+        "ExitCode":  0,
+        "Health":  "healthy",
+        "ID":  "87fbfe20ebc3",
+        "Image":  "the-antagonist-rag",
+        "Labels":  "desktop.docker.io/binds/2/SourceKind=hostFile,desktop.docker.io/ports.scheme=v2,com.docker.compose.project=the-antagonist,com.docker.compose.version=5.5.1,desktop.docker.io/binds/2/Target=/app/artifacts,desktop.docker.io/ports/8001/tcp=127.0.0.1:8001,com.docker.compose.container-number=1,com.docker.compose.image=sha256:0b671be3abadf9428bb3603051b13c193547d6e8a96442e13de3905ffe12e3ee,com.docker.compose.project.config_files=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist\\compose.yaml,com.docker.compose.service=rag_api,desktop.docker.io/binds/2/Source=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist\\artifacts,com.docker.compose.config-hash=dec8e628e58f8725dfb78eee75b4c4d0ce7614bfb4fcaa75efe1b41cb361cd35,com.docker.compose.depends_on=ingest:service_completed_successfully:false,com.docker.compose.oneoff=False,com.docker.compose.project.working_dir=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist",
+        "LocalVolumes":  "2",
+        "Mounts":  "/run/desktop/m…,the-antagonist…,the-antagonist…",
+        "Name":  "the-antagonist-rag_api-1",
+        "Names":  "the-antagonist-rag_api-1",
+        "Networks":  "the-antagonist_default",
+        "Ports":  "127.0.0.1:8001-\u003e8001/tcp",
+        "Project":  "the-antagonist",
+        "Publishers":  [
+                           {
+                               "URL":  "127.0.0.1",
+                               "TargetPort":  8001,
+                               "PublishedPort":  8001,
+                               "Protocol":  "tcp"
+                           }
+                       ],
+        "RunningFor":  "18 minutes ago",
+        "Service":  "rag_api",
+        "Size":  "0B",
+        "State":  "running",
+        "Status":  "Up 3 minutes (healthy)"
+    },
+    {
+        "Command":  "\"/docker-entrypoint.…\"",
+        "CreatedAt":  "2026-10-18 11:01:14 -0300 -03",
+        "Engine":  "",
+        "ExitCode":  0,
+        "Health":  "healthy",
+        "ID":  "effebbd121cf",
+        "Image":  "the-antagonist-web",
+        "Labels":  "desktop.docker.io/ports.scheme=v2,org.opencontainers.image.url=https://github.com/nginx/docker-nginx-unprivileged,com.docker.compose.version=5.5.1,org.opencontainers.image.description=Unprivileged NGINX Dockerfiles,org.opencontainers.image.title=docker-nginx-unprivileged,com.docker.compose.image=sha256:ec74d2f7b1adc6b050fd6d1287727d4da916bbd81cc0f5f6d476d2e582f1f273,com.docker.compose.oneoff=False,com.docker.compose.project=the-antagonist,desktop.docker.io/ports/8080/tcp=127.0.0.1:5175,maintainer=NGINX Docker Maintainers \u003cdocker-maint@nginx.com\u003e,org.opencontainers.image.created=2026-10-14T17:14:41.904Z,org.opencontainers.image.source=https://github.com/nginx/docker-nginx-unprivileged,org.opencontainers.image.version=1.30.6-alpine,com.docker.compose.config-hash=9c5c2338c7eb80dda44f3a78eb2ca56dc09bfbb322db33e53f30a4dd78a18424,com.docker.compose.container-number=1,com.docker.compose.project.config_files=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist\\compose.yaml,com.docker.compose.service=web,org.opencontainers.image.licenses=Apache-2.0,org.opencontainers.image.revision=bb7393196554e11f7ba95452856d8b5faff217bf,com.docker.compose.depends_on=api:service_healthy:false,com.docker.compose.project.working_dir=C:\\Users\\marti\\My Drive\\Harvard\\Courses\\APCOMP215\\group_project\\the-antagonist",
+        "LocalVolumes":  "0",
+        "Mounts":  "",
+        "Name":  "the-antagonist-web-1",
+        "Names":  "the-antagonist-web-1",
+        "Networks":  "the-antagonist_default",
+        "Ports":  "127.0.0.1:5175-\u003e8080/tcp",
+        "Project":  "the-antagonist",
+        "Publishers":  [
+                           {
+                               "URL":  "127.0.0.1",
+                               "TargetPort":  8080,
+                               "PublishedPort":  5175,
+                               "Protocol":  "tcp"
+                           }
+                       ],
+        "RunningFor":  "18 minutes ago",
+        "Service":  "web",
+        "Size":  "0B",
+        "State":  "running",
+        "Status":  "Up 2 minutes (healthy)"
+    }
+]

@@ -1,0 +1,45 @@
+﻿{
+    "value":  [
+                  {
+                      "ID":  "sha256:9351801938e9dc33e43c2fcdd79d9e5cf8bb5ce7e8bee5e972c8b09f0d9d5b6e",
+                      "ContainerName":  "the-antagonist-rag_api-1",
+                      "Repository":  "the-antagonist-rag",
+                      "Tag":  "latest",
+                      "Platform":  "linux/amd64",
+                      "Size":  436970550,
+                      "Created":  "2026-10-18T14:00:33.98443859Z",
+                      "LastTagTime":  "2026-10-18T14:01:03.471545828Z"
+                  },
+                  {
+                      "ID":  "sha256:9351801938e9dc33e43c2fcdd79d9e5cf8bb5ce7e8bee5e972c8b09f0d9d5b6e",
+                      "ContainerName":  "the-antagonist-ingest-1",
+                      "Repository":  "the-antagonist-rag",
+                      "Tag":  "latest",
+                      "Platform":  "linux/amd64",
+                      "Size":  436970550,
+                      "Created":  "2026-10-18T14:00:33.98443859Z",
+                      "LastTagTime":  "2026-10-18T14:01:03.471545828Z"
+                  },
+                  {
+                      "ID":  "sha256:d4ecb5d0066bba31ed3d64aa7b2306626eaad67be4b3cfc32f0a7a44425586f9",
+                      "ContainerName":  "the-antagonist-web-1",
+                      "Repository":  "the-antagonist-web",
+                      "Tag":  "latest",
+                      "Platform":  "linux/amd64",
+                      "Size":  25994998,
+                      "Created":  "2026-10-18T14:00:43.24923112Z",
+                      "LastTagTime":  "2026-10-18T14:00:44.053657224Z"
+                  },
+                  {
+                      "ID":  "sha256:74e307eeec673d1a6da75f5bec80319d4e3b630925e600f15854a23107902997",
+                      "ContainerName":  "the-antagonist-api-1",
+                      "Repository":  "the-antagonist-api",
+                      "Tag":  "latest",
+                      "Platform":  "linux/amd64",
+                      "Size":  71566886,
+                      "Created":  "2026-10-18T13:59:53.643183504Z",
+                      "LastTagTime":  "2026-10-18T13:59:55.217719643Z"
+                  }
+              ],
+    "Count":  4
+}

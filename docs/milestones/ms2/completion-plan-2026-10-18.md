@@ -2,9 +2,24 @@
 
 Prepared October 18, 2026. **Draft for review, pending the revised TA/professor instructions.**
 
-This plan is for finishing the **milestone-two submission**, not the entire future product. It assumes two available implementers, Harel and Martin, and approximately four hours. Pam's environment and reproducibility responsibilities are explicitly covered below; her availability is not assumed. The assignments are proposals, not recorded acceptance by Martin or Pam.
+This plan is for finishing the **milestone-two submission**, not the entire future product. It assumes two available implementers, Harel and Martin, and approximately four hours. **Pam is unavailable; Martin covers her runtime responsibilities.** Martin has undertaken the local startup/model acceptance below. Other assignments remain proposals unless their completion and review are recorded.
 
-Only this planning document is being added now. The tasks below have not been performed as part of this review.
+The original review added only this plan. The execution update below records subsequent work; the original schedule is not a record of completed tasks.
+
+## Execution update: Martin, October 18
+
+See [Martin's handoff to Harel](evidence/martin-2026-10-18/README.md) and the [acceptance summary](evidence/martin-2026-10-18/acceptance-summary.json) for commands, versions and evidence.
+
+Martin ran the system on Windows using Docker Desktop Linux containers at checkout commit `9fa87067b6317848fca3441c6eb342a687160c7f`. He chose the original working directory, not a separate checkout/worktree. Existing font/snapshot changes and editor settings were left untouched and are excluded from this handoff. **This proves another-machine local execution, not clean-checkout acceptance.**
+
+| Assignment | Recorded completion | Still open |
+|---|---|---|
+| M1 | Ingestion exited 0 after 893 seconds; API, RAG and web healthy; live API readiness passed. Release checkpoint downloaded, archive/manifest/seven file hashes verified, and active reranking demonstrated on five candidates. | Clean-checkout acceptance and validation of the final merged candidate. |
+| M2 | Saved a real query with five metadata contexts: unadjusted payroll `PAYNSA` moved from rank 2 to 1, ahead of adjusted `PAYEMS`. Index reports 1,000 series and 1,288 chunks with catalog/encoder/document identities. | Independent 12-case labels, broader semantics review, numerical/abstention/date examples and actual collection-name capture. Retrieval success is not raw-text interpretation or verdict accuracy. |
+| M3 | Read-only artifact mount verified; root credential file is ignored and excluded from the handoff. | Restart/index reuse, missing-model and other failure checks, broader credential review, runbook corrections and stale Makefile target removal. |
+| M4 | Runtime/data evidence and this handoff prepared for Harel. | Harel's review, slide integration and reciprocal teach-back. |
+
+Readiness, model hashes, read-only mount and multi-candidate ranking were rechecked before publication. No new independent quality benchmark, broad test-suite run, presentation rehearsal or submission freeze is claimed.
 
 ## 1. Starting point and scope
 
@@ -27,10 +42,10 @@ The practical objective is: **another teammate can start the selected system, de
 | Area | Current evidence | Remaining acceptance work |
 |---|---|---|
 | Single-claim application | Frontend → Nginx → API → RAG → grounding → FRED → deterministic verifier → evidence UI is implemented. | Teammate demonstration against the final candidate; capture a concise real example and a failure/abstention. |
-| Metadata and retrieval | Pinned 1,000-series catalog; sentence chunking; recorded index of 1,288 chunks; exact-ID/alias and semantic search paths. | Martin reviews semantics and reproduces ingestion/query evidence on his machine. Record the actual collection and versions. |
-| Trained model | MiniLM actively reranks up to five candidates. Frozen EmbeddingGemma supplies vectors. The old logistic selector and verdict tree are retired. | Make the selected checkpoint accessible and verifiable outside Harel's machine; explain training and compare ranking honestly. |
+| Metadata and retrieval | Pinned 1,000-series catalog; sentence chunking; 1,288 chunks reproduced on Martin's machine, with a saved real query/context result. | Complete semantics review and record the actual collection name; catalog/encoder/document versions are captured. |
+| Trained model | MiniLM actively reranks up to five candidates. Martin verified release access, hashes, loading and applied ranking. Frozen EmbeddingGemma supplies vectors. The old logistic selector and verdict tree are retired. | Explain training and compare ranking honestly; recheck model availability on the final candidate. |
 | Interpretation and arithmetic | Rules resolve supported subjects, dates and operations. Exact calculations, relative dates, annual completeness and abstention guards exist. | Review representative supported and unsupported inputs. Do not turn this into an unrestricted parser rewrite. |
-| Containers and tests | Compose, uv/npm locks, test images, four CI jobs, browser checks and live smoke scripts exist. | Independent clean start, artifact restore, readiness/fallback checks, and final-candidate validation. |
+| Containers and tests | Compose, uv/npm locks, test images, four CI jobs, browser checks and live smoke scripts exist. Martin's local startup, artifact restore and readiness passed. | Clean-checkout acceptance, restart/fallback checks, and final-candidate validation. |
 | Evaluation | Source-separated experimental results and many regression checks are recorded. | Human review of labels/semantics; a clearly bounded acceptance sample; explicit distinction from independent generalization evaluation. |
 | Submission | Extensive setup/architecture/release documents exist. | Reconciled current status, mockup reference, screenshots/logs, slides, cross-component rehearsal, frozen commit and submission receipt. |
 
@@ -47,7 +62,7 @@ Important limits to preserve:
 These are small, specific tasks rather than reasons to rebuild the application.
 
 1. **Stale commands:** root `Makefile` still defines `train` and `train-verdict`, although their Compose services were removed. Remove those obsolete targets and their `.PHONY` entries; do not restore the retired models to make the commands work.
-2. **Checkpoint handoff:** the selected checkpoint is local and ignored by Git. A fresh checkout can be healthy while reporting `reranker.available: false`. Export alone requires an existing trained checkpoint. A reproducible inference demonstration needs a documented artifact delivery/restore route with hashes and access verified by the recipient.
+2. **Checkpoint handoff:** at the original review, the selected checkpoint was local and ignored by Git. A fresh checkout can be healthy while reporting `reranker.available: false`. Export alone requires an existing trained checkpoint. **Recipient verification is now recorded:** Martin downloaded the [versioned release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1), verified hashes and demonstrated active inference; see his handoff. The ignored weights remain outside Git.
 3. **Training portability:** the current recipe is in `experiments/harel/semantic-grounding-2026-10/`, uses an author-specific Python path and a CUDA environment freeze, and trains/evaluates more than model A. The experiment has no `pyproject.toml`; `ml/Dockerfile` packages the exporter/tests, not MiniLM training. Confirm whether the revised rubric requires containerized training. If it does, this becomes a bounded replacement task, not an invisible addition to the four-hour plan.
 4. **Status drift:** `docs/team/README.md` still recommends finding active work by TODO markers and lists only seven decisions. The tracker dashboard still says the remote/artifacts are unrecorded. Some future pages say CI does not exist, and some grounding/model notes still describe retired classifiers. Add a clear current-status view and supersession pointers; preserve dated results.
 5. **Evaluation acceptance:** `docs/research/annotation-protocol.md` is still a placeholder. Source-use review, independent human review and another-machine acceptance are not established by green CI.
@@ -90,7 +105,7 @@ Primary locations: `services/api/`, `services/rag_api/` except the model files r
 | Frontend image/build and UI/API path explanation | Harel | Martin |
 | Clean-machine rehearsal and runtime acceptance record | Martin | Harel |
 
-If Pam is available, give her **M1 and M3**, including their files and runtime evidence. Martin then spends that released time on source/label review, live API coverage and data explanations. Record the transfer once; Martin and Pam must not both edit the runtime files. If Pam participates in evaluation, include her in the final teach-back. Do not record her sign-off without her review.
+Pam is unavailable for this sprint. Martin retains **M1 and M3**, including runtime evidence, as well as his data/review tasks. No Pam review or sign-off is claimed. Reassign explicitly if availability changes; do not create overlapping runtime-file ownership.
 
 ## 5. Four-hour sequence and dependency checkpoints
 
@@ -111,7 +126,7 @@ If only three hours are available, reuse existing permitted screenshots/reports 
 
 ## 6. File ownership and Git rules
 
-Use two short branches from the **same agreed base commit**, for example `ms2/harel-model-demo` and `ms2/martin-runtime-data`. Work in separate local clones/worktrees. Do not switch branches under another person's working directory. The following is a one-writer allocation for this sprint:
+Use two short branches from the **same agreed base commit**, for example `ms2/harel-model-demo` and `ms2/martin-runtime-data`. Martin chose to use his original local checkout, without a separate worktree; his publication branch starts at `9fa87067b6317848fca3441c6eb342a687160c7f`, matching `origin/main` when fetched for this handoff. Preserve unrelated local changes and commit only the intended handoff files. Do not switch branches under another person's working directory. The following is a one-writer allocation for this sprint:
 
 | Writer | Files / areas |
 |---|---|
@@ -124,7 +139,7 @@ Use two short branches from the **same agreed base commit**, for example `ms2/ha
 | Martin | New runtime/data evidence: `docs/milestones/ms2/evidence/martin-2026-10-18/` |
 | Frozen by default | `packages/contracts/`, generated schemas/types, catalog bytes, chunking policy, verifier policy and selected checkpoint. If a necessary change arises, explicitly reassign affected files and coordinate producer/consumer updates before editing. |
 
-The two evidence subdirectories are **proposed outputs**, not existing evidence. Keep only small sanitized files there; place large/generated artifacts outside Git with an accessible versioned reference. Harel alone edits their shared index. Do not overwrite earlier dated JSON reports.
+Martin's evidence subdirectory now contains the recorded runtime/model handoff; Harel's remains a proposed output unless separately recorded. Keep only small sanitized files there; place large/generated artifacts outside Git with an accessible versioned reference. Harel alone edits their shared index. Do not overwrite earlier dated JSON reports.
 
 Workflow:
 

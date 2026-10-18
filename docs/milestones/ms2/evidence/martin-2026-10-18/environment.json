@@ -1,0 +1,59 @@
+﻿{
+    "captured_at":  "2026-10-18T11:17:41.9412551-03:00",
+    "checkout_commit":  "9fa87067b6317848fca3441c6eb342a687160c7f",
+    "branch":  "feat/metadata-only-chroma",
+    "clean_checkout":  false,
+    "existing_modified_paths":  [
+                                    "apps/web/public/fonts/geist-mono-44745446.woff2",
+                                    "apps/web/tests/e2e/snapshots/desktop/linux/claim-review.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/linux/demo-review.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/linux/evidence-drawer.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/linux/evidence-map.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/linux/input.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/linux/perspectives.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/win32/claim-review.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/win32/demo-review.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/win32/evidence-drawer.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/win32/evidence-map.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/win32/input.png",
+                                    "apps/web/tests/e2e/snapshots/desktop/win32/perspectives.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/linux/claim-review.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/linux/demo-review.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/linux/evidence-drawer.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/linux/evidence-map.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/linux/input.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/linux/perspectives.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/win32/claim-review.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/win32/demo-review.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/win32/evidence-drawer.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/win32/evidence-map.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/win32/input.png",
+                                    "apps/web/tests/e2e/snapshots/mobile/win32/perspectives.png"
+                                ],
+    "untracked_paths":  [
+                            ".vscode/settings.json",
+                            "docs/milestones/ms2/evidence/martin-2026-10-18/checksums.json",
+                            "docs/milestones/ms2/evidence/martin-2026-10-18/rag-readiness.json",
+                            "docs/milestones/ms2/evidence/martin-2026-10-18/search-request.json"
+                        ],
+    "limitation":  "Acceptance uses the existing checkout by Martin request. Pre-existing modified font/snapshot files and untracked editor settings were not changed. This is not clean-checkout acceptance.",
+    "github_login":  "mayerkrebs",
+    "release_download_access_verified":  true,
+    "host":  {
+                 "os":  "Microsoft Windows 11 Pro",
+                 "version":  "10.0.26200",
+                 "architecture":  "64-bit"
+             },
+    "docker":  {
+                   "client_version":  "29.7.2",
+                   "server_version":  "29.7.2",
+                   "compose_version":  "5.5.1",
+                   "operating_system":  "Docker Desktop",
+                   "os_type":  "linux",
+                   "architecture":  "x86_64",
+                   "cpus":  16,
+                   "memory_bytes":  16500023296
+               },
+    "artifact_mount_read_only":  true,
+    "secrets_included":  false
+}
