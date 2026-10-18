@@ -1,11 +1,23 @@
 # Joint review: first 20 golden claims
 
-Status: **Prepared; review not yet completed.** Intended reviewers: Harel and Martin together.
-Review date: __________
+Status: **Joint label review completed: 20/20 existing labels confirmed.**
+Reviewers: Harel and Martin together. Review date: October 18, 2026.
+
+Completion is recorded from Martin's explicit confirmation that the team went
+over all 20 questions and found them correct. No revised labels were supplied.
+Observation values, acquisition dates and item-specific rationales were not
+provided in that confirmation; those blanks remain unfilled rather than
+invented. This is joint review with existing labels visible, not independent
+annotation or evidence of live raw-text application accuracy.
 
 These are the first 20 records from `golden_dataset/golden_claims.jsonl`, in their original order. Claim text, IDs, current labels and matching check specifications are copied unchanged. Existing labels are visible. This is a joint review of previously evaluated, team-authored material; it is not independent annotation or an untouched benchmark.
 
-For each item, inspect the interpretation and supporting observations, then record your joint decision and reason. Record the source and acquisition date for any observation values. A correct dataset check does not imply that the live application can parse the original sentence. Note parser/retrieval limitations separately from label correctness. No live data was fetched or evaluation rerun to prepare this sheet.
+The original preparation copied the interpretation and check specifications
+below without fetching live data or rerunning evaluation. The subsequent joint
+decision is to keep each label. A correct dataset check does not imply that the
+live application can parse the original sentence; the separate full-dataset
+evaluation in the [completion plan](../../completion-plan-2026-10-18.md)
+records application results.
 
 Check notation: `a` is the reference side and `b` is the side the claim describes; `higher` means b > a, `lower` means b < a, and `same` means b = a. Each side lists a series ID and period. Other fields retain the dataset's existing definitions; see the [golden dataset README](../../../../../golden_dataset/README.md).
 
@@ -47,7 +59,7 @@ Series reference: [UNRATE](https://fred.stlouisfed.org/series/UNRATE).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -82,7 +94,7 @@ Series reference: [UNRATE](https://fred.stlouisfed.org/series/UNRATE).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -117,7 +129,7 @@ Series reference: [UNRATE](https://fred.stlouisfed.org/series/UNRATE).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -152,7 +164,7 @@ Series reference: [UNRATE](https://fred.stlouisfed.org/series/UNRATE).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -187,7 +199,7 @@ Series reference: [UNRATE](https://fred.stlouisfed.org/series/UNRATE).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -222,7 +234,7 @@ Series reference: [CIVPART](https://fred.stlouisfed.org/series/CIVPART).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -257,7 +269,7 @@ Series reference: [EMRATIO](https://fred.stlouisfed.org/series/EMRATIO).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -292,7 +304,7 @@ Series reference: [U6RATE](https://fred.stlouisfed.org/series/U6RATE).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -327,7 +339,7 @@ Series reference: [JTSJOL](https://fred.stlouisfed.org/series/JTSJOL).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -362,7 +374,7 @@ Series reference: [PAYEMS](https://fred.stlouisfed.org/series/PAYEMS).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -397,7 +409,7 @@ Series reference: [CCSA](https://fred.stlouisfed.org/series/CCSA).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -432,7 +444,7 @@ Series reference: [APU0000708111](https://fred.stlouisfed.org/series/APU00007081
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -467,7 +479,7 @@ Series reference: [CUSR0000SAH1](https://fred.stlouisfed.org/series/CUSR0000SAH1
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -502,7 +514,7 @@ Series reference: [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -537,7 +549,7 @@ Series reference: [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -572,7 +584,7 @@ Series reference: [FEDFUNDS](https://fred.stlouisfed.org/series/FEDFUNDS).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -607,7 +619,7 @@ Series reference: [DGS2](https://fred.stlouisfed.org/series/DGS2).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -642,7 +654,7 @@ Series reference: [DGS30](https://fred.stlouisfed.org/series/DGS30).
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -677,7 +689,7 @@ Series reference: [MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________
 
@@ -712,6 +724,6 @@ Series reference: [MORTGAGE15US](https://fred.stlouisfed.org/series/MORTGAGE15US
 ```
 
 - Evidence values, source and acquisition date: __________
-- Joint decision (keep label / revise label / unresolved): **Pending**
+- Joint decision (keep label / revise label / unresolved): **Keep label (joint confirmation)**
 - Agreed label, if revised: __________
 - Reason, ambiguity or application limitation: __________

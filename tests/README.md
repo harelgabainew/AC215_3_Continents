@@ -51,6 +51,7 @@ the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 | `unit/test_calculations.py` | Percent rounding, baseline guards, same-month year-over-year, complete annual means and bounded acquisition |
 | `unit/test_catalog_examples.py` | All 3,000 templates across 1,000 series, synthetic arithmetic and unit-aware amounts |
 | `unit/test_grounding_evaluation.py` | Development evaluation and retrieval-failure accounting |
+| `unit/test_golden_evaluation.py` | Frozen raw-text scoring, label mapping, abstention/error denominators, sanitized failures and unchanged sentences |
 | `unit/test_verifier.py` | Exact decimal predicates; units, geography, period, missing data and provenance checks |
 | `unit/test_observations.py` | Official HTTP request, missing values, corrupt payloads, sanitized provider failures |
 | `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
@@ -76,6 +77,17 @@ uv run --project services/api --locked python scripts/smoke_calculations.py
 $env:ANTAGONIST_LIVE_TESTS = '1'
 uv run --project services/api --locked python -m pytest -q tests/e2e tests/integration/test_catalog_retrieval.py
 Remove-Item Env:ANTAGONIST_LIVE_TESTS
+```
+
+For the complete frozen golden raw-text evaluation, use
+`python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json`.
+It requires active RAG and full live API readiness and never rewrites the dataset.
+See [the golden dataset guide](../golden_dataset/README.md#evaluate-the-live-application-without-changing-labels)
+for mapping, denominators and limitations. Its scoring regression tests can run
+without Docker or FRED:
+
+```powershell
+uv run --no-project --with pytest==8.4.2 python -m pytest -q tests\unit\test_golden_evaluation.py
 ```
 
 The live test checks current values against their arithmetic, not a hard-coded

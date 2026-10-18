@@ -18,6 +18,33 @@ uv run --no-project python -m golden_dataset.verify_claims
 It needs only the Python standard library. Tests:
 `uv run --no-project --with pytest python -m pytest tests/unit/test_golden_dataset.py`.
 
+## Evaluate the live application without changing labels
+
+From the repository root, with the live stack and active trained reranker ready:
+
+```powershell
+python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json
+```
+
+This sends every original sentence to the web proxy's analysis endpoint and
+compares its result with the existing dataset label. It does not pass check
+specifications to the application, normalize wording, retrain or rewrite labels.
+The report preserves every response and counts all claims, including errors, in
+the accuracy denominator. Existing output files are never overwritten.
+
+Only `in_scope` + `INSUFFICIENT_EVIDENCE` maps to `NO_CONCLUSION`.
+Interpretation abstentions (`ambiguous` or `not_verifiable`, with no verdict)
+are separate `ABSTAIN` outcomes, not automatic correct missing-evidence labels.
+Decided accuracy is undefined when the application decides no claims.
+This measures the full raw-text pipeline, not reranker ranking accuracy.
+
+The report pins input hashes, the reference date, code/evaluator identities and
+before/after model/index readiness. Labels are frozen for comparison, not freshly
+revalidated against provider revisions. `verify_claims.py` is a different,
+label-writing operation; do not run it as part of this frozen-label evaluation.
+Team-authored/reused claims and a joint label review do not form an untouched
+independent benchmark.
+
 ## Labels
 
 | Label | Contract (`eligibility`, `verdict`) | Meaning |

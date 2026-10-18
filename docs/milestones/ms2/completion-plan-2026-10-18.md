@@ -15,13 +15,109 @@ Martin ran the system on Windows using Docker Desktop Linux containers at checko
 | Assignment | Recorded completion | Still open |
 |---|---|---|
 | M1 | Ingestion exited 0 after 893 seconds; API, RAG and web healthy; live API readiness passed. Release checkpoint downloaded, archive/manifest/seven file hashes verified, and active reranking demonstrated on five candidates. | Clean-checkout acceptance and validation of the final merged candidate. |
-| M2 | Saved a real query with five metadata contexts: unadjusted payroll `PAYNSA` moved from rank 2 to 1, ahead of adjusted `PAYEMS`. Index reports 1,000 series and 1,288 chunks with catalog/encoder/document identities. | Independent 12-case labels, broader semantics review, numerical/abstention/date examples and actual collection-name capture. Retrieval success is not raw-text interpretation or verdict accuracy. |
+| M2 | Saved real retrieval evidence, completed the full 174-claim raw-text evaluation below, and recorded Martin/Harel's joint confirmation of the first 20 labels. Index reports 1,000 series and 1,288 chunks with catalog/encoder/document identities. | Independent annotation, broader semantics review, additional numerical/date examples and actual collection-name capture. Joint review with labels visible is not independent annotation; retrieval success is not verdict accuracy. |
 | M3 | Read-only artifact mount verified; root credential file is ignored and excluded from the handoff. | Restart/index reuse, missing-model and other failure checks, broader credential review, runbook corrections and stale Makefile target removal. |
 | M4 | Runtime/data evidence and this handoff prepared for Harel. | Harel's review, slide integration and reciprocal teach-back. |
 
 Readiness, model hashes, read-only mount and multi-candidate ranking were rechecked before publication. No new independent quality benchmark, broad test-suite run, presentation rehearsal or submission freeze is claimed.
 
 Integration update: Harel reviewed Martin's recorded evidence against the selected release's hashes, model/policy identities and retrieval results. Both handoffs are now combined, with original JSON captures preserved. The pending-review statements in the original handoff describe its publication time; slide integration, reciprocal teach-back and clean-checkout acceptance remain open. This merge is development integration, not milestone completion.
+
+### Full golden raw-text evaluation: October 18
+
+**Overall exact label accuracy: 1/174 = approximately 0.5747126436781609%
+(0.57% rounded).** Every original golden sentence was submitted unchanged to
+the live web -> API -> active RAG -> rule interpretation -> deterministic
+verification pipeline. The dataset/check specifications were not supplied as
+answers or interpretation hints, and no labels, aliases, grammar or weights were
+changed to improve the measured result.
+
+Evidence: [all 174 inputs, raw responses and metrics](evidence/martin-2026-10-18/golden-raw-text-live.json).
+Reproduction from the repository root:
+
+```powershell
+python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json
+```
+
+The evaluator refuses to overwrite an existing report. The recorded run used
+checkout `cffc0029bce9f9bb9179ffca3aac2dd99955d7c4`, Windows, client Python
+3.14.6, and the existing Docker stack; runtime source is unchanged from the
+accepted sprint base `9fa8706`. Run time was 12:22:19-12:34:46 UTC-03
+(15:22:19-15:34:46 UTC), with explicit reference date `2026-10-18` and UTC
+time zone. The evaluator's source hash is recorded in the JSON. This remains
+the original working directory, not clean-checkout acceptance.
+
+The frozen golden SHA-256 is
+`2aacd2ea5cf61738ccca2a61bc83cad43af6f5a42c022ba5c0e5671f58a0af5a`;
+checks SHA-256 is
+`1d8a3c07c92cb2fe18ed04a25cc853890f9974451155c9f07e08acf82cd46420`.
+The input hash and model/index identities were unchanged across the run.
+RAG was active/available with model `cross-encoder-16cd8f0835fdc919`,
+policy `preserve-rules-dollar-basis-v2`, 1,000 series and 1,288 chunks.
+171 claim responses report applied reranking; the other three were separately
+confirmed to be legitimate single-candidate skips (`M2` once and `PCE` twice),
+not missing-model failures.
+
+| Golden label | Claims | Exact matches | Interpretation abstentions |
+|---|---:|---:|---:|
+| SUPPORTED | 75 | 0 | 75 |
+| REFUTED | 70 | 1 | 69 |
+| NO_CONCLUSION | 18 | 0 | 18 |
+| OUT_OF_SCOPE | 11 | 0 | 11 |
+| **Total** | **174** | **1** | **173** |
+
+- **Decided coverage:** 1/174 (0.57%); among the 145 factual supported/refuted
+  gold labels, 1/145 was decided.
+- **Accuracy on decided claims:** 1/1 (100%), with zero wrong decided verdicts.
+  One answer is far too little coverage to describe the system as 100% accurate.
+- **Interpretation abstentions:** 173/174, all with
+  `UNRESOLVED_INTERPRETATION`. These count as incorrect in exact label accuracy,
+  not as successful `NO_CONCLUSION` or `OUT_OF_SCOPE` predictions.
+- **Request/response-validation errors:** 0/174. Every dataset ID appears once,
+  in the original order; independent recomputation from all saved raw responses
+  confirms 1/174.
+
+Label mapping follows the golden contract: `in_scope` + `SUPPORTED`/`REFUTED`
+keeps that verdict; `in_scope` + `INSUFFICIENT_EVIDENCE` maps to
+`NO_CONCLUSION`; `out_of_scope` + null maps to `OUT_OF_SCOPE`. An `ambiguous`
+or `not_verifiable` null verdict is a distinct `ABSTAIN`, not a golden label.
+Errors would remain in the full denominator rather than being dropped.
+
+**Why coverage is low:** the saved responses expose 141 unresolved
+`interpretation` cases and 32 unresolved `series_id` cases. A separate check
+with the actual deployed parser confirms 141 sentences do not match its
+closed full-sentence grammar and 32 match a grammar but lack an exact reviewed
+subject alias. For example, "the unemployment rate" is not the reviewed
+"U.S. unemployment rate" alias. Semantic retrieval and neural ordering do not
+authorize the rule grounder to adopt an unreviewed interpretation.
+
+The only decided claim is `dgs30-2022-vs-2023`: "The 30-year Treasury yield was
+lower on October 19, 2023 than on October 19, 2022." FRED returned 4.15% for
+2022-10-19 and 5.11% for 2023-10-19 (acquired 2026-10-18T15:23:55Z);
+the +0.96 percentage-point change correctly **REFUTES** "lower," matching gold.
+The other 173 abstentions have no numerical observations or calculations.
+
+**Joint review versus model accuracy:** Martin reports that Harel and Martin
+went over the first 20 questions and confirmed all 20 existing labels.
+The [joint-review sheet](evidence/harel-2026-10-18/golden-first-20-joint-review.md)
+records **20/20 label agreement**, attributed to that confirmation, without
+inventing observation values or item-specific rationales. On those same 20 raw
+sentences, the application gets **1/20 (5%)**, abstaining on 19. Human agreement
+does not establish successful parsing or 20/20 application accuracy.
+
+This is a reused, team-authored regression/coverage evaluation, not an untouched
+generalization benchmark or reranker top-1 score. Frozen labels were not freshly
+revalidated against all current FRED observations; provider revisions remain a
+limitation. The immediate product gap is interpretation/alias coverage, not a
+demonstrated numerical-verifier error. Any future grammar/alias expansion needs
+its own reviewed scope and tests, followed by a new run against unchanged
+labels. No such product changes are included in this evaluation.
+
+Evaluator validation:
+`uv run --no-project --with pytest==8.4.2 python -m pytest -q tests\unit\test_golden_evaluation.py`
+**passed: 15 tests**. These cover exact label mapping, abstention/error
+denominators, unchanged sentences, sanitized failures and wrong decided
+verdicts. Broader milestone gates, final CI and submission freeze remain open.
 
 ## 1. Starting point and scope
 
