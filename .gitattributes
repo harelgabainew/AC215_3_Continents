@@ -5,3 +5,6 @@ ml/data/examples/*.jsonl text eol=lf
 experiments/harel/semantic-grounding-2026-10/data/*.jsonl -text
 # Match the frontend formatter on Windows and in Linux containers.
 apps/web/** text eol=lf
+# Binary assets must never pass through the frontend text normalization rule.
+*.png binary
+*.woff2 binary
