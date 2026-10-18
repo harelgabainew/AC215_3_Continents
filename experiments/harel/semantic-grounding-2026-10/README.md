@@ -1,5 +1,11 @@
 # Semantic grounding experiments - October 17, 2026
 
+**October 18 recheck:** [Fresh RAG comparison and old-model role check](rag-recheck-2026-10-18.md)
+reruns 279 searches with the frozen reranker, including 28 new diagnostic queries.
+It confirms gains on authored/golden claims and records remaining official-text
+and real-versus-nominal regressions. It does not enable active reranking or remove
+models; the original experiment below is retained unchanged.
+
 **Follow-up:** A's frozen checkpoint now has an optional
 [RAG shadow integration](../../../docs/milestones/ms2/reranker-shadow.md).
 It records alternative rankings while preserving application results. The report

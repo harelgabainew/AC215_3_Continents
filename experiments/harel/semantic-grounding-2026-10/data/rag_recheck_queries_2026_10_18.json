@@ -1,0 +1,42 @@
+{
+  "origin": "Agent-authored diagnostic queries, written after the original results were known and before this run's predictions. Not an independent human benchmark.",
+  "label_basis": "Series titles, units, frequencies and seasonal-adjustment fields in the pinned FRED catalog. Labels identify the requested series, not the truth of the stated direction.",
+  "rows": [
+    {"id": "new-01", "target": "UNRATE", "query": "Among people in the U.S. civilian labor force, the seasonally adjusted percentage unemployed went up in June 2024 compared with May."},
+    {"id": "new-02", "target": "UNEMPLOY", "query": "The seasonally adjusted number of unemployed people in the United States was larger in June 2024 than May, measured in thousands of persons."},
+    {"id": "new-03", "target": "U6RATE", "query": "The seasonally adjusted U-6 percentage, including marginally attached workers and involuntary part-time workers, fell between May and June 2024."},
+    {"id": "new-04", "target": "PAYEMS", "query": "After seasonal adjustment, the U.S. total nonfarm payroll employee count was higher in June 2024 than in May."},
+    {"id": "new-05", "target": "PAYNSA", "query": "Before any seasonal adjustment, the U.S. total nonfarm payroll employee count was higher in June 2024 than in May."},
+    {"id": "new-06", "target": "CPIAUCSL", "query": "The seasonally adjusted all-items CPI-U index for the U.S. city average, on the 1982-84 base, rose from May to June 2024."},
+    {"id": "new-07", "target": "CPIAUCNS", "query": "The unadjusted all-items CPI-U index for the U.S. city average, on the 1982-84 base, rose from May to June 2024."},
+    {"id": "new-08", "target": "CPILFESL", "query": "For urban U.S. consumers, the seasonally adjusted CPI index excluding both food and energy increased in June 2024 relative to May."},
+    {"id": "new-09", "target": "PCEPI", "query": "The monthly seasonally adjusted chain-type price index for all U.S. personal consumption expenditures was higher in June 2024 than May."},
+    {"id": "new-10", "target": "PCEPILFE", "query": "The monthly seasonally adjusted PCE chain-type price index leaving out food and energy increased between May and June 2024."},
+    {"id": "new-11", "target": "GDP", "query": "U.S. quarterly gross domestic product measured in current billions of dollars at a seasonally adjusted annual rate increased from the first to the second quarter of 2024."},
+    {"id": "new-12", "target": "GDPC1", "query": "U.S. quarterly gross domestic product measured in chained 2017 billions of dollars at a seasonally adjusted annual rate increased from the first to the second quarter of 2024."},
+    {"id": "new-13", "target": "DGS2", "query": "The daily investment-basis market yield for U.S. Treasuries at two-year constant maturity was lower on October 19, 2023 than October 19, 2022."},
+    {"id": "new-14", "target": "DGS10", "query": "The daily investment-basis market yield for U.S. Treasuries at ten-year constant maturity was lower on October 19, 2023 than October 19, 2022."},
+    {"id": "new-15", "target": "DGS30", "query": "The daily investment-basis market yield for U.S. Treasuries at thirty-year constant maturity was lower on October 19, 2023 than October 19, 2022."},
+    {"id": "new-16", "target": "T10Y2Y", "query": "The daily spread calculated as the U.S. ten-year Treasury constant-maturity yield minus the two-year yield widened between January 10 and January 11, 2024."},
+    {"id": "new-17", "target": "MORTGAGE30US", "query": "The U.S. weekly average interest rate on thirty-year fixed mortgages was higher in the week ending January 11, 2024 than the week ending January 4."},
+    {"id": "new-18", "target": "ICSA", "query": "The seasonally adjusted weekly number of new initial claims for U.S. unemployment insurance rose in the week ending June 8, 2024 compared with June 1."},
+    {"id": "new-19", "target": "CCSA", "query": "The seasonally adjusted weekly number of continued claims for U.S. unemployment insurance rose in the week ending June 8, 2024 compared with June 1."},
+    {"id": "new-20", "target": "FEDFUNDS", "query": "The monthly average effective federal funds interest rate was lower in June 2024 than in May 2024."},
+    {"id": "new-21", "target": "DFEDTARU", "query": "The daily upper limit of the federal funds target range was lower on January 11, 2024 than on January 10."},
+    {"id": "new-22", "target": "HOUST", "query": "The total number of new privately owned U.S. housing units started, at a monthly seasonally adjusted annual rate, increased from May to June 2024."},
+    {"id": "new-23", "target": "PERMIT", "query": "The total number of new privately owned U.S. housing units authorized by building permits, at a monthly seasonally adjusted annual rate, increased from May to June 2024."},
+    {"id": "new-24", "target": "RSAFS", "query": "Monthly seasonally adjusted advance U.S. retail and food-services sales in current millions of dollars increased between May and June 2024."},
+    {"id": "new-25", "target": "RRSFS", "query": "Monthly seasonally adjusted advance U.S. retail and food-services sales in millions of 1982-84 CPI-adjusted dollars increased between May and June 2024."},
+    {"id": "new-26", "target": "PCE", "query": "Monthly U.S. personal consumption spending in current billions of dollars at a seasonally adjusted annual rate was higher in June 2024 than May."},
+    {"id": "new-27", "target": "PCEC96", "query": "Monthly U.S. personal consumption spending in chained 2017 billions of dollars at a seasonally adjusted annual rate was higher in June 2024 than May."},
+    {"id": "new-28", "target": "INDPRO", "query": "The monthly seasonally adjusted U.S. total industrial production index, with 2017 equal to 100, rose from May to June 2024."}
+  ],
+  "controls": [
+    {"id": "control-01", "target": "UNRATE", "query": "UNRATE increased from May 2024 to June 2024."},
+    {"id": "control-02", "target": "CPIAUCSL", "query": "CPIAUCSL increased from May 2024 to June 2024."},
+    {"id": "control-03", "target": "PAYNSA", "query": "PAYNSA increased from May 2024 to June 2024."},
+    {"id": "control-04", "target": "DGS30", "query": "DGS30 increased from January 10, 2024 to January 11, 2024."},
+    {"id": "control-05", "target": "UNRATE", "query": "U.S. unemployment rate increased from May 2024 to June 2024."},
+    {"id": "control-06", "target": "DGS30", "query": "The 30-year Treasury yield was lower on October 19, 2023 than on October 19, 2022."}
+  ]
+}
