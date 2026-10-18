@@ -21,6 +21,8 @@ Martin ran the system on Windows using Docker Desktop Linux containers at checko
 
 Readiness, model hashes, read-only mount and multi-candidate ranking were rechecked before publication. No new independent quality benchmark, broad test-suite run, presentation rehearsal or submission freeze is claimed.
 
+Integration update: Harel reviewed Martin's recorded evidence against the selected release's hashes, model/policy identities and retrieval results. Both handoffs are now combined, with original JSON captures preserved. The pending-review statements in the original handoff describe its publication time; slide integration, reciprocal teach-back and clean-checkout acceptance remain open. This merge is development integration, not milestone completion.
+
 ## 1. Starting point and scope
 
 The working repository is `the-antagonist`, on `main` at:
@@ -63,7 +65,7 @@ These are small, specific tasks rather than reasons to rebuild the application.
 
 1. **Stale commands:** root `Makefile` still defines `train` and `train-verdict`, although their Compose services were removed. Remove those obsolete targets and their `.PHONY` entries; do not restore the retired models to make the commands work.
 2. **Checkpoint handoff:** at the original review, the selected checkpoint was local and ignored by Git. A fresh checkout can be healthy while reporting `reranker.available: false`. Export alone requires an existing trained checkpoint. **Recipient verification is now recorded:** Martin downloaded the [versioned release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1), verified hashes and demonstrated active inference; see his handoff. The ignored weights remain outside Git.
-3. **Training portability:** the current recipe is in `experiments/harel/semantic-grounding-2026-10/`, uses an author-specific Python path and a CUDA environment freeze, and trains/evaluates more than model A. The experiment has no `pyproject.toml`; `ml/Dockerfile` packages the exporter/tests, not MiniLM training. Confirm whether the revised rubric requires containerized training. If it does, this becomes a bounded replacement task, not an invisible addition to the four-hour plan.
+3. **Training portability:** the current recipe is in `experiments/harel/semantic-grounding-2026-10/`. H1 replaced the author-specific Python path with a user-selected short environment path and documented the selected model's restore route. The research recipe still uses a CUDA environment freeze and trains/evaluates more than model A. The experiment has no `pyproject.toml`; `ml/Dockerfile` packages the exporter/tests, not MiniLM training. Confirm whether the revised rubric requires containerized training. If it does, this becomes a bounded replacement task, not an invisible addition to the four-hour plan.
 4. **Status drift:** `docs/team/README.md` still recommends finding active work by TODO markers and lists only seven decisions. The tracker dashboard still says the remote/artifacts are unrecorded. Some future pages say CI does not exist, and some grounding/model notes still describe retired classifiers. Add a clear current-status view and supersession pointers; preserve dated results.
 5. **Evaluation acceptance:** `docs/research/annotation-protocol.md` is still a placeholder. Source-use review, independent human review and another-machine acceptance are not established by green CI.
 6. **Presentation evidence:** the milestone directory has technical reports, but does not record a final slides/demo package, the confirmed MS1 mockup reference, team rehearsal or submission receipt. Check for existing material before creating replacements.
@@ -139,7 +141,7 @@ Use two short branches from the **same agreed base commit**, for example `ms2/ha
 | Martin | New runtime/data evidence: `docs/milestones/ms2/evidence/martin-2026-10-18/` |
 | Frozen by default | `packages/contracts/`, generated schemas/types, catalog bytes, chunking policy, verifier policy and selected checkpoint. If a necessary change arises, explicitly reassign affected files and coordinate producer/consumer updates before editing. |
 
-Martin's evidence subdirectory now contains the recorded runtime/model handoff; Harel's remains a proposed output unless separately recorded. Keep only small sanitized files there; place large/generated artifacts outside Git with an accessible versioned reference. Harel alone edits their shared index. Do not overwrite earlier dated JSON reports.
+Both evidence subdirectories now contain their recorded handoffs: [Harel's model bundle and checks](evidence/harel-2026-10-18/H1-model-handoff.md) and [Martin's runtime/model acceptance](evidence/martin-2026-10-18/README.md). Keep only small sanitized files there; place large/generated artifacts outside Git with an accessible versioned reference. Harel alone edits their shared index. Do not overwrite earlier dated JSON reports.
 
 Workflow:
 

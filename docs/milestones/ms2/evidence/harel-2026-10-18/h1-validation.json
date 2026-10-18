@@ -1,0 +1,165 @@
+{
+  "recorded_at_utc": "2026-10-18T13:59:50.707581+00:00",
+  "scope": "H1 artifact handoff; no retraining or runtime changes",
+  "release_url": "https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1",
+  "packaging": {
+    "source_commit": "9fa87067b6317848fca3441c6eb342a687160c7f",
+    "model_version": "cross-encoder-16cd8f0835fdc919",
+    "archive_name": "series-reranker-v1.zip",
+    "archive_bytes": 83438597,
+    "archive_sha256": "265e05877267eea6f07ee1fd93eaa35aeb14eeca4bdf91f4d9bfbaa277577b3d",
+    "manifest_sha256": "a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1",
+    "weights_sha256": "16cd8f0835fdc919b524a122e1f21f6a5a22aac4a68bcd8870e50b5defa31bd8",
+    "model_files_verified": 7,
+    "archive_members": [
+      "series-reranker-v1-LICENSE.txt",
+      "series-reranker-v1-NOTICE.txt",
+      "series-reranker-v1-UPSTREAM.md",
+      "series-reranker-v1/config.json",
+      "series-reranker-v1/config_sentence_transformers.json",
+      "series-reranker-v1/manifest.json",
+      "series-reranker-v1/model.safetensors",
+      "series-reranker-v1/modules.json",
+      "series-reranker-v1/sentence_bert_config.json",
+      "series-reranker-v1/tokenizer.json",
+      "series-reranker-v1/tokenizer_config.json"
+    ],
+    "extraction_identical": true,
+    "upstream_model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "upstream_card_license": "apache-2.0",
+    "martin_acceptance": "pending"
+  },
+  "github_roundtrip": {
+    "passed": true,
+    "stage": "Authenticated draft asset download before publication",
+    "archive_bytes": 83438597,
+    "archive_sha256": "265e05877267eea6f07ee1fd93eaa35aeb14eeca4bdf91f4d9bfbaa277577b3d",
+    "documented_powershell_download_extract_and_hash_checks": "passed in a separate artifact directory",
+    "exact_model_file_inventory_and_all_hashes": "passed",
+    "recipient_account_access": "not yet verified by Martin"
+  },
+  "offline_cpu_test": {
+    "test": "tests/integration/test_reranker_runtime.py::test_exported_checkpoint_matches_frozen_experiment_on_cpu",
+    "container_image_id": "sha256:5c53412376fbb86ce5f959c4f90b2e5661de9f92115de14b25771b6859d2c7b7",
+    "network": "none",
+    "artifact_mount": "clean ZIP extraction, read-only",
+    "command": "docker run --rm --network none --mount type=bind,source=<absolute-restored-path>,target=/models,readonly -e RERANKER_TEST_MODEL_PATH=/models/series-reranker-v1 the-antagonist-rag-tests python -m pytest -q tests/integration/test_reranker_runtime.py::test_exported_checkpoint_matches_frozen_experiment_on_cpu",
+    "exit_code": 0,
+    "tests_passed": 1,
+    "frozen_cases_checked": 3,
+    "seconds_reported_by_pytest": 15.33,
+    "warnings": 1,
+    "warning": "Existing Chroma asyncio.iscoroutinefunction deprecation",
+    "checked": [
+      "checkpoint identity",
+      "guarded order",
+      "logits within atol=2e-4/rtol=1e-5",
+      "input records unchanged"
+    ]
+  },
+  "live_http": {
+    "environment": "Existing local stack using the identical original artifact; not a cold-machine startup",
+    "rag_ready": {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d"
+    },
+    "reranker": {
+      "mode": "active",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null
+    },
+    "query": "Without seasonal adjustment, total U.S. nonfarm payroll employment was lower in February 2024 than in January 2024.",
+    "top_k": 5,
+    "results": [
+      {
+        "id": "PAYNSA",
+        "chunk_id": "PAYNSA#2",
+        "match_type": "semantic",
+        "reranking": {
+          "status": "applied",
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "score": -2.8054614067077637,
+          "original_rank": 2,
+          "rank": 1
+        }
+      },
+      {
+        "id": "PAYEMS",
+        "chunk_id": "PAYEMS#2",
+        "match_type": "semantic",
+        "reranking": {
+          "status": "applied",
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "score": -4.030506134033203,
+          "original_rank": 1,
+          "rank": 2
+        }
+      },
+      {
+        "id": "ADPMNUSNERSA",
+        "chunk_id": "ADPMNUSNERSA#0",
+        "match_type": "semantic",
+        "reranking": {
+          "status": "applied",
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "score": -5.126984596252441,
+          "original_rank": 3,
+          "rank": 3
+        }
+      },
+      {
+        "id": "ADPWNUSNERSA",
+        "chunk_id": "ADPWNUSNERSA#0",
+        "match_type": "semantic",
+        "reranking": {
+          "status": "applied",
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "score": -5.889204502105713,
+          "original_rank": 4,
+          "rank": 4
+        }
+      },
+      {
+        "id": "USPRIV",
+        "chunk_id": "USPRIV#0",
+        "match_type": "semantic",
+        "reranking": {
+          "status": "applied",
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "score": -11.565654754638672,
+          "original_rank": 5,
+          "rank": 5
+        }
+      }
+    ],
+    "frontend_proxy_api_ready": {
+      "ready": true,
+      "mode": "live",
+      "series_count": 1000,
+      "natural_language_series": [
+        "CPIAUCSL",
+        "UNRATE",
+        "DGS30",
+        "PAYEMS"
+      ]
+    },
+    "documented_powershell_assertions": "passed"
+  },
+  "not_claimed": [
+    "Independent machine acceptance",
+    "New training run",
+    "New independent model accuracy benchmark",
+    "Whole milestone completion"
+  ]
+}

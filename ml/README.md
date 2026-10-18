@@ -17,6 +17,14 @@ Runtime scoring and ordering live in `services/rag_api/reranker.py` and
 the [experiment](../experiments/harel/semantic-grounding-2026-10/README.md).
 Production code never imports experiments.
 
+For another machine, restore the selected weights from the private
+[GitHub release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1).
+The [H1 handoff guide](../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)
+provides checksums, restore commands and CPU/live validation. This inference
+route needs neither retraining nor Harel's local Python environment.
+
+The following export command is only for an existing training run:
+
 ```powershell
 uv run --project ml --locked python -m antagonist_ml.training.export_reranker --run experiments/harel/semantic-grounding-2026-10/runs/retrieval
 docker compose --profile test run --build --rm ml-tests

@@ -138,6 +138,18 @@ All four numeric outputs agree with their fetched observations; three also have 
 
 ## Files and reproduction
 
+For the selected model A's application inference, use the
+[H1 release and restore guide](../../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md).
+The commands below reproduce the broader research workflow: `retrieval.py`
+trains both A and B and evaluates multiple retrieval systems, not just the
+deployed model. They are not required for Martin's M1 startup.
+
+Without a saved manifest and `--resume`, the script resolves current upstream
+model revisions and records them for that new run. The recorded original
+revisions are in `results/training-provenance.json` and the exported manifest.
+Use a new output/export directory for new training; do not overwrite the
+selected checkpoint or edit hashes to make different weights look identical.
+
 | Location | Responsibility |
 | --- | --- |
 | `dataset.py`, `data/build_challenge.py`, `data/*.jsonl` | Frozen training/evaluation examples and provenance |
@@ -152,13 +164,14 @@ All four numeric outputs agree with their fetched observations; three also have 
 Use Python 3.13 and the isolated environment. The run used PyTorch 2.13.0+cu130, Sentence Transformers 6.1.0 and Transformers 5.19.0; `requirements-freeze.txt` records the exact environment. On Windows use a short environment path to avoid package long-path failures. Installation is from the repository root because the two editable packages use relative paths. The CUDA build needs a compatible NVIDIA driver; CPU runs must use a suitable PyTorch build instead. No production dependency files were changed.
 
 ```powershell
-# From the-antagonist/, using the environment created for this run:
-$python = 'C:\Users\gabai\.cache\antagonist-models-venv\Scripts\python.exe'
+# From the-antagonist/. Choose a short environment path on your own machine:
+$venvPath = 'C:\venvs\antagonist-models'
+$python = Join-Path $venvPath 'Scripts/python.exe'
 $experiment = 'experiments/harel/semantic-grounding-2026-10'
 
-# To create an equivalent environment at another short path:
-# uv venv C:\venvs\antagonist-models --python 3.13
-# uv pip install --python C:\venvs\antagonist-models\Scripts\python.exe -r "$experiment/requirements-freeze.txt"
+# For a new environment only (the recorded CUDA recipe):
+# uv venv $venvPath --python 3.13
+# uv pip install --python $python -r "$experiment/requirements-freeze.txt"
 
 # Frozen files are already provided. These reproduce them from the pinned catalog:
 & $python "$experiment/dataset.py"

@@ -7,6 +7,8 @@ still separate tasks.
 - [October 17 frontend release](frontend-integration-2026-10-17.md): canonical review workspace, cleanup, reliability checks and remaining backend gaps.
 - [Grounding time context](grounding-time-context.md): relative dates, expanded wording, exact-period safeguards, model compatibility and real-data checks.
 - [Active reranking and classifier retirement](reranker-active.md): current RAG ordering, contract v0.7.0 and before/after validation; [D22](../../decisions/D22-active-reranking-and-model-retirement.md).
+- [H1 model handoff](evidence/harel-2026-10-18/H1-model-handoff.md): versioned MiniLM download, checksums, restore instructions and local validation.
+- [Martin's runtime handoff](evidence/martin-2026-10-18/README.md): recipient access/hash checks, startup and active reranking verified on his machine; clean-checkout acceptance and the remaining milestone tasks are still open. Both handoffs have been reviewed together; original JSON captures remain unchanged.
 - [Historical shadow reranker integration](reranker-shadow.md): optional trained cross-encoder in RAG, unchanged analysis responses, CPU evaluation and live regression evidence. Automatic selection remains deferred; see [D21](../../decisions/D21-shadow-series-reranker.md).
 - [Current technical architecture](../../architecture/current-technical-architecture.md): readable component, storage, model and deployment guide.
 - [Whole pipeline logic and flow](../../architecture/claim-verification-flow.md): decision diagrams and a worked claim-to-verdict example.
