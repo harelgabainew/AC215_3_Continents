@@ -1,146 +1,259 @@
 # The Antagonist
 
-Metadata retrieval now uses sentence chunks while retaining the pinned catalog, exact-ID lookup and API-owned observation validation. See [D19](docs/decisions/D19-chunked-metadata-integration.md) and the [RAG setup](services/rag_api/README.md).
+Evidence-grounded checking of quantitative economic claims, built for Harvard
+AC215. Submit a claim, inspect official observations, and follow the calculation
+behind the verdict.
 
-Evidence-grounded checking of quantitative economic claims.
+The application combines FRED metadata retrieval, a project-trained MiniLM
+candidate reranker, rule-based claim interpretation, and deterministic numerical
+verification. **No LLM API key is required.** Candidate relevance is not a truth
+probability; the verifier alone decides numerical verdicts.
 
-The working app supports **exact observation comparisons for 1,000 popular FRED
-series**, with **3,000 executable examples**. Natural-language names and
-amount-of-change claims are also supported for U.S. unemployment (UNRATE),
-nonfarm payroll employment (PAYEMS), and the consumer price index (CPIAUCSL).
-It also supports relative percentage changes, monthly year-over-year comparisons,
-and complete calendar-year averages for those three reviewed monthly series.
-Reviewed 30-year Treasury yield names also resolve to DGS30.
-The trained **MiniLM cross-encoder reranks retrieved metadata candidates**.
-Exact-ID/reviewed-alias grounding and the deterministic verifier remain authoritative.
-The older selector and verdict classifier are retired. See the
-[October 18 release and validation](docs/milestones/ms2/reranker-active.md).
+## Current capabilities and limits
 
-Before the staged grounding update, Martin's evaluation of all 174 original
-team-authored golden sentences produced one correct numerical verdict and 173
-interpretation abstentions (1/174 exact label matches). The first 20 labels were
-jointly confirmed, while the application decided only one of those sentences.
-See the [evaluation report](docs/research/evaluation-report.md) for the difference
-between label review, retrieval ranking and end-to-end interpretation coverage.
-The new staged integration adds reviewed metric phrases, thresholds, changes and
-cross-series checks while preserving the original parser and evidence guards.
-Current regression and live results are in the [golden integration report](golden_dataset/integration-report-2026-10-18.md).
+- Exact-date observation comparisons across a pinned catalog of **1,000 FRED
+  series**, with **3,000 generated executable examples**.
+- Reviewed natural-language metric phrases and bounded comparisons, thresholds,
+  rounded levels, amount changes, relative percentages, percentage points,
+  year-over-year rates and cross-series checks. Language coverage is narrower
+  than catalog coverage; arbitrary paraphrases are not supported.
+- Complete calendar-year means for UNRATE, PAYEMS and CPIAUCSL. Relative dates
+  use an explicit reference clock and time zone.
+- A working **Single claim** interface with verdicts, observations, evidence map,
+  calculations, interpreted readings and provenance.
 
-See the [October 17 frontend release](docs/milestones/ms2/frontend-integration-2026-10-17.md)
-for the canonical review workspace, cleanup and validation. The
-[October 16 integration summary](docs/milestones/ms2/integration-update-2026-10-16.md)
-records the preceding backend/model integration.
+Discussion and screenshot inputs remain explicit demos. Generated perspectives
+and the support/refute/arbiter agents are not integrated backend capabilities.
+The backend examples catalog is not yet connected to the frontend.
 
-To understand how the implemented system fits together, read the
-[technical architecture](docs/architecture/current-technical-architecture.md)
-and [pipeline logic and flow](docs/architecture/claim-verification-flow.md).
+Missing exact observations, unsupported wording and ambiguous interpretations
+abstain rather than invent evidence. Causal claims and historical first-release
+claims remain unsupported. Units, seasonal adjustment and observation frequency
+must match the interpreted claim. See the
+[verification flow](docs/architecture/claim-verification-flow.md) and
+[time context guide](docs/milestones/ms2/grounding-time-context.md).
 
-## Run
+## Architecture
 
-Prerequisites: Docker Desktop with Linux containers, internet access, and a FRED
-API key in the repository-root `.env`:
+```text
+Pinned FRED metadata -> cleaning -> sentence chunks -> embeddings -> persistent Chroma
 
-```dotenv
-FRED_API_KEY=your_key_here
+Frontend -> Analysis API -> metadata search + MiniLM candidate reranking
+                        -> rule-based metrics, dates, operations and units
+                        -> required exact FRED observations
+                        -> validated deterministic calculation -> frontend
 ```
+
+Reviewed metric recognition can supplement semantic results with real indexed
+exact-ID records. Retrieval metadata and observation provenance are validated
+before verification.
+
+| Component | Build definition | Local endpoint |
+|---|---|---|
+| Frontend / Nginx | `apps/web/Dockerfile` | http://127.0.0.1:5175 |
+| Analysis API | `services/api/Dockerfile` | http://127.0.0.1:8002/docs |
+| Metadata search and reranker | `services/rag_api/Dockerfile` | http://127.0.0.1:8001/docs |
+| Metadata ingestion job | Reuses the RAG image | No HTTP port |
+
+Ingestion finishes before RAG starts. The frontend proxies analysis requests to
+FastAPI. Training is a separate explicit job, not part of request handling or
+normal startup. See the [technical architecture](docs/architecture/current-technical-architecture.md).
+
+## Repository structure
+
+```text
+apps/web/           Canonical frontend, demo behavior and browser tests
+services/api/       Analysis orchestration, FRED observations and verification
+services/rag_api/   Ingestion, cleaning, chunking, Chroma search and reranking
+services/agents/    Future agent scaffolding; outside the live path
+packages/contracts/ Shared Python/JSON/TypeScript request and response definitions
+ml/                 Shared grounding rules, period resolution and model exporter
+configs/            Pinned metadata and reviewed interpretation settings
+golden_dataset/    Team-authored claims, regression tests and recorded live results
+tests/             Shared backend unit, contract, integration and end-to-end tests
+experiments/        Dated investigations and isolated reranker training project
+scripts/            Explicit refresh, evaluation and smoke-test commands
+infra/              Operations, credentials guidance and recovery runbooks
+docs/               Architecture, decisions, research and milestone evidence
+artifacts/          Local generated model bundles and outputs; weights are ignored
+data/               Local data/workspace directories; not the runtime Chroma volume
+compose.yaml        Runtime pipeline and optional test containers
+```
+
+Python projects use `pyproject.toml` and `uv.lock`; the frontend uses npm and
+`package-lock.json`. Backend tests are centralized; frontend tests stay with the
+frontend. See the [test guide](tests/README.md).
+
+The selected reranker's [containerized training project](experiments/harel/semantic-grounding-2026-10/TRAINING.md)
+currently lives under `experiments/` with its own locked environment and Dockerfile.
+Production code never imports experiments or golden answer specifications.
+Exported inference files are restored into `artifacts/` and mounted read-only by RAG.
+
+## Quick start
+
+Run commands from the repository root. Prerequisites:
+
+- Docker Desktop with Linux containers and Docker Compose.
+- Internet access for image builds, embedding-model downloads and FRED requests.
+- A FRED API key. GitHub CLI authentication with repository access is needed to
+  download the private model release.
+- `uv` for the managed host smoke/evaluation commands below. App startup itself
+  runs in Docker and does not require host Node or Python environments.
+
+### 1. Configure credentials
+
+For a new checkout, copy the template, then edit `.env`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Set `FRED_API_KEY` to your own key. Preserve an existing `.env` rather than
+replacing it. Keep it untracked; the key is passed only to the analysis API,
+not the browser. See the [credentials runbook](infra/runbooks/credentials.md).
+
+### 2. Restore the selected reranker
+
+Download the private [series-reranker-v1 release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1)
+and follow the **Download and restore** section of the
+[checksum-verified handoff guide](docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
+Run its restore commands from the current checkout; its original branch narrative
+is historical. The destination is `artifacts/series-reranker-v1/`.
+
+Retraining is unnecessary to run the selected model. Missing or invalid weights
+preserve ordinary retrieval with an explicit unavailable status; a healthy
+service alone does not prove the trained model loaded.
+
+### 3. Start and verify
 
 ```powershell
 docker compose up --build -d
-python scripts/smoke_test.py
+docker compose ps -a
 ```
 
-Open **http://127.0.0.1:5175**. The canonical interface is `apps/web`: submit a
-**Single claim** (or use **Load example**) to review the verdict, evidence map,
-calculations and provenance. Discussion and screenshot modes are explicitly demos.
-The backend's searchable examples catalog is not yet connected to this interface.
+First boot downloads the frozen embedding model and indexes the pinned catalog.
+Wait for ingestion to finish with `Exited (0)` and all three runtime services to
+become healthy. Subsequent starts reuse the completed index.
 
-See the [frontend guide](apps/web/README.md) for development, containers and browser
-tests, and the [component/CSS review](docs/engineering/frontend-component-review.md)
-for the completed cleanup and retained components. The previous frontend is preserved in
-Git history (`a9f62a7:apps/web-legacy`).
+```powershell
+Invoke-RestMethod http://127.0.0.1:8001/ready | ConvertTo-Json -Depth 6
+uv run --project services/api --locked python scripts/smoke_test.py
+```
 
-| Component | Dockerfile | Local endpoint |
-|---|---|---|
-| React frontend / Nginx | `apps/web/Dockerfile` | http://127.0.0.1:5175 |
-| Analysis API, rule grounder and verifier | `services/api/Dockerfile` | http://127.0.0.1:8002/docs |
-| Metadata search API | `services/rag_api/Dockerfile` | http://127.0.0.1:8001/docs |
-| Metadata ingestion job | Reuses the RAG image | No HTTP port |
+RAG readiness should report `reranker.available: true` and `reranker.mode: active`.
+The smoke test exercises the real frontend proxy, API, retrieval, FRED and verifier;
+it requires network access and working server-side credentials.
 
-The selected MiniLM model has a separate [locked CPU training job](experiments/harel/semantic-grounding-2026-10/TRAINING.md),
-outside the default stack. It trains only the reranker and writes a new artifact;
-the existing reviewed runtime model is not replaced automatically.
+Open **http://127.0.0.1:5175** and choose **Single claim** or **Load example**.
+See [startup](infra/runbooks/startup.md) and
+[troubleshooting](infra/runbooks/troubleshooting.md) for operational details.
 
-First boot downloads the embedding model and indexes the pinned metadata.
-Subsequent boots reuse the completed index. All three runtime services should
-be healthy; ingestion should finish with `Exited (0)`.
-`docker compose down` stops the stack and retains its volumes.
+```powershell
+docker compose logs --tail 100 ingest rag_api api web
+docker compose down
+```
 
-## What is supported
+Stopping retains named data volumes. Deleting volumes discards the saved index
+and cache; it is not a routine shutdown step.
+
+## Try a claim
 
 ```text
 The U.S. unemployment rate increased from May 2024 to June 2024.
-The U.S. total nonfarm payroll employment increased from May 2024 to June 2024.
-The U.S. consumer price index decreased from May 2024 to June 2024.
+```
+
+The result identifies UNRATE and the exact monthly observations, shows the change
+in percentage points, and reports whether the observed direction supports the
+claim. Inspect source dates, units and provenance in the review workspace.
+Live observations can reflect FRED provider revisions.
+
+Other supported examples:
+
+```text
 UNRATE increased by 0.2 percentage points from May 2024 to June 2024.
 PAYEMS increased by 87000 jobs from May 2024 to June 2024.
 GDPC1 increased from 2024-01-01 to 2024-04-01.
-DGS10 decreased from 2024-05-01 to 2024-06-03.
-UNRATE increased by 5.13% from May 2024 to June 2024.
 CPIAUCSL increased year over year in June 2024.
 UNRATE annual average increased from 2023 to 2024.
 ```
 
-All catalog IDs accept exact ISO observation dates. Monthly series also accept
-full month names or YYYY-MM. A quarterly observation date selects the published
-quarterly value; it does not compute an aggregation. Missing dates/values abstain
-rather than being replaced by a nearby date.
+These are executable claims, not assumed supported labels. Exact catalog IDs use
+ISO observation dates; monthly series also accept full month names or YYYY-MM.
+Quarterly dates select published quarterly observations, not aggregations.
+Annual means require all 12 monthly points. Relative percentage changes require
+a positive baseline. Missing observations never select a nearby date. A CPI index
+level is not an inflation rate; payroll values in thousands require conversion
+when a claim specifies jobs.
 
-Unemployment changes use percentage points. Payroll counts use FRED's thousands
-of persons, with explicit conversion for a claim stated in jobs. CPI changes use
-index points; a CPI level is not an inflation rate.
+## Testing and evaluation
 
-Percent changes use `(b-a)/a*100`, require a positive baseline, and round half up
-to the stated claim precision (at most six decimal places). Annual averages use
-all 12 monthly observations per calendar year; incomplete years abstain.
+From the configured repository root:
 
-The grounder uses exact catalog IDs and reviewed aliases. Dates, operations,
-units and scope checks use explicit rules. The retired logistic-regression
-selector no longer accepts additional synonyms. Causality, unrestricted
-paraphrases and historical first-release claims remain unsupported.
-
-Relative dates and expanded wording are supported with explicit time context: [grounding time guide](docs/milestones/ms2/grounding-time-context.md). The API captures the submission clock and browser time zone; a historical reference date can be supplied. Date ranges without an agreed comparison, incomplete periods and daily wording for monthly series abstain. Missing dates never select the nearest available observation.
-
-## Data flow and storage
-
-```text
-Pinned FRED metadata -> clean notes -> embeddings -> Chroma
-Claim -> metadata retrieval -> MiniLM candidate reranking -> exact ID/alias grounding
-      -> required exact FRED observations -> exact deterministic calculation -> frontend
+```powershell
+docker compose --profile test run --build --rm api-tests
+docker compose --profile test run --build --rm rag-tests
+docker compose --profile test run --build --rm ml-tests
+docker compose build web
 ```
 
-- `configs/fred_catalog.json`: the 1,000-series metadata export, ranked by popularity.
-- `configs/catalog.yaml`: reviewed aliases, monthly pilot units and the reviewed fiscal-year observation calendar.
-- `configs/metric_phrases.json`: reviewed compositional metric vocabulary and interpretation alternatives.
-- `ml/data/examples/fred_popular_1000.jsonl`: 3,000 generated claims with grounding labels.
-- `the-antagonist_chroma`: metadata, documents and embeddings. No observation histories.
-- `the-antagonist_hf-cache`: embedding model files.
+Offline test containers mock external requests and receive no FRED key. Compose
+still needs the root `.env` for interpolation. Image builds can require network
+access. The web build checks contracts, formatting, lint, types, Node tests and
+the production build. Browser workflow and isolated browser-to-API commands are
+in the [test guide](tests/README.md).
 
-Live numerical observations use the exact points required by the interpreted
-metrics, or two bounded 12-month windows for legacy annual means. Nothing downloads or stores all 1,000 histories.
-The retired selector/verdict datasets and training code are preserved in Git
-at `60acff1`; see [retirement and recovery](docs/research/retired-models.md).
-The 3,000 catalog templates have **no assumed truth labels**; their verdict is
-computed live.
+Recorded golden regression, without live FRED access:
 
-Recorded test evidence is kept separately and never used as an API fallback.
+```powershell
+uv run --project services/api --locked python -m pytest golden_dataset/test_application.py -q
+```
 
-Explicit IDs use an exact index lookup. Reviewed metric names get priority over
-semantic neighbors. Other search candidates come from Martin's embedding search.
-Responses disclose the match method; its score is never a truth probability.
+Full live evaluation, with the stack running; choose a new output filename:
 
-## Refresh metadata and examples
+```powershell
+uv run --project services/api --locked python -m scripts.evaluate_golden --reference-date 2026-10-18 --output golden_dataset/results/new-live-run.json
+```
 
-These are explicit development commands, not startup downloads:
+The October 18 integration recorded **163/174 exact golden-label matches (93.68%)**
+through the real web proxy, API, RAG/MiniLM and FRED, including **20/20** of the
+first 20 claims. There were zero request errors. The remaining 11 outside-catalog
+claims requested clarification instead of the expected `OUT_OF_SCOPE` label;
+they remain failures in the score.
+
+This is **development regression performance on a reused team-authored dataset**,
+not held-out accuracy. The integration report records 3,422 passing API tests,
+68 frontend Node checks, 16 desktop/mobile browser checks, and additional live
+browser validation. Counts describe that recorded run, not a new run on every
+checkout. See the [integration report](golden_dataset/integration-report-2026-10-18.md),
+[saved live responses](golden_dataset/results/integrated-live-2026-10-18.json),
+and [earlier evaluation history](docs/research/evaluation-report.md).
+
+## Data and model versions
+
+| Item | Versioning and storage |
+|---|---|
+| FRED metadata | Pinned 1,000-series snapshot in `configs/fred_catalog.json` |
+| Interpretation rules | Reviewed settings in `configs/catalog.yaml` and `configs/metric_phrases.json` |
+| Search index | 1,288 metadata chunks; catalog, chunk and encoder identities select the collection |
+| Embedding model | Frozen EmbeddingGemma encoder with a pinned revision; not trained by this project |
+| Trained reranker | `cross-encoder-16cd8f0835fdc919`; files validated against a hash manifest |
+| Ranking policy | `preserve-rules-dollar-basis-v2`; exact IDs and reviewed rule matches retain priority |
+| Analysis contract | `0.8.0`; extended interpretations disclosed in `verification_check` |
+| Live observations | Required FRED points with acquisition and realtime provenance, not a frozen truth dataset |
+
+Default Compose volumes are `the-antagonist_chroma` for metadata/documents/
+embeddings and `the-antagonist_hf-cache` for model cache. Observation histories
+are not stored in Chroma. Recorded regression observations are separate test
+evidence and never an API fallback.
+
+MiniLM is the only project-trained runtime model. `RERANKER_MODE=active` applies
+its ordering; `shadow` records a comparison and `off` disables it. Reranking cannot
+recover a candidate absent from retrieval. Training and export do not replace the
+selected artifact automatically. See [model setup](ml/README.md),
+[training](experiments/harel/semantic-grounding-2026-10/TRAINING.md), and
+[ranking decisions](docs/decisions/D22-active-reranking-and-model-retirement.md).
+
+Metadata refresh is an explicit development operation, not a startup download:
 
 ```powershell
 uv run --project services/api --locked --env-file .env python scripts/refresh_fred_catalog.py
@@ -148,55 +261,31 @@ uv run --project services/api --locked python scripts/generate_examples.py
 docker compose up --build -d
 ```
 
-A metadata content hash selects a separate Chroma collection. Previous collections
-remain available; a refresh does not overwrite their vectors. A partial initial
-build resumes, and readiness requires every catalog ID.
+A changed metadata fingerprint selects a separate collection; old collections
+remain available and partial ingestion resumes. Review model compatibility after
+a refresh. Generated examples have grounding labels, not assumed truth labels.
 
-## Test and evaluate
+## Documentation and milestone evidence
 
-```powershell
-docker compose --profile test run --build --rm api-tests
-docker compose --profile test run --build --rm rag-tests
-docker compose --profile test run --build --rm ml-tests
-docker compose build web
-python scripts/smoke_test.py
-uv run --project services/api --locked python scripts/evaluate_baseline.py --live-retrieval
-```
+- [Documentation index](docs/README.md): architecture, engineering and research.
+- [Frontend guide](apps/web/README.md): development, demo boundaries and browser tests.
+- [RAG guide](services/rag_api/README.md) and [API guide](services/api/README.md): service setup and behavior.
+- [Contracts](packages/contracts/README.md): shared definitions and generation.
+- [MS2 evidence](docs/milestones/ms2/evidence/README.md): training, handoff and runtime records.
+- [Clean-checkout and training validation](docs/milestones/ms2/evidence/harel-2026-10-18/training-containers.md): commands, results and acceptance limits.
+- [Golden integration report](golden_dataset/integration-report-2026-10-18.md): current coverage and live evaluation.
+- [MS2 completion plan](docs/milestones/ms2/completion-plan-2026-10-18.md): dated responsibilities and remaining team/submission work.
 
-[Validation and limitations](docs/milestones/ms2/fred-1000-expansion.md) ·
-[Test guide](tests/README.md) · [Contracts](packages/contracts/README.md)
+Dated plans and release records preserve history; they do not establish that every
+planned feature or acceptance step is complete. Publishing to `main` is separate
+from freezing and submitting the `milestone2` branch.
 
-The 30-example rule evaluation remains a development regression set. Independent
-human evaluation and broader language/calculation coverage remain unfinished.
+## Contributors
 
-## Active candidate reranker
-
-MiniLM is the project's remaining fine-tuned runtime model. RAG scores up to
-five retrieved documents and returns their reordered candidates. Exact IDs and
-reviewed aliases retain priority; explicit real/nominal dollar units constrain
-ordering. Distances, documents and candidate membership remain unchanged.
-
-`RERANKER_MODE=active` is the default. It requires an exported local checkpoint;
-a fresh checkout without weights falls back to retrieval and discloses
-`unavailable`. Check `/ready.reranker.available` as well as ordinary readiness.
-Use `shadow` to compare without applying scores, or `off` to roll back.
-See [export and startup](services/rag_api/README.md#candidate-reranker),
-[release validation](docs/milestones/ms2/reranker-active.md) and
-[D22](docs/decisions/D22-active-reranking-and-model-retirement.md).
-
-The API grounds exact IDs and reviewed metric phrases, and computes verdicts
-deterministically. Contract v0.8.0 records extended interpretations separately in
-`verification_check`; the v0.7.0 retirement of `verdict_model` remains in effect. `model_version` identifies a reranker actually applied to
-the request's candidates, or is null; the parser has its own version.
-The [A/B/C/D experiments](experiments/harel/semantic-grounding-2026-10/README.md)
-preserve methods, evidence and failures. B/C/D are not runtime models.
-
-```powershell
-uv run --project services/api --locked python scripts/smoke_calculations.py --output artifacts/calculations-live.json
-```
-
-Martin built metadata acquisition, cleaning, embeddings and Chroma search. Harel
-requested this integration and expansion; Pam's runtime workstream and broader
-milestone plans remain in the [project guide](docs/PROJECT_GUIDE.md) and
-[tracker](docs/PROJECT_TRACKER.md). Local implementation does not imply team review,
-a published deployment or completion of all MS2 tasks.
+Martin implemented FRED metadata acquisition, cleaning, embeddings and Chroma
+search, and recorded runtime/model-handoff validation. Harel's work includes
+claim grounding, deterministic verification, reranker research/integration,
+frontend integration, evaluation and reproducible training/runtime packaging.
+The [project guide](docs/PROJECT_GUIDE.md) and [tracker](docs/PROJECT_TRACKER.md)
+retain the team's dated ownership and planning records, including Pam's workstream.
+They distinguish planned responsibilities from completed evidence.
