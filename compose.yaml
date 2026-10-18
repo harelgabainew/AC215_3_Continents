@@ -21,7 +21,7 @@ services:
       ingest:
         condition: service_completed_successfully
     environment:
-      RERANKER_MODE: ${RERANKER_MODE:-off}
+      RERANKER_MODE: ${RERANKER_MODE:-active}
       RERANKER_MODEL_PATH: ${RERANKER_MODEL_PATH:-/app/artifacts/series-reranker-v1}
     volumes:
       - chroma:/app/services/rag_api/chroma
@@ -43,10 +43,6 @@ services:
     environment:
       FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY in the root .env}
       RAG_API_URL: http://rag_api:8001
-      GROUNDING_MODEL_PATH: ${GROUNDING_MODEL_PATH:-}
-      VERDICT_MODEL_PATH: ${VERDICT_MODEL_PATH:-}
-    volumes:
-      - ./artifacts:/app/artifacts:ro
     depends_on:
       rag_api:
         condition: service_healthy
@@ -86,18 +82,6 @@ services:
       dockerfile: services/rag_api/Dockerfile
       target: tests
 
-  train:
-    profiles: [training]
-    build:
-      context: .
-      dockerfile: ml/Dockerfile
-      target: runtime
-    depends_on:
-      rag_api:
-        condition: service_healthy
-    volumes:
-      - ./artifacts:/app/artifacts
-
   ml-tests:
     profiles: [test]
     build:
@@ -105,15 +89,6 @@ services:
       dockerfile: ml/Dockerfile
       target: tests
 
-  train-verdict:
-    profiles: [training]
-    build:
-      context: .
-      dockerfile: ml/Dockerfile
-      target: runtime
-    volumes:
-      - ./artifacts:/app/artifacts
-    command: ["python", "-m", "antagonist_ml.training.train_verdict"]
 
 volumes:
   chroma:

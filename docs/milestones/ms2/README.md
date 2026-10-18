@@ -6,14 +6,15 @@ still separate tasks.
 
 - [October 17 frontend release](frontend-integration-2026-10-17.md): canonical review workspace, cleanup, reliability checks and remaining backend gaps.
 - [Grounding time context](grounding-time-context.md): relative dates, expanded wording, exact-period safeguards, model compatibility and real-data checks.
-- [Shadow reranker integration](reranker-shadow.md): optional trained cross-encoder in RAG, unchanged analysis responses, CPU evaluation and live regression evidence. Automatic selection remains deferred; see [D21](../../decisions/D21-shadow-series-reranker.md).
+- [Active reranking and classifier retirement](reranker-active.md): current RAG ordering, contract v0.7.0 and before/after validation; [D22](../../decisions/D22-active-reranking-and-model-retirement.md).
+- [Historical shadow reranker integration](reranker-shadow.md): optional trained cross-encoder in RAG, unchanged analysis responses, CPU evaluation and live regression evidence. Automatic selection remains deferred; see [D21](../../decisions/D21-shadow-series-reranker.md).
 - [Current technical architecture](../../architecture/current-technical-architecture.md): readable component, storage, model and deployment guide.
 - [Whole pipeline logic and flow](../../architecture/claim-verification-flow.md): decision diagrams and a worked claim-to-verdict example.
 - [Chunked retrieval integration](chunked-retrieval-integration.md): PR #3 resolution, index migration and validation.
 - [October 16 integration summary](integration-update-2026-10-16.md): complete change summary, validation and fresh-checkout instructions.
 - [1,000-series expansion](fred-1000-expansion.md): metadata catalog, examples and exact-ID execution.
-- [Calculations and series selector](calculations-and-selector.md): numerical policies and optional upstream model.
-- [Four-class verdict model](verdict-model.md): primary learned target, shadow inference and evaluation limits.
+- [Calculations and series selector](calculations-and-selector.md): active numerical policies and the retired upstream pilot.
+- [Four-class verdict model](verdict-model.md): retired pilot, historical shadow inference and evaluation limits.
 - [Recorded evidence](evidence/README.md): source-backed checks and synthetic evaluation reports.
 
 Due (published, checked 2026-10-04): **October 20, 2026, 10:00 PM ET**. Submit the `milestone2` branch and its full commit hash on Canvas, plus a 15-minute team presentation. Re-check Canvas/Ed.

@@ -72,18 +72,14 @@ version = "0.1.0"
 source = { editable = "../../ml" }
 dependencies = [
     { name = "antagonist-contracts" },
-    { name = "httpx" },
     { name = "pyyaml" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "antagonist-contracts", editable = "../../packages/contracts" },
-    { name = "httpx", specifier = "==0.28.1" },
     { name = "pyyaml", specifier = "==6.0.2" },
-    { name = "scikit-learn", marker = "extra == 'training'", specifier = "==1.9.1" },
 ]
-provides-extras = ["training"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = "==8.4.2" }]

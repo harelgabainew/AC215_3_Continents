@@ -15,8 +15,8 @@ CLAIMS = [
     "UNRATE annual average increased from 2023 to 2024.",
     "UNRATE annual average decreased from 2023 to 2024.",
     "PAYEMS annual average increased by 2% from 2023 to 2024.",
-    "The U.S. headline unemployment rate increased from May 2024 to June 2024.",
-    "The U.S. all-items consumer price index decreased from May 2024 to June 2024.",
+    "The U.S. unemployment rate increased from May 2024 to June 2024.",
+    "The U.S. consumer price index decreased from May 2024 to June 2024.",
 ]
 ABSTENTIONS = [
     "U.S. youth unemployment rate increased from May 2024 to June 2024.",
@@ -85,7 +85,7 @@ def main():
             assert result["verdict"] not in ("SUPPORTED", "REFUTED"), text
             assert result["calculation"] is None
         if text.startswith("The U.S."):
-            assert result["grounding"]["implementation"] == "trained_model"
+            assert result["grounding"]["implementation"] == "rule_baseline"
         responses.append(body)
         print(f"{result['verdict'] or 'ABSTAIN'}: {text}", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)

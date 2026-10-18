@@ -1,5 +1,7 @@
 # Four-class verdict pilot
 
+**Historical model record:** [October 18 active integration](reranker-active.md) retires the selector/verdict models and enables guarded MiniLM ordering. Old training commands require the [baseline checkout](../../research/retired-models.md). Recorded results below are preserved unchanged.
+
 Harel's corrected modeling target is a verdict: **SUPPORTED**, **REFUTED**,
 **NO_CONCLUSION**, or **OUT_OF_SCOPE**. The earlier logistic regression selects
 a series only; it remains an optional helper. The new verdict model is a

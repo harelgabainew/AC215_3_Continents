@@ -17,7 +17,7 @@ jobs:
           docker run --rm antagonist-rag-tests
       - name: Frontend tests, typecheck and production build
         run: docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
-      - name: Offline model training and exported inference
+      - name: Reranker checkpoint export validation
         run: |
           docker build --target tests -f ml/Dockerfile -t antagonist-ml-tests .
           docker run --rm antagonist-ml-tests
@@ -83,7 +83,7 @@ jobs:
         run: |
           docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
           mkdir -p artifacts/frontend-security
-          docker save antagonist-web -o artifacts/frontend-security/image.tar
+          docker save --platform linux/amd64 antagonist-web:latest -o artifacts/frontend-security/image.tar
           docker run --rm -v "$PWD/artifacts/frontend-security:/scan" aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222 image --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output /scan/container-scan.json
       - uses: actions/upload-artifact@v4
         if: always()

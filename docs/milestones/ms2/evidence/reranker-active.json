@@ -1,0 +1,246 @@
+{
+  "date": "2026-10-18",
+  "baseline_commit": "60acff1",
+  "model_version": "cross-encoder-16cd8f0835fdc919",
+  "runtime_policy": "preserve-rules-dollar-basis-v2",
+  "weights_sha256": "16cd8f0835fdc919b524a122e1f21f6a5a22aac4a68bcd8870e50b5defa31bd8",
+  "model_manifest_sha256": "a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1",
+  "input_sha256": {
+    "experiments\\harel\\semantic-grounding-2026-10\\data\\challenge.jsonl": "7a7788877760dea492e650161d3f73011a17cfaf6170aba9d70555f64798d765",
+    "experiments\\harel\\semantic-grounding-2026-10\\data\\golden.jsonl": "1c250681bf57a93002580dc200a60095be05191165e9bd06f1d95fb07391532c",
+    "experiments\\harel\\semantic-grounding-2026-10\\data\\official_releases.jsonl": "8decba1aaaf5b8351d76793322b8fe83455d7adc879ae28656fc9884fa626edd",
+    "experiments\\harel\\semantic-grounding-2026-10\\data\\rag_recheck_queries_2026_10_18.json": "bcd35647e45308ac0effc1c710fc6cee63e107ecb312746c26e4d2a525c17a03"
+  },
+  "ranking_groups": {
+    "agent_authored_independent_challenge": {
+      "n": 72,
+      "baseline": {
+        "top1_correct": 31,
+        "recall5_count": 57,
+        "mrr5": 0.5539351851851851,
+        "top1_accuracy": 0.4305555555555556,
+        "recall5": 0.7916666666666666
+      },
+      "reranked": {
+        "top1_correct": 45,
+        "recall5_count": 57,
+        "mrr5": 0.6956018518518519,
+        "top1_accuracy": 0.625,
+        "recall5": 0.7916666666666666
+      },
+      "fixed_top1": 19,
+      "broke_top1": 5,
+      "changed_top1": 35,
+      "median_cpu_scoring_ms": 121.69565000112925
+    },
+    "team_authored_golden": {
+      "n": 131,
+      "baseline": {
+        "top1_correct": 64,
+        "recall5_count": 98,
+        "mrr5": 0.5821882951653944,
+        "top1_accuracy": 0.48854961832061067,
+        "recall5": 0.7480916030534351
+      },
+      "reranked": {
+        "top1_correct": 72,
+        "recall5_count": 98,
+        "mrr5": 0.6315521628498728,
+        "top1_accuracy": 0.549618320610687,
+        "recall5": 0.7480916030534351
+      },
+      "fixed_top1": 14,
+      "broke_top1": 6,
+      "changed_top1": 53,
+      "median_cpu_scoring_ms": 113.24859999876935
+    },
+    "official_release_excerpt": {
+      "n": 21,
+      "baseline": {
+        "top1_correct": 8,
+        "recall5_count": 14,
+        "mrr5": 0.46746031746031746,
+        "top1_accuracy": 0.38095238095238093,
+        "recall5": 0.6666666666666666
+      },
+      "reranked": {
+        "top1_correct": 7,
+        "recall5_count": 14,
+        "mrr5": 0.4920634920634921,
+        "top1_accuracy": 0.3333333333333333,
+        "recall5": 0.6666666666666666
+      },
+      "fixed_top1": 2,
+      "broke_top1": 3,
+      "changed_top1": 10,
+      "median_cpu_scoring_ms": 123.05274999926041
+    },
+    "official_release_with_context": {
+      "n": 21,
+      "baseline": {
+        "top1_correct": 9,
+        "recall5_count": 16,
+        "mrr5": 0.5452380952380952,
+        "top1_accuracy": 0.42857142857142855,
+        "recall5": 0.7619047619047619
+      },
+      "reranked": {
+        "top1_correct": 8,
+        "recall5_count": 16,
+        "mrr5": 0.5277777777777778,
+        "top1_accuracy": 0.38095238095238093,
+        "recall5": 0.7619047619047619
+      },
+      "fixed_top1": 3,
+      "broke_top1": 4,
+      "changed_top1": 13,
+      "median_cpu_scoring_ms": 148.91289999832225
+    },
+    "new_agent_authored_diagnostics": {
+      "n": 28,
+      "baseline": {
+        "top1_correct": 17,
+        "recall5_count": 26,
+        "mrr5": 0.744047619047619,
+        "top1_accuracy": 0.6071428571428571,
+        "recall5": 0.9285714285714286
+      },
+      "reranked": {
+        "top1_correct": 24,
+        "recall5_count": 26,
+        "mrr5": 0.8928571428571429,
+        "top1_accuracy": 0.8571428571428571,
+        "recall5": 0.9285714285714286
+      },
+      "fixed_top1": 7,
+      "broke_top1": 0,
+      "changed_top1": 8,
+      "median_cpu_scoring_ms": 114.3442500015226
+    },
+    "exact_id_and_alias_controls": {
+      "n": 6,
+      "baseline": {
+        "top1_correct": 6,
+        "recall5_count": 6,
+        "mrr5": 1.0,
+        "top1_accuracy": 1.0,
+        "recall5": 1.0
+      },
+      "reranked": {
+        "top1_correct": 6,
+        "recall5_count": 6,
+        "mrr5": 1.0,
+        "top1_accuracy": 1.0,
+        "recall5": 1.0
+      },
+      "fixed_top1": 0,
+      "broke_top1": 0,
+      "changed_top1": 0,
+      "median_cpu_scoring_ms": 109.54064999896218
+    }
+  },
+  "ranking_invariants": {
+    "candidate_sets_preserved": 279,
+    "record_contents_preserved": 279,
+    "protected_orders_preserved": 13
+  },
+  "live_http": {
+    "checked_at": "2026-10-18T11:52:46.034561+00:00",
+    "reranker": {
+      "mode": "active",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {
+        "skipped": 20,
+        "compared": 296
+      }
+    },
+    "http_rankings_match_checkpoint_policy": 279,
+    "candidate_contents_preserved": 279,
+    "live_analysis_cases": 10,
+    "factual_results_match_pre_retirement_baseline": 10,
+    "unreviewed_wording_abstains": true,
+    "concurrent_requests": [
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ],
+      [
+        "applied"
+      ]
+    ],
+    "median_search_http_ms": 129.62,
+    "note": "Real Chroma/checkpoint/FRED and web proxy; reused diagnostic queries, not independent model accuracy. Timings include retrieval and inference."
+  },
+  "tests_before": {
+    "api": 3260,
+    "rag": 61,
+    "rag_opt_in_skipped": 2,
+    "ml": 5,
+    "node": 65,
+    "browser": 16,
+    "production_browser": 1
+  },
+  "tests_after": {
+    "api": 3216,
+    "rag": 78,
+    "rag_opt_in_skipped": 2,
+    "ml": 3,
+    "node": 66,
+    "browser": 16,
+    "production_browser": 1,
+    "real_checkpoint": 2,
+    "live_calculations": 12,
+    "live_time": 9,
+    "live_catalog_and_end_to_end": 5,
+    "live_exact_ids": 1000
+  },
+  "security": {
+    "shipped_image_high_critical": 0,
+    "fixed_package": "libexpat=2.9.0-r0",
+    "scan_sha256": "9c528b161bf1aa7f53e3f25ab1ac726d3995da53f9b7e2ae7cc0399a1ffb1719",
+    "npm_unexcepted_high_critical": 0,
+    "existing_build_only_exception": "braces / GHSA-vfj7-8cjw-p6xm until 2026-11-16"
+  },
+  "limitations": [
+    "Existing challenge/golden/official inputs are reused evaluations, not a new independent holdout.",
+    "New diagnostics are agent-authored after prior results were known and before these predictions; not a representative or human-reviewed benchmark.",
+    "Official text-only and context rows reuse the same releases and must not be pooled as independent observations.",
+    "Reranker scores measure relevance, not claim truth. No FRED numerical observation or verdict quality is evaluated by this script.",
+    "HTTP timings include the deployed service's existing shadow scoring; reported reranking timings are separate CPU scoring only.",
+    "The new diagnostics informed the dollar-unit guard; they are now policy development cases, not untouched holdout data.",
+    "Classifier removal intentionally reduces unreviewed synonym coverage.",
+    "Official text and context reranking remain slightly worse than retrieval alone."
+  ]
+}

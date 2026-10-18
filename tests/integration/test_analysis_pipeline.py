@@ -120,3 +120,33 @@ def test_missing_data_is_abstention_not_outage(setup):
     assert response.status_code == 200
     assert response.json()["claim_results"][0]["verdict"] == "INSUFFICIENT_EVIDENCE"
     assert api.get("/api/v1/ready").status_code == 503
+
+
+def test_neural_ranking_cannot_resolve_unreviewed_wording_or_change_verdict(setup):
+    from antagonist_contracts import RerankingInfo
+    api, retriever, observations = setup
+    retriever.retrieve.return_value[0].reranking = RerankingInfo(
+        status="applied", model_version="cross-encoder-test", policy_version="test",
+        score=1000, original_rank=3, rank=1,
+    )
+    body = api.post("/api/v1/analyze", json={"text": EXAMPLE.replace("increased", "decreased")}).json()
+    assert body["model_version"] == "cross-encoder-test"
+    assert body["claim_results"][0]["verdict"] == "REFUTED"
+    assert "verdict_model" not in body["claim_results"][0]
+    observations.observations.reset_mock()
+    body = api.post("/api/v1/analyze", json={"text": "U.S. overall civilian jobless rate increased from May 2024 to June 2024."}).json()
+    assert body["claim_results"][0]["claim"]["unresolved_fields"] == ["series_id"]
+    assert body["claim_results"][0]["verdict"] is None
+    observations.observations.assert_not_called()
+
+
+def test_reranker_failure_warns_without_changing_deterministic_verdict(setup):
+    from antagonist_contracts import RerankingInfo
+    api, retriever, _ = setup
+    retriever.retrieve.return_value[0].reranking = RerankingInfo(
+        status="failed", model_version="cross-encoder-test", policy_version="test", original_rank=1, rank=1,
+    )
+    body = api.post("/api/v1/analyze", json={"text": EXAMPLE}).json()
+    assert body["model_version"] is None
+    assert "original retrieval order" in body["warnings"][0]
+    assert body["claim_results"][0]["verdict"] == "SUPPORTED"

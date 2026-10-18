@@ -21,6 +21,7 @@ ROOT = EXPERIMENT.parents[2]
 sys.path.insert(0, str(ROOT))
 
 from services.rag_api.reranker import SeriesReranker
+from services.rag_api.ranking_policy import POLICY_VERSION
 
 
 def digest(path):
@@ -92,6 +93,7 @@ def run(args):
     assert not args.output.exists(), "Choose a new directory; preserve previous evidence"
     ready = request(args.rag_url, "/ready")
     assert ready["ready"] and ready["count"] == 1000 and ready["chunk_count"] == 1288
+    assert ready["reranker"]["mode"] in {"off", "shadow"}, "Capture the original candidates with RAG off/shadow, not already reranked results"
     ranker = SeriesReranker.load(args.model, ready["embedding_revision"])
     assert ranker.version == "cross-encoder-16cd8f0835fdc919"
     args.output.mkdir(parents=True)
@@ -99,6 +101,7 @@ def run(args):
         "started_at": datetime.now(timezone.utc).isoformat(),
         "scope": "Fresh HTTP RAG candidates versus the same candidates reranked; no series-selection or verdict-policy changes",
         "model_version": ranker.version, "model_manifest_sha256": digest(args.model / "manifest.json"),
+        "runtime_ranking_policy": POLICY_VERSION,
         "inputs_sha256": {str(p.relative_to(ROOT)): digest(p) for p in sources},
         "code_sha256": {str(p.relative_to(ROOT)): digest(p) for p in [Path(__file__), ROOT / "services/rag_api/reranker.py"]},
         "runtime": {"python": platform.python_version(), "device": "cpu", "torch_threads": 4, **{p: version(p) for p in ["torch", "sentence-transformers", "transformers"]}},

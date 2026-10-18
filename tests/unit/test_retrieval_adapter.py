@@ -99,3 +99,25 @@ def test_rejects_incompatible_chunk_provenance(monkeypatch, candidate, field, va
     monkeypatch.setattr(httpx, "post", lambda *a, **k: reply([row]))
     with pytest.raises(DependencyUnavailable):
         SeriesRetriever().retrieve("claim")
+
+
+def ranking():
+    return {"status": "applied", "model_version": "cross-encoder-test", "policy_version": "policy-v2",
+            "score": 3.5, "original_rank": 2, "rank": 1}
+
+
+def test_reranking_provenance_does_not_replace_cosine_distance(monkeypatch, candidate):
+    row = {**record(candidate), "reranking": ranking()}
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: reply([row]))
+    hit = SeriesRetriever().retrieve("claim")[0]
+    assert hit.score == 0.2 and hit.reranking.score == 3.5
+    assert hit.reranking.original_rank == 2 and hit.reranking.rank == 1
+
+
+@pytest.mark.parametrize("field,value", [("score", None), ("model_version", None), ("status", "invented"),
+                                         ("rank", 0), ("rank", 21), ("policy_version", "")])
+def test_rejects_incomplete_reranking_provenance(monkeypatch, candidate, field, value):
+    row = {**record(candidate), "reranking": {**ranking(), field: value}}
+    monkeypatch.setattr(httpx, "post", lambda *a, **k: reply([row]))
+    with pytest.raises(DependencyUnavailable):
+        SeriesRetriever().retrieve("claim")

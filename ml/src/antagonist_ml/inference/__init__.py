@@ -1,6 +1,1 @@
-# TODO — Milestone 2
-# Purpose: Inference interface imported by the API.
-# Owner: Harel
-#
-# Tasks:
-# - Expose ClaimGrounder implementation; no import side effects.
+"""Rule-based claim grounding and reference-time resolution used by the API."""

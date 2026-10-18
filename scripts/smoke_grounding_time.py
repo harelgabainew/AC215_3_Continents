@@ -47,7 +47,7 @@ CASES = [
 
 
 def check(body, periods):
-    assert body["schema_version"] == "0.6.0" and body["time_context"]
+    assert body["schema_version"] == "0.7.0" and body["time_context"]
     result = body["claim_results"][0]
     claim, observations = result["claim"], result["observations"]
     if periods is None:
@@ -86,8 +86,6 @@ def main():
             0, str(Path(__file__).resolve().parents[1] / "services/api/src")
         )
         # Process-local isolation: do not modify the deployed service or model artifacts.
-        os.environ.pop("GROUNDING_MODEL_PATH", None)
-        os.environ.pop("VERDICT_MODEL_PATH", None)
         os.environ["RAG_API_URL"] = "http://127.0.0.1:8001"
         from fastapi.testclient import TestClient
         from antagonist_api.main import create_app

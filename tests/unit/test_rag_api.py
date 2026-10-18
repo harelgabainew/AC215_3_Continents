@@ -1,4 +1,5 @@
 import unittest
+import numpy as np
 from unittest.mock import Mock, patch
 
 from fastapi.testclient import TestClient
@@ -7,7 +8,7 @@ from services.rag_api.api import app
 from services.rag_api.chroma_store import REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
 from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
-from services.rag_api.reranker import ShadowReranker
+from services.rag_api.reranker import CandidateReranker, SeriesReranker
 
 MODULE = "services.rag_api.api"
 
@@ -100,28 +101,6 @@ class MetadataApiTests(unittest.TestCase):
         }
         self.assertEqual(self.client.get("/ready").status_code, 503)
 
-    def test_embedding_features_use_pinned_normalized_query_encoder(self):
-        self.store.model.encode_query.return_value.tolist.return_value = [[1.0, 0.0]]
-        response = self.client.post(
-            "/embed", json={"texts": ["U.S. unemployment rate"]}
-        )
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(
-            response.json()["feature_version"], "normalized-query-subject-v1"
-        )
-        self.assertEqual(response.json()["embedding_revision"], REVISION)
-        self.store.model.encode_query.assert_called_once_with(
-            ["U.S. unemployment rate"],
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
-
-    def test_embedding_batch_is_bounded(self):
-        for texts in ([], [""], ["x"] * 33):
-            self.assertEqual(
-                self.client.post("/embed", json={"texts": texts}).status_code, 422
-            )
-
     def test_raw_semantic_evaluation_does_not_use_alias_priority(self):
         self.store.semantic_search.return_value = self.store.search.return_value
         self.assertEqual(
@@ -138,7 +117,7 @@ class MetadataApiTests(unittest.TestCase):
         baseline = self.client.post("/search", json={"query": "jobs"}).json()
         scorer = Mock(version="test-model")
         scorer.rank.return_value = {"original_order": ["A", "B"], "proposed_order": ["B", "A"], "scores": []}
-        app.state.reranker = ShadowReranker("shadow", scorer)
+        app.state.reranker = CandidateReranker("shadow", scorer)
         self.assertEqual(self.client.post("/search", json={"query": "jobs"}).json(), baseline)
         scorer.rank.side_effect = RuntimeError("inference failed")
         self.assertEqual(self.client.post("/search", json={"query": "jobs"}).json(), baseline)
@@ -147,11 +126,37 @@ class MetadataApiTests(unittest.TestCase):
     def test_optional_shadow_failure_does_not_fail_catalog_readiness(self):
         self.store.collection.get.return_value = {"ids": list(EXPECTED_IDS)}
         self.store.collection.count.return_value = len(EXPECTED_IDS)
-        app.state.reranker = ShadowReranker("shadow", error="FileNotFoundError")
+        app.state.reranker = CandidateReranker("shadow", error="FileNotFoundError")
         response = self.client.get("/ready")
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json()["reranker"]["available"])
         self.assertTrue(response.json()["ready"])
+
+    def test_active_search_applies_scores_but_raw_evaluation_bypasses_them(self):
+        first = self.store.search.return_value[0]
+        second = {**first, "id": "PAYEMS", "chunk_id": "PAYEMS#0", "distance": 0.4}
+        self.store.search.return_value = [first, second]
+        self.store.semantic_search.return_value = [first, second]
+        model = Mock()
+        model.predict.return_value = np.array([1, 5])
+        app.state.reranker = CandidateReranker("active", SeriesReranker(model, {"max_candidates": 5, "model_version": "test"}))
+        rows = self.client.post("/search", json={"query": "jobs"}).json()
+        self.assertEqual([r["id"] for r in rows], ["PAYEMS", "UNRATE"])
+        self.assertEqual(rows[0]["distance"], 0.4)
+        self.assertEqual(rows[0]["reranking"]["original_rank"], 2)
+        raw = self.client.post("/search", json={"query": "jobs", "semantic_only": True}).json()
+        self.assertEqual([r["id"] for r in raw], ["UNRATE", "PAYEMS"])
+        self.assertNotIn("reranking", raw[0])
+        self.assertEqual(model.predict.call_count, 1)
+
+    def test_missing_active_weights_preserve_readiness_and_label_fallback(self):
+        self.store.collection.get.return_value = {"ids": list(EXPECTED_IDS)}
+        self.store.collection.count.return_value = len(EXPECTED_IDS)
+        app.state.reranker = CandidateReranker("active", error="FileNotFoundError")
+        self.assertEqual(self.client.get("/ready").status_code, 200)
+        row = self.client.post("/search", json={"query": "jobs"}).json()[0]
+        self.assertEqual(row["id"], "UNRATE")
+        self.assertEqual(row["reranking"]["status"], "unavailable")
 
 
 if __name__ == "__main__":

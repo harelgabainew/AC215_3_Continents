@@ -99,11 +99,6 @@ test('completed requests release their deadline and cancelled requests never sta
 test('submits only one trimmed claim to the same-origin API and preserves the response', async (t) => {
   const expected = receipt({
     verdict: 'SUPPORTED',
-    verdict_model: {
-      verdict: 'REFUTED',
-      model_version: 'test-shadow-model',
-      mode: 'shadow',
-    },
     observations: [
       observation({ value: '3.9000' }),
       observation({

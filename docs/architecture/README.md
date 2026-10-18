@@ -1,7 +1,7 @@
 # Architecture guides
 
 Start with these two guides, updated through reference-time grounding `ca25e86`
-and shadow reranker integration `6f27e45` on October 17, 2026. Earlier frontend
+and active reranking/classifier retirement on October 18, 2026. Earlier frontend
 validation is recorded in the release report linked below.
 
 | Guide | What it explains |
@@ -16,9 +16,9 @@ records backend integration; the [October 17 frontend release](../milestones/ms2
 records the canonical interface and validation; the [root README](../../README.md)
 contains setup commands.
 
-The [shadow reranker report](../milestones/ms2/reranker-shadow.md) records the
-latest model handoff: scoring runs inside RAG, while the original candidate
-response and analysis behavior remain authoritative. Experimental B/C/D models
+The [active reranker report](../milestones/ms2/reranker-active.md) records the
+latest model handoff: RAG reorders candidates while preserving their contents.
+Rule grounding and deterministic verification remain authoritative. Experimental B/C/D models
 are not installed in the application.
 
 ## Future architecture

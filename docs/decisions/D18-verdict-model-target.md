@@ -1,5 +1,7 @@
 # D18: Four-class verdict model, evaluated beside the verifier
 
+**Superseded in part, October 18:** [D22](D22-active-reranking-and-model-retirement.md) removes both older classifiers and enables guarded candidate reranking. This dated decision remains history; deterministic calculations remain active.
+
 2026-10-15. Harel clarified that the main learned prediction target must be the
 verdict, not the selected series. Harel chose to keep the deterministic verifier
 authoritative while evaluating the model. This supersedes the series-selector

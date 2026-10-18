@@ -1,5 +1,7 @@
 # Series reranker: shadow integration, October 17, 2026
 
+**Historical model record:** [October 18 active integration](reranker-active.md) retires the selector/verdict models and enables guarded MiniLM ordering. Old training commands require the [baseline checkout](../../research/retired-models.md). Recorded results below are preserved unchanged.
+
 **Implemented and validated locally:** A's trained cross-encoder now runs inside
 the existing RAG service, in optional shadow mode. It logs an alternative ordering
 of the existing candidates. The original search response, grounding decisions,
@@ -99,7 +101,7 @@ scoring, but does not impose a hard inference timeout.
 
 ## Operation, evidence and reproduction
 
-Follow [export, enable, availability and rollback](../../../services/rag_api/README.md#optional-shadow-reranker).
+Follow [export, enable, availability and rollback](../../../services/rag_api/README.md#candidate-reranker).
 The local ignored `.env` enables shadow mode; the committed default stays `off`.
 A missing/corrupt/incompatible optional checkpoint reports unavailability without
 failing otherwise valid retrieval. Inference failures increment a counter and

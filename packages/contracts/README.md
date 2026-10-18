@@ -1,16 +1,23 @@
 # Shared contracts
 
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
-are in `src/antagonist_contracts/models.py`. The API uses v0.6.0. Frontend transport
+are in `src/antagonist_contracts/models.py`. The API uses v0.7.0. Frontend transport
 types in `apps/web/api/generated/` are generated from the exported JSON schemas;
 `apps/web/api/contracts.ts` narrows those types and validates incoming fields and
 evidence references at runtime.
 
 Requests accept a validated optional `reference_date` and IANA `time_zone` (default UTC). Responses preserve `time_context`; claims include `resolved_periods` and an optional `temporal_issue`. These fields explain relative dates and ambiguous intervals without asserting historical data vintages. See the [grounding time guide](../../docs/milestones/ms2/grounding-time-context.md).
 
-`ClaimResult.verdict_model` optionally records the separate four-class prediction
-and artifact version in shadow mode. The existing deterministic `verdict` and
-`eligibility` fields remain authoritative; model predictions never replace them.
+v0.7.0 removes `ClaimResult.verdict_model` and the `trained_model` grounding
+implementation. Deploy the API and frontend together: the frontend expects
+v0.7.0. The deterministic `verdict` and `eligibility` remain authoritative.
+
+`SeriesCandidate.reranking` optionally records status (`applied`, `skipped`,
+`unavailable`, `busy`, `failed`), model/policy versions, finite relevance logit,
+and original/returned ranks. Non-applied results preserve position and have no
+score. `SeriesCandidate.score` still contains the original retrieval distance or
+rule marker. The envelope's `model_version` identifies a reranker applied to
+the candidate list, or null; `grounding.version` identifies the parser.
 
 Decimal values are strings. Missing observations are null. Amount claims have
 an explicit claimed_quantity_unit.

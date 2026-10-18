@@ -1,7 +1,7 @@
 # MS2 runtime topology
 
 The implemented topology is documented in [Containers, connections and startup](current-technical-architecture.md#6-containers-connections-and-startup).
-It covers the web, analysis and RAG services; ingestion and training jobs;
+It covers the web, analysis and RAG services; ingestion and test jobs;
 Docker ports and mounts; startup order; and the difference between liveness
 and full analysis readiness.
 
@@ -15,10 +15,10 @@ runbooks. The isolated browser/API test stack is described in the
 
 An independent setup rehearsal on another machine remains separate acceptance work.
 
-The RAG container also supports an optional CPU cross-encoder in `off` or `shadow`
-mode. It mounts `artifacts/` read-only, loads once, and records alternative rankings
-without changing `/search` results or analysis behavior. Only one shadow scoring
-call runs at a time; overlapping calls skip it. RAG index readiness remains
-independent of optional shadow availability. Inspect `/ready.reranker` explicitly.
-See [operation and rollback](../../services/rag_api/README.md#optional-shadow-reranker)
-and [integration evidence](../milestones/ms2/reranker-shadow.md).
+RAG loads MiniLM once from the read-only artifact mount. Default `active` mode
+reorders candidates; `shadow` compares, and `off` rolls back. A two-second lock
+wait bounds active contention; missing weights/errors preserve retrieval with
+explicit status. Index readiness and model availability remain distinct.
+The API no longer has a model mount or selector/verdict settings. See
+[operation](../../services/rag_api/README.md#candidate-reranker) and
+[validation](../milestones/ms2/reranker-active.md).

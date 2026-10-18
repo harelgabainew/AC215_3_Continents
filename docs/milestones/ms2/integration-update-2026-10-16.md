@@ -72,7 +72,7 @@ API key in root `.env`. Leave both model paths empty for the base verifier.
 The frontend runs at `http://127.0.0.1:5175`.
 
 To add the primary verdict model, follow
-[Train and enable the verdict model](../../../README.md#train-and-enable-the-verdict-model).
+[Historical classifier reproduction](../../research/retired-models.md).
 The optional series selector has a separate training command. Both models load
 existing artifacts at startup; neither trains during an HTTP request.
 

@@ -1,5 +1,13 @@
 # Semantic grounding experiments - October 17, 2026
 
+**October 18 application update:** A now actively reorders RAG candidates under
+`preserve-rules-dollar-basis-v2`; the older logistic selector and verdict tree
+are retired. See [release results](../../../docs/milestones/ms2/reranker-active.md)
+and [baseline recovery](../../../docs/research/retired-models.md). The original
+A/B/C/D results below remain research history. `model_role_check.py` requires
+pre-retirement commit `60acff1`. `rag_recheck.py` requires RAG off/shadow to avoid
+evaluating already-reranked candidates as its baseline.
+
 **October 18 recheck:** [Fresh RAG comparison and old-model role check](rag-recheck-2026-10-18.md)
 reruns 279 searches with the frozen reranker, including 28 new diagnostic queries.
 It confirms gains on authored/golden claims and records remaining official-text

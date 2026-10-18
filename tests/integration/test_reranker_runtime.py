@@ -13,6 +13,7 @@ import pytest
 
 from services.rag_api.chroma_store import REVISION
 from services.rag_api.reranker import SeriesReranker
+from services.rag_api.ranking_policy import POLICY_VERSION
 
 
 @pytest.fixture(scope="module")
@@ -56,7 +57,8 @@ def test_rule_preserving_policy_on_frozen_external_examples(ranker):
             "policy_changed_order": result["proposed_order"] != row["unrestricted_order"],
             "latency_ms": (perf_counter() - started) * 1000,
         })
-    report = {"model_version": ranker.version, "policy": ranker.manifest["ranking_policy"], "datasets": {}}
+    report = {"model_version": ranker.version, "policy": POLICY_VERSION,
+              "artifact_evaluation_policy": ranker.manifest["ranking_policy"], "datasets": {}}
     for name, rows in groups.items():
         report["datasets"][name] = {
             "n": len(rows), "baseline_top1": sum(row["baseline_correct"] for row in rows) / len(rows),

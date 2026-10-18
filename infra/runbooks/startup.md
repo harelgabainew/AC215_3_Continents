@@ -30,13 +30,12 @@ Use **Single claim** for backend analysis. **Discussion · Demo** and
 **Screenshot · Demo** are explicit browser demos; there is no fixture/live
 environment switch and failures do not activate demo data.
 
-Optional analysis-API model paths are empty by default. Follow the
-[root model instructions](../../README.md#train-and-enable-the-verdict-model)
-to train and enable them. A configured missing/incompatible artifact fails
-readiness. The separate RAG reranker defaults to `RERANKER_MODE=off`;
-its optional shadow artifact may be unavailable while ordinary retrieval stays
-ready. Check `/ready.reranker.available` when enabling it. Follow the
-[reranker setup and rollback](../../services/rag_api/README.md#optional-shadow-reranker).
+The trained MiniLM reranker runs inside RAG, in `active` mode by default.
+Follow [export/setup](../../services/rag_api/README.md#candidate-reranker), then
+check `/ready.reranker.mode`, `available` and `policy_version`. Missing weights
+preserve ordinary retrieval with an explicit fallback; healthy services alone
+do not prove reranking is applied. Set `off` to roll back or `shadow` to compare.
+The analysis API has no trained artifact settings or mount.
 
 `docker compose down` stops the stack and retains named volumes. Avoid
 `--volumes` on the live stack when preserving the Chroma index/model cache.

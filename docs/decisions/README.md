@@ -22,3 +22,5 @@ Decision records, one file per decision, using the template in Tracker §3.2. A 
 | [D21](D21-shadow-series-reranker.md) | Optional trained cross-encoder inside RAG; proposed rankings logged without changing results | Authorized by Harel; implemented and locally validated, team review pending |
 
 Still open: D02 (catalog/operations), D03 (runtimes/locks), D04 (baseline model), D05 (example origins), D06 (artifact storage), D07 (Javier's expectations), D09 (resource bounds), and the env-var prefix left out of D08.
+
+- [D22: active reranking and classifier retirement](D22-active-reranking-and-model-retirement.md) supersedes the current model roles in D17/D18 and the shadow-only limit in D21.

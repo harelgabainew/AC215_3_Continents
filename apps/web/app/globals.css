@@ -1,4 +1,4 @@
-﻿@import 'tailwindcss';
+@import 'tailwindcss';
 @import 'tw-animate-css';
 @import './control-variants.css';
 @import './fonts.css';
@@ -574,14 +574,6 @@ textarea:focus {
   background: #f3f6f8;
   outline: 1px solid #c6d0d9;
   outline-offset: 4px;
-}
-.live-model-note {
-  margin-top: 22px;
-  padding: 14px;
-  background: #f8f9fa;
-  font-size: 0.8rem;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
 }
 .live-attribution {
   margin-top: 24px;

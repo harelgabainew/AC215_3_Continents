@@ -1,6 +1,6 @@
 # The Antagonist: whole pipeline logic and flow
 
-**Audience:** Harel and the project team. **Updated through:** reference-time grounding `ca25e86` and shadow reranker integration `6f27e45`, October 17, 2026.
+**Audience:** Harel and the project team. **Updated through:** active candidate reranking and classifier retirement, October 18, 2026.
 
 This guide follows the implemented logic from preparing metadata to showing a claim's result. For containers, storage locations, interfaces and component responsibilities, read the [technical architecture](current-technical-architecture.md).
 
@@ -8,7 +8,7 @@ The main path is:
 
 **Claim → find candidate series → interpret the claim → fetch the required FRED numbers → validate and calculate → show the verifier's result.**
 
-If enabled, a learned verdict model also makes a prediction after verification. Its result is displayed separately for evaluation.
+MiniLM reorders candidate metadata before grounding. The retired verdict classifier no longer runs or appears in the response.
 
 **Jump to:** [Preparation](#1-before-a-claim-prepare-the-searchable-metadata) · [Request flow](#2-one-user-request-the-decision-flow) · [Worked example](#3-worked-example-unemployment-increased) · [Calculations](#5-calculation-rules-with-examples) · [Outcome labels](#6-verdicts-abstentions-and-failures) · [Training](#7-the-separate-training-and-evaluation-flow).
 
@@ -47,27 +47,21 @@ Sources: [catalog refresh](../../scripts/refresh_fred_catalog.py), [ingestion](.
 ```mermaid
 flowchart TD
     INPUT["User submits one claim"]
-    REQUEST["Validate request<br/>Check configured model artifacts"]
-    RETRIEVE["Retrieve metadata candidates"]
+    REQUEST["Validate request<br/>Capture reference clock"]
+    RETRIEVE["Retrieve and rerank metadata candidates"]
     GROUND["Build ClaimSpec<br/>Series, dates, operator and units"]
-    RESOLVE["If needed: exact metadata lookup<br/>for a model-selected series"]
     CHECK{"Interpretation complete<br/>and calculation allowed?"}
     ABSTAIN["Return a reasoned abstention<br/>Skip FRED observations"]
     FETCH["Fetch two exact points<br/>or two calendar-year windows"]
     VERIFY["Validate evidence and calculate<br/>Support, refute or abstain"]
     RESULT["Authoritative verifier result"]
-    ENABLED{"Shadow model enabled?"}
-    MODEL["Predict four-class label<br/>Keep it in a separate field"]
     RESPONSE["Assemble typed response<br/>Evidence, calculation and provenance"]
-    UI["Display verifier result<br/>Optional model under provenance"]
+    UI["Display verifier result<br/>Ranking and evidence provenance"]
 
-    INPUT --> REQUEST --> RETRIEVE --> GROUND --> RESOLVE --> CHECK
+    INPUT --> REQUEST --> RETRIEVE --> GROUND --> CHECK
     CHECK -->|"No"| ABSTAIN --> RESULT
     CHECK -->|"Yes"| FETCH --> VERIFY --> RESULT
-    RESULT --> ENABLED
-    ENABLED -->|"Yes"| MODEL --> RESPONSE
-    ENABLED -->|"No"| RESPONSE
-    RESPONSE --> UI
+    RESULT --> RESPONSE --> UI
 ```
 
 Operational failures are a separate exit from this diagram: an unreachable or incompatible dependency produces an HTTP error, not a claim verdict. For example, invalid FRED payloads return 503, whereas a valid FRED response reporting a missing observation can lead to an evidence abstention.
@@ -90,7 +84,9 @@ separate from timeout, and analysis POST requests are not automatically retried.
 
 The text must contain 1–8,000 characters after trimming. Invalid requests return 422. A `discussion` input returns 501 because extracting multiple claims is not implemented. The validated `reference_date` and IANA `time_zone` anchor relative expressions. The API captures one clock value, returns its time context and resolved periods, and rejects ambiguous ranges or frequency mismatches before fetching observations. See [grounding time context](../milestones/ms2/grounding-time-context.md).
 
-Models are loaded when the API starts. If a configured artifact could not be loaded or was incompatible, this request returns 503 before retrieval. Leaving a model path empty deliberately disables that optional model.
+The API loads no trained classifier. RAG separately loads the optional checkpoint
+at startup. Missing weights preserve retrieval with an explicit fallback status;
+they do not turn a provider failure into a verdict.
 
 ### Step 2 — Retrieve candidate series: Martin's runtime contribution
 
@@ -106,12 +102,16 @@ For the example, the reviewed alias points to `UNRATE`, with chunk `UNRATE#0`. T
 
 The retrieved information says **“UNRATE is a candidate and this is its definition.”** It does not contain the May/June numerical evidence or a truth label.
 
-When `RERANKER_MODE=shadow`, RAG also scores the claim against up to five original
-candidate documents with the trained cross-encoder. It logs a proposed order,
-preserving exact-ID/reviewed-alias priority, but returns the original candidates
-unchanged. The grounder below does not select a series just because it ranks
-first. This diagnostic branch adds no frontend fields or verdict authority.
-See [implementation, timing and validation](../milestones/ms2/reranker-shadow.md).
+In default `RERANKER_MODE=active`, MiniLM scores the original claim against at
+most five original documents. Exact IDs and reviewed aliases keep priority;
+explicit real/nominal dollar units constrain ordering. The returned candidate set,
+documents and original distances stay the same. Separate reranking provenance
+records the applied model, runtime policy, ranks and relevance score.
+
+`shadow` compares without changing results; `off` skips loading. Missing weights,
+scoring failures or contention preserve the original order with an explicit
+status. The API warns on fallback. No top-ranked candidate is automatically
+accepted as the meaning of a claim. See [validation](../milestones/ms2/reranker-active.md).
 
 ### Step 3 — Ground the whole sentence
 
@@ -135,13 +135,15 @@ For the running example, the important fields are:
 
 Month names become the observation dates used by monthly series. An ISO date on a quarterly series selects its published quarterly observation; the system does not calculate that quarter from monthly data.
 
-With the rule baseline, explicit IDs and reviewed aliases identify the series. If the selector model is enabled, non-ID subjects go through the guarded three-series classifier, including reviewed aliases. A prediction that conflicts with a reviewed alias is rejected. Explicit catalog IDs and the newly reviewed DGS30 Treasury aliases bypass the selector. The latter use exact rules because the trained pilot covers only the original three monthly series. Dates, operations and units still use rules in either mode.
+Exact IDs and reviewed aliases identify the series. Dates, operations, units
+and scope use rules. The removed selector no longer accepts extra synonyms.
 
 ### Step 4 — Require metadata evidence for the selected series
 
-A selected ID must have a validated retrieval candidate. The system does not accept a model's series prediction without index evidence.
-
-If a trained selection is otherwise complete but its series was absent from the initial candidates, the pipeline makes one extra exact-ID search. If that still does not supply the candidate, the interpretation remains unresolved. This is a narrow recovery step, not an open-ended search loop.
+The exact ID or reviewed alias must have a validated retrieval candidate.
+Otherwise grounding remains unresolved. There is no learned choice or second
+lookup for a model-selected ID. A retrieved candidate's score cannot override
+these requirements.
 
 ### Step 5 — Check that the requested calculation is allowed
 
@@ -173,15 +175,9 @@ Only then does it calculate. Source decimals become exact rational numbers, avoi
 
 The result contains a verdict, observations, calculation, explanation and any reasons. The explanation is assembled from the actual comparison; it is not generated by an LLM.
 
-### Step 8 — Optionally run the verdict model
 
-If enabled, the decision tree receives the interpreted claim, returned observations and a flag saying whether a valid calculation was available. It constructs 14 structured features and predicts `SUPPORTED`, `REFUTED`, `NO_CONCLUSION` or `OUT_OF_SCOPE`.
 
-It does **not** receive the verifier verdict, explanation or reference label. It can also predict after an interpretation/evidence abstention. It does not run as a substitute for a failed FRED or RAG request.
-
-The prediction goes into `claim_results[].verdict_model`. The already-computed authoritative `verdict` remains unchanged, including when the two disagree.
-
-### Step 9 — Assemble and display the response
+### Step 8 — Assemble and display the response
 
 The API adds an analysis ID, versions, selected metadata chunk, grounding implementation, warnings and provenance. The frontend displays:
 
@@ -189,7 +185,7 @@ The API adds an analysis ID, versions, selected metadata chunk, grounding implem
 2. The verifier's result or clarification/evidence message.
 3. How the system interpreted the claim.
 4. The actual evidence rows and calculation.
-5. Definition and provenance, including the optional shadow prediction.
+5. Definition and provenance, including separate reranking status and scores.
 
 The browser validates the response before mapping it into the review workspace.
 Claims & evidence offers claim filters, original input, inline edits with
@@ -246,14 +242,15 @@ The words after the number select the calculation. The verifier must preserve th
 
 | Situation | What happens |
 |---|---|
-| `UNRATE increased from May 2024 to June 2024.` | Exact ID, rule parsing, metadata evidence required |
-| Reviewed unemployment wording, selector disabled | Reviewed alias plus rule parsing |
-| Subject within the three-series pilot, selector enabled | Scope guard → embedding → linear classifier → confidence/margin checks → alias consistency check |
-| Model selects a series missing from the initial candidates | One exact-ID retrieval attempt for that series |
-| Similar metadata but no executable interpretation | Abstain; similarity alone does not choose a truth result |
-| Wording changes the population, adjustment or meaning outside allowed rules | Remains unresolved or is rejected by the selector's scope guard |
+| Explicit catalog ID in a supported sentence | Rule interpretation plus required index evidence |
+| Reviewed alias for UNRATE, PAYEMS, CPIAUCSL or DGS30 | Exact reviewed definition plus rule interpretation |
+| Similar metadata but unreviewed wording | Needs clarification, even when MiniLM ranks a plausible series first |
+| Negation, added causal clause or unsupported comparison | Full-sentence grammar or verifier rejects/abstains |
 
-This prevents “find something similar” from becoming “verify a different proposition.” It remains a bounded parser and pilot model, not general language understanding. Inspect [grounding.py](../../ml/src/antagonist_ml/inference/grounding.py) and [classifier_baseline.py](../../ml/src/antagonist_ml/baseline/classifier_baseline.py) for the exact allowed forms and scope guards.
+For example, `U.S. overall civilian jobless rate ...` was accepted by the retired
+classifier but is now unresolved. `U.S. unemployment rate ...` and `UNRATE ...`
+remain supported. This is an intentional coverage reduction, not a change in
+numerical verification. See [grounding.py](../../ml/src/antagonist_ml/inference/grounding.py).
 
 ## 5. Calculation rules with examples
 
@@ -293,52 +290,32 @@ There are two output vocabularies in the current code. They should not be collap
 | Unresolved interpretation, including many unsupported sentence forms | HTTP 200, `verdict: null`, `eligibility: ambiguous` | Needs clarification |
 | Invalid request | HTTP 422 | Request validation error |
 | Discussion input | HTTP 501 | Input type not implemented |
-| Unavailable/incompatible RAG, FRED or configured model | HTTP 503 | Service not ready; no claim verdict |
+| Unavailable/incompatible RAG or FRED | HTTP 503 | Service not ready; no claim verdict |
 | Proxy cannot reach analysis service | HTTP 502/504 | Connection error; no claim verdict |
 
 The contract and UI also understand `out_of_scope` and `not_verifiable` eligibility states. The current quantitative pipeline's abstention helper emits `ambiguous` when fields are unresolved and `in_scope` with `INSUFFICIENT_EVIDENCE` otherwise. It does not consistently assign every unsupported raw sentence a separate authoritative `out_of_scope` state.
 
-### Optional learned prediction
-
-| Model label | Intended interpretation |
-|---|---|
-| `SUPPORTED` | The model predicts that the interpreted statement holds |
-| `REFUTED` | The model predicts that it does not hold |
-| `NO_CONCLUSION` | The model predicts that interpretation/evidence is insufficient |
-| `OUT_OF_SCOPE` | The model recognizes a capability outside the supported method |
-
-For example, an explicit causal sentence may remain “Needs clarification” in the main verifier result while the shadow model predicts `OUT_OF_SCOPE` using a causal-language feature. That is possible under the current contract and is not an override. Unknown wording alone is not guaranteed to produce `OUT_OF_SCOPE`.
-
-The main badge remains tied to the verifier in all cases. Retrieval distance, selector scores and tree leaf scores are not presented as probabilities of truth.
+The main badge always reflects the verifier. Retrieval distance and MiniLM
+logits are ranking diagnostics, not probabilities of truth. The optional old
+four-class verdict prediction is removed from contract v0.7.0.
 
 Sources: [response models](../../packages/contracts/src/antagonist_contracts/models.py), [verifier abstention](../../services/api/src/antagonist_api/verification/quantitative_verifier.py), [live verdict display](../../apps/web/features/claims/LiveVerdict.tsx).
 
 ## 7. The separate training and evaluation flow
 
-Training is outside the user-request path. It produces an artifact that the API can load later.
+MiniLM training is an explicit [experiment](../../experiments/harel/semantic-grounding-2026-10/README.md):
+prepare query/metadata pairs and source-separated evaluations, fit the cross-encoder,
+record the checkpoint and hashes, evaluate, then export the frozen artifact.
+The production exporter is [export_reranker.py](../../ml/src/antagonist_ml/training/export_reranker.py).
+RAG validates and loads that checkpoint from a read-only directory. Training never
+runs on startup or during a claim request.
 
-```mermaid
-flowchart TD
-    SOURCE["Recorded FRED observation pairs"]
-    DATA["Generate labeled synthetic cases<br/>Mark invented mutations explicitly"]
-    SPLIT["Audit grouped train / validation / test splits<br/>Keep related source evidence together"]
-    TRAIN["Fit on training data<br/>Choose settings using validation data"]
-    EXPORT["Export portable JSON artifact"]
-    EVAL["Evaluate exported inference<br/>on held-out synthetic test data"]
-    ENABLE["Configure artifact path<br/>Restart API to load it"]
-
-    SOURCE --> DATA --> SPLIT --> TRAIN --> EXPORT --> EVAL --> ENABLE
-```
-
-For the selector, features are subject embeddings from RAG `/embed`, and the model is logistic regression. Its target is a series ID or rejection. For the verdict model, features are structured capability and arithmetic signals, and the model is a decision tree. Its target is one of the four verdict classes.
-
-The verdict dataset has 1,206 cases derived from 36 recorded source pairs, with controlled variations such as opposite directions, wrong amounts, missing data and unsupported methods. Source-pair mutations and date families stay in one partition. Dataset audits reject evidence overlap across splits.
-
-The verdict training pipeline uses the deterministic validator to determine whether calculation features are available; its verdict is not a feature. Reference labels are generated and audited separately. The model therefore learns from heavily structured evidence and policy signals.
-
-The recorded result is 204/204 on the synthetic verdict test partition. Shared scenario templates and development-informed feature design limit what that score proves. An independent, human-reviewed set of raw claims with fixed evidence is still needed to measure the whole path: retrieval, interpretation, acquisition, calculation and model prediction.
-
-See [training data](../../ml/data/training/README.md), [selector training](../../ml/src/antagonist_ml/training/train.py), [verdict training](../../ml/src/antagonist_ml/training/train_verdict.py) and the [evaluation report](../milestones/ms2/evidence/verdict-model-evaluation.json).
+The [October 18 report](../milestones/ms2/reranker-active.md) separates baseline
+retrieval, trained ranking and the new ordering guard. Results on reused challenge,
+team-authored golden and small official-release inputs are not independent
+natural-claim accuracy. Official-release results remain weaker; broader human
+evaluation is still needed. The retired classifier experiments are preserved in
+[Git history](../research/retired-models.md).
 
 ## 8. Follow a result back to its source
 
@@ -349,6 +326,6 @@ When debugging or presenting a result, inspect these in order:
 3. **Observations:** are all required dates present, with the expected units, source and retrieval interval?
 4. **Calculation:** does the formula implement the interpreted statement, including unit conversion or percent rounding?
 5. **Authoritative result and reasons:** did the condition hold, or why did the verifier abstain?
-6. **Shadow prediction:** does the model agree, and which model version produced it?
+6. **Reranking provenance:** was ranking applied or skipped, which model/policy ran, and did it preserve the intended metric's priority?
 
 This order separates a retrieval/interpretation mistake from an arithmetic mistake or a learned-model error. Start in the UI's **Interpreted as**, evidence table and **Definition & provenance** sections, then use the [architecture's code map](current-technical-architecture.md#components-and-their-boundaries) to find the responsible module.

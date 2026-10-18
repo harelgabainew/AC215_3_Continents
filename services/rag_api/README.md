@@ -28,21 +28,34 @@ and match type:
   expands its chunk candidate pool until it finds enough distinct series or
   exhausts the index.
 
-`semantic_only: true` bypasses ID/alias shortcuts for evaluation. `POST /embed`
-continues to serve normalized query embeddings for the optional series selector.
+`semantic_only: true` bypasses ID/alias shortcuts and reranking for evaluation.
+The unused selector-only `/embed` endpoint has been removed.
 
 Exact-ID and alias scores are rule markers, not semantic distances or
 probabilities. The main API checks metadata, document policy and revision compatibility before
 using a candidate.
 
-## Optional shadow reranker
+## Candidate reranker
 
-`reranker.py` can load the trained MiniLM cross-encoder once at startup, on CPU.
-It scores the original query against at most the first five returned chunk
-documents. The alternative ranking preserves explicit-ID/reviewed-alias priority,
-stable ties and the remaining candidates. The `/search` response stays identical:
-neither order, cosine distance nor metadata is replaced. `/embed` is unchanged.
-`semantic_only` evaluation and zero/one-candidate results skip shadow scoring.
+`reranker.py` loads the trained MiniLM cross-encoder once at startup, on CPU.
+The default `active` mode scores the original query against at most five original
+candidate documents and returns their new order. `ranking_policy.py` preserves
+exact-ID/reviewed-alias priority, stable ties and the tail beyond five. Explicit
+real/nominal dollar wording demotes candidates with opposing dollar units when
+both bases are present. Unknown/non-dollar units are not guessed; mixed or
+negated requests are left unconstrained. This is a narrow ordering rule, not a
+general semantic interpreter.
+
+Every candidate retains its document, metadata and cosine distance. A separate
+`reranking` object reports status, model/policy versions, logit, original position
+and returned position. Logits are not confidence probabilities. Zero/one-hit
+results skip inference. `semantic_only` bypasses it entirely. `shadow` records
+proposed rankings while returning original responses; `off` does not load weights.
+
+The immutable checkpoint's manifest records its original v1 evaluation policy.
+The runtime policy is separately versioned as `preserve-rules-dollar-basis-v2`;
+the weights and manifest are unchanged. Never rewrite an old checkpoint manifest
+to imply retraining.
 
 Export the frozen experiment checkpoint from the repository root:
 
@@ -61,7 +74,7 @@ The manifest is written last, so incomplete exports cannot load.
 Set these entries in root `.env`:
 
 ```dotenv
-RERANKER_MODE=shadow
+RERANKER_MODE=active
 RERANKER_MODEL_PATH=/app/artifacts/series-reranker-v1
 ```
 
@@ -71,28 +84,29 @@ For an already running, fully ingested stack:
 docker compose build rag_api
 docker compose up -d --no-deps rag_api
 Invoke-RestMethod http://127.0.0.1:8001/ready
-docker compose logs rag_api | Select-String reranker_shadow
+docker compose logs rag_api | Select-String reranker_active
 ```
 
-Compose mounts artifacts read-only. `/ready.reranker` reports mode, availability,
-model version, a sanitized load-error type, and process-local comparison/failure/
-busy/skip counts. Missing or incompatible shadow weights leave ordinary retrieval
-available and report `available: false`; index readiness still fails for an
-incomplete index. An invalid mode is a configuration error. There is no active
-selection mode in this implementation.
+Compose mounts artifacts read-only into RAG only. `/ready.reranker` reports mode,
+availability, model/policy versions, sanitized load-error type and counters.
+Missing/incompatible weights keep ordinary retrieval available, report
+`available: false` and label active responses `unavailable`. A fresh checkout
+therefore runs without neural reranking until a checkpoint is exported. An
+invalid mode remains a startup configuration error. Index readiness still fails
+for an incomplete index.
 
-Structured logs include a query SHA-256, candidate IDs, proposed order, scores,
-model version and scoring time; they omit the original claim and exception text.
-One shadow inference may run at a time. Overlapping calls skip it rather than
-queue; a scoring error returns ordinary retrieval and increments `failed`.
-Successful shadow calls still add synchronous scoring time; this is not a hard
-execution deadline or a claim of zero latency impact.
+Structured logs contain a query hash, candidate IDs, proposed order, scores,
+model/policy versions and scoring time; no original claim or exception text.
+One inference runs at a time. Active calls wait at most two seconds for the lock;
+on contention they return original candidates with `busy`. Shadow calls skip
+immediately when busy. An inference exception returns original candidates with
+`failed`. The queue wait is bounded; running inference has no hard cancellation
+deadline. The API warns about fallback. Check counters when assessing capacity.
 
-Rollback: set `RERANKER_MODE=off` and recreate only `rag_api` with the command
-above. The model then does not load. Retain artifacts and Chroma volumes.
-No re-embedding or index rebuild is needed. See the
-[integration validation](../../docs/milestones/ms2/reranker-shadow.md) for actual
-container/evidence tests and current limitations.
+Rollback: set `RERANKER_MODE=off` and recreate only `rag_api` using the command
+above. No re-embedding, retraining or index rebuild is needed. See
+[active validation](../../docs/milestones/ms2/reranker-active.md) and
+[historical shadow validation](../../docs/milestones/ms2/reranker-shadow.md).
 
 From the repository root:
 

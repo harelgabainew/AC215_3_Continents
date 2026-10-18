@@ -1,19 +1,12 @@
 # ml/src
 
-Owner: Harel. Implemented modules and future scaffolds coexist here.
+Owner: Harel. `antagonist_ml` is an installed Python package using the `src/`
+layout ([D08](../../docs/decisions/D08-python-package-naming.md)). Import the
+package name, never `src`.
 
-`src/` layout with one installed package: **`antagonist_ml`** (decision [D08](../../docs/decisions/D08-python-package-naming.md)). Imports look like `from antagonist_ml import ...`; never `from src ...`.
-
-| Implemented area | Responsibility |
-|---|---|
-| `inference/grounding.py`, `time_resolution.py` | Conservative claim interpretation and reference-time/relative-date resolution |
-| `inference/loader.py`, `features.py`, `verdict.py` | Load compatible selector/verdict artifacts and run portable inference |
-| `training/train.py`, `train_verdict.py` | Reproducible selector and verdict training/export jobs |
-| `training/export_reranker.py` | Export a frozen cross-encoder checkpoint with file hashes; no training on startup |
-| `data/`, `evaluation/`, `catalog.py`, `examples.py`, `periods.py` | Dataset/split utilities, evaluation and shared catalog/period definitions |
-
-The reranker's runtime loader lives in `services/rag_api/reranker.py`, alongside
-the existing transformer dependencies. Production code never imports
-`experiments/`. Remaining comment-only files still carry their TODO markers;
-they are not additional implemented capabilities. See [the model guide](../README.md)
-and [shadow validation](../../docs/milestones/ms2/reranker-shadow.md).
+The package now contains rule grounding and time resolution, shared catalog,
+period and example utilities, and the checkpoint exporter. The selector, verdict
+classifier and their training/data/evaluation modules are retired.
+See the [module map](../README.md) and
+[versioned recovery](../../docs/research/retired-models.md).
+Neural inference lives in `services/rag_api`, not in this package.

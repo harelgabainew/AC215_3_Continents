@@ -12,7 +12,8 @@ import pytest
 
 from services.rag_api.catalog import FINGERPRINT
 from services.rag_api.chunking import DOCUMENT_VERSION
-from services.rag_api.reranker import SeriesReranker, ShadowReranker, validate_artifact
+from services.rag_api.reranker import SeriesReranker, CandidateReranker, validate_artifact
+from services.rag_api.ranking_policy import dollar_basis, dollar_mismatch_penalties, POLICY_VERSION
 
 
 def records(count=5):
@@ -113,29 +114,29 @@ def test_duplicate_or_missing_documents_rejected():
 
 def test_off_does_not_load_a_model():
     with patch.dict("os.environ", {"RERANKER_MODE": "off"}), patch.object(SeriesReranker, "load") as load:
-        shadow = ShadowReranker.from_env("encoder")
+        shadow = CandidateReranker.from_env("encoder")
     load.assert_not_called()
     assert shadow.status()["mode"] == "off"
 
 
 def test_load_failure_is_visible_but_optional(caplog):
     with patch.dict("os.environ", {"RERANKER_MODE": "shadow", "RERANKER_MODEL_PATH": "/missing"}):
-        shadow = ShadowReranker.from_env("encoder")
+        shadow = CandidateReranker.from_env("encoder")
     assert shadow.status()["available"] is False
     assert shadow.status()["error_type"] == "FileNotFoundError"
-    assert shadow.observe("claim", records()) is None
+    assert shadow.observe("claim", records())["outcome"] == "unavailable"
     assert "/missing" not in caplog.text
 
 
-def test_active_mode_is_not_silently_enabled():
-    with pytest.raises(ValueError, match="off or shadow"):
-        ShadowReranker("active")
+def test_invalid_mode_is_rejected():
+    with pytest.raises(ValueError, match="off, shadow or active"):
+        CandidateReranker("invalid")
 
 
 def test_shadow_failure_does_not_mutate_records_or_log_claim(caplog):
     ranker = scorer([1, 2])
     ranker.model.predict.side_effect = RuntimeError("private input")
-    shadow = ShadowReranker("shadow", ranker)
+    shadow = CandidateReranker("shadow", ranker)
     rows = records(2)
     with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
         event = shadow.observe("private claim", rows)
@@ -147,7 +148,7 @@ def test_shadow_failure_does_not_mutate_records_or_log_claim(caplog):
 
 def test_shadow_skips_semantic_evaluation_and_singletons():
     ranker = scorer([])
-    shadow = ShadowReranker("shadow", ranker)
+    shadow = CandidateReranker("shadow", ranker)
     shadow.observe("claim", records(), semantic_only=True)
     shadow.observe("claim", records(1))
     assert shadow.status()["counts"] == {"skipped": 2}
@@ -164,13 +165,108 @@ def test_overlapping_requests_do_not_queue_shadow_inference():
         return np.array([1, 2])
 
     ranker.model.predict.side_effect = slow_predict
-    shadow = ShadowReranker("shadow", ranker)
+    shadow = CandidateReranker("shadow", ranker)
     with ThreadPoolExecutor(max_workers=1) as pool:
         running = pool.submit(shadow.observe, "claim", records(2))
         try:
             assert started.wait(5)
-            assert shadow.observe("another claim", records(2)) is None
+            assert shadow.observe("another claim", records(2))["outcome"] == "busy"
         finally:
             release.set()
         assert running.result()["outcome"] == "compared"
     assert shadow.status()["counts"] == {"busy": 1, "compared": 1}
+
+
+@pytest.mark.parametrize("query,expected", [
+    ("output in chained 2017 billions", "real"),
+    ("retail sales in 1982-84 CPI-adjusted dollars", "real"),
+    ("inflation-adjusted consumption", "real"),
+    ("income at current prices", "nominal"),
+    ("output not adjusted for inflation", "nominal"),
+    ("real versus nominal GDP", None),
+    ("nominal GDP instead of real GDP", None),
+    ("not real GDP", None),
+    ("quarterly GDP", None),
+])
+def test_explicit_dollar_basis_is_conservative(query, expected):
+    assert dollar_basis(query) == expected
+
+
+def test_units_guard_repairs_nominal_swap_without_overriding_rules():
+    rows = records(3)
+    rows[0]["metadata"] = {"units": "Billions of Chained 2017 Dollars"}
+    rows[1]["metadata"] = {"units": "Billions of Dollars"}
+    rows[2]["metadata"] = {"units": "Percent"}
+    ranker = scorer([1, 10, 0])
+    assert ranker.rank("real economic output", rows)["proposed_order"] == ["S0", "S2", "S1"]
+    assert ranker.rank("nominal economic output", rows)["proposed_order"] == ["S1", "S2", "S0"]
+    assert ranker.rank("economic output", rows)["proposed_order"] == ["S1", "S0", "S2"]
+    rows[1]["match_type"] = "reviewed_alias"
+    assert ranker.rank("real economic output", rows)["proposed_order"][0] == "S1"
+
+
+def test_units_guard_does_not_guess_from_notes_or_percent_units():
+    rows = records(2)
+    rows[0]["metadata"] = {"units": "Percent"}
+    rows[1]["document"] = "This discusses real and nominal dollars."
+    assert dollar_mismatch_penalties("real Treasury yields", rows) == [0, 0]
+    assert scorer([0, 1]).rank("real Treasury yields", rows)["proposed_order"] == ["S1", "S0"]
+
+
+def test_active_order_keeps_distances_documents_and_tail_and_records_provenance():
+    rows = records(7)
+    before = deepcopy(rows)
+    ranker = CandidateReranker("active", scorer([1, 3, 2, 0, -1]))
+    actual = ranker.apply("claim", rows)
+    assert [row["id"] for row in actual] == ["S1", "S2", "S0", "S3", "S4", "S5", "S6"]
+    assert rows == before
+    for rank, row in enumerate(actual, 1):
+        info = row["reranking"]
+        original = before[info["original_rank"] - 1]
+        assert {k: v for k, v in row.items() if k != "reranking"} == original
+        assert info["rank"] == rank and info["policy_version"] == POLICY_VERSION
+    assert actual[0]["reranking"]["score"] == 3
+    assert actual[-1]["reranking"]["status"] == "skipped"
+
+
+@pytest.mark.parametrize("outcome", ["failed", "busy", "unavailable"])
+def test_active_fallback_preserves_candidates_and_discloses_reason(outcome):
+    rows = records(2)
+    ranker = CandidateReranker("active", scorer([0, 1]))
+    if outcome == "failed":
+        ranker.scorer.model.predict.side_effect = RuntimeError("private path")
+    elif outcome == "busy":
+        ranker._inference_lock = Mock()
+        ranker._inference_lock.acquire.return_value = False
+    else:
+        ranker.scorer = None
+    actual = ranker.apply("claim", rows)
+    assert [{k: v for k, v in row.items() if k != "reranking"} for row in actual] == rows
+    assert all(row["reranking"]["status"] == outcome for row in actual)
+    assert all(row["reranking"]["score"] is None for row in actual)
+
+
+def test_active_singleton_and_raw_evaluation_never_score():
+    model = scorer([])
+    ranker = CandidateReranker("active", model)
+    assert ranker.apply("UNRATE", records(1))[0]["reranking"]["status"] == "skipped"
+    assert ranker.apply("claim", records(2), semantic_only=True) == records(2)
+    model.model.predict.assert_not_called()
+
+
+def test_active_overlap_waits_for_scoring_instead_of_skipping():
+    started, release = Event(), Event()
+    model = scorer([0, 1])
+    def predict(*args, **kwargs):
+        started.set()
+        assert release.wait(5)
+        return np.array([0, 1])
+    model.model.predict.side_effect = predict
+    ranker = CandidateReranker("active", model)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(ranker.apply, "claim", records(2))
+        assert started.wait(5)
+        second = pool.submit(ranker.apply, "other claim", records(2))
+        release.set()
+        assert first.result()[0]["id"] == second.result()[0]["id"] == "S1"
+    assert ranker.status()["counts"] == {"compared": 2}

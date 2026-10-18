@@ -1,5 +1,7 @@
 # D17 — Expanded calculations and the first trained selector
 
+**Superseded in part, October 18:** [D22](D22-active-reranking-and-model-retirement.md) removes both older classifiers and enables guarded candidate reranking. This dated decision remains history; deterministic calculations remain active.
+
 Date: 2026-10-15. Harel authorized implementation of expanded deterministic
 calculations followed by a small labeled dataset and trained series selector.
 Implementation is complete locally; Martin/Pam review remains pending.

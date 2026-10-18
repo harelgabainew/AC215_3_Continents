@@ -1,5 +1,14 @@
 # The Antagonist — Project and Implementation Guide
 
+**October 18 current implementation:** [D22](decisions/D22-active-reranking-and-model-retirement.md)
+retires the logistic series selector and decision-tree verdict classifier.
+MiniLM now actively reorders RAG candidates under a versioned rule/dollar-unit
+policy; exact-ID/alias grounding and deterministic verification remain.
+Contract v0.7.0 adds ranking provenance and removes the old shadow verdict.
+See [validation and limitations](milestones/ms2/reranker-active.md). Earlier
+dated entries below remain planning/implementation history; they do not describe
+the current model inventory. Independent evaluation and team acceptance remain open.
+
 **October 17 reranker update:** the trained cross-encoder from Harel's
 [A/B/C/D experiments](../experiments/harel/semantic-grounding-2026-10/README.md)
 has an optional CPU shadow integration in RAG. It logs candidate-order comparisons

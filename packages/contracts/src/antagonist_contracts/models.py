@@ -10,9 +10,10 @@ from pydantic import (
     Field,
     StringConstraints,
     field_validator,
+    model_validator,
 )
 
-SCHEMA_VERSION = "0.6.0"
+SCHEMA_VERSION = "0.7.0"
 DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
 
 
@@ -70,6 +71,24 @@ class Reason(Contract):
     message: str
 
 
+class RerankingInfo(Contract):
+    status: Literal["applied", "skipped", "unavailable", "busy", "failed"]
+    model_version: str | None = None
+    policy_version: str = Field(min_length=1)
+    score: float | None = Field(default=None, allow_inf_nan=False)
+    original_rank: int = Field(ge=1, le=20)
+    rank: int = Field(ge=1, le=20)
+
+    @model_validator(mode="after")
+    def consistent_status(self):
+        if self.status == "applied":
+            if not self.model_version or self.score is None:
+                raise ValueError("Applied reranking needs model and score provenance")
+        elif self.score is not None or self.rank != self.original_rank:
+            raise ValueError("Skipped or failed reranking must preserve the original position")
+        return self
+
+
 class SeriesCandidate(Contract):
     series_id: str
     title: str
@@ -82,6 +101,7 @@ class SeriesCandidate(Contract):
     score_type: str
     embedding_revision: str
     source_url: str | None = None
+    reranking: RerankingInfo | None = None
     # Compatibility with the original synthetic examples; live data has no snapshot.
     snapshot_id: str | None = None
 
@@ -138,14 +158,8 @@ class Calculation(Contract):
 
 
 class GroundingInfo(Contract):
-    implementation: Literal["rule_baseline", "trained_model", "fixture"]
+    implementation: Literal["rule_baseline", "fixture"]
     version: str
-
-
-class VerdictPrediction(Contract):
-    verdict: Literal["SUPPORTED", "REFUTED", "NO_CONCLUSION", "OUT_OF_SCOPE"]
-    model_version: str
-    mode: Literal["shadow"] = "shadow"
 
 
 class ClaimResult(Contract):
@@ -158,7 +172,6 @@ class ClaimResult(Contract):
     explanation: str
     selected_series: SeriesCandidate | None = None
     grounding: GroundingInfo | None = None
-    verdict_model: VerdictPrediction | None = None
 
 
 class AnalysisResponse(Contract):

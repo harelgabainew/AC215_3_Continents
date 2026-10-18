@@ -20,7 +20,7 @@ export type ClaimResult = WireClaimResult & {
 };
 export type Verdict = NonNullable<ClaimResult['verdict']>;
 export type LiveAnalysis = AnalysisResponse & {
-  schema_version: '0.6.0';
+  schema_version: '0.7.0';
   execution_mode: 'live';
   claim_results: [ClaimResult];
   warnings: string[];
@@ -39,11 +39,47 @@ const textFields = (v: Record<string, unknown>, fields: string[]) =>
 const optionalText = (v: Record<string, unknown>, fields: string[]) =>
   fields.every((field) => v[field] === undefined || nullableString(v[field]));
 
+function validReranking(value: unknown): boolean {
+  if (value == null) return true;
+  if (
+    !record(value) ||
+    !oneOf(value.status, [
+      'applied',
+      'skipped',
+      'unavailable',
+      'busy',
+      'failed',
+    ]) ||
+    !string(value.policy_version) ||
+    !value.policy_version.trim() ||
+    !optionalText(value, ['model_version'])
+  )
+    return false;
+  for (const key of ['original_rank', 'rank']) {
+    const rank = value[key];
+    if (
+      typeof rank !== 'number' ||
+      !Number.isInteger(rank) ||
+      rank < 1 ||
+      rank > 20
+    )
+      return false;
+  }
+  if (value.status === 'applied')
+    return (
+      string(value.model_version) &&
+      value.model_version.length > 0 &&
+      typeof value.score === 'number' &&
+      Number.isFinite(value.score)
+    );
+  return value.score == null && value.rank === value.original_rank;
+}
+
 /** Check every field read by the view before accepting a successful HTTP response. */
 export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
   if (
     !record(value) ||
-    value.schema_version !== '0.6.0' ||
+    value.schema_version !== '0.7.0' ||
     value.execution_mode !== 'live' ||
     !string(value.analysis_id) ||
     !value.analysis_id.trim() ||
@@ -203,26 +239,10 @@ export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
     grounding != null &&
     (!record(grounding) ||
       !string(grounding.version) ||
-      !oneOf(grounding.implementation, [
-        'rule_baseline',
-        'trained_model',
-        'fixture',
-      ]))
+      !oneOf(grounding.implementation, ['rule_baseline', 'fixture']))
   )
     return false;
-  const shadow = result.verdict_model;
-  return (
-    shadow == null ||
-    (record(shadow) &&
-      shadow.mode === 'shadow' &&
-      string(shadow.model_version) &&
-      oneOf(shadow.verdict, [
-        'SUPPORTED',
-        'REFUTED',
-        'NO_CONCLUSION',
-        'OUT_OF_SCOPE',
-      ]))
-  );
+  return validReranking(series == null ? null : series.reranking);
 }
 
 /** Eligibility is a reason for a non-decision, never an invented factual verdict. */

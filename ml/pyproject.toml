@@ -4,13 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "antagonist-contracts",
-    "httpx==0.28.1",
     "pyyaml==6.0.2",
-]
-
-[project.optional-dependencies]
-training = [
-    "scikit-learn==1.9.1",
 ]
 
 [dependency-groups]

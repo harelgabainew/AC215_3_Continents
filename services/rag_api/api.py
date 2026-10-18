@@ -8,13 +8,13 @@ from pydantic import BaseModel, Field, StringConstraints
 from services.rag_api.chroma_store import FredVectorStore, REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
 from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
-from services.rag_api.reranker import ShadowReranker
+from services.rag_api.reranker import CandidateReranker
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.store = FredVectorStore()  # loads the model once, at startup
-    app.state.reranker = ShadowReranker.from_env(REVISION)
+    app.state.reranker = CandidateReranker.from_env(REVISION)
     yield
 
 
@@ -27,28 +27,6 @@ class SearchRequest(BaseModel):
     ]
     top_k: int = Field(default=5, ge=1, le=20)
     semantic_only: bool = False
-
-
-class EmbedRequest(BaseModel):
-    texts: list[
-        Annotated[
-            str, StringConstraints(strip_whitespace=True, min_length=1, max_length=8000)
-        ]
-    ] = Field(min_length=1, max_length=32)
-
-
-@app.post("/embed")
-def embed(body: EmbedRequest, request: Request):
-    """Reuse the pinned encoder for the small classifier's training and inference."""
-    vectors = request.app.state.store.model.encode_query(
-        body.texts, normalize_embeddings=True, show_progress_bar=False
-    )
-    return {
-        "embeddings": vectors.tolist(),
-        "embedding_revision": REVISION,
-        "feature_version": "normalized-query-subject-v1",
-        "catalog_fingerprint": FINGERPRINT,
-    }
 
 
 @app.get("/ready")
@@ -82,7 +60,7 @@ def search(body: SearchRequest, request: Request) -> list[dict]:
         if body.semantic_only
         else store.search(body.query, top_k=body.top_k)
     )
-    request.app.state.reranker.observe(
+    results = request.app.state.reranker.apply(
         body.query, results, semantic_only=body.semantic_only
     )
     return [

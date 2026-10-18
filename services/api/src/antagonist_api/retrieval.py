@@ -67,6 +67,7 @@ class SeriesRetriever:
                         provider=approved["provider"],
                         chunk_id=chunk_id,
                         score=record["distance"],
+                        reranking=record.get("reranking"),
                         score_type={
                             "exact_id": "exact series ID match",
                             "reviewed_alias": "reviewed metric alias match",

@@ -11,9 +11,10 @@ nonfarm payroll employment (PAYEMS), and the consumer price index (CPIAUCSL).
 It also supports relative percentage changes, monthly year-over-year comparisons,
 and complete calendar-year averages for those three reviewed monthly series.
 Reviewed 30-year Treasury yield names also resolve to DGS30.
-A trained three-series selector is available alongside the rule baseline.
-The main learned target is now a **four-class verdict model**, evaluated beside
-the authoritative deterministic verifier. [Model, dataset and commands](docs/milestones/ms2/verdict-model.md).
+The trained **MiniLM cross-encoder reranks retrieved metadata candidates**.
+Exact-ID/reviewed-alias grounding and the deterministic verifier remain authoritative.
+The older selector and verdict classifier are retired. See the
+[October 18 release and validation](docs/milestones/ms2/reranker-active.md).
 
 See the [October 17 frontend release](docs/milestones/ms2/frontend-integration-2026-10-17.md)
 for the canonical review workspace, cleanup and validation. The
@@ -88,13 +89,10 @@ Percent changes use `(b-a)/a*100`, require a positive baseline, and round half u
 to the stated claim precision (at most six decimal places). Annual averages use
 all 12 monthly observations per calendar year; incomplete years abstain.
 
-The default grounder uses rules. With `GROUNDING_MODEL_PATH` configured, a small
-trained classifier selects among UNRATE, PAYEMS, CPIAUCSL and rejection; explicit
-catalog IDs still use exact rules. Date/operator parsing and semantic scope
-guards remain explicit. Causality, unrestricted paraphrases and
-historical first-release claims remain unsupported. Indexed metadata describes
-each series; an explicit ID does not assert that every series measures the same
-population, calendar or economic concept.
+The grounder uses exact catalog IDs and reviewed aliases. Dates, operations,
+units and scope checks use explicit rules. The retired logistic-regression
+selector no longer accepts additional synonyms. Causality, unrestricted
+paraphrases and historical first-release claims remain unsupported.
 
 Relative dates and expanded wording are supported with explicit time context: [grounding time guide](docs/milestones/ms2/grounding-time-context.md). The API captures the submission clock and browser time zone; a historical reference date can be supplied. Date ranges without an agreed comparison, incomplete periods and daily wording for monthly series abstain. Missing dates never select the nearest available observation.
 
@@ -102,9 +100,8 @@ Relative dates and expanded wording are supported with explicit time context: [g
 
 ```text
 Pinned FRED metadata -> clean notes -> embeddings -> Chroma
-Claim -> metadata retrieval -> rule or trained series selection + date/operator rules
+Claim -> metadata retrieval -> MiniLM candidate reranking -> exact ID/alias grounding
       -> two bounded FRED requests -> exact deterministic calculation -> frontend
-                                  -> four-class verdict model (evaluation only)
 ```
 
 - `configs/fred_catalog.json`: the 1,000-series metadata export, ranked by popularity.
@@ -115,11 +112,11 @@ Claim -> metadata retrieval -> rule or trained series selection + date/operator 
 
 Live numerical observations use two single-date requests, or two bounded
 12-month windows for annual means. Nothing downloads or stores all 1,000 histories.
-The separate 288-case series-selection dataset saves only its source points,
-labels and provenance for reproducibility. The verdict dataset contains 1,206
-synthetic cases derived from those recorded points and explicitly marked mutations.
-The original 3,000 catalog templates
-have **no assumed truth labels**; their verdict is computed live.
+The retired selector/verdict datasets and training code are preserved in Git
+at `60acff1`; see [retirement and recovery](docs/research/retired-models.md).
+The 3,000 catalog templates have **no assumed truth labels**; their verdict is
+computed live.
+
 Recorded test evidence is kept separately and never used as an API fallback.
 
 Explicit IDs use an exact index lookup. Reviewed metric names get priority over
@@ -154,71 +151,34 @@ uv run --project services/api --locked python scripts/evaluate_baseline.py --liv
 [Validation and limitations](docs/milestones/ms2/fred-1000-expansion.md) ·
 [Test guide](tests/README.md) · [Contracts](packages/contracts/README.md)
 
-The 30-example rule evaluation remains a development regression set. The trained
-pilot has grouped synthetic validation/test splits; independent human evaluation
-and broader language/calculation coverage remain unfinished.
+The 30-example rule evaluation remains a development regression set. Independent
+human evaluation and broader language/calculation coverage remain unfinished.
 
-## Optional shadow reranker
+## Active candidate reranker
 
-The RAG service can load the trained cross-encoder and log an alternative order
-for its five candidates. Search responses, grounding, calculations and verdicts
-remain unchanged. It defaults to off and needs an exported local checkpoint.
-See [export, enable and rollback](services/rag_api/README.md#optional-shadow-reranker)
-and [the integration validation](docs/milestones/ms2/reranker-shadow.md).
-[D21](docs/decisions/D21-shadow-series-reranker.md) records the shadow-only decision;
-the [A/B/C/D experiments](experiments/harel/semantic-grounding-2026-10/README.md)
-retain methods, datasets, improvements and failures. B/C/D are not runtime models.
+MiniLM is the project's remaining fine-tuned runtime model. RAG scores up to
+five retrieved documents and returns their reordered candidates. Exact IDs and
+reviewed aliases retain priority; explicit real/nominal dollar units constrain
+ordering. Distances, documents and candidate membership remain unchanged.
 
-## Train and enable the verdict model
+`RERANKER_MODE=active` is the default. It requires an exported local checkpoint;
+a fresh checkout without weights falls back to retrieval and discloses
+`unavailable`. Check `/ready.reranker.available` as well as ordinary readiness.
+Use `shadow` to compare without applying scores, or `off` to roll back.
+See [export and startup](services/rag_api/README.md#candidate-reranker),
+[release validation](docs/milestones/ms2/reranker-active.md) and
+[D22](docs/decisions/D22-active-reranking-and-model-retirement.md).
 
-The main model predicts SUPPORTED, REFUTED, NO_CONCLUSION or OUT_OF_SCOPE from
-the interpreted claim and numerical evidence. Its decision-tree baseline uses
-1,206 synthetic cases with grouped train/validation/test splits. The deterministic
-verifier still supplies the displayed verdict; the model prediction is shown
-separately in **Definition & provenance**.
-
-Model weights are excluded from Git. After starting the base stack above:
-
-```powershell
-docker compose --profile training run --build --rm train-verdict
-```
-
-Set `VERDICT_MODEL_PATH=/app/artifacts/verdict-v1/model.json` in root `.env`, then:
+The API still grounds only exact IDs/reviewed aliases and computes the verdict
+deterministically. Contract v0.7.0 removes `verdict_model` and adds separate
+reranking provenance. `model_version` identifies a reranker actually applied to
+the request's candidates, or is null; the parser has its own version.
+The [A/B/C/D experiments](experiments/harel/semantic-grounding-2026-10/README.md)
+preserve methods, evidence and failures. B/C/D are not runtime models.
 
 ```powershell
-docker compose up --no-deps --build -d api
-docker compose restart web
-uv run --project services/api --locked python scripts/smoke_verdict_model.py
+uv run --project services/api --locked python scripts/smoke_calculations.py --output artifacts/calculations-live.json
 ```
-
-Training uses committed evidence and needs no FRED or embedding requests. A
-configured missing/incompatible artifact fails readiness. Leave the variable
-empty to disable the model. See [evaluation limits and commands](docs/milestones/ms2/verdict-model.md).
-
-## Train and enable the optional series selector
-
-The committed pilot has 288 synthetic claims backed by real FRED observations:
-192 train, 48 validation, 48 test. Splits hold together wording/date families.
-
-```powershell
-docker compose up -d rag_api
-docker compose --profile training run --build --rm train
-```
-
-Then set `GROUNDING_MODEL_PATH=/app/artifacts/series-selector-v1/model.json` in
-the root `.env` and run `docker compose up --build -d api web`. The model is mounted
-read-only from `artifacts/`, never trained during app startup. A configured missing
-or incompatible model fails readiness; it does not silently fall back to rules.
-Leave the variable empty to run the rule baseline. For a local Python API, use
-the absolute host path to `model.json` instead of the Docker path.
-
-```powershell
-uv run --project services/api --locked python -m antagonist_ml.evaluation.evaluate
-uv run --project services/api --locked python scripts/smoke_calculations.py
-```
-
-See [the calculation/model report](docs/milestones/ms2/calculations-and-selector.md)
-for measured results, limitations and exact reproduction commands.
 
 Martin built metadata acquisition, cleaning, embeddings and Chroma search. Harel
 requested this integration and expansion; Pam's runtime workstream and broader

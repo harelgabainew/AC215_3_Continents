@@ -1,5 +1,7 @@
 # D21 — Optional series reranker in shadow mode
 
+**Superseded in part, October 18:** [D22](D22-active-reranking-and-model-retirement.md) removes both older classifiers and enables guarded candidate reranking. This dated decision remains history; deterministic calculations remain active.
+
 | Field | Value |
 |---|---|
 | Decision ID | D21 |
@@ -38,4 +40,4 @@ candidate/document semantics and the retrieval boundary; Pam reviews operation
 and reproducibility. These review assignments do not imply teammate sign-off.
 See the [experiment](../../experiments/harel/semantic-grounding-2026-10/README.md),
 [validation report](../milestones/ms2/reranker-shadow.md) and
-[operation/rollback commands](../../services/rag_api/README.md#optional-shadow-reranker).
+[operation/rollback commands](../../services/rag_api/README.md#candidate-reranker).

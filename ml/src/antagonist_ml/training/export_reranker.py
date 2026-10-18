@@ -1,4 +1,4 @@
-"""Export a frozen cross-encoder experiment for optional RAG shadow inference."""
+"""Export a frozen cross-encoder checkpoint; runtime ordering policy is versioned separately."""
 
 import argparse
 import hashlib

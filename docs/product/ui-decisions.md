@@ -16,7 +16,7 @@ supersedes the original one-page frontend decision.
 | Discussion and screenshot | Explicit demos retain fixture analysis, scripted cases, image preview and manual transcription; no live extraction or automated OCR |
 | Errors | HTTP/network/validation failures stay distinct from verdicts; no automatic demo fallback. Readiness/analysis deadlines are 30/90 seconds with separate cancellation. |
 | Recovery and persistence | Render boundary offers reload; workspace state is in memory and reload clears it |
-| Provenance | Source links, observations, calculation, definitions and optional shadow-model prediction remain inspectable; scores are not truth probabilities |
+| Provenance | Source links, observations, calculation, definitions and separate candidate-reranking provenance remain inspectable; scores are not truth probabilities |
 | Export | JSON export and its unused code were removed at the user's request |
 | Retained optional code | `navigation-menu.tsx` reserved for future use; feature-detected demo WebMCP tools remain |
 | Browser checks | Targeted desktop/mobile Chromium workflows and visual references; no additional browser engines or accessibility framework |

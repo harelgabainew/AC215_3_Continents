@@ -57,24 +57,54 @@ test('authoritative outcomes and non-decisions have distinct labels', () => {
     assert.equal(verdictDisplay({ eligibility, verdict }).label, expected);
 });
 
-test('renders real fields together and keeps a conflicting shadow prediction out of the verdict badge', () => {
-  const response = receipt({
-    verdict_model: {
-      verdict: 'REFUTED',
-      model_version: 'shadow-test',
-      mode: 'shadow',
-    },
-  });
+test('renders deterministic evidence and separate candidate reranking provenance', () => {
+  const response = receipt();
+  response.claim_results[0].selected_series.reranking = {
+    status: 'applied',
+    model_version: 'cross-encoder-test',
+    policy_version: 'policy-test',
+    score: 2.5,
+    original_rank: 3,
+    rank: 1,
+  };
   const html = render(response);
   assert.match(html, /class="verdict supported"/);
   assert.match(html, /The observed rate rose from 3.9 to 4.1 Percent/);
   assert.match(html, /4.1 - 3.9 = 0.2 percentage points/);
-  assert.match(html, /Experimental model · evaluation only/);
-  assert.match(html, /does not determine the displayed verdict/);
+  assert.match(html, /cross-encoder-test/);
+  assert.match(html, /relevance logit, not confidence/);
   assert.doesNotMatch(
     html,
     /class="verdict refuted"|Bundled demo fixture|Nominal household income/,
   );
+});
+
+test('rejects malformed reranking provenance while accepting explicit fallback', () => {
+  const response = receipt();
+  const series = response.claim_results[0].selected_series;
+  const valid = {
+    status: 'applied',
+    model_version: 'cross-encoder-test',
+    policy_version: 'policy-v2',
+    score: 1.5,
+    original_rank: 3,
+    rank: 1,
+  };
+  for (const invalid of [
+    { score: NaN },
+    { score: null },
+    { rank: 0 },
+    { rank: 21 },
+    { model_version: null },
+    { status: 'unknown' },
+  ]) {
+    series.reranking = { ...valid, ...invalid };
+    assert.equal(isLiveAnalysis(response), false);
+  }
+  series.reranking = { ...valid, status: 'failed', score: null, rank: 3 };
+  assert.equal(isLiveAnalysis(response), true);
+  series.reranking.rank = 1;
+  assert.equal(isLiveAnalysis(response), false);
 });
 
 test('ambiguous claims show clarification without a fabricated interpretation, evidence or calculation', () => {

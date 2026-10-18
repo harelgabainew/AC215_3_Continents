@@ -38,9 +38,10 @@ build-only advisory exception and image-update procedure are in the
 [frontend maintenance guide](../apps/web/README.md#dependency-and-image-maintenance).
 Release counts and validation scope are recorded in the
 [October 17 update](../docs/milestones/ms2/frontend-integration-2026-10-17.md).
-The later [shadow reranker validation](../docs/milestones/ms2/reranker-shadow.md)
-records the updated backend/model suite counts, real checkpoint tests and live
-before/after comparison; frontend behavior and test scope were unchanged.
+The [active reranker validation](../docs/milestones/ms2/reranker-active.md) records
+the October 18 baseline/after counts, classifier retirement, checkpoint tests,
+279 real HTTP ranking checks and unchanged live factual results. Earlier
+[shadow validation](../docs/milestones/ms2/reranker-shadow.md) remains history.
 
 ## Test map
 
@@ -48,15 +49,12 @@ before/after comparison; frontend behavior and test scope were unchanged.
 |---|---|
 | `unit/test_grounding.py` | Supported wording; reject negation, unsupported quantities, subgroups and causal claims |
 | `unit/test_calculations.py` | Percent rounding, baseline guards, same-month year-over-year, complete annual means and bounded acquisition |
-| `unit/test_selector.py`, `test_training_dataset.py` | Artifact compatibility, semantic scope, model/API integration, source labels and split leakage |
-| `ml/test_training.py` | Real sklearn training and portable softmax parity |
-| `unit/test_verdict_model.py`, `ml/test_verdict_training.py` | Four-class labels, exact features, split leakage, real tree training/export parity, parser checks and shadow-mode isolation |
 | `unit/test_catalog_examples.py` | All 3,000 templates across 1,000 series, synthetic arithmetic and unit-aware amounts |
 | `unit/test_grounding_evaluation.py` | Development evaluation and retrieval-failure accounting |
 | `unit/test_verifier.py` | Exact decimal predicates; units, geography, period, missing data and provenance checks |
 | `unit/test_observations.py` | Official HTTP request, missing values, corrupt payloads, sanitized provider failures |
 | `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
-| `unit/test_reranker.py`, additional `test_rag_api.py` cases | Shadow isolation, rule priority, stable ordering, file hashes, failure fallback and nonblocking concurrency |
+| `unit/test_reranker.py`, additional `test_rag_api.py` cases | Active/shadow/off behavior, rule/dollar-unit priority, stable ordering, file hashes, failure fallback and bounded concurrency |
 | `ml/test_reranker_export.py` | Complete immutable checkpoint export and recorded-weight validation |
 | `integration/test_reranker_runtime.py` | Opt-in real CPU checkpoint parity and frozen policy evaluation; skipped in ordinary CI without local weights |
 | `unit/test_fred.py`, `test_cleaning.py`, `test_chroma_store.py`, `test_rag_api.py`, `test_ingest.py` | Sentence chunks, distinct-series search, full-chunk readiness and resumable ingestion |
@@ -65,7 +63,7 @@ before/after comparison; frontend behavior and test scope were unchanged.
 | `integration/test_catalog_retrieval.py` | Opt-in live checks of all 1,000 exact IDs and distinct semantic results with chunk provenance |
 | `integration/test_analysis_pipeline.py` | API + real parser/verifier, with only external dependencies mocked |
 | `e2e/test_claim_to_verdict.py` | Opt-in HTTP through the web proxy, real embeddings/Chroma and FRED |
-| `apps/web/tests/*.test.mjs` | 63 Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
+| `apps/web/tests/*.test.mjs` | 66 Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
 | `apps/web/tests/e2e/` | Desktop/mobile Chromium workflows and Windows/Linux visual references; intercepted API responses |
 | `apps/web/tests/integration/`, `tests/frontend_integration/` | Isolated production frontend/proxy/API smoke test with synthetic external dependencies |
 
@@ -96,3 +94,5 @@ metadata paired with frozen model outputs. It is an inference parity check, not
 an independent quality benchmark. `scripts/smoke_reranker.py` separately compares
 real HTTP results before/after shadow activation and exercises concurrent calls.
 See the [reranker validation and commands](../docs/milestones/ms2/reranker-shadow.md).
+
+`scripts/smoke_reranker_active.py` checks active HTTP order against saved real checkpoint predictions, candidate preservation, concurrency and optional pre-retirement factual comparison. Its inputs and limitations are in the active validation report.

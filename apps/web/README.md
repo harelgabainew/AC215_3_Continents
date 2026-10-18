@@ -71,11 +71,11 @@ The approved dependency cleanup is recorded in the component review. Interface f
 
 ## Current integration: single claim → Claims & evidence
 
-The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.6.0` result and keeps the full response in memory. There is no fixture fallback.
+The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.7.0` result and keeps the full response in memory. There is no fixture fallback.
 
 A successful request opens the original **Claims & evidence** layout: question subtitle, Claim review/Evidence map tabs, All/With evidence/Unresolved filters, Edit and Include controls, verdict/explanation, compact evidence row and Original comment disclosure. Clicking the evidence row or map node opens the evidence drawer. Calculation, interpretation, per-observation provenance, processing versions and limitations are expandable. Decimal strings and missing values are preserved; calculations are displayed as supplied by the backend, never recomputed. Two observations use the paired layout; longer sets show every observation in a table.
 
-Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous interpretation shows **Needs clarification**. Explicit out-of-scope or not-verifiable eligibility is displayed if the API supplies it, but is never inferred from the shadow model. Opinion and Context-dependent remain demo-only labels. Experimental model predictions appear only in provenance, labeled evaluation-only, and never replace the verifier result.
+Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous interpretation shows **Needs clarification**. Explicit out-of-scope or not-verifiable eligibility is displayed if the API supplies it, but is never inferred from candidate ranking. Opinion and Context-dependent remain demo-only labels. The retired verdict-model panel is removed. Separate reranking status, ranks, relevance score and model/policy versions appear under provenance; the verifier remains authoritative.
 
 **Edit** opens an inline editor. **Save claim** re-runs the existing API and replaces the claim/evidence together only when successful. Pending or failed drafts do not inherit the old verdict. Cancelling preserves the previous verified wording. The original input is retained separately for traceability. **Edit input** returns to the input screen with optional central question and source URL; these are local review context, not additional verification inputs. Source URLs are references and are not fetched. Changing input modes or reloading discards the live result; cancelling stops the browser from waiting but does not guarantee that the backend stops its work.
 
@@ -210,3 +210,8 @@ Discussion extraction, opinion classification, competing interpretations, OCR, s
 ## Counterpoint design
 
 Antagonist uses a neutral, typography-led interface. The Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
+
+The October 18 release pins Alpine `libexpat=2.9.0-r0` on the existing Nginx
+base digest to fix CVE-2026-77214, then returns to UID 101. Replace this explicit
+package pin when adopting a reviewed base digest containing the fix. See
+[release validation](../../docs/milestones/ms2/reranker-active.md).

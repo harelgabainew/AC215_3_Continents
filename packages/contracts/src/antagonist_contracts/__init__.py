@@ -9,7 +9,7 @@ from .models import (
     Observation,
     Reason,
     SeriesCandidate,
-    VerdictPrediction,
+    RerankingInfo,
     TimeContext,
     ResolvedPeriod,
 )
@@ -25,7 +25,7 @@ __all__ = [
     "Observation",
     "Reason",
     "SeriesCandidate",
-    "VerdictPrediction",
+    "RerankingInfo",
     "TimeContext",
     "ResolvedPeriod",
 ]

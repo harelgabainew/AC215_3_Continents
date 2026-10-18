@@ -1,4 +1,4 @@
-"""Optional CPU shadow ranking. Search records and grounding remain authoritative."""
+"""Bounded CPU reranking with rule priority and explicit failure fallback."""
 
 from collections import Counter
 import hashlib
@@ -12,6 +12,7 @@ from time import perf_counter
 
 from services.rag_api.catalog import FINGERPRINT
 from services.rag_api.chunking import DOCUMENT_VERSION
+from services.rag_api.ranking_policy import POLICY_VERSION, dollar_mismatch_penalties
 
 LOGGER = logging.getLogger("uvicorn.error.reranker")
 PROTECTED = {"exact_id", "reviewed_alias"}
@@ -79,8 +80,9 @@ class SeriesReranker:
             raise ValueError("Invalid reranker scores")
         protected = [i for i, row in enumerate(selected) if row.get("match_type") in PROTECTED]
         semantic = [i for i in range(len(selected)) if i not in protected]
+        penalties = dollar_mismatch_penalties(query, selected)
         # Python's stable sort keeps the original order when scores tie.
-        order = protected + sorted(semantic, key=lambda i: -scores[i])
+        order = protected + sorted(semantic, key=lambda i: (penalties[i], -scores[i]))
         return {
             "original_order": ids,
             "proposed_order": [selected[i]["id"] for i in order] + ids[len(selected):],
@@ -88,10 +90,10 @@ class SeriesReranker:
         }
 
 
-class ShadowReranker:
+class CandidateReranker:
     def __init__(self, mode="off", scorer=None, error=None):
-        if mode not in {"off", "shadow"}:
-            raise ValueError("RERANKER_MODE must be off or shadow")
+        if mode not in {"off", "shadow", "active"}:
+            raise ValueError("RERANKER_MODE must be off, shadow or active")
         self.mode, self.scorer, self.error = mode, scorer, error
         self._inference_lock = Lock()
         self._stats_lock = Lock()
@@ -99,11 +101,11 @@ class ShadowReranker:
 
     @classmethod
     def from_env(cls, embedding_revision):
-        mode = os.getenv("RERANKER_MODE", "off").strip().lower()
+        mode = os.getenv("RERANKER_MODE", "active").strip().lower()
         instance = cls(mode)
-        if mode == "shadow":
+        if mode != "off":
             try:
-                path = os.environ["RERANKER_MODEL_PATH"]
+                path = os.getenv("RERANKER_MODEL_PATH", "/app/artifacts/series-reranker-v1")
                 if not path:
                     raise ValueError("Missing model path")
                 instance.scorer = SeriesReranker.load(Path(path), embedding_revision)
@@ -118,6 +120,7 @@ class ShadowReranker:
             return {
                 "mode": self.mode, "available": self.scorer is not None,
                 "model_version": self.scorer.version if self.scorer else None,
+                "policy_version": POLICY_VERSION,
                 "error_type": self.error, "counts": dict(self._counts),
             }
 
@@ -126,17 +129,22 @@ class ShadowReranker:
             self._counts[outcome] += 1
 
     def observe(self, query, records, *, semantic_only=False):
-        if self.mode == "off" or self.scorer is None:
+        if self.mode == "off":
             return
+        if self.scorer is None:
+            self._count("unavailable")
+            return {"outcome": "unavailable"}
         if semantic_only or len(records) < 2:
             self._count("skipped")
-            return
-        if not self._inference_lock.acquire(blocking=False):
+            return {"outcome": "skipped"}
+        # Active requests wait at most two seconds; shadow work never queues.
+        if not self._inference_lock.acquire(timeout=2 if self.mode == "active" else 0):
             self._count("busy")
-            return
+            return {"outcome": "busy"}
         started = perf_counter()
         event = {
-            "event": "reranker_shadow", "model_version": self.scorer.version,
+            "event": f"reranker_{self.mode}", "model_version": self.scorer.version,
+            "policy_version": POLICY_VERSION,
             "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
         }
         try:
@@ -150,3 +158,30 @@ class ShadowReranker:
         self._count(event["outcome"])
         LOGGER.info(json.dumps(event, allow_nan=False))
         return event
+
+    def apply(self, query, records, *, semantic_only=False):
+        """Return reordered copies with provenance; never change the input records."""
+        event = self.observe(query, records, semantic_only=semantic_only)
+        if self.mode != "active" or semantic_only:
+            return records
+        applied = event["outcome"] == "compared"
+        positions = {row["id"]: i + 1 for i, row in enumerate(records)}
+        scores = {row["series_id"]: row["score"] for row in event.get("scores", [])}
+        by_id = {row["id"]: row for row in records}
+        ordered = (
+            [by_id[series_id] for series_id in event["proposed_order"]]
+            if applied else records
+        )
+        result = []
+        for rank, row in enumerate(ordered, 1):
+            status = event["outcome"]
+            if applied:
+                status = "applied" if row["id"] in scores else "skipped"
+            result.append({**row, "reranking": {
+                "status": status,
+                "model_version": self.scorer.version if self.scorer else None,
+                "policy_version": POLICY_VERSION,
+                "score": scores.get(row["id"]),
+                "original_rank": positions[row["id"]] if applied else rank, "rank": rank,
+            }})
+        return result

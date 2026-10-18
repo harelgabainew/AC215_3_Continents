@@ -4,15 +4,20 @@
 
 Virtual environments, dependency locks, Dockerfiles, Compose, networking/mounts, readiness, clean-start documentation, and security/exposure checks. Record what each component owner supplied: commands, paths, ports, readiness criteria.
 
-## October 17 reranker runtime handoff
+## October 18 runtime handoff
 
-RAG now has optional `RERANKER_MODE=off|shadow` and `RERANKER_MODEL_PATH` settings
-and a read-only `artifacts/` mount. No new service, port or runtime dependency was
-added. Weights are not in Git: reproduce/export the checkpoint before enabling
-shadow mode, then recreate RAG. Check `/ready.reranker.available` separately from
-index readiness. One CPU scoring call runs at a time; busy calls skip scoring.
+`RERANKER_MODE=active` is now the default (`shadow` compares, `off` rolls back).
+RAG alone mounts `artifacts/` read-only and loads MiniLM once. The API model paths,
+artifact mount and old training Compose jobs are removed; ML's sklearn training
+extra is removed. No new service, port or RAG dependency was added.
 
-See [setup and rollback](../../services/rag_api/README.md#optional-shadow-reranker)
-and [local validation](../milestones/ms2/reranker-shadow.md). The actual checkpoint
-passed networking-disabled CPU tests, but another-machine rehearsal and your
-runtime acceptance are still separate work.
+Weights remain local. Export them before expecting neural ranking; check
+`/ready.reranker.available`, mode and policy separately from index readiness.
+Active inference waits at most two seconds for its lock, then discloses `busy`
+fallback. Load/inference errors preserve retrieval with explicit status.
+API/frontend deploy together on contract v0.7.0. The Nginx image pins the fixed
+libexpat 2.9.0-r0 package and resumes UID 101 after installation.
+
+See [setup/rollback](../../services/rag_api/README.md#candidate-reranker) and
+[local validation](../milestones/ms2/reranker-active.md). Another-machine setup
+and your runtime acceptance remain separate work.

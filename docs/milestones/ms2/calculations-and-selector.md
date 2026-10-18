@@ -1,5 +1,7 @@
 # Calculations and first trained series selector
 
+**Historical model record:** [October 18 active integration](reranker-active.md) retires the selector/verdict models and enables guarded MiniLM ordering. Old training commands require the [baseline checkout](../../research/retired-models.md). Recorded results below are preserved unchanged.
+
 Implemented locally on 2026-10-15 on `feat/unrate-first-example`; no commit,
 publication, teammate sign-off or independent human evaluation is claimed.
 

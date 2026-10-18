@@ -71,9 +71,8 @@ def parse_form(text):
 
 
 class ClaimGrounder:
-    def __init__(self, catalog=None, selector=None):
+    def __init__(self, catalog=None):
         self.catalog = catalog or CATALOG
-        self.selector = selector
         self.subjects = {}
         for series_id, meta in self.catalog["series"].items():
             for alias in [series_id, *meta.get("aliases", [])]:
@@ -90,24 +89,7 @@ class ClaimGrounder:
                 claim.temporal_issue = "Specify observation dates or months. Latest-available substitution and historical-vintage verification are not enabled."
             return claim
         subject = normalize_subject(match["subject"])
-        reviewed_id = self.subjects.get(subject)
-        explicit_id = (
-            subject.upper() if subject.upper() in self.catalog["series"] else None
-        )
-        # The three-series selector cannot classify newly reviewed Treasury aliases.
-        model_used = (
-            self.selector is not None
-            and explicit_id is None
-            and reviewed_id not in {"DGS30"}
-        )
-        if model_used:
-            claim.parser_version = f"{PARSER_VERSION}+{self.selector.version}"
-            series_id = self.selector.select(subject)
-            # A trained choice may not override a reviewed, exact alias definition.
-            if reviewed_id and series_id != reviewed_id:
-                series_id = None
-        else:
-            series_id = reviewed_id
+        series_id = self.subjects.get(subject)
         if not series_id:
             claim.unresolved_fields = ["series_id"]
             return claim
@@ -154,8 +136,7 @@ class ClaimGrounder:
             )
             claim.series_id, claim.metric = series_id, meta["title"]
             return claim
-        needs_candidate = not any(c.series_id == series_id for c in candidates)
-        if needs_candidate and not model_used:
+        if not any(c.series_id == series_id for c in candidates):
             claim.unresolved_fields = ["series_id"]
             return claim
         quantity, quantity_unit = (
@@ -188,6 +169,6 @@ class ClaimGrounder:
                 "unit": meta["units"],
                 "claimed_quantity": quantity,
                 "claimed_quantity_unit": "percent" if percentage else quantity_unit,
-                "unresolved_fields": ["retrieval_candidate"] if needs_candidate else [],
+                "unresolved_fields": [],
             }
         )

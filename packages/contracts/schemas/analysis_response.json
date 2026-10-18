@@ -125,17 +125,6 @@
             }
           ],
           "default": null
-        },
-        "verdict_model": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/VerdictPrediction"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
         }
       },
       "required": [
@@ -342,7 +331,6 @@
         "implementation": {
           "enum": [
             "rule_baseline",
-            "trained_model",
             "fixture"
           ],
           "title": "Implementation",
@@ -533,6 +521,71 @@
       "title": "Reason",
       "type": "object"
     },
+    "RerankingInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "applied",
+            "skipped",
+            "unavailable",
+            "busy",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "policy_version": {
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
+        },
+        "original_rank": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Original Rank",
+          "type": "integer"
+        },
+        "rank": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "status",
+        "policy_version",
+        "original_rank",
+        "rank"
+      ],
+      "title": "RerankingInfo",
+      "type": "object"
+    },
     "ResolvedPeriod": {
       "additionalProperties": false,
       "properties": {
@@ -626,6 +679,17 @@
           "default": null,
           "title": "Source Url"
         },
+        "reranking": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RerankingInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "snapshot_id": {
           "anyOf": [
             {
@@ -700,43 +764,12 @@
       ],
       "title": "TimeContext",
       "type": "object"
-    },
-    "VerdictPrediction": {
-      "additionalProperties": false,
-      "properties": {
-        "verdict": {
-          "enum": [
-            "SUPPORTED",
-            "REFUTED",
-            "NO_CONCLUSION",
-            "OUT_OF_SCOPE"
-          ],
-          "title": "Verdict",
-          "type": "string"
-        },
-        "model_version": {
-          "title": "Model Version",
-          "type": "string"
-        },
-        "mode": {
-          "const": "shadow",
-          "default": "shadow",
-          "title": "Mode",
-          "type": "string"
-        }
-      },
-      "required": [
-        "verdict",
-        "model_version"
-      ],
-      "title": "VerdictPrediction",
-      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "default": "0.6.0",
+      "default": "0.7.0",
       "title": "Schema Version",
       "type": "string"
     },

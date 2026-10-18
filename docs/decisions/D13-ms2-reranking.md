@@ -1,5 +1,9 @@
 # D13 — MS2 candidate reranking
 
+**October 18 current decision:** [D22](D22-active-reranking-and-model-retirement.md)
+enables guarded MiniLM candidate ordering. Grounding and verdict authority remain
+deterministic. The October 17 follow-up and original decision below are history.
+
 **October 17 follow-up:** [D21](D21-shadow-series-reranker.md) permits an optional
 learned reranker for shadow measurement only. It does not change candidate
 selection or verdicts. The original decision below is retained as the planning

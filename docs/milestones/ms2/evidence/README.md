@@ -2,6 +2,7 @@
 
 [Chunked retrieval integration](chunked-retrieval-live.json) records the October 16 live index, all-series lookup checks, FRED calculation checks and shadow-model labels after PR #3 integration. It is an integration regression record, not a retrieval-quality benchmark.
 
+- [reranker-active.json](reranker-active.json): October 18 classifier retirement, active ranking, source-separated metrics and before/after checks; see [release report](../reranker-active.md).
 - `unrate-live.json`: original one-series run (historical contract v0.2).
 - `fred-1000-live.json`: expanded real numerical checks through the web proxy.
 - `grounding-before-alias-priority.json`: development failures found with 1,000 semantic candidates.

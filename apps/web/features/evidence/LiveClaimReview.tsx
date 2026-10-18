@@ -304,6 +304,21 @@ export default function LiveClaimReview({
                 ? `${series.score} (${series.score_type}; ranking score, not confidence)`
                 : null,
             ],
+            ['Candidate reranking', series?.reranking?.status],
+            ['Reranking model', series?.reranking?.model_version],
+            ['Ranking policy', series?.reranking?.policy_version],
+            [
+              'Candidate position',
+              series?.reranking
+                ? `${series.reranking.original_rank} to ${series.reranking.rank}`
+                : null,
+            ],
+            [
+              'Reranking score',
+              series?.reranking?.score != null
+                ? `${series.reranking.score} (relevance logit, not confidence)`
+                : null,
+            ],
             ['Embedding revision', series?.embedding_revision],
           ]}
         />
@@ -332,19 +347,6 @@ export default function LiveClaimReview({
             </p>
           </details>
         ))}
-        {result.verdict_model && (
-          <div className="live-model-note">
-            <strong>Experimental model · evaluation only</strong>
-            <p>
-              Prediction: {result.verdict_model.verdict}. Model:{' '}
-              {result.verdict_model.model_version}.
-            </p>
-            <p>
-              This prediction does not determine the displayed verdict; the
-              deterministic verifier does.
-            </p>
-          </div>
-        )}
       </details>
       {response.warnings.length > 0 && (
         <details className="live-disclosure">

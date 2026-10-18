@@ -10,7 +10,7 @@ for the preceding implementation record.
 |---|---|
 | [Technical architecture](architecture/current-technical-architecture.md) | Components, storage, frontend boundaries, models, containers and interfaces |
 | [Pipeline logic and flow](architecture/claim-verification-flow.md) | Request decisions, calculations, verdict meanings and worked examples |
-| [Shadow reranker integration](milestones/ms2/reranker-shadow.md) | Trained checkpoint, runtime boundaries, real validation and rollback |
+| [Active reranking and classifier retirement](milestones/ms2/reranker-active.md) | Current behavior, before/after tests, measured gains/regressions and rollback |
 | [Semantic grounding experiments](../experiments/harel/semantic-grounding-2026-10/README.md) | A/B/C/D comparisons, data origins, failures and limits |
 | [Frontend guide](../apps/web/README.md) | Live/demo capabilities, code layout, local development and browser checks |
 | [Engineering](engineering/README.md) | Environment, cleanup decisions and maintenance |

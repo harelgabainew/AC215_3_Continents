@@ -13,7 +13,7 @@ as-of service. See [retrieval and ingestion](../../services/rag_api/README.md).
 
 Recorded training and evaluation evidence is different from runtime storage:
 
-- [Existing selector/verdict data](../../ml/data/training/README.md) records its
+- [Retired selector/verdict baseline](retired-models.md) preserves its
   synthetic origins, source observations and grouped splits.
 - [Golden claims](../../golden_dataset/README.md) are team-authored and checked
   against FRED; they are not naturally sampled user claims.
@@ -22,7 +22,7 @@ Recorded training and evaluation evidence is different from runtime storage:
   challenge, copied golden claims and actual official excerpts with agent labels.
   Its manifests and audit document source/split hashes and known inconsistencies.
 
-The shadow integration reuses the experiment's frozen evaluation inputs. Small
+The shadow and active integrations reuse the experiment's frozen evaluation inputs. Small
 sanitized reports and parity fixtures are tracked; weights and full runtime
 snapshots remain local. Publishing data or results does not imply completed
 source-rights review or independent annotation approval.

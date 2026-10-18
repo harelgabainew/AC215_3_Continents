@@ -24,7 +24,7 @@ def request(base_url, path, body=None):
 def check_response(response, series_id, operator):
     assert response["execution_mode"] == "live" and response["snapshot_id"] is None
     result = response["claim_results"][0]
-    assert result["grounding"]["implementation"] in ("rule_baseline", "trained_model")
+    assert result["grounding"]["implementation"] == "rule_baseline"
     assert result["selected_series"]["series_id"] == series_id
     assert result["claim"]["operator"] == operator
     assert len(result["observations"]) == 2, (series_id, result["explanation"])

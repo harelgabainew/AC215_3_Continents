@@ -4,16 +4,18 @@
 
 GitHub/repository setup, contracts coordination, model generation/training/evaluation/inference adapter, and the new frontend/UI. Record handoffs: model bundle → API; UI ↔ API contract.
 
-## October 17 model handoff
+## October 18 model handoff
 
-Implemented the [A/B/C/D experiments](../../experiments/harel/semantic-grounding-2026-10/README.md)
-and [A's shadow integration](../milestones/ms2/reranker-shadow.md). The reusable
-export lives in `ml/src/antagonist_ml/training/export_reranker.py`; runtime inference
-lives in `services/rag_api/reranker.py`. Relevant tests are under `tests/unit/`,
-`tests/ml/` and `tests/integration/`; validation commands are under `scripts/`.
+Removed the logistic selector and verdict tree; integrated MiniLM into active
+RAG ordering with an explicit dollar-basis guard and contract v0.7.0 provenance.
+The deterministic grounder/verifier remain. Export lives in
+`ml/src/antagonist_ml/training/export_reranker.py`; runtime and policy live in
+`services/rag_api/reranker.py` and `ranking_policy.py`. No production code imports
+experiments. Source-separated tests and limits are in the
+[release report](../milestones/ms2/reranker-active.md).
 
-The committed application defaults to off. Local shadow operation is validated;
-automatic selection is not enabled. Next model work is independent reviewed
-evaluation of retrieval, interpretation and abstentions before any active-mode
-proposal. B/C/D remain experimental. Martin reviews retrieval semantics and Pam
-reviews operation; neither sign-off is implied by publication to `main`.
+Next: independent human-reviewed retrieval/grounding evaluation, broader safe
+wording coverage and Martin/Pam review. Ordering is active; automatic semantic
+series selection is not. Unreviewed synonyms formerly handled by the selector
+may now abstain. B/C/D remain experimental, and publication does not imply
+milestone acceptance.
