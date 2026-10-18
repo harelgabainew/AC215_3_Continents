@@ -17,6 +17,10 @@ Runtime scoring and ordering live in `services/rag_api/reranker.py` and
 the [experiment](../experiments/harel/semantic-grounding-2026-10/README.md).
 Production code never imports experiments.
 
+The selected model now has a separate [reranker-only CPU training image and uv
+project](../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
+Dockerfile here remains the lightweight exporter/test environment.
+
 For another machine, restore the selected weights from the private
 [GitHub release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1).
 The [H1 handoff guide](../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)

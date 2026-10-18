@@ -23,13 +23,16 @@ def export(run: Path, output: Path):
     source = run / "crossencoder/model"
     training = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
     signature = training["signature"]
+    compatibility = training.get("retrieval_compatibility", training.get("current_rag_service", {}))
     if (
         signature["catalog_sha256"] != CATALOG["fingerprint"]
         or signature["document_version"] != CATALOG["document_version"]
-        or training["current_rag_service"]["embedding_revision"] != CATALOG["embedding_revision"]
+        or compatibility.get("embedding_revision") != CATALOG["embedding_revision"]
         or signature["max_length"] != 256
     ):
         raise ValueError("Experiment is incompatible with the current retrieval policy")
+    if training.get("status", "complete") != "complete":
+        raise ValueError("Training run is not complete")
     hashes = {name: sha(source / name) for name in MODEL_FILES}
     weight_hash = hashes["model.safetensors"]
     if weight_hash != training["trained_weights_sha256"]["crossencoder"]:
@@ -53,6 +56,7 @@ def export(run: Path, output: Path):
             "seed": signature["seed"],
             "epochs": signature["epochs"],
             "queries": training["training_queries"],
+            "run_kind": training.get("run_kind", "historical_full"),
         },
     }
     if output.exists():

@@ -55,3 +55,23 @@ def test_export_rejects_incompatible_training_catalog(experiment, tmp_path):
     file.write_text(json.dumps(manifest))
     with pytest.raises(ValueError, match="incompatible"):
         export(experiment, tmp_path / "export")
+
+
+@pytest.mark.parametrize("issue", [None, "embedding", "incomplete"])
+def test_export_accepts_standalone_training_only_when_compatible_and_complete(experiment, tmp_path, issue):
+    file = experiment / "manifest.json"
+    manifest = json.loads(file.read_text())
+    manifest["retrieval_compatibility"] = manifest.pop("current_rag_service")
+    manifest["status"] = "complete"
+    if issue == "embedding":
+        manifest["retrieval_compatibility"]["embedding_revision"] = "different"
+    elif issue == "incomplete":
+        manifest["status"] = "started"
+    file.write_text(json.dumps(manifest))
+    output = tmp_path / "export"
+    if issue:
+        with pytest.raises(ValueError):
+            export(experiment, output)
+        assert not output.exists()
+    else:
+        assert export(experiment, output)["training"]["queries"] == 10

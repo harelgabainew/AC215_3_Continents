@@ -47,3 +47,21 @@ changes also require [schema and frontend type regeneration](../../packages/cont
 
 Local validation does not replace the planned independent setup rehearsal on
 another machine.
+
+## Python environment boundaries and training
+
+Use the component projects: `services/api`, `services/rag_api`, `ml`, and
+`experiments/harel/semantic-grounding-2026-10` for the selected reranker's CPU
+training. Each has its own checked-in `uv.lock`; use `uv sync --project <path>
+--locked` or `uv run --project <path> --locked ...`. The empty root
+`pyproject.toml` placeholder was removed. There is no root installation or
+single shared environment: the API/ML/training use Python 3.13, while RAG uses
+Python 3.14. Contracts are a library locked by consuming projects, not another
+runtime service. The frontend uses npm and its own lockfile.
+
+The [training guide](../../experiments/harel/semantic-grounding-2026-10/TRAINING.md)
+covers pinned upstream revisions, the CPU container, output mounts, offline
+execution, a short real training smoke run and full training. Training stays
+outside the default application stack. The dedicated Dockerfile ignore file
+allows only its required inputs; the application build still excludes
+experiments, credentials, caches and model outputs.

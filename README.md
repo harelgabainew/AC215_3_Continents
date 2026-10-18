@@ -54,6 +54,10 @@ Git history (`a9f62a7:apps/web-legacy`).
 | React frontend / Nginx | `apps/web/Dockerfile` | http://127.0.0.1:5175 |
 | Analysis API, rule grounder and verifier | `services/api/Dockerfile` | http://127.0.0.1:8002/docs |
 | Metadata search API | `services/rag_api/Dockerfile` | http://127.0.0.1:8001/docs |
+
+The selected MiniLM model has a separate [locked CPU training job](experiments/harel/semantic-grounding-2026-10/TRAINING.md),
+outside the default stack. It trains only the reranker and writes a new artifact;
+the existing reviewed runtime model is not replaced automatically.
 | Metadata ingestion job | Reuses the RAG image | No HTTP port |
 
 First boot downloads the embedding model and indexes the pinned metadata.

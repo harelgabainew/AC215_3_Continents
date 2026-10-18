@@ -1,0 +1,30 @@
+[project]
+name = "antagonist-reranker-training"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "antagonist-ml",
+    "accelerate==1.15.0",
+    "datasets==5.1.0",
+    "httpx==0.28.1",
+    "numpy==2.5.4",
+    "scikit-learn==1.9.1",
+    "sentence-transformers==6.1.0",
+    "torch==2.13.0",
+    "transformers==5.19.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+antagonist-ml = { path = "../../../ml", editable = true }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

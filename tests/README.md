@@ -11,6 +11,19 @@ docker compose --profile test run --build --rm ml-tests
 docker compose build web
 ```
 
+The separate [reranker-only CPU training environment](../experiments/harel/semantic-grounding-2026-10/TRAINING.md)
+has its own container tests:
+
+```powershell
+docker build --target tests -f experiments/harel/semantic-grounding-2026-10/Dockerfile -t antagonist-training-tests .
+docker run --rm --network none antagonist-training-tests
+```
+
+These exercise frozen-data boundaries and immutable run handling without model
+downloads. The separate `Reranker training environment` CI workflow runs them;
+the four application CI jobs below remain unchanged. Real short training,
+export and loading are recorded separately from these offline tests.
+
 The web image runs contract drift, formatting, lint, TypeScript, Node's built-in
 unit/render tests and the static production build before producing its Nginx
 runtime. Use Node 22 with `npm ci` and `npm run check` inside `apps/web`.

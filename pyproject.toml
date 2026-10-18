@@ -1,9 +1,0 @@
-# TODO — Milestone 2 · Owner: Pam · Reviewers: Harel, Martin · Tracker: MS2-005 · REQ-OPS-001
-# Purpose: ROOT integration/development environment (tests, contract checks, scripts). Component runtime
-# dependencies live in each component's own pyproject.toml.
-#
-# For MS2:
-# - Validate a Python runtime within the starter's declared range (>=3.12,<3.14) against Harel's ML deps (D03).
-# - Declare dev/test tooling (pytest, etc.) and path dependencies on the component packages.
-# - Generate a REAL uv.lock with `uv lock`; commit after review; use `uv sync --locked` in repeatable paths.
-# No [project] table yet: this file is intentionally a placeholder and is not installable.

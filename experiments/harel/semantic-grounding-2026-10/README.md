@@ -138,6 +138,10 @@ All four numeric outputs agree with their fetched observations; three also have 
 
 ## Files and reproduction
 
+For new model A training, use the [locked CPU training workflow](TRAINING.md).
+It has a reranker-only command, Docker image and dedicated tests. The research
+commands below remain the historical broader CUDA workflow and environment.
+
 For the selected model A's application inference, use the
 [H1 release and restore guide](../../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md).
 The commands below reproduce the broader research workflow: `retrieval.py`
