@@ -1,0 +1,37 @@
+name: Reranker training environment
+on:
+  push:
+    paths:
+      - '.gitattributes'
+      - 'Makefile'
+      - 'experiments/harel/semantic-grounding-2026-10/**'
+      - 'ml/**'
+      - 'packages/contracts/**'
+      - 'configs/**'
+      - 'services/rag_api/catalog.py'
+      - 'services/rag_api/chunking.py'
+      - 'services/rag_api/cleaning.py'
+      - '.github/workflows/reranker-training.yml'
+  pull_request:
+    paths:
+      - '.gitattributes'
+      - 'Makefile'
+      - 'experiments/harel/semantic-grounding-2026-10/**'
+      - 'ml/**'
+      - 'packages/contracts/**'
+      - 'configs/**'
+      - 'services/rag_api/catalog.py'
+      - 'services/rag_api/chunking.py'
+      - 'services/rag_api/cleaning.py'
+      - '.github/workflows/reranker-training.yml'
+permissions:
+  contents: read
+jobs:
+  training:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build locked CPU training and test environment
+        run: docker build --target tests -f experiments/harel/semantic-grounding-2026-10/Dockerfile -t antagonist-training-tests .
+      - name: Validate dataset boundaries and immutable run handling offline
+        run: docker run --rm --network none antagonist-training-tests

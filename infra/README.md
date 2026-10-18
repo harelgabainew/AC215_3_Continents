@@ -5,6 +5,11 @@ and `ml`; root `compose.yaml` and `Makefile` provide the local runtime/test entr
 points. The frontend is a static export served by unprivileged Nginx, alongside
 the analysis API and persistent metadata RAG service.
 
+The selected reranker also has a separate [training job and Dockerfile](../experiments/harel/semantic-grounding-2026-10/TRAINING.md).
+It uses its own locked CPU environment, cache and output directory, outside
+the default runtime stack. Use `train-reranker`/`test-training`; the retired
+selector/verdict Makefile targets have been removed.
+
 - [Startup](runbooks/startup.md): prerequisites, ports and readiness.
 - [Troubleshooting](runbooks/troubleshooting.md): observable failures and recovery.
 - [Environment setup](../docs/engineering/environment-setup.md): tested runtimes and lock workflows.

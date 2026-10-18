@@ -16,6 +16,13 @@ Exact-ID/reviewed-alias grounding and the deterministic verifier remain authorit
 The older selector and verdict classifier are retired. See the
 [October 18 release and validation](docs/milestones/ms2/reranker-active.md).
 
+Raw-language coverage remains limited: Martin's evaluation of all 174 original
+team-authored golden sentences produced one correct numerical verdict and 173
+interpretation abstentions (1/174 exact label matches). The first 20 labels were
+jointly confirmed, while the application decided only one of those sentences.
+See the [evaluation report](docs/research/evaluation-report.md) for the difference
+between label review, retrieval ranking and end-to-end interpretation coverage.
+
 See the [October 17 frontend release](docs/milestones/ms2/frontend-integration-2026-10-17.md)
 for the canonical review workspace, cleanup and validation. The
 [October 16 integration summary](docs/milestones/ms2/integration-update-2026-10-16.md)
@@ -55,6 +62,10 @@ Git history (`a9f62a7:apps/web-legacy`).
 | Analysis API, rule grounder and verifier | `services/api/Dockerfile` | http://127.0.0.1:8002/docs |
 | Metadata search API | `services/rag_api/Dockerfile` | http://127.0.0.1:8001/docs |
 | Metadata ingestion job | Reuses the RAG image | No HTTP port |
+
+The selected MiniLM model has a separate [locked CPU training job](experiments/harel/semantic-grounding-2026-10/TRAINING.md),
+outside the default stack. It trains only the reranker and writes a new artifact;
+the existing reviewed runtime model is not replaced automatically.
 
 First boot downloads the embedding model and indexes the pinned metadata.
 Subsequent boots reuse the completed index. All three runtime services should

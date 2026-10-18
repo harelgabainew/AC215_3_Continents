@@ -8,6 +8,39 @@ The diagnostic cases informed the guard and are not untouched holdout data.
 
 Owner: Harel. Reviewer: Martin (review pending). Updated October 17, 2026.
 
+## October 18 joint review and raw-text application evaluation
+
+Martin added `scripts/evaluate_golden.py` and 15 scoring regression tests. The
+tool sends each original sentence through the live web/API path, keeps all rows
+in the denominator, separates interpretation abstention from missing evidence,
+and refuses to overwrite reports. It does not pass the golden check specification
+to the application or rewrite labels. Its original [174-response record](../milestones/ms2/evidence/martin-2026-10-18/golden-raw-text-live.json)
+is preserved unchanged.
+
+| Evidence | Recorded result | Meaning |
+|---|---|---|
+| Joint review of first 20 golden labels | 20/20 labels confirmed together | Existing labels visible; item-level observation notes not supplied; not independent annotation |
+| Application on those 20 original sentences | 1/20 exact matches; 19 abstentions | Human label agreement is not application accuracy |
+| Application on all 174 golden sentences | 1/174 exact matches (0.57%); 173 abstentions; zero request/validation errors | Narrow raw-language interpretation coverage |
+| Decided numerical outputs | 1/1 correct; zero wrong decided verdicts | One answered claim cannot establish broad accuracy |
+
+The saved responses contain 141 unresolved `interpretation` cases and 32
+unresolved `series_id` cases. The closed grammar and reviewed-alias requirements
+limit which retrieved evidence can authorize a numerical verdict. Applied
+reranking in 171 responses does not imply successful grounding. The sole decided
+claim is the 30-year Treasury comparison, correctly refuted using 4.15% versus
+5.11%. These metrics describe reused team-authored sentences with frozen labels,
+not an untouched benchmark or a fresh revalidation of every label against FRED.
+
+The integration review recomputed both metric tables from the saved raw responses
+and unchanged dataset, rather than treating the report's summary as proof. The
+[completion plan](../milestones/ms2/completion-plan-2026-10-18.md#full-golden-raw-text-evaluation-october-18)
+records the exact model, dataset hashes, timestamps and remaining limitations.
+Earlier ranking experiments below answer a different question from this raw-text
+application evaluation.
+
+## Earlier model evaluations
+
 | Evaluation | Recorded evidence | Interpretation |
 |---|---|---|
 | Three-series selector | [Grouped synthetic pilot](../milestones/ms2/calculations-and-selector.md) | Bounded label/wording test, not broad natural-language accuracy |

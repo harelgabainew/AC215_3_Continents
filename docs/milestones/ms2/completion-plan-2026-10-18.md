@@ -23,6 +23,8 @@ Readiness, model hashes, read-only mount and multi-candidate ranking were rechec
 
 Integration update: Harel reviewed Martin's recorded evidence against the selected release's hashes, model/policy identities and retrieval results. Both handoffs are now combined, with original JSON captures preserved. The pending-review statements in the original handoff describe its publication time; slide integration, reciprocal teach-back and clean-checkout acceptance remain open. This merge is development integration, not milestone completion.
 
+**Subsequent training/evaluation integration:** Harel's [containerization record](evidence/harel-2026-10-18/training-containers.md) adds a locked reranker-only CPU training job, exporter compatibility, root/Makefile cleanup and a clean source-worktree startup with a fresh isolated index and warmed model cache. It does not replace Martin's machine record or establish cold-machine acceptance. The obsolete training targets are now removed. Martin's evaluator, all 174 raw responses, scoring tests and completed joint-review sheet are preserved alongside that work. Broad model quality, restart/failure-injection acceptance, protocol completion, slides and submission remain open. The earlier execution table is a dated snapshot, not a claim those later tasks were already complete.
+
 ### Full golden raw-text evaluation: October 18
 
 **Overall exact label accuracy: 1/174 = approximately 0.5747126436781609%
@@ -159,9 +161,9 @@ Important limits to preserve:
 
 These are small, specific tasks rather than reasons to rebuild the application.
 
-1. **Stale commands:** root `Makefile` still defines `train` and `train-verdict`, although their Compose services were removed. Remove those obsolete targets and their `.PHONY` entries; do not restore the retired models to make the commands work.
+1. **Stale commands, resolved by the training-container work:** the retired `train`/`train-verdict` Makefile targets are removed. `train-reranker` and `test-training` now invoke the selected model's separate container workflow; no retired model services were restored.
 2. **Checkpoint handoff:** at the original review, the selected checkpoint was local and ignored by Git. A fresh checkout can be healthy while reporting `reranker.available: false`. Export alone requires an existing trained checkpoint. **Recipient verification is now recorded:** Martin downloaded the [versioned release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1), verified hashes and demonstrated active inference; see his handoff. The ignored weights remain outside Git.
-3. **Training portability:** the current recipe is in `experiments/harel/semantic-grounding-2026-10/`. H1 replaced the author-specific Python path with a user-selected short environment path and documented the selected model's restore route. The research recipe still uses a CUDA environment freeze and trains/evaluates more than model A. The experiment has no `pyproject.toml`; `ml/Dockerfile` packages the exporter/tests, not MiniLM training. Confirm whether the revised rubric requires containerized training. If it does, this becomes a bounded replacement task, not an invisible addition to the four-hour plan.
+3. **Training portability, implemented for model A:** `experiments/harel/semantic-grounding-2026-10/` now has a dedicated CPU `pyproject.toml`, `uv.lock`, Dockerfile and reranker-only entry point. See the [training guide](../../../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The historical CUDA A/B/C/D recipe remains separate. `ml/Dockerfile` still packages the lightweight exporter/tests. The root environment placeholder is removed; component environments remain separate.
 4. **Status drift:** `docs/team/README.md` still recommends finding active work by TODO markers and lists only seven decisions. The tracker dashboard still says the remote/artifacts are unrecorded. Some future pages say CI does not exist, and some grounding/model notes still describe retired classifiers. Add a clear current-status view and supersession pointers; preserve dated results.
 5. **Evaluation acceptance:** `docs/research/annotation-protocol.md` is still a placeholder. Source-use review, independent human review and another-machine acceptance are not established by green CI.
 6. **Presentation evidence:** the milestone directory has technical reports, but does not record a final slides/demo package, the confirmed MS1 mockup reference, team rehearsal or submission receipt. Check for existing material before creating replacements.
@@ -175,7 +177,7 @@ Each person receives approximately **150 minutes of focused work**, followed by 
 | ID | Budget | Work and deliverable | Acceptance / handoff |
 |---|---:|---|---|
 | H1 | 45 min | Confirm/export the selected MiniLM bundle; document an accessible transfer/restore route, hashes, required files and portable environment paths. Review the training recipe and distinguish it from inference. | Give Martin the complete artifact and exact restore instructions by minute 30. He can validate/load it without Harel's environment. A new training run must get its own identity; never edit hashes to impersonate the old weights. |
-| H2 | 50 min | Complete the short annotation protocol; prepare the bounded review sample described below; review Martin's labels; summarize ranking gains, regressions and coverage limits in the existing evaluation/model cards. | Both reviewers record agreement/disagreement. Freeze labels before new scoring. Separate model ranking, parser coverage and numerical correctness. |
+| H2 | 50 min | Document the agreed joint review of the first 20 golden labels; complete the short annotation protocol; summarize ranking, raw-text evaluation and coverage limits in the existing evaluation/model cards. | Joint label confirmation and the 174-case evaluation are recorded. Missing item-level evidence must remain explicit. Separate model ranking, parser coverage and numerical correctness; do not claim independent annotation. |
 | H3 | 40 min | Capture the live UI workflow, its demo boundaries and a recorded real-run backup. Identify the submitted MS1 mockup and explain what changed. Assemble one small slide deck using Martin's runtime/data evidence. | A viewer can distinguish implemented features, demos and future work. Show the same actual source values/calculation as the API. Use a screenshot/reference for the mockup; no redesign. |
 | H4 | 15 min | Reconcile the current-status entry points and assemble the submission evidence index. | Root README, current team/tracker view and milestone index agree with D22 and the final candidate; historical records stay historical. |
 
@@ -186,7 +188,7 @@ Primary locations: `ml/`, `apps/web/`, `experiments/harel/semantic-grounding-202
 | ID | Budget | Work and deliverable | Acceptance / handoff |
 |---|---:|---|---|
 | M1 | 45 min | Start from a clean checkout on Martin's machine. Begin image/model downloads immediately. Check the base stack, restore Harel's bundle, verify model availability, and record machine/version/startup details. | Three runtime services healthy; ingestion exits 0; full API readiness succeeds; a multi-candidate search reports reranking applied. If the cold start takes longer, record the blocker rather than claiming acceptance. |
-| M2 | 50 min | Review FRED catalog/chunk/observation semantics and Harel's reranker integration. Independently label the agreed sample; execute live comparisons and abstentions; record a real query→context result. | Correct series, dates, units, calculation and provenance. Explain exact/alias versus semantic retrieval and why golden-label verification is not parser accuracy. |
+| M2 | 50 min | Review FRED catalog/chunk/observation semantics and Harel's reranker integration. Jointly review the first 20 golden labels with Harel; execute live comparisons and abstentions; record a real query→context result. | Joint review and raw-text results are recorded above. Complete remaining data/runtime checks. Explain exact/alias versus semantic retrieval and why golden-label verification is not parser accuracy. |
 | M3 | 40 min | Complete Pam's runtime checks: restart/index reuse, read-only model restore, explicit missing-model fallback, credential boundaries and concise runbook corrections. Remove stale Makefile training targets. | Document observed results and limitations. Restore active mode before the final demo. Tests use a disposable setup for failure injection, not deletion/corruption of the working index. |
 | M4 | 15 min | Deliver runtime/data evidence and slide bullets; review Harel's model/UI explanation. | Harel receives small sanitized artifacts and exact commands; data card and runtime handoff identify what Martin actually verified. |
 
@@ -211,7 +213,7 @@ Pam is unavailable for this sprint. Martin retains **M1 and M3**, including runt
 |---|---|---|---|
 | 00:00–00:15 | Confirm scope/owners and model path. | Confirm machine/key access; begin cold-start prerequisites. | Review new course instructions if supplied; freeze current contract/catalog/policies. |
 | 00:15–01:00 | H1: artifact and reproduction handoff. | M1: clean-machine startup and artifact restore. | At minute 30, checkpoint access must be concrete. |
-| 01:00–01:50 | H2: protocol, independent review, model report. | M2: data review, independent labels, live checks. | Agree sample/labels before viewing new predictions; exchange findings. |
+| 01:00–01:50 | H2: protocol, joint review, model report. | M2: joint labels, data review and live checks. | Record the agreed joint-review method and keep its conclusions separate from application results. |
 | 01:50–02:30 | H3: UI evidence and slides. | M3: runtime acceptance and bounded cleanup. | Stop feature development at 02:30. |
 | 02:30–02:45 | H4: status/docs and evidence index. | M4: runtime/data handoff and review. | Both branches ready for review; no unowned gaps. |
 | 02:45–03:15 | Integrate reviewed commits; watch all CI jobs. | Run final-candidate smoke on independent checkout. | CI and live evidence identify the intended candidate, not merely an earlier branch. |
@@ -254,15 +256,15 @@ Separate files reduce text conflicts; they do not eliminate integration bugs. Co
 
 ### Human review within the time budget
 
-Use an explicitly named **small acceptance audit**, not a replacement for a representative benchmark:
+The team chose a **joint review of the first 20 golden claims**, superseding the original proposal for 12 independently labeled examples. All 20 existing labels were confirmed together, with labels visible. Martin recorded that confirmation; individual observation values, acquisition dates and detailed rationales were not supplied and remain blank in the review sheet. This is a small acceptance audit, not independent annotation or a representative benchmark.
 
-- Independently review 12 examples, including source language, exact-ID/reviewed-alias controls, ambiguous periods, incompatible wording and missing observations. Use existing source context where appropriate and label reused material as reused. Include known failures as well as successes.
-- Each record needs original text, source/context and origin, intended series/date/operator/units or an unresolved interpretation, current supported scope, expected outcome/reason, evidence timestamp where relevant, and both reviewers' decisions.
-- Harel and Martin label separately before inspecting new predictions; adjudicate disagreements. A legitimate ambiguity is not forced into one label.
+- Preserve original text, IDs, existing labels and check specifications in the joint-review sheet. Record any additional evidence or rationale only when actually reviewed; do not invent missing notes.
+- Keep the joint confirmation separate from the application's result: first-20 raw-text accuracy is 1/20, despite 20/20 human label confirmation. All 174 original sentences were evaluated separately, without label rewriting or interpretation hints.
+- Preserve ambiguity and provider-revision limitations. Previously evaluated team-authored examples remain reused material.
 - Run retrieval/ranking and raw-text API checks separately. Report top-1/Recall@5 for eligible retrieval cases, raw-text decided coverage, wrong interpretations and incorrect decided verdicts. Report counts and denominators, not one blended accuracy.
 - Do not silently normalize a golden sentence into a supported template and call that raw-language success. A normalized version can be a separate diagnostic.
 
-Human review of existing official excerpts improves annotation trust but does **not** create an untouched test set. The SRS's 30–50 natural-claim target and broader independent generalization remain open unless actually collected and approved. If the new instructions require that dataset now, replace sprint tasks and extend/revise the schedule; do not disguise a 12-case audit as completion. No new model tuning is planned in this sprint.
+Human review of existing official excerpts improves annotation trust but does **not** create an untouched test set. The SRS's 30–50 natural-claim target and broader independent generalization remain open unless actually collected and approved. If the new instructions require that dataset now, replace sprint tasks and extend/revise the schedule; do not present the joint 20-case review as independent validation. The CPU training smoke verifies packaging/execution only; it is not new model tuning or promotion.
 
 ### Required proof for the final candidate
 

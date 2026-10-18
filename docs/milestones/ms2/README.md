@@ -6,9 +6,11 @@ still separate tasks.
 
 - [October 17 frontend release](frontend-integration-2026-10-17.md): canonical review workspace, cleanup, reliability checks and remaining backend gaps.
 - [Grounding time context](grounding-time-context.md): relative dates, expanded wording, exact-period safeguards, model compatibility and real-data checks.
+- [Training containers and clean-checkout validation](evidence/harel-2026-10-18/training-containers.md): locked model A CPU training, root/Makefile cleanup, binary attributes and isolated live acceptance; no production model replacement.
+- [Golden raw-text evaluation and joint review](completion-plan-2026-10-18.md#full-golden-raw-text-evaluation-october-18): all 174 saved responses and 20 confirmed labels; the application decided one claim and abstained on 173. [Evaluation explanation](../../research/evaluation-report.md).
 - [Active reranking and classifier retirement](reranker-active.md): current RAG ordering, contract v0.7.0 and before/after validation; [D22](../../decisions/D22-active-reranking-and-model-retirement.md).
 - [H1 model handoff](evidence/harel-2026-10-18/H1-model-handoff.md): versioned MiniLM download, checksums, restore instructions and local validation.
-- [Martin's runtime handoff](evidence/martin-2026-10-18/README.md): recipient access/hash checks, startup and active reranking verified on his machine; clean-checkout acceptance and the remaining milestone tasks are still open. Both handoffs have been reviewed together; original JSON captures remain unchanged.
+- [Martin's runtime handoff](evidence/martin-2026-10-18/README.md): recipient access/hash checks, startup and active reranking verified on his machine. Harel subsequently validated a clean worktree with an isolated fresh index and warmed model cache; cold-machine and remaining milestone acceptance are separate. Original JSON captures remain unchanged.
 - [Historical shadow reranker integration](reranker-shadow.md): optional trained cross-encoder in RAG, unchanged analysis responses, CPU evaluation and live regression evidence. Automatic selection remains deferred; see [D21](../../decisions/D21-shadow-series-reranker.md).
 - [Current technical architecture](../../architecture/current-technical-architecture.md): readable component, storage, model and deployment guide.
 - [Whole pipeline logic and flow](../../architecture/claim-verification-flow.md): decision diagrams and a worked claim-to-verdict example.
