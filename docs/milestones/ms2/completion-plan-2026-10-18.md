@@ -1,0 +1,244 @@
+# Milestone 2 completion plan: Harel and Martin, including Pam's workstream
+
+Prepared October 18, 2026. **Draft for review, pending the revised TA/professor instructions.**
+
+This plan is for finishing the **milestone-two submission**, not the entire future product. It assumes two available implementers, Harel and Martin, and approximately four hours. Pam's environment and reproducibility responsibilities are explicitly covered below; her availability is not assumed. The assignments are proposals, not recorded acceptance by Martin or Pam.
+
+Only this planning document is being added now. The tasks below have not been performed as part of this review.
+
+## 1. Starting point and scope
+
+The working repository is `the-antagonist`, on `main` at:
+
+```text
+226512d95269b4413204cf0642b8ce1e8159e28c
+```
+
+The worktree was clean before this document. The [Actions run for that commit](https://github.com/harelgabainew/the-antagonist/actions/runs/39125988503) completed successfully. That establishes the recorded CI result, not another-machine acceptance or milestone submission.
+
+The review covered the 69 existing Markdown documents under `docs/`, the evidence inventory and relevant recorded results, the root README, and the implementation/configuration behind the main handoffs. Current behavior is best described by the [technical architecture](../../architecture/current-technical-architecture.md), [pipeline walkthrough](../../architecture/claim-verification-flow.md), and [D22](../../decisions/D22-active-reranking-and-model-retirement.md). Older sections of the SRS, guide and tracker retain historical plans.
+
+The [public MS2 instructions](https://harvard-iacs.github.io/2026-AC215/milestone2/), checked October 18, ask for reproducible environments, a containerized pipeline, basic data/version tracking, retrieval evidence for the LLM track, and a working UI/backend skeleton. Baseline training/adaptation is listed for vision/other teams. They also request execution evidence, a mockup, slides, a `milestone2` branch and full commit hash on Canvas. The published deadline is October 20, 10 PM ET. Evaluation includes a 10–15-minute presentation, group questions and individual checks spanning the repository. **The forthcoming course clarification takes precedence; our hybrid track and any additional requirements remain unconfirmed.**
+
+The practical objective is: **another teammate can start the selected system, demonstrate real retrieval and a sourced claim result, explain its trained model and limitations, and reproduce the submission evidence.**
+
+## 2. What already exists, and what actually remains
+
+| Area | Current evidence | Remaining acceptance work |
+|---|---|---|
+| Single-claim application | Frontend → Nginx → API → RAG → grounding → FRED → deterministic verifier → evidence UI is implemented. | Teammate demonstration against the final candidate; capture a concise real example and a failure/abstention. |
+| Metadata and retrieval | Pinned 1,000-series catalog; sentence chunking; recorded index of 1,288 chunks; exact-ID/alias and semantic search paths. | Martin reviews semantics and reproduces ingestion/query evidence on his machine. Record the actual collection and versions. |
+| Trained model | MiniLM actively reranks up to five candidates. Frozen EmbeddingGemma supplies vectors. The old logistic selector and verdict tree are retired. | Make the selected checkpoint accessible and verifiable outside Harel's machine; explain training and compare ranking honestly. |
+| Interpretation and arithmetic | Rules resolve supported subjects, dates and operations. Exact calculations, relative dates, annual completeness and abstention guards exist. | Review representative supported and unsupported inputs. Do not turn this into an unrestricted parser rewrite. |
+| Containers and tests | Compose, uv/npm locks, test images, four CI jobs, browser checks and live smoke scripts exist. | Independent clean start, artifact restore, readiness/fallback checks, and final-candidate validation. |
+| Evaluation | Source-separated experimental results and many regression checks are recorded. | Human review of labels/semantics; a clearly bounded acceptance sample; explicit distinction from independent generalization evaluation. |
+| Submission | Extensive setup/architecture/release documents exist. | Reconciled current status, mockup reference, screenshots/logs, slides, cross-component rehearsal, frozen commit and submission receipt. |
+
+Important limits to preserve:
+
+- The reranker improves recorded challenge top-1 from **31/72 to 45/72** and team-golden top-1 from **64/131 to 72/131**, but official-excerpt top-1 falls from **8/21 to 7/21**. These are reused evaluations, not a new independent test. See [the active release report](reranker-active.md).
+- Reordering does not recover a series missing from the candidate set. The grounder does not automatically accept the first result, so better ranking is **not demonstrated improvement in deployed verdict accuracy**.
+- The 174 golden claims are team-authored. Their check specifications can express more than the live parser supports. Verifying their labels is different from successfully analyzing their raw text through the API.
+- Discussion and screenshot modes are demos. Live Perspectives has shared evidence/navigation but no generated cases or synthesis. `services/agents/*.py` contains comments only; [its README](../../../services/agents/README.md) explicitly defers implementation.
+- Live observations can change after FRED revisions. Reproducibility means traceable versions and correct arithmetic over the returned evidence, not a promise that future live values never change.
+
+## 3. Concrete gaps found during this review
+
+These are small, specific tasks rather than reasons to rebuild the application.
+
+1. **Stale commands:** root `Makefile` still defines `train` and `train-verdict`, although their Compose services were removed. Remove those obsolete targets and their `.PHONY` entries; do not restore the retired models to make the commands work.
+2. **Checkpoint handoff:** the selected checkpoint is local and ignored by Git. A fresh checkout can be healthy while reporting `reranker.available: false`. Export alone requires an existing trained checkpoint. A reproducible inference demonstration needs a documented artifact delivery/restore route with hashes and access verified by the recipient.
+3. **Training portability:** the current recipe is in `experiments/harel/semantic-grounding-2026-10/`, uses an author-specific Python path and a CUDA environment freeze, and trains/evaluates more than model A. The experiment has no `pyproject.toml`; `ml/Dockerfile` packages the exporter/tests, not MiniLM training. Confirm whether the revised rubric requires containerized training. If it does, this becomes a bounded replacement task, not an invisible addition to the four-hour plan.
+4. **Status drift:** `docs/team/README.md` still recommends finding active work by TODO markers and lists only seven decisions. The tracker dashboard still says the remote/artifacts are unrecorded. Some future pages say CI does not exist, and some grounding/model notes still describe retired classifiers. Add a clear current-status view and supersession pointers; preserve dated results.
+5. **Evaluation acceptance:** `docs/research/annotation-protocol.md` is still a placeholder. Source-use review, independent human review and another-machine acceptance are not established by green CI.
+6. **Presentation evidence:** the milestone directory has technical reports, but does not record a final slides/demo package, the confirmed MS1 mockup reference, team rehearsal or submission receipt. Check for existing material before creating replacements.
+
+## 4. Parallel assignments and time budget
+
+Each person receives approximately **150 minutes of focused work**, followed by shared integration/rehearsal. Build/download time is variable and must start early. These are planning estimates, not a guarantee that a cold machine or a new rubric fits four hours.
+
+### Harel: model handoff, evaluation explanation and product demonstration
+
+| ID | Budget | Work and deliverable | Acceptance / handoff |
+|---|---:|---|---|
+| H1 | 45 min | Confirm/export the selected MiniLM bundle; document an accessible transfer/restore route, hashes, required files and portable environment paths. Review the training recipe and distinguish it from inference. | Give Martin the complete artifact and exact restore instructions by minute 30. He can validate/load it without Harel's environment. A new training run must get its own identity; never edit hashes to impersonate the old weights. |
+| H2 | 50 min | Complete the short annotation protocol; prepare the bounded review sample described below; review Martin's labels; summarize ranking gains, regressions and coverage limits in the existing evaluation/model cards. | Both reviewers record agreement/disagreement. Freeze labels before new scoring. Separate model ranking, parser coverage and numerical correctness. |
+| H3 | 40 min | Capture the live UI workflow, its demo boundaries and a recorded real-run backup. Identify the submitted MS1 mockup and explain what changed. Assemble one small slide deck using Martin's runtime/data evidence. | A viewer can distinguish implemented features, demos and future work. Show the same actual source values/calculation as the API. Use a screenshot/reference for the mockup; no redesign. |
+| H4 | 15 min | Reconcile the current-status entry points and assemble the submission evidence index. | Root README, current team/tracker view and milestone index agree with D22 and the final candidate; historical records stay historical. |
+
+Primary locations: `ml/`, `apps/web/`, `experiments/harel/semantic-grounding-2026-10/`, `docs/research/` except the data card, and the project/status documents assigned in section 6.
+
+### Martin: independent runtime acceptance, data semantics and live evidence
+
+| ID | Budget | Work and deliverable | Acceptance / handoff |
+|---|---:|---|---|
+| M1 | 45 min | Start from a clean checkout on Martin's machine. Begin image/model downloads immediately. Check the base stack, restore Harel's bundle, verify model availability, and record machine/version/startup details. | Three runtime services healthy; ingestion exits 0; full API readiness succeeds; a multi-candidate search reports reranking applied. If the cold start takes longer, record the blocker rather than claiming acceptance. |
+| M2 | 50 min | Review FRED catalog/chunk/observation semantics and Harel's reranker integration. Independently label the agreed sample; execute live comparisons and abstentions; record a real query→context result. | Correct series, dates, units, calculation and provenance. Explain exact/alias versus semantic retrieval and why golden-label verification is not parser accuracy. |
+| M3 | 40 min | Complete Pam's runtime checks: restart/index reuse, read-only model restore, explicit missing-model fallback, credential boundaries and concise runbook corrections. Remove stale Makefile training targets. | Document observed results and limitations. Restore active mode before the final demo. Tests use a disposable setup for failure injection, not deletion/corruption of the working index. |
+| M4 | 15 min | Deliver runtime/data evidence and slide bullets; review Harel's model/UI explanation. | Harel receives small sanitized artifacts and exact commands; data card and runtime handoff identify what Martin actually verified. |
+
+Primary locations: `services/api/`, `services/rag_api/` except the model files reserved below, `infra/`, root runtime configuration, `golden_dataset/` if revalidation is needed, and the data/runtime evidence.
+
+### Explicit coverage of Pam's responsibilities
+
+| Pam workstream | Two-person execution owner | Reviewer |
+|---|---|---|
+| Environments, locked installs, images and Compose startup | Martin | Harel |
+| Model bundle and training/inference dependency explanation | Harel | Martin |
+| Networking, ports, volumes, index reuse and artifact restore | Martin | Harel |
+| Credentials, logs, exposure and runtime instructions | Martin | Harel |
+| Frontend image/build and UI/API path explanation | Harel | Martin |
+| Clean-machine rehearsal and runtime acceptance record | Martin | Harel |
+
+If Pam is available, give her **M1 and M3**, including their files and runtime evidence. Martin then spends that released time on source/label review, live API coverage and data explanations. Record the transfer once; Martin and Pam must not both edit the runtime files. If Pam participates in evaluation, include her in the final teach-back. Do not record her sign-off without her review.
+
+## 5. Four-hour sequence and dependency checkpoints
+
+| Elapsed time | Harel | Martin | Shared checkpoint |
+|---|---|---|---|
+| 00:00–00:15 | Confirm scope/owners and model path. | Confirm machine/key access; begin cold-start prerequisites. | Review new course instructions if supplied; freeze current contract/catalog/policies. |
+| 00:15–01:00 | H1: artifact and reproduction handoff. | M1: clean-machine startup and artifact restore. | At minute 30, checkpoint access must be concrete. |
+| 01:00–01:50 | H2: protocol, independent review, model report. | M2: data review, independent labels, live checks. | Agree sample/labels before viewing new predictions; exchange findings. |
+| 01:50–02:30 | H3: UI evidence and slides. | M3: runtime acceptance and bounded cleanup. | Stop feature development at 02:30. |
+| 02:30–02:45 | H4: status/docs and evidence index. | M4: runtime/data handoff and review. | Both branches ready for review; no unowned gaps. |
+| 02:45–03:15 | Integrate reviewed commits; watch all CI jobs. | Run final-candidate smoke on independent checkout. | CI and live evidence identify the intended candidate, not merely an earlier branch. |
+| 03:15–03:45 | Explain Martin's components, then rehearse together. | Explain Harel's components, then rehearse together. | Fix misleading explanations and record unresolved questions. |
+| 03:45–04:00 | Freeze/submission steps if all gates pass. | Verify hash, artifact access and checklist. | Buffer; do not bypass failed gates to meet an estimate. |
+
+Critical dependencies are checkpoint delivery → independent active-model proof, agreed labels → evaluation, and merged candidate → final validation → submission freeze. UI documentation and data/runtime work can otherwise proceed in parallel.
+
+If only three hours are available, reuse existing permitted screenshots/reports and reduce slide polish and duplicate historical reruns. Keep independent startup, correct live evidence, reviewer understanding and final-candidate checks. If new mandatory features or long builds prevent those gates, record an incomplete milestone item and seek the course's scope guidance; do not relabel it complete.
+
+## 6. File ownership and Git rules
+
+Use two short branches from the **same agreed base commit**, for example `ms2/harel-model-demo` and `ms2/martin-runtime-data`. Work in separate local clones/worktrees. Do not switch branches under another person's working directory. The following is a one-writer allocation for this sprint:
+
+| Writer | Files / areas |
+|---|---|
+| Harel | `apps/web/` application source/tests and README; `ml/` source and README; Harel's existing experiment; `docs/research/{annotation-protocol,model-card,evaluation-report}.md` |
+| Harel | `services/rag_api/reranker.py`, `ranking_policy.py`; `tests/unit/test_reranker.py`, `tests/ml/test_reranker_export.py`, `tests/integration/test_reranker_runtime.py`; reranker smoke/evaluation scripts, only if a blocking defect is found |
+| Martin | Remaining `services/rag_api/` source and README; `services/api/` source and README; `configs/`, `golden_dataset/`, related backend/retrieval tests; `docs/research/data-card.md` |
+| Martin, covering Pam | `compose.yaml`, `Makefile`, `.env.example`, `infra/`, `.github/workflows/test.yml`, Dockerfiles, dependency manifests and lockfiles across components. Harel supplies needed dependency changes; Martin writes/locks them. No speculative upgrades. |
+| Harel, after handoffs | Root `README.md`, `docs/README.md`, `docs/PROJECT_TRACKER.md`, `docs/SRS.md`, `docs/PROJECT_GUIDE.md`, `docs/team/*.md`, decisions index/current supersession notes, relevant future-status pointers, `docs/milestones/ms2/README.md`, final evidence index and slides |
+| Harel | New model/UI/review evidence: `docs/milestones/ms2/evidence/harel-2026-10-18/` |
+| Martin | New runtime/data evidence: `docs/milestones/ms2/evidence/martin-2026-10-18/` |
+| Frozen by default | `packages/contracts/`, generated schemas/types, catalog bytes, chunking policy, verifier policy and selected checkpoint. If a necessary change arises, explicitly reassign affected files and coordinate producer/consumer updates before editing. |
+
+The two evidence subdirectories are **proposed outputs**, not existing evidence. Keep only small sanitized files there; place large/generated artifacts outside Git with an accessible versioned reference. Harel alone edits their shared index. Do not overwrite earlier dated JSON reports.
+
+Workflow:
+
+1. Fetch and inspect the remote; agree the base. If `main` advanced, review what changed before starting. Keep each person's uncommitted work intact.
+2. Exchange file paths and handoffs, not edits to shared status documents. Request ownership before crossing a boundary.
+3. Freeze contract v0.7.0 and the selected data/model policies for the sprint. This avoids parallel schema regeneration and semantic incompatibility.
+4. Make small commits. Review each other's diff and relevant test evidence. Harel integrates into `ms2/release`, with runtime/data work first and the final documentation index last.
+5. Run CI on the combined candidate and final live checks. Merge/rebase conflicts are resolved by the file owner and reviewed by the consumer; never blanket-accept one side or force-push shared history.
+6. Only after acceptance, publish the reviewed candidate and freeze `milestone2`. If that branch already contains a submission, inspect it and agree an update instead of overwriting it.
+
+Separate files reduce text conflicts; they do not eliminate integration bugs. Contract and artifact checkpoints are still required. Avoid running two Compose stacks with the root's fixed project name, ports and Chroma store on the same machine. A worktree isolates files, **not Docker resources**. Prefer Martin's separate machine; use the existing isolated frontend test stack for fixture failure tests.
+
+## 7. Bounded evaluation and validation
+
+### Human review within the time budget
+
+Use an explicitly named **small acceptance audit**, not a replacement for a representative benchmark:
+
+- Independently review 12 examples, including source language, exact-ID/reviewed-alias controls, ambiguous periods, incompatible wording and missing observations. Use existing source context where appropriate and label reused material as reused. Include known failures as well as successes.
+- Each record needs original text, source/context and origin, intended series/date/operator/units or an unresolved interpretation, current supported scope, expected outcome/reason, evidence timestamp where relevant, and both reviewers' decisions.
+- Harel and Martin label separately before inspecting new predictions; adjudicate disagreements. A legitimate ambiguity is not forced into one label.
+- Run retrieval/ranking and raw-text API checks separately. Report top-1/Recall@5 for eligible retrieval cases, raw-text decided coverage, wrong interpretations and incorrect decided verdicts. Report counts and denominators, not one blended accuracy.
+- Do not silently normalize a golden sentence into a supported template and call that raw-language success. A normalized version can be a separate diagnostic.
+
+Human review of existing official excerpts improves annotation trust but does **not** create an untouched test set. The SRS's 30–50 natural-claim target and broader independent generalization remain open unless actually collected and approved. If the new instructions require that dataset now, replace sprint tasks and extend/revise the schedule; do not disguise a 12-case audit as completion. No new model tuning is planned in this sprint.
+
+### Required proof for the final candidate
+
+| Check | Expected evidence | Owner |
+|---|---|---|
+| Current offline suites and frontend build | Passing relevant suites and all four CI jobs; explain skipped checkpoint/live tests | Harel coordinates |
+| Clean startup and restart | Ingestion exits 0; complete index reused; versions/counts recorded; full analysis readiness passes | Martin |
+| Actual model loading | Hash-valid checkpoint; `mode: active`, `available: true`, correct policy; multi-candidate request with `status: applied` | Harel supplies, Martin verifies |
+| Real retrieval | Actual query, returned chunks/series, score types, catalog/encoder/document identity | Martin |
+| Real numerical path | Supported and refuted predicates, justified abstention, correct exact observations/calculation/provenance | Martin |
+| Current date logic | A historical reference-date example and monthly/daily or weekly ambiguity | Martin |
+| UI interaction | Real submission, evidence drawer/map, edit/recheck, explicit demo/future boundaries | Harel |
+| Failure behavior | Distinct invalid-request, unimplemented-input, provider failure and optional-reranker fallback behavior using existing targeted tests | Martin |
+| Sharing and credentials | No keys in selected screenshots/logs/bundles; artifact/source access and attribution checked | Martin; Harel reviews |
+
+Reuse [the test guide](../../../tests/README.md) and current scripts. Do not add a new testing framework or broaden browser/accessibility coverage. Existing recorded release counts are useful baselines, not a requirement to rerun every historical experiment.
+
+For a candidate stack, these existing commands create new live records without overwriting historical reports:
+
+```powershell
+# From the repository root; Docker and the documented local .env are prerequisites.
+docker compose up --build -d
+docker compose ps -a
+Invoke-RestMethod http://127.0.0.1:8001/ready
+Invoke-RestMethod http://127.0.0.1:8002/api/v1/ready
+python scripts/smoke_test.py --output artifacts/ms2-final/live.json
+uv run --project services/api --locked python scripts/smoke_calculations.py --output artifacts/ms2-final/calculations.json
+uv run --project services/api --locked python scripts/smoke_grounding_time.py --output artifacts/ms2-final/time.json
+```
+
+Use the current test guide for offline/browser commands and the [reranker guide](../../../services/rag_api/README.md#candidate-reranker) for actual-checkpoint tests. A reranker smoke command requiring an ignored experiment run cannot be assumed to work on a fresh checkout: deliver/recreate its inputs first. Exact-ID single-hit requests can legitimately skip scoring; use a multi-candidate query to demonstrate applied ranking.
+
+If revalidating the 174 golden labels, Martin owns that operation: `golden_dataset.verify_claims` **rewrites the dataset labels**. Inspect and explain any diff caused by provider revisions; do not mix it with an unnoticed cleanup edit. Do not print `.env`, expanded Compose secrets or unsanitized HTTP credential URLs into submission evidence.
+
+## 8. Submission package and shared understanding
+
+Keep the package small: extend the existing milestone/evidence indexes and research cards rather than create another large specification.
+
+Required contents of the proposed final package:
+
+1. Exact prerequisites, root start/test commands, selected model restore instructions and versions.
+2. Actual running-instance screenshot and sanitized ingestion/readiness logs.
+3. One real query→context artifact and supported/refuted/abstention analysis examples.
+4. Model identity, training recipe/data provenance, measured ranking comparison and known failures.
+5. Actual UI/API screenshot or short recording, with the confirmed MS1 mockup/design reference.
+6. Test/clean-machine record identifying commit, machine, commands, results and reviewer; explicit untested/blocked items.
+7. One concise slide deck and a labeled recorded real-run backup.
+8. Frozen submission branch/hash and receipt recorded after submission without changing the frozen tree to contain its own hash.
+
+Suggested seven-slide rehearsal: problem and bounded scope; architecture; data/chunking; model and evaluation; containers/reproducibility; live claim/evidence demo; limits and next steps. Harel assembles the deck; Martin provides data/runtime figures and explanations. Split speaking time roughly equally when presenting as two people, and redistribute if Pam presents.
+
+Each person must be able to answer these by navigating the code:
+
+| Question | Files to explain |
+|---|---|
+| What happens when I press Analyze, and why are demos separate? | `apps/web/api/client.ts`, `state/use-live-workspace.ts`, `features/review/model.ts`, `demo/` |
+| What do we store and what do we fetch live? | `configs/fred_catalog.json`, `services/rag_api/{ingest,chunking,chroma_store}.py`, `services/api/src/antagonist_api/observations.py` |
+| Why are embeddings and the reranker different? What did we train? | `services/rag_api/{reranker,ranking_policy}.py`, `ml/src/antagonist_ml/training/export_reranker.py`, experiment `retrieval.py` and training provenance |
+| Why does better ranking not automatically mean a better verdict? | `ml/src/antagonist_ml/inference/grounding.py`, API `orchestration/analysis_pipeline.py` |
+| How do today/last month, missing values and percentage points work? | ML `inference/time_resolution.py`, `periods.py`, API `verification/quantitative_verifier.py` |
+| Why can a healthy stack still lack neural ranking or live FRED access? | `compose.yaml`, RAG `/ready`, API health/readiness, artifact mount and runbooks |
+| What do tests prove, and what remains unmeasured? | `tests/README.md`, `docs/research/evaluation-report.md`, CI workflow and actual run evidence |
+| Which future files are inert, and why? | `services/agents/README.md`, discussion/multimodal placeholders, frontend capability table |
+
+Harel should teach back ingestion, Chroma and runtime behavior. Martin should teach back model training/ranking, frontend contracts and the interpretation/verifier boundary. Include mistakes, debugging and tradeoffs, not just the successful path.
+
+## 9. Approval gates and changes after the new instructions arrive
+
+Before declaring MS2 complete, verify:
+
+- [ ] Revised course instructions are mapped to deliverables; hybrid-track expectations are resolved.
+- [ ] Harel/Martin assignments and Pam coverage are accepted; reviews are real, not inferred from commits.
+- [ ] Independent startup and active-checkpoint proof succeed, or the incomplete requirement is explicitly recorded.
+- [ ] Final-candidate CI and live smoke checks pass, with no unexplained failure.
+- [ ] Evidence, current documentation, slides and demonstrated behavior agree.
+- [ ] Both implementers can explain the full path; Pam also rehearses if participating.
+- [ ] The intended `milestone2` commit is frozen and its full hash/receipt recorded correctly.
+
+When Harel provides the new instructions, classify each change before editing code:
+
+| New requirement | Decision to make |
+|---|---|
+| Trained model or training container specifically required | Confirm whether the accepted MiniLM reranker meets the task. If training packaging is required, Harel owns the A-only training entry point; runtime-file owner packages/locks it. Replace lower-priority work and measure duration. Do not rerun B/C/D or revive retired models. |
+| Generative LLM or opposing agents required for MS2 | This changes the current scope materially. Define one bounded evidence-to-output contract, citation checks and a separate estimate before assigning implementation. Do not claim existing placeholders satisfy it. |
+| Discussion extraction or OCR required | Define a minimal evaluated input mode and producer/consumer handoff; revise the schedule and file ownership. |
+| Independent natural-data minimum required | Establish required count, sampling, annotation and held-out rules; budget the actual collection/review time. Existing templates/golden claims cannot substitute silently. |
+| Cloud/VM deployment specifically required | Pam/runtime owner gets an explicit deployment task and resource/access plan; local Compose evidence alone is then insufficient. |
+| Different submission/presentation format or deadline | Update the submission checklist and rehearsal allocation first. |
+
+Unless promoted by those instructions, defer agents, OCR, discussion extraction, new providers, accounts, persistent history, semantic auto-selection, larger model experiments and infrastructure redesign. The core work for this sprint is reproducibility, focused corrections, review, evidence and understanding.
+
+Source trail: [SRS phases/acceptance](../../SRS.md), [guide ownership and delivery](../../PROJECT_GUIDE.md), [tracker MS2-001–031](../../PROJECT_TRACKER.md), [team notes](../../team/README.md), [current release](reranker-active.md), [frontend release](frontend-integration-2026-10-17.md), [research](../../research/README.md), [startup](../../../infra/runbooks/startup.md), [tests](../../../tests/README.md). Original task IDs remain traceability references, not proof that their historical status tables are current.
