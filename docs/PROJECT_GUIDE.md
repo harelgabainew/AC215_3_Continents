@@ -1,5 +1,11 @@
 # The Antagonist — Project and Implementation Guide
 
+**October 18 environment update:** the selected model has a [locked reranker-only
+CPU training container](../experiments/harel/semantic-grounding-2026-10/TRAINING.md).
+Python environments are per component; the unused root `pyproject.toml` was
+removed and there is no root `uv.lock`. Earlier proposed root-environment tree
+entries below are superseded by the [current setup guide](engineering/environment-setup.md).
+
 **October 18 current implementation:** [D22](decisions/D22-active-reranking-and-model-retirement.md)
 retires the logistic series selector and decision-tree verdict classifier.
 MiniLM now actively reorders RAG candidates under a versioned rule/dollar-unit

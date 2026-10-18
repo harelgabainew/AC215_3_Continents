@@ -2,6 +2,8 @@ name: Reranker training environment
 on:
   push:
     paths:
+      - '.gitattributes'
+      - 'Makefile'
       - 'experiments/harel/semantic-grounding-2026-10/**'
       - 'ml/**'
       - 'packages/contracts/**'
@@ -12,6 +14,8 @@ on:
       - '.github/workflows/reranker-training.yml'
   pull_request:
     paths:
+      - '.gitattributes'
+      - 'Makefile'
       - 'experiments/harel/semantic-grounding-2026-10/**'
       - 'ml/**'
       - 'packages/contracts/**'

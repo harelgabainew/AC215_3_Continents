@@ -65,3 +65,7 @@ execution, a short real training smoke run and full training. Training stays
 outside the default application stack. The dedicated Dockerfile ignore file
 allows only its required inputs; the application build still excludes
 experiments, credentials, caches and model outputs.
+
+Git attributes preserve frozen training JSONL bytes and explicitly mark PNG
+snapshots/WOFF2 fonts as binary. These override the frontend text rule so a new
+checkout stays clean without normalizing binary bytes. Asset content is unchanged.

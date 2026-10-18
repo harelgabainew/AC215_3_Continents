@@ -6,6 +6,7 @@ still separate tasks.
 
 - [October 17 frontend release](frontend-integration-2026-10-17.md): canonical review workspace, cleanup, reliability checks and remaining backend gaps.
 - [Grounding time context](grounding-time-context.md): relative dates, expanded wording, exact-period safeguards, model compatibility and real-data checks.
+- [Training containers and clean-checkout validation](evidence/harel-2026-10-18/training-containers.md): locked model A CPU training, root/Makefile cleanup, binary attributes and isolated live acceptance; no production model replacement.
 - [Active reranking and classifier retirement](reranker-active.md): current RAG ordering, contract v0.7.0 and before/after validation; [D22](../../decisions/D22-active-reranking-and-model-retirement.md).
 - [H1 model handoff](evidence/harel-2026-10-18/H1-model-handoff.md): versioned MiniLM download, checksums, restore instructions and local validation.
 - [Martin's runtime handoff](evidence/martin-2026-10-18/README.md): recipient access/hash checks, startup and active reranking verified on his machine; clean-checkout acceptance and the remaining milestone tasks are still open. Both handoffs have been reviewed together; original JSON captures remain unchanged.

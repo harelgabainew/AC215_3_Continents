@@ -1,5 +1,10 @@
 # The Antagonist — MS2 Team Map
 
+**Current environment setup:** use the [component uv projects and training job](../engineering/environment-setup.md#python-environment-boundaries-and-training).
+The root `pyproject.toml` placeholder is removed; historical root-environment
+assignments below no longer refer to an installable project. Sprint ownership
+and Pam coverage are recorded in the [completion plan](../milestones/ms2/completion-plan-2026-10-18.md).
+
 This repository runs for the whole project, across every milestone. It already holds placeholders for future milestones, so it is much larger than what anyone needs to touch for MS2.
 
 - **For MS2, focus only on files marked `TODO — Milestone 2`.**

@@ -1,0 +1,193 @@
+{
+  "recorded_at_utc": "2026-10-18T16:00:56.810437+00:00",
+  "branch": "ms2/harel-training-containers",
+  "branch_base": "cffc0029bce9f9bb9179ffca3aac2dd99955d7c4",
+  "application_and_training_implementation_commit": "1160ae6909b0dda8ed83767f35b954f9c597a359",
+  "scope": "CPU training container and environment cleanup; no production model replacement",
+  "locks_checked_offline": [
+    "services/api",
+    "services/rag_api",
+    "ml",
+    "experiments/harel/semantic-grounding-2026-10"
+  ],
+  "offline_tests": {
+    "training_boundary_tests": 7,
+    "exporter_tests": 6,
+    "passed": true
+  },
+  "training": {
+    "workflow": "reranker-only-cpu-v1",
+    "run_kind": "smoke",
+    "status": "complete",
+    "device": "CPU",
+    "training_queries": 4,
+    "training_pairs": 20,
+    "evaluation_queries": 4,
+    "code_sha256": {
+      "train_reranker.py": "c82c226118d9bf63ca903515d7019dd88571579c17d94f17e5c9d9e8c4e8cefc",
+      "retrieval.py": "1c9a56fc0861243283372b158d1db4db0e02ee9c19b70a394e21ebccd0863a6d"
+    },
+    "environment_lock_sha256": "14d7e54e9788ec6dcacf87d8f5f05e40272866c160ee62e213762d6c7b254172",
+    "parameter_hash_before": "810fd30b78d20b2b0a9b910a170942059798b9396f2062fe7620e5816d5af936",
+    "parameter_hash_after": "4d825d403c3a3fc41d577225541cee435aca309664a54598666ac5efdd574013",
+    "trained_weights_sha256": {
+      "crossencoder": "e14b9069d9277be1a0fbf661d152c9f7c89819eaa0abe26b96762ba496b49541"
+    }
+  },
+  "offline_training_network": "none; both pinned upstream models downloaded into a separate cache during the earlier smoke run",
+  "export_and_load": {
+    "model_version": "cross-encoder-e14b9069d9277be1",
+    "run_kind": "smoke",
+    "rag_container_load": "passed offline; five finite scores; candidate set and input preserved"
+  },
+  "selected_release_unchanged": {
+    "weights_sha256": "16cd8f0835fdc919b524a122e1f21f6a5a22aac4a68bcd8870e50b5defa31bd8",
+    "manifest_sha256": "a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1"
+  },
+  "clean_checkout_acceptance": {
+    "git_status_clean": true,
+    "binary_assets_equal_committed_bytes": true,
+    "project": "antagonist-training-acceptance",
+    "runtime_images_built_from_clean_worktree": true,
+    "chroma": "new isolated volume; complete index rebuilt",
+    "hugging_face_cache": "separate volume seeded by copying existing embedding-model hub cache read-only; not a cold model download",
+    "credentials": "existing ignored root .env supplied externally; no copy committed or baked into images",
+    "ports": "host bindings removed in temporary override; live ports unchanged",
+    "services": {
+      "ingest": {
+        "state": "exited",
+        "health": null,
+        "exit_code": 0,
+        "started_at": "2026-10-18T15:51:54.535597043Z",
+        "finished_at": "2026-10-18T15:57:11.357498499Z",
+        "image_id": "sha256:77f80b3c0ee8cba5aeb899e24b72f79a279cf3dcb51a2978caac9781e3aec681",
+        "host_port_bindings": {},
+        "mounts": [
+          {
+            "type": "volume",
+            "destination": "/app/services/rag_api/chroma",
+            "read_only": false,
+            "volume": "antagonist-training-acceptance_chroma"
+          },
+          {
+            "type": "volume",
+            "destination": "/root/.cache/huggingface",
+            "read_only": false,
+            "volume": "antagonist-training-acceptance_hf-cache"
+          }
+        ]
+      },
+      "rag_api": {
+        "state": "running",
+        "health": "healthy",
+        "exit_code": 0,
+        "started_at": "2026-10-18T15:57:11.796320891Z",
+        "finished_at": "0001-01-01T00:00:00Z",
+        "image_id": "sha256:77f80b3c0ee8cba5aeb899e24b72f79a279cf3dcb51a2978caac9781e3aec681",
+        "host_port_bindings": {},
+        "mounts": [
+          {
+            "type": "volume",
+            "destination": "/root/.cache/huggingface",
+            "read_only": false,
+            "volume": "antagonist-training-acceptance_hf-cache"
+          },
+          {
+            "type": "bind",
+            "destination": "/app/artifacts",
+            "read_only": true,
+            "volume": null
+          },
+          {
+            "type": "volume",
+            "destination": "/app/services/rag_api/chroma",
+            "read_only": false,
+            "volume": "antagonist-training-acceptance_chroma"
+          }
+        ]
+      },
+      "api": {
+        "state": "running",
+        "health": "healthy",
+        "exit_code": 0,
+        "started_at": "2026-10-18T15:57:38.059344541Z",
+        "finished_at": "0001-01-01T00:00:00Z",
+        "image_id": "sha256:1afe4eefdb9a01e2b7679dd912cffe0975bc8231a6cf50b00025c9b76ad9498a",
+        "host_port_bindings": {},
+        "mounts": []
+      },
+      "web": {
+        "state": "running",
+        "health": "healthy",
+        "exit_code": 0,
+        "started_at": "2026-10-18T15:57:53.768750551Z",
+        "finished_at": "0001-01-01T00:00:00Z",
+        "image_id": "sha256:51a064e3406c5a0bbe897f6b0bd6e30817aea27475fa19d1ea1986032cc63076",
+        "host_port_bindings": {},
+        "mounts": []
+      }
+    },
+    "ingestion_seconds": 316.822,
+    "rag_ready": {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "reranker": {
+        "mode": "active",
+        "available": true,
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "error_type": null,
+        "counts": {
+          "compared": 17,
+          "skipped": 27
+        }
+      }
+    },
+    "web_api_ready": {
+      "ready": true,
+      "mode": "live",
+      "series_count": 1000,
+      "natural_language_series": [
+        "CPIAUCSL",
+        "UNRATE",
+        "DGS30",
+        "PAYEMS"
+      ]
+    },
+    "live_smoke_counts": {
+      "comparisons": 13,
+      "amount_claims": 6,
+      "abstentions": 3
+    },
+    "calculation_smoke": "passed, including relative percent, annual means, year-over-year and three abstention checks",
+    "time_checks": 9,
+    "reranking": {
+      "status": "applied",
+      "candidates": 5,
+      "top_series": "PAYNSA",
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2"
+    }
+  },
+  "limitations": [
+    "Full 1430-query retraining not run; smoke model is diagnostic only",
+    "No untouched quality benchmark or model promotion",
+    "Same-machine clean Git worktree with warmed model cache; not a cold new machine",
+    "Restart/failure injection acceptance remains separate Martin work",
+    "Martin main changes are not merged into this branch; final integration requires combined validation"
+  ],
+  "training_images": {
+    "antagonist-reranker-training": "sha256:afb8e7b498d31d6b23edb536a56a4c1ccef89b4faa7908e6bbb89773bc4673de",
+    "antagonist-training-tests": "sha256:92b7517cfef08dcff67128c0309fece155e1eab946af580a77372564b9e7b05b"
+  },
+  "cleanup": {
+    "isolated_containers_network_and_volumes_removed": true,
+    "acceptance_worktree_removed": true,
+    "original_stack_ready_after_cleanup": true,
+    "training_cache_and_diagnostic_outputs_retained": true
+  }
+}
