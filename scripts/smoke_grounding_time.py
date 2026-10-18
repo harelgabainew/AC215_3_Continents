@@ -47,7 +47,7 @@ CASES = [
 
 
 def check(body, periods):
-    assert body["schema_version"] == "0.7.0" and body["time_context"]
+    assert body["schema_version"] == "0.8.0" and body["time_context"]
     result = body["claim_results"][0]
     claim, observations = result["claim"], result["observations"]
     if periods is None:

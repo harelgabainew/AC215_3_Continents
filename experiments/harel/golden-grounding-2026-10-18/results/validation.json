@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-10-18T16:44:03.709660+00:00",
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "checks": {
+    "dataset_unchanged": true,
+    "gold_checks_unchanged": true,
+    "catalog_unchanged": true,
+    "evaluated_source_unchanged": true,
+    "full_local_snapshots_unchanged": true,
+    "baseline_unchanged": true,
+    "comparison_only_all_original_cases_in_order": true,
+    "comparison_only_score_recomputes": true,
+    "compositional_all_original_cases_in_order": true,
+    "compositional_score_recomputes": true,
+    "goal_at_least_60_percent": true,
+    "retrieval_runtime_identity_stable": true,
+    "no_tracked_production_or_dataset_edits": true,
+    "offline_tests_pass": true,
+    "uv_lock_current": true
+  },
+  "test_output": "test_all_cases_remain_in_accuracy_denominator (test_experiment.ExperimentTests.test_all_cases_remain_in_accuracy_denominator) ... ok\ntest_ambiguous_readings_require_agreement (test_experiment.ExperimentTests.test_ambiguous_readings_require_agreement) ... ok\ntest_between_and_and_from_to_are_equivalent (test_experiment.ExperimentTests.test_between_and_and_from_to_are_equivalent) ... ok\ntest_comparison_reference_can_be_later_than_subject (test_experiment.ExperimentTests.test_comparison_reference_can_be_later_than_subject) ... ok\ntest_error_is_not_missing_data_or_correct (test_experiment.ExperimentTests.test_error_is_not_missing_data_or_correct) ... ok\ntest_fall_needs_actual_decrease (test_experiment.ExperimentTests.test_fall_needs_actual_decrease) ... ok\ntest_gdp_growth_threshold_is_not_just_positive_growth (test_experiment.ExperimentTests.test_gdp_growth_threshold_is_not_just_positive_growth) ... ok\ntest_inference_sources_never_import_gold_evaluator (test_experiment.ExperimentTests.test_inference_sources_never_import_gold_evaluator) ... ok\ntest_metric_number_never_becomes_threshold (test_experiment.ExperimentTests.test_metric_number_never_becomes_threshold) ... ok\ntest_missing_exact_day_never_uses_nearest (test_experiment.ExperimentTests.test_missing_exact_day_never_uses_nearest) ... ok\ntest_negative_and_zero_percent_change_baselines (test_experiment.ExperimentTests.test_negative_and_zero_percent_change_baselines) ... ok\ntest_quarter_date_mapping (test_experiment.ExperimentTests.test_quarter_date_mapping) ... ok\ntest_rate_percent_ambiguity_requires_agreement (test_experiment.ExperimentTests.test_rate_percent_ambiguity_requires_agreement) ... ok\ntest_rounding_interval_and_strict_boundaries (test_experiment.ExperimentTests.test_rounding_interval_and_strict_boundaries) ... ok\ntest_shared_year (test_experiment.ExperimentTests.test_shared_year) ... ok\ntest_specific_metric_wins_over_generic_substring (test_experiment.ExperimentTests.test_specific_metric_wins_over_generic_substring) ... ok\ntest_surplus_does_not_become_deficit_by_absolute_value (test_experiment.ExperimentTests.test_surplus_does_not_become_deficit_by_absolute_value) ... ok\ntest_survey_expectations_are_not_realized_inflation (test_experiment.ExperimentTests.test_survey_expectations_are_not_realized_inflation) ... ok\ntest_unknown_topic_and_negation_abstain (test_experiment.ExperimentTests.test_unknown_topic_and_negation_abstain) ... ok\ntest_unseen_dates_values_and_operator_mutations (test_experiment.ExperimentTests.test_unseen_dates_values_and_operator_mutations) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 3.281s\n\nOK\n",
+  "all_passed": true
+}

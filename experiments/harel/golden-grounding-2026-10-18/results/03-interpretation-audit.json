@@ -1,0 +1,1421 @@
+{
+  "note": "Post-inference comparison, never used to generate predictions. Exact interpretation equality is stricter than label agreement.",
+  "summary": {
+    "total": 174,
+    "all_interpretations_match": 162,
+    "any_interpretation_matches": 163,
+    "label_and_all_interpretations_correct": 162
+  },
+  "results": [
+    {
+      "id": "unrate-2007-vs-2009",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-2019-vs-2020-feb",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-2022-vs-2023-jan",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-apr-mar-2020-higher",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-apr-mar-2020-lower",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "civpart-2020-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "emratio-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "u6-2019-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "jolts-2022-vs-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "payems-2020-vs-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "ccsa-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "eggs-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "shelter-2023-vs-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-2007-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs2-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs30-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "mortgage30-2021-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "mortgage15-2023-vs-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "hy-spread-2024-vs-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "sofr-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gdpc1-rebound",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gdpc1-gfc",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "indpro-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "houst-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "permit-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "umcsent-2019-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dspi-2021-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "m2-2020-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "walcl-2022-vs-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "debt-2019-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "deficit-fy2019-vs-fy2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "deficit-fy2021-vs-fy2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "trade-deficit-2019-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "djia-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "vix-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wti-2021-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "brent-2022-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "bitcoin-2021-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "yen-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "euro-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "japan-gdp-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "ecb-2021-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "bund-2021-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "homeownership-2016-vs-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "rental-vacancy-2019-vs-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "cc-delinquency-2021-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "tx-vs-ca-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fl-vs-ny-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "hispanic-vs-white-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "youth-vs-overall-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "black-vs-overall-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "2y-vs-10y-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "10y-vs-3m-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "mortgage15-vs-30-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "brent-vs-wti-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "core-vs-headline-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "pce-vs-cpi-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "openings-vs-unemployed-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "openings-vs-unemployed-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dff-vs-dgs10-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gdp-vs-potential-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "debt-vs-gdp-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wages-vs-prices-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wages-vs-prices-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "euro-vs-us-inflation-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "inflation-jun-2022-vs-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "inflation-jun-2023-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "inflation-dec-2019-vs-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "core-inflation-dec-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "home-price-growth-2021-vs-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "pce-inflation-above-8-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "core-pce-below-2-2019",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "euro-inflation-above-10-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "inflation-below-3.5-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "shelter-inflation-above-9-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "ppi-yoy-negative-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "worldbank-inflation-2021-vs-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "worldbank-inflation-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "michigan-expectations-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "breakeven-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "inflation-9.1-jun-2022-nsa",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-14.8-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-3.9-2019",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-5.33-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs10-4.5-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wti-negative-37-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "debt-34t-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "eggs-6.23-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gas-5-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "mortgage-7.79-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-above-9.5-2009",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-below-3-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-below-5-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-above-5.5-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-above-1-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs10-above-1-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "mortgage-above-8-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gas-above-4-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wti-above-10-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "oil-above-80-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "bitcoin-above-60k-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "bitcoin-below-15k-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "vix-above-90-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "sp500-above-5000-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dow-above-40000-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gdp-shrank-2022q1",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gdp-shrank-2023q3",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gdp-above-40-2020q3",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "debt-gdp-above-100-2019",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "deficit-above-3t-fy2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "deficit-above-1t-fy2019",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "nber-recession-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "nber-recession-2019",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "bund-negative-2019",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "ecb-positive-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "rental-vacancy-below-5-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "hy-spread-below-3-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "euro-below-parity-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "yield-curve-inverted-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-rose-2pct-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-rose-7.4pp-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-fell-3pp-2020-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-fell-less-1pp-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "civpart-fell-2pct-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "cpi-rose-6pct-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "payems-jan-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "payems-apr-2020",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "payems-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "bitcoin-doubled-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "ethereum-fell-60-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "sp500-fell-25-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "nasdaq-fell-33-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs10-rose-5pp",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-rose-5pp",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "gas-fell-2-2022",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "eggs-fell-half-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "walcl-shrank-1t",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "psavert-fell-20pp",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "debt-rose-12t",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "ahe-rose-8-2021-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fedfunds-same-2023-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fed-target-5.5-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "fed-target-0.5-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "unrate-value-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "civpart-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "black-unrate-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "cpi-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": [
+        {
+          "direction": null,
+          "kind": "compare",
+          "op": "higher",
+          "quantity": null,
+          "readings": {
+            "a": [
+              "CPIAUCNS",
+              "2025-09"
+            ],
+            "b": [
+              "CPIAUCNS",
+              "2025-10"
+            ],
+            "transform": "level"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inflation-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "core-inflation-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "eggs-oct-2025",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs10-christmas-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "dgs10-july4-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "sp500-thanksgiving-2023",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wti-new-year-2024",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "sp500-2013-vs-2014",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "hy-spread-covid",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "netexp-rose-10pct",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wti-rose-100pct-2020-2021",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "trade-balance-rose-20pct",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "budget-balance-rose-40pct",
+      "label_correct": true,
+      "all_interpretations_match": true,
+      "any_interpretation_matches": true,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "vermont-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "wyoming-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "teen-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "women-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "asian-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "germany-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "canada-unrate",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "germany-cpi",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "uk-cpi",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "apple-revenue",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    },
+    {
+      "id": "tesla-stock",
+      "label_correct": false,
+      "all_interpretations_match": false,
+      "any_interpretation_matches": false,
+      "expected_only": [],
+      "actual_only": []
+    }
+  ]
+}

@@ -20,7 +20,7 @@ export const observation = (overrides = {}) => ({
 });
 
 export const receipt = (overrides = {}, text = LIVE_EXAMPLE) => ({
-  schema_version: '0.7.0',
+  schema_version: '0.8.0',
   analysis_id: 'test-analysis',
   execution_mode: 'live',
   submitted_text: text,

@@ -1,7 +1,10 @@
-version: fred-calculations-4
+version: fred-calculations-5
 embedding_revision: 914f7f89142e33e77833254d9c9b90c3cef7303b
 metadata_file: fred_catalog.json
 series:
+  FYFSD:
+    annual_observation_day: "09-30"
+    annual_first_year: 1977
   DGS30:
     aliases: [30-year Treasury yield, U.S. 30-year Treasury yield, US 30-year Treasury yield]
   UNRATE:
@@ -12,7 +15,7 @@ series:
     seasonal_adjustment: Seasonally Adjusted
     provider: FRED / U.S. Bureau of Labor Statistics
     geography: United States
-    aliases: [U.S. unemployment rate, US unemployment rate, United States unemployment rate, U.S. seasonally adjusted unemployment rate]
+    aliases: [U.S. unemployment rate, US unemployment rate, United States unemployment rate, U.S. seasonally adjusted unemployment rate, unemployment rate, unemployment]
     minimum: "0"
     maximum: "100"
     difference_unit: percentage points

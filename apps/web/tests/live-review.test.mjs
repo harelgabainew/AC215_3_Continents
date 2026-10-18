@@ -234,3 +234,36 @@ test('source links allow only web URLs and submitted markup is escaped', () => {
   assert.doesNotMatch(html, /<script>|href="javascript:/);
   assert.match(html, /&lt;script&gt;/);
 });
+
+test('extended thresholds disclose their interpretation and reject malformed checks', () => {
+  const response = receipt();
+  const claim = response.claim_results[0].claim;
+  claim.verification_check = {
+    kind: 'value',
+    left: {
+      series: ['UNRATE'],
+      transform: 'level',
+      magnitude: false,
+      daily: null,
+    },
+    right: null,
+    periods: ['2024-06'],
+    operator: 'above',
+    quantity: '4',
+    measure: 'percent',
+    scale: '1',
+    direction: 1,
+  };
+  assert.match(render(response), /Observation against threshold/);
+  assert.match(render(response), /Reviewed series/);
+  claim.verification_check.quantity = { invalid: true };
+  assert.equal(isLiveAnalysis(response), false);
+});
+
+test('two-series evidence identifies both series beside their dates', () => {
+  const response = receipt();
+  response.claim_results[0].observations[1].series_id = 'DGS2';
+  const html = render(response);
+  assert.match(html, /UNRATE.*2024-05-01/);
+  assert.match(html, /DGS2.*2024-06-01/);
+});

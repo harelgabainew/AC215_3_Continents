@@ -61,6 +61,8 @@ the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 | Location | What actually runs |
 |---|---|
 | `unit/test_grounding.py` | Supported wording; reject negation, unsupported quantities, subgroups and causal claims |
+| `unit/test_compositional_grounding.py` | Extended calculations, reviewed fiscal calendar, unit conversion and evidence/provenance guards |
+| `../golden_dataset/test_application.py` | Original 174 sentences through the production API/parser/retriever adapter/FRED client/verifier with recorded real observations and mocked HTTP transports; the 11 unresolved coverage cases explicitly assert abstention |
 | `unit/test_calculations.py` | Percent rounding, baseline guards, same-month year-over-year, complete annual means and bounded acquisition |
 | `unit/test_catalog_examples.py` | All 3,000 templates across 1,000 series, synthetic arithmetic and unit-aware amounts |
 | `unit/test_grounding_evaluation.py` | Development evaluation and retrieval-failure accounting |

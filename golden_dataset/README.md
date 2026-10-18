@@ -5,6 +5,9 @@
 | `golden_claims.jsonl` | The dataset: `id`, `claim`, `label` (`SUPPORTED`, `REFUTED`, `NO_CONCLUSION`, `OUT_OF_SCOPE`). |
 | `checks.jsonl` | How each claim (same `id`) is checked: series, periods, and comparison. |
 | [`verify_claims.py`](verify_claims.py) | Checks every claim and writes its label; its docstring states all rules. |
+| [`test_application.py`](test_application.py) | Unchanged sentences through the production API and verification pipeline, with recorded real observations and mocked external HTTP transports. |
+| [`integration-report-2026-10-18.md`](integration-report-2026-10-18.md) | Staged integration, test results, live evaluation and remaining coverage gaps. |
+| `evidence/grounding-observations-2026-10-18.json` | Label-free real FRED observations for offline application regression; never a runtime fallback. |
 
 Every label is computed from the series in our Chroma database (the pinned catalog
 `configs/fred_catalog.json`, which ingestion indexes) and observations fetched from FRED (D14);
@@ -17,6 +20,20 @@ uv run --no-project python -m golden_dataset.verify_claims
 
 It needs only the Python standard library. Tests:
 `uv run --no-project --with pytest python -m pytest tests/unit/test_golden_dataset.py`.
+
+Application regression (uses the API's existing locked environment):
+
+```powershell
+uv run --project services/api --locked python -m pytest golden_dataset/test_application.py -q
+```
+
+This checks all 174 original sentences. The 163 supported/refuted/missing-evidence
+cases must match their frozen labels. The 11 outside-catalog examples explicitly
+assert the current clarification behavior; those test passes do **not** count as
+correct `OUT_OF_SCOPE` predictions in the accuracy report. Additional tests reject
+causal, vintage, negated and unreviewed geographic claims. The API test Docker
+target runs this file in CI. Neither the production image nor inference imports
+the dataset, answer checks or recorded fixture.
 
 ## Evaluate the live application without changing labels
 

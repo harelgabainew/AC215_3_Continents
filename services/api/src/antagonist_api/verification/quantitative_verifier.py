@@ -20,6 +20,9 @@ def claim_problem(claim: ClaimSpec) -> Reason | None:
             code="UNRESOLVED_INTERPRETATION",
             message=claim.temporal_issue or "Use a catalog series ID or a reviewed economic measure with explicit or unambiguous relative dates. Annual averages and monthly year-over-year forms are also supported.",
         )
+    if claim.verification_check is not None:
+        from .compositional_verifier import check_problem
+        return check_problem(claim)
     if claim.series_id not in CATALOG["series"]:
         return Reason(
             code="OUTSIDE_CATALOG",
@@ -108,6 +111,9 @@ class QuantitativeVerifier:
         problem = claim_problem(claim)
         if problem:
             return abstain(claim, problem, evidence)
+        if claim.verification_check is not None:
+            from .compositional_verifier import verify_check
+            return verify_check(claim, evidence)
         meta = CATALOG["series"][claim.series_id]
         groups = observation_groups(claim)
         required = [period for group in groups for period in group]

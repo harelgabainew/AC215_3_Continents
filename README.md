@@ -16,12 +16,15 @@ Exact-ID/reviewed-alias grounding and the deterministic verifier remain authorit
 The older selector and verdict classifier are retired. See the
 [October 18 release and validation](docs/milestones/ms2/reranker-active.md).
 
-Raw-language coverage remains limited: Martin's evaluation of all 174 original
+Before the staged grounding update, Martin's evaluation of all 174 original
 team-authored golden sentences produced one correct numerical verdict and 173
 interpretation abstentions (1/174 exact label matches). The first 20 labels were
 jointly confirmed, while the application decided only one of those sentences.
 See the [evaluation report](docs/research/evaluation-report.md) for the difference
 between label review, retrieval ranking and end-to-end interpretation coverage.
+The new staged integration adds reviewed metric phrases, thresholds, changes and
+cross-series checks while preserving the original parser and evidence guards.
+Current regression and live results are in the [golden integration report](golden_dataset/integration-report-2026-10-18.md).
 
 See the [October 17 frontend release](docs/milestones/ms2/frontend-integration-2026-10-17.md)
 for the canonical review workspace, cleanup and validation. The
@@ -112,17 +115,18 @@ Relative dates and expanded wording are supported with explicit time context: [g
 ```text
 Pinned FRED metadata -> clean notes -> embeddings -> Chroma
 Claim -> metadata retrieval -> MiniLM candidate reranking -> exact ID/alias grounding
-      -> two bounded FRED requests -> exact deterministic calculation -> frontend
+      -> required exact FRED observations -> exact deterministic calculation -> frontend
 ```
 
 - `configs/fred_catalog.json`: the 1,000-series metadata export, ranked by popularity.
-- `configs/catalog.yaml`: reviewed aliases (including DGS30), with detailed definitions and amount units for the three monthly pilot series.
+- `configs/catalog.yaml`: reviewed aliases, monthly pilot units and the reviewed fiscal-year observation calendar.
+- `configs/metric_phrases.json`: reviewed compositional metric vocabulary and interpretation alternatives.
 - `ml/data/examples/fred_popular_1000.jsonl`: 3,000 generated claims with grounding labels.
 - `the-antagonist_chroma`: metadata, documents and embeddings. No observation histories.
 - `the-antagonist_hf-cache`: embedding model files.
 
-Live numerical observations use two single-date requests, or two bounded
-12-month windows for annual means. Nothing downloads or stores all 1,000 histories.
+Live numerical observations use the exact points required by the interpreted
+metrics, or two bounded 12-month windows for legacy annual means. Nothing downloads or stores all 1,000 histories.
 The retired selector/verdict datasets and training code are preserved in Git
 at `60acff1`; see [retirement and recovery](docs/research/retired-models.md).
 The 3,000 catalog templates have **no assumed truth labels**; their verdict is
@@ -180,9 +184,9 @@ See [export and startup](services/rag_api/README.md#candidate-reranker),
 [release validation](docs/milestones/ms2/reranker-active.md) and
 [D22](docs/decisions/D22-active-reranking-and-model-retirement.md).
 
-The API still grounds only exact IDs/reviewed aliases and computes the verdict
-deterministically. Contract v0.7.0 removes `verdict_model` and adds separate
-reranking provenance. `model_version` identifies a reranker actually applied to
+The API grounds exact IDs and reviewed metric phrases, and computes verdicts
+deterministically. Contract v0.8.0 records extended interpretations separately in
+`verification_check`; the v0.7.0 retirement of `verdict_model` remains in effect. `model_version` identifies a reranker actually applied to
 the request's candidates, or is null; the parser has its own version.
 The [A/B/C/D experiments](experiments/harel/semantic-grounding-2026-10/README.md)
 preserve methods, evidence and failures. B/C/D are not runtime models.

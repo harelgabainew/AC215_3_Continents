@@ -13,7 +13,7 @@ from pydantic import (
     model_validator,
 )
 
-SCHEMA_VERSION = "0.7.0"
+SCHEMA_VERSION = "0.8.0"
 DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
 
 
@@ -106,6 +106,25 @@ class SeriesCandidate(Contract):
     snapshot_id: str | None = None
 
 
+class VerificationMetric(Contract):
+    series: list[str] = Field(min_length=1, max_length=4)
+    transform: Literal["level", "yoy"] = "level"
+    magnitude: bool = False  # Signed deficit view: negate the published balance.
+    daily: str | None = None
+
+
+class VerificationCheck(Contract):
+    kind: Literal["compare", "cross", "value", "change"]
+    left: VerificationMetric
+    right: VerificationMetric | None = None
+    periods: list[str] = Field(min_length=1, max_length=2)
+    operator: Literal["higher", "lower", "same", "above", "below", "equal", "about", "more", "less"]
+    quantity: DecimalText | None = None
+    measure: Literal["absolute", "percent", "pp", "percent_or_pp"] = "absolute"
+    scale: DecimalText = "1"
+    direction: Literal[-1, 1] = 1
+
+
 class ClaimSpec(Contract):
     claim_id: str = "claim-1"
     claim_text: str
@@ -127,6 +146,7 @@ class ClaimSpec(Contract):
     parser_version: str
     resolved_periods: list[ResolvedPeriod] = Field(default_factory=list)
     temporal_issue: str | None = None
+    verification_check: VerificationCheck | None = None
 
 
 class Observation(Contract):

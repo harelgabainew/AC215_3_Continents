@@ -67,8 +67,8 @@ class AnalysisPipeline:
                 else []
             )
             + [
-                "Exact point and monthly year-over-year comparisons; relative percent changes require a positive baseline. Annual means require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
-                "Series selection, dates and operations use explicit rules. Candidate ranking is not a factual verdict or permission to select an unreviewed metric.",
+                "Reviewed comparisons, thresholds and changes use exact dated observations. Relative percent changes require a positive baseline; alternative interpretations must agree. Annual means still require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+                "Only reviewed metric phrases and comparison wording are interpreted automatically. Candidate ranking is not a factual verdict or permission to select an unreviewed metric.",
                 "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported.",
             ],
         )

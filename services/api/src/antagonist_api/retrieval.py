@@ -15,6 +15,24 @@ class SeriesRetriever:
         ).rstrip("/")
 
     def retrieve(self, text: str, top_k: int = 5) -> list[SeriesCandidate]:
+        candidates = self._search(text, top_k)
+        # Ranking remains semantic. Reviewed metric mentions additionally request real
+        # indexed records by ID, so a missing top-five candidate is not invented.
+        from antagonist_ml.inference.composition import CompositionalGrounder, Unresolved
+        try:
+            check = CompositionalGrounder(CATALOG["series"]).ground(text)
+            ids = list(dict.fromkeys(sid for metric in (check.left, check.right) if metric for sid in metric.series))
+        except (Unresolved, ValueError, KeyError, IndexError):
+            ids = []
+        found = {c.series_id for c in candidates}
+        for sid in ids:
+            if sid not in found:
+                exact = self._search(sid, 1)
+                candidates.extend(c for c in exact if c.series_id == sid)
+                found.update(c.series_id for c in exact if c.series_id == sid)
+        return candidates
+
+    def _search(self, text: str, top_k: int) -> list[SeriesCandidate]:
         try:
             response = httpx.post(
                 f"{self.base_url}/search",

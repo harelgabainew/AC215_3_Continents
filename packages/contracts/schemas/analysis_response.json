@@ -316,6 +316,17 @@
           ],
           "default": null,
           "title": "Temporal Issue"
+        },
+        "verification_check": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationCheck"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -764,12 +775,157 @@
       ],
       "title": "TimeContext",
       "type": "object"
+    },
+    "VerificationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "compare",
+            "cross",
+            "value",
+            "change"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/VerificationMetric"
+        },
+        "right": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VerificationMetric"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "periods": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 1,
+          "title": "Periods",
+          "type": "array"
+        },
+        "operator": {
+          "enum": [
+            "higher",
+            "lower",
+            "same",
+            "above",
+            "below",
+            "equal",
+            "about",
+            "more",
+            "less"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "measure": {
+          "default": "absolute",
+          "enum": [
+            "absolute",
+            "percent",
+            "pp",
+            "percent_or_pp"
+          ],
+          "title": "Measure",
+          "type": "string"
+        },
+        "scale": {
+          "default": "1",
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "title": "Scale",
+          "type": "string"
+        },
+        "direction": {
+          "default": 1,
+          "enum": [
+            -1,
+            1
+          ],
+          "title": "Direction",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "left",
+        "periods",
+        "operator"
+      ],
+      "title": "VerificationCheck",
+      "type": "object"
+    },
+    "VerificationMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Series",
+          "type": "array"
+        },
+        "transform": {
+          "default": "level",
+          "enum": [
+            "level",
+            "yoy"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "magnitude": {
+          "default": false,
+          "title": "Magnitude",
+          "type": "boolean"
+        },
+        "daily": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Daily"
+        }
+      },
+      "required": [
+        "series"
+      ],
+      "title": "VerificationMetric",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "default": "0.7.0",
+      "default": "0.8.0",
       "title": "Schema Version",
       "type": "string"
     },

@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 import httpx
 from antagonist_contracts import ClaimSpec, Observation
 from antagonist_ml.periods import observation_groups
+from antagonist_ml.inference.check_periods import required_observations
 from .catalog import CATALOG, valid_value
 from .errors import DependencyUnavailable
 
@@ -19,17 +20,21 @@ class ObservationClient:
             raise DependencyUnavailable(
                 "FRED_API_KEY is missing from the server environment."
             )
-        meta = CATALOG["series"][claim.series_id]
+        requests = (
+            [(sid, [day]) for sid, day in required_observations(claim.verification_check, CATALOG["series"])]
+            if claim.verification_check else [(claim.series_id, group) for group in observation_groups(claim)]
+        )
         acquired = datetime.now(timezone.utc)
         realtime = {}
         result = []
         try:
-            for periods in observation_groups(claim):
+            for series_id, periods in requests:
+                meta = CATALOG["series"][series_id]
                 response = httpx.get(
                     "https://api.stlouisfed.org/fred/series/observations",
                     params={
                         "api_key": self.api_key,
-                        "series_id": claim.series_id,
+                        "series_id": series_id,
                         "file_type": "json",
                         "observation_start": periods[0],
                         "observation_end": periods[-1],
@@ -78,8 +83,8 @@ class ObservationClient:
                         raise ValueError("Unexpected realtime interval")
                     result.append(
                         Observation(
-                            observation_id=f"{claim.series_id}:{period}",
-                            series_id=claim.series_id,
+                            observation_id=f"{series_id}:{period}",
+                            series_id=series_id,
                             date=period,
                             value=value,
                             units=meta["units"],

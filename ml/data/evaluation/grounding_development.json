@@ -240,10 +240,17 @@
     "expected": null
   },
   {
-    "id": "unsupported-2",
+    "id": "UNRATE-7",
     "origin": "developer_authored",
     "text": "The unemployment rate increased from May 2024 to June 2024.",
-    "expected": null
+    "expected": {
+      "series_id": "UNRATE",
+      "period_a": "2024-05-01",
+      "period_b": "2024-06-01",
+      "operator": "higher",
+      "claimed_quantity": null,
+      "claimed_quantity_unit": null
+    }
   },
   {
     "id": "unsupported-3",

@@ -1,0 +1,2158 @@
+{
+  "source": "Real FRED observations captured by Harel experiment; offline replay, not a fresh network evaluation",
+  "source_report_sha256": "b9d00dd71513a9f9662fe9d20138d8853b706a4d81a0cb76caab3e92fb3f736e",
+  "observations": [
+    {
+      "series_id": "UNRATE",
+      "date": "2007-10-01",
+      "value": "4.7",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2009-10-01",
+      "value": "10.0",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2019-02-01",
+      "value": "3.8",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2020-02-01",
+      "value": "3.5",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2022-01-01",
+      "value": "4.0",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2023-01-01",
+      "value": "3.5",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2020-03-01",
+      "value": "4.4",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2020-04-01",
+      "value": "14.8",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "CIVPART",
+      "date": "2023-02-01",
+      "value": "62.5",
+      "acquired_at": "2026-10-18T16:33:26.199796+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CIVPART"
+    },
+    {
+      "series_id": "CIVPART",
+      "date": "2020-02-01",
+      "value": "63.3",
+      "acquired_at": "2026-10-18T16:33:26.199796+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CIVPART"
+    },
+    {
+      "series_id": "EMRATIO",
+      "date": "2020-02-01",
+      "value": "61.1",
+      "acquired_at": "2026-10-18T16:33:27.747237+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/EMRATIO"
+    },
+    {
+      "series_id": "EMRATIO",
+      "date": "2020-04-01",
+      "value": "51.2",
+      "acquired_at": "2026-10-18T16:33:27.747237+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/EMRATIO"
+    },
+    {
+      "series_id": "U6RATE",
+      "date": "2019-12-01",
+      "value": "6.8",
+      "acquired_at": "2026-10-18T16:33:29.110534+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/U6RATE"
+    },
+    {
+      "series_id": "U6RATE",
+      "date": "2022-12-01",
+      "value": "6.6",
+      "acquired_at": "2026-10-18T16:33:29.110534+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/U6RATE"
+    },
+    {
+      "series_id": "JTSJOL",
+      "date": "2022-12-01",
+      "value": "10902",
+      "acquired_at": "2026-10-18T16:33:30.762846+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/JTSJOL"
+    },
+    {
+      "series_id": "JTSJOL",
+      "date": "2024-12-01",
+      "value": "7295",
+      "acquired_at": "2026-10-18T16:33:30.762846+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/JTSJOL"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2020-01-01",
+      "value": "152031",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2021-01-01",
+      "value": "142863",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "CCSA",
+      "date": "2020-03-14",
+      "value": "1844000",
+      "acquired_at": "2026-10-18T16:33:33.967364+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CCSA"
+    },
+    {
+      "series_id": "CCSA",
+      "date": "2020-05-09",
+      "value": "23130000",
+      "acquired_at": "2026-10-18T16:33:33.967364+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CCSA"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2022-12-01",
+      "value": "4.250",
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2023-12-01",
+      "value": "2.507",
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "CUSR0000SAH1",
+      "date": "2023-06-01",
+      "value": "380.155",
+      "acquired_at": "2026-10-18T16:33:36.634469+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CUSR0000SAH1"
+    },
+    {
+      "series_id": "CUSR0000SAH1",
+      "date": "2024-06-01",
+      "value": "399.699",
+      "acquired_at": "2026-10-18T16:33:36.634469+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CUSR0000SAH1"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2007-08-01",
+      "value": "5.02",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2023-08-01",
+      "value": "5.33",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2020-01-01",
+      "value": "1.55",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2020-04-01",
+      "value": "0.05",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2022-01-01",
+      "value": "0.08",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2022-12-01",
+      "value": "4.10",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "DGS2",
+      "date": "2022-03-08",
+      "value": "1.63",
+      "acquired_at": "2026-10-18T16:33:40.303684+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS2"
+    },
+    {
+      "series_id": "DGS2",
+      "date": "2023-03-08",
+      "value": "5.05",
+      "acquired_at": "2026-10-18T16:33:40.303684+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS2"
+    },
+    {
+      "series_id": "DGS30",
+      "date": "2022-10-19",
+      "value": "4.15",
+      "acquired_at": "2026-10-18T16:33:42.057897+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS30"
+    },
+    {
+      "series_id": "DGS30",
+      "date": "2023-10-19",
+      "value": "5.11",
+      "acquired_at": "2026-10-18T16:33:42.057897+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS30"
+    },
+    {
+      "series_id": "MORTGAGE30US",
+      "date": "2021-01-07",
+      "value": "2.65",
+      "acquired_at": "2026-10-18T16:33:43.607832+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US"
+    },
+    {
+      "series_id": "MORTGAGE30US",
+      "date": "2023-10-26",
+      "value": "7.79",
+      "acquired_at": "2026-10-18T16:33:43.607832+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US"
+    },
+    {
+      "series_id": "MORTGAGE15US",
+      "date": "2023-10-26",
+      "value": "7.03",
+      "acquired_at": "2026-10-18T16:33:45.348067+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/MORTGAGE15US"
+    },
+    {
+      "series_id": "MORTGAGE15US",
+      "date": "2024-01-04",
+      "value": "5.89",
+      "acquired_at": "2026-10-18T16:33:45.348067+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/MORTGAGE15US"
+    },
+    {
+      "series_id": "BAMLH0A0HYM2",
+      "date": "2024-12-31",
+      "value": "2.92",
+      "acquired_at": "2026-10-18T16:33:46.781620+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "series_id": "BAMLH0A0HYM2",
+      "date": "2025-04-08",
+      "value": "4.57",
+      "acquired_at": "2026-10-18T16:33:46.781620+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "series_id": "SOFR",
+      "date": "2022-07-01",
+      "value": "1.52",
+      "acquired_at": "2026-10-18T16:33:48.468057+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SOFR"
+    },
+    {
+      "series_id": "SOFR",
+      "date": "2023-07-03",
+      "value": "5.06",
+      "acquired_at": "2026-10-18T16:33:48.468057+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SOFR"
+    },
+    {
+      "series_id": "GDPC1",
+      "date": "2020-04-01",
+      "value": "19077.992",
+      "acquired_at": "2026-10-18T16:33:49.769675+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GDPC1"
+    },
+    {
+      "series_id": "GDPC1",
+      "date": "2020-07-01",
+      "value": "20558.879",
+      "acquired_at": "2026-10-18T16:33:49.769675+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GDPC1"
+    },
+    {
+      "series_id": "GDPC1",
+      "date": "2007-10-01",
+      "value": "16915.191",
+      "acquired_at": "2026-10-18T16:33:49.769675+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GDPC1"
+    },
+    {
+      "series_id": "GDPC1",
+      "date": "2009-10-01",
+      "value": "16502.754",
+      "acquired_at": "2026-10-18T16:33:49.769675+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GDPC1"
+    },
+    {
+      "series_id": "INDPRO",
+      "date": "2019-12-01",
+      "value": "101.7003",
+      "acquired_at": "2026-10-18T16:33:51.544259+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/INDPRO"
+    },
+    {
+      "series_id": "INDPRO",
+      "date": "2020-04-01",
+      "value": "84.5619",
+      "acquired_at": "2026-10-18T16:33:51.544259+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/INDPRO"
+    },
+    {
+      "series_id": "HOUST",
+      "date": "2022-04-01",
+      "value": "1807.0",
+      "acquired_at": "2026-10-18T16:33:52.903326+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/HOUST"
+    },
+    {
+      "series_id": "HOUST",
+      "date": "2023-12-01",
+      "value": "1504.0",
+      "acquired_at": "2026-10-18T16:33:52.903326+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/HOUST"
+    },
+    {
+      "series_id": "PERMIT",
+      "date": "2022-01-01",
+      "value": "1923.0",
+      "acquired_at": "2026-10-18T16:33:54.235985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PERMIT"
+    },
+    {
+      "series_id": "PERMIT",
+      "date": "2023-01-01",
+      "value": "1418.0",
+      "acquired_at": "2026-10-18T16:33:54.235985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PERMIT"
+    },
+    {
+      "series_id": "UMCSENT",
+      "date": "2019-06-01",
+      "value": "98.2",
+      "acquired_at": "2026-10-18T16:33:55.727194+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UMCSENT"
+    },
+    {
+      "series_id": "UMCSENT",
+      "date": "2022-06-01",
+      "value": "50",
+      "acquired_at": "2026-10-18T16:33:55.727194+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UMCSENT"
+    },
+    {
+      "series_id": "DSPIC96",
+      "date": "2021-03-01",
+      "value": "20510.3",
+      "acquired_at": "2026-10-18T16:33:57.120105+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DSPIC96"
+    },
+    {
+      "series_id": "DSPIC96",
+      "date": "2022-06-01",
+      "value": "16081.5",
+      "acquired_at": "2026-10-18T16:33:57.120105+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DSPIC96"
+    },
+    {
+      "series_id": "M2SL",
+      "date": "2020-02-01",
+      "value": "15492.8",
+      "acquired_at": "2026-10-18T16:33:58.559513+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/M2SL"
+    },
+    {
+      "series_id": "M2SL",
+      "date": "2022-04-01",
+      "value": "21768.4",
+      "acquired_at": "2026-10-18T16:33:58.559513+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/M2SL"
+    },
+    {
+      "series_id": "WALCL",
+      "date": "2022-04-13",
+      "value": "8965487.0",
+      "acquired_at": "2026-10-18T16:34:00.048151+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/WALCL"
+    },
+    {
+      "series_id": "WALCL",
+      "date": "2024-01-03",
+      "value": "7681024.0",
+      "acquired_at": "2026-10-18T16:34:00.048151+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/WALCL"
+    },
+    {
+      "series_id": "GFDEBTN",
+      "date": "2019-10-01",
+      "value": "23201380.0",
+      "acquired_at": "2026-10-18T16:34:01.405990+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GFDEBTN"
+    },
+    {
+      "series_id": "GFDEBTN",
+      "date": "2023-10-01",
+      "value": "34001494.0",
+      "acquired_at": "2026-10-18T16:34:01.405990+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GFDEBTN"
+    },
+    {
+      "series_id": "FYFSD",
+      "date": "2019-09-30",
+      "value": "-983588.0",
+      "acquired_at": "2026-10-18T16:34:02.708854+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FYFSD"
+    },
+    {
+      "series_id": "FYFSD",
+      "date": "2020-09-30",
+      "value": "-3095653.0",
+      "acquired_at": "2026-10-18T16:34:02.708854+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FYFSD"
+    },
+    {
+      "series_id": "FYFSD",
+      "date": "2021-09-30",
+      "value": "-2773594.0",
+      "acquired_at": "2026-10-18T16:34:02.708854+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FYFSD"
+    },
+    {
+      "series_id": "FYFSD",
+      "date": "2022-09-30",
+      "value": "-1374171.0",
+      "acquired_at": "2026-10-18T16:34:02.708854+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FYFSD"
+    },
+    {
+      "series_id": "BOPGSTB",
+      "date": "2019-03-01",
+      "value": "-46137.0",
+      "acquired_at": "2026-10-18T16:34:04.297280+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BOPGSTB"
+    },
+    {
+      "series_id": "BOPGSTB",
+      "date": "2022-03-01",
+      "value": "-95536.0",
+      "acquired_at": "2026-10-18T16:34:04.297280+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BOPGSTB"
+    },
+    {
+      "series_id": "DJIA",
+      "date": "2020-02-12",
+      "value": "29551.42",
+      "acquired_at": "2026-10-18T16:34:06.020170+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DJIA"
+    },
+    {
+      "series_id": "DJIA",
+      "date": "2020-03-23",
+      "value": "18591.93",
+      "acquired_at": "2026-10-18T16:34:06.020170+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DJIA"
+    },
+    {
+      "series_id": "VIXCLS",
+      "date": "2020-01-02",
+      "value": "12.47",
+      "acquired_at": "2026-10-18T16:34:07.944072+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS"
+    },
+    {
+      "series_id": "VIXCLS",
+      "date": "2020-03-16",
+      "value": "82.69",
+      "acquired_at": "2026-10-18T16:34:07.944072+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/VIXCLS"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2021-06-08",
+      "value": "70.11",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2022-06-08",
+      "value": "121.94",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "DCOILBRENTEU",
+      "date": "2022-12-01",
+      "value": "86.28",
+      "acquired_at": "2026-10-18T16:34:12.122027+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    },
+    {
+      "series_id": "DCOILBRENTEU",
+      "date": "2023-12-01",
+      "value": "78.72",
+      "acquired_at": "2026-10-18T16:34:12.122027+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    },
+    {
+      "series_id": "CBBTCUSD",
+      "date": "2021-12-31",
+      "value": "46244.63",
+      "acquired_at": "2026-10-18T16:34:13.877434+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+    },
+    {
+      "series_id": "CBBTCUSD",
+      "date": "2022-12-31",
+      "value": "16531.0",
+      "acquired_at": "2026-10-18T16:34:13.877434+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+    },
+    {
+      "series_id": "DEXJPUS",
+      "date": "2022-01-03",
+      "value": "115.27",
+      "acquired_at": "2026-10-18T16:34:15.835367+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DEXJPUS"
+    },
+    {
+      "series_id": "DEXJPUS",
+      "date": "2022-10-20",
+      "value": "149.82",
+      "acquired_at": "2026-10-18T16:34:15.835367+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DEXJPUS"
+    },
+    {
+      "series_id": "DEXUSEU",
+      "date": "2022-01-03",
+      "value": "1.129",
+      "acquired_at": "2026-10-18T16:34:17.533955+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DEXUSEU"
+    },
+    {
+      "series_id": "DEXUSEU",
+      "date": "2022-09-27",
+      "value": "0.9616",
+      "acquired_at": "2026-10-18T16:34:17.533955+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DEXUSEU"
+    },
+    {
+      "series_id": "JPNRGDPEXP",
+      "date": "2019-10-01",
+      "value": "567319.0",
+      "acquired_at": "2026-10-18T16:34:18.734114+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/JPNRGDPEXP"
+    },
+    {
+      "series_id": "JPNRGDPEXP",
+      "date": "2020-04-01",
+      "value": "528202.4",
+      "acquired_at": "2026-10-18T16:34:18.734114+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/JPNRGDPEXP"
+    },
+    {
+      "series_id": "ECBDFR",
+      "date": "2021-12-31",
+      "value": "-0.5",
+      "acquired_at": "2026-10-18T16:34:20.627948+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/ECBDFR"
+    },
+    {
+      "series_id": "ECBDFR",
+      "date": "2023-12-31",
+      "value": "4.0",
+      "acquired_at": "2026-10-18T16:34:20.627948+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/ECBDFR"
+    },
+    {
+      "series_id": "IRLTLT01DEM156N",
+      "date": "2021-10-01",
+      "value": "-0.204285714285714",
+      "acquired_at": "2026-10-18T16:34:22.090054+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/IRLTLT01DEM156N"
+    },
+    {
+      "series_id": "IRLTLT01DEM156N",
+      "date": "2023-10-01",
+      "value": "2.82318181818182",
+      "acquired_at": "2026-10-18T16:34:22.090054+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/IRLTLT01DEM156N"
+    },
+    {
+      "series_id": "RHORUSQ156N",
+      "date": "2016-04-01",
+      "value": "62.9",
+      "acquired_at": "2026-10-18T16:34:23.362711+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/RHORUSQ156N"
+    },
+    {
+      "series_id": "RHORUSQ156N",
+      "date": "2020-04-01",
+      "value": "67.9",
+      "acquired_at": "2026-10-18T16:34:23.362711+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/RHORUSQ156N"
+    },
+    {
+      "series_id": "RRVRUSQ156N",
+      "date": "2019-10-01",
+      "value": "6.4",
+      "acquired_at": "2026-10-18T16:34:24.687020+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/RRVRUSQ156N"
+    },
+    {
+      "series_id": "RRVRUSQ156N",
+      "date": "2021-10-01",
+      "value": "5.6",
+      "acquired_at": "2026-10-18T16:34:24.687020+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/RRVRUSQ156N"
+    },
+    {
+      "series_id": "DRCCLACBS",
+      "date": "2021-10-01",
+      "value": "1.57",
+      "acquired_at": "2026-10-18T16:34:25.915669+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DRCCLACBS"
+    },
+    {
+      "series_id": "DRCCLACBS",
+      "date": "2023-10-01",
+      "value": "3.1",
+      "acquired_at": "2026-10-18T16:34:25.915669+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DRCCLACBS"
+    },
+    {
+      "series_id": "TXUR",
+      "date": "2023-06-01",
+      "value": "4.0",
+      "acquired_at": "2026-10-18T16:36:27.975034+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/TXUR"
+    },
+    {
+      "series_id": "CAUR",
+      "date": "2023-06-01",
+      "value": "4.6",
+      "acquired_at": "2026-10-18T16:36:29.412773+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CAUR"
+    },
+    {
+      "series_id": "FLUR",
+      "date": "2023-12-01",
+      "value": "3.1",
+      "acquired_at": "2026-10-18T16:36:30.963014+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FLUR"
+    },
+    {
+      "series_id": "NYUR",
+      "date": "2023-12-01",
+      "value": "4.2",
+      "acquired_at": "2026-10-18T16:36:32.265680+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/NYUR"
+    },
+    {
+      "series_id": "LNS14000009",
+      "date": "2024-03-01",
+      "value": "4.5",
+      "acquired_at": "2026-10-18T16:34:27.624959+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/LNS14000009"
+    },
+    {
+      "series_id": "LNS14000003",
+      "date": "2024-03-01",
+      "value": "3.4",
+      "acquired_at": "2026-10-18T16:34:29.110431+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/LNS14000003"
+    },
+    {
+      "series_id": "LNS14024887",
+      "date": "2023-07-01",
+      "value": "8.1",
+      "acquired_at": "2026-10-18T16:34:30.746090+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/LNS14024887"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2023-07-01",
+      "value": "3.5",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "LNS14000006",
+      "date": "2023-05-01",
+      "value": "5.7",
+      "acquired_at": "2026-10-18T16:34:32.055936+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/LNS14000006"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2023-05-01",
+      "value": "3.6",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "DGS2",
+      "date": "2023-07-03",
+      "value": "4.94",
+      "acquired_at": "2026-10-18T16:33:40.303684+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS2"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2023-07-03",
+      "value": "3.86",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2023-03-01",
+      "value": "4.01",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "DGS3MO",
+      "date": "2023-03-01",
+      "value": "4.90",
+      "acquired_at": "2026-10-18T16:34:35.765378+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS3MO"
+    },
+    {
+      "series_id": "MORTGAGE30US",
+      "date": "2024-01-04",
+      "value": "6.62",
+      "acquired_at": "2026-10-18T16:33:43.607832+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US"
+    },
+    {
+      "series_id": "DCOILBRENTEU",
+      "date": "2023-06-01",
+      "value": "74.18",
+      "acquired_at": "2026-10-18T16:34:12.122027+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2023-06-01",
+      "value": "70.09",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2022-06-01",
+      "value": "294.050",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2023-06-01",
+      "value": "308.322",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2022-06-01",
+      "value": "294.957",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2023-06-01",
+      "value": "304.014",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2022-06-01",
+      "value": "294.680",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2023-06-01",
+      "value": "308.910",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2022-06-01",
+      "value": "296.311",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2023-06-01",
+      "value": "305.109",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "PCEPI",
+      "date": "2021-06-01",
+      "value": "108.668",
+      "acquired_at": "2026-10-18T16:34:41.573227+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PCEPI"
+    },
+    {
+      "series_id": "PCEPI",
+      "date": "2022-06-01",
+      "value": "116.512",
+      "acquired_at": "2026-10-18T16:34:41.573227+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PCEPI"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2021-06-01",
+      "value": "270.654",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2021-06-01",
+      "value": "271.696",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "JTSJOL",
+      "date": "2022-03-01",
+      "value": "12301",
+      "acquired_at": "2026-10-18T16:33:30.762846+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/JTSJOL"
+    },
+    {
+      "series_id": "UNEMPLOY",
+      "date": "2022-03-01",
+      "value": "6033",
+      "acquired_at": "2026-10-18T16:34:42.934174+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNEMPLOY"
+    },
+    {
+      "series_id": "JTSJOL",
+      "date": "2020-04-01",
+      "value": "4606",
+      "acquired_at": "2026-10-18T16:33:30.762846+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/JTSJOL"
+    },
+    {
+      "series_id": "UNEMPLOY",
+      "date": "2020-04-01",
+      "value": "23084",
+      "acquired_at": "2026-10-18T16:34:42.934174+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNEMPLOY"
+    },
+    {
+      "series_id": "DFF",
+      "date": "2023-08-01",
+      "value": "5.33",
+      "acquired_at": "2026-10-18T16:34:44.969355+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DFF"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2023-08-01",
+      "value": "4.05",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "GDPPOT",
+      "date": "2020-04-01",
+      "value": "20925.85598035592",
+      "acquired_at": "2026-10-18T16:34:46.288041+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GDPPOT"
+    },
+    {
+      "series_id": "GDP",
+      "date": "2023-10-01",
+      "value": "28464.306",
+      "acquired_at": "2026-10-18T16:34:47.658323+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GDP"
+    },
+    {
+      "series_id": "CES0500000003",
+      "date": "2022-06-01",
+      "value": "32.19",
+      "acquired_at": "2026-10-18T16:34:48.997641+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CES0500000003"
+    },
+    {
+      "series_id": "CES0500000003",
+      "date": "2023-06-01",
+      "value": "33.69",
+      "acquired_at": "2026-10-18T16:34:48.997641+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CES0500000003"
+    },
+    {
+      "series_id": "CES0500000003",
+      "date": "2021-06-01",
+      "value": "30.54",
+      "acquired_at": "2026-10-18T16:34:48.997641+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CES0500000003"
+    },
+    {
+      "series_id": "CP0000EZ19M086NEST",
+      "date": "2021-10-01",
+      "value": "85.02",
+      "acquired_at": "2026-10-18T16:34:50.650342+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST"
+    },
+    {
+      "series_id": "CP0000EZ19M086NEST",
+      "date": "2022-10-01",
+      "value": "94.05",
+      "acquired_at": "2026-10-18T16:34:50.650342+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CP0000EZ19M086NEST"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2021-10-01",
+      "value": "276.550",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2022-10-01",
+      "value": "298.007",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2021-10-01",
+      "value": "276.589",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2022-10-01",
+      "value": "298.012",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2020-06-01",
+      "value": "257.042",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2020-06-01",
+      "value": "257.797",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2018-12-01",
+      "value": "252.767",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2019-12-01",
+      "value": "258.630",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2020-12-01",
+      "value": "262.045",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2018-12-01",
+      "value": "251.233",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2019-12-01",
+      "value": "256.974",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2020-12-01",
+      "value": "260.474",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2021-12-01",
+      "value": "285.180",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2022-12-01",
+      "value": "301.394",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2023-12-01",
+      "value": "313.195",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2021-12-01",
+      "value": "283.908",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2022-12-01",
+      "value": "300.113",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2023-12-01",
+      "value": "311.907",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CSUSHPISA",
+      "date": "2020-06-01",
+      "value": "217.465",
+      "acquired_at": "2026-10-18T16:36:37.349649+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPISA"
+    },
+    {
+      "series_id": "CSUSHPISA",
+      "date": "2021-06-01",
+      "value": "258.071",
+      "acquired_at": "2026-10-18T16:36:37.349649+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPISA"
+    },
+    {
+      "series_id": "CSUSHPISA",
+      "date": "2022-06-01",
+      "value": "304.148",
+      "acquired_at": "2026-10-18T16:36:37.349649+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPISA"
+    },
+    {
+      "series_id": "CSUSHPISA",
+      "date": "2023-06-01",
+      "value": "304.181",
+      "acquired_at": "2026-10-18T16:36:37.349649+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPISA"
+    },
+    {
+      "series_id": "CSUSHPINSA",
+      "date": "2020-06-01",
+      "value": "219.769",
+      "acquired_at": "2026-10-18T16:34:52.417873+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPINSA"
+    },
+    {
+      "series_id": "CSUSHPINSA",
+      "date": "2021-06-01",
+      "value": "261.111",
+      "acquired_at": "2026-10-18T16:34:52.417873+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPINSA"
+    },
+    {
+      "series_id": "CSUSHPINSA",
+      "date": "2022-06-01",
+      "value": "308.055",
+      "acquired_at": "2026-10-18T16:34:52.417873+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPINSA"
+    },
+    {
+      "series_id": "CSUSHPINSA",
+      "date": "2023-06-01",
+      "value": "308.309",
+      "acquired_at": "2026-10-18T16:34:52.417873+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CSUSHPINSA"
+    },
+    {
+      "series_id": "PCEPILFE",
+      "date": "2018-12-01",
+      "value": "102.735",
+      "acquired_at": "2026-10-18T16:34:53.968172+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PCEPILFE"
+    },
+    {
+      "series_id": "PCEPILFE",
+      "date": "2019-12-01",
+      "value": "104.322",
+      "acquired_at": "2026-10-18T16:34:53.968172+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PCEPILFE"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2024-06-01",
+      "value": "313.044",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2024-06-01",
+      "value": "314.175",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CUSR0000SAH1",
+      "date": "2022-06-01",
+      "value": "352.616",
+      "acquired_at": "2026-10-18T16:33:36.634469+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CUSR0000SAH1"
+    },
+    {
+      "series_id": "PPIACO",
+      "date": "2022-06-01",
+      "value": "280.251",
+      "acquired_at": "2026-10-18T16:36:39.364081+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PPIACO"
+    },
+    {
+      "series_id": "PPIACO",
+      "date": "2023-06-01",
+      "value": "253.860",
+      "acquired_at": "2026-10-18T16:36:39.364081+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PPIACO"
+    },
+    {
+      "series_id": "FPCPITOTLZGUSA",
+      "date": "2021-01-01",
+      "value": "4.69785886363742",
+      "acquired_at": "2026-10-18T16:34:55.652888+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FPCPITOTLZGUSA"
+    },
+    {
+      "series_id": "FPCPITOTLZGUSA",
+      "date": "2022-01-01",
+      "value": "8.00279982052121",
+      "acquired_at": "2026-10-18T16:34:55.652888+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FPCPITOTLZGUSA"
+    },
+    {
+      "series_id": "FPCPITOTLZGUSA",
+      "date": "2020-01-01",
+      "value": "1.23358439630629",
+      "acquired_at": "2026-10-18T16:34:55.652888+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FPCPITOTLZGUSA"
+    },
+    {
+      "series_id": "MICH",
+      "date": "2022-04-01",
+      "value": "5.4",
+      "acquired_at": "2026-10-18T16:36:41.092864+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/MICH"
+    },
+    {
+      "series_id": "T10YIE",
+      "date": "2022-04-21",
+      "value": "3.02",
+      "acquired_at": "2026-10-18T16:34:57.584961+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/T10YIE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2019-12-01",
+      "value": "3.6",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2023-12-01",
+      "value": "5.33",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2023-10-19",
+      "value": "4.98",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2020-04-20",
+      "value": "-36.98",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2025-03-01",
+      "value": "6.227",
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "GASREGW",
+      "date": "2022-06-13",
+      "value": "5.006",
+      "acquired_at": "2026-10-18T16:35:00.008872+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GASREGW"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2021-06-01",
+      "value": "5.9",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2021-12-01",
+      "value": "0.08",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2020-08-04",
+      "value": "0.52",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "GASREGW",
+      "date": "2023-06-12",
+      "value": "3.595",
+      "acquired_at": "2026-10-18T16:35:00.008872+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GASREGW"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2023-09-01",
+      "value": "85.52",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "DCOILBRENTEU",
+      "date": "2023-09-01",
+      "value": "89.98",
+      "acquired_at": "2026-10-18T16:34:12.122027+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+    },
+    {
+      "series_id": "CBBTCUSD",
+      "date": "2021-11-09",
+      "value": "66967.98",
+      "acquired_at": "2026-10-18T16:34:13.877434+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2023-12-29",
+      "value": "4769.83",
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "DJIA",
+      "date": "2024-05-17",
+      "value": "40003.59",
+      "acquired_at": "2026-10-18T16:34:06.020170+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DJIA"
+    },
+    {
+      "series_id": "A191RL1Q225SBEA",
+      "date": "2022-01-01",
+      "value": "-1.0",
+      "acquired_at": "2026-10-18T16:35:04.347844+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA"
+    },
+    {
+      "series_id": "A191RL1Q225SBEA",
+      "date": "2023-07-01",
+      "value": "4.5",
+      "acquired_at": "2026-10-18T16:35:04.347844+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA"
+    },
+    {
+      "series_id": "A191RL1Q225SBEA",
+      "date": "2020-07-01",
+      "value": "34.9",
+      "acquired_at": "2026-10-18T16:35:04.347844+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA"
+    },
+    {
+      "series_id": "GFDEGDQ188S",
+      "date": "2019-10-01",
+      "value": "105.78193",
+      "acquired_at": "2026-10-18T16:36:45.736931+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GFDEGDQ188S"
+    },
+    {
+      "series_id": "USREC",
+      "date": "2020-04-01",
+      "value": "1",
+      "acquired_at": "2026-10-18T16:35:06.323183+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/USREC"
+    },
+    {
+      "series_id": "USREC",
+      "date": "2019-06-01",
+      "value": "0",
+      "acquired_at": "2026-10-18T16:35:06.323183+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/USREC"
+    },
+    {
+      "series_id": "IRLTLT01DEM156N",
+      "date": "2019-08-01",
+      "value": "-0.649090909090909",
+      "acquired_at": "2026-10-18T16:34:22.090054+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/IRLTLT01DEM156N"
+    },
+    {
+      "series_id": "ECBDFR",
+      "date": "2021-06-30",
+      "value": "-0.5",
+      "acquired_at": "2026-10-18T16:34:20.627948+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/ECBDFR"
+    },
+    {
+      "series_id": "T10Y2Y",
+      "date": "2023-03-01",
+      "value": "-0.88",
+      "acquired_at": "2026-10-18T16:35:08.775022+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/T10Y2Y"
+    },
+    {
+      "series_id": "T10Y3M",
+      "date": "2023-03-01",
+      "value": "-0.89",
+      "acquired_at": "2026-10-18T16:35:10.612778+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/T10Y3M"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2020-01-01",
+      "value": "3.6",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2020-06-01",
+      "value": "11.0",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2021-04-01",
+      "value": "6.1",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2022-12-01",
+      "value": "3.5",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2023-12-01",
+      "value": "3.8",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "CIVPART",
+      "date": "2020-04-01",
+      "value": "60.1",
+      "acquired_at": "2026-10-18T16:33:26.199796+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CIVPART"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2021-12-01",
+      "value": "280.845",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2021-12-01",
+      "value": "278.802",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2023-12-01",
+      "value": "156857",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2024-01-01",
+      "value": "157032",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2020-03-01",
+      "value": "150895",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2020-04-01",
+      "value": "130426",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "PAYEMS",
+      "date": "2022-12-01",
+      "value": "154342",
+      "acquired_at": "2026-10-18T16:33:32.268470+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    {
+      "series_id": "CBBTCUSD",
+      "date": "2023-12-31",
+      "value": "42300.78",
+      "acquired_at": "2026-10-18T16:34:13.877434+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+    },
+    {
+      "series_id": "CBBTCUSD",
+      "date": "2024-12-31",
+      "value": "94383.59",
+      "acquired_at": "2026-10-18T16:34:13.877434+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBBTCUSD"
+    },
+    {
+      "series_id": "CBETHUSD",
+      "date": "2021-11-08",
+      "value": "4805.95",
+      "acquired_at": "2026-10-18T16:35:13.473494+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBETHUSD"
+    },
+    {
+      "series_id": "CBETHUSD",
+      "date": "2022-11-08",
+      "value": "1335.62",
+      "acquired_at": "2026-10-18T16:35:13.473494+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CBETHUSD"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2022-01-03",
+      "value": "4796.56",
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2022-10-12",
+      "value": "3577.03",
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "NASDAQCOM",
+      "date": "2021-12-31",
+      "value": "15644.97",
+      "acquired_at": "2026-10-18T16:35:15.321916+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/NASDAQCOM"
+    },
+    {
+      "series_id": "NASDAQCOM",
+      "date": "2022-12-30",
+      "value": "10466.48",
+      "acquired_at": "2026-10-18T16:35:15.321916+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/NASDAQCOM"
+    },
+    {
+      "series_id": "GASREGW",
+      "date": "2022-12-26",
+      "value": "3.091",
+      "acquired_at": "2026-10-18T16:35:00.008872+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/GASREGW"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2023-01-01",
+      "value": "4.823",
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2024-01-01",
+      "value": "2.522",
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "PSAVERT",
+      "date": "2020-04-01",
+      "value": "31.8",
+      "acquired_at": "2026-10-18T16:35:17.296976+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PSAVERT"
+    },
+    {
+      "series_id": "PSAVERT",
+      "date": "2022-04-01",
+      "value": "2.7",
+      "acquired_at": "2026-10-18T16:35:17.296976+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/PSAVERT"
+    },
+    {
+      "series_id": "CES0500000003",
+      "date": "2021-01-01",
+      "value": "29.93",
+      "acquired_at": "2026-10-18T16:34:48.997641+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CES0500000003"
+    },
+    {
+      "series_id": "CES0500000003",
+      "date": "2023-01-01",
+      "value": "33.02",
+      "acquired_at": "2026-10-18T16:34:48.997641+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CES0500000003"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2023-09-01",
+      "value": "5.33",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "FEDFUNDS",
+      "date": "2024-06-01",
+      "value": "5.33",
+      "acquired_at": "2026-10-18T16:33:38.082985+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    {
+      "series_id": "DFEDTARU",
+      "date": "2023-12-31",
+      "value": "5.50",
+      "acquired_at": "2026-10-18T16:35:19.358955+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DFEDTARU"
+    },
+    {
+      "series_id": "DFEDTARU",
+      "date": "2021-06-30",
+      "value": "0.25",
+      "acquired_at": "2026-10-18T16:35:19.358955+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DFEDTARU"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2025-09-01",
+      "value": "4.4",
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "UNRATE",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:33:24.403274+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    {
+      "series_id": "CIVPART",
+      "date": "2024-10-01",
+      "value": "62.5",
+      "acquired_at": "2026-10-18T16:33:26.199796+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CIVPART"
+    },
+    {
+      "series_id": "CIVPART",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:33:26.199796+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CIVPART"
+    },
+    {
+      "series_id": "LNS14000006",
+      "date": "2025-09-01",
+      "value": "7.6",
+      "acquired_at": "2026-10-18T16:34:32.055936+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/LNS14000006"
+    },
+    {
+      "series_id": "LNS14000006",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:32.055936+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/LNS14000006"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2025-09-01",
+      "value": "324.245",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2025-09-01",
+      "value": "324.800",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2024-09-01",
+      "value": "314.732",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "date": "2024-10-01",
+      "value": "315.631",
+      "acquired_at": "2026-10-18T16:34:38.639922+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2024-09-01",
+      "value": "315.301",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "date": "2024-10-01",
+      "value": "315.664",
+      "acquired_at": "2026-10-18T16:34:39.982314+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2023-10-01",
+      "value": "311.457",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2024-10-01",
+      "value": "321.731",
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFESL",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:37.313223+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2023-10-01",
+      "value": "311.380",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2024-10-01",
+      "value": "321.758",
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "CPILFENS",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:36:34.489497+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2025-09-01",
+      "value": "3.488",
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "APU0000708111",
+      "date": "2025-10-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:33:35.289958+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2023-12-22",
+      "value": "3.90",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2023-12-25",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2024-07-03",
+      "value": "4.36",
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "DGS10",
+      "date": "2024-07-04",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:34.035146+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2023-11-22",
+      "value": "4556.62",
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2023-11-23",
+      "value": null,
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2023-12-29",
+      "value": "71.89",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2024-01-01",
+      "value": null,
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2013-12-31",
+      "value": null,
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "SP500",
+      "date": "2014-12-31",
+      "value": null,
+      "acquired_at": "2026-10-18T16:35:02.971709+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "series_id": "BAMLH0A0HYM2",
+      "date": "2020-02-14",
+      "value": null,
+      "acquired_at": "2026-10-18T16:33:46.781620+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "series_id": "BAMLH0A0HYM2",
+      "date": "2020-03-23",
+      "value": null,
+      "acquired_at": "2026-10-18T16:33:46.781620+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
+    },
+    {
+      "series_id": "NETEXP",
+      "date": "2023-01-01",
+      "value": "-754.247",
+      "acquired_at": "2026-10-18T16:35:22.367967+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/NETEXP"
+    },
+    {
+      "series_id": "NETEXP",
+      "date": "2023-04-01",
+      "value": "-767.419",
+      "acquired_at": "2026-10-18T16:35:22.367967+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/NETEXP"
+    },
+    {
+      "series_id": "DCOILWTICO",
+      "date": "2021-04-20",
+      "value": "62.61",
+      "acquired_at": "2026-10-18T16:34:10.273234+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/DCOILWTICO"
+    },
+    {
+      "series_id": "BOPGSTB",
+      "date": "2023-03-01",
+      "value": "-54120.0",
+      "acquired_at": "2026-10-18T16:34:04.297280+00:00",
+      "realtime_start": "2026-10-18",
+      "source_url": "https://fred.stlouisfed.org/series/BOPGSTB"
+    }
+  ]
+}

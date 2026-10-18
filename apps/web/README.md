@@ -71,7 +71,7 @@ The approved dependency cleanup is recorded in the component review. Interface f
 
 ## Current integration: single claim → Claims & evidence
 
-The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.7.0` result and keeps the full response in memory. There is no fixture fallback.
+The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.8.0` result and keeps the full response in memory. There is no fixture fallback.
 
 A successful request opens the original **Claims & evidence** layout: question subtitle, Claim review/Evidence map tabs, All/With evidence/Unresolved filters, Edit and Include controls, verdict/explanation, compact evidence row and Original comment disclosure. Clicking the evidence row or map node opens the evidence drawer. Calculation, interpretation, per-observation provenance, processing versions and limitations are expandable. Decimal strings and missing values are preserved; calculations are displayed as supplied by the backend, never recomputed. Two observations use the paired layout; longer sets show every observation in a table.
 

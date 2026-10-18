@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-10-18T17:09:36.122016+00:00",
+  "branch": "integrate/golden-grounding",
+  "base_commit": "cb4a3fac31b862b05338c5ebe8687b722d4d8d5f",
+  "local_changes_not_committed_or_pushed": true,
+  "checks": {
+    "metrics_recomputed": true,
+    "all_predictions_recomputed": true,
+    "runtime_code_matches_local": true,
+    "original_text_unchanged": true,
+    "gold_specs_unchanged": true,
+    "no_tracked_golden_edits": true,
+    "model_index_identity_stable": true,
+    "no_request_errors": true,
+    "all_first_20_correct": true,
+    "no_wrong_decided_verdicts": true
+  },
+  "source_sha256": {
+    "packages/contracts/src/antagonist_contracts/models.py": "b2213587b2b2ebe0ee7c7882cd4559637d835788898552043de751cc19ee2c42",
+    "ml/src/antagonist_ml/inference/grounding.py": "6201e3c29f933cd594d7edd93f062532c41307bf6e762f46213c5963524bde29",
+    "ml/src/antagonist_ml/inference/composition.py": "d21a822b7a2ba4ebd308d6c79c7bbe0c9257f8ee8d637b8c08d749faa50b42a6",
+    "ml/src/antagonist_ml/inference/check_periods.py": "bc7d7b1ee106d9c35cbd79e079eb06a5a1218f6ebcd17a749906725b261d4f77",
+    "services/api/src/antagonist_api/retrieval.py": "1330445e598024f8fb52092de3e5159cb509576c1a752f9e93426053bb1a9056",
+    "services/api/src/antagonist_api/observations.py": "81f31c558b8e6e5fe5b61581166445b9f3da27b699ced78b5fc1c604e79a4cda",
+    "services/api/src/antagonist_api/orchestration/analysis_pipeline.py": "74614cf2553e466cdd52ae5f73c78956050b8ca9a53ce4808dc59306361f2c22",
+    "services/api/src/antagonist_api/verification/quantitative_verifier.py": "17856284764fa42be01a6d167b2250e68c8360cf325d8dc3ce9e9b5b7bb6c00c",
+    "services/api/src/antagonist_api/verification/compositional_verifier.py": "fa72b7d54161aa37d0dd05dbc7a37c6a90baf4b820418ec90d5df048a6b08574",
+    "configs/catalog.yaml": "1730e810fdffaa3c5b7ba3269a325d910a38b04d113c9619bec92781f3ab05cf",
+    "configs/verifier_policy.yaml": "bfdb6c927b47c55f73987ecb98bb612eb52c05bb58f5c575a6fece0fe5e9fda9",
+    "configs/metric_phrases.json": "4323f35a9d4aec65eb5ae7565182dac88bb5b3bcf1b8a577396d63c389623a71"
+  },
+  "image_ids": {
+    "api": "sha256:53e0b4106de365fc77c50253b5c13bcab18be58062b594ca1275902bfd376f1e",
+    "web": "sha256:ca09526d1fe935ee3833421c311d0682ebb9d664c4e277fbccd5e19991abc2f7",
+    "rag_api": "sha256:a72c9720a5277069b78c54e55811c558ad23cb4483de2c9dcf02ad92f2daef32"
+  },
+  "live_report_sha256": "f02d088cea67dfec1b180e6743976d8f4e1170ddba96e0f9c8d85971271fafc4",
+  "test_results": {
+    "before_integration_targeted": {
+      "passed": 178,
+      "skipped": 1
+    },
+    "stage_1_aliases": 76,
+    "stage_2_legacy_grounding_time": 55,
+    "stage_3_4_targeted": 180,
+    "final_api_docker_suite": 3422,
+    "frontend_node_tests": 68,
+    "desktop_mobile_browser_visual": 16,
+    "isolated_nginx_api_browser": 1,
+    "frontend_docker_full_check_and_build": "passed",
+    "windows_native_build_note": "Earlier local npm check completed tests/build then exited with a native UV_HANDLE_CLOSING assertion; final validation used the passing pinned Linux Docker build.",
+    "all_actual_live_responses_accepted_by_frontend": 174,
+    "live_browser_with_real_rag_and_fred": {
+      "passed": true,
+      "javascript_errors": [],
+      "cases": [
+        {
+          "claim": "The unemployment rate was above 9.5% in October 2009.",
+          "kind": "value",
+          "http_status": 200,
+          "verdict": "SUPPORTED",
+          "observations": 1
+        },
+        {
+          "claim": "The 2-year Treasury yield was higher than the 10-year yield on July 3, 2023.",
+          "kind": "cross",
+          "http_status": 200,
+          "verdict": "SUPPORTED",
+          "observations": 2
+        }
+      ]
+    }
+  },
+  "source_lf_sha256": {
+    "packages/contracts/src/antagonist_contracts/models.py": "747d0ee50432abbb42d7c2b7335d0a343471faa364f556799d52e33be5981ffd",
+    "ml/src/antagonist_ml/inference/grounding.py": "3d0293a6cdf85415f5dafbb236eb68ab3fb7d6ce57d3d90d31d2c41a5966979a",
+    "ml/src/antagonist_ml/inference/composition.py": "7ff257857168832033c4e51ef0c098a7f0378062c2d27a525ca6cf4501e8f716",
+    "ml/src/antagonist_ml/inference/check_periods.py": "bc7d7b1ee106d9c35cbd79e079eb06a5a1218f6ebcd17a749906725b261d4f77",
+    "services/api/src/antagonist_api/retrieval.py": "e8bc3d48e627345a0836e29d079dfbb07fb6b074ef42bd314bd153d6324649b0",
+    "services/api/src/antagonist_api/observations.py": "004ecde39a6bf83097acaa9bf5e807662e37f58e95c4dc58fe9e549d627c016e",
+    "services/api/src/antagonist_api/orchestration/analysis_pipeline.py": "bc06d7ea6bc7717d5838e95a44ccb23299634f4f8a646a52c45dbf7636f992a0",
+    "services/api/src/antagonist_api/verification/quantitative_verifier.py": "799b3205c247fb0596edf6d9f12e6ab5ffd4031617b9dfe3de61cb682b2be52c",
+    "services/api/src/antagonist_api/verification/compositional_verifier.py": "fa72b7d54161aa37d0dd05dbc7a37c6a90baf4b820418ec90d5df048a6b08574",
+    "configs/catalog.yaml": "d4e0dd6e39f4db1a1f34dbe789c8d24350e514aa18f9c2e342537632ea71dc26",
+    "configs/verifier_policy.yaml": "f4f3e42bf138f3029cd58f5e83d1a49eaf0722551520c5780c9eae5218721135",
+    "configs/metric_phrases.json": "4323f35a9d4aec65eb5ae7565182dac88bb5b3bcf1b8a577396d63c389623a71"
+  },
+  "source_hash_note": "source_sha256 records original validation working-tree bytes; source_lf_sha256 normalizes CRLF to LF for cross-platform Git checkouts. Historical local_changes_not_committed_or_pushed records the state at created_at, before publication."
+}

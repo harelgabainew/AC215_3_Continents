@@ -12,6 +12,8 @@ from .models import (
     RerankingInfo,
     TimeContext,
     ResolvedPeriod,
+    VerificationCheck,
+    VerificationMetric,
 )
 
 __all__ = [
@@ -28,4 +30,6 @@ __all__ = [
     "RerankingInfo",
     "TimeContext",
     "ResolvedPeriod",
+    "VerificationCheck",
+    "VerificationMetric",
 ]

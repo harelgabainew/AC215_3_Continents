@@ -120,28 +120,84 @@ export default function LiveClaimReview({
             ['Measure', series?.title ?? claim.metric],
             ['Series', claim.series_id],
             ['Geography', claim.geography],
-            ['Starting period', claim.period_a],
-            ['Ending period', claim.period_b],
+            [
+              claim.verification_check?.periods.length === 1
+                ? 'Observation period'
+                : 'Starting period',
+              claim.period_a,
+            ],
+            [
+              'Ending period',
+              claim.verification_check?.periods.length === 1
+                ? null
+                : claim.period_b,
+            ],
+            [
+              'Requested periods',
+              claim.verification_check?.periods.join(' → '),
+            ],
+            [
+              'Reviewed series',
+              claim.verification_check
+                ? [
+                    ...claim.verification_check.left.series,
+                    ...(claim.verification_check.right?.series ?? []),
+                  ].join(', ')
+                : null,
+            ],
             ['Aggregation', claim.aggregation],
             ['Comparison', claim.operator],
             [
               'Comparison basis',
-              interpreted
-                ? claim.comparison_basis === 'year_over_year'
-                  ? 'Year-over-year'
-                  : 'Point comparison'
-                : null,
+              claim.verification_check
+                ? {
+                    value: 'Observation against threshold',
+                    cross: 'Two economic measures',
+                    compare: 'Dated observations',
+                    change: 'Change between observations',
+                  }[claim.verification_check.kind]
+                : interpreted
+                  ? claim.comparison_basis === 'year_over_year'
+                    ? 'Year-over-year'
+                    : 'Point comparison'
+                  : null,
             ],
             [
               'Change',
-              interpreted
-                ? claim.transformation === 'relative_percent_change'
-                  ? 'Relative percentage change'
-                  : 'Absolute change'
-                : null,
+              claim.verification_check
+                ? claim.verification_check.kind === 'change'
+                  ? {
+                      absolute: 'Absolute amount',
+                      percent: 'Relative percentage change',
+                      pp: 'Percentage points',
+                      percent_or_pp:
+                        'Relative percent and percentage-point readings',
+                    }[claim.verification_check.measure ?? 'absolute']
+                  : null
+                : interpreted
+                  ? claim.transformation === 'relative_percent_change'
+                    ? 'Relative percentage change'
+                    : 'Absolute change'
+                  : null,
             ],
             ['Claimed amount', claim.claimed_quantity],
-            ['Claimed amount unit', claim.claimed_quantity_unit],
+            [
+              'Claimed amount unit',
+              claim.verification_check
+                ? {
+                    absolute: 'As stated in the claim',
+                    percent: 'Percent',
+                    pp: 'Percentage points',
+                    percent_or_pp: 'Percent or percentage points',
+                  }[claim.verification_check.measure ?? 'absolute']
+                : claim.claimed_quantity_unit,
+            ],
+            [
+              'Rate transformation',
+              claim.verification_check?.left.transform === 'yoy'
+                ? 'Monthly year-over-year rate'
+                : null,
+            ],
             ['Units', claim.unit],
           ]}
         />
@@ -192,7 +248,12 @@ export default function LiveClaimReview({
                 key={observation.observation_id}
                 id={observationAnchor(observation.observation_id)}
               >
-                <span>{observation.date}</span>
+                <span>
+                  {observations[0].series_id !== observations[1].series_id
+                    ? `${observation.series_id} · `
+                    : ''}
+                  {observation.date}
+                </span>
                 <strong>
                   {observation.value ?? 'Missing observation'}
                   {observation.value !== null && (

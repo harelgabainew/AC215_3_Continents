@@ -6,6 +6,8 @@ from antagonist_ml.inference.grounding import ClaimGrounder, EXAMPLE
     "text,operator",
     [
         (EXAMPLE, "higher"),
+        ("The unemployment rate increased from May 2024 to June 2024.", "higher"),
+        ("Unemployment fell from May 2024 to June 2024.", "lower"),
         ("The US unemployment rate decreased from May 2024 to June 2024.", "lower"),
         ("UNRATE was unchanged from 2024-05 to 2024-06.", "unchanged"),
         (
@@ -39,7 +41,7 @@ def test_supported_forms(candidate, text, operator):
         "The California unemployment rate increased from May 2024 to June 2024.",
         "The U.S. youth unemployment rate increased from May 2024 to June 2024.",
         "The U.S. not seasonally adjusted unemployment rate increased from May 2024 to June 2024.",
-        "The unemployment rate increased from May 2024 to June 2024.",
+        "The Vermont unemployment rate increased from May 2024 to June 2024.",
         "The U.S. unemployment rate increased from 2023 to 2024.",
         "GDP increased from May 2024 to June 2024.",
         "UNRATE increased from Smarch 2024 to June 2024.",

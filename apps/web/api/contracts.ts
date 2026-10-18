@@ -20,7 +20,7 @@ export type ClaimResult = WireClaimResult & {
 };
 export type Verdict = NonNullable<ClaimResult['verdict']>;
 export type LiveAnalysis = AnalysisResponse & {
-  schema_version: '0.7.0';
+  schema_version: '0.8.0';
   execution_mode: 'live';
   claim_results: [ClaimResult];
   warnings: string[];
@@ -75,11 +75,50 @@ function validReranking(value: unknown): boolean {
   return value.score == null && value.rank === value.original_rank;
 }
 
+function validVerificationCheck(value: unknown): boolean {
+  if (value == null) return true;
+  if (
+    !record(value) ||
+    !oneOf(value.kind, ['compare', 'cross', 'value', 'change'])
+  )
+    return false;
+  const metric = (m: unknown) =>
+    record(m) &&
+    strings(m.series) &&
+    m.series.length > 0 &&
+    m.series.length <= 4 &&
+    oneOf(m.transform, ['level', 'yoy']) &&
+    typeof m.magnitude === 'boolean' &&
+    nullableString(m.daily);
+  return (
+    metric(value.left) &&
+    (value.right === null || metric(value.right)) &&
+    strings(value.periods) &&
+    value.periods.length >= 1 &&
+    value.periods.length <= 2 &&
+    oneOf(value.operator, [
+      'higher',
+      'lower',
+      'same',
+      'above',
+      'below',
+      'equal',
+      'about',
+      'more',
+      'less',
+    ]) &&
+    (value.quantity === null || decimal(value.quantity)) &&
+    decimal(value.scale) &&
+    oneOf(value.measure, ['absolute', 'percent', 'pp', 'percent_or_pp']) &&
+    (value.direction === 1 || value.direction === -1)
+  );
+}
+
 /** Check every field read by the view before accepting a successful HTTP response. */
 export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
   if (
     !record(value) ||
-    value.schema_version !== '0.7.0' ||
+    value.schema_version !== '0.8.0' ||
     value.execution_mode !== 'live' ||
     !string(value.analysis_id) ||
     !value.analysis_id.trim() ||
@@ -146,6 +185,7 @@ export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
     !(claim.claimed_quantity === null || decimal(claim.claimed_quantity)) ||
     !strings(claim.unresolved_fields) ||
     !nullableString(claim.temporal_issue) ||
+    !validVerificationCheck(claim.verification_check) ||
     !Array.isArray(claim.resolved_periods) ||
     !claim.resolved_periods.every(
       (period) =>

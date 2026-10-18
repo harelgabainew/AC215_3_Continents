@@ -1,7 +1,7 @@
 # Analysis API
 
 The implemented path is reranked metadata retrieval -> exact ID/alias grounding
-with explicit date/operator rules -> two bounded official FRED requests ->
+with explicit date/operator rules -> bounded official FRED observation requests ->
 deterministic comparison, across a pinned 1,000-series catalog.
 UNRATE, PAYEMS and CPIAUCSL also support reviewed natural-language aliases and amount claims.
 DGS30 additionally accepts reviewed 30-year Treasury yield aliases. Relative dates
@@ -10,7 +10,7 @@ abstain. See [grounding time context](../../docs/milestones/ms2/grounding-time-c
 
 - `GET /api/v1/health`: process liveness, no external requests.
 - `GET /api/v1/ready`: executes the example through retrieval and FRED; 503 until it works.
-- `POST /api/v1/analyze`: one text claim; returns contract v0.7.0.
+- `POST /api/v1/analyze`: one text claim; returns contract v0.8.0.
 - `GET /api/v1/examples`: all 1,000 series with three executable examples each; no numeric values.
 - 422: invalid request; 501: discussion input; 503: dependency failure.
 - 200: supported/refuted claim or a reasoned abstention. Service failure never becomes a verdict.
@@ -43,3 +43,18 @@ embedding/document versions; incompatible retrieval or provider failures return
 
 Current scope and validation evidence: [1,000-series expansion](../../docs/milestones/ms2/fred-1000-expansion.md).
 Tests: [root test guide](../../tests/README.md).
+
+The staged golden-grounding integration adds reviewed metric phrases, common
+comparison wording, thresholds, directed amount changes, monthly year-over-year
+rates and reviewed cross-series comparisons. `ClaimSpec.verification_check`
+explicitly records the additional interpretation; the original grammar and its
+relative-date, exact-amount and annual-mean behavior remain in place.
+`verification/compositional_verifier.py` validates all required observations and
+provenance before exact rational arithmetic. All alternative readings must agree.
+Unknown wording requests clarification rather than proving catalog absence.
+
+The retrieval adapter supplements semantic candidates with real indexed exact-ID
+records for independently recognized metrics. It still validates chunk/catalog
+provenance, and never manufactures an indexed candidate. No runtime imports an
+experiment or the golden answer specifications. See the
+[dataset integration report](../../golden_dataset/integration-report-2026-10-18.md).

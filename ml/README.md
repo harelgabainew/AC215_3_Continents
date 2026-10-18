@@ -6,7 +6,9 @@ still required for retrieval; it was not trained by this project.
 
 | Location | Responsibility |
 |---|---|
-| `src/antagonist_ml/inference/grounding.py` | Closed full-sentence grammar, exact IDs and reviewed aliases; no trained selector |
+| `src/antagonist_ml/inference/grounding.py` | Existing full-sentence grammar plus compositional fallback; exact IDs and reviewed phrases, no trained selector |
+| `src/antagonist_ml/inference/composition.py` | Separately extracts metrics, periods, operations and quantities; rejects unreviewed qualifiers |
+| `src/antagonist_ml/inference/check_periods.py` | Exact monthly, quarterly, reviewed annual/fiscal and daily/weekly observation requirements |
 | `src/antagonist_ml/inference/time_resolution.py` | One reference clock, relative periods and frequency-aware date validation |
 | `catalog.py`, `periods.py`, `examples.py` under the package | Shared series definitions, required observation dates and generated example claims |
 | `src/antagonist_ml/training/export_reranker.py` | Validate and export the frozen checkpoint; never train on a request |
@@ -44,3 +46,12 @@ reproduction source remain in [Git history](../docs/research/retired-models.md).
 Candidate relevance is not claim truth. A missing correct candidate cannot be
 recovered by reordering. Unreviewed wording still needs clarification. Independent
 human evaluation, broader coverage and Martin/Pam review remain separate work.
+
+Reviewed topic vocabulary is in `configs/metric_phrases.json`. It was developed
+against the existing golden sentences, so improved golden scores are development
+regression evidence, not independent generalization. Production imports these
+modules directly, never the research sandbox. The original experiment remains
+unchanged. See [integration results](../golden_dataset/integration-report-2026-10-18.md).
+One previously unsupported development fixture (plain "unemployment rate") is now
+an accepted U.S. alias; its expectation was updated deliberately. Golden text,
+labels and `checks.jsonl` were not changed.

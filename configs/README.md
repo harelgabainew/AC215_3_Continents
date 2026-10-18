@@ -7,6 +7,7 @@ Reviewed settings and policies. No secrets and no machine-specific paths. The fi
 | File | Phase | Owner | Decision / tracker |
 |---|---|---|---|
 | `catalog.yaml` | MS2 | Martin | D02, MS2-009 |
+| `metric_phrases.json` | MS2 | Harel | Reviewed compositional metric vocabulary; no claim IDs, dates, quantities or verdicts |
 | `verifier_policy.yaml` | MS2 | API/verifier lead (D01) | D02, MS2-019 |
 | `chunking_policy.yaml` | MS2 | Martin | MS2-012 |
 | `retrieval.yaml` | MS2 | Martin | MS2-012, MS2-013 |

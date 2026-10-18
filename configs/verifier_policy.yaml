@@ -1,4 +1,4 @@
-version: fred-calculations-3
+version: fred-calculations-5
 operators: [higher, lower, unchanged]
 arithmetic: exact_rational_from_decimal_observations
 require_chronological_periods: true
@@ -8,3 +8,5 @@ annual_aggregation: calendar_year_mean_requires_12_months_reviewed_series_only
 relative_percentage_change: positive_baseline_only
 percentage_rounding: half_up_to_claim_decimal_places_max_6
 display_decimal_places: 6
+compositional_checks: reviewed_metrics_exact_periods_all_readings_agree
+unknown_metric: request_clarification_not_proof_of_catalog_absence

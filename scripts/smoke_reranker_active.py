@@ -30,7 +30,7 @@ def run(args):
     status = current["ready"]["reranker"]
     assert status["mode"] == "active" and status["available"], status
     assert status["policy_version"] == "preserve-rules-dollar-basis-v2"
-    assert all(row["schema_version"] == "0.7.0" for row in current["analyses"])
+    assert all(row["schema_version"] == "0.8.0" for row in current["analyses"])
     assert all("verdict_model" not in row["claim_results"][0] for row in current["analyses"])
     if args.baseline:
         before = json.loads(args.baseline.read_text(encoding="utf-8"))

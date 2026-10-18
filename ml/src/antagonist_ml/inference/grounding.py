@@ -7,7 +7,7 @@ from antagonist_ml.catalog import CATALOG
 from antagonist_ml.periods import ANNUAL_MEAN
 from .time_resolution import PERIOD, RELATIVE, resolve_period, observation_date
 
-PARSER_VERSION = "fred-calculation-rules-4"
+PARSER_VERSION = "fred-calculation-rules-5"
 EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
 SUBJECT = r"(?P<subject>.+?)"
 VERB = r"(?P<op>increased|decreased|rose|fell|went up|went down|was unchanged|stayed the same)"
@@ -84,15 +84,11 @@ class ClaimGrounder:
         claim = ClaimSpec(claim_text=text, parser_version=PARSER_VERSION)
         kind, match = parse_form(text)
         if not match:
-            claim.unresolved_fields = ["interpretation"]
-            if re.search(r"\b(latest|currently|as of)\b", text, re.I):
-                claim.temporal_issue = "Specify observation dates or months. Latest-available substitution and historical-vintage verification are not enabled."
-            return claim
+            return self._compositional(claim, candidates, context)
         subject = normalize_subject(match["subject"])
         series_id = self.subjects.get(subject)
         if not series_id:
-            claim.unresolved_fields = ["series_id"]
-            return claim
+            return self._compositional(claim, candidates, context)
         meta = self.catalog["series"][series_id]
         try:
             if kind == "window":
@@ -172,3 +168,33 @@ class ClaimGrounder:
                 "unresolved_fields": [],
             }
         )
+
+    def _compositional(self, claim, candidates, context):
+        from .composition import CompositionalGrounder, Unresolved
+        from .check_periods import observation_day, required_observations
+
+        try:
+            check = CompositionalGrounder(self.catalog["series"]).ground(claim.claim_text)
+            required = required_observations(check, self.catalog["series"])
+            sid = check.left.series[0]
+            meta = self.catalog["series"][sid]
+            claim.verification_check = check
+            claim.series_id, claim.metric = sid, meta["title"]
+            claim.geography, claim.unit = meta["geography"], meta["units"]
+            claim.aggregation = meta["aggregation"]
+            claim.operator = check.operator
+            claim.claimed_quantity, claim.claimed_quantity_unit = check.quantity, check.measure if check.quantity is not None else None
+            claim.period_a = observation_day(sid, check.periods[0], self.catalog["series"])
+            claim.period_b = observation_day(sid, check.periods[-1], self.catalog["series"])
+            if context and any(date.fromisoformat(day) > context.analyzed_at.date() for _, day in required):
+                claim.unresolved_fields = ["period_a", "period_b"]
+                claim.temporal_issue = "Specify completed observations; forecasts are not enabled."
+            elif not {series for series, _ in required} <= {c.series_id for c in candidates}:
+                claim.unresolved_fields = ["series_id"]
+            return claim
+        except (Unresolved, ValueError, KeyError, IndexError, OverflowError) as error:
+            claim.unresolved_fields = ["series_id"] if str(error) == "No unambiguous metric" else ["interpretation"]
+            claim.temporal_issue = str(error) or "Use supported metrics, periods and comparison wording."
+            if re.search(r"\b(latest|currently|as of)\b", claim.claim_text, re.I):
+                claim.temporal_issue = "Specify observation dates or months. Latest-available substitution and historical-vintage verification are not enabled."
+            return claim
