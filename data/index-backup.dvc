@@ -1,0 +1,6 @@
+outs:
+- md5: 42008093737bbe982d1e755c7c496cc6.dir
+  size: 12425405
+  nfiles: 7
+  hash: md5
+  path: index-backup
