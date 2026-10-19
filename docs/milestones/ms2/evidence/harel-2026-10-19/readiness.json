@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-10-19T16:19:18.226935+00:00",
+  "rag": {
+    "ready": true,
+    "count": 1000,
+    "chunk_count": 1288,
+    "document_version": "sentence-notes120-overlap1-v2",
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "reranker": {
+      "mode": "active",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {
+        "skipped": 159,
+        "compared": 843
+      }
+    }
+  },
+  "api": {
+    "ready": true,
+    "mode": "live",
+    "series_count": 1000,
+    "natural_language_series": [
+      "CPIAUCSL",
+      "UNRATE",
+      "DGS30",
+      "PAYEMS"
+    ]
+  }
+}

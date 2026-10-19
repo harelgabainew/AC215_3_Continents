@@ -1,0 +1,127 @@
+[
+  {
+    "id": "UNRATE",
+    "chunk_id": "UNRATE#0",
+    "document": "title: Unemployment Rate | text: Units: Percent. Frequency: Monthly. Seasonally Adjusted. The unemployment rate represents the number of unemployed as a percentage of the labor force. Labor force data are restricted to people 16 years of age and older, who currently reside in 1 of the 50 states or the District of Columbia, who do not reside in institutions (e.g., penal and mental facilities, homes for the aged), and who are not on active duty in the Armed Forces. This rate is also defined as the U-3 measure of labor underutilization. The series comes from the 'Current Population Survey (Household Survey)'",
+    "metadata": {
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "series_id": "UNRATE",
+      "units": "Percent",
+      "frequency": "Monthly",
+      "title": "Unemployment Rate"
+    },
+    "distance": 0.0,
+    "match_type": "reviewed_alias",
+    "reranking": {
+      "status": "applied",
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "score": 8.241247177124023,
+      "original_rank": 1,
+      "rank": 1
+    },
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "document_version": "sentence-notes120-overlap1-v2"
+  },
+  {
+    "id": "U6RATE",
+    "chunk_id": "U6RATE#0",
+    "document": "title: Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6) | text: Units: Percent. Frequency: Monthly. Seasonally Adjusted. The series comes from the 'Current Population Survey (Household Survey)'",
+    "metadata": {
+      "title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+      "series_id": "U6RATE",
+      "units": "Percent",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted"
+    },
+    "distance": 0.2797026038169861,
+    "match_type": "semantic",
+    "reranking": {
+      "status": "applied",
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "score": -3.274653911590576,
+      "original_rank": 3,
+      "rank": 2
+    },
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "document_version": "sentence-notes120-overlap1-v2"
+  },
+  {
+    "id": "UEMPLT5",
+    "chunk_id": "UEMPLT5#0",
+    "document": "title: Number Unemployed for Less Than 5 Weeks | text: Units: Thousands of Persons. Frequency: Monthly. Seasonally Adjusted. The series comes from the 'Current Population Survey (Household Survey)'",
+    "metadata": {
+      "series_id": "UEMPLT5",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "frequency": "Monthly",
+      "units": "Thousands of Persons",
+      "title": "Number Unemployed for Less Than 5 Weeks"
+    },
+    "distance": 0.28083598613739014,
+    "match_type": "semantic",
+    "reranking": {
+      "status": "applied",
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "score": -9.704461097717285,
+      "original_rank": 4,
+      "rank": 3
+    },
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "document_version": "sentence-notes120-overlap1-v2"
+  },
+  {
+    "id": "U4RATE",
+    "chunk_id": "U4RATE#0",
+    "document": "title: Total Unemployed Plus Discouraged Workers, as a Percent of the Civilian Labor Force Plus Discouraged Workers (U-4) | text: Units: Percent. Frequency: Monthly. Seasonally Adjusted. The series comes from the 'Current Population Survey (Household Survey)'",
+    "metadata": {
+      "title": "Total Unemployed Plus Discouraged Workers, as a Percent of the Civilian Labor Force Plus Discouraged Workers (U-4)",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "units": "Percent",
+      "frequency": "Monthly",
+      "series_id": "U4RATE"
+    },
+    "distance": 0.27670788764953613,
+    "match_type": "semantic",
+    "reranking": {
+      "status": "applied",
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "score": -10.01159954071045,
+      "original_rank": 2,
+      "rank": 4
+    },
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "document_version": "sentence-notes120-overlap1-v2"
+  },
+  {
+    "id": "UEMP27OV",
+    "chunk_id": "UEMP27OV#0",
+    "document": "title: Number Unemployed for 27 Weeks & over | text: Units: Thousands of Persons. Frequency: Monthly. Seasonally Adjusted. The series comes from the 'Current Population Survey (Household Survey)'",
+    "metadata": {
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "title": "Number Unemployed for 27 Weeks & over",
+      "units": "Thousands of Persons",
+      "series_id": "UEMP27OV",
+      "frequency": "Monthly"
+    },
+    "distance": 0.2849839925765991,
+    "match_type": "semantic",
+    "reranking": {
+      "status": "applied",
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "score": -10.585071563720703,
+      "original_rank": 5,
+      "rank": 5
+    },
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "document_version": "sentence-notes120-overlap1-v2"
+  }
+]

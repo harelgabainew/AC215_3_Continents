@@ -1,5 +1,9 @@
 # Recorded evidence
 
+- [Harel October 19 deliverables](harel-2026-10-19/README.md): fresh live claim, retrieved metadata, calculation, logs, runtime status and frontend screenshots.
+- [MS2 presentation](../presentation/README.md): editable deck, source outline, speaker notes and rehearsal plan.
+- [Golden integration](../../../../golden_dataset/integration-report-2026-10-18.md): current recorded whole-system result; older evidence below retains its original scope.
+
 [Chunked retrieval integration](chunked-retrieval-live.json) records the October 16 live index, all-series lookup checks, FRED calculation checks and shadow-model labels after PR #3 integration. It is an integration regression record, not a retrieval-quality benchmark.
 
 - [reranker-active.json](reranker-active.json): October 18 classifier retirement, active ranking, source-separated metrics and before/after checks; see [release report](../reranker-active.md).

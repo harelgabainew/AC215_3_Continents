@@ -9,6 +9,32 @@ candidate reranker, rule-based claim interpretation, and deterministic numerical
 verification. **No LLM API key is required.** Candidate relevance is not a truth
 probability; the verifier alone decides numerical verdicts.
 
+## Milestone 2 deliverables
+
+This table links the actual implementation and recorded evidence. It does not
+mark remaining team acceptance as complete.
+
+| Deliverable | Files and evidence | Status |
+|---|---|---|
+| Environment setup | [Environment guide](docs/engineering/environment-setup.md), [quick start](#quick-start) | Documented |
+| Running local instances | [Screenshot](docs/milestones/ms2/evidence/harel-2026-10-19/running-instances.png), [raw output](docs/milestones/ms2/evidence/harel-2026-10-19/instances.txt), [live readiness screenshot](docs/milestones/ms2/evidence/harel-2026-10-19/rag-readiness.png) | Captured October 19; existing stack |
+| Runtime Dockerfiles | [API](services/api/Dockerfile), [RAG and ingestion](services/rag_api/Dockerfile), [frontend](apps/web/Dockerfile) | Implemented |
+| Python environments | [API pyproject](services/api/pyproject.toml) / [lock](services/api/uv.lock), [RAG pyproject](services/rag_api/pyproject.toml) / [lock](services/rag_api/uv.lock), [ML pyproject](ml/pyproject.toml) / [lock](ml/uv.lock) | Managed with uv |
+| Frontend environment | [package.json](apps/web/package.json), [npm lockfile](apps/web/package-lock.json) | Managed with npm |
+| Container orchestration | [compose.yaml](compose.yaml), [startup runbook](infra/runbooks/startup.md) | Ingestion plus three runtime services |
+| Training environment | [Dockerfile](experiments/harel/semantic-grounding-2026-10/Dockerfile), [pyproject](experiments/harel/semantic-grounding-2026-10/pyproject.toml), [uv lock](experiments/harel/semantic-grounding-2026-10/uv.lock), [training instructions](experiments/harel/semantic-grounding-2026-10/TRAINING.md), [exporter Dockerfile](ml/Dockerfile) | Separate reproducible job |
+| Credentials | [Key creation steps](infra/runbooks/credentials.md), [.env.example](.env.example) | Runtime injection; no supplied keys |
+| Claim, retrieved series and calculation | [Worked example and screenshots](docs/milestones/ms2/evidence/harel-2026-10-19/README.md), [request](docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json), [response](docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json), [logs](docs/milestones/ms2/evidence/harel-2026-10-19/runtime-log-excerpt.txt) | Fresh live capture |
+| Evaluation | [Golden integration report](golden_dataset/integration-report-2026-10-18.md), [test guide](tests/README.md) | Recorded tests and development-set results |
+| DVC and Chroma recovery | [Snapshot pointer](data/index-backup.dvc), [recovery guide](infra/runbooks/restore.md) | Shared snapshot access and restore rehearsal pending |
+| Chunking comparison | [Existing integration evidence](docs/milestones/ms2/chunked-retrieval-integration.md) | Controlled with/without-chunking experiment pending |
+| Presentation | [Editable PowerPoint](docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](docs/milestones/ms2/presentation/README.md) | Assembled; team rehearsal and remaining-work update pending |
+
+The instances screenshot renders actual Docker command output for readability;
+it is not a Docker Desktop UI capture. The frontend screenshots use the real live
+application without mocked responses. Final submitted-commit startup/reuse checks
+and the `milestone2` branch/full-hash Canvas submission remain team tasks.
+
 ## Current capabilities and limits
 
 - Exact-date observation comparisons across a pinned catalog of **1,000 FRED

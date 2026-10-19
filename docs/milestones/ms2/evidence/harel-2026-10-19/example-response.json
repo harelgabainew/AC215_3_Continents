@@ -1,0 +1,140 @@
+{
+  "schema_version": "0.8.0",
+  "analysis_id": "2e733c5d-558a-4e1f-963d-43e0c5882699",
+  "execution_mode": "live",
+  "submitted_text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+  "snapshot_id": null,
+  "model_version": "cross-encoder-16cd8f0835fdc919",
+  "verifier_version": "fred-calculations-5",
+  "catalog_version": "fred-calculations-5",
+  "claim_results": [
+    {
+      "claim": {
+        "claim_id": "claim-1",
+        "claim_text": "The U.S. unemployment rate increased from May 2024 to June 2024.",
+        "metric": "Unemployment Rate",
+        "series_id": "UNRATE",
+        "geography": "United States",
+        "period_a": "2024-05-01",
+        "period_b": "2024-06-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "higher",
+        "claimed_quantity": null,
+        "claimed_quantity_unit": null,
+        "unit": "Percent",
+        "unresolved_fields": [],
+        "parser_version": "fred-calculation-rules-5",
+        "resolved_periods": [
+          {
+            "expression": "May 2024",
+            "start": "2024-05-01",
+            "end": "2024-05-31",
+            "granularity": "month"
+          },
+          {
+            "expression": "June 2024",
+            "start": "2024-06-01",
+            "end": "2024-06-30",
+            "granularity": "month"
+          }
+        ],
+        "temporal_issue": null,
+        "verification_check": null
+      },
+      "eligibility": "in_scope",
+      "verdict": "SUPPORTED",
+      "reasons": [],
+      "observations": [
+        {
+          "observation_id": "UNRATE:2024-05-01",
+          "series_id": "UNRATE",
+          "date": "2024-05-01",
+          "value": "3.9",
+          "units": "Percent",
+          "source": "FRED series/observations API",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "acquired_at": "2026-10-19T16:19:14.738867Z",
+          "realtime_start": "2026-10-15",
+          "realtime_end": "2026-10-15",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "United States",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "snapshot_id": null,
+          "vintage_date": null
+        },
+        {
+          "observation_id": "UNRATE:2024-06-01",
+          "series_id": "UNRATE",
+          "date": "2024-06-01",
+          "value": "4.1",
+          "units": "Percent",
+          "source": "FRED series/observations API",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "acquired_at": "2026-10-19T16:19:14.738867Z",
+          "realtime_start": "2026-10-15",
+          "realtime_end": "2026-10-15",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "United States",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "snapshot_id": null,
+          "vintage_date": null
+        }
+      ],
+      "calculation": {
+        "operation": "4.1 > 3.9",
+        "expression": "4.1 - 3.9",
+        "result": "0.2",
+        "unit": "percentage points",
+        "evidence_ids": [
+          "UNRATE:2024-05-01",
+          "UNRATE:2024-06-01"
+        ],
+        "interpretation": "Exact observations: 2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 is true."
+      },
+      "explanation": "Exact observations: 2024-06-01: 4.1 Percent versus 2024-05-01: 3.9 Percent. The comparison 4.1 > 3.9 is true.",
+      "selected_series": {
+        "series_id": "UNRATE",
+        "title": "Unemployment Rate",
+        "units": "Percent",
+        "frequency": "Monthly",
+        "seasonal_adjustment": "Seasonally Adjusted",
+        "provider": "FRED / U.S. Bureau of Labor Statistics",
+        "chunk_id": "UNRATE#0",
+        "score": 0.0,
+        "score_type": "reviewed metric alias match",
+        "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+        "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+        "reranking": {
+          "status": "applied",
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "score": 8.241247177124023,
+          "original_rank": 1,
+          "rank": 1
+        },
+        "snapshot_id": null
+      },
+      "grounding": {
+        "implementation": "rule_baseline",
+        "version": "fred-calculation-rules-5"
+      }
+    }
+  ],
+  "warnings": [
+    "Reviewed comparisons, thresholds and changes use exact dated observations. Relative percent changes require a positive baseline; alternative interpretations must agree. Annual means still require all 12 months and are limited to UNRATE, PAYEMS and CPIAUCSL.",
+    "Only reviewed metric phrases and comparison wording are interpreted automatically. Candidate ranking is not a factual verdict or permission to select an unreviewed metric.",
+    "Observations are fetched from FRED at analysis time and may reflect revisions. Historical first-release claims are unsupported."
+  ],
+  "time_context": {
+    "analyzed_at": "2026-10-19T16:19:12.141451Z",
+    "reference_date": "2026-10-19",
+    "time_zone": "America/New_York",
+    "reference_source": "user_supplied",
+    "week_starts_on": "Monday",
+    "observation_policy": "exact_periods"
+  }
+}

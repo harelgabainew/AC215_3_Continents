@@ -1,0 +1,5 @@
+SERVICE   STATE     STATUS                    PORTS
+api       running   Up 23 hours (healthy)     127.0.0.1:8002->8000/tcp
+ingest    exited    Exited (0) 29 hours ago   
+rag_api   running   Up 28 hours (healthy)     127.0.0.1:8001->8001/tcp
+web       running   Up 23 hours (healthy)     127.0.0.1:5175->8080/tcp

@@ -10,8 +10,10 @@ store. Ingestion from committed metadata needs no FRED key, but the initial
 encoder download needs network access. Index identities include metadata and
 policy fingerprints; a changed identity selects a separate collection.
 
-For MiniLM, reproduce the frozen experiment and run the
-[export command](../../services/rag_api/README.md#candidate-reranker). Exports
+For the selected MiniLM runtime model, restore the existing private release using
+the [checksum-verified handoff instructions](../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
+Retraining is not required. Exporting a different completed run is a separate
+[development operation](../../services/rag_api/README.md#candidate-reranker). Exports
 are immutable and include all weights/tokenizer/configuration hashes. Recreate
 RAG and check availability and active mode. Missing weights preserve retrieval;
 `RERANKER_MODE=off` disables loading. This does not rebuild or delete Chroma.
