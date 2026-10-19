@@ -1,0 +1,133 @@
+{
+  "recorded_at_utc": "2026-10-19T18:02:19Z",
+  "owner": "Martin",
+  "scope": "DVC/GCS storage and isolated Chroma recovery, not full application acceptance",
+  "validation_checkout": "b7a468b847cb335c5254da1a9bfcee5d1eeb62f2",
+  "host_system": "Windows, PowerShell, Docker Desktop Linux containers",
+  "dvc_version": "3.67.1",
+  "remote": {
+    "name": "gcs",
+    "url": "gs://dvc-the-antagonist/dvc",
+    "authentication": "Individual Application Default Credentials; no service-account key shared",
+    "quota_project": "ac215-508919",
+    "quota_warning_resolved": true,
+    "repository_credentials_included": false
+  },
+  "snapshot": {
+    "pointer": "data/index-backup.dvc",
+    "directory_md5": "42008093737bbe982d1e755c7c496cc6.dir",
+    "files": 7,
+    "bytes": 12425405,
+    "database_files": 6,
+    "manifest": {
+      "created_utc": "2026-10-19T14:34:30.7846651Z",
+      "backup_checkout": "8582c2063555734186cd125c7b44e07f1e2e6477",
+      "catalog_sha256": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "embedding_model": "google/embeddinggemma-2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "document_version": "sentence-notes120-overlap1-v2"
+    },
+    "manifest_note": "backup_checkout identifies the checkout when taking the snapshot, not the original ingestion commit."
+  },
+  "independent_download": {
+    "setup": [
+      "Create a separate temporary DVC working directory and copy only data/index-backup.dvc into it as index-backup.dvc",
+      "dvc init --no-scm",
+      "dvc cache dir --local <initially-empty-independent-cache>",
+      "dvc remote add gcs gs://dvc-the-antagonist/dvc"
+    ],
+    "output_existed_before_pull": false,
+    "cache_files_before_pull": 0,
+    "command": "dvc pull -r gcs",
+    "result": "passed: 8 files fetched and 7 files added",
+    "fetched_objects_include_directory_metadata": true,
+    "seconds": 10.05,
+    "status_command": "dvc status --cloud -r gcs",
+    "status_result": "Cache and remote 'gcs' are in sync."
+  },
+  "isolation": {
+    "runtime_image_id": "sha256:9351801938e9dc33e43c2fcdd79d9e5cf8bb5ce7e8bee5e972c8b09f0d9d5b6e",
+    "restored_volume": "antagonist-dvc-restore-20261019",
+    "target_initially_empty": true,
+    "all_restored_database_files_sha256_match_download": true,
+    "downloaded_database_files_sha256_match_original_volume": true,
+    "original_volume": "the-antagonist_chroma",
+    "original_volume_only_mounted_readonly": true,
+    "encoder_cache": "the-antagonist_hf-cache, mounted read-only",
+    "network": "none",
+    "host_ports": [],
+    "provider_credentials": false,
+    "reranker_mode": "off",
+    "reranker_mode_note": "Intentionally excluded from index-recovery scope.",
+    "ingestion_run": false,
+    "document_reembedding_run": false
+  },
+  "restored_readiness": {
+    "command": "docker exec -i antagonist-dvc-restore-20261019 python - (urllib GET http://127.0.0.1:8001/ready)",
+    "http_status": 200,
+    "ready": true,
+    "series_count": 1000,
+    "chunk_count": 1288,
+    "collection_name": "fred_series_413ed9a86f179cef_499a4c397c9ae5b4",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "document_version": "sentence-notes120-overlap1-v2",
+    "chunking_fingerprint": "59faa162841a25f5ed627c46ae6ce113bb433b90b3bc498ff55d2e55a2ef8053"
+  },
+  "retrieval": {
+    "command": "docker exec -i antagonist-dvc-restore-20261019 python - (urllib POST /search)",
+    "exact_lookup": {
+      "request": {"query": "UNRATE", "top_k": 1},
+      "http_status": 200,
+      "id": "UNRATE",
+      "chunk_id": "UNRATE#0",
+      "distance": 0.0,
+      "match_type": "exact_id",
+      "passed": true
+    },
+    "semantic_lookup": {
+      "request": {
+        "query": "U.S. civilian unemployment rate",
+        "top_k": 5,
+        "semantic_only": true
+      },
+      "http_status": 200,
+      "distinct_results": 5,
+      "finite_distances": true,
+      "provenance_matches_readiness": true,
+      "results": [
+        {"id": "CGBD2534", "chunk_id": "CGBD2534#0", "distance": 0.2119140625},
+        {"id": "U6RATE", "chunk_id": "U6RATE#0", "distance": 0.2154591679573059},
+        {"id": "U4RATE", "chunk_id": "U4RATE#0", "distance": 0.217307448387146},
+        {"id": "LNS14027662", "chunk_id": "LNS14027662#0", "distance": 0.22979068756103516},
+        {"id": "UNRATENSA", "chunk_id": "UNRATENSA#0", "distance": 0.23905247449874878}
+      ],
+      "same_ids_chunks_and_distances_as_original": true,
+      "distance_tolerance": 0.000001,
+      "comparison": "Queried an ephemeral copy of the original database in a separate offline container; original volume mounted read-only.",
+      "initial_quality_assertion": "UNRATE was initially expected in semantic top five; that assertion failed. The original index returns the same five results. Recovery acceptance uses exact-ID lookup, full-index readiness and original/restored semantic parity, not an unsupported ranking-quality claim."
+    }
+  },
+  "integrity": {
+    "sqlite_quick_check": "ok",
+    "restored_vector_files_unchanged_after_queries": true,
+    "restored_sqlite_bytes_unchanged_after_queries": false,
+    "sqlite_tables_with_changed_rows": ["acquire_write"],
+    "other_sqlite_table_data_identical_to_original": true,
+    "embedding_rows": 1288,
+    "embedding_metadata_rows": 7728,
+    "original_database_file_hashes_unchanged": true
+  },
+  "cleanup": {
+    "isolated_container_removed": true,
+    "isolated_volume_removed": true,
+    "original_containers_left_stopped": true,
+    "original_database_and_encoder_volumes_preserved": true
+  },
+  "limitations": [
+    "Warm existing encoder cache and previously built runtime image; not cold-machine acceptance.",
+    "No FRED calls, frontend/API smoke test, trained-reranker validation, ingestion/restart rehearsal or chunking comparison performed.",
+    "Semantic parity demonstrates restored behavior, not independent retrieval accuracy.",
+    "Historical snapshots require their DVC remote objects to remain retained and accessible."
+  ]
+}
