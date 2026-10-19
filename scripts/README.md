@@ -16,7 +16,7 @@ packages use `uv run --project services/api --locked python scripts/<name>.py`.
 | `refresh_fred_catalog.py` | Explicitly refresh the 1,000-series metadata catalog | FRED key, loaded with `--env-file .env` |
 | `evaluate_baseline.py` | Grounding development evaluation; `--live-retrieval` checks retrieval too | None unless live retrieval enabled |
 
-The selector/verdict jobs are retired; use [Git recovery](../docs/research/retired-models.md)
+The selector/verdict jobs are retired; use [Git recovery](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/research/retired-models.md)
 to reproduce those historical experiments. The MiniLM training workflow remains
 under `experiments/harel/semantic-grounding-2026-10/`.
 
@@ -26,5 +26,5 @@ helpers in this directory are not the live analysis service.
 
 The reranker helpers use only Python's standard library. Checkpoint export is a
 separate `antagonist_ml.training.export_reranker` module. See the
-[reranker report](../docs/milestones/ms2/reranker-active.md)
+[reranker report](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-active.md)
 for exact commands, required local files and before/after ordering.

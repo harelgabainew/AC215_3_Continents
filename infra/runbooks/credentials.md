@@ -44,7 +44,7 @@ Reranker settings are configuration, not secrets.
 
 - The private selected MiniLM release requires GitHub repository access. Run
   `gh auth login` locally if needed, then use the
-  [download and checksum instructions](../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
+  [download and checksum instructions](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
   GitHub CLI authentication is used on the host; do not pass its token into Compose.
 - The frozen embedding model downloads during initial ingestion. The current
   runtime has no configured Hugging Face token variable. If upstream access policy

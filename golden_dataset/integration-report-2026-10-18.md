@@ -18,7 +18,7 @@ The final run took approximately **4 minutes 43 seconds**, from **17:03:46 to 17
 
 There were **zero request errors** and **zero wrong decided verdicts**. Of the 18 numerical abstentions, 14 report missing exact observations and four reject relative changes from nonpositive baselines. The 11 interpretation abstentions remain failures in the denominator: an unknown phrase is not proof that the catalog excludes its subject.
 
-For comparison, [Martin's archived pre-integration report](../docs/milestones/ms2/evidence/martin-2026-10-18/golden-raw-text-live.json) scored **1/174 (0.57%)**, with 173 interpretation abstentions and no request errors. That is an archived baseline, not a fresh replay of the old application. The experimental standalone result was also 163/174; this new report establishes the result through the integrated running system.
+For comparison, [Martin's archived pre-integration report](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/martin-2026-10-18/golden-raw-text-live.json) scored **1/174 (0.57%)**, with 173 interpretation abstentions and no request errors. That is an archived baseline, not a fresh replay of the old application. The experimental standalone result was also 163/174; this new report establishes the result through the integrated running system.
 
 Evidence:
 
@@ -90,6 +90,6 @@ Deploy/rebuild API and frontend together because the live consumer expects schem
 
 This vocabulary and grammar were developed using the existing team golden set. The result is **development regression performance**, not 93.68% accuracy on unseen users or independently sampled claims. General natural-language access to all 1,000 series is not established. Unqualified economic names use the reviewed conventional U.S. definitions; other qualifiers must be explicitly recognized. The extended path remains a bounded interpreter, not a general language model.
 
-Outside-catalog classification is still unfinished. The correct next work is a reviewed coverage/absence policy and fresh human-written evaluation, not mapping every unresolved sentence to `OUT_OF_SCOPE`. The original research remains available in [Harel's experiment directory](../experiments/harel/golden-grounding-2026-10-18/README.md).
+Outside-catalog classification is still unfinished. The correct next work is a reviewed coverage/absence policy and fresh human-written evaluation, not mapping every unresolved sentence to `OUT_OF_SCOPE`. The original research remains available in [Harel's experiment directory](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/golden-grounding-2026-10-18/README.md).
 
 Local application: **http://127.0.0.1:5175/**. Review the code, report and remaining coverage gap alongside the integration commit.

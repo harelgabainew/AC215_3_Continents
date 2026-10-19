@@ -6,7 +6,7 @@ deterministic comparison, across a pinned 1,000-series catalog.
 UNRATE, PAYEMS and CPIAUCSL also support reviewed natural-language aliases and amount claims.
 DGS30 additionally accepts reviewed 30-year Treasury yield aliases. Relative dates
 use one captured reference date and IANA time zone per analysis; ambiguous ranges
-abstain. See [grounding time context](../../docs/milestones/ms2/grounding-time-context.md).
+abstain. See [grounding time context](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/grounding-time-context.md).
 
 - `GET /api/v1/health`: process liveness, no external requests.
 - `GET /api/v1/ready`: executes the example through retrieval and FRED; 503 until it works.
@@ -33,7 +33,7 @@ The API does not load trained artifacts or mount `artifacts/`. The former
 RAG owns MiniLM inference; its optional `reranking` provenance passes through
 `SeriesCandidate` separately from cosine distance. `model_version` identifies
 the applied reranker, or is null. Grounding remains rule-based and the verifier
-is the sole source of verdicts. See [active integration](../../docs/milestones/ms2/reranker-active.md).
+is the sole source of verdicts. See [active integration](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-active.md).
 
 New calculations: positive-baseline relative percentages, monthly year-over-year
 comparisons, and complete calendar-year means for the three reviewed monthly
@@ -41,7 +41,7 @@ series. Missing months abstain. Retrieval metadata must match the catalog and
 embedding/document versions; incompatible retrieval or provider failures return
 503. Reranker failure instead preserves retrieval order and adds a warning.
 
-Current scope and validation evidence: [1,000-series expansion](../../docs/milestones/ms2/fred-1000-expansion.md).
+Current scope and validation evidence: [1,000-series expansion](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/fred-1000-expansion.md).
 Tests: [root test guide](../../tests/README.md).
 
 The staged golden-grounding integration adds reviewed metric phrases, common

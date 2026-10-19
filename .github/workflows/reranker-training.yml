@@ -28,6 +28,8 @@ permissions:
   contents: read
 jobs:
   training:
+    # The submission branch intentionally excludes the research/training source.
+    if: github.ref != 'refs/heads/milestone2' && github.base_ref != 'milestone2'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

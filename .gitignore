@@ -26,4 +26,4 @@ coverage/
 /docs/
 /experiments/
 /contribution.md
-/packages/
+# packages/contracts is required by the API, ML code and frontend builds.

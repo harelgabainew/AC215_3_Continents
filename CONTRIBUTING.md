@@ -32,5 +32,5 @@ Do not describe repository settings as enforced until they are enabled.
   provider health, independent model accuracy or teammate approval.
 
 Publishing to `main` is separate from milestone submission. Follow
-[the project guide's submission procedure](docs/PROJECT_GUIDE.md) for the frozen
+[the project guide's submission procedure](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/PROJECT_GUIDE.md) for the frozen
 `milestone2` branch and record its submitted hash outside that frozen tree.

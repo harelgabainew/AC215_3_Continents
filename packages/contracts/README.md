@@ -6,7 +6,7 @@ types in `apps/web/api/generated/` are generated from the exported JSON schemas;
 `apps/web/api/contracts.ts` narrows those types and validates incoming fields and
 evidence references at runtime.
 
-Requests accept a validated optional `reference_date` and IANA `time_zone` (default UTC). Responses preserve `time_context`; claims include `resolved_periods` and an optional `temporal_issue`. These fields explain relative dates and ambiguous intervals without asserting historical data vintages. See the [grounding time guide](../../docs/milestones/ms2/grounding-time-context.md).
+Requests accept a validated optional `reference_date` and IANA `time_zone` (default UTC). Responses preserve `time_context`; claims include `resolved_periods` and an optional `temporal_issue`. These fields explain relative dates and ambiguous intervals without asserting historical data vintages. See the [grounding time guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/grounding-time-context.md).
 
 v0.7.0 removed `ClaimResult.verdict_model` and the `trained_model` grounding
 implementation. v0.8.0 adds nullable `ClaimSpec.verification_check`: typed metric

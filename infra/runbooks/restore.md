@@ -52,7 +52,7 @@ The FRED key is not needed for DVC or this index-recovery test.
   version, creation time and the checkout used when taking the backup.
   `backup_checkout` is not a claim about the original ingestion commit.
 
-The [data card](../../docs/research/data-card.md) explains raw metadata versus
+The [data card](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/research/data-card.md) explains raw metadata versus
 cleaned documents. The backup does not contain FRED observation histories,
 encoder weights, reranker weights or application credentials. DVC uses content
 hashes to link a Git version of the pointer to the remotely stored bundle.
@@ -60,7 +60,7 @@ hashes to link a Git version of the pointer to the remotely stored bundle.
 
 ## Restore into an isolated volume
 
-The [October 19 recovery evidence](../../docs/milestones/ms2/evidence/dvc-restore-2026-10-19.json)
+The [October 19 recovery evidence](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/dvc-restore-2026-10-19.json)
 records a successful download with an initially empty cache and a restore
 without ingestion. The original database was mounted read-only for comparison,
 and its file hashes were unchanged.
@@ -194,7 +194,7 @@ access. This is rebuilding, not restoring a saved index.
 ## Model and historical recovery
 
 For the selected MiniLM runtime model, restore the existing private release using
-the [checksum-verified handoff instructions](../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
+the [checksum-verified handoff instructions](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
 Retraining is not required. Exporting a different completed run is a separate
 [development operation](../../services/rag_api/README.md#candidate-reranker). Exports
 are immutable and include all weights/tokenizer/configuration hashes. Recreate
@@ -203,7 +203,7 @@ RAG and check availability and active mode. Missing weights preserve retrieval;
 No checkpoint is automatically downloaded at startup.
 
 The retired selector/verdict source and data are preserved at `60acff1`;
-use the [separate-checkout recovery instructions](../../docs/research/retired-models.md).
+use the [separate-checkout recovery instructions](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/research/retired-models.md).
 Their old local artifacts are not used by the current API.
 
 The previous frontend is recoverable from `a9f62a7:apps/web-legacy`. Inspect or

@@ -16,16 +16,16 @@ still required for retrieval; it was not trained by this project.
 
 Runtime scoring and ordering live in `services/rag_api/reranker.py` and
 `ranking_policy.py`, beside the transformer dependencies. Training remains in
-the [experiment](../experiments/harel/semantic-grounding-2026-10/README.md).
+the [experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/README.md).
 Production code never imports experiments.
 
 The selected model now has a separate [reranker-only CPU training image and uv
-project](../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
+project](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
 Dockerfile here remains the lightweight exporter/test environment.
 
 For another machine, restore the selected weights from the private
 [GitHub release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1).
-The [H1 handoff guide](../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)
+The [H1 handoff guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)
 provides checksums, restore commands and CPU/live validation. This inference
 route needs neither retraining nor Harel's local Python environment.
 
@@ -41,7 +41,7 @@ file hashes. See [setup](../services/rag_api/README.md#candidate-reranker).
 The ML image provides the exporter and its tests; its default command shows help.
 The old training Compose jobs, sklearn training extra, selector, verdict tree,
 their datasets and model-only tests were removed. Their versioned evidence and
-reproduction source remain in [Git history](../docs/research/retired-models.md).
+reproduction source remain in [Git history](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/research/retired-models.md).
 
 Candidate relevance is not claim truth. A missing correct candidate cannot be
 recovered by reordering. Unreviewed wording still needs clarification. Independent

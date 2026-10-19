@@ -4,6 +4,10 @@ Evidence-grounded checking of quantitative economic claims, built for Harvard
 AC215. Submit a claim, inspect official observations, and follow the calculation
 behind the verdict.
 
+This `milestone2` submission branch excludes `docs/` and `experiments/`.
+Links to their guides, evidence and training source use the preserved development
+commit. `packages/contracts/` remains here because the application requires it.
+
 The application combines FRED metadata retrieval, a project-trained MiniLM
 candidate reranker, rule-based claim interpretation, and deterministic numerical
 verification. **No LLM API key is required.** Candidate relevance is not a truth
@@ -16,19 +20,19 @@ mark remaining team acceptance as complete.
 
 | Deliverable | Files and evidence | Status |
 |---|---|---|
-| Environment setup | [Environment guide](docs/engineering/environment-setup.md), [quick start](#quick-start) | Documented |
-| Running local instances | [Screenshot](docs/milestones/ms2/evidence/harel-2026-10-19/running-instances.png), [raw output](docs/milestones/ms2/evidence/harel-2026-10-19/instances.txt), [live readiness screenshot](docs/milestones/ms2/evidence/harel-2026-10-19/rag-readiness.png) | Captured October 19; existing stack |
+| Environment setup | [Environment guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/engineering/environment-setup.md), [quick start](#quick-start) | Documented |
+| Running local instances | [Screenshot](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/running-instances.png), [raw output](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/instances.txt), [live readiness screenshot](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/rag-readiness.png) | Captured October 19; existing stack |
 | Runtime Dockerfiles | [API](services/api/Dockerfile), [RAG and ingestion](services/rag_api/Dockerfile), [frontend](apps/web/Dockerfile) | Implemented |
 | Python environments | [API pyproject](services/api/pyproject.toml) / [lock](services/api/uv.lock), [RAG pyproject](services/rag_api/pyproject.toml) / [lock](services/rag_api/uv.lock), [ML pyproject](ml/pyproject.toml) / [lock](ml/uv.lock) | Managed with uv |
 | Frontend environment | [package.json](apps/web/package.json), [npm lockfile](apps/web/package-lock.json) | Managed with npm |
 | Container orchestration | [compose.yaml](compose.yaml), [startup runbook](infra/runbooks/startup.md) | Ingestion plus three runtime services |
-| Training environment | [Dockerfile](experiments/harel/semantic-grounding-2026-10/Dockerfile), [pyproject](experiments/harel/semantic-grounding-2026-10/pyproject.toml), [uv lock](experiments/harel/semantic-grounding-2026-10/uv.lock), [training instructions](experiments/harel/semantic-grounding-2026-10/TRAINING.md), [exporter Dockerfile](ml/Dockerfile) | Separate reproducible job |
+| Training environment | [Dockerfile](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/Dockerfile), [pyproject](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/pyproject.toml), [uv lock](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/uv.lock), [training instructions](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/TRAINING.md), [exporter Dockerfile](ml/Dockerfile) | Separate reproducible job |
 | Credentials | [Key creation steps](infra/runbooks/credentials.md), [.env.example](.env.example) | Runtime injection; no supplied keys |
-| Claim, retrieved series and calculation | [Worked example and screenshots](docs/milestones/ms2/evidence/harel-2026-10-19/README.md), [request](docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json), [response](docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json), [logs](docs/milestones/ms2/evidence/harel-2026-10-19/runtime-log-excerpt.txt) | Fresh live capture |
+| Claim, retrieved series and calculation | [Worked example and screenshots](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/README.md), [request](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json), [response](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json), [logs](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-19/runtime-log-excerpt.txt) | Fresh live capture |
 | Evaluation | [Golden integration report](golden_dataset/integration-report-2026-10-18.md), [test guide](tests/README.md) | Recorded tests and development-set results |
 | DVC and Chroma recovery | [Snapshot pointer](data/index-backup.dvc), [recovery guide](infra/runbooks/restore.md) | Shared snapshot access and restore rehearsal pending |
-| Chunking comparison | [Existing integration evidence](docs/milestones/ms2/chunked-retrieval-integration.md) | Controlled with/without-chunking experiment pending |
-| Presentation | [Editable PowerPoint](docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](docs/milestones/ms2/presentation/README.md) | Assembled; team rehearsal and remaining-work update pending |
+| Chunking comparison | [Existing integration evidence](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/chunked-retrieval-integration.md) | Controlled with/without-chunking experiment pending |
+| Presentation | [Editable PowerPoint](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/presentation/README.md) | Assembled; team rehearsal and remaining-work update pending |
 
 The instances screenshot renders actual Docker command output for readability;
 it is not a Docker Desktop UI capture. The frontend screenshots use the real live
@@ -56,8 +60,8 @@ Missing exact observations, unsupported wording and ambiguous interpretations
 abstain rather than invent evidence. Causal claims and historical first-release
 claims remain unsupported. Units, seasonal adjustment and observation frequency
 must match the interpreted claim. See the
-[verification flow](docs/architecture/claim-verification-flow.md) and
-[time context guide](docs/milestones/ms2/grounding-time-context.md).
+[verification flow](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/architecture/claim-verification-flow.md) and
+[time context guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/grounding-time-context.md).
 
 ## Architecture
 
@@ -83,7 +87,7 @@ before verification.
 
 Ingestion finishes before RAG starts. The frontend proxies analysis requests to
 FastAPI. Training is a separate explicit job, not part of request handling or
-normal startup. See the [technical architecture](docs/architecture/current-technical-architecture.md).
+normal startup. See the [technical architecture](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/architecture/current-technical-architecture.md).
 
 ## Repository structure
 
@@ -97,10 +101,8 @@ ml/                 Shared grounding rules, period resolution and model exporter
 configs/            Pinned metadata and reviewed interpretation settings
 golden_dataset/    Team-authored claims, regression tests and recorded live results
 tests/             Shared backend unit, contract, integration and end-to-end tests
-experiments/        Dated investigations and isolated reranker training project
 scripts/            Explicit refresh, evaluation and smoke-test commands
 infra/              Operations, credentials guidance and recovery runbooks
-docs/               Architecture, decisions, research and milestone evidence
 artifacts/          Local generated model bundles and outputs; weights are ignored
 data/               Local data/workspace directories; not the runtime Chroma volume
 compose.yaml        Runtime pipeline and optional test containers
@@ -110,8 +112,9 @@ Python projects use `pyproject.toml` and `uv.lock`; the frontend uses npm and
 `package-lock.json`. Backend tests are centralized; frontend tests stay with the
 frontend. See the [test guide](tests/README.md).
 
-The selected reranker's [containerized training project](experiments/harel/semantic-grounding-2026-10/TRAINING.md)
-currently lives under `experiments/` with its own locked environment and Dockerfile.
+The selected reranker's [containerized training project](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/TRAINING.md)
+is preserved on the development branch with its own locked environment and Dockerfile.
+Run the optional `make train-reranker` and `make test-training` targets there.
 Production code never imports experiments or golden answer specifications.
 Exported inference files are restored into `artifacts/` and mounted read-only by RAG.
 
@@ -142,7 +145,7 @@ not the browser. See the [credentials runbook](infra/runbooks/credentials.md).
 
 Download the private [series-reranker-v1 release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1)
 and follow the **Download and restore** section of the
-[checksum-verified handoff guide](docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
+[checksum-verified handoff guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
 Run its restore commands from the current checkout; its original branch narrative
 is historical. The destination is `artifacts/series-reranker-v1/`.
 
@@ -252,7 +255,7 @@ not held-out accuracy. The integration report records 3,422 passing API tests,
 browser validation. Counts describe that recorded run, not a new run on every
 checkout. See the [integration report](golden_dataset/integration-report-2026-10-18.md),
 [saved live responses](golden_dataset/results/integrated-live-2026-10-18.json),
-and [earlier evaluation history](docs/research/evaluation-report.md).
+and [earlier evaluation history](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/research/evaluation-report.md).
 
 ## Data and model versions
 
@@ -276,8 +279,8 @@ MiniLM is the only project-trained runtime model. `RERANKER_MODE=active` applies
 its ordering; `shadow` records a comparison and `off` disables it. Reranking cannot
 recover a candidate absent from retrieval. Training and export do not replace the
 selected artifact automatically. See [model setup](ml/README.md),
-[training](experiments/harel/semantic-grounding-2026-10/TRAINING.md), and
-[ranking decisions](docs/decisions/D22-active-reranking-and-model-retirement.md).
+[training](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/TRAINING.md), and
+[ranking decisions](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/decisions/D22-active-reranking-and-model-retirement.md).
 
 Metadata refresh is an explicit development operation, not a startup download:
 
@@ -293,14 +296,14 @@ a refresh. Generated examples have grounding labels, not assumed truth labels.
 
 ## Documentation and milestone evidence
 
-- [Documentation index](docs/README.md): architecture, engineering and research.
+- [Documentation index](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/README.md): architecture, engineering and research.
 - [Frontend guide](apps/web/README.md): development, demo boundaries and browser tests.
 - [RAG guide](services/rag_api/README.md) and [API guide](services/api/README.md): service setup and behavior.
 - [Contracts](packages/contracts/README.md): shared definitions and generation.
-- [MS2 evidence](docs/milestones/ms2/evidence/README.md): training, handoff and runtime records.
-- [Clean-checkout and training validation](docs/milestones/ms2/evidence/harel-2026-10-18/training-containers.md): commands, results and acceptance limits.
+- [MS2 evidence](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/README.md): training, handoff and runtime records.
+- [Clean-checkout and training validation](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/evidence/harel-2026-10-18/training-containers.md): commands, results and acceptance limits.
 - [Golden integration report](golden_dataset/integration-report-2026-10-18.md): current coverage and live evaluation.
-- [MS2 completion plan](docs/milestones/ms2/completion-plan-2026-10-18.md): dated responsibilities and remaining team/submission work.
+- [MS2 completion plan](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/completion-plan-2026-10-18.md): dated responsibilities and remaining team/submission work.
 
 Dated plans and release records preserve history; they do not establish that every
 planned feature or acceptance step is complete. Publishing to `main` is separate
@@ -312,6 +315,6 @@ Martin implemented FRED metadata acquisition, cleaning, embeddings and Chroma
 search, and recorded runtime/model-handoff validation. Harel's work includes
 claim grounding, deterministic verification, reranker research/integration,
 frontend integration, evaluation and reproducible training/runtime packaging.
-The [project guide](docs/PROJECT_GUIDE.md) and [tracker](docs/PROJECT_TRACKER.md)
+The [project guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/PROJECT_GUIDE.md) and [tracker](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/PROJECT_TRACKER.md)
 retain the team's dated ownership and planning records, including Pam's workstream.
 They distinguish planned responsibilities from completed evidence.

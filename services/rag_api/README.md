@@ -64,7 +64,7 @@ uv run --project ml --locked python -m antagonist_ml.training.export_reranker --
 ```
 
 This requires the existing trained checkpoint. On a fresh checkout, reproduce it
-using the [experiment instructions](../../experiments/harel/semantic-grounding-2026-10/README.md#files-and-reproduction).
+using the [experiment instructions](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/README.md#files-and-reproduction).
 Exports refuse to overwrite an existing artifact. The complete weights/tokenizer/
 configuration and manifest go into ignored `artifacts/series-reranker-v1/`.
 Every file is hashed; runtime validates the catalog, embedding revision,
@@ -105,8 +105,8 @@ deadline. The API warns about fallback. Check counters when assessing capacity.
 
 Rollback: set `RERANKER_MODE=off` and recreate only `rag_api` using the command
 above. No re-embedding, retraining or index rebuild is needed. See
-[active validation](../../docs/milestones/ms2/reranker-active.md) and
-[historical shadow validation](../../docs/milestones/ms2/reranker-shadow.md).
+[active validation](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-active.md) and
+[historical shadow validation](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-shadow.md).
 
 From the repository root:
 
@@ -122,7 +122,7 @@ only explicit metadata refresh and live numerical analysis need it.
 The exploration notebook remains available; its local database is separate from
 the Docker volume. A manually changed catalog requires new generated examples,
 reviewed semantic checks and a rebuilt image. See the
-[root quickstart](../../README.md) and [validation report](../../docs/milestones/ms2/fred-1000-expansion.md).
+[root quickstart](../../README.md) and [validation report](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/fred-1000-expansion.md).
 
 Live verification still uses `services/api/.../observations.py`, including exact
 date windows, decimal validation and consistent FRED realtime intervals. The

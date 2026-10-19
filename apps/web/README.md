@@ -2,7 +2,7 @@
 
 `apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the existing Antagonist API for single claims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
-The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
+The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
 ## Code boundaries
 
@@ -85,7 +85,7 @@ Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous i
 
 ## Relative and historical dates
 
-Single-claim requests include the browser time zone. The optional historical reference date anchors words such as today, yesterday and last month. The API returns its captured clock, reference date and resolved periods; inspect them under **How the claim was interpreted**. Inline rechecking keeps that reference date. Monthly/daily mismatches and ambiguous weekly ranges explain why clarification is needed. Missing observations are never replaced by nearby dates, and an old reference date does not request old data vintages. See the [grounding time guide](../../docs/milestones/ms2/grounding-time-context.md) for supported grammar and boundaries.
+Single-claim requests include the browser time zone. The optional historical reference date anchors words such as today, yesterday and last month. The API returns its captured clock, reference date and resolved periods; inspect them under **How the claim was interpreted**. Inline rechecking keeps that reference date. Monthly/daily mismatches and ambiguous weekly ranges explain why clarification is needed. Missing observations are never replaced by nearby dates, and an old reference date does not request old data vintages. See the [grounding time guide](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/grounding-time-context.md) for supported grammar and boundaries.
 
 ## Feature support and remaining backend gaps
 
@@ -201,7 +201,7 @@ There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8c
 
 CI also scans the shipped Nginx image with digest-pinned Trivy and fails on high/critical findings, including those without fixes. Node, Playwright and Nginx base images are pinned by digest. Review updates monthly and when advisories appear: resolve the desired tag with `docker buildx imagetools inspect`, update its digest, rebuild, run both browser suites, and rerun the container scan before committing. Keep the Playwright image version aligned with its npm package; review screenshot changes explicitly.
 
-The checks are named `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The work was developed on `refactor/canonical-frontend`; the [October 17 release record](../../docs/milestones/ms2/frontend-integration-2026-10-17.md) describes the publication scope and validation.
+The checks are named `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The work was developed on `refactor/canonical-frontend`; the [October 17 release record](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/frontend-integration-2026-10-17.md) describes the publication scope and validation.
 
 ## Next integration boundary
 
@@ -214,4 +214,4 @@ Antagonist uses a neutral, typography-led interface. The Perspectives screen cen
 The October 18 release pins Alpine `libexpat=2.9.0-r0` on the existing Nginx
 base digest to fix CVE-2026-77214, then returns to UID 101. Replace this explicit
 package pin when adopting a reviewed base digest containing the fix. See
-[release validation](../../docs/milestones/ms2/reranker-active.md).
+[release validation](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-active.md).

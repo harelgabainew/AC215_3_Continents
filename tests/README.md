@@ -11,7 +11,7 @@ docker compose --profile test run --build --rm ml-tests
 docker compose build web
 ```
 
-The separate [reranker-only CPU training environment](../experiments/harel/semantic-grounding-2026-10/TRAINING.md)
+The separate [reranker-only CPU training environment](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/experiments/harel/semantic-grounding-2026-10/TRAINING.md)
 has its own container tests:
 
 ```powershell
@@ -50,11 +50,11 @@ and scans the shipped image for high/critical vulnerabilities. The temporary
 build-only advisory exception and image-update procedure are in the
 [frontend maintenance guide](../apps/web/README.md#dependency-and-image-maintenance).
 Release counts and validation scope are recorded in the
-[October 17 update](../docs/milestones/ms2/frontend-integration-2026-10-17.md).
-The [active reranker validation](../docs/milestones/ms2/reranker-active.md) records
+[October 17 update](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/frontend-integration-2026-10-17.md).
+The [active reranker validation](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-active.md) records
 the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 279 real HTTP ranking checks and unchanged live factual results. Earlier
-[shadow validation](../docs/milestones/ms2/reranker-shadow.md) remains history.
+[shadow validation](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-shadow.md) remains history.
 
 ## Test map
 
@@ -120,6 +120,6 @@ tests is still future work, not additional passing coverage.
 metadata paired with frozen model outputs. It is an inference parity check, not
 an independent quality benchmark. `scripts/smoke_reranker.py` separately compares
 real HTTP results before/after shadow activation and exercises concurrent calls.
-See the [reranker validation and commands](../docs/milestones/ms2/reranker-shadow.md).
+See the [reranker validation and commands](https://github.com/harelgabainew/AC215_3_Continents/blob/c9aa7511b56e0c6cb65b6905346ba9f5093bc61c/docs/milestones/ms2/reranker-shadow.md).
 
 `scripts/smoke_reranker_active.py` checks active HTTP order against saved real checkpoint predictions, candidate preservation, concurrency and optional pre-retirement factual comparison. Its inputs and limitations are in the active validation report.
