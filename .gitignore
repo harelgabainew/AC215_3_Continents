@@ -25,6 +25,7 @@ coverage/
 # Submission branch exclusions
 /docs/
 /experiments/
+/infra/
 /contribution.md
 /CONTRIBUTING.md
 /.editorconfig
