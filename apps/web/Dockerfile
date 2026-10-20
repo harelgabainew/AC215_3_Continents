@@ -14,9 +14,10 @@ ENV CI=true
 CMD ["npm", "run", "test:browser"]
 
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:782bb89768cc87b7f95c18b95baa1af250e5d451f26794f59363540161147c01 AS runtime
-# The pinned upstream image predates the CVE-2026-77214 fix.
+# The pinned upstream image predates the CVE-2026-77214 (libexpat) and
+# CVE-2026-88806 (libx11) fixes.
 USER root
-RUN apk add --no-cache libexpat=2.9.0-r0
+RUN apk add --no-cache libexpat=2.9.0-r0 libx11=1.8.14-r0
 USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/web/dist/client /usr/share/nginx/html
