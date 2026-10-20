@@ -99,14 +99,19 @@ docker run --rm --network none `
   --entrypoint python the-antagonist-rag -c "from pathlib import Path; import shutil; assert not any(Path('/restore').iterdir()), 'Target must be empty'; shutil.copytree('/backup/chroma', '/restore', dirs_exist_ok=True)"
 ```
 
-Start **only** RAG, not Compose ingestion. No host ports, provider credentials
-or network access are supplied. Reranking is deliberately off: this tests index
-recovery, not the separate model release.
+Start a Chroma server on the restored volume and **only** RAG, not Compose
+ingestion. They share an internal network with no host ports or internet access,
+and no provider credentials are supplied. Reranking is deliberately off: this
+tests index recovery, not the separate model release.
 
 ```powershell
-docker run --detach --name $testName --network none `
-  --mount "type=volume,source=$testName,target=/app/services/rag_api/chroma" `
+docker network create --internal $testName
+docker run --detach --name "$testName-chroma" --network $testName --network-alias chroma `
+  --mount "type=volume,source=$testName,target=/data" `
+  --env ANONYMIZED_TELEMETRY=FALSE chromadb/chroma:1.5.9
+docker run --detach --name $testName --network $testName `
   --mount "type=volume,source=the-antagonist_hf-cache,target=/root/.cache/huggingface,readonly" `
+  --env CHROMA_URL=http://chroma:8000 `
   --env HF_HUB_OFFLINE=1 --env TRANSFORMERS_OFFLINE=1 `
   --env RERANKER_MODE=off the-antagonist-rag
 docker logs --tail 20 $testName
@@ -152,8 +157,9 @@ before changing the assertions.
 After saving the results, remove **only the named test resources**:
 
 ```powershell
-docker stop $testName
-docker rm $testName
+docker stop $testName "$testName-chroma"
+docker rm $testName "$testName-chroma"
+docker network rm $testName
 docker volume rm $testName
 ```
 
@@ -171,7 +177,7 @@ Backups are manual, not part of every startup:
 2. Move the old local `data/index-backup/` bundle to a separate, explicitly named
    temporary location. Create a fresh `data/index-backup/` directory.
 3. Copy the entire stopped database with
-   `docker cp the-antagonist-rag_api-1:/app/services/rag_api/chroma data\index-backup\chroma`.
+   `docker cp the-antagonist-chroma-1:/data data\index-backup\chroma`.
    Do not merge a new copy into an old backup directory.
 4. Write a new `manifest.json` using the actual catalog hash, embedding
    model/revision, document policy, UTC creation time and backup checkout.
@@ -187,7 +193,7 @@ Do not run DVC garbage collection or manually remove remote objects without
 deciding which historical snapshots must remain restorable.
 
 If no compatible snapshot exists, use the [RAG startup/rebuild procedure](../../services/rag_api/README.md).
-Stop RAG before ingestion opens the same embedded store. Rebuilding from pinned
+Ingestion writes through the Chroma server, so RAG can keep running. Rebuilding from pinned
 metadata needs no FRED key, but the initial encoder download needs network
 access. This is rebuilding, not restoring a saved index.
 

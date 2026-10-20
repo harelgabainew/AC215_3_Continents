@@ -211,7 +211,10 @@ Discussion extraction, opinion classification, competing interpretations, OCR, s
 
 Antagonist uses a neutral, typography-led interface. The Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
 
-The October 18 release pins Alpine `libexpat=2.9.0-r0` on the existing Nginx
-base digest to fix CVE-2026-77214, then returns to UID 101. Replace this explicit
-package pin when adopting a reviewed base digest containing the fix. See
-[release validation](../../docs/milestones/ms2/reranker-active.md).
+The Nginx base is pinned to the October 19 `stable-alpine` digest (nginx 1.30.6,
+Alpine 3.24.2), which ships `libexpat` 2.9.0-r0 (CVE-2026-77214) and `libx11`
+1.8.14-r0 (CVE-2026-88806). It replaces the October 18 release's explicit
+`apk add` package pins on the older digest; see
+[release validation](../../docs/milestones/ms2/reranker-active.md). When the CI
+image scan flags a base-image package, prefer a newer reviewed digest over
+re-adding package pins.
