@@ -1,6 +1,8 @@
 from pathlib import Path
+from urllib.parse import urlsplit
 import hashlib
 import json
+import os
 
 import chromadb
 import torch
@@ -26,17 +28,33 @@ INDEX_HASH = hashlib.sha256(
 COLLECTION = f"fred_series_{FINGERPRINT[:16]}_{INDEX_HASH[:16]}"
 
 
+def make_client(path: str | Path, url: str | None = None):
+    """Chroma server at CHROMA_URL (e.g. http://chroma:8000); embedded at path if unset."""
+    url = url or os.environ.get("CHROMA_URL")
+    if not url:
+        return chromadb.PersistentClient(path=str(path))
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        raise ValueError(f"CHROMA_URL must be http(s)://host[:port], got {url!r}")
+    ssl = parts.scheme == "https"
+    return chromadb.HttpClient(
+        host=parts.hostname, port=parts.port or (443 if ssl else 80), ssl=ssl
+    )
+
+
 class FredVectorStore:
-    def __init__(self, path: str | Path = Path(__file__).parent / "chroma") -> None:
+    def __init__(
+        self,
+        path: str | Path = Path(__file__).parent / "chroma",
+        url: str | None = None,
+    ) -> None:
         self.model = SentenceTransformer(
             MODEL,
             revision=REVISION,
             config_kwargs={"vision_config": None, "audio_config": None},
             model_kwargs={"torch_dtype": torch.float32},
         )
-        self.collection = chromadb.PersistentClient(
-            path=str(path)
-        ).get_or_create_collection(
+        self.collection = make_client(path, url).get_or_create_collection(
             name=COLLECTION,
             configuration={"hnsw": {"space": "cosine"}},
             metadata=INDEX_METADATA,
