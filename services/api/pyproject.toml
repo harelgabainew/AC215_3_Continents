@@ -5,6 +5,7 @@ requires-python = ">=3.13,<3.14"
 dependencies = [
   "antagonist-contracts", "antagonist-ml", "fastapi==0.142.2",
   "uvicorn==0.54.0", "httpx==0.28.1", "pyyaml==6.0.2",
+  "python-json-logger==4.1.0",
 ]
 
 [dependency-groups]

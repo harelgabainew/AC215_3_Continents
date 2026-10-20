@@ -2,6 +2,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import hashlib
 import json
+import logging
 import os
 
 import chromadb
@@ -26,20 +27,25 @@ INDEX_HASH = hashlib.sha256(
     json.dumps(INDEX_METADATA, sort_keys=True).encode()
 ).hexdigest()
 COLLECTION = f"fred_series_{FINGERPRINT[:16]}_{INDEX_HASH[:16]}"
+LOGGER = logging.getLogger(__name__)
 
 
 def make_client(path: str | Path, url: str | None = None):
     """Chroma server at CHROMA_URL (e.g. http://chroma:8000); embedded at path if unset."""
     url = url or os.environ.get("CHROMA_URL")
     if not url:
+        LOGGER.info("chroma_client", extra={"mode": "embedded", "path": str(path)})
         return chromadb.PersistentClient(path=str(path))
     parts = urlsplit(url)
     if parts.scheme not in ("http", "https") or not parts.hostname:
         raise ValueError(f"CHROMA_URL must be http(s)://host[:port], got {url!r}")
     ssl = parts.scheme == "https"
-    return chromadb.HttpClient(
-        host=parts.hostname, port=parts.port or (443 if ssl else 80), ssl=ssl
+    port = parts.port or (443 if ssl else 80)
+    LOGGER.info(
+        "chroma_client",
+        extra={"mode": "server", "host": parts.hostname, "port": port, "ssl": ssl},
     )
+    return chromadb.HttpClient(host=parts.hostname, port=port, ssl=ssl)
 
 
 class FredVectorStore:

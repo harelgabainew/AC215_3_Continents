@@ -1,24 +1,47 @@
+import logging
 from contextlib import asynccontextmanager
+from time import perf_counter
 from typing import Annotated
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, StringConstraints
 
-from services.rag_api.chroma_store import FredVectorStore, REVISION
+from services.rag_api.chroma_store import COLLECTION, FredVectorStore, REVISION
 from services.rag_api.catalog import IDS, FINGERPRINT
 from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
+from services.rag_api.logger import (
+    add_request_logging,
+    elapsed_ms,
+    setup_logging,
+    text_fields,
+)
 from services.rag_api.reranker import CandidateReranker
+
+setup_logging("rag_api")
+LOGGER = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    started = perf_counter()
     app.state.store = FredVectorStore()  # loads the model once, at startup
     app.state.reranker = CandidateReranker.from_env(REVISION)
+    LOGGER.info(
+        "startup_completed",
+        extra={
+            "collection": COLLECTION,
+            "chunk_count": app.state.store.collection.count(),
+            "embedding_revision": REVISION,
+            "reranker": app.state.reranker.status(),
+            "duration_ms": elapsed_ms(started),
+        },
+    )
     yield
 
 
 app = FastAPI(title="RAG API", lifespan=lifespan)
+add_request_logging(app, frozenset({"/ready"}))
 
 
 class SearchRequest(BaseModel):
@@ -33,7 +56,16 @@ class SearchRequest(BaseModel):
 def ready(request: Request):
     store = request.app.state.store
     records = store.collection.get(include=[])
-    if set(records["ids"]) != EXPECTED_IDS:
+    found = set(records["ids"])
+    if found != EXPECTED_IDS:
+        LOGGER.warning(
+            "index_incomplete",
+            extra={
+                "expected_chunks": len(EXPECTED_IDS),
+                "missing_chunks": len(EXPECTED_IDS - found),
+                "unexpected_chunks": len(found - EXPECTED_IDS),
+            },
+        )
         return JSONResponse(
             status_code=503,
             content={
@@ -55,13 +87,34 @@ def ready(request: Request):
 @app.post("/search")
 def search(body: SearchRequest, request: Request) -> list[dict]:
     store = request.app.state.store
+    started = perf_counter()
     results = (
         store.semantic_search(body.query, top_k=body.top_k)
         if body.semantic_only
         else store.search(body.query, top_k=body.top_k)
     )
+    retrieval_ms = elapsed_ms(started)
+    reranked = perf_counter()
     results = request.app.state.reranker.apply(
         body.query, results, semantic_only=body.semantic_only
+    )
+    LOGGER.info(
+        "search_completed",
+        extra={
+            **text_fields("query", body.query),
+            "top_k": body.top_k,
+            "semantic_only": body.semantic_only,
+            "results": [
+                {
+                    "id": row["id"],
+                    "match_type": row["match_type"],
+                    "distance": round(row["distance"], 4),
+                }
+                for row in results
+            ],
+            "retrieval_ms": retrieval_ms,
+            "rerank_ms": elapsed_ms(reranked),
+        },
     )
     return [
         {
