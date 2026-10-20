@@ -4,11 +4,16 @@ The pinned `configs/fred_catalog.json` contains metadata for 1,000 popular FRED
 series. Explicit `scripts/refresh_fred_catalog.py` refreshes it using a FRED key;
 startup does not call FRED or fetch numerical observations.
 
-Compose runs `python -m services.rag_api.ingest`, then starts this API. Ingestion
-embeds metadata in batches of 32 and resumes an incomplete initial index.
+Compose starts a `chroma` server, runs `python -m services.rag_api.ingest`, then
+starts this API. Ingestion and the API both connect to the server at `CHROMA_URL`
+(`http://chroma:8000` in the root `compose.yaml`; change it on both services to
+use a hosted server). Without `CHROMA_URL` the store falls back to embedded
+Chroma on local disk, which the offline tests use.
+
+Ingestion embeds metadata in batches of 32 and resumes an incomplete initial index.
 A complete index is reused without writes. The collection name includes the
 metadata content hash and a hash of the encoder/document policy; earlier
-collections are retained in the same volume. No database deletion is needed.
+collections are retained on the server. No database deletion is needed.
 
 Martin's sentence chunking preserves cleaned notes instead of truncating them.
 Each chunk repeats the title, units, frequency and seasonal adjustment. Notes
@@ -97,6 +102,9 @@ for an incomplete index.
 
 Structured logs contain a query hash, candidate IDs, proposed order, scores,
 model/policy versions and scoring time; no original claim or exception text.
+Each search also logs `search_completed` (query hash and length, returned IDs,
+match types, distances, retrieval and rerank time). See the
+[log format](../api/README.md#logs) shared with the analysis API.
 One inference runs at a time. Active calls wait at most two seconds for the lock;
 on contention they return original candidates with `busy`. Shadow calls skip
 immediately when busy. An inference exception returns original candidates with
@@ -115,8 +123,8 @@ docker compose up --build -d
 docker compose --profile test run --build --rm rag-tests
 ```
 
-Volumes: `the-antagonist_chroma` for metadata/documents/embeddings,
-`the-antagonist_hf-cache` for model files. Search and ingestion need no API key;
+Volumes: `the-antagonist_chroma` (mounted only in the `chroma` server, at `/data`)
+for metadata/documents/embeddings, `the-antagonist_hf-cache` for model files. Search and ingestion need no API key;
 only explicit metadata refresh and live numerical analysis need it.
 
 The exploration notebook remains available; its local database is separate from
@@ -130,8 +138,8 @@ proposed RAG `/data` endpoint is deferred; `fred.get_data` remains only an
 exploration-notebook helper and is not used by verification or training.
 The root `.env` supplies `FRED_API_KEY` to the analysis API, not to RAG ingestion.
 
-For a running stack, stop the services before ingestion opens the shared Chroma
-volume, then start the new images:
+Ingestion writes through the Chroma server, so it no longer needs exclusive
+access to the volume. To pick up new images:
 
 ```powershell
 docker compose down

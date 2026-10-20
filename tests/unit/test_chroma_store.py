@@ -1,3 +1,4 @@
+import os
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -11,6 +12,7 @@ from services.rag_api.chroma_store import (
     MODEL,
     REVISION,
     FredVectorStore,
+    make_client,
 )
 
 from services.rag_api.chunking import CHUNK_WORDS, build_chunks, chunk_sentences
@@ -20,6 +22,10 @@ MODULE = "services.rag_api.chroma_store"
 
 class ChromaStoreTests(unittest.TestCase):
     def setUp(self) -> None:
+        env_patch = patch.dict("os.environ")
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
+        os.environ.pop("CHROMA_URL", None)
         client_patch = patch(f"{MODULE}.chromadb.PersistentClient")
         model_patch = patch(f"{MODULE}.SentenceTransformer")
         self.client_factory = client_patch.start()
@@ -219,3 +225,36 @@ class IndexCompatibilityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClientSelectionTests(unittest.TestCase):
+    def setUp(self) -> None:
+        env_patch = patch.dict("os.environ")
+        env_patch.start()
+        self.addCleanup(env_patch.stop)
+        os.environ.pop("CHROMA_URL", None)
+        http_patch = patch(f"{MODULE}.chromadb.HttpClient")
+        local_patch = patch(f"{MODULE}.chromadb.PersistentClient")
+        self.http = http_patch.start()
+        self.local = local_patch.start()
+        self.addCleanup(http_patch.stop)
+        self.addCleanup(local_patch.stop)
+
+    def test_embedded_when_url_unset(self):
+        make_client(Path("test_chroma"))
+        self.local.assert_called_once_with(path="test_chroma")
+        self.http.assert_not_called()
+
+    def test_server_from_env(self):
+        os.environ["CHROMA_URL"] = "http://chroma:8000"
+        make_client(Path("test_chroma"))
+        self.http.assert_called_once_with(host="chroma", port=8000, ssl=False)
+        self.local.assert_not_called()
+
+    def test_https_defaults_to_443(self):
+        make_client(Path("unused"), "https://chroma.example.com")
+        self.http.assert_called_once_with(host="chroma.example.com", port=443, ssl=True)
+
+    def test_rejects_url_without_scheme(self):
+        with self.assertRaisesRegex(ValueError, "CHROMA_URL"):
+            make_client(Path("unused"), "chroma:8000")

@@ -14,6 +14,7 @@ dependencies = [
     "transformers==5.19.0",
     "uvicorn==0.54.0",
     "pyyaml==6.0.2",
+    "python-json-logger==4.1.0",
 ]
 
 [dependency-groups]
