@@ -112,7 +112,7 @@ class CandidateReranker:
             except Exception as error:
                 # No exception text or filesystem paths in public status/logs.
                 instance.error = type(error).__name__
-                LOGGER.warning(json.dumps({"event": "reranker_unavailable", "error_type": instance.error}))
+                LOGGER.warning("reranker_unavailable", extra={"error_type": instance.error})
         return instance
 
     def status(self):
@@ -156,7 +156,7 @@ class CandidateReranker:
             self._inference_lock.release()
         event["latency_ms"] = round((perf_counter() - started) * 1000, 3)
         self._count(event["outcome"])
-        LOGGER.info(json.dumps(event, allow_nan=False))
+        LOGGER.info(event["event"], extra=event)
         return event
 
     def apply(self, query, records, *, semantic_only=False):

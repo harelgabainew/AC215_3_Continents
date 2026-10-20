@@ -58,3 +58,25 @@ records for independently recognized metrics. It still validates chunk/catalog
 provenance, and never manufactures an indexed candidate. No runtime imports an
 experiment or the golden answer specifications. See the
 [dataset integration report](../../golden_dataset/integration-report-2026-10-18.md).
+
+## Logs
+
+Both this API and the RAG service write one JSON object per line to stdout
+(`python-json-logger`, configured in `logger.py`). Every line has `service`,
+`levelname`, `name` and `message`; lines written during a request also carry a
+`correlation_id`. It is taken from an incoming `X-Request-ID` header (or
+generated), returned in the response header and forwarded to the RAG service,
+so one claim can be followed across both:
+
+```powershell
+docker compose logs api rag_api | Select-String '"correlation_id": "<id>"'
+```
+
+Each request logs `request_completed` (method, path, status, duration). Health
+and readiness probes log at DEBUG unless they fail. `analysis_completed` records
+the verdict, eligibility, reason codes, chosen series, candidates and per-stage
+timings; `analysis_failed`, `rag_search_failed` and `fred_request_failed`
+identify the failing stage. Claim text is never logged (REQ-NFR-004): only its
+SHA-256 and length. The FRED key is never logged; `httpx` request logging is
+capped at WARNING because FRED URLs contain it. Set `LOG_LEVEL=DEBUG` to include
+probes and per-call RAG/FRED timings.

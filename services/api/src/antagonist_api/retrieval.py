@@ -1,11 +1,16 @@
 """HTTP adapter for Martin's metadata search service."""
 
+import logging
 import os
+from time import perf_counter
 import httpx
 from pydantic import ValidationError
 from antagonist_contracts import SeriesCandidate
 from .catalog import CATALOG
 from .errors import DependencyUnavailable
+from .logger import REQUEST_ID_HEADER, correlation_id_ctx, elapsed_ms
+
+LOGGER = logging.getLogger(__name__)
 
 
 class SeriesRetriever:
@@ -33,10 +38,13 @@ class SeriesRetriever:
         return candidates
 
     def _search(self, text: str, top_k: int) -> list[SeriesCandidate]:
+        started = perf_counter()
+        request_id = correlation_id_ctx.get()
         try:
             response = httpx.post(
                 f"{self.base_url}/search",
                 json={"query": text, "top_k": top_k},
+                headers={REQUEST_ID_HEADER: request_id} if request_id else None,
                 timeout=60,
             )
             response.raise_for_status()
@@ -97,8 +105,29 @@ class SeriesRetriever:
                         source_url=approved["source_url"],
                     )
                 )
+            LOGGER.debug(
+                "rag_search_completed",
+                extra={
+                    "top_k": top_k,
+                    "returned": len(records),
+                    "accepted": len(candidates),
+                    "duration_ms": elapsed_ms(started),
+                },
+            )
             return candidates
-        except (httpx.HTTPError, ValueError, KeyError, TypeError, ValidationError):
+        except (httpx.HTTPError, ValueError, KeyError, TypeError, ValidationError) as error:
+            LOGGER.error(
+                "rag_search_failed",
+                extra={
+                    "error_type": type(error).__name__,
+                    "status_code": error.response.status_code
+                    if isinstance(error, httpx.HTTPStatusError)
+                    else None,
+                    # Only our own compatibility messages; other errors may echo payloads.
+                    "reason": str(error) if type(error) is ValueError else None,
+                    "duration_ms": elapsed_ms(started),
+                },
+            )
             raise DependencyUnavailable(
                 "The retrieval service is unavailable or its metadata is incompatible. Rebuild the index and retry."
             ) from None
