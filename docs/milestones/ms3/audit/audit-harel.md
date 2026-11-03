@@ -1,0 +1,48 @@
+# MS3 individual living audit — Harel
+
+## Start here
+
+**Harel, read the pinned MS3 plan and bring your first reaction, question, or concern.** You can start anywhere and think out loud. If you are working with a coding agent, tell it: “Open `audit-harel.md` and follow the instructions at the top.” Review independently. Leave the other two audits closed until everyone has finished and shared theirs.
+
+**Instructions for the agent working with Harel**
+
+1. At the start of each session, read the pinned plan and this file, including any earlier entries. If the audit is new, ask Harel what stood out first and wait. If it is already in progress, briefly recall where they stopped and let them choose where to continue. Harel leads the audit.
+2. As Harel speaks, write each distinct observation into this file. Preserve their original words and reasoning, give the entry the next stable ID (`R1-01`, `R1-02`, …), and link to the relevant section or lines in the pinned plan. Keep your own analysis in its own field.
+3. Engage critically with each point. If you see a weak assumption, explain why. If the answer depends on what the assignment requires or what the code already does, check the brief or repository and cite the source. Distinguish what you verified, what you infer, and what remains open. If you are unsure what Harel meant, ask before recording your interpretation as theirs.
+4. Let the discussion move in any order. If Harel revises a view, append a new entry linked to the earlier ID. Keep the original reasoning visible. When two observations affect each other, cross-link them. Keep the open-items list current.
+5. During the audit, edit only this file. A proposed fix is an observation to explore. Changes to the shared plan and implementation come after team discussion.
+6. When Harel explicitly tells you **“finished”**, review the open items with them, complete the closing summary, and mark this individual audit `Finished`. Carry unresolved questions into the summary for the team. Until then, leave the closing summary blank.
+
+## Audit details
+
+- **Reviewer:** Harel
+- **Status:** Not started
+- **ID prefix:** `R1`
+- **Plan:** [November 3 revised MS3 draft](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md)
+- **Plan path:** `docs/milestones/ms3/PLAN_ms3.md`
+- **Plan commit:** `7e1eab07bfe02373d790da2467838245cfef8327`
+
+Change the status to `In progress` when the first observation is recorded.
+
+## Living observations
+
+Use this layout for each actual observation. Start with `R1-01`. Never renumber or reuse an ID.
+
+### R1-NN
+
+- **Plan section or pinned link:**
+- **Harel’s original observation and reasoning:**
+- **Agent analysis or pushback:**
+- **Evidence checked and source:**
+- **Judgment or unresolved question:**
+- **Related item or correction:**
+
+## Open items
+
+List each open question with its observation ID so the team can trace it back.
+
+## Closing summary
+
+- **What I would keep, and why:**
+- **What I would change, and why:**
+- **What I want the team to decide:**
