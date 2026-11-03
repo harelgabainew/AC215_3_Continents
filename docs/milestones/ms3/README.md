@@ -1,5 +1,13 @@
-# MS3
+# Milestone 3
 
-> **TODO — Future milestone**
+The [MS3 implementation plan](PLAN.md), prepared October 23, 2026, defines the
+required ERE training, evaluation, deployment and monitoring work through the
+November 12 submission. It includes proposed owners, acceptance criteria,
+decision gates and a completion tracker.
 
-Proposed: stronger grounding model, structured parsing, better serving/evaluation, limited discussion extraction. (Guide §13). This is a proposed progression, not the course rubric. Reconcile it with the official MS3 requirements when they are published.
+The exact ERE model remains open for discussion. Bounded multi-claim verification
+is conditional on core progress; debate agents are optional. The plan describes
+intended work, not completed capabilities.
+
+See the [official MS3 guidelines](https://harvard-iacs.github.io/2026-AC215/milestone3/)
+for the course requirements.

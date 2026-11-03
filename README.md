@@ -200,6 +200,31 @@ docker compose down
 
 This keeps your saved index and model cache for the next start.
 
+### Optional: shorter commands with just
+
+The root [justfile](justfile) provides named shortcuts for the commands above.
+It is optional: Docker Compose runs the services, and uv manages Python
+dependencies. Install just once on Windows:
+
+```powershell
+winget install --id Casey.Just --exact --source winget --scope user
+```
+
+Reopen your terminal after installation; restart VS Code if it still cannot find
+`just`. From the project folder, run `just` to list the available recipes.
+
+| Command | Action |
+|---|---|
+| `just up` | Build and start the application, waiting for healthy services |
+| `just status` | Show services and the ingestion job |
+| `just logs` | Show recent service logs |
+| `just test` | Run API, RAG and model-export tests, then the frontend build checks |
+| `just smoke` | Check the running application against real FRED data; requires uv |
+| `just down` | Stop the application while keeping saved volumes |
+
+To inspect a command without executing it, use `just --dry-run up`.
+The original Docker and uv commands remain available.
+
 <details>
 <summary>Optional: run the automated live check</summary>
 

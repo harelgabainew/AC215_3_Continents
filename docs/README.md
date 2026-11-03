@@ -8,6 +8,7 @@ for the preceding implementation record.
 
 | Guide | Purpose |
 |---|---|
+| [Milestone 3 implementation plan](milestones/ms3/PLAN.md) | ERE scope, evaluation, cloud workflow, owners, schedule and acceptance criteria |
 | [Technical architecture](architecture/current-technical-architecture.md) | Components, storage, frontend boundaries, models, containers and interfaces |
 | [Pipeline logic and flow](architecture/claim-verification-flow.md) | Request decisions, calculations, verdict meanings and worked examples |
 | [Active reranking and classifier retirement](milestones/ms2/reranker-active.md) | Current behavior, before/after tests, measured gains/regressions and rollback |
