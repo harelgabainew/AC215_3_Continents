@@ -10,6 +10,13 @@
 
 Paths in this document are repository-relative unless linked. **Existing** means inspected code; **new** means proposed work. Numerical scope limits and evaluation gates below are draft engineering choices, not measurements or additional statements attributed to Harel.
 
+**Pre-implementation work requested November 4:** align the repository's Markdown
+guides with the inspected implementation, current working allocation and this plan;
+preserve historical evidence and the pinned audit target. The
+[documentation map](../../README.md#documentation-maintenance),
+[agent guide](../../../AGENTS.md) and [tracker](../../PROJECT_TRACKER.md#task-board)
+record that preparation. This documentation work does not implement MS3 features.
+
 ## 1. The result we are building
 
 Move Antagonist from checking one economic claim per request to analyzing a bounded economic argument: identify its claims and asserted reasoning, check eligible historical statements, assess which inference rules apply, obtain relevant empirical evidence, and explain what the evidence does and does not establish.
@@ -251,7 +258,10 @@ For this draft, “real-time” is provisionally interpreted as acquiring curren
 
 ### Research gate: November 4–5
 
-Harel and Martin share this investigation and record the decision in proposed `docs/milestones/ms3/ere-method-decision.md`. Pam checks the chosen training/serving resource requirements. Use one short investigation, not an open model tournament.
+Harel and Martin share this investigation and record the decision in the
+[open method decision record](ere-method-decision.md). Pam checks the chosen
+training/serving resource requirements. The template's existence does not resolve
+the gate. Use one short investigation, not an open model tournament.
 
 | Decision | Required output before the first full training run |
 |---|---|
@@ -579,7 +589,7 @@ The plan gives implementation locations and proposed defaults. The following are
 
 If the work exceeds capacity, reduce scope in this order: optional debate agents; elaborate graph/UI features; extra horizons/frequencies; number of model candidates/tuning runs; number of released target/relationship profiles. Preserve the generic eligibility path and disclose reduced coverage. Changes to the required minimum or evaluation protocol must be explicit, dated decisions.
 
-Do not quietly make extraction conditional again, drop required explanation, substitute a forecast for causal identification, or turn failed training into a fabricated prediction. A reduced but complete argument→evidence→explanation path is more useful than many disconnected prototypes, but it still must deliver the required course training/deployment workflow and the three agreed product contributions.
+Do not quietly make extraction conditional again, drop required explanation, substitute a forecast for causal identification, or turn failed training into a fabricated prediction. A reduced but complete argument→evidence→explanation path is more useful than many disconnected prototypes, but it still must deliver the required course training/deployment workflow and the three product contributions requested by Harel.
 
 If ERE cannot produce a defensible supported forecast/report by the integration gate, record that as a blocker and discuss a revised minimum with the team and TA. Reusing the existing reranker for new cloud training could address part of the engineering requirement, but it would not fulfill Harel's ERE product goal and must not be presented as doing so.
 

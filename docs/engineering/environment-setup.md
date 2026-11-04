@@ -6,11 +6,23 @@ Node 22.23.3 for the frontend build. Python dependencies use the committed uv lo
 frontend dependencies use `apps/web/package-lock.json` and `npm ci`. See the
 component Dockerfiles for exact pinned image versions/digests.
 
+This describes the existing local runtime inspected for the November 4 documentation
+pass. Dated host/test findings below remain historical validation, not tests rerun
+by that pass. ERE/provider/cloud environments are proposed in the
+[MS3 plan](../milestones/ms3/PLAN_ms3_v2.md); their commands and dependencies are not
+installed by the current projects.
+
 ## Complete local stack
 
 From the repository root, put `FRED_API_KEY` in the ignored `.env`, then follow the
 [startup runbook](../../infra/runbooks/startup.md). Docker builds and the first
 embedding-model download need network access. Live analysis requires FRED access.
+
+The optional root [justfile](../../justfile) wraps these commands: `just up`,
+`just status`, `just test`, `just smoke`, and `just down`. Use `just --dry-run up`
+to inspect the startup command. Compose remains the runtime, and uv/npm remain the
+dependency managers. Installation instructions are in the
+[root README](../../README.md#optional-shorter-commands-with-just).
 
 ## Frontend development
 
@@ -69,3 +81,16 @@ experiments, credentials, caches and model outputs.
 Git attributes preserve frozen training JSONL bytes and explicitly mark PNG
 snapshots/WOFF2 fonts as binary. These override the frontend text rule so a new
 checkout stays clean without normalizing binary bytes. Asset content is unchanged.
+
+## PowerShell and WSL
+
+Documented Windows commands use PowerShell. Set environment variables with its
+syntax there; in Bash/WSL use the equivalent shell syntax rather than pasting
+PowerShell assignments. Match the component's supported Python/Node environment.
+
+In Harel's Windows-mounted checkout under `/mnt/c/`, use the configured Windows
+`git.exe` from WSL for status, diff, commit and push. During this work it respected
+the checkout's line-ending/file-mode configuration and existing authentication;
+Linux Git reported misleading whole-tree changes. This is a checkout-specific
+note, not a requirement for native Linux clones. Inspect status before normalizing
+files or changing Git settings, and preserve committed `.gitattributes` behavior.

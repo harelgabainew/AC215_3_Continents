@@ -59,6 +59,22 @@ provenance, and never manufactures an indexed candidate. No runtime imports an
 experiment or the golden answer specifications. See the
 [dataset integration report](../../golden_dataset/integration-report-2026-10-18.md).
 
+## Implementation map and next boundary
+
+The active routes are defined in `src/antagonist_api/main.py`.
+`orchestration/analysis_pipeline.py` composes `retrieval.py`, the shared ML
+grounder, `observations.py` and the deterministic modules under `verification/`.
+`logger.py` supplies the logging behavior below.
+
+The separate `routes/`, `models/`, `config.py` and `dependencies.py` files are
+comment-only scaffolds; they are not alternative active implementations.
+Discussion and multimodal modules are also placeholders. The
+[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) makes argument extraction,
+independent subclaim checks, ERE client integration and an evidence-preserving
+explanation upcoming work. Harel and Martin share that implementation; Pam owns
+cloud deployment. Until it lands, discussion requests still return 501 and the
+API does not serve ERE predictions.
+
 ## Logs
 
 Both this API and the RAG service write one JSON object per line to stdout

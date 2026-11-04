@@ -109,6 +109,17 @@ docker network create --internal $testName
 docker run --detach --name "$testName-chroma" --network $testName --network-alias chroma `
   --mount "type=volume,source=$testName,target=/data" `
   --env ANONYMIZED_TELEMETRY=FALSE chromadb/chroma:1.5.9
+```
+
+Wait for the restored Chroma server before starting RAG. This probe uses the
+already-built RAG image as a temporary HTTP client on the internal network; it
+does not start ingestion or load a model. If the server is still starting, rerun
+the probe after checking its logs. Stop if it cannot become ready.
+
+```powershell
+docker run --rm --network $testName --entrypoint python the-antagonist-rag -c "from urllib.request import urlopen; response = urlopen('http://chroma:8000/api/v2/heartbeat', timeout=5); assert response.status == 200"
+if ($LASTEXITCODE -ne 0) { throw "Restored Chroma is not ready; inspect its logs before continuing." }
+
 docker run --detach --name $testName --network $testName `
   --mount "type=volume,source=the-antagonist_hf-cache,target=/root/.cache/huggingface,readonly" `
   --env CHROMA_URL=http://chroma:8000 `
@@ -218,3 +229,8 @@ recover individual files with Git; avoid overwriting unrelated current work.
 The October 19 rehearsal establishes Chroma snapshot recovery on Martin's
 machine with a warmed encoder cache. Model recovery, cold-machine acceptance and
 full application/FRED checks are separate; they are not established by it.
+
+This runbook restores the metadata index and existing reranker. The
+[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) proposes separate ERE history
+snapshots, trained artifacts and cloud revisions. Their recovery procedures
+belong with that implementation; this DVC index backup does not contain them.

@@ -1,7 +1,8 @@
 # Model card: active MiniLM candidate reranker
 
-Owner: Harel. Updated October 18, 2026. Independent human review and broader
-generalization remain unfinished.
+Original model-card owner: Harel; model release dated October 18, 2026.
+Evidence navigation reconciled November 4 without new model measurements.
+Independent human review and broader generalization remain unfinished.
 
 The project's remaining fine-tuned runtime model is the cross-encoder from
 experiment A. It scores query/metadata pairs and reorders at most five retrieved
@@ -26,10 +27,14 @@ regressions, source groups and reused development data. Official-release ranking
 still weakens slightly. Scores are uncalibrated relevance logits, never truth
 probabilities. Reordering cannot recover a candidate missing from retrieval.
 
-The later [raw-text golden evaluation](evaluation-report.md#october-18-joint-review-and-raw-text-application-evaluation)
-records one correct decided claim and 173 interpretation abstentions across 174
-original sentences. It measures full-pipeline coverage, not reranker top-1
-accuracy. The selected runtime weights remain unchanged. A separate [locked CPU
+The [early raw-text golden evaluation](evaluation-report.md#october-18-joint-review-and-raw-text-application-evaluation)
+is an archived pre-integration baseline: one correct decided claim and 173
+interpretation abstentions across 174 original sentences. Later
+[compositional integration](../../golden_dataset/integration-report-2026-10-18.md)
+recorded 163/174; the [October 20 check](../../README.md#latest-command-check-october-20-2026)
+recorded 159/174 with four HTTP 503 errors. These measure reused full-pipeline
+coverage, not reranker top-1 accuracy or untouched generalization. The selected
+runtime weights remained unchanged through those application changes. A separate [locked CPU
 training workflow](../../experiments/harel/semantic-grounding-2026-10/TRAINING.md)
 passed diagnostic short training/export/loading checks; that smoke model was
 not promoted and establishes no new quality gain.
@@ -39,3 +44,10 @@ application and preserved in Git history. Experimental B (retriever), C
 (extraction) and D (eligibility/ambiguity) remain outside production. The
 [experiment report](../../experiments/harel/semantic-grounding-2026-10/README.md)
 records their actual results and failures.
+
+Use the [versioned model handoff](../milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)
+for released-checkpoint access as an alternative to local reproduction. The
+[MS3 extractor selection](../milestones/ms3/PLAN_ms3_v2.md#5-argument-extraction-and-bounded-reasoning)
+and [ERE model work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
+are separate proposed components. They need their own provenance/evaluation;
+this MiniLM card does not imply either is implemented.

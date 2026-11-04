@@ -1,6 +1,7 @@
 # experiments/pam/notebooks
 
-> **TODO — Milestone 2** · Owner: Pam
+Personal sandbox · Owner: Pam. This directory describes a convention,
+not a completed capability or required milestone deliverable.
 
 Exploratory notebooks. Never the only implementation of a runtime capability; never imported by production code.
 

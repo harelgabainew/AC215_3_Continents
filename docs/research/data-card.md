@@ -1,8 +1,9 @@
 # Data card — FRED metadata index and catalog
 
 Owner: Martin (catalog/source review), Harel (model datasets). Updated October 19,
-2026. Source-use/redistribution review and independent human annotation remain
-separate acceptance work.
+2026. November 4 adds current-topology and proposed-MS3 navigation without
+changing that recorded evidence. Source-use/redistribution review and independent
+human annotation remain separate acceptance work.
 
 The committed [catalog](../../configs/fred_catalog.json) contains metadata for
 1,000 FRED series. The current document policy produces 1,288 chunks; ingestion
@@ -40,9 +41,29 @@ restore without ingestion, 1,000 series/1,288 chunks, exact lookup and semantic
 retrieval matching an ephemeral copy of the original database. This is not an
 independent retrieval-quality benchmark or a cold-machine rehearsal.
 
+## Current storage boundary and proposed MS3 data
+
+Compose now uses a separate Chroma server with its volume at `/data`; use the
+[current restore runbook](../../infra/runbooks/restore.md) for that topology.
+The October 19 restore account above remains its original evidence, not a new
+server-mode restore performed during this documentation update.
+
+The [MS3 data plan](../milestones/ms3/PLAN_ms3_v2.md#8-ere-data-experiments-and-artifacts)
+proposes frozen numerical histories, feature/split manifests and ERE artifacts.
+The [argument-data plan](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-data-and-extraction-evaluation)
+proposes source-span/link labels and independent review. Neither dataset or
+training pipeline is claimed implemented; normal claim requests still do not
+persist a numerical history.
+
 ## Training and evaluation data
 
 Recorded training and evaluation evidence is different from runtime storage:
+
+- [Grounding development cases](../../ml/data/evaluation/README.md) contain 30
+  developer-authored regression examples, not held-out model evaluation.
+- [Compositional golden integration](../../golden_dataset/integration-report-2026-10-18.md)
+  records expanded reviewed operations and saved FRED evidence. The 174 claims
+  remain reused team-authored development material.
 
 - [Retired selector/verdict baseline](retired-models.md) preserves its
   synthetic origins, source observations and grouped splits.

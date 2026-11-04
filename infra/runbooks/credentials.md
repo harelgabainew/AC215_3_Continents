@@ -17,7 +17,8 @@ metadata snapshot.
 6. Set `FRED_API_KEY=your_issued_key` in the repository-root `.env`. The placeholder
    is not a usable key. Keep this file untracked.
 7. Start with `docker compose up --build -d`. If changing a running API's key, use
-   `docker compose up -d api`; restart web if the API container address changed.
+   `docker compose up -d api`. Nginx uses Docker DNS with a 10-second cache; allow
+   address refresh and check proxy/API health if requests still fail.
 8. Check `http://127.0.0.1:8002/api/v1/ready`, then submit the documented claim
    through the frontend. A successful health probe alone does not prove FRED access.
 
@@ -39,6 +40,11 @@ The tracked [root template](../../.env.example) lists the current runtime inputs
 The analysis API's `RAG_API_URL` is supplied by Compose as `http://rag_api:8001`.
 The browser uses its same-origin `/api` proxy and receives no provider key.
 Reranker settings are configuration, not secrets.
+
+These are the implemented local-runtime inputs. The
+[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) adds provider and cloud
+authentication decisions; their environment names and invocation procedures
+are not implemented yet. Keep those credentials server-side when added.
 
 ## Model access and downloads
 

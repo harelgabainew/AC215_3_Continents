@@ -1,5 +1,6 @@
 # Engineering guides
 
+- [Agent onboarding](../../AGENTS.md) and [documentation maintenance](../README.md#documentation-maintenance): authoritative entrypoints, current/planned/history labels and evidence-preserving updates.
 - [Environment setup](environment-setup.md): tested runtimes, lockfiles and local commands.
 - [Frontend component review](frontend-component-review.md): approved removals, retained components, styling decisions and baseline evidence.
 - [Frontend implementation guide](../../apps/web/README.md): source boundaries, API/demo behavior, browser checks, security exception and image maintenance. Includes a [root-file inventory](../../apps/web/README.md#frontend-root-files) and [generated-file cleanup guide](../../apps/web/README.md#generated-files-and-safe-cleanup) for the code walkthrough.
@@ -7,5 +8,8 @@
 - [Contributing](../../CONTRIBUTING.md): coordinated changes and publication checks.
 - [Startup](../../infra/runbooks/startup.md) and [troubleshooting](../../infra/runbooks/troubleshooting.md): Docker operation.
 
-Runtime workstream: Pam. These describe implemented local workflows; an
-independent setup rehearsal and team acceptance remain separate work.
+These guides describe implemented local workflows. Under the [current allocation](../team/README.md),
+Pam owns planned cloud execution/deployment and Harel/Martin share application/model
+work. Independent setup rehearsal and team acceptance require their own evidence.
+Historical component-cleanup records preserve earlier decisions; they are not new
+instructions to delete retained code.

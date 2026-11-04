@@ -2,7 +2,8 @@
 
 Component Dockerfiles live beside `apps/web`, `services/api`, `services/rag_api`
 and `ml`; root `compose.yaml` and `Makefile` provide the local runtime/test entry
-points. The frontend is a static export served by unprivileged Nginx, alongside
+points. The optional [justfile](../justfile) wraps existing Docker/uv commands,
+including `just up`, `just test` and `just smoke`. The frontend is a static export served by unprivileged Nginx, alongside
 the analysis API and persistent metadata RAG service.
 
 The selected reranker also has a separate [training job and Dockerfile](../experiments/harel/semantic-grounding-2026-10/TRAINING.md).
@@ -16,6 +17,12 @@ selector/verdict Makefile targets have been removed.
 - [Runtime architecture](../docs/architecture/ms2-runtime.md): service relationships, volumes and jobs.
 - [Tests](../tests/README.md): isolated checks and opt-in live validation.
 
-Pam's runtime workstream and independent setup acceptance remain separate from
-these implemented workflows. Cloud hosting, Kubernetes, monitoring and automated
-artifact promotion remain future work.
+Structured API/RAG logs, health checks and readiness already exist locally.
+Cloud training, deployment, cloud log access and artifact promotion are not
+implemented. The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes a
+Vertex training workflow and a dedicated Cloud Run ERE service; it does not
+assume that the whole web/API/RAG/Chroma stack is cloud-hosted.
+
+Pam owns cloud deployment. Harel and Martin share application/model code,
+contracts and the executable handoff to Pam. The dated recovery evidence does
+not establish a fresh independent full-stack setup rehearsal or cloud deployment.

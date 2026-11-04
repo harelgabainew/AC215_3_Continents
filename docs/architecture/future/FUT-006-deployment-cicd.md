@@ -1,9 +1,24 @@
 # Deployment, CI/CD, monitoring, promotion/rollback
 
-> **TODO — Future milestone** · Tracker: FUT-006 (DEFERRED) · Candidate owner: Pam
+> **Partly implemented foundation; proposed MS3 cloud work** · Tracker: FUT-006 · Cloud owner proposed by Harel: Pam
 
-**Eventual role:** Later course infrastructure requirements, reconciled with the then-current rubric (REQ-OPS-009, REQ-NFR-011). This covers CI/CD, image builds, artifact promotion/rollback, and deployment automation.
+The repository already has real [application CI](../../../.github/workflows/test.yml)
+and [training-environment checks](../../../.github/workflows/reranker-training.yml).
+These build containers and run executable backend, frontend, browser, integration
+and security checks. See the [test guide](../../../tests/README.md). The original
+claim that workflows did not exist and tests were comment-only is superseded.
 
-**GitHub Actions:** no `.github/workflows/` directory exists yet; create it only together with a real workflow file. Harel owns the repository controls. Pushing workflow files requires the GitHub `workflow` token scope, so grant it only at that point. During MS2, a minimal test-check workflow (MS2-001, "configure available review/check controls") is optional and a team decision. Don't enable a CI job that runs pytest until real tests exist; the current test files are comment-only, and pytest exits with "no tests collected".
+Local Compose operation, locks and health/job-completion checks are implemented.
+They do not establish a serverless training run or deployed model endpoint.
 
-Not part of MS2. Promote only with an owner, scope, data, tests, and the current milestone rubric (Tracker §10).
+The [MS3 cloud plan](../../milestones/ms3/PLAN_ms3_v2.md#11-training-cloud-serving-and-operational-handoff)
+proposes tracked Vertex training, an automated preparation/training/evaluation
+workflow, Cloud Run ERE serving, monitoring and artifact/revision rollback.
+These are required planned engineering work; Pam owns cloud deployment while
+Harel/Martin supply the application/model code and contracts. Automatic
+retraining and broader infrastructure remain outside that minimum.
+
+REQ-OPS-009 and REQ-NFR-011 retain their broader lifecycle intent. Current
+credential/access instructions belong in the [runtime runbooks](../../../infra/runbooks/README.md),
+not historical repository-token setup advice. No cloud completion or teammate
+sign-off is asserted here.

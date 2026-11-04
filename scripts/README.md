@@ -1,7 +1,9 @@
 # Developer and validation commands
 
 Run commands from the repository root. Python commands that import project
-packages use `uv run --project services/api --locked python scripts/<name>.py`.
+packages use `uv run --project services/api --locked python scripts/<name>.py`,
+unless a module invocation is specified below. The [justfile](../justfile)
+provides shortcuts for common local runtime and validation commands.
 
 | Script | Purpose | External access |
 |---|---|---|
@@ -15,14 +17,28 @@ packages use `uv run --project services/api --locked python scripts/<name>.py`.
 | `generate_examples.py` | Generate 3,000 executable templates from pinned metadata | None |
 | `refresh_fred_catalog.py` | Explicitly refresh the 1,000-series metadata catalog | FRED key, loaded with `--env-file .env` |
 | `evaluate_baseline.py` | Grounding development evaluation; `--live-retrieval` checks retrieval too | None unless live retrieval enabled |
+| `evaluate_golden.py` | Frozen raw-text live evaluation; reports errors/abstentions separately and never rewrites sentences or labels | Ready API/RAG and FRED |
 
 The selector/verdict jobs are retired; use [Git recovery](../docs/research/retired-models.md)
 to reproduce those historical experiments. The MiniLM training workflow remains
 under `experiments/harel/semantic-grounding-2026-10/`.
 
+Run the golden evaluator as a module from the root, using an explicit reference
+date and a new output path, for example:
+
+```powershell
+uv run --project services/api --locked python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts/golden-evaluation.json
+```
+
+That date reproduces the documented comparison context; choose and record the
+intended context for a new evaluation. See the [golden evaluation guide](../golden_dataset/README.md#evaluate-the-live-application-without-changing-labels)
+for prerequisites and score meanings.
+
 Live smoke scripts can save recorded evidence with `--output`. Such files are
-test records, never application fallback data. Historical scaffold/fixture
-helpers in this directory are not the live analysis service.
+test records, never application fallback data. `export_ms2_evidence.py` is a
+comment-only historical scaffold and does not export anything. New argument
+dataset and ERE commands are specified in the
+[MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md); they are not available yet.
 
 The reranker helpers use only Python's standard library. Checkpoint export is a
 separate `antagonist_ml.training.export_reranker` module. See the

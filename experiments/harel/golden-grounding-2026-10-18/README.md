@@ -1,5 +1,7 @@
 # Golden grounding experiment — October 18, 2026
 
+> **Historical standalone experiment, followed by production integration.** The reviewed compositional capabilities were subsequently [integrated into the application](../../../golden_dataset/integration-report-2026-10-18.md). Statements below about what the current production verifier cannot express refer to the experiment's starting point. Preserve the sandbox's 163/174 label result and 162/174 strict interpretation result separately from the later production run; neither is an independent generalization benchmark.
+
 **Goal achieved in the sandbox: 163/174 original golden claims match their frozen labels (93.68%).** A stricter post-inference audit finds **162/174 (93.10%)** have both the right label and the complete reviewed interpretation. No production files, labels, check specifications, model weights, runtime settings, or services were changed. Nothing in the application imports this directory.
 
 This is a **golden-text-informed development experiment**, not a new independent accuracy benchmark. The topic lexicon and grammar were developed while examining these claims, and failures were used to revise the prototype. Inference never receives claim IDs, expected labels, `checks.jsonl`, or an ID-to-answer table. This distinction prevents answer lookup; it does **not** remove development-set bias.

@@ -1,5 +1,7 @@
 # Grounding: reference time and broader wording
 
+> **Historical grounding release — October 17, 2026.** Contract 0.6.0 and instructions to retrain optional selector/verdict models below belong to this release. Those models were later [retired](../../research/retired-models.md); current grounding is rule based and the trained MiniLM model reranks RAG candidates. Use the [current API guide](../../../services/api/README.md), [contracts](../../architecture/contracts.md) and [active-reranking record](reranker-active.md) for the later state. Preserve the original versions and validation evidence below.
+
 This extends the bounded single-claim interpreter without an LLM, new verdict authority or automatic nearest-date substitution. Contract version: `0.6.0`; parser: `fred-calculation-rules-4`; catalog policy: `fred-calculations-4`.
 
 ## Request and response

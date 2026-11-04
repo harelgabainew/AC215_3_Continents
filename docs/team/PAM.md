@@ -1,8 +1,20 @@
 # Pam — workstream
 
-> **TODO — Milestone 2** · WP2, WP8 (runtime)
+**Current workstream · November 4, 2026.** See the [team allocation](README.md)
+and [MS3 task board](../PROJECT_TRACKER.md#task-board).
 
-Virtual environments, dependency locks, Dockerfiles, Compose, networking/mounts, readiness, clean-start documentation, and security/exposure checks. Record what each component owner supplied: commands, paths, ports, readiness criteria.
+Pam owns the planned cloud training execution, pipeline/deployment configuration,
+identities/access, versioned artifact hosting, operational logs and rollback.
+Harel and Martin supply model/application code, locked entrypoints, data/artifact
+contracts, small smoke inputs and resource expectations. Return actual workflow/run
+IDs, endpoint/revision identity, invocation instructions and log access as they exist.
+
+The current local stack already has a separate Chroma server, structured logs and
+contract 0.8.0. Cloud training/serving remain planned. Use the
+[current runbooks](../../infra/runbooks/README.md) for startup and model restoration;
+the October 18 handoff below is historical, including its older topology/version
+statements and then-open acceptance. No cloud run or independent acceptance is
+created by this documentation update.
 
 ## October 18 runtime handoff
 

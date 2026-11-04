@@ -1,3 +1,27 @@
-<!-- TODO — Milestone 2 · Owner: Harel · Tracker: MS2-001 -->
-<!-- Purpose: task issue template mirroring tracker fields: ID, phase (C/T/S/FUT), lead/reviewer,
-     dependencies, acceptance evidence, next action. Add GitHub front matter when activated. -->
+---
+name: Project task
+about: Define a concrete implementation or documentation task
+title: ""
+labels: ""
+assignees: ""
+---
+
+## Problem and intended result
+
+Describe the trigger, current behavior and result this task should deliver.
+
+## Scope and locations
+
+List the existing files or proposed new locations. Link the relevant plan or decision.
+
+## Dependencies and responsibility
+
+- Dependencies:
+- Lead:
+- Reviewer:
+
+## Acceptance evidence
+
+State how the result will be checked, including any live, synthetic or external-service limitations.
+
+## Next action

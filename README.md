@@ -509,9 +509,9 @@ Model training runs separately from the application, and normal startup loads
 existing weights without retraining.
 
 See the [technical architecture](docs/architecture/current-technical-architecture.md)
-for implementation details and the [verification flow](docs/architecture/claim-verification-flow.md)
-for a deeper walkthrough. Those dated guides may describe the earlier embedded
-Chroma layout; the service boundaries and logging above include PRs #4 and #5.
+for current service boundaries and the [verification flow](docs/architecture/claim-verification-flow.md)
+for interpretation and evidence handling. The [documentation index](docs/README.md)
+separates maintained guides from dated release evidence and proposed work.
 Future agent workflows are outside the current single-claim path.
 
 ## Models and machine learning
@@ -546,14 +546,15 @@ the engine can compare two unemployment rates and calculate their difference in
 percentage points. It abstains when the interpretation or evidence is insufficient.
 This is a rule-based model, not a trained time-series predictor.
 
-In **MS3**, we plan to develop this analysis layer further with an
-**Economic Relationship Engine (ERE)**: a time-series ML model trained on
-historical FRED data to investigate relationships, lagged effects and forecasting.
-The existing deterministic engine will provide an exact-checking foundation,
-while the learned model adds statistical analysis. We will evaluate the new model
-against a baseline and distinguish predictions and correlations from evidence of
-causation. The modeling approach and final integration remain to be decided;
-ERE is not implemented in the current application.
+The [MS3 plan](docs/milestones/ms3/PLAN_ms3_v2.md) extends this foundation with
+argument extraction and an **Economic Relationship Engine (ERE)** workflow.
+Historical subclaims retain deterministic checks; a selected statistical model
+will add forecasts with evaluated uncertainty and a held-out comparison of
+incremental predictive information. A separate generated explanation will preserve
+the evidence and its limits. Eligibility will be explicit across the catalog;
+validated model coverage will be declared separately. The provider, ERE task/model
+and evaluation details have decision gates. These capabilities are planned, and
+predictive usefulness will not be presented as causal proof.
 
 ## Data and model versions
 
@@ -595,8 +596,9 @@ a refresh. Generated examples have grounding labels, not assumed truth labels.
 
 ## Milestone 2 deliverables
 
-This table links the actual implementation and recorded evidence. It does not
-mark remaining team acceptance as complete.
+This is a historical MS2 implementation/evidence index. Capture dates and recorded
+limitations belong to those runs; current setup is documented above. Unrecorded
+team acceptance or submission cannot be inferred from a later documentation update.
 
 | Deliverable | Files and evidence | Status |
 |---|---|---|
@@ -608,34 +610,34 @@ mark remaining team acceptance as complete.
 | Container orchestration | [compose.yaml](compose.yaml), [setup and installation](#setup-and-installation) | Chroma, RAG, API and frontend, plus the ingestion job |
 | Training environment | [Dockerfile](experiments/harel/semantic-grounding-2026-10/Dockerfile), [pyproject](experiments/harel/semantic-grounding-2026-10/pyproject.toml), [uv lock](experiments/harel/semantic-grounding-2026-10/uv.lock), [training instructions](experiments/harel/semantic-grounding-2026-10/TRAINING.md), [exporter Dockerfile](ml/Dockerfile) | Separate reproducible job |
 | Credentials | [Key creation steps](infra/runbooks/credentials.md), [.env.example](.env.example) | Runtime injection; no supplied keys |
-| Claim, retrieved series and calculation | [Worked example and screenshots](docs/milestones/ms2/evidence/harel-2026-10-19/README.md), [request](docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json), [response](docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json), [logs](docs/milestones/ms2/evidence/harel-2026-10-19/runtime-log-excerpt.txt) | Fresh live capture |
+| Claim, retrieved series and calculation | [Worked example and screenshots](docs/milestones/ms2/evidence/harel-2026-10-19/README.md), [request](docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json), [response](docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json), [logs](docs/milestones/ms2/evidence/harel-2026-10-19/runtime-log-excerpt.txt) | Live capture recorded October 19 |
 | Evaluation | [Golden integration report](golden_dataset/integration-report-2026-10-18.md), [test guide](tests/README.md) | Recorded tests and development-set results |
 | DVC and Chroma recovery | [Snapshot pointer](data/index-backup.dvc), [recovery guide](infra/runbooks/restore.md), [recorded restore evidence](docs/milestones/ms2/evidence/dvc-restore-2026-10-19.json) | GCS snapshot and isolated restore verified October 19; server-mode recovery instructions updated by PR #4 |
 | Chunking comparison | [Existing integration evidence](docs/milestones/ms2/chunked-retrieval-integration.md) | Controlled with/without-chunking experiment pending |
-| Presentation | [Editable PowerPoint](docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](docs/milestones/ms2/presentation/README.md) | Assembled; team rehearsal and remaining-work update pending |
+| Presentation | [Editable PowerPoint](docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](docs/milestones/ms2/presentation/README.md) | Historical assembled material; final rehearsal/submission status is not established by this record |
 
 The instances screenshot renders actual Docker command output for readability;
 it is not a Docker Desktop UI capture. The frontend screenshots use the real live
-application without mocked responses. Final submitted-commit startup/reuse checks
-and the `milestone2` branch/full-hash Canvas submission remain team tasks.
+application without mocked responses. This evidence does not establish the final
+submitted commit, its startup/reuse checks or Canvas receipt. Keep any verified
+submission record separate from current development status.
 
 ## Milestone 3: future work and plan
 
-The next phase will extend single-claim checking toward multi-claim economic
-arguments, while building a reproducible training and deployment workflow.
-The proposed submission target is **November 12, 2026, at 10 PM ET**.
+The [November 4 MS3 plan draft](docs/milestones/ms3/PLAN_ms3_v2.md), requested after
+Harel's individual audit, maps proposed work to the existing implementation.
+It makes argument extraction with Jev or a suitable alternative required,
+followed by independent subclaim checks, bounded inference assessment, applicable
+ERE evidence and a faithful generated explanation. Predictive information must
+not be presented as proof of causation.
 
-| Priority | Planned work |
-|---|---|
-| Core ML workflow | Develop an Economic Relationship Engine (ERE) for time-series relationships and forecasting; train on historical FRED data and evaluate against a baseline. Predictive relationships must not be presented as proof of causation. |
-| Production infrastructure | Track experiments with W&B, automate preprocessing/training/evaluation with Vertex AI Pipelines or a documented equivalent, and deploy a tested prediction API through Cloud Run or Cloud Functions with logging and monitoring. |
-| Application improvements | Add multi-claim argument parsing (JEV), verify claims independently with the FRED engine, and display results, time-series charts and uncertainty in the frontend. |
-| Stretch work | Prototype evidence-grounded Supporting, Challenging and Judge agents. Advanced debate orchestration can continue into MS4. |
+ERE research and cloud setup proceed in parallel with the argument workflow.
+The draft separates product priorities from tracked training, automated workflows,
+serverless inference and monitoring. It defines catalog-wide eligibility with
+explicit validated model coverage, concrete files/interfaces, evaluation gates,
+owners and a November 4–12 schedule. Debate agents remain optional.
 
-The planned sequence is **data preparation and baseline -> model training and
-tracking -> deployment and integration -> testing, documentation and presentation**.
-Datasets, model artifacts and configurations will be versioned so the team can
-reproduce the workflow.
-
-These are future plans, not current capabilities. The exact ERE modeling approach
-remains open for discussion.
+These are proposed capabilities, not implemented results or agreement from every
+teammate. The extraction provider and ERE methods have explicit decision gates.
+The [milestone index](docs/milestones/ms3/README.md) preserves the earlier plans
+and the unchanged version used for the independent audits.

@@ -1,5 +1,7 @@
 # Milestone 2 completion plan: Harel and Martin, including Pam's workstream
 
+> **Archived planning and execution record — October 18, 2026.** The four-hour schedule, two-person assignments, Pam's availability and approval gates below belong to that sprint. They are not current task authority. Original results, authorship and then-open questions are preserved. Current proposed work and ownership are in the [November 4 MS3 draft](../ms3/PLAN_ms3_v2.md); operating instructions are in the [current setup guide](../../../README.md#setup-and-installation).
+
 Prepared October 18, 2026. **Draft for review, pending the revised TA/professor instructions.**
 
 This plan is for finishing the **milestone-two submission**, not the entire future product. It assumes two available implementers, Harel and Martin, and approximately four hours. **Pam is unavailable; Martin covers her runtime responsibilities.** Martin has undertaken the local startup/model acceptance below. Other assignments remain proposals unless their completion and review are recorded.

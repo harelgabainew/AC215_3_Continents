@@ -1,5 +1,37 @@
-# docs/references
+# References and source authority
 
-> **TODO — Milestone 2** · All
+The sources below support the current documentation and MS3 planning. Technical
+sources used for the November 4 plan/audit were checked during that review; this
+index is not a claim that every external service or future SDK was tested. Recheck
+version-sensitive instructions when selecting dependencies or deploying.
 
-Source records and reading notes: the FRED API docs and terms (F1–F4), Chroma, Compose, uv (T1–T3), the course MS2 page (C1), and lecture material.
+## Course and supplied feedback
+
+| Source | Use and limit |
+|---|---|
+| [Official MS3 brief](https://harvard-iacs.github.io/2026-AC215/milestone3/) | Training, workflow, serving, monitoring and API obligations; deadline November 12, 10 PM ET. Product/model choices are the team's design. |
+| [Official MS2 brief](https://harvard-iacs.github.io/2026-AC215/milestone2/) | Historical milestone context; original requirement checks retain their recorded dates. |
+| [Javier's supplied technical feedback](../milestones/ms3/audit/audit-harel.md#r1-21) and [API demonstration observation](../milestones/ms3/audit/audit-harel.md#r1-22) | Harel supplied the October 28 email/grading text. The explicit written request is a short note on forecasting's contribution; the broader three-layer implementation goal is Harel's product direction. |
+
+## Argument analysis and empirical methods
+
+| Primary source | Use and limit |
+|---|---|
+| [Modgil and Prakken, ASPIC+ tutorial](https://research-portal.uu.nl/ws/files/6251168/ASPICtutorial.pdf) | Premises, inference and objection targets inform a bounded application schema; not an economic rulebook or causal-identification method. |
+| [TypeSafe primitives](https://docs.typesafe.ai/primitives) | Official typed-judgment interface for evaluating Jev suitability. The suggested jevmodel.org guide is independent and unaffiliated; output shape alone does not establish semantic accuracy. |
+| [FRED realtime periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html) | Revised-data versus historical-information-set semantics. |
+| [FRED observations API](https://fred.stlouisfed.org/docs/api/fred/series_observations.html) | Observation acquisition, parameters and provider metadata; actual client behavior is in the repository. |
+| [XGBoost quantile example](https://xgboost.readthedocs.io/en/release_3.2.0/python/examples/quantile_regression.html) | Candidate interval method, not a selected ERE family or a time-series split recipe. |
+| [TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) | Chronological split mechanics; horizon, release and label availability still require task-specific checks. |
+
+## Operational documentation
+
+| Source | Repository authority |
+|---|---|
+| [Cloud Run container contract](https://docs.cloud.google.com/run/docs/container-contract) and [Vertex pipeline guide](https://cloud.google.com/vertex-ai/docs/pipelines/build-pipeline) | Planned MS3 cloud work; pin actual SDK/images and document executed commands when implemented. |
+| [Chroma](https://docs.trychroma.com/), [Docker Compose](https://docs.docker.com/compose/), [uv](https://docs.astral.sh/uv/) | General tool references. Existing configuration, locks and the maintained runbooks determine this project's current commands. |
+| [FRED API keys](https://fred.stlouisfed.org/docs/api/api_key.html) and [terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html) | Credential/provider-use references; no secret belongs in Git or browser bundles. |
+
+The older F1–F4/T1–T3/C1 shorthand belongs to historical source lists. Prefer direct,
+descriptive links in maintained documents. Store quotations and evidence with their
+source/date, and distinguish verified facts, design judgments and unresolved questions.

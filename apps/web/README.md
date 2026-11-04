@@ -153,7 +153,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-`npm run check` verifies generated contracts and formatting, then runs full-frontend lint (warnings fail), TypeScript across the whole app, 65 unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
+`npm run check` verifies generated contracts and formatting, then runs full-frontend lint (warnings fail), TypeScript across the whole app, unit/render tests, and the production build. The tests cover request validation, response preservation, verdict mapping, evidence/provenance, review controls, graph references, filtering, shared-pool symmetry, unresolved claims, precision, annual observations, model separation, HTTP failures, cancellation, readiness and the original demo logic.
 
 The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. The redundant `lint:all` alias was removed; use `npm run lint`.
 
@@ -205,7 +205,11 @@ The checks are named `offline`, `frontend-browser`, `frontend-integration` and `
 
 ## Next integration boundary
 
-Discussion extraction, opinion classification, competing interpretations, OCR, source fetching and generated perspectives/synthesis need backend development. The frontend controls are retained with their current capability boundaries. `demo/analysis.ts` owns the demo fixtures. The backend's searchable examples catalog is not yet connected to this interface; the original picker can be recovered from `a9f62a7:apps/web-legacy/src/components/ExamplePicker.tsx`.
+The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) makes live argument extraction, separate subclaim/inference evidence, and a generated evidence explanation required upcoming work. Support/Refute/Arbiter agents remain optional after that integration. OCR, source fetching and opinion classification remain separate future capabilities. These features are not implemented by the current discussion demo.
+
+`state/use-workspace.ts` currently dispatches discussion input to `demo/analysis.ts` and simulated progress. `state/workflow.ts` treats only single-claim mode as live; `api/client.ts` requires the returned claim to match the entire submitted text; `api/contracts.ts` validates exactly one claim. Live argument integration must add its own typed request/result flow through these boundaries while preserving current single-claim checks and explicit screenshot demo behavior.
+
+The backend's searchable examples catalog is not yet connected to this interface; the original picker can be recovered from `a9f62a7:apps/web-legacy/src/components/ExamplePicker.tsx`.
 
 ## Counterpoint design
 

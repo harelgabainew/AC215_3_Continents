@@ -79,7 +79,7 @@ the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 | `integration/test_catalog_retrieval.py` | Opt-in live checks of all 1,000 exact IDs and distinct semantic results with chunk provenance |
 | `integration/test_analysis_pipeline.py` | API + real parser/verifier, with only external dependencies mocked |
 | `e2e/test_claim_to_verdict.py` | Opt-in HTTP through the web proxy, real embeddings/Chroma and FRED |
-| `apps/web/tests/*.test.mjs` | 66 Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
+| `apps/web/tests/*.test.mjs` | Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
 | `apps/web/tests/e2e/` | Desktop/mobile Chromium workflows and Windows/Linux visual references; intercepted API responses |
 | `apps/web/tests/integration/`, `tests/frontend_integration/` | Isolated production frontend/proxy/API smoke test with synthetic external dependencies |
 
@@ -113,8 +113,15 @@ python scripts/smoke_test.py --output docs/milestones/ms2/evidence/fred-1000-liv
 ```
 
 Offline fixtures are synthetic unless explicitly identified as the recorded live
-run. They never serve real API requests. Other comment-only scaffolding under
-tests is still future work, not additional passing coverage.
+run. They never serve real API requests. These files are comment-only scaffolds
+and collect no tests: `integration/test_retrieval_pipeline.py`,
+`smoke/test_services_start.py`, `unit/test_claim_contracts.py` and
+`unit/test_fred_normalization.py`. File counts are not passing-test evidence.
+
+The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) defines future argument,
+ERE and explanation checks. They are not part of current test coverage. Add ERE
+scientific dependencies in a dedicated optional test environment/CI target when
+that implementation lands, and record live/cloud evidence separately.
 
 `fixtures/reranker_parity.json` is a recorded experiment fixture: real FRED
 metadata paired with frozen model outputs. It is an inference parity check, not

@@ -1,7 +1,14 @@
-# packages/contracts/src
+# Contract source package
 
-> **TODO — Milestone 2** · Owner: Harel coordinates
+`antagonist_contracts` is an installed Python package with a `src/` layout
+([D08](../../../docs/decisions/D08-python-package-naming.md)). Import the package
+name, never `src`.
 
-`src/` layout with one installed package: **`antagonist_contracts`** (decision [D08](../../../docs/decisions/D08-python-package-naming.md)). Imports look like `from antagonist_contracts import ...`; never `from src ...`.
+`antagonist_contracts/models.py` contains the executable Pydantic definitions.
+`__init__.py` exports them, and leaf modules such as `analyze_request.py`,
+`claim_spec.py` and `analysis_response.py` provide focused re-exports.
+`snapshot_manifest.py` remains a comment-only future scaffold; it is not an
+implemented snapshot contract.
 
-Every file is a comment-only placeholder labeled `TODO — Milestone 2` or `TODO — Future milestone`. See the component README one level up for MS2 tasks.
+Use the [contract update workflow](../README.md) when changing models, JSON
+schema exports, generated frontend types or runtime validation.

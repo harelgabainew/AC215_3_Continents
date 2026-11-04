@@ -14,11 +14,11 @@ It confirms gains on authored/golden claims and records remaining official-text
 and real-versus-nominal regressions. It does not enable active reranking or remove
 models; the original experiment below is retained unchanged.
 
-**Follow-up:** A's frozen checkpoint now has an optional
-[RAG shadow integration](../../../docs/milestones/ms2/reranker-shadow.md).
-It records alternative rankings while preserving application results. The report
-below describes the original experiment before that integration; B/C/D remain
-experimental and automatic reranker-based selection is still deferred.
+**Historical October 17 follow-up:** A's frozen checkpoint first received an optional
+[RAG shadow integration](../../../docs/milestones/ms2/reranker-shadow.md), recording
+alternative rankings while preserving application results. The October 18 active
+integration is linked above. The report below describes the original experiment;
+B/C/D remain experimental and automatic reranker-based selection is still deferred.
 
 **The cross-encoder reranker is the best candidate for further investigation. None of these experiments is ready for automatic production selection.** The trained retriever improves the authored challenge but regresses on other sources; extraction and ambiguity models expose substantial interpretation errors. Correct arithmetic does not make a wrong interpretation safe.
 
@@ -129,7 +129,7 @@ All four numeric outputs agree with their fetched observations; three also have 
 - Verified 24 actual BLS/BEA excerpts against primary-source text. All require richer extraction than this directional schema; C accuracy on them is therefore N/A.
 - Checked **12 original-release quantities against the corresponding historical FRED vintage: 12 passed**. Examples include February 2024 payroll growth of 275,000 and June 2024 headline CPI declining 0.1% month over month. These are direct annotated arithmetic checks, not learned extraction or full verification of all 24 excerpts. Source URLs and vintage policy are in [data/README.md](data/README.md).
 
-## What to do next, if approved
+## Original proposed next steps, before runtime integration
 
 1. Consider A as a shadow reranker first: record alternative rankings while retaining existing rules, ambiguity handling and deterministic arithmetic. Its scores must not automatically authorize a verdict.
 2. Obtain a broader, independently human-reviewed evaluation set. Include source context, adjustment, geography, real/nominal distinctions, quantities, causal claims and unavailable observations. Freeze it before further development.

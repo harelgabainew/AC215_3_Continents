@@ -1,5 +1,7 @@
 # FRED verification and verdict-model integration — October 16, 2026
 
+> **Historical integration record.** The selector/verdict model design and fresh-checkout/model-path instructions below describe October 16. [D22](../../decisions/D22-active-reranking-and-model-retirement.md) later retired those models; [compositional integration](../../../golden_dataset/integration-report-2026-10-18.md) added contract 0.8.0. Use the [current setup guide](../../../README.md#setup-and-installation) for normal operation. The original measurements and design account remain historical.
+
 **October 16 integration update:** [D19](../../decisions/D19-chunked-metadata-integration.md) combines sentence-chunked metadata retrieval with the pinned catalog and complete-chunk readiness checks. The analysis API continues to own validated FRED observation requests; the deterministic verifier remains authoritative. Earlier planning text below is historical where superseded.
 
 This update takes the project from a metadata/RAG service and frontend scaffold
@@ -67,7 +69,7 @@ the [evidence index](evidence/README.md).
 
 ## Run from a fresh checkout
 
-Use the [root quickstart](../../../README.md#run) with Docker Desktop and a FRED
+Use the [root quickstart](../../../README.md#setup-and-installation) with Docker Desktop and a FRED
 API key in root `.env`. Leave both model paths empty for the base verifier.
 The frontend runs at `http://127.0.0.1:5175`.
 

@@ -62,14 +62,20 @@ The runtime policy is separately versioned as `preserve-rules-dollar-basis-v2`;
 the weights and manifest are unchanged. Never rewrite an old checkpoint manifest
 to imply retraining.
 
-Export the frozen experiment checkpoint from the repository root:
+On a fresh checkout, restore the existing private release using the
+[checksum-verified handoff instructions](../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
+This restores the selected checkpoint without retraining.
+
+For development with an existing completed experiment run, export its checkpoint
+from the repository root:
 
 ```powershell
 uv run --project ml --locked python -m antagonist_ml.training.export_reranker --run experiments/harel/semantic-grounding-2026-10/runs/retrieval
 ```
 
-This requires the existing trained checkpoint. On a fresh checkout, reproduce it
-using the [experiment instructions](../../experiments/harel/semantic-grounding-2026-10/README.md#files-and-reproduction).
+This export command requires the existing trained checkpoint. Training another
+run is a separate operation using the
+[locked training workflow](../../experiments/harel/semantic-grounding-2026-10/TRAINING.md).
 Exports refuse to overwrite an existing artifact. The complete weights/tokenizer/
 configuration and manifest go into ignored `artifacts/series-reranker-v1/`.
 Every file is hashed; runtime validates the catalog, embedding revision,
@@ -96,7 +102,8 @@ Compose mounts artifacts read-only into RAG only. `/ready.reranker` reports mode
 availability, model/policy versions, sanitized load-error type and counters.
 Missing/incompatible weights keep ordinary retrieval available, report
 `available: false` and label active responses `unavailable`. A fresh checkout
-therefore runs without neural reranking until a checkpoint is exported. An
+therefore runs without neural reranking until a compatible checkpoint is restored
+or exported. An
 invalid mode remains a startup configuration error. Index readiness still fails
 for an incomplete index.
 
@@ -137,6 +144,9 @@ date windows, decimal validation and consistent FRED realtime intervals. The
 proposed RAG `/data` endpoint is deferred; `fred.get_data` remains only an
 exploration-notebook helper and is not used by verification or training.
 The root `.env` supplies `FRED_API_KEY` to the analysis API, not to RAG ingestion.
+The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) reuses this retrieval
+service for extracted claims and proposes separate numerical-history acquisition
+for ERE. It does not turn the current metadata index into a time-series dataset.
 
 Ingestion writes through the Chroma server, so it no longer needs exclusive
 access to the volume. To pick up new images:

@@ -11,12 +11,17 @@ docker compose ps -a
 python scripts/smoke_test.py
 ```
 
-Startup proceeds through successful ingestion, ready RAG, healthy API, then web.
-Ingestion should exit with code 0; the three runtime services should be healthy.
-A first index build can take longer than subsequent starts.
+Startup proceeds through healthy Chroma, successful one-off ingestion, ready RAG,
+healthy API, then web. Ingestion should exit with code 0; the four persistent
+services (Chroma, RAG, API and web) should be healthy. A first index build can
+take longer than subsequent starts.
+
+If `just` is installed, `just up` runs Compose with `--wait` and a 600-second
+health timeout. This does not replace the full API readiness and smoke checks.
 
 | Service | Host address | Container port |
 |---|---|---|
+| Chroma | Internal only; no host port | 8000 |
 | Canonical frontend | http://127.0.0.1:5175 | 8080 |
 | Analysis API / docs | http://127.0.0.1:8002/docs | 8000 |
 | RAG / docs | http://127.0.0.1:8001/docs | 8001 |

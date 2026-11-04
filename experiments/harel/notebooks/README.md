@@ -1,6 +1,7 @@
 # experiments/harel/notebooks
 
-> **TODO — Milestone 2** · Owner: Harel
+Personal sandbox · Owner: Harel. This directory describes a convention,
+not a completed capability or required milestone deliverable.
 
 Exploratory notebooks. Never the only implementation of a runtime capability; never imported by production code.
 

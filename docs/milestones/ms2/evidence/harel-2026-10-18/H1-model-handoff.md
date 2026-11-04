@@ -1,8 +1,10 @@
 # H1: selected MiniLM model handoff
 
+> **Current use of this historical handoff.** The checksum-pinned model restore remains useful. Use the [maintained RAG guide](../../../../../services/rag_api/README.md#candidate-reranker) and [startup runbook](../../../../../infra/runbooks/startup.md) for today's service setup. The later [locked reranker-only CPU training workflow](../../../../../experiments/harel/semantic-grounding-2026-10/TRAINING.md) now exists; the original training-scope discussion below describes October 18 before that work. Download links use the current repository name. [Original handoff at the documentation baseline](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md) preserves the earlier navigation and commands. Checksums, validation results and acceptance claims below are unchanged.
+
 Prepared October 18, 2026. Owner: Harel. **Harel's packaging and local validation are complete. Martin subsequently verified release access, hashes, loading and active ranking on his machine.** See [Martin's recorded handoff](../martin-2026-10-18/README.md). His run used an existing checkout with unrelated local frontend changes, so clean-checkout acceptance remains open.
 
-Use the private [series-reranker-v1 release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1). It contains `series-reranker-v1.zip`, `SHA256SUMS.txt`, the original handoff guide and `h1-validation.json`. GitHub authentication and access to the existing repository are required. The release attachments and validation JSON retain their original pre-acceptance status; Martin's later evidence is recorded separately above.
+Use the private [series-reranker-v1 release](https://github.com/harelgabainew/AC215_3_Continents/releases/tag/series-reranker-v1). It contains `series-reranker-v1.zip`, `SHA256SUMS.txt`, the original handoff guide and `h1-validation.json`. GitHub authentication and access to the existing repository are required. The release attachments and validation JSON retain their original pre-acceptance status; Martin's later evidence is recorded separately above.
 
 The release targets code commit `9fa87067b6317848fca3441c6eb342a687160c7f`, the agreed sprint base. The selected weights and runtime code are unchanged. H1 adds packaging, evidence and documentation; it does not retrain models, change contracts or complete H2-H4/M1.
 
@@ -55,7 +57,7 @@ if (Test-Path -LiteralPath $modelDir) {
     throw "Model directory already exists: $modelDir. Do not overwrite it."
 }
 New-Item -ItemType Directory -Force -Path $downloadDir | Out-Null
-gh release download series-reranker-v1 --repo harelgabainew/the-antagonist --pattern 'series-reranker-v1.zip' --pattern 'SHA256SUMS.txt' --dir $downloadDir
+gh release download series-reranker-v1 --repo harelgabainew/AC215_3_Continents --pattern 'series-reranker-v1.zip' --pattern 'SHA256SUMS.txt' --dir $downloadDir
 if ($LASTEXITCODE -ne 0) { throw 'GitHub download failed; check authentication and access.' }
 
 $zip = Join-Path $downloadDir 'series-reranker-v1.zip'
@@ -133,7 +135,7 @@ Do not use an exact-ID-only query as the sole loading test: a single candidate c
 
 The offline test used `the-antagonist-rag-tests` image ID `sha256:5c53412376fbb86ce5f959c4f90b2e5661de9f92115de14b25771b6859d2c7b7`. It tested a clean extracted checkpoint in a fresh container, **not a clean machine/image build**. The HTTP check used the existing running stack and its identical original checkpoint. Neither replaces Martin's M1.
 
-Machine-readable evidence is in [h1-validation.json](https://github.com/harelgabainew/the-antagonist/releases/download/series-reranker-v1/h1-validation.json). No new quality evaluation or training run is claimed.
+Machine-readable evidence is in [h1-validation.json](https://github.com/harelgabainew/AC215_3_Continents/releases/download/series-reranker-v1/h1-validation.json). No new quality evaluation or training run is claimed.
 
 ## 5. Training versus inference: the explanation for the TA
 
@@ -143,7 +145,7 @@ Machine-readable evidence is in [h1-validation.json](https://github.com/harelgab
 
 **Inference scores new pairs without learning.** `services/rag_api/reranker.py` validates and loads the local checkpoint once on CPU. It scores up to five candidate documents; `ranking_policy.py` applies the rule-preserving ordering. Exact-ID/alias handling and deterministic grounding/calculation remain authoritative. A relevance score is not a truth probability, and a missing candidate cannot be recovered by reordering.
 
-The original research environment was Python 3.13, PyTorch 2.13.0+cu130, Sentence Transformers 6.1.0 and Transformers 5.19.0 on an RTX 4070 Laptop GPU. Its full freeze and portable, user-selected environment path are documented in the [experiment README](https://github.com/harelgabainew/the-antagonist/blob/ms2/harel-model-demo/experiments/harel/semantic-grounding-2026-10/README.md#files-and-reproduction). Runtime instead uses the RAG container's locked environment; Martin does not install that CUDA research environment for M1.
+The original research environment was Python 3.13, PyTorch 2.13.0+cu130, Sentence Transformers 6.1.0 and Transformers 5.19.0 on an RTX 4070 Laptop GPU. Its full freeze and portable, user-selected environment path are documented in the [experiment README](../../../../../experiments/harel/semantic-grounding-2026-10/README.md#files-and-reproduction). Runtime instead uses the RAG container's locked environment; Martin does not install that CUDA research environment for M1.
 
 The research script trains/evaluates A and experimental B plus comparison systems; it is not a dedicated A-only training command. A fresh run resolves and records upstream revisions; resuming uses the saved revisions/configuration. New training needs a new output/export directory and artifact identity. Exact GPU-weight reproduction across machines is not promised. Containerized training, if required by the revised rubric, is still a separate scope decision: the existing ML Dockerfile packages the exporter/tests, not training.
 

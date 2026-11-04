@@ -1,6 +1,7 @@
 # Claim grounding and reranker export
 
-Owner: Harel. The only project-trained model used by the application is the
+Harel and Martin share MS3 implementation; the existing experiment and its
+recorded authorship remain unchanged. The only project-trained model used by the application is the
 MiniLM cross-encoder, which runs in RAG. The frozen EmbeddingGemma encoder is
 still required for retrieval; it was not trained by this project.
 
@@ -22,6 +23,11 @@ Production code never imports experiments.
 The selected model now has a separate [reranker-only CPU training image and uv
 project](../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
 Dockerfile here remains the lightweight exporter/test environment.
+
+The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes new ERE history,
+feature, evaluation, inference and training modules, with optional locked
+scientific/training dependencies. Those modules and the ERE model are not
+implemented. Installing this current lightweight project does not supply them.
 
 For another machine, restore the selected weights from the private
 [GitHub release](https://github.com/harelgabainew/the-antagonist/releases/tag/series-reranker-v1).

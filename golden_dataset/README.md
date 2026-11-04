@@ -1,5 +1,12 @@
 # Golden claim dataset
 
+This is reused, team-authored **single-claim development regression data**. It
+is not independent argument-extraction evaluation or an ERE training dataset.
+The [MS3 draft](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes separate datasets
+for those tasks while retaining these regressions. The October 18 integration
+report records 163/174; the [October 20 command check](../README.md#latest-command-check-october-20-2026)
+records a later 159/174 with four provider errors. Keep these dated runs distinct.
+
 | File | What it is |
 | --- | --- |
 | `golden_claims.jsonl` | The dataset: `id`, `claim`, `label` (`SUPPORTED`, `REFUTED`, `NO_CONCLUSION`, `OUT_OF_SCOPE`). |
@@ -11,8 +18,10 @@
 
 Every label is computed from the series in our Chroma database (the pinned catalog
 `configs/fred_catalog.json`, which ingestion indexes) and observations fetched from FRED (D14);
-none is written by hand. Verify again from the repository root (needs `FRED_API_KEY`); it
-reports any label that changed:
+none is written by hand. **The following command rewrites dataset labels.** Use
+it only for an intentional provider revalidation, separately from application
+evaluation, and review any resulting diff as a new dataset version. It needs
+`FRED_API_KEY` and reports changed labels:
 
 ```
 uv run --no-project python -m golden_dataset.verify_claims
@@ -104,7 +113,10 @@ Word conventions used by the checks:
 
 ## Before use
 
-- Labels reflect FRED when last verified; verify again before reporting results. FRED serves
-  only ten years of the S&P 500 and three of ICE BofA data, so claims on those can expire.
+- Freeze the existing labels when reporting application evaluation, and disclose their
+  verification date and possible provider revisions. Any fresh label revalidation is
+  a separate, reviewed dataset-version change, not part of scoring the application.
+  Provider coverage windows can also expire; record unavailable observations or
+  provider errors explicitly instead of silently changing labels or dropping cases.
 - All claims are team-authored; this is not the natural-claim set of REQ-ML-005.
 - Claims that share observations should stay in the same split (REQ-ML-003).

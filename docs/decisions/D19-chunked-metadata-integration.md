@@ -1,5 +1,10 @@
 # D19: Integrate chunked retrieval with the working verifier
 
+**November 4 scope note:** [D22](D22-active-reranking-and-model-retirement.md)
+subsequently removed the shadow verdict model mentioned below. The chunking,
+compatibility and API-owned observation decisions remain implemented. The
+original PR #3 account is retained as dated history.
+
 Date: 2026-10-16. Authorized by Harel during the PR #3 conflict review.
 
 Combine Martin's sentence chunking and distinct-series search with the pinned

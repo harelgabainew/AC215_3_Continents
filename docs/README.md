@@ -1,26 +1,79 @@
 # Documentation index
 
-Start with the [root README](../README.md) for setup and supported claims, the
-[October 17 frontend release](milestones/ms2/frontend-integration-2026-10-17.md) for
-the canonical interface and checks, and the
-[October 16 backend/model integration](milestones/ms2/integration-update-2026-10-16.md)
-for the preceding implementation record.
+**Maintained guide · November 4, 2026.** Current implementation was inspected at
+`f1ca95c980204439a7258d7d0b641edbd41e0105`; that commit adds the MS3 plan without
+changing application code. A documentation review is not a new runtime test run.
 
-| Guide | Purpose |
+## Start here
+
+1. [Root README](../README.md): what runs, setup, examples and dated validation.
+2. [Current architecture](architecture/current-technical-architecture.md) and
+   [verification flow](architecture/claim-verification-flow.md): implemented boundaries.
+3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): proposed argument/ERE/cloud work.
+4. [Project tracker](PROJECT_TRACKER.md) and [team map](team/README.md): status,
+   responsibilities, open decisions and handoffs.
+5. [Agent guide](../AGENTS.md), [contributing](../CONTRIBUTING.md) and
+   [tests](../tests/README.md): working conventions and relevant validation.
+
+## Current implementation and operations
+
+| Guide | Responsibility |
 |---|---|
-| [Milestone 3 implementation plan](milestones/ms3/PLAN.md) | ERE scope, evaluation, cloud workflow, owners, schedule and acceptance criteria |
-| [Technical architecture](architecture/current-technical-architecture.md) | Components, storage, frontend boundaries, models, containers and interfaces |
-| [Pipeline logic and flow](architecture/claim-verification-flow.md) | Request decisions, calculations, verdict meanings and worked examples |
-| [Active reranking and classifier retirement](milestones/ms2/reranker-active.md) | Current behavior, before/after tests, measured gains/regressions and rollback |
-| [Semantic grounding experiments](../experiments/harel/semantic-grounding-2026-10/README.md) | A/B/C/D comparisons, data origins, failures and limits |
-| [Frontend guide](../apps/web/README.md) | Live/demo capabilities, code layout, local development and browser checks |
-| [Engineering](engineering/README.md) | Environment, cleanup decisions and maintenance |
-| [Test guide](../tests/README.md) | Offline, browser, isolated integration and opt-in live checks |
-| [Startup](../infra/runbooks/startup.md) and [troubleshooting](../infra/runbooks/troubleshooting.md) | Local Docker operation |
-| [Decisions](decisions/README.md) | Implementation choices and superseded records |
+| [Technical architecture](architecture/current-technical-architecture.md) | Active services, modules, storage and interfaces |
+| [Verification flow](architecture/claim-verification-flow.md) | Retrieval, rule/compositional grounding, observations and verdict semantics |
+| [Contracts](../packages/contracts/README.md) | Executable schema authority, generated consumers and compatibility |
+| [Frontend](../apps/web/README.md), [API](../services/api/README.md), [RAG](../services/rag_api/README.md), [ML](../ml/README.md) | Component behavior, commands and implementation limits |
+| [Environment](engineering/environment-setup.md) | Per-project locks, toolchains and platform notes |
+| [Startup](../infra/runbooks/startup.md), [troubleshooting](../infra/runbooks/troubleshooting.md), [restore](../infra/runbooks/restore.md), [credentials](../infra/runbooks/credentials.md) | Implemented local procedures |
+| [Test guide](../tests/README.md) and [script inventory](../scripts/README.md) | Actual checks, opt-ins and evidence limits |
+| [Research index](research/README.md) | Model/data cards, dated evaluation and reproducibility |
 
-The [SRS](SRS.md), [project guide](PROJECT_GUIDE.md) and [tracker](PROJECT_TRACKER.md)
-retain their dated planning baseline and link to subsequent implementation
-evidence. Planned rows are not current runtime status. Publishing development
-work does not establish team acceptance, independent evaluation or milestone
-submission.
+## Requirements, active planning and history
+
+| Guide | Responsibility |
+|---|---|
+| [SRS](SRS.md) | Requirements, phase/status mapping and original requirement identities |
+| [Project guide](PROJECT_GUIDE.md) | Collaboration, implementation and handoff workflow |
+| [Tracker](PROJECT_TRACKER.md) | Current task status and evidence; historical boards remain recoverable |
+| [MS3 index](milestones/ms3/README.md) | Current plan, method decision and earlier plan versions |
+| [Independent audits](milestones/ms3/audit/README.md) | Original reviewer reasoning and the pinned review target |
+| [UI decisions](product/ui-decisions.md) | Current live/demo behavior and accepted interface decisions |
+| [Decision records](decisions/README.md) | Dated rationale, supersession and genuine open confirmations |
+| [Milestone records](milestones/README.md) | Historical evidence and future candidate scope |
+| [Experiments](../experiments/README.md) | Isolated investigations with original findings and limitations |
+| [Archive policy](archive/README.md), [meetings](meetings/README.md), [references](references/README.md) | Provenance, recorded decisions and source material |
+
+The October 16/17 integration reports, MS2 presentation notes and earlier model
+experiments are historical records. Start from maintained guides for current
+commands; use a report's pinned checkout to reproduce its original behavior.
+
+## Documentation maintenance
+
+Give each document a clear role rather than copying the whole plan into every
+README. The executable code/contracts/locks establish what is implemented; current
+guides explain it; plans describe intended work; evidence records establish what
+was actually tested or observed at a particular time.
+
+- Label meaningful scope as **current implementation**, **proposed**, **historical**
+  or **scaffold**. State the relevant code/evidence reference and date when checking
+  current behavior. Editing prose alone does not establish a new verification date.
+- Keep setup and command details in component/runbook guides, tasks in the tracker,
+  requirements in the SRS and MS3 scope in the active plan. Link these authorities
+  instead of duplicating counts, versions and owner assignments everywhere.
+- Distinguish implementation, test evidence, review, team agreement and submission.
+  No directory, placeholder, passing mock or publication proves all five.
+- Preserve dated results, dataset origins, failures, hashes and authorship. Add a
+  supersession/current-use note when needed; do not rewrite an earlier experiment
+  to make later changes appear to have existed then.
+- Keep the November 3 audit plan unchanged. Each reviewer owns their observations;
+  shared discussion is governed by the [audit workflow](milestones/ms3/audit/README.md).
+- Check local links and fragments after edits or moves. Inspect commands against
+  actual entrypoints. For implementation changes, run the relevant tests and record
+  their real scope; for documentation-only changes, do not invent application runs.
+- Add ERE service/runbook/data/model/evaluation documents with the corresponding
+  decisions, implementation or measurements. Until then, link the plan and explicitly
+  unfilled decision record rather than advertising nonexistent commands or results.
+
+Current working ownership is in the [team map](team/README.md). Publication to
+`main`, independent acceptance and a milestone's submitted commit are separate
+records. Unknown approvals or receipts stay unknown.

@@ -1,17 +1,17 @@
 # Troubleshooting
 
 Start with `docker compose ps -a` and
-`docker compose logs --tail 100 ingest rag_api api web`. Review logs locally;
+`docker compose logs --tail 100 chroma ingest rag_api api web`. Review logs locally;
 remove credentials or sensitive claim text before sharing them.
 
 | Symptom | Check and recovery |
 |---|---|
 | Web is healthy, analysis is not ready | Check API `/api/v1/ready`; `/health` only proves process liveness. Verify the root FRED key and provider connectivity. |
-| First startup waits for ingestion | Inspect ingestion logs; the encoder download/index build must finish before RAG starts. Do not start another writer on the same embedded Chroma store. |
-| Catalog/index/model incompatibility | Read the reported version mismatch. Follow the [RAG rebuild instructions](../../services/rag_api/README.md) or retrain the configured model against current metadata/policies. Do not bypass compatibility guards. |
+| First startup waits for ingestion | Check Chroma health and ingestion logs; the encoder download/index build must finish before RAG starts. Compose uses the Chroma server. Embedded local/test storage is a separate mode. |
+| Catalog/index/model incompatibility | Compare catalog, encoder, document-policy and artifact identities. Restore a compatible approved model or rebuild the appropriate index using the [recovery guide](restore.md). Retraining is a separate reviewed operation; do not bypass compatibility guards. |
 | RAG is ready but reranker is unavailable | Inspect `/ready.reranker.error_type`, the artifact directory and file hashes. Follow [export/setup](../../services/rag_api/README.md#candidate-reranker); default mode is active. A checkpoint directory is required, not a JSON classifier file. |
 | Reranker comparison count is lower than request count | Semantic-only/zero-or-one-candidate requests skip scoring; active calls wait at most two seconds for the inference lock, then increment `busy`; shadow calls skip immediately. Check `failed` and logs for inference errors. These counters reset on restart. |
-| Browser gets 502/504 | Check API container state and logs. After replacing the API container, restart web so Nginx resolves the current service address. |
+| Browser gets 502/504 | Check API container state, logs and the proxy upstream. Nginx uses Docker DNS with a 10-second cache; allow address refresh after container replacement, then investigate persistent resolver/connectivity errors. |
 | Local development cannot reach API | Verify port 8002 and `API_PROXY_TARGET`; port 5176 is the development frontend, 5175 the Compose frontend. |
 | Analysis timeout or cancellation | Readiness has a 30-second deadline and analysis 90 seconds, including body reads. Inspect backend health before retrying manually; cancellation does not guarantee server work stopped. |
 | Contract generation check fails | Follow the [contract update steps](../../packages/contracts/README.md); commit models, schemas and generated frontend types together. |

@@ -1,5 +1,7 @@
 # RAG reranker recheck — October 18, 2026
 
+> **Historical recheck before classifier retirement.** `model_role_check.py` requires the [pre-retirement checkout](../../../docs/research/retired-models.md) at `60acff1`; it cannot run against today's API model interfaces. `rag_recheck.py` needs RAG in `off` or `shadow` mode so its baseline is not already reranked. Use the [portable experiment environment instructions](README.md#files-and-reproduction); the absolute Python path below records Harel's original machine. Later [active integration](../../../docs/milestones/ms2/reranker-active.md) is a separate record.
+
 The requested scope is a retrieval improvement: the existing embedding/Chroma
 search supplies candidates and MiniLM reranks those same candidates. It does
 not replace the date parser, observation client or deterministic verifier, and

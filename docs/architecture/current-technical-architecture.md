@@ -1,6 +1,6 @@
 # The Antagonist: current technical architecture
 
-**Audience:** Harel and the project team. **Updated through:** active candidate reranking and classifier retirement, October 18, 2026. Earlier frontend validation is linked in section 10.
+**Audience:** Harel and the project team. **Code reviewed:** November 4, 2026, including contract 0.8.0, compositional verification and server-mode Chroma. Earlier validation remains dated evidence in section 10.
 
 This document explains the system that is implemented. Read the companion [pipeline logic and flow](claim-verification-flow.md) to follow one claim through it. Counts and recorded results below describe this code baseline and its saved evidence; they are not a new live-service check.
 
@@ -9,6 +9,8 @@ This document explains the system that is implemented. Read the companion [pipel
 ## 1. What we have built
 
 The Antagonist checks a bounded set of quantitative economic claims against FRED data. A user submits a statement, the system identifies the economic series and dates, fetches the required numbers, calculates whether the statement holds, and shows the evidence.
+
+The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) is a separate proposal for argument extraction, ERE and cloud work. Those capabilities are not part of this current-code inventory.
 
 There are three central responsibilities:
 
@@ -43,7 +45,7 @@ flowchart TB
     WEB["Web container<br/>Nginx: static files and API proxy"]
     API["Analysis API container<br/>Rule grounding, FRED client, verifier"]
     RAG["Metadata RAG container<br/>Embedding model, search<br/>Active MiniLM reranker"]
-    INDEX[("Persistent Chroma<br/>Metadata chunks and vectors")]
+    INDEX[("Chroma server container<br/>Persistent metadata chunks and vectors")]
     FRED["External FRED API<br/>Numerical observations"]
     ART[("Local MiniLM checkpoint<br/>Weights, tokenizer and manifest")]
 
@@ -57,7 +59,7 @@ flowchart TB
 
 The browser communicates with the web container on one origin. Nginx forwards `/api/` requests to the analysis API. That API coordinates the work and returns one structured response.
 
-Chroma is an embedded persistent store opened by the RAG process. There is no separate Chroma server container. Rule grounding and numerical verification run inside the analysis API. MiniLM inference runs inside RAG; no additional HTTP service is needed.
+Compose runs a separate Chroma server. RAG and one-off ingestion connect over `CHROMA_URL`; only Chroma mounts the index volume at `/data`. An embedded persistent client remains available when the URL is unset, including isolated tests/local launches. Rule grounding and numerical verification run inside the analysis API. MiniLM inference runs inside RAG.
 
 ### Components and their boundaries
 
@@ -70,7 +72,7 @@ Chroma is an embedded persistent store opened by the RAG process. There is no se
 | Retrieval adapter | Check that returned metadata and versions match the API's catalog | [SeriesRetriever](../../services/api/src/antagonist_api/retrieval.py) |
 | Grounder | Produce a structured `ClaimSpec`, or identify unresolved fields | [ClaimGrounder](../../ml/src/antagonist_ml/inference/grounding.py) |
 | Observation client | Request the exact FRED dates/windows and validate the response | [ObservationClient](../../services/api/src/antagonist_api/observations.py) |
-| Deterministic verifier | Validate evidence, calculate exactly, and return a verdict or reasoned abstention | [QuantitativeVerifier](../../services/api/src/antagonist_api/verification/quantitative_verifier.py) |
+| Deterministic verifier | Validate evidence and execute legacy or reviewed compositional checks; alternative readings must agree | [QuantitativeVerifier](../../services/api/src/antagonist_api/verification/quantitative_verifier.py), [compositional verifier](../../services/api/src/antagonist_api/verification/compositional_verifier.py) |
 | Series reranker | Score up to five query/document pairs and reorder candidates under explicit rules | [Reranker](../../services/rag_api/reranker.py) |
 | Shared contracts | Define the typed data exchanged by the API and frontend | [Python contracts](../../packages/contracts/src/antagonist_contracts/models.py), [generated transport types](../../apps/web/api/generated/analysis_response.ts) and [runtime validation](../../apps/web/api/contracts.ts) |
 
@@ -106,8 +108,8 @@ also remains unconnected. See the [frontend capability table](../../apps/web/REA
 | Data | Location | In Git? | Purpose |
 |---|---|---|---|
 | Metadata for 1,000 popular FRED series | [configs/fred_catalog.json](../../configs/fred_catalog.json) | Yes | Fixed catalog shared by retrieval and interpretation |
-| Reviewed aliases, units and semantic rules | [configs/catalog.yaml](../../configs/catalog.yaml) | Yes | Additional definitions for UNRATE, PAYEMS and CPIAUCSL |
-| Metadata chunks and embeddings | Docker volume `the-antagonist_chroma`, mounted at `/app/services/rag_api/chroma` | No | Persistent retrieval index |
+| Reviewed aliases, units and semantic rules | [catalog.yaml](../../configs/catalog.yaml), [metric_phrases.json](../../configs/metric_phrases.json) | Yes | Additional catalog definitions and bounded compositional metric interpretations |
+| Metadata chunks and embeddings | Docker volume `the-antagonist_chroma`, mounted in Chroma at `/data` | No | Persistent retrieval index |
 | Downloaded embedding-model files | Docker volume `the-antagonist_hf-cache`, mounted at `/root/.cache/huggingface` | No | Reuse the pinned encoder without downloading it each start |
 | 3,000 executable claim templates | [ml/data/examples/fred_popular_1000.jsonl](../../ml/data/examples/fred_popular_1000.jsonl) | Yes | Three direction examples per series; no assumed truth verdict |
 | Model research data and results | [Experiments](../../experiments/harel/semantic-grounding-2026-10/README.md) | Small inputs/reports only | MiniLM training and evaluation; retired classifiers remain in Git history |
@@ -116,7 +118,7 @@ also remains unconnected. See the [frontend capability table](../../apps/web/REA
 | Values fetched during an analysis | API request memory, then the response displayed by the browser | No automatic application persistence | Evidence for this request |
 | FRED API key and local settings | Repository-root `.env` | No | Server configuration |
 
-For a direct local RAG launch, the default Chroma directory is `services/rag_api/chroma`. Docker uses the named volume instead of that host directory. These can therefore contain different indexes.
+With `CHROMA_URL` unset, a direct local launch can use the default embedded directory `services/rag_api/chroma`. Compose connects to the separate server and named volume. These configurations can contain different indexes. The [DVC pointer](../../data/index-backup.dvc) and [restore runbook](../../infra/runbooks/restore.md) describe the saved index, not numerical observation histories.
 
 The current recorded index has **1,000 distinct series represented by 1,288 chunks**. A series with long notes can occupy multiple chunks. Search groups results by series so one series does not consume all five candidate positions. The previous collection was retained; 1,288 is the current collection's count, not the total across every retained collection.
 
@@ -140,9 +142,11 @@ Search has three paths:
 | A reviewed alias at the beginning | Put that series first, then distinct semantic neighbors |
 | Other text | Embed the query and search metadata by cosine distance |
 
+The API adapter additionally requests genuine indexed records by exact ID for independently recognized reviewed compositional metrics missing from the initial candidate set. These are semantic-rule requests, not permission for a model to invent a series.
+
 The response includes a `chunk_id`, such as `UNRATE#0`. A distance measures similarity, not the probability that a claim is true. Exact-ID and alias matches explicitly identify their matching method. A retrieval match alone does not authorize a calculation: grounding must still interpret the complete sentence.
 
-Ingestion reuses an index whose expected chunk IDs are complete. If a series is missing a chunk, ingestion rebuilds that series. Unexpected IDs cause an error. Catalog, encoder or chunk-policy changes select a new collection, preserving earlier collections. Stop the running RAG service before a separate ingestion process opens the same embedded store; follow the [RAG run instructions](../../services/rag_api/README.md).
+Ingestion reuses an index whose expected chunk IDs are complete. If a series is missing a chunk, ingestion rebuilds that series. Unexpected IDs cause an error. Catalog, encoder or chunk-policy changes select a new collection, preserving earlier collections. For embedded mode only, stop competing processes before opening the same store. Compose ingestion and RAG instead connect to the Chroma server. Follow the [RAG run instructions](../../services/rag_api/README.md).
 
 ## 5. The models have different jobs
 
@@ -153,9 +157,10 @@ Ingestion reuses an index whose expected chunk IDs are complete. If a series is 
 
 MiniLM is the only project-trained runtime model. The logistic-regression series
 selector and decision-tree verdict classifier are [retired](../research/retired-models.md).
-The grounder still requires a complete supported sentence, exact ID or reviewed
-alias, and a genuine retrieved candidate. First place is not permission to select
-an unreviewed metric.
+The grounder still requires a complete reviewed interpretation and genuine
+retrieved metadata for every selected metric. Legacy aliases and compositional
+metric phrases are explicit policy; first place is not permission to select an
+unreviewed metric.
 
 The [experiment](../../experiments/harel/semantic-grounding-2026-10/README.md)
 contains training; the ML exporter packages weights, tokenizer/configuration,
@@ -182,12 +187,13 @@ The deployed topology is defined in [compose.yaml](../../compose.yaml).
 | `web` | React/TypeScript, exported by Vinext/Vite; served by unprivileged Nginx | `http://127.0.0.1:5175` → container port 8080 | User interface and API proxy |
 | `api` | Python 3.13, FastAPI | `http://127.0.0.1:8002` → container port 8000 | Analysis and numerical evidence |
 | `rag_api` | Python 3.14, FastAPI, SentenceTransformers, Chroma | `http://127.0.0.1:8001` → container port 8001 | Metadata search and embeddings |
-| `ingest` | Same image as `rag_api` | No HTTP port | Build/reuse the metadata index, then exit |
+| `chroma` | Pinned Chroma server image | No host port; internal port 8000 | Own the persistent index at `/data` |
+| `ingest` | Same image as `rag_api` | No HTTP port | Wait for Chroma, build/reuse index, then exit |
 | `api-tests`, `rag-tests`, `ml-tests` | Dedicated image test targets | No HTTP port | Explicit jobs under the `test` profile |
 
 Inside Docker, Nginx reaches `http://api:8000`; the analysis API reaches `http://rag_api:8001`. Host ports are bound to loopback. This is the implemented local deployment, not a public hosted service.
 
-Startup order is **ingestion succeeds → RAG becomes healthy → API becomes healthy → web starts**. The named volumes preserve the index and encoder cache between ordinary stops. Only RAG mounts artifacts, read-only. The API has no trained artifact mount; the old training Compose jobs are removed.
+Startup order is **Chroma healthy → ingestion succeeds → RAG healthy → API healthy → web starts**. The named volumes preserve the index and encoder cache between ordinary stops. Only RAG mounts artifacts, read-only. The API has no trained artifact mount; the old training Compose jobs are removed.
 
 ### Configuration
 
@@ -195,16 +201,17 @@ Startup order is **ingestion succeeds → RAG becomes healthy → API becomes he
 |---|---|---|
 | `FRED_API_KEY` | Analysis API; explicit refresh tooling | Access to FRED; stays on the server |
 | `RAG_API_URL` | Analysis API | RAG address, set by Compose |
+| `CHROMA_URL` | RAG and ingestion | `http://chroma:8000` in Compose; unset selects embedded mode |
 | `RERANKER_MODE` | RAG | `active` (default), `shadow` comparison, or `off` rollback; never automatic grounding |
 | `RERANKER_MODEL_PATH` | RAG | Exported checkpoint directory; defaults to `/app/artifacts/series-reranker-v1` |
 
 Docker uses `/app/artifacts/series-reranker-v1`; direct host launches need a host
 path. Missing weights leave index readiness intact and report
 `/ready.reranker.available: false`. A fresh checkout therefore operates with
-retrieval fallback until the checkpoint is reproduced/exported. Verify mode,
+retrieval fallback until the checkpoint is [downloaded from its versioned release](../milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md) or reproduced/exported. Verify mode,
 availability and policy version explicitly.
 
-See the [root quickstart](../../README.md#run) and
+See the [root quickstart](../../README.md#setup-and-installation) and
 [reranker setup](../../services/rag_api/README.md#candidate-reranker).
 
 ### Health is different from readiness
@@ -227,16 +234,16 @@ The full analysis readiness probe makes live FRED requests. A healthy API contai
 | Browser/developer → analysis API | `GET /api/v1/ready`, `GET /api/v1/health` | Readiness and liveness |
 | Analysis API → RAG | `POST /search` | Up to `top_k` distinct series; default 5 |
 | Docker/developer → RAG | `GET /ready` | Index completeness, versions and separate reranker availability/counters |
-| Analysis API → FRED | `GET /fred/series/observations` | Values within the two required date windows |
+| Analysis API → FRED | `GET /fred/series/observations` | Exact observations required by legacy or compositional checks |
 
 `/search` also accepts `semantic_only: true` for retrieval evaluation. The current application does not have a RAG `/data` route; the analysis API owns live observations.
 
-The public analysis contract is **v0.7.0**. Decimal values travel as strings, preserving their source precision.
+The public single-claim analysis contract is **v0.8.0**. Decimal values travel as strings, preserving their source precision.
 
 | Response part | What the reader can inspect |
 |---|---|
 | Analysis envelope | Analysis ID, submitted text, execution mode and schema/model/verifier/catalog versions |
-| `claim_results[].claim` | Selected series, dates, operator, units, transformation and unresolved fields |
+| `claim_results[].claim` | Selected series, dates, operator, units, transformation, unresolved fields and optional typed `verification_check` |
 | `selected_series` and `grounding` | Retrieved chunk, matching method, metadata and interpretation implementation |
 | `observations` | Dated values, source links, acquisition time and FRED realtime interval |
 | `calculation` | Formula, calculated value, unit and evidence IDs |
@@ -261,7 +268,7 @@ The pipeline checks that its parts agree before using their output:
 
 FRED's observation response supplies dates, values and realtime information. Series units, geography, frequency and adjustment are attached from the pinned catalog; they are not independently rediscovered from each numeric response. For most explicit-ID series, geography remains “as defined by the FRED series”; the three monthly pilot series have more specific definitions.
 
-At this baseline, the metadata export is `fred-popular-1000-2026-10-15`, catalog policy is `fred-calculations-4`, numerical verifier policy remains `fred-calculations-3`, parser is `fred-calculation-rules-4`, and document policy is `sentence-notes120-overlap1-v2`. The encoder revision is pinned in the [store](../../services/rag_api/chroma_store.py).
+At this code baseline, the metadata export is `fred-popular-1000-2026-10-15`, catalog and verifier policies are `fred-calculations-5`, parser is `fred-calculation-rules-5`, and document policy is `sentence-notes120-overlap1-v2`. The encoder revision is pinned in the [store](../../services/rag_api/chroma_store.py).
 
 Not every identifier appears in every response. In particular, the analysis envelope's `catalog_version` is the semantic policy version. Full catalog/index identity is available in RAG readiness and saved run evidence; the Git commit comes from the checkout. The response is not a self-contained archive of code, models and observations.
 
@@ -272,7 +279,8 @@ The observation client pins the second request to the first response's realtime 
 | Capability | Current boundary |
 |---|---|
 | Higher/lower/unchanged comparison | Explicit IDs across all 1,000 catalog series, with valid exact observation dates |
-| Natural-language subjects | Reviewed aliases for UNRATE, PAYEMS, CPIAUCSL and DGS30 only |
+| Natural-language subjects | Legacy aliases plus reviewed phrases in `configs/metric_phrases.json`; no unrestricted semantic selection |
+| Compositional checks | Reviewed thresholds, comparisons, cross-series checks, changes and derived rates; typed alternatives must all agree |
 | Absolute amount of change | Reviewed unit mappings for UNRATE, PAYEMS and CPIAUCSL |
 | Relative percentage change | Supported grammar and catalog series; requires a positive starting value |
 | Year-over-year comparison | Monthly series, comparing the same month one year apart |
@@ -282,7 +290,7 @@ The observation client pins the second request to the first response's realtime 
 
 The supported examples are described in the [flow document](claim-verification-flow.md#5-calculation-rules-with-examples). Indexing 1,000 series does not mean unrestricted wording or every statistical operation is supported.
 
-Not implemented in this request path: arbitrary web-source fact checking, causal or forecast verification, historical first-release claims, cross-series arithmetic, ambiguous weekly aggregation, discussion claim extraction, automated screenshot/OCR analysis, multi-agent debate, accounts or a discussion backend. The browser retains discussion and image-preview/manual-transcription demos, plus the live evidence map and Perspectives shell; their presence does not imply backend extraction or generated cases.
+Not implemented in this request path: arbitrary web-source fact checking, causal or forecast verification, historical first-release claims, unrestricted cross-series arithmetic, ambiguous weekly aggregation, discussion claim extraction, automated screenshot/OCR analysis, multi-agent debate, accounts or a discussion backend. The browser retains discussion and image-preview/manual-transcription demos, plus the live evidence map and Perspectives shell; their presence does not imply backend extraction or generated cases.
 
 ## 10. Tests, evidence and team responsibilities
 
@@ -298,6 +306,6 @@ an explicitly documented temporary build-only advisory exception; see the
 
 The [recorded chunked-integration run](../milestones/ms2/evidence/chunked-retrieval-live.json) documents 1,000 exact-ID retrieval checks, 1,288 current chunks, live claim/calculation checks and the four shadow labels. Offline CI does not establish live FRED availability or natural-language accuracy.
 
-For understanding the work split: **Martin's workstream** supplies metadata acquisition, cleaning, embeddings and retrieval; **Harel's integration work** connects interpretation, observations, deterministic calculations, learned-model experiments and the evidence UI; **Pam's runtime workstream** covers reproducible operation and deployment acceptance. This describes the component boundaries, not completion or approval of each person's remaining tasks.
+For understanding historical MS2 contributions: **Martin's workstream** supplies metadata acquisition, cleaning, embeddings and retrieval; **Harel's integration work** connects interpretation, observations, deterministic calculations, learned-model experiments and the evidence UI; **Pam's runtime workstream** covers reproducible operation and deployment acceptance. This records historical workstreams, not current task assignments or approval. The [MS3 proposal](../milestones/ms3/PLAN_ms3_v2.md#12-work-packages-and-concrete-acceptance) assigns Pam cloud deployment and Harel/Martin shared remaining work.
 
-Independent human-reviewed claim evaluation, a controlled retrieval-quality comparison, another-machine setup rehearsal and broader team/milestone acceptance remain separate work. The two guides here document what exists so those next steps can be assessed against a common architecture.
+The [later compositional integration report](../../golden_dataset/integration-report-2026-10-18.md) records 163/174 on reused golden claims; the [October 20 check](../../README.md#latest-command-check-october-20-2026) records 159/174 with four HTTP 503 errors. These dated results are not fresh service checks or untouched generalization evidence. Independent human-reviewed evaluation and separately documented reproduction/acceptance remain distinct work. The two guides here document what exists so those next steps can be assessed against a common architecture.

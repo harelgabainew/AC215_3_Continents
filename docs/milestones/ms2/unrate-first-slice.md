@@ -1,5 +1,7 @@
 # UNRATE first slice: implementation and validation
 
+> **Historical first slice — October 15, 2026.** The one-series scope, original uncommitted/review status and absence of a trained model describe this early record. The [current architecture](../../architecture/current-technical-architecture.md) and [later compositional integration](../../../golden_dataset/integration-report-2026-10-18.md) describe the broader implemented system. The original base hash, observations and test results below are unchanged.
+
 Implemented locally on 2026-10-15 in branch `feat/unrate-first-example`, based on
 `0c7cf58514566a8cb7ca13f34edb29044b4db818`. Changes are not yet committed or
 reviewed by Martin/Pam. This is evidence for the bounded first slice, not a claim

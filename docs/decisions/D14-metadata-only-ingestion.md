@@ -1,5 +1,18 @@
 # D14 — Metadata-only ingestion; observations fetched from FRED at analysis time
 
+**November 4 reconciliation — original storage wording partly superseded:**
+[D16](D16-fred-1000-examples.md) adds the committed metadata snapshot;
+[D19](D19-chunked-metadata-integration.md) versions complete chunk collections;
+[the DVC pointer](../../data/index-backup.dvc) identifies an index backup with a
+manifest. The Chroma-only/no-manifest/in-place-only statements below describe
+this decision's original scope, not today's complete storage inventory.
+Runtime observations remain fetched on demand. Nullable snapshot fields remain
+in [contract 0.8.0](../../packages/contracts/README.md) for fixture compatibility;
+the earlier removal proposal was not adopted as written.
+The [MS3 numerical-history proposal](../milestones/ms3/PLAN_ms3_v2.md#8-ere-data-experiments-and-artifacts)
+introduces frozen training/evaluation histories as separate planned work. It is
+not an implemented observation store or a retroactive change to this decision.
+
 | Field | Value |
 |---|---|
 | Decision ID | D14 |

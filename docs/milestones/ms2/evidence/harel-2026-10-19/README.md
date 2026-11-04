@@ -61,7 +61,7 @@ The relevance score is not a truth probability.
 
 ## Repeat the demonstration
 
-After the [root setup](../../../../../README.md#quick-start), from the repository root:
+After the [root setup](../../../../../README.md#setup-and-installation), from the repository root:
 
 ```powershell
 docker compose ps -a

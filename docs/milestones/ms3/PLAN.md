@@ -1,5 +1,11 @@
 # Antagonist — Milestone 3 implementation plan
 
+> **Historical October 23 plan.** Active planning is now the
+> [November 4 draft](PLAN_ms3_v2.md), requested after Harel's audit. The priorities,
+> assignments and dated gates below are preserved as original planning history;
+> they are not current implementation instructions. The separate November 3
+> [audit target](audit/README.md) remains pinned and unchanged.
+
 **Prepared:** October 23, 2026  
 **Working period:** October 23–November 12, 2026  
 **Submission deadline:** November 12, 2026, 10:00 PM Eastern Time  

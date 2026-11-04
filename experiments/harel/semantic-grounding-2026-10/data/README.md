@@ -63,6 +63,8 @@ The October 17, 2026 run passed **12/12 original-vintage numerical checks**. Ret
 - [BEA June 2024 Personal Income and Outlays](https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024): published July 26, 2024; PCE prices, spending and income excerpts.
 - [BEA second-quarter 2024 GDP third estimate](https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0): published September 26, 2024; annualized growth and revision examples.
 
-## Baseline architecture caveat
+## Historical baseline architecture caveat — October 17
+
+The bounded selector mentioned below was later [retired](../../../../docs/research/retired-models.md). Current grounding is rule based; MiniLM reranks metadata candidates. These frozen dataset definitions and original experiment results are unchanged.
 
 The attached proposal describes a keyword-first baseline. The repository actually uses the pinned `google/embeddinggemma-2` encoder and Chroma semantic retrieval, with exact-ID shortcuts and reviewed-alias promotion. `services/rag_api/chroma_store.py` implements this behavior. An additional lexical baseline is useful, but it must not be presented as the current production retriever. Retrieval rank alone is not permission to calculate: grounding uses exact IDs, approved aliases or the optional bounded selector, and the deterministic verifier remains responsible for evidence and arithmetic.

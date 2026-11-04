@@ -1,16 +1,25 @@
-# docs/research
+# Research records
 
-Owners: Harel (model/evaluation), Martin (data). Updated October 17, 2026.
+Reviewed for navigation on November 4, 2026. Original MS2 workstreams were
+Harel (model/evaluation) and Martin (data); the [MS3 draft](../milestones/ms3/PLAN_ms3_v2.md)
+proposes shared Harel/Martin research and application work, with Pam leading cloud.
 
-Interpreted findings with provenance and limitations: data card, model card, annotation protocol, evaluation report. No fabricated or estimated scores; unmeasured values are written as **unmeasured**.
+- [Model card](model-card.md): active MiniLM, its boundaries and retired classifiers.
+- [Evaluation report](evaluation-report.md): chronological recorded results and limitations.
+- [Data card](data-card.md): catalog, datasets, stored evidence and index recovery.
+- [Annotation protocol](annotation-protocol.md): proposed review/split procedure; execution remains separate.
 
-- [Model card](model-card.md): active MiniLM model and retired classifier records.
-- [Evaluation report](evaluation-report.md): recorded results and their limits.
-- [Data card](data-card.md): catalog, training/evaluation origins and stored evidence.
-- [Annotation protocol](annotation-protocol.md): human-review work still to complete.
+The [October 18 integrated golden evaluation](../../golden_dataset/integration-report-2026-10-18.md)
+follows an earlier 1/174 baseline. The [October 20 command check](../../README.md#latest-command-check-october-20-2026)
+records later provider failures. These are dated, reused development-set results,
+not fresh measurements or an untouched natural-claim benchmark.
 
-The detailed A/B/C/D methods and failures live in the
-[dated experiment report](../../experiments/harel/semantic-grounding-2026-10/README.md).
-Only A has an active RAG candidate-ordering integration; B/C/D remain experimental. The
-[runtime validation](../milestones/ms2/reranker-active.md) is separate from model
-quality evaluation and does not establish independent human acceptance.
+The [A/B/C/D experiment](../../experiments/harel/semantic-grounding-2026-10/README.md)
+contains methods and failure analysis. Only A has an active candidate-ordering
+integration; B/C/D remain experimental. [Runtime validation](../milestones/ms2/reranker-active.md)
+and model-quality evaluation answer different questions.
+
+[Argument evaluation](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-data-and-extraction-evaluation)
+and [ERE method/data work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
+are proposed. No extraction or ERE score is claimed. Reports must retain origins,
+counts and limitations; unmeasured values stay **unmeasured**.

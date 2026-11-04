@@ -1,5 +1,11 @@
 # D01 — API orchestration and verifier ownership
 
+**November 4 scope note:** This records the original MS2 allocation and its
+pending confirmation. The [MS3 draft](../milestones/ms3/PLAN_ms3_v2.md#12-work-packages-and-concrete-acceptance)
+records Harel's proposed Pam-cloud/Harel-and-Martin-shared allocation for the
+next milestone. It does not retroactively change this decision or claim teammate
+acceptance.
+
 Update 2026-10-15: [D15](D15-unrate-first-slice.md) records Harel taking the bounded first UNRATE verifier/integration slice under this decision's fallback. Wider team ownership confirmation remains pending.
 
 | Field | Value |

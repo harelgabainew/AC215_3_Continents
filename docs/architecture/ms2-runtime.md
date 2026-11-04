@@ -1,24 +1,35 @@
 # MS2 runtime topology
 
-The implemented topology is documented in [Containers, connections and startup](current-technical-architecture.md#6-containers-connections-and-startup).
-It covers the web, analysis and RAG services; ingestion and test jobs;
-Docker ports and mounts; startup order; and the difference between liveness
-and full analysis readiness.
+The implemented local stack has four long-running services: Chroma, RAG, analysis
+API and web. A one-off ingestion job uses the RAG image. Compose starts
+**Chroma healthy → ingestion succeeds → RAG healthy → API healthy → web**.
+See [compose.yaml](../../compose.yaml) and the
+[full topology](current-technical-architecture.md#6-containers-connections-and-startup).
 
-See [compose.yaml](../../compose.yaml) for executable configuration and the
-[root quickstart](../../README.md#run) for commands. Runtime workstream: Pam.
+Chroma owns the named `chroma` volume mounted at `/data`; it has no host port.
+Ingestion and RAG connect through `CHROMA_URL=http://chroma:8000`. An embedded
+Chroma client remains available for isolated/local use when that setting is
+absent; it is not the Compose deployment.
+
 The canonical web service serves static files on container port 8080, exposed at
-`http://127.0.0.1:5175`; local frontend development uses port 5176. Follow the
-[startup](../../infra/runbooks/startup.md) and [troubleshooting](../../infra/runbooks/troubleshooting.md)
-runbooks. The isolated browser/API test stack is described in the
+`http://127.0.0.1:5175`; local frontend development uses port 5176. Nginx proxies
+`/api/` to the analysis API. API liveness does not prove FRED readiness: the
+separate `/api/v1/ready` probe performs a real small analysis.
+
+Follow the [root setup](../../README.md#setup-and-installation),
+[startup](../../infra/runbooks/startup.md), [restore](../../infra/runbooks/restore.md)
+and [troubleshooting](../../infra/runbooks/troubleshooting.md) instructions.
+The isolated browser/API check uses test sources and is described in the
 [frontend guide](../../apps/web/README.md#production-path-smoke-test).
 
-An independent setup rehearsal on another machine remains separate acceptance work.
-
-RAG loads MiniLM once from the read-only artifact mount. Default `active` mode
-reorders candidates; `shadow` compares, and `off` rolls back. A two-second lock
+RAG loads MiniLM once from a read-only artifact mount. Default `active` mode
+reorders candidates; `shadow` compares and `off` rolls back. A two-second lock
 wait bounds active contention; missing weights/errors preserve retrieval with
 explicit status. Index readiness and model availability remain distinct.
-The API no longer has a model mount or selector/verdict settings. See
-[operation](../../services/rag_api/README.md#candidate-reranker) and
-[validation](../milestones/ms2/reranker-active.md).
+The API has no selector/verdict artifact mount. See [operation](../../services/rag_api/README.md#candidate-reranker)
+and [recorded validation](../milestones/ms2/reranker-active.md).
+
+Pam's MS2 runtime work and a separately recorded clean-machine rehearsal are
+not evidence that cloud serving exists. The [MS3 cloud design](../milestones/ms3/PLAN_ms3_v2.md#11-training-cloud-serving-and-operational-handoff)
+proposes Vertex training/workflows and a Cloud Run ERE service under Pam's cloud
+ownership; those are future implementation work.

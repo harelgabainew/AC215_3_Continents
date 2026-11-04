@@ -1,7 +1,9 @@
 # Current UI decisions
 
-Owner: Harel · Updated October 17, 2026 · [D20](../decisions/D20-canonical-frontend.md)
-supersedes the original one-page frontend decision.
+The accepted frontend baseline is recorded in [D20](../decisions/D20-canonical-frontend.md)
+and the dated October 17 release. The table describes current implemented behavior;
+the November 4 documentation review does not establish a new browser test run.
+Current work allocation is in the [team map](../team/README.md).
 
 | Topic | Implemented behavior |
 |---|---|
@@ -25,3 +27,13 @@ Live evidence never passes through scripted demo calculations or synthesis.
 Keyboard/focus and reduced-motion behavior remain part of the existing interface.
 See the [frontend guide](../../apps/web/README.md) for the full capability/gap table,
 source organization and test commands.
+
+## Planned MS3 change
+
+The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md#10-explanation-and-the-live-frontend)
+requires live argument extraction, independent subclaim results, inference/ERE
+evidence and a faithful generated explanation. Current discussion demo dispatch,
+single-claim response guards and state must be deliberately extended. Those planned
+screens and contracts are not available yet. Debate agents remain optional, and
+OCR remains outside the proposed minimum. Update this capability table with code
+and validation when each change actually lands.

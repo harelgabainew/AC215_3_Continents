@@ -1,5 +1,14 @@
-# packages/contracts/schemas
+# Generated contract schemas
 
-> **TODO — Milestone 2** · Tracker: MS2-004 · REQ-API-001
+`analyze_request.json` and `analysis_response.json` are generated from the
+executable Pydantic definitions in `../src/antagonist_contracts/models.py`.
+Never edit them by hand. From the repository root:
 
-JSON Schema files **generated** from the executable contract definitions. Never edit by hand. For MS2: add the generation command and a test that fails when the schemas are stale.
+```powershell
+uv run --project services/api --locked python scripts/export_contract_schema.py
+```
+
+`tests/contracts/test_analysis_contract.py` checks that these exports equal the
+models' schemas. Follow the [contract update workflow](../README.md) to regenerate
+frontend types, run consumer checks, and commit all contract changes together.
+Argument and ERE schemas remain planned until implemented and exported.

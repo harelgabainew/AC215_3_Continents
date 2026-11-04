@@ -1,5 +1,7 @@
 # Milestone 2 presentation
 
+> **Historical team-review deck — assembled October 19, 2026.** This page and its remaining-work instructions describe that assembly date; they do not identify a verified final submitted deck or a current action list. Preserve the deck and notes as recorded. Use the [current architecture](../../../architecture/current-technical-architecture.md) for today's topology and the [MS3 draft](../../ms3/PLAN_ms3_v2.md) for proposed work.
+
 Assembled October 19, 2026 for the October 22 TF meeting. This is a team review
 version: update the remaining-work slide after Martin's backup/chunking work
 lands and rehearse the explanation before evaluation.

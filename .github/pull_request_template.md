@@ -1,4 +1,12 @@
-<!-- TODO — Milestone 2 · Owner: Harel · Tracker: MS2-001 -->
-<!-- Purpose: PR checklist. For MS2, include: tracker task IDs; what changed; how to run it; tests/evidence;
-     contract impact (producer + consumer reviewers); versions touched (index/model/verifier);
-     fixture vs real behavior; secrets check. -->
+## Problem and result
+
+Describe the concrete problem and resulting behavior.
+
+## Validation
+
+Record the checks actually run, their results and material limitations.
+
+## Related changes
+
+If applicable, link the task or decision and describe contract producer/consumer,
+schema, dataset or artifact changes. Distinguish current behavior from planned work.

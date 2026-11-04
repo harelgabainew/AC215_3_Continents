@@ -1,8 +1,22 @@
 # Harel — workstream
 
-> **TODO — Milestone 2** · WP1, WP5, WP7 (+ integration coordination)
+**Current workstream · November 4, 2026.** See the [team allocation](README.md)
+and [MS3 task board](../PROJECT_TRACKER.md#task-board).
 
-GitHub/repository setup, contracts coordination, model generation/training/evaluation/inference adapter, and the new frontend/UI. Record handoffs: model bundle → API; UI ↔ API contract.
+Harel and Martin share argument extraction, verification integration, ERE research,
+data/model/evaluation, contracts, explanation, frontend and application tests. Pam
+owns cloud execution/deployment. Name a lead/reviewer per task and hand over locked
+entrypoints, artifact contracts, validation and resource expectations.
+
+Harel's [individual MS3 audit](../milestones/ms3/audit/audit-harel.md) is finished;
+its original observations and corrections remain the source for the requested
+[November 4 draft](../milestones/ms3/PLAN_ms3_v2.md). This does not establish other
+reviewers' agreement.
+
+The following handoff is preserved as October 18 history. Its contract version and
+then-next steps describe that release. Current interfaces and coverage are in the
+[contract guide](../../packages/contracts/README.md) and
+[verification flow](../architecture/claim-verification-flow.md).
 
 ## October 18 model handoff
 

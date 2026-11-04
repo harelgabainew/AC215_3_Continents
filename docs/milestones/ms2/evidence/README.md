@@ -1,8 +1,12 @@
 # Recorded evidence
 
+This is an index of recorded MS2 evidence. Each capture retains its own date,
+source revision, scope and limitations; it is not proof that a current deployment
+was tested or that the MS3 proposal is implemented.
+
 - [Harel October 19 deliverables](harel-2026-10-19/README.md): fresh live claim, retrieved metadata, calculation, logs, runtime status and frontend screenshots.
 - [MS2 presentation](../presentation/README.md): editable deck, source outline, speaker notes and rehearsal plan.
-- [Golden integration](../../../../golden_dataset/integration-report-2026-10-18.md): current recorded whole-system result; older evidence below retains its original scope.
+- [October 18 golden integration](../../../../golden_dataset/integration-report-2026-10-18.md): dated whole-system result; older evidence below retains its original scope. See the [maintained evaluation guide](../../../../README.md#testing-and-evaluation) for later recorded checks and current commands.
 
 [Chunked retrieval integration](chunked-retrieval-live.json) records the October 16 live index, all-series lookup checks, FRED calculation checks and shadow-model labels after PR #3 integration. It is an integration regression record, not a retrieval-quality benchmark.
 

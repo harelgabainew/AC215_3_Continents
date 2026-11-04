@@ -1,5 +1,7 @@
 # Chunked retrieval integration - October 16, 2026
 
+> **Historical release record — October 16, 2026.** The embedded-Chroma shutdown advice and shadow verdict model below describe that release. Today Compose runs a separate Chroma service, and the old verdict model is retired. Use the [current RAG guide](../../../services/rag_api/README.md) and [startup runbook](../../../infra/runbooks/startup.md); retain the recorded measurements below as historical evidence.
+
 [PR #3](https://github.com/harelgabainew/the-antagonist/pull/3) combines Martin's
 metadata chunking with the live verifier and model integration on main.
 [Decision D19](../../decisions/D19-chunked-metadata-integration.md) records the

@@ -1,5 +1,7 @@
 # Expansion to 1,000 FRED series
 
+> **Historical expansion record — October 15, 2026.** The one-document index, two-point-only acquisition, contract 0.3.0 and remaining-work list below describe this release. Later chunking and compositional verification extended it. See the [current architecture](../../architecture/current-technical-architecture.md) and [API guide](../../../services/api/README.md) for implemented behavior; the original counts and results remain unchanged.
+
 Implemented 2026-10-15 on `feat/unrate-first-example`, building on the initial
 UNRATE slice. Harel explicitly authorized executable series-ID examples for
 all 1,000 series, with natural-language aliases limited to the first three.

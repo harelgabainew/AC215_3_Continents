@@ -77,7 +77,7 @@ uv run --project ml --extra training --locked python -m antagonist_ml.training.t
 ```
 
 Model artifacts and `.env` are not committed. Start the base stack using the
-[root quickstart](../../../README.md#run), train the artifact above, then set
+[root quickstart](../../../README.md#setup-and-installation), train the artifact above, then set
 `VERDICT_MODEL_PATH=/app/artifacts/verdict-v1/model.json` in root `.env`.
 Run `docker compose up --no-deps --build -d api`, followed by
 `docker compose restart web`. Leave the variable empty to disable shadow inference. Host Python

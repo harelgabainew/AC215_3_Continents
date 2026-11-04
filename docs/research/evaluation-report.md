@@ -6,7 +6,24 @@ results before/after retirement and documents remaining regressions. The
 selector/verdict rows below are historical; those models are now removed.
 The diagnostic cases informed the guard and are not untouched holdout data.
 
-Owner: Harel. Reviewer: Martin (review pending). Updated October 17, 2026.
+Original report owner: Harel. Reviewer: Martin (review pending). Original report
+updated October 17; dated follow-ups remain distinct. Navigation reconciled on
+November 4, 2026 without rerunning evaluation or changing saved results.
+
+## Later integrated application evidence
+
+The early 1/174 record below is an **archived pre-integration baseline**, not the
+latest implemented coverage. Preserve it and its original responses.
+
+| Recorded run | Result | Interpretation |
+|---|---|---|
+| [October 18 compositional integration](../../golden_dataset/integration-report-2026-10-18.md) | 163/174 exact label matches (93.68%); zero request errors | Reviewed grounding/verification extensions exercised through the real stack; unchanged MiniLM weights |
+| [October 20 command check](../../README.md#latest-command-check-october-20-2026) | 159/174 (91.38%); four HTTP 503 errors | Later provider/realtime behavior affected the run; remaining label/eligibility mismatches persist |
+
+These are different dated executions on reused team-authored claims, not fresh
+measurements or independent generalization estimates. Improved application
+coverage came from explicit interpretation/calculation changes; do not attribute
+it to retraining MiniLM. No MS3 extraction/ERE measurements exist yet.
 
 ## October 18 joint review and raw-text application evaluation
 

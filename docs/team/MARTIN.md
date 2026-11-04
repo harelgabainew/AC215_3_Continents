@@ -1,8 +1,22 @@
 # Martin — workstream
 
-> **TODO — Milestone 2** · WP3, WP4 (+ WP6 API orchestration + verifier, per D01)
+**Current workstream · November 4, 2026.** See the [team allocation](README.md)
+and [MS3 task board](../PROJECT_TRACKER.md#task-board).
 
-FRED metadata acquisition/preprocessing, metadata/chunking, embeddings, Chroma, and retrieval, plus the client that fetches observations from FRED at analysis time. Observations are not downloaded or stored, and point-in-time vintages are out of scope ([D14](../decisions/D14-metadata-only-ingestion.md)). Proposed: API orchestration and the deterministic verifier. Record handoffs: catalog and observation client → Harel; `SeriesCandidate[]` → API.
+Martin and Harel share the non-cloud MS3 implementation and evaluation work; Pam
+owns cloud execution/deployment. Data/RAG experience informs the new history,
+eligibility and evidence boundaries, but does not restrict Martin to that workstream.
+Choose concrete task leads/reviewers and record interfaces before handoff.
+
+API orchestration and deterministic verification are implemented. The existing
+observation client fetches bounded values at analysis time; metadata indexing is
+not a numerical-history store. The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md)
+proposes separate immutable ERE training histories. Neither historical vintages
+nor that training workflow is implied by the current client.
+
+The following October 18 handoff preserves its original review request and scope.
+Later reviewed compositional interpretation is described in the
+[current verification flow](../architecture/claim-verification-flow.md).
 
 ## October 18 reranker handoff from Harel
 

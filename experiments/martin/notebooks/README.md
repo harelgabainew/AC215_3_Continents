@@ -1,6 +1,7 @@
 # experiments/martin/notebooks
 
-> **TODO — Milestone 2** · Owner: Martin
+Personal sandbox · Owner: Martin. This directory describes a convention,
+not a completed capability or required milestone deliverable.
 
 Exploratory notebooks. Never the only implementation of a runtime capability; never imported by production code.
 

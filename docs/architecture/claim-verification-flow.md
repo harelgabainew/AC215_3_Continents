@@ -1,6 +1,6 @@
 # The Antagonist: whole pipeline logic and flow
 
-**Audience:** Harel and the project team. **Updated through:** active candidate reranking and classifier retirement, October 18, 2026.
+**Audience:** Harel and the project team. **Code reviewed:** November 4, 2026, including contract 0.8.0 and reviewed compositional verification. Saved numerical examples and scores retain their original dates.
 
 This guide follows the implemented logic from preparing metadata to showing a claim's result. For containers, storage locations, interfaces and component responsibilities, read the [technical architecture](current-technical-architecture.md).
 
@@ -14,7 +14,7 @@ MiniLM reorders candidate metadata before grounding. The retired verdict classif
 
 ## 1. Before a claim: prepare the searchable metadata
 
-This is Martin's metadata/retrieval workstream, combined with the pinned catalog and ingestion checks added during integration.
+This describes Martin's original MS2 metadata/retrieval contribution and later integration. The [MS3 ownership proposal](../milestones/ms3/PLAN_ms3_v2.md#12-work-packages-and-concrete-acceptance) is separate: Pam cloud, Harel/Martin shared remaining work.
 
 ```mermaid
 flowchart TD
@@ -52,7 +52,7 @@ flowchart TD
     GROUND["Build ClaimSpec<br/>Series, dates, operator and units"]
     CHECK{"Interpretation complete<br/>and calculation allowed?"}
     ABSTAIN["Return a reasoned abstention<br/>Skip FRED observations"]
-    FETCH["Fetch two exact points<br/>or two calendar-year windows"]
+    FETCH["Fetch required exact observations<br/>Legacy or compositional check"]
     VERIFY["Validate evidence and calculate<br/>Support, refute or abstain"]
     RESULT["Authoritative verifier result"]
     RESPONSE["Assemble typed response<br/>Evidence, calculation and provenance"]
@@ -88,7 +88,7 @@ The API loads no trained classifier. RAG separately loads the optional checkpoin
 at startup. Missing weights preserve retrieval with an explicit fallback status;
 they do not turn a provider failure into a verdict.
 
-### Step 2 — Retrieve candidate series: Martin's runtime contribution
+### Step 2 — Retrieve candidate series
 
 The analysis API calls RAG `/search` with the claim text and a default `top_k` of 5.
 
@@ -96,7 +96,7 @@ The analysis API calls RAG `/search` with the claim text and a default `top_k` o
 - A reviewed subject alias is prioritized ahead of semantic neighbors.
 - Other wording uses embedding similarity over metadata chunks.
 
-Semantic search returns distinct series, represented by their closest chunks. It increases the number of chunks searched if necessary to find enough distinct series.
+Semantic search returns distinct series, represented by their closest chunks. It increases the number of chunks searched if necessary to find enough distinct series. The API adapter also identifies reviewed compositional metric mentions and requests any missing indexed records by exact ID. The final candidate set can therefore contain supplemental records beyond the initial five; the reranker still scores at most five per search.
 
 For the example, the reviewed alias points to `UNRATE`, with chunk `UNRATE#0`. The API checks the returned metadata, catalog fingerprint, embedding revision and document version. An incompatible retrieval response is a 503 failure.
 
@@ -115,7 +115,7 @@ accepted as the meaning of a claim. See [validation](../milestones/ms2/reranker-
 
 ### Step 3 — Ground the whole sentence
 
-The grounder converts the sentence into a `ClaimSpec`. It requires a complete match to one of the supported sentence forms, so an extra clause or negation is not silently discarded.
+The grounder converts the sentence into a `ClaimSpec`. It first tries the legacy supported forms, then a separate [compositional fallback](../../ml/src/antagonist_ml/inference/composition.py). Both are reviewed rules; unsupported clauses/negation must not be silently discarded. The fallback produces `verification_check`, including metric alternatives, transformations, periods and comparison/threshold/change semantics. It is not an LLM extractor.
 
 For the running example, the important fields are:
 
@@ -140,10 +140,7 @@ and scope use rules. The removed selector no longer accepts extra synonyms.
 
 ### Step 4 — Require metadata evidence for the selected series
 
-The exact ID or reviewed alias must have a validated retrieval candidate.
-Otherwise grounding remains unresolved. There is no learned choice or second
-lookup for a model-selected ID. A retrieved candidate's score cannot override
-these requirements.
+Every selected metric must have validated retrieved metadata. Reviewed compositional mentions can trigger supplemental exact-ID lookup; this differs from the retired classifier choosing an unreviewed ID. Missing required records keep grounding unresolved. Candidate relevance scores cannot override semantic requirements.
 
 ### Step 5 — Check that the requested calculation is allowed
 
@@ -160,10 +157,11 @@ The analysis API's observation client calls FRED directly. The FRED key remains 
 | Exact-point comparison | Exact date A | Exact date B | 2 observations |
 | Monthly year-over-year | Same month in the prior year | Stated month | 2 observations |
 | Calendar-year mean | January–December monthly dates of year A | January–December monthly dates of year B | 24 observations |
+| Compositional threshold/comparison/change | Exact series/date pairs expanded by the typed check | Additional metric alternatives or prior-year values when required | Complete required set, variable count |
 
 For the example, the requests are bounded to `2024-05-01` and `2024-06-01`. They use FRED's original values mode, `units=lin`; our verifier performs the requested change calculation.
 
-The client checks response shape, counts, duplicate/unexpected dates, valid finite decimal values, configured bounds and realtime dates. A FRED missing-value marker `.` becomes a missing observation value. The second request uses the first response's realtime interval, keeping the pair consistent even across a date boundary.
+The client checks response shape, counts, duplicate/unexpected dates, valid finite decimal values, configured bounds and realtime dates. A FRED missing-value marker `.` becomes a missing observation value. Every later request uses the first response's realtime interval, keeping the entire evidence set consistent even across a date boundary.
 
 Each observation gets its source URL, units and series definition from the catalog, plus the acquisition time and FRED realtime interval. These values remain in request memory and are returned to the UI. Ordinary analysis does not write them to Chroma or a history database.
 
@@ -173,7 +171,9 @@ The verifier requires the exact expected dates. It checks evidence count and uni
 
 Only then does it calculate. Source decimals become exact rational numbers, avoiding binary floating-point comparisons. For a direction claim, it checks whether B is greater than, less than or equal to A. An amount claim must also match the stated amount under the relevant unit/rounding policy.
 
-The result contains a verdict, observations, calculation, explanation and any reasons. The explanation is assembled from the actual comparison; it is not generated by an LLM.
+For a compositional check, the [separate verifier](../../services/api/src/antagonist_api/verification/compositional_verifier.py) evaluates every reviewed reading. Incompatible units, missing evidence or disagreement between alternatives cause abstention. The displayed numeric result represents the first reading; all readings determine the verdict.
+
+The result contains a verdict, observations, calculation, explanation and any reasons. The explanation is assembled from executed calculations; it is not generated by an LLM.
 
 
 
@@ -243,7 +243,7 @@ The words after the number select the calculation. The verifier must preserve th
 | Situation | What happens |
 |---|---|
 | Explicit catalog ID in a supported sentence | Rule interpretation plus required index evidence |
-| Reviewed alias for UNRATE, PAYEMS, CPIAUCSL or DGS30 | Exact reviewed definition plus rule interpretation |
+| Legacy alias or reviewed phrase in `configs/metric_phrases.json` | Explicit reviewed metric definitions and supported operations; alternatives remain visible |
 | Similar metadata but unreviewed wording | Needs clarification, even when MiniLM ranks a plausible series first |
 | Negation, added causal clause or unsupported comparison | Full-sentence grammar or verifier rejects/abstains |
 
@@ -267,14 +267,15 @@ Examples below illustrate executable forms, not promises of a particular verdict
 | Relative percentage | `UNRATE increased by 5.13% from May 2024 to June 2024.` | `(B-A)/A*100`; positive baseline; half-up rounding to stated precision |
 | Year-over-year | `CPIAUCSL increased year over year in June 2024.` | June 2024 versus June 2023, not a calendar-year average |
 | Annual mean | `UNRATE annual average increased from 2023 to 2024.` | Compare the means of 12 monthly values in each year |
+| Compositional threshold/cross-series/change | Reviewed cases in the [golden integration report](../../golden_dataset/integration-report-2026-10-18.md) | Use typed metric/period/operation checks; all reviewed readings must agree |
 
-Absolute amount units are explicitly reviewed for the three pilot series. Relative percentage claims allow at most six decimal places. A zero or negative baseline produces an abstention for relative change. Absolute amount matching is exact after unit conversion; the percent rounding rule is not a general tolerance for all calculations.
+In the legacy grammar, absolute amount units are explicitly reviewed for the three pilot series; compositional checks have their own reviewed unit/scale rules. Relative percentage claims allow at most six decimal places. A zero or negative baseline produces an abstention for relative change. Absolute amount matching is exact after unit conversion; the percent rounding rule is not a general tolerance for all calculations.
 
 Annual means are limited to UNRATE, PAYEMS and CPIAUCSL. Missing any required month produces an incomplete-period abstention. Annual means and percentage results use up to six decimals for display, while direction checks use the exact values.
 
 A CPI index-level change is not automatically an inflation-rate claim. A quarterly or annual series ID refers to the provider's observation and definition; it does not authorize a new aggregation of other data.
 
-Sources: [period expansion](../../ml/src/antagonist_ml/periods.py), [catalog unit mappings](../../configs/catalog.yaml), [verifier](../../services/api/src/antagonist_api/verification/quantitative_verifier.py).
+Sources: [legacy period expansion](../../ml/src/antagonist_ml/periods.py), [compositional periods](../../ml/src/antagonist_ml/inference/check_periods.py), [catalog unit mappings](../../configs/catalog.yaml), [reviewed phrases](../../configs/metric_phrases.json), [legacy verifier](../../services/api/src/antagonist_api/verification/quantitative_verifier.py) and [compositional verifier](../../services/api/src/antagonist_api/verification/compositional_verifier.py).
 
 ## 6. Verdicts, abstentions and failures
 
@@ -297,7 +298,8 @@ The contract and UI also understand `out_of_scope` and `not_verifiable` eligibil
 
 The main badge always reflects the verifier. Retrieval distance and MiniLM
 logits are ranking diagnostics, not probabilities of truth. The optional old
-four-class verdict prediction is removed from contract v0.7.0.
+four-class verdict prediction was removed in contract v0.7.0. Current v0.8.0
+adds the typed compositional check; it does not restore a learned verdict.
 
 Sources: [response models](../../packages/contracts/src/antagonist_contracts/models.py), [verifier abstention](../../services/api/src/antagonist_api/verification/quantitative_verifier.py), [live verdict display](../../apps/web/features/claims/LiveVerdict.tsx).
 
@@ -316,6 +318,12 @@ team-authored golden and small official-release inputs are not independent
 natural-claim accuracy. Official-release results remain weaker; broader human
 evaluation is still needed. The retired classifier experiments are preserved in
 [Git history](../research/retired-models.md).
+
+The [later golden integration](../../golden_dataset/integration-report-2026-10-18.md)
+records broader reviewed grounding/verification coverage with unchanged MiniLM
+weights. Read the [research chronology](../research/evaluation-report.md) for the
+earlier baseline and later provider-error run. Proposed argument extraction and
+ERE in the [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) are not implemented by this flow.
 
 ## 8. Follow a result back to its source
 

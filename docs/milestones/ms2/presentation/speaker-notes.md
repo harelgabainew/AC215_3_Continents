@@ -1,5 +1,7 @@
 # MS2 presentation outline and speaker notes
 
+> **Historical presentation source — October 19, 2026.** Embedded Chroma, the then-missing shared DVC remote and remaining-work statements below describe that assembly date. The [current architecture](../../../architecture/current-technical-architecture.md) records later changes. These notes and their dated evidence are preserved; they are not a current runtime guide or a confirmed final presentation record.
+
 Assembled October 19, 2026. Slides 1-11: approximately 12-13 minutes including a short demo. Slides 12-13 are appendices. Refresh the remaining-work slide after Martin finishes; the deck does not claim that work is already complete.
 
 ## 1. The Antagonist

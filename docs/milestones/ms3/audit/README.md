@@ -2,9 +2,17 @@
 
 Harel, Martin and Pam independently review the same pinned plan, finish their own
 audits, then commit, push and share them. Once all three are shared, we meet to
-compare the reasoning, discuss disagreements and record decisions before revising
-the plan. This folder contains scaffolding only; each person supplies their own
-first observation.
+compare the reasoning, discuss disagreements and record decisions for the shared
+plan. [Harel's audit](audit-harel.md) is finished; its observations and closing summary
+are preserved. Martin's and Pam's audits remain independent, and their status or
+findings are not inferred here.
+
+After finishing, Harel explicitly requested the [November 4 plan draft](../PLAN_ms3_v2.md).
+It was published as [f1ca95c](https://github.com/harelgabainew/AC215_3_Continents/commit/f1ca95c980204439a7258d7d0b641edbd41e0105).
+That derivative draft is an input to later team discussion, not a replacement for
+the pinned review target or evidence of all three teammates' agreement. The plan-only
+commit does not contain Harel's completed audit; share that audit's exact finished
+version from the later documentation publication.
 
 ## Shared review version
 
@@ -62,9 +70,9 @@ concerns raised by only one person. Silence is not agreement.
 
 Meet to compare the reasoning and discuss disagreements. Individual summaries and
 an agent's grouping are inputs, not team decisions. Record the actual decisions,
-rationale, resulting plan edits and follow-up owners. Revise the plan only after
-that discussion, using the decisions actually recorded. Retain the pinned baseline
-and original audits.
+rationale, resulting plan edits and follow-up owners. Reconcile the derivative
+November 4 draft with the decisions actually recorded. Retain the pinned baseline
+and original audits; do not backfill agreement into them.
 
 ## Submit your file
 

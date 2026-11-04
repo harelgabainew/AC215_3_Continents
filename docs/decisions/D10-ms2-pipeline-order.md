@@ -1,5 +1,15 @@
 # D10 — MS2 analysis pipeline order
 
+**November 4 implementation note:** Current grounding is rule-based, with a
+[compositional fallback](../../ml/src/antagonist_ml/inference/composition.py).
+The [retrieval adapter](../../services/api/src/antagonist_api/retrieval.py) may
+request additional indexed records by exact ID for independently recognized
+reviewed metric mentions. That is not a learned choice of an unsupported metric.
+The original ordering decision below remains history; the
+[MS3 proposal](../milestones/ms3/PLAN_ms3_v2.md#4-runtime-design-and-boundaries)
+adds argument extraction before each claim's retrieval/grounding path and is not
+implemented.
+
 | Field | Value |
 |---|---|
 | Decision ID | D10 |

@@ -6,16 +6,19 @@ implemented behavior from demos, historical results and planned capabilities.
 
 ## Validation before publication
 
-Run the relevant checks in the [test guide](tests/README.md). The four CI jobs are
-`offline`, `frontend-browser`, `frontend-integration` and `frontend-security`.
+Run the relevant checks in the [test guide](tests/README.md). The four application
+CI jobs are `offline`, `frontend-browser`, `frontend-integration` and
+`frontend-security`. The separate, path-filtered
+[reranker training workflow](.github/workflows/reranker-training.yml) checks the
+locked training environment and data boundaries offline.
 For frontend changes, run `npm run check` and `npm run audit:check` in `apps/web`,
 then the pinned browser checks and isolated production-path smoke test. Review
 intentional screenshot changes; CI must not regenerate its own baselines.
 
 GitHub Actions runs on pushes and pull requests. On October 17, 2026, the private
-repository's plan returned HTTP 403 for branch protection. Required-check merge
-enforcement is therefore not configured; verify checks manually before publishing.
-Do not describe repository settings as enforced until they are enabled.
+repository's plan returned HTTP 403 for branch protection. That dated result does
+not establish the current account settings. Verify checks before publishing, and
+claim required-check merge enforcement only when current settings confirm it.
 
 ## Contracts, dependencies and documentation
 
@@ -31,6 +34,11 @@ Do not describe repository settings as enforced until they are enabled.
 - Record actual test evidence and limitations. Synthetic tests do not prove live
   provider health, independent model accuracy or teammate approval.
 
-Publishing to `main` is separate from milestone submission. Follow
-[the project guide's submission procedure](docs/PROJECT_GUIDE.md) for the frozen
-`milestone2` branch and record its submitted hash outside that frozen tree.
+Current MS3 work follows the [implementation plan](docs/milestones/ms3/PLAN_ms3_v2.md):
+Pam owns cloud deployment; Harel and Martin share the remaining implementation.
+Choose task leads and reviewers within that allocation. Planned capabilities
+remain planned until their implementation and validation are recorded.
+
+Publishing to `main` is separate from milestone submission. The frozen
+`milestone2` branch and its submission procedure are historical MS2 records;
+preserve their submitted version rather than applying that procedure to new work.
