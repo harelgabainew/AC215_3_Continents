@@ -147,6 +147,20 @@ class CompositionalGrounder:
             raise Unresolved("Requires one or two explicit periods")
         metrics = self.metrics(text)
         self.validate_qualifiers(text)
+        # Inspect every quantity before any branch can return a simpler check.
+        # Dates and metric names (e.g. "10-year yield") are not quantities.
+        masked = text
+        for match in reversed(dates):
+            masked = masked[:match.start()] + " " * (match.end() - match.start()) + masked[match.end():]
+        masked = self.mask_metrics(masked)
+        quantities = list(re.finditer(r"(?<![\w-])(-?\$?\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand)?", masked, re.I))
+        if len(quantities) > 1:
+            raise Unresolved("Multiple quantities require separate claims; no threshold may be discarded.")
+        qmatch = quantities[0] if quantities else None
+        quantity = qmatch[1].replace("$", "").replace(",", "") if qmatch else None
+        multiplier = {None: 1, "thousand": 1000, "million": 10**6, "billion": 10**9, "trillion": 10**12}
+        scale = multiplier[qmatch[2].lower() if qmatch and qmatch[2] else None]
+        measure = "pp" if re.search(r"percentage points?", text, re.I) else "percent" if "%" in text else "absolute"
         if re.search(r"federal debt.*% of GDP", text, re.I):
             metrics = [VerificationMetric(series=["GFDEGDQ188S"])]
         # Qualifiers select different economic measures, not just different words.
@@ -157,6 +171,8 @@ class CompositionalGrounder:
         if re.search(r"from a year earlier|than a year earlier", text, re.I):
             metrics[0].transform = "yoy"
             if re.search(r"lower.*than a year earlier", text, re.I):
+                if quantity is not None:
+                    raise Unresolved("A quantified year-earlier comparison is not enabled.")
                 return make_check("value", metrics[0], None, periods, "below", "0")
         if re.search(r"grew faster.*in the year to", text, re.I):
             for metric in metrics:
@@ -167,10 +183,16 @@ class CompositionalGrounder:
         if re.search(r"(?:not|never) (?:higher|lower|above|below|increased|decreased|rose|fell)", text, re.I):
             raise Unresolved("Negation is not enabled")
         if re.search(r"recession", text, re.I):
+            if quantity is not None:
+                raise Unresolved("A recession check cannot include an extra quantity.")
             return make_check("value", metrics[0], None, periods, "equal", "1")
         if re.search(r"yield curve.*inverted", text, re.I):
+            if quantity is not None:
+                raise Unresolved("A quantified yield-curve inversion is not enabled.")
             return make_check("value", metrics[0], None, periods, "below", "0")
         if re.search(r"was (?:negative|positive)", text, re.I):
+            if quantity is not None:
+                raise Unresolved("A sign check cannot include an extra quantity.")
             return make_check("value", metrics[0], None, periods,
                         "below" if re.search("negative", text, re.I) else "above", "0")
         if len(periods) == 2 and re.search(r"\b(?:than|as)\b", text[dates[0].end():dates[1].start()], re.I):
@@ -178,6 +200,8 @@ class CompositionalGrounder:
             # "More than q between a and b" has no connector between dates.
             periods = list(reversed(periods))
         if len(metrics) == 2:
+            if quantity is not None:
+                raise Unresolved("Quantified cross-series differences are not enabled.")
             if len(periods) != 1:
                 raise Unresolved("Two-series comparisons require one common period")
             op = "higher" if re.search(UP + r"|grew faster", text, re.I) else "lower" if re.search(DOWN, text, re.I) else None
@@ -185,17 +209,6 @@ class CompositionalGrounder:
                 raise Unresolved("Missing cross-series comparison operator")
             return make_check("cross", metrics[0], metrics[1], periods, op)
         metric = metrics[0]
-        # Extract quantity only outside dates and topic names; dates never become values.
-        masked = text
-        for match in reversed(dates):
-            masked = masked[:match.start()] + " " * (match.end() - match.start()) + masked[match.end():]
-        # One pass prevents erasing "inflation" before matching its longer metric name.
-        masked = self.mask_metrics(masked)
-        qmatch = re.search(r"(?<![\w-])(-?\$?\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand)?", masked, re.I)
-        quantity = qmatch[1].replace("$", "").replace(",", "") if qmatch else None
-        multiplier = {None: 1, "thousand": 1000, "million": 10**6, "billion": 10**9, "trillion": 10**12}
-        scale = multiplier[qmatch[2].lower() if qmatch and qmatch[2] else None]
-        measure = "pp" if re.search(r"percentage points?", text, re.I) else "percent" if "%" in text else "absolute"
         if re.search(r"\b(?:" + RISE + "|" + FALL + r")\b", text, re.I) and not re.search("inflation", text, re.I):
             direction = -1 if re.search(FALL, text, re.I) else 1
             if len(periods) == 1:
@@ -203,8 +216,12 @@ class CompositionalGrounder:
                     return make_check("value", metric, None, periods, "below" if direction < 0 else "above", quantity or "0")
                 periods = [shift(periods[0], -1), periods[0]]
             if re.search(r"doubled", text, re.I):
+                if quantity is not None:
+                    raise Unresolved("Doubling cannot include an extra quantity.")
                 quantity, measure = "100", "percent"
             if re.search(r"more than half", text, re.I):
+                if quantity is not None:
+                    raise Unresolved("A half-change check cannot include an extra quantity.")
                 quantity, measure = "50", "percent"
             if quantity is None:
                 return make_check("compare", metric, None, periods, "higher" if direction > 0 else "lower")
@@ -215,6 +232,8 @@ class CompositionalGrounder:
                 measure = "percent_or_pp"
             return make_check("change", metric, None, periods, op, quantity, measure, str(scale), direction)
         if len(periods) == 2:
+            if quantity is not None:
+                raise Unresolved("Quantified temporal comparisons require supported change wording.")
             op = "higher" if re.search(UP, text, re.I) else "lower" if re.search(DOWN, text, re.I) else "same" if re.search(r"the same", text, re.I) else None
             if not op:
                 raise Unresolved("Missing temporal comparison operator")

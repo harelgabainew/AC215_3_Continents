@@ -3,6 +3,18 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  data-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test data integrity validation
+        run: python -m unittest discover -s tests/unit -p test_data_integrity.py
+      - name: Validate versioned data and DVC pointer metadata
+        run: python scripts/check_data_integrity.py
+
   offline:
     runs-on: ubuntu-latest
     steps:
@@ -80,6 +92,7 @@ jobs:
           docker build --target build -f apps/web/Dockerfile -t antagonist-web-build .
           docker run --rm antagonist-web-build npm run audit:check
       - name: Scan shipped Nginx image
+        if: ${{ !cancelled() }}
         run: |
           docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
           mkdir -p artifacts/frontend-security

@@ -1,4 +1,6 @@
 .git
+.dvc
+data/index-backup
 **/.env
 **/.env.*
 !**/.env.example

@@ -6,6 +6,12 @@ state. Normal live analysis does not persist observation histories. Chroma now
 has a DVC-managed backup in private Google Cloud Storage; encoder and reranker
 weights are restored separately.
 
+The [November 4 inventory](../../docs/data-inventory.md) distinguishes the historical
+pointer below from the current stopped local volume and pending new data versions.
+The [data guide](../../data/README.md) explains Git source-data integrity checks.
+On Harel's machine, authenticated GCS recovery is currently unverified: ADC is
+absent. Do not treat the historical rehearsal as current access evidence.
+
 ## DVC setup and access
 
 Run these commands in **PowerShell**, from the repository root. Install the
@@ -19,6 +25,11 @@ gcloud auth application-default set-quota-project ac215-508919
 dvc pull -r gcs
 dvc status --cloud -r gcs
 ```
+
+Require the pull to download all declared outputs into an initially empty cache
+and verify their contents. In the November 4 unauthenticated check, DVC 3.67.1
+printed an in-sync message despite preceding HTTP 401 errors and an empty cache.
+A zero exit from `status --cloud` alone does not prove remote availability.
 
 DVC 3.67.1 was used for the recorded recovery. This is a host operator tool,
 not a dependency of the API or RAG containers. `gcloud auth login` alone does not

@@ -321,7 +321,23 @@ requested clarification rather than the expected `OUT_OF_SCOPE` label, and remai
 failures in the score. This is a reused development set, not an independent
 benchmark of arbitrary user claims.
 
-### Latest command check: October 20, 2026
+### November 4 pre-MS3 readiness
+
+The [coverage review](docs/engineering/test-coverage-review-2026-11-04.md) records
+the current test runs, fixed quantitative-parsing and same-vintage FRED retry bugs,
+frontend dependency/image repairs, and remaining live/model/coverage limits.
+The new CI data-integrity job checks 80 versioned data/evidence/pointer files;
+it does not download private data or rewrite labels. No new full live golden score
+is claimed by these fixes.
+
+The [data inventory](docs/data-inventory.md) maps existing datasets and artifacts.
+Current index, model and historical FRED candidates passed local DVC recovery;
+[Pam's handoff](docs/team/PAM.md#data-versioning-handoff) owns the deliberately
+deferred GCS publication and remote restore. The [data guide](data/README.md)
+explains the boundaries and local commands.
+
+<a id="latest-command-check-october-20-2026"></a>
+### Historical command check: October 20, 2026
 
 The software checks passed after the PR updates: 3,431 API tests; 87 RAG tests with two optional tests
 skipped; six export tests; 68 frontend checks and the production build; 16 browser

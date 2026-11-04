@@ -7,7 +7,7 @@ from antagonist_ml.catalog import CATALOG
 from antagonist_ml.periods import ANNUAL_MEAN
 from .time_resolution import PERIOD, RELATIVE, resolve_period, observation_date
 
-PARSER_VERSION = "fred-calculation-rules-5"
+PARSER_VERSION = "fred-calculation-rules-6"
 EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
 SUBJECT = r"(?P<subject>.+?)"
 VERB = r"(?P<op>increased|decreased|rose|fell|went up|went down|was unchanged|stayed the same)"

@@ -7,6 +7,7 @@ provides shortcuts for common local runtime and validation commands.
 
 | Script | Purpose | External access |
 |---|---|---|
+| `check_data_integrity.py` | Check Git-versioned data/evidence and DVC pointer bytes against the reviewed registry; `--refresh` explicitly records intentional changes | None; Python standard library and Git. Does not verify cloud objects. See [data versioning](../data/README.md). |
 | `smoke_test.py` | Live catalog, direction and quantity checks through the web proxy | Running API/RAG and FRED |
 | `smoke_grounding_time.py` | Relative dates, Treasury wording and conservative date/frequency abstentions; `--in-process` validates before replacing the app | Running RAG and FRED; API/web for default HTTP mode |
 | `smoke_calculations.py` | Percentage, year-over-year, annual mean and abstention checks | Running API/RAG and FRED |

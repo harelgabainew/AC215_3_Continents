@@ -1,11 +1,15 @@
 """New operation boundaries and inherited evidence safeguards."""
 
+from unittest.mock import Mock
+import pytest
+
 from antagonist_contracts import Observation
 from antagonist_ml.catalog import CATALOG
 from antagonist_ml.inference.composition import CompositionalGrounder
 from antagonist_ml.inference.check_periods import observation_day, required_observations
 from antagonist_api.verification.compositional_verifier import verify_check
 from antagonist_ml.inference.grounding import ClaimGrounder
+from antagonist_api.orchestration.analysis_pipeline import AnalysisPipeline
 from test_time_grounding import candidate_for
 
 
@@ -80,3 +84,23 @@ def test_cross_series_conversion_reports_the_actual_result_units():
     assert result.verdict == "SUPPORTED"
     assert result.calculation.result == "10000000000000"
     assert result.calculation.unit == "U.S. dollars"
+
+
+@pytest.mark.parametrize(
+    "text,series",
+    [
+        ("The 2-year Treasury yield was 10 percentage points higher than the 10-year yield on June 1, 2018.", ["DGS2", "DGS10"]),
+        ("Unemployment was above 5% and below 10% in June 2018.", ["UNRATE"]),
+        ("Consumer sentiment was 10 points higher in June 2018 than in May 2018.", ["UMCSENT"]),
+        ("The 10-year Treasury yield was positive and above 5% on June 1, 2018.", ["DGS10"]),
+    ],
+)
+def test_unsupported_quantities_cannot_be_dropped_to_decide_a_weaker_claim(text, series):
+    retriever, observations = Mock(), Mock()
+    retriever.retrieve.return_value = [candidate_for(sid) for sid in series]
+    observations.observations.return_value = []
+    result = AnalysisPipeline(retriever, observations).analyze(text).claim_results[0]
+    assert result.claim.claim_text == text
+    assert result.claim.unresolved_fields == ["interpretation"]
+    assert result.verdict not in {"SUPPORTED", "REFUTED"}
+    observations.observations.assert_not_called()

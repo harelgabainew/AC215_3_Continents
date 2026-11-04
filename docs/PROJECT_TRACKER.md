@@ -84,6 +84,7 @@ individual leads/reviewers have not been invented. All implementation rows remai
 
 | ID | Work | Owner | Dependency | Status | Evidence / next action |
 |---|---|---|---|---|---|
+| PRE-MS3-DATA-CLOUD | Publish current DVC candidates and verify independent GCS recovery | Pam, assigned by Harel Nov 4 | Local tooling, prepared versions and local recovery evidence | PLANNED | [Concrete handoff](team/PAM.md#data-versioning-handoff); cloud work explicitly deferred to Pam, no new main pointers published yet |
 | MS3-DOC | Align current guides, historical pointers and agent onboarding | Harel-directed documentation pass | Approved file-by-file review | IN_REVIEW | Nov 4: source review, 1,067 local links/anchors, protected-record hashes and documentation-only diff checks passed. This documentation review status is separate from the finished plan audit |
 | MS3-A | Scope, rules, contracts and method decisions | Harel + Martin; Pam checks cloud constraints | Current baseline and audit | PLANNED | Freeze supported shapes and research/evaluation choices |
 | MS3-B | Extraction and synthetic argument evaluation | Harel + Martin | A argument interface | PLANNED | Real extraction outputs and independently reviewed labels |

@@ -179,3 +179,79 @@ def test_second_request_uses_provider_date_not_the_machine_date(monkeypatch, cla
     rows = ObservationClient("key").observations(claim)
     assert calls[1]["realtime_start"] == "2024-12-31"
     assert all(row.realtime_start == "2024-12-31" for row in rows)
+
+
+# Recorded FRED rejection for SP500/DJIA historical realtime parameters.
+NO_ALFRED = {
+    "error_code": 400,
+    "error_message": (
+        "Bad Request.  The series does not exist in ALFRED but may exist in FRED.  "
+        "Try setting realtime_start and realtime_end to today's date or removing "
+        "the realtime_start and realtime_end variables."
+    ),
+}
+
+
+@pytest.mark.parametrize("series_id", ["SP500", "DJIA"])
+def test_non_archived_series_retry_preserves_the_original_realtime_interval(monkeypatch, claim, series_id):
+    claim.series_id = series_id
+    calls = []
+
+    def get(url, **kwargs):
+        params = kwargs["params"]
+        calls.append(params.copy())
+        if "realtime_start" in params:
+            return httpx.Response(400, json=NO_ALFRED, request=httpx.Request("GET", url))
+        return response(payload(params["observation_start"]))
+
+    monkeypatch.setattr(httpx, "get", get)
+    rows = ObservationClient("key").observations(claim)
+    assert len(calls) == 3
+    assert len(rows) == 2
+    assert rows[0].realtime_start == rows[1].realtime_start
+    assert rows[0].realtime_end == rows[1].realtime_end
+    assert calls[1]["observation_start"] == calls[2]["observation_start"] == claim.period_b
+    assert "realtime_start" in calls[1]
+    assert "realtime_start" not in calls[2] and "realtime_end" not in calls[2]
+    assert calls[0]["observation_start"] == calls[0]["observation_end"] == claim.period_a
+    assert calls[2]["observation_start"] == calls[2]["observation_end"]
+
+
+def test_non_archived_retry_must_not_mix_realtime_intervals(monkeypatch, claim):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(kwargs["params"].copy())
+        if len(calls) == 2:
+            return httpx.Response(400, json=NO_ALFRED, request=httpx.Request("GET", url))
+        body = payload(kwargs["params"]["observation_start"])
+        if len(calls) == 1:
+            body["realtime_start"] = body["realtime_end"] = "2024-12-31"
+            body["observations"][0]["realtime_start"] = "2024-12-31"
+            body["observations"][0]["realtime_end"] = "2024-12-31"
+        return response(body)
+
+    monkeypatch.setattr(httpx, "get", get)
+    with pytest.raises(DependencyUnavailable):
+        ObservationClient("key").observations(claim)
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("status,body", [
+    (400, {"error_code": 400, "error_message": "Bad Request. The api_key is invalid."}),
+    (500, NO_ALFRED),
+    (400, [NO_ALFRED]),
+])
+def test_unrelated_provider_failure_is_not_retried_without_a_pin(monkeypatch, claim, status, body):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(kwargs["params"].copy())
+        if len(calls) == 1:
+            return response(payload(claim.period_a))
+        return httpx.Response(status, json=body, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(httpx, "get", get)
+    with pytest.raises(DependencyUnavailable):
+        ObservationClient("key").observations(claim)
+    assert len(calls) == 2

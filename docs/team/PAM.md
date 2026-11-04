@@ -16,6 +16,61 @@ the October 18 handoff below is historical, including its older topology/version
 statements and then-open acceptance. No cloud run or independent acceptance is
 created by this documentation update.
 
+## Data versioning handoff
+
+**Assigned by Harel on November 4, 2026: complete cloud data versioning later.**
+Harel requested local tooling and verification now; authentication, publication
+and remote recovery remain Pam's follow-up. This is an assigned task, not a record
+of Pam's acceptance or a completed upload.
+
+The [data inventory](../data-inventory.md) identifies every inspected dataset and
+artifact class. [Data versioning](../../data/README.md) separates Git source data
+from DVC bulk outputs. The prepared local DVC workspace on Harel's machine is
+`artifacts/data-versioning-local/`, ignored by Git. It holds three candidates:
+
+| Candidate | DVC directory MD5 | Files / bytes |
+|---|---|---|
+| Current stopped Chroma snapshot and manifest | `0b6b680a68b78370d344d7d632919b48.dir` | 16 / 19,836,556 |
+| Selected runtime reranker, unchanged weights | `72f56dafd39cf400f1a9b227118aa6d6.dir` | 8 / 91,581,803 |
+| Historical FRED responses and provenance manifest | `1cc8f42935565005d9e91f35890abbb6.dir` | 241 / 24,400,144 |
+
+Local DVC add/push/pull into an independent empty cache restored all 265 files
+with matching SHA256 hashes. Restored Chroma/RAG HTTP readiness and retrieval,
+plus real-model CPU parity, passed using the existing encoder cache. This proves
+local recovery; GCS has not been authenticated or verified in this work.
+
+Pam's remaining work:
+
+1. Confirm access to the existing `gs://dvc-the-antagonist/dvc` bucket and quota
+   project `ac215-508919`. Configure individual Application Default Credentials
+   using the [recovery runbook](../../infra/runbooks/restore.md#dvc-setup-and-access).
+   Keep credentials outside Git and images; do not make the bucket public.
+2. Obtain the prepared candidate directories and their three `.dvc` files from
+   Harel. They are local handoff artifacts, not downloadable from main yet. If
+   creating fresh snapshots instead, record their actual new manifests and hashes;
+   do not reuse these IDs for different bytes. Preserve the selected model's
+   attribution/release documents and the histories' acquisition/vintage metadata.
+3. In that isolated DVC workspace, configure the existing GCS remote and run
+   `dvc push -r gcs`. Verify the required objects exist. A status command alone
+   is insufficient: the unauthenticated check printed a misleading in-sync message.
+4. Copy only the candidate pointers into a fresh temporary DVC checkout with an
+   initially empty cache, then `dvc pull -r gcs`. Check every restored file and
+   repeat the isolated index/model validation. Record the actual command/run,
+   checksums, counts, access identity and limitations; never include credentials.
+5. After remote recovery passes, promote the matching outputs to the project:
+   `data/index-backup/`, `artifacts/series-reranker-v1/` and a documented historical
+   snapshot path under `data/`. Run `dvc add` for those exact targets. Keep bulk
+   contents ignored and explicitly allow the model's `.dvc` pointer through the
+   artifact ignore rule. Preserve the old backup's remote objects and Git history.
+6. Refresh the source-data registry after reviewing the pointer changes, update
+   recovery/inventory documentation and commit only the pointers, manifests and
+   supporting code/docs. Publish those Git references after their GCS objects are
+   recoverable. Close the task with the evidence in the [tracker](../PROJECT_TRACKER.md#task-board).
+
+Do not upload `artifacts/` wholesale. It includes duplicate/retired/smoke models,
+logs, image archives and a large vulnerability cache. Historical provider responses
+are reproducibility inputs, not an approved all-catalog MS3 training corpus.
+
 ## October 18 runtime handoff
 
 `RERANKER_MODE=active` is now the default (`shadow` compares, `off` rolls back).

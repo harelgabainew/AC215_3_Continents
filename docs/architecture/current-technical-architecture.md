@@ -268,7 +268,7 @@ The pipeline checks that its parts agree before using their output:
 
 FRED's observation response supplies dates, values and realtime information. Series units, geography, frequency and adjustment are attached from the pinned catalog; they are not independently rediscovered from each numeric response. For most explicit-ID series, geography remains “as defined by the FRED series”; the three monthly pilot series have more specific definitions.
 
-At this code baseline, the metadata export is `fred-popular-1000-2026-10-15`, catalog and verifier policies are `fred-calculations-5`, parser is `fred-calculation-rules-5`, and document policy is `sentence-notes120-overlap1-v2`. The encoder revision is pinned in the [store](../../services/rag_api/chroma_store.py).
+After the November 4 test-readiness fixes, the metadata export is `fred-popular-1000-2026-10-15`, catalog and verifier policies are `fred-calculations-5`, parser is `fred-calculation-rules-6`, and document policy is `sentence-notes120-overlap1-v2`. The parser revision prevents unsupported numeric conditions from being dropped; see the [coverage review](../engineering/test-coverage-review-2026-11-04.md). The encoder revision is pinned in the [store](../../services/rag_api/chroma_store.py).
 
 Not every identifier appears in every response. In particular, the analysis envelope's `catalog_version` is the semantic policy version. Full catalog/index identity is available in RAG readiness and saved run evidence; the Git commit comes from the checkout. The response is not a self-contained archive of code, models and observations.
 

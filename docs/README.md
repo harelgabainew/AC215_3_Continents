@@ -1,8 +1,10 @@
 # Documentation index
 
-**Maintained guide · November 4, 2026.** Current implementation was inspected at
+**Maintained guide · November 4, 2026.** The initial documentation review inspected
 `f1ca95c980204439a7258d7d0b641edbd41e0105`; that commit adds the MS3 plan without
-changing application code. A documentation review is not a new runtime test run.
+changing application code. The subsequent [readiness review](engineering/test-coverage-review-2026-11-04.md)
+records the test/CI fixes and actual executed checks. Documentation review alone
+is not a runtime test run.
 
 ## Start here
 
@@ -27,6 +29,7 @@ changing application code. A documentation review is not a new runtime test run.
 | [Startup](../infra/runbooks/startup.md), [troubleshooting](../infra/runbooks/troubleshooting.md), [restore](../infra/runbooks/restore.md), [credentials](../infra/runbooks/credentials.md) | Implemented local procedures |
 | [Test guide](../tests/README.md) and [script inventory](../scripts/README.md) | Actual checks, opt-ins and evidence limits |
 | [Research index](research/README.md) | Model/data cards, dated evaluation and reproducibility |
+| [Current data inventory](data-inventory.md) and [versioning guide](../data/README.md) | Exact observed datasets/artifacts, Git integrity checks, DVC recovery and publication status |
 
 ## Requirements, active planning and history
 

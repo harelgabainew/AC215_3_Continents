@@ -16,6 +16,23 @@ from .logger import elapsed_ms
 LOGGER = logging.getLogger(__name__)
 
 
+def _vintage_unavailable(response: httpx.Response) -> bool:
+    """Only the explicit FRED/ALFRED capability error permits an unpinned retry."""
+    if response.status_code != 400:
+        return False
+    try:
+        error = response.json()
+    except ValueError:
+        return False
+    return (
+        isinstance(error, dict)
+        and error.get("error_code") == 400
+        and isinstance(error.get("error_message"), str)
+        and "The series does not exist in ALFRED but may exist in FRED."
+        in error["error_message"]
+    )
+
+
 class ObservationClient:
     def __init__(self, api_key: str | None = None):
         self.api_key = api_key if api_key is not None else os.getenv("FRED_API_KEY", "")
@@ -38,20 +55,31 @@ class ObservationClient:
             for series_id, periods in requests:
                 meta = CATALOG["series"][series_id]
                 started = perf_counter()
+                params = {
+                    "api_key": self.api_key,
+                    "series_id": series_id,
+                    "file_type": "json",
+                    "observation_start": periods[0],
+                    "observation_end": periods[-1],
+                    **realtime,
+                    "units": "lin",
+                    "sort_order": "asc",
+                }
                 response = httpx.get(
                     "https://api.stlouisfed.org/fred/series/observations",
-                    params={
-                        "api_key": self.api_key,
-                        "series_id": series_id,
-                        "file_type": "json",
-                        "observation_start": periods[0],
-                        "observation_end": periods[-1],
-                        **realtime,
-                        "units": "lin",
-                        "sort_order": "asc",
-                    },
+                    params=params,
                     timeout=30,
                 )
+                if realtime and _vintage_unavailable(response):
+                    # Some current-only series (e.g. SP500) reject ALFRED pins.
+                    # Retry once, but keep the original interval as the required
+                    # provenance below; a newer/different vintage still fails.
+                    LOGGER.info("fred_vintage_pin_unavailable", extra={"series_id": series_id})
+                    response = httpx.get(
+                        "https://api.stlouisfed.org/fred/series/observations",
+                        params={k: v for k, v in params.items() if k not in realtime},
+                        timeout=30,
+                    )
                 LOGGER.debug(
                     "fred_request_completed",
                     extra={
@@ -69,7 +97,8 @@ class ObservationClient:
                     interval["realtime_end"]
                 ) or (realtime and interval != realtime):
                     raise ValueError("Unexpected realtime interval")
-                # Pin the second point to FRED's first response, including across midnight.
+                # Require the first response's interval, including across midnight
+                # and when a current-only series rejects explicit pin parameters.
                 realtime = interval
                 rows = payload["observations"]
                 if (

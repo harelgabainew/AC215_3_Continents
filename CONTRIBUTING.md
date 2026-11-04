@@ -8,7 +8,11 @@ implemented behavior from demos, historical results and planned capabilities.
 
 Run the relevant checks in the [test guide](tests/README.md). The four application
 CI jobs are `offline`, `frontend-browser`, `frontend-integration` and
-`frontend-security`. The separate, path-filtered
+`frontend-security`. The independent `data-integrity` job checks the versioned
+source-data inventory and DVC pointer bytes without credentials; it does not prove
+cloud availability. Run `python scripts/check_data_integrity.py` locally and see
+the [data guide](data/README.md) before intentionally refreshing its manifest.
+The separate, path-filtered
 [reranker training workflow](.github/workflows/reranker-training.yml) checks the
 locked training environment and data boundaries offline.
 For frontend changes, run `npm run check` and `npm run audit:check` in `apps/web`,

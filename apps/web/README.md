@@ -195,13 +195,13 @@ The isolated stack exposes no host ports, mounts no live data and needs no crede
 
 ### Dependency and image maintenance
 
-`npm run audit:check` checks the complete npm dependency tree and rejects unexcepted high/critical advisories. React/RSC and Vite received patch updates; targeted overrides update `image-size`, `tinypool` and `esbuild` without replacing Vinext. Review/remove overrides when their parent dependencies incorporate the fixes. The schema generator is a development-only dependency.
+`npm run audit:check` checks the complete npm dependency tree and rejects unexcepted high/critical advisories. Vite is pinned to 8.1.6, the earliest fixed Vite 8 release for the Windows editor-launch vulnerability [GHSA-587h-7wmj-h5pm](https://github.com/vitejs/launch-editor/security/advisories/GHSA-587h-7wmj-h5pm), which failed the November 4 CI run on 8.0.16. This stays within Vinext's Vite 8 peer range. React/RSC have received patch updates; targeted overrides update `image-size`, `tinypool` and `esbuild` without replacing Vinext. Review/remove overrides when their parent dependencies incorporate the fixes. The schema generator is a development-only dependency.
 
 There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) in `braces`, for which no patched version was available on 2026-10-17. It processes repository globs during builds and is absent from the shipped static/Nginx image. The exception expires on **2026-11-16**; it does not suppress other advisories. Do not expose development servers publicly or add untrusted glob inputs. This is a documented remaining dependency issue, not a zero-vulnerability claim.
 
-CI also scans the shipped Nginx image with digest-pinned Trivy and fails on high/critical findings, including those without fixes. Node, Playwright and Nginx base images are pinned by digest. Review updates monthly and when advisories appear: resolve the desired tag with `docker buildx imagetools inspect`, update its digest, rebuild, run both browser suites, and rerun the container scan before committing. Keep the Playwright image version aligned with its npm package; review screenshot changes explicitly.
+CI also scans the shipped Nginx image with digest-pinned Trivy and fails on high/critical findings, including those without fixes. That scan runs even if the dependency audit fails, unless the job is cancelled, so one failure does not hide the other check. Node, Playwright and Nginx base images are pinned by digest. Review updates monthly and when advisories appear: resolve the desired tag with `docker buildx imagetools inspect`, update its digest, rebuild, run both browser suites, and rerun the container scan before committing. Keep the Playwright image version aligned with its npm package; review screenshot changes explicitly.
 
-The checks are named `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The work was developed on `refactor/canonical-frontend`; the [October 17 release record](../../docs/milestones/ms2/frontend-integration-2026-10-17.md) describes the publication scope and validation.
+The checks are named `data-integrity`, `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The work was developed on `refactor/canonical-frontend`; the [October 17 release record](../../docs/milestones/ms2/frontend-integration-2026-10-17.md) describes the publication scope and validation.
 
 ## Next integration boundary
 
@@ -215,10 +215,14 @@ The backend's searchable examples catalog is not yet connected to this interface
 
 Antagonist uses a neutral, typography-led interface. The Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
 
-The Nginx base is pinned to the October 19 `stable-alpine` digest (nginx 1.30.6,
-Alpine 3.24.2), which ships `libexpat` 2.9.0-r0 (CVE-2026-77214) and `libx11`
-1.8.14-r0 (CVE-2026-88806). It replaces the October 18 release's explicit
-`apk add` package pins on the older digest; see
-[release validation](../../docs/milestones/ms2/reranker-active.md). When the CI
-image scan flags a base-image package, prefer a newer reviewed digest over
-re-adding package pins.
+The Nginx base remains pinned to the October 19 `stable-alpine` digest (nginx
+1.30.6, Alpine 3.24.2); the registry still resolved that digest on November 4.
+The November 4 scan found later advisories, so the runtime stage temporarily
+pins Alpine's patched `brotli-libs` 1.2.1-r0 (CVE-2026-111497), `curl`/`libcurl`
+8.23.0-r0 (CVE-2026-92392) and `libexpat` 2.10.0-r0 (CVE-2026-113351,
+CVE-2026-117610, CVE-2026-118370). Package installation runs as root during
+the build; the image returns to UID 101 before serving. This adds no
+vulnerability exceptions. Prefer a newer reviewed stable digest and remove
+these pins once it includes the fixes and passes the scan and production-path
+test. The earlier baseline is recorded in [MS2 release
+validation](../../docs/milestones/ms2/reranker-active.md).

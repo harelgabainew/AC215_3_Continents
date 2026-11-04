@@ -20,8 +20,8 @@ docker run --rm --network none antagonist-training-tests
 ```
 
 These exercise frozen-data boundaries and immutable run handling without model
-downloads. The separate `Reranker training environment` CI workflow runs them;
-the four application CI jobs below remain unchanged. Real short training,
+downloads. The separate `Reranker training environment` CI workflow runs them.
+Real short training,
 export and loading are recorded separately from these offline tests.
 
 The web image runs contract drift, formatting, lint, TypeScript, Node's built-in
@@ -44,9 +44,13 @@ sources. Its separate Compose project has no host ports, live volumes or credent
 Neither suite proves live FRED availability. Inspect intentional screenshot changes
 in the pinned browser image before updating references.
 
-The [CI workflow](../.github/workflows/test.yml) runs `offline`, `frontend-browser`,
-`frontend-integration` and `frontend-security`. The last job audits npm dependencies
-and scans the shipped image for high/critical vulnerabilities. The temporary
+The [CI workflow](../.github/workflows/test.yml) runs `data-integrity`, `offline`,
+`frontend-browser`, `frontend-integration` and `frontend-security`. The first job
+tests the data validator and checks committed source hashes and DVC pointer metadata
+without cloud credentials. It does not establish that remote DVC objects are retrievable.
+The last job audits npm dependencies and scans the shipped frontend image for
+high/critical vulnerabilities; the image scan still runs if the npm audit fails,
+unless the workflow is canceled. The temporary
 build-only advisory exception and image-update procedure are in the
 [frontend maintenance guide](../apps/web/README.md#dependency-and-image-maintenance).
 Release counts and validation scope are recorded in the
@@ -55,20 +59,25 @@ The [active reranker validation](../docs/milestones/ms2/reranker-active.md) reco
 the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 279 real HTTP ranking checks and unchanged live factual results. Earlier
 [shadow validation](../docs/milestones/ms2/reranker-shadow.md) remains history.
+The [November 4 coverage review](../docs/engineering/test-coverage-review-2026-11-04.md)
+records the current rerun, fixed defects and remaining coverage limits.
 
 ## Test map
 
 | Location | What actually runs |
 |---|---|
 | `unit/test_grounding.py` | Supported wording; reject negation, unsupported quantities, subgroups and causal claims |
-| `unit/test_compositional_grounding.py` | Extended calculations, reviewed fiscal calendar, unit conversion and evidence/provenance guards |
+| `unit/test_compositional_grounding.py` | Extended calculations, reviewed fiscal calendar, unit conversion, evidence/provenance guards and abstention before fetching when quantities would otherwise be discarded |
+| `unit/test_time_grounding.py` | Calendar/time-zone/DST boundaries, relative periods, completed observations and ambiguous-period abstention |
 | `../golden_dataset/test_application.py` | Original 174 sentences through the production API/parser/retriever adapter/FRED client/verifier with recorded real observations and mocked HTTP transports; the 11 unresolved coverage cases explicitly assert abstention |
 | `unit/test_calculations.py` | Percent rounding, baseline guards, same-month year-over-year, complete annual means and bounded acquisition |
 | `unit/test_catalog_examples.py` | All 3,000 templates across 1,000 series, synthetic arithmetic and unit-aware amounts |
 | `unit/test_grounding_evaluation.py` | Development evaluation and retrieval-failure accounting |
 | `unit/test_golden_evaluation.py` | Frozen raw-text scoring, label mapping, abstention/error denominators, sanitized failures and unchanged sentences |
 | `unit/test_verifier.py` | Exact decimal predicates; units, geography, period, missing data and provenance checks |
-| `unit/test_observations.py` | Official HTTP request, missing values, corrupt payloads, sanitized provider failures |
+| `unit/test_observations.py` | Exact HTTP requests, missing values, corrupt payloads, sanitized failures and the narrow current-only FRED retry while requiring the original realtime interval |
+| `unit/test_api_logging.py`, `unit/test_rag_logging.py` | Request correlation, stage failures, readiness logs and exclusion of query text, keys and full request URLs |
+| `unit/test_data_integrity.py`, `../scripts/check_data_integrity.py` | Source manifest validation and DVC pointer metadata; independent of remote artifact availability |
 | `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
 | `unit/test_reranker.py`, additional `test_rag_api.py` cases | Active/shadow/off behavior, rule/dollar-unit priority, stable ordering, file hashes, failure fallback and bounded concurrency |
 | `ml/test_reranker_export.py` | Complete immutable checkpoint export and recorded-weight validation |
@@ -122,6 +131,12 @@ The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) defines future argument,
 ERE and explanation checks. They are not part of current test coverage. Add ERE
 scientific dependencies in a dedicated optional test environment/CI target when
 that implementation lands, and record live/cloud evidence separately.
+
+The 3,000 generated catalog cases establish reviewed template behavior, not broad
+natural-language understanding. Golden cases reuse development material. Ordinary
+CI also does not load a real reranker checkpoint, exercise real FRED availability,
+prove remote DVC recovery or validate a cloud deployment. Keep those evidence
+boundaries visible when reporting passing tests.
 
 `fixtures/reranker_parity.json` is a recorded experiment fixture: real FRED
 metadata paired with frozen model outputs. It is an inference parity check, not

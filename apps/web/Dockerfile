@@ -14,6 +14,15 @@ ENV CI=true
 CMD ["npm", "run", "test:browser"]
 
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
+# The current stable digest predates these security fixes. Remove the pins when
+# a newer reviewed stable image includes them; retain the unprivileged runtime.
+USER root
+RUN apk add --no-cache \
+    brotli-libs=1.2.1-r0 \
+    curl=8.23.0-r0 \
+    libcurl=8.23.0-r0 \
+    libexpat=2.10.0-r0
+USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/web/dist/client /usr/share/nginx/html
 EXPOSE 8080

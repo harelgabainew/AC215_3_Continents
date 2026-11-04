@@ -5,6 +5,7 @@
 - [Frontend component review](frontend-component-review.md): approved removals, retained components, styling decisions and baseline evidence.
 - [Frontend implementation guide](../../apps/web/README.md): source boundaries, API/demo behavior, browser checks, security exception and image maintenance. Includes a [root-file inventory](../../apps/web/README.md#frontend-root-files) and [generated-file cleanup guide](../../apps/web/README.md#generated-files-and-safe-cleanup) for the code walkthrough.
 - [Test guide](../../tests/README.md): checks and their evidence limits.
+- [November 4 coverage review](test-coverage-review-2026-11-04.md): reproduced failures, fixes, measured checks and remaining coverage gaps before MS3.
 - [Contributing](../../CONTRIBUTING.md): coordinated changes and publication checks.
 - [Startup](../../infra/runbooks/startup.md) and [troubleshooting](../../infra/runbooks/troubleshooting.md): Docker operation.
 

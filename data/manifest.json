@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "scope": "Git data, fixtures, scientific evidence and DVC pointers; excludes ignored bulk artifacts",
+  "files": [
+    {
+      "path": "configs/catalog.yaml",
+      "role": "runtime-metadata-or-policy",
+      "hash_mode": "lf-normalized",
+      "sha256": "d4e0dd6e39f4db1a1f34dbe789c8d24350e514aa18f9c2e342537632ea71dc26",
+      "bytes": 2009
+    },
+    {
+      "path": "configs/chunking_policy.yaml",
+      "role": "runtime-metadata-or-policy",
+      "hash_mode": "lf-normalized",
+      "sha256": "67b987220e1e97b0b4f2bb47a1ba9df5efc4aeeaf57f4a29ee5c46ce2e3efc10",
+      "bytes": 1265
+    },
+    {
+      "path": "configs/fred_catalog.json",
+      "role": "runtime-metadata-or-policy",
+      "hash_mode": "raw",
+      "sha256": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "bytes": 1046188,
+      "records": 1000
+    },
+    {
+      "path": "configs/metric_phrases.json",
+      "role": "runtime-metadata-or-policy",
+      "hash_mode": "lf-normalized",
+      "sha256": "4323f35a9d4aec65eb5ae7565182dac88bb5b3bcf1b8a577396d63c389623a71",
+      "bytes": 5590,
+      "records": 78
+    },
+    {
+      "path": "configs/verifier_policy.yaml",
+      "role": "runtime-metadata-or-policy",
+      "hash_mode": "lf-normalized",
+      "sha256": "f4f3e42bf138f3029cd58f5e83d1a49eaf0722551520c5780c9eae5218721135",
+      "bytes": 591
+    },
+    {
+      "path": "data/index-backup.dvc",
+      "role": "dvc-pointer",
+      "hash_mode": "lf-normalized",
+      "sha256": "eafc1c98f2e1e5c01ab38abf6c772e3e10cb13f713b6f459a001603f2ea35092",
+      "bytes": 112
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/calculations-model-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0709d44d584e6403d811c96425d76e6f66e37db79f721fd1077ba85476de00e4",
+      "bytes": 123745
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/chunked-retrieval-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "66c8127556452ec5ce39642365782a72214ef2393259b7f8d2d8b342cbcc23dc",
+      "bytes": 5292
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/dvc-restore-2026-10-19.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "7ea87bca9fb5d4ac9d933f448fbda5d72024829cfc1fc66552240d96b35179ba",
+      "bytes": 6131
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/fred-1000-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5ef185c38cea41222f9ad756f34f7968b9c2be90e6e80fd8bc97885d32557d3b",
+      "bytes": 94593
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/grounding-before-alias-priority.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4d6b5cc566fcc50f4f7029c6e6fbf15e370445067dd3c787dca483ae94a91070",
+      "bytes": 13378
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/grounding-development.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2c8cb04191a4f09298acdaac1f81e626d67e9a07ac17e8e2d35a186fb8a64aeb",
+      "bytes": 14568
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-18/h1-validation.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "df97a53b33f4fdc923e59b2358e8416dc63bb8b379039319a9bb5c007731a3f6",
+      "bytes": 6161
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-18/training-containers.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bc2904fa89a82c20e324f251ad07a16e2d3f8539706a2ee6acc7f6a456206124",
+      "bytes": 7320
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "3f789f4859bdfe3d9b26852e3848303a3e85833b7f3747bcd1a791c79998e38c",
+      "bytes": 182
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0fd57f1086dcf720507f8ab01a6a7276564c828ef1f908ef98d03d2e6ff7e0dc",
+      "bytes": 5399
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-19/instances.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "945852b7ac2a5faa0e107364d5a7dcef789f674c09e84297b8db1144b7c1d2e6",
+      "bytes": 1455
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-19/readiness.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "000425657db28919fbb562a3f5c5d7db78d884180fe1b1a839aa84771b07235e",
+      "bytes": 829
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-19/retrieval-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "230d3e9d659541299555ff02aadf0b7c8a213247d935e46c7b307d706398e6de",
+      "bytes": 6049,
+      "records": 5
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/harel-2026-10-19/smoke-report.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "d6ed6ef3a37f3a2374e46a62f521247fe9c2f32f4a3e3d9533f88adbeadab450",
+      "bytes": 125478
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/acceptance-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ef1e285591b98c88fa207f22aebde24f9de7070aa565b45e2a9ca45cfa539644",
+      "bytes": 2782
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/api-readiness.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4c7e09d586cf5a64872d742cb89f1fd85cc637ac63bd11bfdc8a9e67f21fdc65",
+      "bytes": 327
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/checksums.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9f0e99e7eed0611e4c3a8690c5b9e8a33831ca4578c783ca4902f1b3bc5331c1",
+      "bytes": 2385
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/compose-status.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "212aaeff695498e362233f00b97482f0c3aa6029eb7b6153645e4d51f9ddcff8",
+      "bytes": 7843,
+      "records": 4
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/environment.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "917fe347488d2457befa5df18538363addacedfdd25788f82b5a60257a6e9b3e",
+      "bytes": 4030
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/golden-raw-text-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1a2901d583081d4ca6726330a961e6409665ac606a738c030f95bb6f15dd63ed",
+      "bytes": 606175
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/images.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4e1372f29365d2a2e52d4194e13274f4ff0b77725359ce6961bf67b1c6164886",
+      "bytes": 2213
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/rag-readiness.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bd7a58d708eb4d1f8e6422bbd7f212b97804467f6638e1ed0c1d250fdcbcbabe",
+      "bytes": 675
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/search-request.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "e115f12480c572e67251172e1267b1feca6dc5aa8be09fcaf31a7d7483e4488c",
+      "bytes": 156
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/search-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "feeaec89ec4166d68c1ef7dac808ffcacd594c5733c5c498766dd1911f7d165b",
+      "bytes": 8618,
+      "records": 5
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/martin-2026-10-18/startup.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b15fdec6ba1ad6c93bb2360c7c02502b78b3cb389a19af81c6395ba9cb8a9b46",
+      "bytes": 447
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/reranker-active.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "47da276818238055ec5791fddf2f96f579be31c0cada4e555dac2e6645be0431",
+      "bytes": 7557
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/reranker-shadow-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f7a4c74a8828925cd4965f2775f167aeea4fec57e1c01272a431c375457a8359",
+      "bytes": 9043
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/series-selector-evaluation.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "abcbc68ab267afc8ec12fd046969dd6ca63d1c70363948ab59495fd67fab3e6c",
+      "bytes": 32902
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/series-selector-pipeline.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "77979afb57884b811e57b5d8c7e78b47225481f171d4d2bdea9343bdc206d30b",
+      "bytes": 26364
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/unrate-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "cbd79e673f0f67a191f74f4303a1ee311ef208d0c8646230820a1d133eb13a5e",
+      "bytes": 14934
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/verdict-calculations-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b80810992ba11cdc7c1e4451e31b9e0bebd1ef483327ea953d9262ecf29c666e",
+      "bytes": 127510
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/verdict-model-evaluation.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "d22be986d6a2011abe2b43ab52ec28c752af58f480db57e5ca0fb22ed32583b9",
+      "bytes": 3707
+    },
+    {
+      "path": "docs/milestones/ms2/evidence/verdict-model-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "790ae048492dcb871fb449a82fcff6e93c8098a392f66ea449cab48bc557be8a",
+      "bytes": 21131
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/metrics.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4323f35a9d4aec65eb5ae7565182dac88bb5b3bcf1b8a577396d63c389623a71",
+      "bytes": 5590,
+      "records": 78
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/01-compositional-live.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "dc8f73b98cbe4e08745644a5d71b20587c01897768f9087b8f70da5b56f5d8b7",
+      "bytes": 500270
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/02-corrected-replay.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "72f91b56bc56d2b8d14eac29e8d82357f4127e8a312278e9f095882c3a59bcaa",
+      "bytes": 515449
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/02-interpretation-audit.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c88ab3bbfb1e5318efdf1ed757a45051bd855011d5a6cfc570ce4b65b46bd063",
+      "bytes": 40305
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/03-interpretation-audit.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f8c43313cb518f0ed34d3eb08b3e9ac2cbe44a97bd44935783393a9f4a7ff3a7",
+      "bytes": 37413
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/03-verified-replay.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "67364ba485196528ddb5ac71453c30322ebf127bbde8d665ea5456df628a151f",
+      "bytes": 514175
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/real-observation-diagnostics.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "cdbf81ac1e467edb8e06b1d022c1ec27f3e2adca5bb6afa0d79ba6f619b2c497",
+      "bytes": 32704
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/retrieval-probe.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "6eddc0650cbbc4f7fc8c6fa4ae2cb2d11c24efbeb0f8c8bb96b549e17d33198f",
+      "bytes": 415829
+    },
+    {
+      "path": "experiments/harel/golden-grounding-2026-10-18/results/validation.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "763108a552d05cd87813f2698cf30378c6f8cc7dd680760df5cf7ce0a47cd555",
+      "bytes": 3519
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/challenge.jsonl",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "7a7788877760dea492e650161d3f73011a17cfaf6170aba9d70555f64798d765",
+      "bytes": 98290,
+      "records": 112
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/challenge.manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "6b497dc269364e51af10fd79146f2e20cc0b9e4edc1d306b6c3cbfa8ac763c3e",
+      "bytes": 1146
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/development.jsonl",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "047cda8240d82e834ae6fb8ad12dd52391eec3dfe24ff7d28a4a9f2bfbb3e7b7",
+      "bytes": 2994226,
+      "records": 2838
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/golden.jsonl",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "1c250681bf57a93002580dc200a60095be05191165e9bd06f1d95fb07391532c",
+      "bytes": 158632,
+      "records": 174
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "10bdce2876ff1356709a516c7bf20c90224c1d1d9d7cfe80c68d36be832273c0",
+      "bytes": 2639
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/official_releases.jsonl",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "8decba1aaaf5b8351d76793322b8fe83455d7adc879ae28656fc9884fa626edd",
+      "bytes": 39796,
+      "records": 24
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/official_releases.manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "728106777faf7b96da8e566a4418225a2a972c52b8cde46abed4fb83fb3512eb",
+      "bytes": 1802
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/rag_recheck_queries_2026_10_18.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bcd35647e45308ac0effc1c710fc6cee63e107ecb312746c26e4d2a525c17a03",
+      "bytes": 6484
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/data/selected_series.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4412580c791f4a255fe40affd874d0942d41e93ef8829d30a3a223a4cbf1da07",
+      "bytes": 3472
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/audit.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "49c08b9305f4201fa0070aaea00d7fc915507557ddec5a9e7ef088aaeed45701",
+      "bytes": 19203
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/paired-bootstrap.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "59592c855b570d30e1b3d48a7017f9d4691ec325f2c29bdfd503cc28e12eef68",
+      "bytes": 4785,
+      "records": 12
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/production-audit.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9d5506a4a10306194966b6d14881d6f523b7edc98bacc04e0f154909cf7e774b",
+      "bytes": 5948
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/rag-recheck-2026-10-18.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9cf16b17b2e739eba579d4499a16fb1e3baa005ba723a3ce2154563062e2b314",
+      "bytes": 40414
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/ranking-changes.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "feef88366dd7d325be2b110b1d7adeeda8759eea26ad006ed6a48f9e26847d47",
+      "bytes": 87960,
+      "records": 252
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/retrieval.csv",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4da9764189487c558f42b8c652440784396b7ea1467309dcbc5010e2b4b884a5",
+      "bytes": 4874
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1df08ccbebfb90c9844c954e162c4031695062f10b3171e4825d2dba9cd583c7",
+      "bytes": 420822
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/training-provenance.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "325a59340c61ebd72b2f409ab40dfd4872d22983545f9bbccc6d8c2db1597dc8",
+      "bytes": 39238
+    },
+    {
+      "path": "experiments/harel/semantic-grounding-2026-10/results/understanding-neural-provenance.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "61325cb4eee9d5664f494f3aa9c7675691906bd9958562547ca2d530c36f2e78",
+      "bytes": 6228
+    },
+    {
+      "path": "golden_dataset/checks.jsonl",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ea3f32bbc985faa7afa294da3980158c131d2f66f56b3c582c6c6966fd4a4c21",
+      "bytes": 29467,
+      "records": 174
+    },
+    {
+      "path": "golden_dataset/evidence/grounding-observations-2026-10-18.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a26aeb68a11d4c480d33ff1fa0bfe548b870c8aeecb0a3af291c013d273340a3",
+      "bytes": 69480
+    },
+    {
+      "path": "golden_dataset/golden_claims.jsonl",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "08a00612e7fb12a20b95e3ba7ee203f2190aadf40032822ec8ec3b6994b7e79f",
+      "bytes": 23657,
+      "records": 174
+    },
+    {
+      "path": "golden_dataset/results/integrated-live-2026-10-18.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "3621b15d9894a7a4e21e60a9a85e33696d1c0333ac92ef1eae795dcec4b67017",
+      "bytes": 1198304
+    },
+    {
+      "path": "golden_dataset/results/integration-validation-2026-10-18.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9d4a5f5bcc1963f45663b63818812add802f62f30b97d077ca78739cdb1d42b6",
+      "bytes": 5469
+    },
+    {
+      "path": "ml/data/evaluation/grounding_development.json",
+      "role": "development-evaluation",
+      "hash_mode": "lf-normalized",
+      "sha256": "6dda4676be1378b875e773589a4621803cf0920aabd8e66f9f6aa8e79c329a7f",
+      "bytes": 9139,
+      "records": 30
+    },
+    {
+      "path": "ml/data/examples/fred_popular_1000.jsonl",
+      "role": "generated-example",
+      "hash_mode": "lf-normalized",
+      "sha256": "ace18ee4f9176a539d4a779fe6acbcb3c6693c71f0e9f8157bb7f9f6771c4c1b",
+      "bytes": 1122164,
+      "records": 3000
+    },
+    {
+      "path": "packages/contracts/examples/analysis_response.insufficient.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "6d25a8747b4159c5bc70dc569b47715ca266c4a1650d64a6b4039d207fd1d9c0",
+      "bytes": 2916
+    },
+    {
+      "path": "packages/contracts/examples/analysis_response.out_of_scope.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "8dbb7b5243898a56beec21551a363ccab8e5e219dbf8fc020c789338c3baafab",
+      "bytes": 2844
+    },
+    {
+      "path": "packages/contracts/examples/analysis_response.refuted.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "49a5638f5aa27c5dc3ab0ea86b108ba6648dcdf24bbd0c6698452314d09f2231",
+      "bytes": 2972
+    },
+    {
+      "path": "packages/contracts/examples/analysis_response.supported.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "7fcd41e184243b8bb8aa41eb013ed74a327a23d9fb8fd28f83405cd7fbea9349",
+      "bytes": 3011
+    },
+    {
+      "path": "packages/contracts/examples/error.422.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "7d100f96744480ade93002415639c4dd505075303cf395040a124bbc22298e67",
+      "bytes": 137
+    },
+    {
+      "path": "packages/contracts/examples/error.503.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "c77524337a142ef9852794335a09fd38266ca0b8e0dd679b7104f9d677eb0f4d",
+      "bytes": 130
+    },
+    {
+      "path": "tests/fixtures/reranker_parity.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "c561b685494532caa29f0a0ffdc830c2dbd01595323edbd9b2940f006e0c740d",
+      "bytes": 10814
+    }
+  ]
+}
