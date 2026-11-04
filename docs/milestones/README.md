@@ -7,7 +7,7 @@ plan and a separate method decision record. Planned work is not completed capabi
 |---|---|
 | [MS1](ms1/README.md) | Historical proposal record; unknown submitted-artifact identity remains unknown |
 | [MS2](ms2/README.md) | Dated implementation, evaluation and evidence; current runtime guides link from the main documentation index |
-| [MS3](ms3/README.md) | Current next-step planning, independent audits and required research/engineering work |
+| [MS3](ms3/README.md) | Current plan draft based on Harel's completed sole audit; research and engineering gates remain open |
 | [MS4](ms4/README.md) | Future candidate scope, not an implemented feature set or verified current rubric |
 | [MS5](ms5/README.md) | Future candidate scope with the same distinction |
 

@@ -1,6 +1,13 @@
 # MS3 individual living audit — Martin
 
-## Start here
+**Retired scaffold — November 4, 2026.** Harel is the sole MS3 plan audit reviewer,
+and [his audit](audit-harel.md) is finished. Martin is not assigned an audit;
+retirement does not imply a completed review or approval. This file had status
+`Not started` and no recorded observations before retirement. Its original
+instructions and blank fields remain below solely as history; do not execute them.
+See the [current workflow](README.md) and [implementation responsibilities](../../../team/README.md).
+
+## Original instructions (inactive)
 
 **Martin, read the pinned MS3 plan and bring your first reaction, question, or concern.** You can start anywhere and think out loud. If you are working with a coding agent, tell it: “Open `audit-martin.md` and follow the instructions at the top.” Review independently. Leave the other two audits closed until everyone has finished and shared theirs.
 
@@ -16,7 +23,8 @@
 ## Audit details
 
 - **Reviewer:** Martin
-- **Status:** Not started
+- **Status:** Retired — no audit required
+- **Status before retirement:** Not started
 - **ID prefix:** `R2`
 - **Plan:** [November 3 revised MS3 draft](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md)
 - **Plan path:** `docs/milestones/ms3/PLAN_ms3.md`

@@ -8,10 +8,12 @@ data/model/evaluation, contracts, explanation, frontend and application tests. P
 owns cloud execution/deployment. Name a lead/reviewer per task and hand over locked
 entrypoints, artifact contracts, validation and resource expectations.
 
-Harel's [individual MS3 audit](../milestones/ms3/audit/audit-harel.md) is finished;
-its original observations and corrections remain the source for the requested
-[November 4 draft](../milestones/ms3/PLAN_ms3_v2.md). This does not establish other
-reviewers' agreement.
+Harel is the sole MS3 plan audit reviewer. His
+[audit is Finished](../milestones/ms3/audit/audit-harel.md), and its original
+observations and corrections remain the source for the requested
+[November 4 draft](../milestones/ms3/PLAN_ms3_v2.md). No Martin/Pam audit or team
+discussion is a prerequisite. Implementation reviews and engineering decision
+gates remain separate; the completed plan audit does not establish team agreement.
 
 The following handoff is preserved as October 18 history. Its contract version and
 then-next steps describe that release. Current interfaces and coverage are in the

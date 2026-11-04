@@ -2,16 +2,18 @@
 
 ## Start here
 
-**Harel, read the pinned MS3 plan and bring your first reaction, question, or concern.** You can start anywhere and think out loud. If you are working with a coding agent, tell it: “Open `audit-harel.md` and follow the instructions at the top.” Review independently. Leave the other two audits closed until everyone has finished and shared theirs.
+**Harel, your MS3 plan audit is finished, and you are its sole reviewer.** No additional audit is required from Martin or Pam. Read the preserved observations and closing summary when continuing planning; reopen this audit only if you choose to add or revise observations. If you work with a coding agent, tell it: “Open `audit-harel.md` and follow the instructions at the top.”
+
+**Workflow update — November 4, 2026:** Harel replaced the original three-person audit with this sole-reviewer workflow. The original observations, open items and closing summary below remain unchanged, including references to the earlier process. The [optional decision record](team-discussion.md) can capture subsequent decisions; neither another audit nor a team meeting is a prerequisite.
 
 **Instructions for the agent working with Harel**
 
-1. At the start of each session, read the pinned plan and this file, including any earlier entries. If the audit is new, ask Harel what stood out first and wait. If it is already in progress, briefly recall where they stopped and let them choose where to continue. Harel leads the audit.
-2. As Harel speaks, write each distinct observation into this file. Preserve their original words and reasoning, give the entry the next stable ID (`R1-01`, `R1-02`, …), and link to the relevant section or lines in the pinned plan. Keep your own analysis in its own field.
+1. At the start of an audit session, read the pinned plan and this file, including earlier entries. This audit is already `Finished`; preserve that status unless Harel explicitly reopens it. If reopened, briefly recall where he stopped and let him choose where to continue. Harel leads the audit.
+2. If Harel reopens the audit, write each distinct observation into this file as he speaks. Preserve his original words and reasoning, give the entry the next unused stable ID (`R1-23`, `R1-24`, … after the existing entries), and link to the relevant section or lines in the pinned plan. Keep your own analysis in its own field. Ordinary planning discussion does not reopen this audit.
 3. Engage critically with each point. If you see a weak assumption, explain why. If the answer depends on what the assignment requires or what the code already does, check the brief or repository and cite the source. Distinguish what you verified, what you infer, and what remains open. If you are unsure what Harel meant, ask before recording your interpretation as theirs.
 4. Let the discussion move in any order. If Harel revises a view, append a new entry linked to the earlier ID. Keep the original reasoning visible. When two observations affect each other, cross-link them. Keep the open-items list current.
-5. During the audit, edit only this file. A proposed fix is an observation to explore. Changes to the shared plan and implementation come after team discussion.
-6. When Harel explicitly tells you **“finished”**, review the open items with them, complete the closing summary, and mark this individual audit `Finished`. Carry unresolved questions into the summary for the team. Until then, leave the closing summary blank.
+5. During a reopened audit, edit only this file. A proposed fix is an observation to explore. Make subsequent plan or implementation changes when Harel requests them, using the decisions actually recorded; there is no requirement to wait for other audits or a meeting.
+6. If Harel reopens the audit, mark it `In progress` and preserve the existing closing summary as the prior finished version. When he explicitly tells you **“finished”**, review the open items with him, append an updated closing summary, and restore `Finished`. Carry unresolved questions forward without inventing resolutions.
 
 ## Audit details
 

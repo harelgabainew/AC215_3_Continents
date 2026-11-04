@@ -624,8 +624,9 @@ submission record separate from current development status.
 
 ## Milestone 3: future work and plan
 
-The [November 4 MS3 plan draft](docs/milestones/ms3/PLAN_ms3_v2.md), requested after
-Harel's individual audit, maps proposed work to the existing implementation.
+The [November 4 MS3 plan draft](docs/milestones/ms3/PLAN_ms3_v2.md), based on
+[Harel's completed audit](docs/milestones/ms3/audit/audit-harel.md) as the sole
+individual MS3 plan review, maps proposed work to the existing implementation.
 It makes argument extraction with Jev or a suitable alternative required,
 followed by independent subclaim checks, bounded inference assessment, applicable
 ERE evidence and a faithful generated explanation. Predictive information must
@@ -637,7 +638,8 @@ serverless inference and monitoring. It defines catalog-wide eligibility with
 explicit validated model coverage, concrete files/interfaces, evaluation gates,
 owners and a November 4–12 schedule. Debate agents remain optional.
 
-These are proposed capabilities, not implemented results or agreement from every
-teammate. The extraction provider and ERE methods have explicit decision gates.
+These are proposed capabilities, not implemented results. The plan remains a
+draft with explicit decision gates for the extraction provider and ERE methods.
+Harel's audit is finished; further planning does not wait for additional audits.
 The [milestone index](docs/milestones/ms3/README.md) preserves the earlier plans
-and the unchanged version used for the independent audits.
+and the unchanged version reviewed by Harel. A discussion record is optional.

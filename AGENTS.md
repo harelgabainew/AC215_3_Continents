@@ -37,9 +37,12 @@
   evaluation results, submitted hashes or teammate approval.
 - Preserve historical measurements, authorship and superseded decisions. Keep the
   November 3 audit plan pinned; newer planning does not replace its review baseline.
-- During an individual living audit, open that person's audit and the pinned plan;
-  check supporting repository and assignment evidence as needed. Leave the other
-  reviewers' audits closed until the workflow permits joint review. Do not fill
-  team decisions without an actual recorded discussion.
+- Harel is the sole reviewer for the MS3 plan audit, which is Finished. Preserve
+  his observations and the pinned review target; reopen the audit only at his
+  request. Martin's and Pam's scaffolds are retired and require no audit work.
+  Check supporting repository and assignment evidence when continuing planning.
+  The optional decision record can capture actual follow-up decisions without
+  waiting for additional audits or a meeting. Record who made each decision;
+  do not infer team agreement or resolve engineering questions from audit completion.
 - Current work allocation is in [docs/team/README.md](docs/team/README.md). Historical
   owner comments and MS2 TODO markers are not the current task board.

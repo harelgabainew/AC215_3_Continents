@@ -58,10 +58,16 @@ identity, validation and limitations, remaining questions and next owner. Use th
 [tracker templates](../PROJECT_TRACKER.md#updates). Consult the
 [decision index](../decisions/README.md) for actual records rather than a copied count.
 
-The [MS3 living audits](../milestones/ms3/audit/README.md) remain independent.
-Harel's completed review produced the new draft at his request. Other reviewers'
-reasoning is not inferred from silence, and the team discussion record remains blank
-until the reviews are shared and a discussion occurs.
+Harel is the sole MS3 plan audit reviewer, and his
+[audit is Finished](../milestones/ms3/audit/audit-harel.md). Its observations
+inform the current plan. No audit from Martin or Pam, or team-discussion record,
+is required to complete this plan review or proceed with the planned work.
+
+Code reviews, interface handoffs, model/evaluation decisions and release gates
+remain separate engineering responsibilities. Record their actual evidence and
+participants as work proceeds. The [team-discussion record](../milestones/ms3/audit/team-discussion.md)
+is optional for a discussion the team chooses to hold; Harel's completed plan
+audit does not imply that such a discussion or team agreement occurred.
 
 ## Historical MS2 allocation
 

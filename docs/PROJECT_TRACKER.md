@@ -25,7 +25,7 @@ statuses and unconfirmed reviews. It is history, not the active task board below
 | Local runtime | Chroma → one-off ingestion → RAG → API → web; component locks and container/test entrypoints exist |
 | MS3 gaps | Live extraction/argument reasoning, ERE histories/training/evaluation/serving, generated evidence explanation and cloud workflow remain planned |
 | Work allocation | Pam: cloud; Harel/Martin: shared remaining implementation; task leads/reviewers recorded as work begins |
-| Team review | Harel's audit is Finished. Other audits remain independent; no team consensus is inferred |
+| MS3 plan audit | Finished by Harel, the sole plan audit reviewer. No Martin/Pam audit or team-discussion dependency remains; engineering reviews and decisions are separate |
 | Independent acceptance/submission | Only claims supported by specific records count. This tracker does not establish a Canvas receipt or unrecorded teammate approval |
 
 The [root README](../README.md#testing-and-evaluation) preserves dated software/live
@@ -48,8 +48,10 @@ during the November 4 documentation pass.
 Each active task records a lead/reviewer, dependency, code or run reference, latest
 meaningful update, acceptance evidence and next action. Harel coordinates the view;
 all owners keep their records accurate. Evidence of implementation, test execution,
-review, agreement and submission are distinct. Pure documentation work needs link,
-source and diff checks, not fictitious application test runs.
+review, agreement and submission are distinct. Harel's MS3 plan audit is already
+finished; task reviewers and engineering gates below do not reopen that audit or
+require audits from Martin or Pam. Pure documentation work needs link, source
+and diff checks, not fictitious application test runs.
 
 <a id="decisions"></a>
 ## 3. Decisions and unresolved questions
@@ -82,7 +84,7 @@ individual leads/reviewers have not been invented. All implementation rows remai
 
 | ID | Work | Owner | Dependency | Status | Evidence / next action |
 |---|---|---|---|---|---|
-| MS3-DOC | Align current guides, historical pointers and agent onboarding | Harel-directed documentation pass | Approved file-by-file review | IN_REVIEW | Nov 4: source review, 1,067 local links/anchors, protected-record hashes and documentation-only diff checks passed; available for team review |
+| MS3-DOC | Align current guides, historical pointers and agent onboarding | Harel-directed documentation pass | Approved file-by-file review | IN_REVIEW | Nov 4: source review, 1,067 local links/anchors, protected-record hashes and documentation-only diff checks passed. This documentation review status is separate from the finished plan audit |
 | MS3-A | Scope, rules, contracts and method decisions | Harel + Martin; Pam checks cloud constraints | Current baseline and audit | PLANNED | Freeze supported shapes and research/evaluation choices |
 | MS3-B | Extraction and synthetic argument evaluation | Harel + Martin | A argument interface | PLANNED | Real extraction outputs and independently reviewed labels |
 | MS3-C | Multi-claim grounding and verification | Harel + Martin | A, B interface | PLANNED | Shared context/IDs, faithful grounding and partial failures |
@@ -104,7 +106,7 @@ marking them passed. The official deadline is November 12 at 10 PM ET.
 
 | Gate | Current state | Required evidence |
 |---|---|---|
-| Documentation/source alignment | IN_REVIEW | Current guides checked against code; local links, protected records and Markdown-only scope verified; team review outcome not yet recorded |
+| Documentation/source alignment | IN_REVIEW | Current guides checked against code; local links, protected records and Markdown-only scope verified. No additional individual plan audits are required |
 | Provider/method/contracts | NOT RECORDED | Reviewed task/profile/evaluation decisions and executable interfaces |
 | Local argument and cloud candidate | NOT RECORDED | Actual subclaim results and explicitly diagnostic staging predictions |
 | Evaluated release/integration | NOT RECORDED | Holdout/report review precedes artifact promotion; one integrated argument |
@@ -167,9 +169,12 @@ remaining blocker → next action/owner**. For a decision, add participants, alt
 rationale, unresolved disagreement and resulting change. Use
 [dated meeting records](meetings/README.md) for actual meetings.
 
-The [audit team-discussion file](milestones/ms3/audit/team-discussion.md) remains blank
-until the three finished reviews are shared and discussed. Harel's draft and this
-board are inputs, not evidence of agreement from the other reviewers.
+Harel has completed the sole MS3 plan audit. The
+[audit team-discussion file](milestones/ms3/audit/team-discussion.md) is optional
+for a discussion the team chooses to hold; it is not a prerequisite for proceeding.
+Record actual engineering decisions and disagreements in the relevant task or
+method decision record. Do not infer a meeting or team agreement from the completed
+audit, plan or this board.
 
 <a id="future"></a>
 ## 10. Deferred and future work
@@ -191,6 +196,7 @@ submission or teammate acceptance record. Original MS2 submission fields remain
 
 | Date | Change | Evidence/limit |
 |---|---|---|
-| Nov 4, 2026 | Harel finished the individual audit and requested a detailed new MS3 plan | [Audit](milestones/ms3/audit/audit-harel.md); other reviews remain independent |
+| Nov 4, 2026 | Harel finished the individual audit and requested a detailed new MS3 plan | [Audit](milestones/ms3/audit/audit-harel.md); later sole-reviewer clarification recorded below |
 | Nov 4, 2026 | New plan published alone to main | [f1ca95c](https://github.com/harelgabainew/AC215_3_Continents/commit/f1ca95c980204439a7258d7d0b641edbd41e0105); no application implementation |
 | Nov 4, 2026 | Documentation alignment authorized after a repository-wide review | Source/link/diff and protected-record checks passed; no new runtime/model results or inferred team approval |
+| Nov 4, 2026 | Harel confirmed he is the sole MS3 plan audit reviewer and that his audit is Finished | No Martin/Pam audit or team-discussion prerequisite remains. Implementation ownership, code reviews and engineering decision gates are unchanged; no team agreement is fabricated |

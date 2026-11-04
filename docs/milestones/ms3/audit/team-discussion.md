@@ -1,59 +1,54 @@
-# MS3 audit — team discussion and decisions
+# MS3 audit — optional discussion and decision record
 
-- **Meeting date:**
-- **Participants:**
-- **Plan:** [November 3 revised MS3 draft](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md)
+**Optional follow-up record.** Harel is the sole plan audit reviewer and has finished
+his review. No additional audit or meeting is required before continuing authorized
+work. Use this file if a planning decision or discussion needs a traceable record;
+leave unmade decisions blank. An agent may organize observations but must not invent
+a decision or attribute agreement to someone who did not give it.
+
+## Review source
+
+- **Reviewer:** Harel
+- **Audit status:** Finished
+- **Audit:** [Living observations and closing summary](audit-harel.md)
+- **Published finished version:** [0a310299b763c94b61af646f60005c62b95bd0e9](https://github.com/harelgabainew/AC215_3_Continents/blob/0a310299b763c94b61af646f60005c62b95bd0e9/docs/milestones/ms3/audit/audit-harel.md)
+- **Audited plan:** [November 3 revised MS3 draft](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md)
 - **Plan path:** `docs/milestones/ms3/PLAN_ms3.md`
 - **Plan commit:** `7e1eab07bfe02373d790da2467838245cfef8327`
+- **Current planning draft:** [November 4 MS3 plan](../PLAN_ms3_v2.md)
 
-## Finished review versions
+## Prepare topics if useful
 
-Add submitted permalinks and completion checks only when those versions are available. Confirm that
-all three audits are marked `Finished` and reference the plan commit above before
-grouping their findings.
+Group related `R1` items, including corrections, and link their exact source
+versions. Preserve Harel's original reasoning and distinguish it from agent analysis
+or later contributions. Carry unresolved questions forward. Do not add findings
+from retired scaffolds or infer anyone's agreement from silence.
 
-| Teammate | Personal audit | Finished audit permalink and full commit | Finished status checked |
-|---|---|---|---|
-| Harel | [audit-harel.md](audit-harel.md) | | |
-| Martin | [audit-martin.md](audit-martin.md) | | |
-| Pam | [audit-pam.md](audit-pam.md) | | |
+- **Items to discuss / coverage check:**
 
-## Prepare the agenda
+## Topic and decision record
 
-After all three finish, an agent may read those exact submitted audit versions and
-group related points below. Link each source item by its reviewer ID and
-commit-specific anchor, including related corrections. Preserve the original
-reasoning, competing views and changes of mind. Do not rewrite the individual
-audits or fill in team decisions.
-
-A concern raised by one person still belongs on the agenda. Silence from the
-other reviewers does not establish agreement. Use as many topics as needed;
-identify any ungrouped items so none disappear from the discussion.
-
-- **Ungrouped items / coverage check:**
-
-## Agenda and decision record
-
-Copy this blank topic for each question. Before the meeting, fill only the sources,
-reasoning and question. Record decisions and owners from the actual discussion.
+Copy this blank topic for each actual question. A decision can be made by Harel
+without a meeting; if people discuss it, record the actual participants and views.
 
 ### Topic 01
 
-- **Original reviewer item IDs and pinned links:**
-- **Reasoning to preserve, including competing views:**
-- **Question we need to decide:**
-- **Our decision and rationale:**
+- **Date and decision maker / discussion participants:**
+- **Original audit item IDs and pinned links:**
+- **Reasoning and evidence, including alternatives:**
+- **Question to decide:**
+- **Recorded decision and rationale:**
 - **Remaining disagreement / unresolved question:**
 - **Resulting plan edit or follow-up:**
 - **Owner and target date:**
-- **Implementation or follow-up commit/link (after discussion):**
+- **Implementation or follow-up commit/link:**
 
-## Apply the recorded decisions
+## Follow through
 
-Revise the plan only after the team discussion, using the decisions actually
-recorded above. An agenda topic or agent suggestion is not approval for a plan
-edit. Unresolved decisions stay open. Keep the original plan pin and reviewer
-records intact, and link resulting edits back to their topic IDs.
+Apply changes within the authorized scope using actual recorded decisions. Preserve
+the pinned plan and original audit reasoning. Keep unresolved engineering choices
+open; audit completion alone does not select an ERE method, approve every draft
+proposal or satisfy an implementation/evaluation gate.
 
-- **Agreed edits completed / links:**
+- **Recorded decisions applied / links:**
 - **Open decisions and follow-up owners:**

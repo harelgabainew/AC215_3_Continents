@@ -24,8 +24,9 @@ records the canonical interface. Earlier evidence remains dated evidence.
 The [November 4 MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) proposes required
 argument extraction, independent subclaim verification, bounded inference
 assessment, ERE forecasting/predictive-information evidence, faithful explanation,
-and cloud training/serving. It records Harel's requested direction, not completed
-code or agreement from the other reviewers. Debate agents remain optional.
+and cloud training/serving. Harel is the sole plan audit reviewer and has finished
+his audit. The plan records his requested direction; it remains a draft with open
+method decisions, not completed code. Debate agents remain optional.
 
 The [project guide](../PROJECT_GUIDE.md#architecture), [SRS](../SRS.md#scope), and
 [tracker](../PROJECT_TRACKER.md) distinguish that proposal from current behavior.

@@ -36,7 +36,7 @@ changing application code. A documentation review is not a new runtime test run.
 | [Project guide](PROJECT_GUIDE.md) | Collaboration, implementation and handoff workflow |
 | [Tracker](PROJECT_TRACKER.md) | Current task status and evidence; historical boards remain recoverable |
 | [MS3 index](milestones/ms3/README.md) | Current plan, method decision and earlier plan versions |
-| [Independent audits](milestones/ms3/audit/README.md) | Original reviewer reasoning and the pinned review target |
+| [Harel's completed audit](milestones/ms3/audit/README.md) | Sole MS3 plan review, original reasoning and pinned review target; optional discussion record |
 | [UI decisions](product/ui-decisions.md) | Current live/demo behavior and accepted interface decisions |
 | [Decision records](decisions/README.md) | Dated rationale, supersession and genuine open confirmations |
 | [Milestone records](milestones/README.md) | Historical evidence and future candidate scope |
@@ -65,8 +65,9 @@ was actually tested or observed at a particular time.
 - Preserve dated results, dataset origins, failures, hashes and authorship. Add a
   supersession/current-use note when needed; do not rewrite an earlier experiment
   to make later changes appear to have existed then.
-- Keep the November 3 audit plan unchanged. Each reviewer owns their observations;
-  shared discussion is governed by the [audit workflow](milestones/ms3/audit/README.md).
+- Keep the November 3 audit plan and Harel's original observations unchanged. Harel
+  is the sole MS3 plan audit reviewer and has finished; no additional audits are
+  required. Any optional discussion follows the [audit workflow](milestones/ms3/audit/README.md).
 - Check local links and fragments after edits or moves. Inspect commands against
   actual entrypoints. For implementation changes, run the relevant tests and record
   their real scope; for documentation-only changes, do not invent application runs.

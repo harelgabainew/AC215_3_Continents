@@ -1,10 +1,10 @@
 # Antagonist — MS3 implementation plan, November 4 draft
 
-**Status:** Detailed proposal requested by Harel after completing his individual audit. This is a new plan for review, not a record of implementation or agreement from Pam and Martin.
+**Status:** Detailed proposal requested by Harel after completing his audit. Harel is the sole MS3 plan audit reviewer, and that audit is `Finished`. This plan remains a draft: audit completion does not settle its proposed method choices or establish implementation.
 
 **Code baseline inspected:** `main` at `d6ea6dedde82f6060b07e41ca36a4470ca6e019a`. Source inspection establishes structure and behavior in code; it does not establish that services, tests or cloud jobs ran today.
 
-**Review basis:** [Harel's completed audit](audit/audit-harel.md), including R1-01–R1-22, the supplied technical MS2 feedback, and the official course brief. The [November 3 audited plan](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md) remains pinned at `7e1eab07bfe02373d790da2467838245cfef8327`. Other individual audits remain independent.
+**Review basis:** [Harel's completed audit](audit/audit-harel.md), including R1-01–R1-22, is the sole individual plan review. The supplied technical MS2 feedback and official course brief provide additional evidence. The [November 3 audited plan](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md) remains pinned at `7e1eab07bfe02373d790da2467838245cfef8327`. No additional individual audits are required.
 
 **Time constraint:** November 12, 2026, **10:00 PM ET**, according to the [official MS3 brief](https://harvard-iacs.github.io/2026-AC215/milestone3/). The earlier plan's 9 PM deadline was incorrect. Target an integrated release candidate by November 10, with November 11–12 for reproduction and fixes.
 
@@ -593,4 +593,4 @@ Do not quietly make extraction conditional again, drop required explanation, sub
 
 If ERE cannot produce a defensible supported forecast/report by the integration gate, record that as a blocker and discuss a revised minimum with the team and TA. Reusing the existing reranker for new cloud training could address part of the engineering requirement, but it would not fulfill Harel's ERE product goal and must not be presented as doing so.
 
-When the other two finished audits are shared, compare them with Harel's reasoning in `audit/team-discussion.md`. Revise this draft from decisions the team actually records; a concern raised by one person remains relevant, and silence is not agreement. Drafting this plan does not mark either other audit finished or begin implementation.
+Harel's sole plan audit is finished; further planning does not depend on other individual audits. The [discussion and decision record](audit/team-discussion.md) is optional and may capture discussions that actually occur. Revise this draft from decisions actually made, preserving Harel's original reasoning and the pinned review baseline. Research, evaluation and implementation gates above remain open until their evidence exists; audit completion does not imply team consensus or begin implementation.
