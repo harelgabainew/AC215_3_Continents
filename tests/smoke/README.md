@@ -5,7 +5,7 @@ records intended clean-checkout acceptance; it does not currently automate it.
 Starting containers with `make run` alone is not an acceptance result.
 
 The executable live checks are in [scripts](../../scripts/README.md), including
-`smoke_test.py` and `smoke_calculations.py`. The [startup runbook](../../infra/runbooks/startup.md)
+`smoke_test.py` and `smoke_arguments.py`. The [startup runbook](../../infra/runbooks/startup.md)
 distinguishes process health, completed ingestion and full API readiness;
 `just smoke` runs the existing live smoke script.
 

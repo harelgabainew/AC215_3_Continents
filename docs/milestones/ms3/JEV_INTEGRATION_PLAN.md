@@ -1,9 +1,10 @@
 # Jev argument integration — proposed implementation sequence
 
-**Status: proposal, November 4, 2026.** Harel requested a real FRED/calculation
+**Status: implemented integration slice, November 4, 2026.** Harel requested a real FRED/calculation
 handoff test before integration. The [handoff experiment](../../../experiments/harel/argument-fred-handoff-2026-11-04/README.md)
 records that test; the [extraction/schema experiment](../../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md)
-records model quality. This document does not enable a route or change production.
+records model quality. The [implementation record](evidence/argument-integration-live-2026-11-04/README.md)
+distinguishes implemented behavior, regression replays and live checks.
 It supplements, rather than replaces, [PLAN_ms3_v2.md](PLAN_ms3_v2.md).
 
 **Planning clarification from Harel, November 4:** one person's argument belongs
@@ -11,8 +12,11 @@ in the single-claim experience, even when it contains several subclaims. The
 forum/discussion mode is for multiple people and remains separate. This supersedes
 this document's earlier proposal to route argument extraction through discussion,
 and the discussion-routing assumptions in the broader MS3 draft for this slice.
-The UI and factual-gate details below are implementation proposals following that
-clarification; ERE methods and final interface wording remain to be agreed.
+The UI and factual gate are implemented following that clarification. ERE methods
+remain open. Harel subsequently requested removal of the old grounder: this
+supersedes the original flag-off fallback proposal. The runtime now uses Jev;
+missing credentials are an explicit dependency failure. Historical test reference
+copies are outside runtime packages.
 
 ## Intended behavior
 
@@ -24,10 +28,9 @@ remain visible with explicit statuses and no inappropriate historical fetch.
 Numerical truth of two statements does not prove the inference between them.
 Links remain `not_assessed` until a separate logical/ERE assessment exists.
 
-Keep `input_type: single_claim` for a submission from one person. Enable argument
-extraction within that flow behind a server-side feature flag; a single atomic
-claim remains a valid one-statement argument. Preserve the existing rule-based
-path while the flag is off. Do not enable the discussion route or replace its
+Keep `input_type: single_claim` for a submission from one person. Use argument
+extraction within that flow; a single atomic claim remains a valid one-statement
+argument. The old rule-based runtime path is removed. Do not enable the discussion route or replace its
 forum demo as part of this integration. One input mode does not imply one result.
 
 Present one parent argument, its individual factual checks, and separate reasoning
@@ -91,7 +94,7 @@ single-claim fixtures remain valid under the agreed version migration.
 
 ## 2. Promote pure extraction/compilation logic into owned modules
 
-**Proposed new production files:**
+**Production files:**
 
 | File | Responsibility | Experiment reference |
 | --- | --- | --- |
@@ -126,7 +129,7 @@ selection and are not untouched final acceptance evidence.
 
 ## 3. Add a backend-only Jev provider adapter
 
-**Proposed new:** `services/api/src/antagonist_api/extraction/jev_client.py`.
+**Implemented:** `services/api/src/antagonist_api/extraction/jev_client.py`.
 Inject it into orchestration; pure ML modules should not own credentials or HTTP.
 
 Use the tested System One request/response shapes and pin the model version.
@@ -143,8 +146,7 @@ they were transient. Record stage latency, tokens, versions and error categories
 without keys, raw sensitive input or credential-bearing URLs.
 
 **Acceptance:** mocked timeout/429/auth/malformed-response tests, secret-safe logs,
-bounded concurrent requests and one small live smoke. With the feature flag off,
-the existing rule-based single-claim path still works. If enabled but Jev is
+bounded concurrent requests and a live smoke. If Jev is
 unavailable, return an explicit extraction dependency error; never silently process
 a multi-claim submission as one claim or label a fallback as Jev extraction.
 
@@ -168,11 +170,10 @@ alternative definitions. No expected series from the golden labels may enter req
 
 ## 5. Orchestrate per-statement fetching and calculation
 
-**Proposed new:** `services/api/src/antagonist_api/orchestration/argument_pipeline.py`.
+**Implemented:** `services/api/src/antagonist_api/orchestration/argument_pipeline.py`.
 **Change existing:** `services/api/src/antagonist_api/main.py`; use the new pipeline
-for `single_claim` requests when the argument feature flag is enabled. Keep
-`analysis_pipeline.py` as the flag-off rule-based path unless a small shared verification helper is extracted with
-regression tests.
+for `single_claim` requests. The old `analysis_pipeline.py` is removed from runtime;
+the deterministic observation/verifier modules are reused.
 
 For each statement: enforce scope → resolve context → retrieve metadata → populate
 native schema → validate static eligibility → call existing `claim_problem` →
@@ -203,7 +204,7 @@ uses these real modules, rather than reimplementing their runtime arithmetic.
 
 ### Factual gate before relationship assessment
 
-**Proposed new:** `services/api/src/antagonist_api/orchestration/argument_gate.py`.
+**Implemented:** `services/api/src/antagonist_api/orchestration/argument_gate.py`.
 Keep this deterministic decision separate from Jev extraction and ERE statistics.
 Evaluate it after collecting individual results; do not stop checking the other
 claims when one is refuted. Evaluate each link using its own required statements,
@@ -298,7 +299,7 @@ handling for evidence selection. Editing the parent invalidates its extracted
 claims, evidence, gates and relationship results before rerunning; never keep stale
 results attached to revised text. Successful claims remain inspectable when others
 fail. Test one-, two- and three-claim layouts, selection/evidence correspondence,
-partial failures and flag-off compatibility. Then test browser → Nginx → actual
+partial failures and historical receipt compatibility. Then test browser → Nginx → actual
 API → mocked external dependencies and separately record a small live example.
 
 ## 7. Delivery order, ownership and release evidence
@@ -311,10 +312,8 @@ individual lead or invent teammate approval.
 Implement in small reviewable slices: shared contract and fixtures → pure adapters
 and provider client → backend argument pipeline with UI disabled → API integration
 tests → live UI → staged deployment. Ship API/frontend contract changes together.
-Keep a server-side feature flag within the single-claim flow. Disabling it restores
-the known rule-based behavior for new requests; identify that limited capability
-in the UI and preserve provenance for already completed results. Do not silently
-rerun a multi-claim submission through the old grounder as if it were equivalent.
+Rollback requires reverting the coordinated API/frontend release. The old grounder
+is not a runtime fallback. Preserve provenance for previously completed results.
 
 For Pam: provision backend `JEV_API_KEY` alongside the existing FRED secret, confirm
 outbound provider access, set quotas/timeouts/concurrency, and monitor argument-level
@@ -330,6 +329,9 @@ HTTP/Jev fixtures for reproducibility, with a separately opted-in credentialed s
 Before enabling the path for the team, retain: passing contract and single-claim
 regressions; independently reviewed extraction/grounding cases; recorded offline
 handoff; real FRED evidence with timestamps; one live browser argument; per-claim
-failure/isolation tests; and a tested flag rollback. The original 15/19 reserved
+failure/isolation tests; and a coordinated release rollback procedure. The original 15/19 reserved
 complete argument-to-schema result remains a known quality limitation, not a
 production-acceptance claim.
+
+The bounded extraction accuracy limitations remain. ERE implementation, a fresh
+independent acceptance dataset and cloud deployment are not completed by this slice.

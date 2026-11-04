@@ -1,0 +1,3002 @@
+{
+  "version": "argument-edge-v1",
+  "provenance": "Agent authored, not independently reviewed; labels frozen before outcomes",
+  "cases": [
+    {
+      "id": "EDGE-001",
+      "family": "zero",
+      "split": "development",
+      "submitted_text": "",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-002",
+      "family": "zero",
+      "split": "development",
+      "submitted_text": "Hello!",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-003",
+      "family": "zero",
+      "split": "development",
+      "submitted_text": "Thanks for your help.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-004",
+      "family": "zero",
+      "split": "development",
+      "submitted_text": "UNRATE",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-005",
+      "family": "zero",
+      "split": "development",
+      "submitted_text": "January 2020 and June 2020",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-006",
+      "family": "zero",
+      "split": "development",
+      "submitted_text": "Please explain what inflation means.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-007",
+      "family": "zero",
+      "split": "reserved",
+      "submitted_text": "Can you check the unemployment rate?",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-008",
+      "family": "zero",
+      "split": "reserved",
+      "submitted_text": "What happened to GDP in 2021?",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-009",
+      "family": "zero",
+      "split": "reserved",
+      "submitted_text": "...",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-010",
+      "family": "zero",
+      "split": "reserved",
+      "submitted_text": "Show me a chart of PAYEMS.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {}
+    },
+    {
+      "id": "EDGE-011",
+      "family": "one",
+      "split": "development",
+      "submitted_text": "UNRATE rose from January 2019 to June 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2019 to June 2019",
+            "start": 0,
+            "end": 42,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2019-01",
+            "2019-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-012",
+      "family": "one",
+      "split": "development",
+      "submitted_text": "PAYEMS fell between March 2020 and April 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "PAYEMS fell between March 2020 and April 2020",
+            "start": 0,
+            "end": 45,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2020-03",
+            "2020-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-013",
+      "family": "one",
+      "split": "development",
+      "submitted_text": "CPIAUCSL increased from January 2018 to December 2018.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL increased from January 2018 to December 2018",
+            "start": 0,
+            "end": 53,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2018-01",
+            "2018-12"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-014",
+      "family": "one",
+      "split": "development",
+      "submitted_text": "UNRATE was unchanged between May 2017 and June 2017.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE was unchanged between May 2017 and June 2017",
+            "start": 0,
+            "end": 51,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2017-05",
+            "2017-06"
+          ],
+          "kind": "compare",
+          "operator": "same",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-015",
+      "family": "one",
+      "split": "development",
+      "submitted_text": "UNRATE did not rise from January 2020 to February 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE did not rise from January 2020 to February 2020",
+            "start": 0,
+            "end": 54,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained",
+          "reason": "Native schema does not represent unresolved logical negation"
+        }
+      }
+    },
+    {
+      "id": "EDGE-016",
+      "family": "one",
+      "split": "development",
+      "submitted_text": "“FEDFUNDS rose from July 2021 to August 2021.”",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "FEDFUNDS rose from July 2021 to August 2021",
+            "start": 1,
+            "end": 44,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "FEDFUNDS"
+          ],
+          "periods": [
+            "2021-07",
+            "2021-08"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-017",
+      "family": "one",
+      "split": "reserved",
+      "submitted_text": "GDPC1 increased between Q1 2018 and Q2 2018.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "GDPC1 increased between Q1 2018 and Q2 2018",
+            "start": 0,
+            "end": 43,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "GDPC1"
+          ],
+          "periods": [
+            "2018Q1",
+            "2018Q2"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-018",
+      "family": "one",
+      "split": "reserved",
+      "submitted_text": "The UNRATE reading in November 2020 was lower than the reading in October 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "The UNRATE reading in November 2020 was lower than the reading in October 2020",
+            "start": 0,
+            "end": 78,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2020-11",
+            "2020-10"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-019",
+      "family": "one",
+      "split": "reserved",
+      "submitted_text": "DCOILWTICO rose between January 3, 2022 and January 4, 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "DCOILWTICO rose between January 3, 2022 and January 4, 2022",
+            "start": 0,
+            "end": 59,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "DCOILWTICO"
+          ],
+          "periods": [
+            "2022-01-03",
+            "2022-01-04"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-020",
+      "family": "one",
+      "split": "reserved",
+      "submitted_text": "Between January 2016 and February 2016, PAYEMS decreased.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Between January 2016 and February 2016, PAYEMS decreased",
+            "start": 0,
+            "end": 56,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2016-01",
+            "2016-02"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-021",
+      "family": "two",
+      "split": "development",
+      "submitted_text": "UNRATE rose from January 2010 to February 2010. PAYEMS fell from March 2010 to April 2010.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2010 to February 2010",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from March 2010 to April 2010",
+            "start": 48,
+            "end": 89,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2010-01",
+            "2010-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2010-03",
+            "2010-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-022",
+      "family": "two",
+      "split": "development",
+      "submitted_text": "UNRATE rose from January 2011 to February 2011; therefore PAYEMS fell from March 2011 to April 2011.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2011 to February 2011",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from March 2011 to April 2011",
+            "start": 58,
+            "end": 99,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 48,
+              "end": 57
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2011-01",
+            "2011-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2011-03",
+            "2011-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-023",
+      "family": "two",
+      "split": "development",
+      "submitted_text": "PAYEMS fell from March 2012 to April 2012 because UNRATE rose from January 2012 to February 2012.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "PAYEMS fell from March 2012 to April 2012",
+            "start": 0,
+            "end": 41,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE rose from January 2012 to February 2012",
+            "start": 50,
+            "end": 96,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "because",
+              "start": 42,
+              "end": 49
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2012-03",
+            "2012-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2012-01",
+            "2012-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-024",
+      "family": "two",
+      "split": "development",
+      "submitted_text": "If UNRATE rose from January 2013 to February 2013, then PAYEMS fell from March 2013 to April 2013.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2013 to February 2013",
+            "start": 3,
+            "end": 49,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from March 2013 to April 2013",
+            "start": 56,
+            "end": 97,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "then",
+              "start": 51,
+              "end": 55
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        }
+      }
+    },
+    {
+      "id": "EDGE-025",
+      "family": "two",
+      "split": "development",
+      "submitted_text": "Either UNRATE rose from January 2014 to February 2014 or PAYEMS fell from March 2014 to April 2014.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2014 to February 2014",
+            "start": 7,
+            "end": 53,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from March 2014 to April 2014",
+            "start": 57,
+            "end": 98,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        }
+      }
+    },
+    {
+      "id": "EDGE-026",
+      "family": "two",
+      "split": "development",
+      "submitted_text": "UNRATE rose from January 2015 to February 2015 and PAYEMS fell during the same period.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2015 to February 2015",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell during the same period",
+            "start": 51,
+            "end": 85,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "C1",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2015-01",
+            "2015-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2015-01",
+            "2015-02"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-027",
+      "family": "two",
+      "split": "reserved",
+      "submitted_text": "UNRATE rose from January 2016 to February 2016, but UNRATE did not fall from March 2016 to April 2016.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2016 to February 2016",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE did not fall from March 2016 to April 2016",
+            "start": 52,
+            "end": 101,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "contrast",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "but",
+              "start": 48,
+              "end": 51
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2016-01",
+            "2016-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "abstained",
+          "reason": "Native schema does not represent unresolved logical negation"
+        }
+      }
+    },
+    {
+      "id": "EDGE-028",
+      "family": "two",
+      "split": "reserved",
+      "submitted_text": "PAYEMS fell from March 2017 to April 2017, not because UNRATE rose from January 2017 to February 2017.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "PAYEMS fell from March 2017 to April 2017",
+            "start": 0,
+            "end": 41,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE rose from January 2017 to February 2017",
+            "start": 55,
+            "end": 101,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "negative",
+            "connective": {
+              "text": "not because",
+              "start": 43,
+              "end": 54
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2017-03",
+            "2017-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2017-01",
+            "2017-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-029",
+      "family": "two",
+      "split": "reserved",
+      "submitted_text": "UNRATE rose from January 2018 to February 2018. It fell from March 2018 to April 2018.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2018 to February 2018",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "It fell from March 2018 to April 2018",
+            "start": 48,
+            "end": 85,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "C1"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2018-01",
+            "2018-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2018-03",
+            "2018-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-030",
+      "family": "two",
+      "split": "reserved",
+      "submitted_text": "UNRATE rose from January 2019 to February 2019; hence PAYEMS fell from March 2019 to April 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2019 to February 2019",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from March 2019 to April 2019",
+            "start": 54,
+            "end": 95,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "hence",
+              "start": 48,
+              "end": 53
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2019-01",
+            "2019-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2019-03",
+            "2019-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-031",
+      "family": "three",
+      "split": "development",
+      "submitted_text": "CPIAUCSL rose from January 2000 to February 2000. UNRATE fell from March 2000 to April 2000. PAYEMS rose from May 2000 to June 2000.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2000 to February 2000",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2000 to April 2000",
+            "start": 50,
+            "end": 91,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2000 to June 2000",
+            "start": 93,
+            "end": 131,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2000-01",
+            "2000-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2000-03",
+            "2000-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2000-05",
+            "2000-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-032",
+      "family": "three",
+      "split": "development",
+      "submitted_text": "CPIAUCSL rose from January 2001 to February 2001; therefore UNRATE fell from March 2001 to April 2001; therefore PAYEMS rose from May 2001 to June 2001.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2001 to February 2001",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2001 to April 2001",
+            "start": 60,
+            "end": 101,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2001 to June 2001",
+            "start": 113,
+            "end": 151,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 50,
+              "end": 59
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 103,
+              "end": 112
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2001-01",
+            "2001-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2001-03",
+            "2001-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2001-05",
+            "2001-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-033",
+      "family": "three",
+      "split": "development",
+      "submitted_text": "CPIAUCSL rose from January 2002 to February 2002 and UNRATE fell from March 2002 to April 2002; together these support the conclusion that PAYEMS rose from May 2002 to June 2002.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2002 to February 2002",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2002 to April 2002",
+            "start": 53,
+            "end": 94,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2002 to June 2002",
+            "start": 139,
+            "end": 177,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "support the conclusion that",
+              "start": 111,
+              "end": 138
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2002-01",
+            "2002-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2002-03",
+            "2002-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2002-05",
+            "2002-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-034",
+      "family": "three",
+      "split": "development",
+      "submitted_text": "CPIAUCSL rose from January 2003 to February 2003 or UNRATE fell from March 2003 to April 2003; either observation supports the conclusion that PAYEMS rose from May 2003 to June 2003.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2003 to February 2003",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2003 to April 2003",
+            "start": 52,
+            "end": 93,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2003 to June 2003",
+            "start": 143,
+            "end": 181,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "any_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "supports the conclusion that",
+              "start": 114,
+              "end": 142
+            }
+          }
+        ],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2003-05",
+            "2003-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-035",
+      "family": "three",
+      "split": "development",
+      "submitted_text": "If CPIAUCSL rose from January 2004 to February 2004 and UNRATE fell from March 2004 to April 2004, then PAYEMS rose from May 2004 to June 2004.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2004 to February 2004",
+            "start": 3,
+            "end": 51,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2004 to April 2004",
+            "start": 56,
+            "end": 97,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2004 to June 2004",
+            "start": 104,
+            "end": 142,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "then",
+              "start": 99,
+              "end": 103
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        },
+        "C3": {
+          "status": "skipped_scope_or_type"
+        }
+      }
+    },
+    {
+      "id": "EDGE-036",
+      "family": "three",
+      "split": "development",
+      "submitted_text": "CPIAUCSL rose from January 2005 to February 2005 because UNRATE fell from March 2005 to April 2005. PAYEMS rose from May 2005 to June 2005.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2005 to February 2005",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2005 to April 2005",
+            "start": 57,
+            "end": 98,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2005 to June 2005",
+            "start": 100,
+            "end": 138,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "because",
+              "start": 49,
+              "end": 56
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2005-01",
+            "2005-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2005-03",
+            "2005-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2005-05",
+            "2005-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-037",
+      "family": "three",
+      "split": "reserved",
+      "submitted_text": "CPIAUCSL rose from January 2006 to February 2006. UNRATE fell from March 2006 to April 2006. PAYEMS rose from May 2006 to June 2006.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2006 to February 2006",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2006 to April 2006",
+            "start": 50,
+            "end": 91,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2006 to June 2006",
+            "start": 93,
+            "end": 131,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2006-01",
+            "2006-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2006-03",
+            "2006-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2006-05",
+            "2006-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-038",
+      "family": "three",
+      "split": "reserved",
+      "submitted_text": "CPIAUCSL rose from January 2007 to February 2007; therefore UNRATE fell from March 2007 to April 2007; therefore PAYEMS rose from May 2007 to June 2007.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2007 to February 2007",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2007 to April 2007",
+            "start": 60,
+            "end": 101,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2007 to June 2007",
+            "start": 113,
+            "end": 151,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 50,
+              "end": 59
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 103,
+              "end": 112
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2007-01",
+            "2007-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2007-03",
+            "2007-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2007-05",
+            "2007-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-039",
+      "family": "three",
+      "split": "reserved",
+      "submitted_text": "CPIAUCSL rose from January 2008 to February 2008 and UNRATE fell from March 2008 to April 2008; together these support the conclusion that PAYEMS rose from May 2008 to June 2008.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2008 to February 2008",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2008 to April 2008",
+            "start": 53,
+            "end": 94,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2008 to June 2008",
+            "start": 139,
+            "end": 177,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "support the conclusion that",
+              "start": 111,
+              "end": 138
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2008-01",
+            "2008-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2008-03",
+            "2008-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2008-05",
+            "2008-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-040",
+      "family": "three",
+      "split": "reserved",
+      "submitted_text": "CPIAUCSL rose from January 2009 to February 2009 or UNRATE fell from March 2009 to April 2009; either observation supports the conclusion that PAYEMS rose from May 2009 to June 2009.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from January 2009 to February 2009",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from March 2009 to April 2009",
+            "start": 52,
+            "end": 93,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "PAYEMS rose from May 2009 to June 2009",
+            "start": 143,
+            "end": 181,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "any_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "supports the conclusion that",
+              "start": 114,
+              "end": 142
+            }
+          }
+        ],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2009-05",
+            "2009-06"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-041",
+      "family": "hard",
+      "split": "development",
+      "submitted_text": "UNRATE rose from January 2019 to February 2019. UNRATE rose from January 2019 to February 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2019 to February 2019",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE rose from January 2019 to February 2019",
+            "start": 48,
+            "end": 94,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2019-01",
+            "2019-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2019-01",
+            "2019-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-042",
+      "family": "hard",
+      "split": "development",
+      "submitted_text": "UNRATE rose, and PAYEMS fell.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose",
+            "start": 0,
+            "end": 11,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "none",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell",
+            "start": 17,
+            "end": 28,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "none",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained"
+        },
+        "C2": {
+          "status": "abstained"
+        }
+      }
+    },
+    {
+      "id": "EDGE-043",
+      "family": "hard",
+      "split": "development",
+      "submitted_text": "From January 2021 to February 2021, UNRATE rose and PAYEMS fell.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose",
+            "start": 36,
+            "end": 47,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell",
+            "start": 52,
+            "end": 63,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2021-01",
+            "2021-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2021-01",
+            "2021-02"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-044",
+      "family": "hard",
+      "split": "development",
+      "submitted_text": "UNRATE rose from January 2018 to February 2018 and fell from March 2018 to April 2018.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2018 to February 2018",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "fell from March 2018 to April 2018",
+            "start": 51,
+            "end": 85,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "C1"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2018-01",
+            "2018-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2018-03",
+            "2018-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-045",
+      "family": "hard",
+      "split": "development",
+      "submitted_text": "UNRATE was below FEDFUNDS in June 2018.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE was below FEDFUNDS in June 2018",
+            "start": 0,
+            "end": 38,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "right_series": [
+            "FEDFUNDS"
+          ],
+          "periods": [
+            "2018-06"
+          ],
+          "kind": "cross",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-046",
+      "family": "hard",
+      "split": "development",
+      "submitted_text": "UNRATE did not rise from January 2019 to February 2019, or PAYEMS did not fall from March 2019 to April 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE did not rise from January 2019 to February 2019",
+            "start": 0,
+            "end": 54,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS did not fall from March 2019 to April 2019",
+            "start": 59,
+            "end": 108,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        }
+      }
+    },
+    {
+      "id": "EDGE-047",
+      "family": "hard",
+      "split": "reserved",
+      "submitted_text": "UNRATE rose last month compared with the month before.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose last month compared with the month before",
+            "start": 0,
+            "end": 53,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2026-08",
+            "2026-09"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-048",
+      "family": "hard",
+      "split": "reserved",
+      "submitted_text": "UNRATE will rise from January 2028 to February 2028; I infer this from PAYEMS falling from March 2026 to April 2026.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE will rise from January 2028 to February 2028",
+            "start": 0,
+            "end": 51,
+            "assertion_mode": "asserted",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS falling from March 2026 to April 2026",
+            "start": 71,
+            "end": 115,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "predictive",
+            "polarity": "positive",
+            "connective": {
+              "text": "I infer this from",
+              "start": 53,
+              "end": 70
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2026-03",
+            "2026-04"
+          ],
+          "kind": "compare",
+          "operator": "lower",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-049",
+      "family": "hard",
+      "split": "reserved",
+      "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2014 to February 2014",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS rose from January 2014 to February 2014",
+            "start": 48,
+            "end": 94,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "CPIAUCSL rose from January 2014 to February 2014",
+            "start": 96,
+            "end": 144,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C4",
+            "text": "FEDFUNDS rose from January 2014 to February 2014",
+            "start": 146,
+            "end": 194,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C5",
+            "text": "HOUST rose from January 2014 to February 2014",
+            "start": 196,
+            "end": 241,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C6",
+            "text": "INDPRO rose from January 2014 to February 2014",
+            "start": 243,
+            "end": 289,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C4": {
+          "status": "grounded",
+          "series": [
+            "FEDFUNDS"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C5": {
+          "status": "grounded",
+          "series": [
+            "HOUST"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C6": {
+          "status": "grounded",
+          "series": [
+            "INDPRO"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    },
+    {
+      "id": "EDGE-050",
+      "family": "hard",
+      "split": "reserved",
+      "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014. CIVPART rose from January 2014 to February 2014.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from January 2014 to February 2014",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS rose from January 2014 to February 2014",
+            "start": 48,
+            "end": 94,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "CPIAUCSL rose from January 2014 to February 2014",
+            "start": 96,
+            "end": 144,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C4",
+            "text": "FEDFUNDS rose from January 2014 to February 2014",
+            "start": 146,
+            "end": 194,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C5",
+            "text": "HOUST rose from January 2014 to February 2014",
+            "start": 196,
+            "end": 241,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C6",
+            "text": "INDPRO rose from January 2014 to February 2014",
+            "start": 243,
+            "end": 289,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C7",
+            "text": "CIVPART rose from January 2014 to February 2014",
+            "start": 291,
+            "end": 338,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "overflow"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C4": {
+          "status": "grounded",
+          "series": [
+            "FEDFUNDS"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C5": {
+          "status": "grounded",
+          "series": [
+            "HOUST"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C6": {
+          "status": "grounded",
+          "series": [
+            "INDPRO"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        },
+        "C7": {
+          "status": "grounded",
+          "series": [
+            "CIVPART"
+          ],
+          "periods": [
+            "2014-01",
+            "2014-02"
+          ],
+          "kind": "compare",
+          "operator": "higher",
+          "transform": "level"
+        }
+      }
+    }
+  ]
+}

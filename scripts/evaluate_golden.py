@@ -51,12 +51,30 @@ def prediction(response: dict, text: str) -> tuple[str, dict]:
         response.get("execution_mode") != "live"
         or response.get("snapshot_id") is not None
         or response.get("submitted_text") != text
-        or len(response.get("claim_results", [])) != 1
     ):
         raise ValueError("Expected one live result for the unchanged submitted sentence")
+    graph = response.get("argument")
+    if graph is not None:
+        # A sentence-level label cannot grade multiple extracted statements or
+        # an unassessed relationship. Keep these cases in the denominator.
+        from antagonist_contracts import AnalysisResponse
+
+        AnalysisResponse.model_validate(response)
+        if any(e["status"] == "provider_error" for e in response["executions"]):
+            raise ValueError("A dependency failed during statement verification")
+        if (
+            graph["coverage"].get("model_assessment") != "complete"
+            or graph["uncertainties"]
+            or len(graph["statements"]) != 1
+            or graph["links"]
+            or not response["claim_results"]
+        ):
+            return "ABSTAIN", {"eligibility": "ambiguous", "verdict": None, "reasons": []}
+    if len(response.get("claim_results", [])) != 1:
+        raise ValueError("Expected one result for a sentence-level label")
     result = response["claim_results"][0]
     eligibility, verdict = result["eligibility"], result["verdict"]
-    if result["claim"]["claim_text"] != text:
+    if graph is None and result["claim"]["claim_text"] != text:
         raise ValueError("The returned claim text differs from the golden sentence")
     if eligibility == "in_scope":
         if verdict in ("SUPPORTED", "REFUTED"):

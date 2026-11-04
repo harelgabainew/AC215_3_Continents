@@ -1,3 +1,4 @@
+from .argument import Argument, StatementExecution, RelationshipAssessment
 from .models import (
     SCHEMA_VERSION,
     AnalysisResponse,
@@ -17,6 +18,9 @@ from .models import (
 )
 
 __all__ = [
+    "Argument",
+    "StatementExecution",
+    "RelationshipAssessment",
     "SCHEMA_VERSION",
     "AnalysisResponse",
     "AnalyzeRequest",

@@ -13,7 +13,9 @@ from pydantic import (
     model_validator,
 )
 
-SCHEMA_VERSION = "0.8.0"
+from .argument import Argument, StatementExecution, RelationshipAssessment
+
+SCHEMA_VERSION = "0.9.0"
 DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
 
 
@@ -85,7 +87,9 @@ class RerankingInfo(Contract):
             if not self.model_version or self.score is None:
                 raise ValueError("Applied reranking needs model and score provenance")
         elif self.score is not None or self.rank != self.original_rank:
-            raise ValueError("Skipped or failed reranking must preserve the original position")
+            raise ValueError(
+                "Skipped or failed reranking must preserve the original position"
+            )
         return self
 
 
@@ -118,7 +122,9 @@ class VerificationCheck(Contract):
     left: VerificationMetric
     right: VerificationMetric | None = None
     periods: list[str] = Field(min_length=1, max_length=2)
-    operator: Literal["higher", "lower", "same", "above", "below", "equal", "about", "more", "less"]
+    operator: Literal[
+        "higher", "lower", "same", "above", "below", "equal", "about", "more", "less"
+    ]
     quantity: DecimalText | None = None
     measure: Literal["absolute", "percent", "pp", "percent_or_pp"] = "absolute"
     scale: DecimalText = "1"
@@ -178,7 +184,9 @@ class Calculation(Contract):
 
 
 class GroundingInfo(Contract):
-    implementation: Literal["rule_baseline", "fixture"]
+    model: str | None = None
+    prompt_version: str | None = None
+    implementation: Literal["rule_baseline", "fixture", "jev"]
     version: str
 
 
@@ -204,5 +212,95 @@ class AnalysisResponse(Contract):
     verifier_version: str | None = None
     catalog_version: str | None = None
     claim_results: list[ClaimResult]
+    argument: Argument | None = None
+    executions: list[StatementExecution] = Field(default_factory=list)
+    relationships: list[RelationshipAssessment] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     time_context: TimeContext | None = None
+
+    @model_validator(mode="after")
+    def argument_references(self):
+        if self.argument is None:
+            if self.executions or self.relationships:
+                raise ValueError("Argument records require an argument")
+            return self
+        graph = self.argument
+        if graph.submitted_text != self.submitted_text:
+            raise ValueError("Argument text differs from submission")
+        ids = {s.id for s in graph.statements}
+        if {e.statement_id for e in self.executions} != ids or len(
+            self.executions
+        ) != len(ids):
+            raise ValueError("Each statement requires exactly one execution record")
+        results = {r.claim.claim_id: r for r in self.claim_results}
+        if len(results) != len(self.claim_results) or not set(results) <= ids:
+            raise ValueError("Invalid or duplicate result IDs")
+        linked = []
+        for e in self.executions:
+            if e.result_id is not None:
+                if e.result_id != e.statement_id or e.result_id not in results:
+                    raise ValueError("Invalid statement result reference")
+                linked.append(e.result_id)
+                if results[e.result_id].claim.claim_text != e.resolved_text:
+                    raise ValueError("Result differs from resolved statement")
+            if (e.status == "verified") != (e.result_id is not None):
+                raise ValueError("Only verified executions have numerical results")
+            for source in e.source_context.values():
+                if (
+                    source.end <= source.start
+                    or source.end > len(self.submitted_text)
+                    or self.submitted_text[source.start : source.end] != source.text
+                ):
+                    raise ValueError("Invalid context source span")
+                if source.reference not in ids | {"argument"}:
+                    raise ValueError("Invalid context reference")
+        if set(linked) != set(results):
+            raise ValueError("Orphan claim result")
+        links = {l.id: l for l in graph.links}
+        if {a.link_id for a in self.relationships} != set(links) or len(
+            self.relationships
+        ) != len(links):
+            raise ValueError("Each link requires exactly one assessment")
+        for a in self.relationships:
+            link = links[a.link_id]
+            required = set(link.premise_ids) | {link.conclusion_id}
+            if set(a.required_statement_ids) != required or len(
+                a.required_statement_ids
+            ) != len(required):
+                raise ValueError("Assessment references incorrect statements")
+            if a.gate == "passed" and (
+                link.premise_combination != "all_of"
+                or link.relation != "asserted_inference"
+                or link.polarity != "positive"
+                or any(sid in graph.disjunction for sid in required)
+                or graph.uncertainties
+                or graph.coverage.get("model_assessment") != "complete"
+                or any(
+                    s.assertion_mode != "asserted"
+                    or s.statement_type != "historical_numeric"
+                    or s.negated
+                    or s.date_context == "unresolved"
+                    or s.subject_context == "unresolved"
+                    for s in graph.statements
+                    if s.id in required
+                )
+            ):
+                raise ValueError("Passing gate requires resolved supported structure")
+            if a.gate == "passed" and any(
+                sid not in results
+                or results[sid].verdict != "SUPPORTED"
+                or results[sid].eligibility != "in_scope"
+                for sid in required
+            ):
+                raise ValueError("Passing gate requires supported factual results")
+            if (
+                a.ere_status
+                != {
+                    "passed": "unavailable",
+                    "failed": "blocked",
+                    "unresolved": "blocked",
+                    "unsupported": "unsupported",
+                }[a.gate]
+            ):
+                raise ValueError("Gate and ERE status disagree")
+        return self

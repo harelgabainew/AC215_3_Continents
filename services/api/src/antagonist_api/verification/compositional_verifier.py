@@ -144,9 +144,12 @@ def verify_check(claim, evidence):
                 displayed_values.append((change, "percent change" if measure == "percent" else "percentage points" if measure == "pp" else quantity_units(check, catalog[left])))
         except ValueError:
             return stop("NEGATIVE_BASELINE_UNSUPPORTED", "Year-over-year rates require a positive baseline.")
+    # These strings describe predicates being tested, not assertions that they hold.
+    explanations = [f"{description} — {'holds' if holds else 'does not hold'}"
+                    for description, holds in zip(explanations, outcomes)]
     if not outcomes or len(set(outcomes)) != 1:
         return stop("AMBIGUOUS_READING", "Reviewed interpretations do not agree: " + "; ".join(explanations))
-    explanation = "All reviewed readings agree. " + "; ".join(explanations)
+    explanation = "All reviewed readings agree: the claim is " + ("supported. " if outcomes[0] else "refuted. ") + "; ".join(explanations)
     ordered = [by_key[key] for key in required]
     value, units = displayed_values[0]
     return ClaimResult(claim=claim, eligibility="in_scope", verdict="SUPPORTED" if outcomes[0] else "REFUTED",

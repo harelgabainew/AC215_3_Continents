@@ -1,0 +1,2796 @@
+{
+  "schema_version": "argument-golden-1.0",
+  "created_at_utc": "2026-11-04T16:39:45.830904+00:00",
+  "author": "coding agent at Harel’s request",
+  "review_status": "not independently reviewed",
+  "purpose": "Frozen argument decomposition regression references; not economic truth labels or an independent benchmark.",
+  "cases": [
+    {
+      "id": "ARG-001",
+      "family": "independent",
+      "submitted_text": "Inflation rose from January 2020 to January 2021. Unemployment fell from March 2020 to March 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from January 2020 to January 2021",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "Unemployment fell from March 2020 to March 2021",
+            "start": 50,
+            "end": 97,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-002",
+      "family": "independent",
+      "submitted_text": "UNRATE rose from May 2019 to June 2019, and CPIAUCSL fell from July 2019 to August 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from May 2019 to June 2019",
+            "start": 0,
+            "end": 38,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "CPIAUCSL fell from July 2019 to August 2019",
+            "start": 44,
+            "end": 87,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-003",
+      "family": "independent",
+      "submitted_text": "In June 2022, inflation exceeded 8%. In July 2022, unemployment was below 4%.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "In June 2022, inflation exceeded 8%",
+            "start": 0,
+            "end": 35,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "In July 2022, unemployment was below 4%",
+            "start": 37,
+            "end": 76,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-004",
+      "family": "independent",
+      "submitted_text": "The 10-year Treasury yield rose between January 3, 2022 and June 1, 2022; oil prices declined between June 1, 2022 and December 1, 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "The 10-year Treasury yield rose between January 3, 2022 and June 1, 2022",
+            "start": 0,
+            "end": 72,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "oil prices declined between June 1, 2022 and December 1, 2022",
+            "start": 74,
+            "end": 135,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-005",
+      "family": "independent",
+      "submitted_text": "GDP grew between the first and second quarter of 2021. Payroll employment increased from May 2021 to June 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "GDP grew between the first and second quarter of 2021",
+            "start": 0,
+            "end": 53,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "Payroll employment increased from May 2021 to June 2021",
+            "start": 55,
+            "end": 110,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-006",
+      "family": "inference",
+      "submitted_text": "Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from January 2020 to January 2021",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment rose from March 2020 to March 2021",
+            "start": 61,
+            "end": 108,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 50,
+              "end": 59
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-007",
+      "family": "inference",
+      "submitted_text": "UNRATE fell from May 2020 to June 2020. Thus, payroll employment rose from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE fell from May 2020 to June 2020",
+            "start": 0,
+            "end": 38,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "payroll employment rose from May 2020 to June 2020",
+            "start": 46,
+            "end": 96,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "Thus",
+              "start": 40,
+              "end": 44
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-008",
+      "family": "inference",
+      "submitted_text": "Oil prices were higher in June 2022 than in June 2021; hence, inflation was higher in June 2022 than in June 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Oil prices were higher in June 2022 than in June 2021",
+            "start": 0,
+            "end": 53,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "inflation was higher in June 2022 than in June 2021",
+            "start": 62,
+            "end": 113,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "hence",
+              "start": 55,
+              "end": 60
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-009",
+      "family": "inference",
+      "submitted_text": "Real GDP increased from Q1 2021 to Q2 2021. On that basis, unemployment decreased from April 2021 to June 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Real GDP increased from Q1 2021 to Q2 2021",
+            "start": 0,
+            "end": 42,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment decreased from April 2021 to June 2021",
+            "start": 59,
+            "end": 110,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "On that basis",
+              "start": 44,
+              "end": 57
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-010",
+      "family": "inference",
+      "submitted_text": "Inflation will be lower in December 2027; I infer this from the fact that oil prices fell from June 2026 to September 2026.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation will be lower in December 2027",
+            "start": 0,
+            "end": 40,
+            "assertion_mode": "asserted",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "oil prices fell from June 2026 to September 2026",
+            "start": 74,
+            "end": 122,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "predictive",
+            "polarity": "positive",
+            "connective": {
+              "text": "I infer this from",
+              "start": 42,
+              "end": 59
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-011",
+      "family": "causal",
+      "submitted_text": "Unemployment rose from January 2020 to April 2020 because inflation increased from October 2019 to January 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment rose from January 2020 to April 2020",
+            "start": 0,
+            "end": 49,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "inflation increased from October 2019 to January 2020",
+            "start": 58,
+            "end": 111,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "because",
+              "start": 50,
+              "end": 57
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-012",
+      "family": "causal",
+      "submitted_text": "Oil prices rose from January 2022 to March 2022, which caused inflation to rise from March 2022 to June 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Oil prices rose from January 2022 to March 2022",
+            "start": 0,
+            "end": 47,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "inflation to rise from March 2022 to June 2022",
+            "start": 62,
+            "end": 108,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "caused",
+              "start": 55,
+              "end": 61
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-013",
+      "family": "causal",
+      "submitted_text": "Inflation fell from June 2022 to December 2022 because unemployment rose from June 2022 to December 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation fell from June 2022 to December 2022",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment rose from June 2022 to December 2022",
+            "start": 55,
+            "end": 104,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "because",
+              "start": 47,
+              "end": 54
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-014",
+      "family": "causal",
+      "submitted_text": "Mortgage rates increased from January 2022 to October 2022, causing building permits to decrease from October 2022 to January 2023.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Mortgage rates increased from January 2022 to October 2022",
+            "start": 0,
+            "end": 58,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "building permits to decrease from October 2022 to January 2023",
+            "start": 68,
+            "end": 130,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "causing",
+              "start": 60,
+              "end": 67
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-015",
+      "family": "causal",
+      "submitted_text": "Payroll employment rose from May 2021 to June 2021 as a result of real GDP increasing from Q1 2021 to Q2 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Payroll employment rose from May 2021 to June 2021",
+            "start": 0,
+            "end": 50,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "real GDP increasing from Q1 2021 to Q2 2021",
+            "start": 66,
+            "end": 109,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "as a result of",
+              "start": 51,
+              "end": 65
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-016",
+      "family": "joint",
+      "submitted_text": "Inflation rose from January 2021 to June 2021 and unemployment rose from January 2021 to June 2021; taken together, these facts imply real wages fell from June 2021 to December 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from January 2021 to June 2021",
+            "start": 0,
+            "end": 45,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment rose from January 2021 to June 2021",
+            "start": 50,
+            "end": 98,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "real wages fell from June 2021 to December 2021",
+            "start": 134,
+            "end": 181,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "imply",
+              "start": 128,
+              "end": 133
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-017",
+      "family": "joint",
+      "submitted_text": "Oil prices fell from June 2022 to July 2022, and import prices fell from June 2022 to July 2022. Together, these support the conclusion that inflation fell from July 2022 to August 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Oil prices fell from June 2022 to July 2022",
+            "start": 0,
+            "end": 43,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "import prices fell from June 2022 to July 2022",
+            "start": 49,
+            "end": 95,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "inflation fell from July 2022 to August 2022",
+            "start": 141,
+            "end": 185,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "support the conclusion that",
+              "start": 113,
+              "end": 140
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-018",
+      "family": "joint",
+      "submitted_text": "Unemployment declined from January 2019 to March 2019 because both payroll employment rose from January 2019 to March 2019 and labor force participation fell from January 2019 to March 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment declined from January 2019 to March 2019",
+            "start": 0,
+            "end": 53,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "payroll employment rose from January 2019 to March 2019",
+            "start": 67,
+            "end": 122,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "labor force participation fell from January 2019 to March 2019",
+            "start": 127,
+            "end": 189,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2",
+              "C3"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "because",
+              "start": 54,
+              "end": 61
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-019",
+      "family": "joint",
+      "submitted_text": "Inflation was above 5% in May 2022. Wage growth was below 4% in May 2022. Combining those observations, real wage growth was negative in May 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation was above 5% in May 2022",
+            "start": 0,
+            "end": 34,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "Wage growth was below 4% in May 2022",
+            "start": 36,
+            "end": 72,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "real wage growth was negative in May 2022",
+            "start": 104,
+            "end": 145,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "Combining those observations",
+              "start": 74,
+              "end": 102
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-020",
+      "family": "joint",
+      "submitted_text": "Real GDP rose from Q1 2021 to Q2 2021 and retail sales rose from April 2021 to June 2021; both are premises for the conclusion that payroll employment rose from June 2021 to July 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Real GDP rose from Q1 2021 to Q2 2021",
+            "start": 0,
+            "end": 37,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "retail sales rose from April 2021 to June 2021",
+            "start": 42,
+            "end": 88,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "payroll employment rose from June 2021 to July 2021",
+            "start": 132,
+            "end": 183,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "premises for the conclusion that",
+              "start": 99,
+              "end": 131
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-021",
+      "family": "chains",
+      "submitted_text": "Oil prices rose from January 2021 to March 2021; therefore inflation rose from March 2021 to May 2021; therefore unemployment rose from May 2021 to July 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Oil prices rose from January 2021 to March 2021",
+            "start": 0,
+            "end": 47,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "inflation rose from March 2021 to May 2021",
+            "start": 59,
+            "end": 101,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "unemployment rose from May 2021 to July 2021",
+            "start": 113,
+            "end": 157,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 49,
+              "end": 58
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 103,
+              "end": 112
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-022",
+      "family": "chains",
+      "submitted_text": "Inflation rose from January 2022 to June 2022. This is my reason for concluding that unemployment rose from June 2022 to July 2022. The same inflation observation also supports the conclusion that real wages fell from June 2022 to July 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from January 2022 to June 2022",
+            "start": 0,
+            "end": 45,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment rose from June 2022 to July 2022",
+            "start": 85,
+            "end": 130,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "real wages fell from June 2022 to July 2022",
+            "start": 197,
+            "end": 240,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "reason for concluding that",
+              "start": 58,
+              "end": 84
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "supports the conclusion that",
+              "start": 168,
+              "end": 196
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-023",
+      "family": "chains",
+      "submitted_text": "Building permits fell from June 2022 to August 2022 because mortgage rates rose from March 2022 to June 2022. Consequently, construction employment fell from August 2022 to October 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Building permits fell from June 2022 to August 2022",
+            "start": 0,
+            "end": 51,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "mortgage rates rose from March 2022 to June 2022",
+            "start": 60,
+            "end": 108,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "construction employment fell from August 2022 to October 2022",
+            "start": 124,
+            "end": 185,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "because",
+              "start": 52,
+              "end": 59
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "Consequently",
+              "start": 110,
+              "end": 122
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-024",
+      "family": "chains",
+      "submitted_text": "UNRATE fell from May 2019 to June 2019; therefore PAYEMS rose from May 2019 to June 2019. CPIAUCSL rose from May 2019 to June 2019; therefore real wages fell from May 2019 to June 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE fell from May 2019 to June 2019",
+            "start": 0,
+            "end": 38,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS rose from May 2019 to June 2019",
+            "start": 50,
+            "end": 88,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "CPIAUCSL rose from May 2019 to June 2019",
+            "start": 90,
+            "end": 130,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C4",
+            "text": "real wages fell from May 2019 to June 2019",
+            "start": 142,
+            "end": 184,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 40,
+              "end": 49
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C3"
+            ],
+            "conclusion_id": "C4",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 132,
+              "end": 141
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-025",
+      "family": "chains",
+      "submitted_text": "Inflation fell from June 2022 to July 2022; therefore real wages rose from July 2022 to August 2022; therefore retail sales rose from August 2022 to September 2022; therefore payroll employment rose from September 2022 to October 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation fell from June 2022 to July 2022",
+            "start": 0,
+            "end": 42,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "real wages rose from July 2022 to August 2022",
+            "start": 54,
+            "end": 99,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "retail sales rose from August 2022 to September 2022",
+            "start": 111,
+            "end": 163,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C4",
+            "text": "payroll employment rose from September 2022 to October 2022",
+            "start": 175,
+            "end": 234,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 44,
+              "end": 53
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 101,
+              "end": 110
+            }
+          },
+          {
+            "id": "L3",
+            "premise_ids": [
+              "C3"
+            ],
+            "conclusion_id": "C4",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 165,
+              "end": 174
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-026",
+      "family": "conditional",
+      "submitted_text": "If inflation rises from January 2027 to June 2027, then unemployment will rise from June 2027 to December 2027.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "inflation rises from January 2027 to June 2027",
+            "start": 3,
+            "end": 49,
+            "assertion_mode": "hypothetical",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment will rise from June 2027 to December 2027",
+            "start": 56,
+            "end": 110,
+            "assertion_mode": "hypothetical",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "then",
+              "start": 51,
+              "end": 55
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-027",
+      "family": "conditional",
+      "submitted_text": "Unemployment would have fallen from May 2020 to June 2020 if payroll employment had risen from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment would have fallen from May 2020 to June 2020",
+            "start": 0,
+            "end": 57,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "payroll employment had risen from May 2020 to June 2020",
+            "start": 61,
+            "end": 116,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "if",
+              "start": 58,
+              "end": 60
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-028",
+      "family": "conditional",
+      "submitted_text": "If oil prices fell from June 2022 to July 2022 and import prices fell from June 2022 to July 2022, then inflation fell from July 2022 to August 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "oil prices fell from June 2022 to July 2022",
+            "start": 3,
+            "end": 46,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "import prices fell from June 2022 to July 2022",
+            "start": 51,
+            "end": 97,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "inflation fell from July 2022 to August 2022",
+            "start": 104,
+            "end": 148,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "then",
+              "start": 99,
+              "end": 103
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-029",
+      "family": "conditional",
+      "submitted_text": "If UNRATE rose from May 2020 to June 2020, then PAYEMS fell from May 2020 to June 2020. CPIAUCSL rose from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from May 2020 to June 2020",
+            "start": 3,
+            "end": 41,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from May 2020 to June 2020",
+            "start": 48,
+            "end": 86,
+            "assertion_mode": "hypothetical",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "CPIAUCSL rose from May 2020 to June 2020",
+            "start": 88,
+            "end": 128,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "then",
+              "start": 43,
+              "end": 47
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-030",
+      "family": "conditional",
+      "submitted_text": "If unemployment falls from January 2028 to February 2028, then wages will rise from February 2028 to March 2028; in that event, retail sales will rise from March 2028 to April 2028.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "unemployment falls from January 2028 to February 2028",
+            "start": 3,
+            "end": 56,
+            "assertion_mode": "hypothetical",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "wages will rise from February 2028 to March 2028",
+            "start": 63,
+            "end": 111,
+            "assertion_mode": "hypothetical",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "retail sales will rise from March 2028 to April 2028",
+            "start": 128,
+            "end": 180,
+            "assertion_mode": "hypothetical",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "then",
+              "start": 58,
+              "end": 62
+            }
+          },
+          {
+            "id": "L2",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "all_of",
+            "relation": "conditional",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "in that event",
+              "start": 113,
+              "end": 126
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-031",
+      "family": "negation_contrast",
+      "submitted_text": "Inflation rose from May 2021 to June 2021, but unemployment did not rise from May 2021 to June 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from May 2021 to June 2021",
+            "start": 0,
+            "end": 41,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment did not rise from May 2021 to June 2021",
+            "start": 47,
+            "end": 99,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "contrast",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "but",
+              "start": 43,
+              "end": 46
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-032",
+      "family": "negation_contrast",
+      "submitted_text": "Unemployment rose from May 2020 to June 2020, not because inflation rose from April 2020 to May 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment rose from May 2020 to June 2020",
+            "start": 0,
+            "end": 44,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "inflation rose from April 2020 to May 2020",
+            "start": 58,
+            "end": 100,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C2"
+            ],
+            "conclusion_id": "C1",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "negative",
+            "connective": {
+              "text": "not because",
+              "start": 46,
+              "end": 57
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-033",
+      "family": "negation_contrast",
+      "submitted_text": "Although real GDP grew from Q1 2021 to Q2 2021, unemployment rose from April 2021 to June 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "real GDP grew from Q1 2021 to Q2 2021",
+            "start": 9,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment rose from April 2021 to June 2021",
+            "start": 48,
+            "end": 94,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "contrast",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "Although",
+              "start": 0,
+              "end": 8
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-034",
+      "family": "negation_contrast",
+      "submitted_text": "Inflation did not exceed 3% in June 2019; therefore unemployment was below 5% in July 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation did not exceed 3% in June 2019",
+            "start": 0,
+            "end": 40,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment was below 5% in July 2019",
+            "start": 52,
+            "end": 90,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 42,
+              "end": 51
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-035",
+      "family": "negation_contrast",
+      "submitted_text": "Texas unemployment rose from May 2020 to June 2020, whereas California unemployment fell from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Texas unemployment rose from May 2020 to June 2020",
+            "start": 0,
+            "end": 50,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "California unemployment fell from May 2020 to June 2020",
+            "start": 60,
+            "end": 115,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "contrast",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "whereas",
+              "start": 52,
+              "end": 59
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-036",
+      "family": "context",
+      "submitted_text": "Inflation rose from January 2021 to June 2021; unemployment fell during the same period.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from January 2021 to June 2021",
+            "start": 0,
+            "end": 45,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment fell during the same period",
+            "start": 47,
+            "end": 87,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "C1",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-037",
+      "family": "context",
+      "submitted_text": "The U.S. unemployment rate rose from January 2020 to April 2020. It then fell from April 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "The U.S. unemployment rate rose from January 2020 to April 2020",
+            "start": 0,
+            "end": 63,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "It then fell from April 2020 to June 2020",
+            "start": 65,
+            "end": 106,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "C1"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-038",
+      "family": "context",
+      "submitted_text": "Between January 2021 and June 2021, inflation rose and unemployment fell.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "inflation rose",
+            "start": 36,
+            "end": 50,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment fell",
+            "start": 55,
+            "end": 72,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-039",
+      "family": "context",
+      "submitted_text": "Inflation increased; therefore unemployment increased from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation increased",
+            "start": 0,
+            "end": 19,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "none",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment increased from May 2020 to June 2020",
+            "start": 31,
+            "end": 80,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 21,
+              "end": 30
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-040",
+      "family": "context",
+      "submitted_text": "Inflation rose from January 2021 to June 2021. This caused unemployment to rise over the same interval.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from January 2021 to June 2021",
+            "start": 0,
+            "end": 45,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment to rise over the same interval",
+            "start": 59,
+            "end": 102,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "C1",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "causal",
+            "polarity": "positive",
+            "connective": {
+              "text": "caused",
+              "start": 52,
+              "end": 58
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-041",
+      "family": "disjunction",
+      "submitted_text": "Either inflation rose from May 2020 to June 2020 or unemployment fell from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "inflation rose from May 2020 to June 2020",
+            "start": 7,
+            "end": 48,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment fell from May 2020 to June 2020",
+            "start": 52,
+            "end": 96,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-042",
+      "family": "disjunction",
+      "submitted_text": "Oil prices fell from June 2022 to July 2022 or import prices fell from June 2022 to July 2022; either observation supports the conclusion that inflation fell from July 2022 to August 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Oil prices fell from June 2022 to July 2022",
+            "start": 0,
+            "end": 43,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "import prices fell from June 2022 to July 2022",
+            "start": 47,
+            "end": 93,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "inflation fell from July 2022 to August 2022",
+            "start": 143,
+            "end": 187,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1",
+              "C2"
+            ],
+            "conclusion_id": "C3",
+            "premise_combination": "any_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "supports the conclusion that",
+              "start": 114,
+              "end": 142
+            }
+          }
+        ],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-043",
+      "family": "disjunction",
+      "submitted_text": "In June 2021, UNRATE was below 4% or PAYEMS was above 150 million. CPIAUCSL rose from May 2021 to June 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE was below 4%",
+            "start": 14,
+            "end": 33,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS was above 150 million",
+            "start": 37,
+            "end": 65,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "CPIAUCSL rose from May 2021 to June 2021",
+            "start": 67,
+            "end": 107,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-044",
+      "family": "disjunction",
+      "submitted_text": "Either real GDP will grow from Q1 2027 to Q2 2027 or unemployment will rise from April 2027 to June 2027.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "real GDP will grow from Q1 2027 to Q2 2027",
+            "start": 7,
+            "end": 49,
+            "assertion_mode": "alternative",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment will rise from April 2027 to June 2027",
+            "start": 53,
+            "end": 104,
+            "assertion_mode": "alternative",
+            "statement_type": "forecast",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-045",
+      "family": "disjunction",
+      "submitted_text": "Unemployment did not rise from May 2019 to June 2019, or payroll employment did not fall from May 2019 to June 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment did not rise from May 2019 to June 2019",
+            "start": 0,
+            "end": 52,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "payroll employment did not fall from May 2019 to June 2019",
+            "start": 57,
+            "end": 115,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-046",
+      "family": "limits_unicode",
+      "submitted_text": "UNRATE rose between January and June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose between January and June 2020",
+            "start": 0,
+            "end": 41,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-047",
+      "family": "limits_unicode",
+      "submitted_text": "“Inflation rose from May 2020 to June 2020”; therefore, “unemployment fell from June 2020 to July 2020”.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from May 2020 to June 2020",
+            "start": 1,
+            "end": 42,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "unemployment fell from June 2020 to July 2020",
+            "start": 57,
+            "end": 102,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 45,
+              "end": 54
+            }
+          }
+        ],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-048",
+      "family": "limits_unicode",
+      "submitted_text": "WTI crude was about -$37.00 on April 20, 2020. UNRATE was exactly 104.20% in May 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "WTI crude was about -$37.00 on April 20, 2020",
+            "start": 0,
+            "end": 45,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE was exactly 104.20% in May 2020",
+            "start": 47,
+            "end": 85,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-049",
+      "family": "limits_unicode",
+      "submitted_text": "Inflation rose from May 2020 to June 2020. Unemployment fell from May 2020 to June 2020. Payroll employment rose from May 2020 to June 2020. Retail sales rose from May 2020 to June 2020. Import prices fell from May 2020 to June 2020. Oil prices fell from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from May 2020 to June 2020",
+            "start": 0,
+            "end": 41,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "Unemployment fell from May 2020 to June 2020",
+            "start": 43,
+            "end": 87,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "Payroll employment rose from May 2020 to June 2020",
+            "start": 89,
+            "end": 139,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C4",
+            "text": "Retail sales rose from May 2020 to June 2020",
+            "start": 141,
+            "end": 185,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C5",
+            "text": "Import prices fell from May 2020 to June 2020",
+            "start": 187,
+            "end": 232,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C6",
+            "text": "Oil prices fell from May 2020 to June 2020",
+            "start": 234,
+            "end": 276,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    },
+    {
+      "id": "ARG-050",
+      "family": "limits_unicode",
+      "submitted_text": "Inflation rose from May 2020 to June 2020. Unemployment fell from May 2020 to June 2020. Payroll employment rose from May 2020 to June 2020. Retail sales rose from May 2020 to June 2020. Import prices fell from May 2020 to June 2020. Oil prices fell from May 2020 to June 2020. Industrial production rose from May 2020 to June 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from May 2020 to June 2020",
+            "start": 0,
+            "end": 41,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "Unemployment fell from May 2020 to June 2020",
+            "start": 43,
+            "end": 87,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "Payroll employment rose from May 2020 to June 2020",
+            "start": 89,
+            "end": 139,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C4",
+            "text": "Retail sales rose from May 2020 to June 2020",
+            "start": 141,
+            "end": 185,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C5",
+            "text": "Import prices fell from May 2020 to June 2020",
+            "start": 187,
+            "end": 232,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C6",
+            "text": "Oil prices fell from May 2020 to June 2020",
+            "start": 234,
+            "end": 276,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C7",
+            "text": "Industrial production rose from May 2020 to June 2020",
+            "start": 278,
+            "end": 331,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "overflow"
+      },
+      "annotation_status": "agent_authored_not_independently_reviewed"
+    }
+  ]
+}

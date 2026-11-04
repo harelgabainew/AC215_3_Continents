@@ -193,7 +193,9 @@ NO_ALFRED = {
 
 
 @pytest.mark.parametrize("series_id", ["SP500", "DJIA"])
-def test_non_archived_series_retry_preserves_the_original_realtime_interval(monkeypatch, claim, series_id):
+def test_non_archived_series_retry_preserves_the_original_realtime_interval(
+    monkeypatch, claim, series_id
+):
     claim.series_id = series_id
     calls = []
 
@@ -201,7 +203,9 @@ def test_non_archived_series_retry_preserves_the_original_realtime_interval(monk
         params = kwargs["params"]
         calls.append(params.copy())
         if "realtime_start" in params:
-            return httpx.Response(400, json=NO_ALFRED, request=httpx.Request("GET", url))
+            return httpx.Response(
+                400, json=NO_ALFRED, request=httpx.Request("GET", url)
+            )
         return response(payload(params["observation_start"]))
 
     monkeypatch.setattr(httpx, "get", get)
@@ -210,10 +214,14 @@ def test_non_archived_series_retry_preserves_the_original_realtime_interval(monk
     assert len(rows) == 2
     assert rows[0].realtime_start == rows[1].realtime_start
     assert rows[0].realtime_end == rows[1].realtime_end
-    assert calls[1]["observation_start"] == calls[2]["observation_start"] == claim.period_b
+    assert (
+        calls[1]["observation_start"] == calls[2]["observation_start"] == claim.period_b
+    )
     assert "realtime_start" in calls[1]
     assert "realtime_start" not in calls[2] and "realtime_end" not in calls[2]
-    assert calls[0]["observation_start"] == calls[0]["observation_end"] == claim.period_a
+    assert (
+        calls[0]["observation_start"] == calls[0]["observation_end"] == claim.period_a
+    )
     assert calls[2]["observation_start"] == calls[2]["observation_end"]
 
 
@@ -223,7 +231,9 @@ def test_non_archived_retry_must_not_mix_realtime_intervals(monkeypatch, claim):
     def get(url, **kwargs):
         calls.append(kwargs["params"].copy())
         if len(calls) == 2:
-            return httpx.Response(400, json=NO_ALFRED, request=httpx.Request("GET", url))
+            return httpx.Response(
+                400, json=NO_ALFRED, request=httpx.Request("GET", url)
+            )
         body = payload(kwargs["params"]["observation_start"])
         if len(calls) == 1:
             body["realtime_start"] = body["realtime_end"] = "2024-12-31"
@@ -237,12 +247,23 @@ def test_non_archived_retry_must_not_mix_realtime_intervals(monkeypatch, claim):
     assert len(calls) == 3
 
 
-@pytest.mark.parametrize("status,body", [
-    (400, {"error_code": 400, "error_message": "Bad Request. The api_key is invalid."}),
-    (500, NO_ALFRED),
-    (400, [NO_ALFRED]),
-])
-def test_unrelated_provider_failure_is_not_retried_without_a_pin(monkeypatch, claim, status, body):
+@pytest.mark.parametrize(
+    "status,body",
+    [
+        (
+            400,
+            {
+                "error_code": 400,
+                "error_message": "Bad Request. The api_key is invalid.",
+            },
+        ),
+        (500, NO_ALFRED),
+        (400, [NO_ALFRED]),
+    ],
+)
+def test_unrelated_provider_failure_is_not_retried_without_a_pin(
+    monkeypatch, claim, status, body
+):
     calls = []
 
     def get(url, **kwargs):
@@ -255,3 +276,63 @@ def test_unrelated_provider_failure_is_not_retried_without_a_pin(monkeypatch, cl
     with pytest.raises(DependencyUnavailable):
         ObservationClient("key").observations(claim)
     assert len(calls) == 2
+
+
+def test_argument_acquisition_budget_prevents_network(claim, monkeypatch):
+    from time import monotonic
+    from antagonist_api.observations import ObservationClient
+    from antagonist_api.errors import DependencyUnavailable
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("budget exceeded request must not reach FRED")
+
+    monkeypatch.setattr("antagonist_api.observations.httpx.get", unexpected)
+    for client in (
+        ObservationClient("test", deadline=monotonic() - 1),
+        ObservationClient("test", max_requests=0),
+    ):
+        with pytest.raises(DependencyUnavailable, match="budget"):
+            client.observations(claim)
+
+
+def test_current_only_retry_consumes_budget(monkeypatch, claim):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(kwargs)
+        return httpx.Response(400, json=NO_ALFRED, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(httpx, "get", get)
+    client = ObservationClient("test", vintage="2026-11-04", max_requests=1)
+    with pytest.raises(DependencyUnavailable, match="budget"):
+        client.observations(claim)
+    assert len(calls) == client.request_count == 1
+
+
+@pytest.mark.parametrize("current_only", [False, True])
+def test_cancelled_fetch_does_not_start_next_http_request(
+    monkeypatch, claim, current_only
+):
+    from threading import Event
+
+    cancelled = Event()
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(kwargs)
+        cancelled.set()
+        if current_only:
+            return httpx.Response(
+                400, json=NO_ALFRED, request=httpx.Request("GET", url)
+            )
+        return response(payload(kwargs["params"]["observation_start"]))
+
+    monkeypatch.setattr(httpx, "get", get)
+    client = ObservationClient(
+        "test",
+        vintage=datetime.now(timezone.utc).date().isoformat(),
+        cancel_event=cancelled,
+    )
+    with pytest.raises(DependencyUnavailable, match="cancelled"):
+        client.observations(claim)
+    assert len(calls) == 1

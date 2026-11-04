@@ -5,8 +5,8 @@ import pytest
 from fastapi.testclient import TestClient
 from antagonist_api.main import create_app
 from antagonist_api.errors import DependencyUnavailable
-from antagonist_api.orchestration.analysis_pipeline import AnalysisPipeline
-from antagonist_ml.inference.grounding import EXAMPLE
+from tests.reference.analysis_pipeline import AnalysisPipeline
+from tests.reference.grounding import EXAMPLE
 
 
 @pytest.fixture

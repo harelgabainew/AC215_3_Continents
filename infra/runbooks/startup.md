@@ -1,7 +1,8 @@
 # Startup runbook
 
 Run commands from the repository root with Docker Desktop using Linux containers.
-Create an ignored root `.env` containing `FRED_API_KEY=your_key_here`. Builds,
+Create an ignored root `.env` containing `FRED_API_KEY=your_key_here` and
+`JEV_API_KEY=your_jev_key_here`. Builds,
 initial model download and live observations require network access. No key is
 needed by the browser.
 
@@ -45,3 +46,7 @@ The analysis API has no trained artifact settings or mount.
 `docker compose down` stops the stack and retains named volumes. Avoid
 `--volumes` on the live stack when preserving the Chroma index/model cache.
 For problems, use the [troubleshooting runbook](troubleshooting.md).
+
+The Single claim path now extracts arguments with Jev. Readiness makes a small
+live Jev/RAG/FRED request; liveness remains local. See the
+[current argument flow](../../docs/architecture/argument-verification-flow.md).

@@ -9,7 +9,7 @@ See the [tracker](../PROJECT_TRACKER.md) and [document authority](../PROJECT_GUI
 |---|---|---|
 | [D01](D01-api-verifier-ownership.md) | MS2 API/verifier allocation | Original Harel decision; wider confirmation pending; MS3 allocation separately proposed |
 | [D08](D08-python-package-naming.md) | Named Python packages; flat RAG package | Implemented naming; original team-confirmation status preserved |
-| [D10](D10-ms2-pipeline-order.md) | Retrieval before final grounding and verification | Active bounded single-claim structure, with reviewed supplemental lookups |
+| [D10](D10-ms2-pipeline-order.md) | Retrieval before final grounding and verification | Historical MS2 sequence; Jev argument extraction now precedes per-claim retrieval/typed grounding |
 | [D11](D11-frontend-framework.md) | Original one-page React/Vite frontend | Superseded by D20 |
 | [D12](D12-ms2-data-source-scope.md) | FRED only in MS2 | Historical scope; MS3 draft also remains FRED-focused |
 | [D13](D13-ms2-reranking.md) | Original rule-only reranking | Shadow follow-up D21, then active ordering D22; grounding authority unchanged |

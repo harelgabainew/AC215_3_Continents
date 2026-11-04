@@ -1,23 +1,26 @@
 """FastAPI entry point. Importing creates no network activity or training jobs."""
 
 import logging
+import asyncio
+from threading import Event
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from antagonist_contracts import AnalyzeRequest, AnalysisResponse
-from antagonist_ml.inference.grounding import EXAMPLE
+
+EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
 from antagonist_ml.examples import series_examples
 from .catalog import CATALOG
 from .errors import DependencyUnavailable
 from .logger import add_request_logging, setup_logging
-from .orchestration.analysis_pipeline import AnalysisPipeline
+from .orchestration.argument_pipeline import ArgumentPipeline
 
 LOGGER = logging.getLogger(__name__)
 
 
-def create_app(pipeline: AnalysisPipeline | None = None) -> FastAPI:
+def create_app(pipeline: ArgumentPipeline | None = None) -> FastAPI:
     app = FastAPI(title="The Antagonist", version="0.1.0")
-    app.state.pipeline = pipeline if pipeline is not None else AnalysisPipeline()
+    app.state.pipeline = pipeline if pipeline is not None else ArgumentPipeline()
     add_request_logging(app, frozenset({"/api/v1/health", "/api/v1/ready"}))
 
     @app.exception_handler(DependencyUnavailable)
@@ -36,7 +39,17 @@ def create_app(pipeline: AnalysisPipeline | None = None) -> FastAPI:
     @app.get("/api/v1/ready")
     def ready():
         # A complete small probe checks the actual index, interpreter and FRED client.
-        result = app.state.pipeline.analyze(EXAMPLE).claim_results[0]
+        response = app.state.pipeline.analyze(EXAMPLE)
+        if not response.claim_results:
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "ready": False,
+                    "mode": "live",
+                    "reason": "No claim could be verified.",
+                },
+            )
+        result = response.claim_results[0]
         if result.verdict not in ("SUPPORTED", "REFUTED"):
             LOGGER.warning(
                 "not_ready",
@@ -63,7 +76,7 @@ def create_app(pipeline: AnalysisPipeline | None = None) -> FastAPI:
         }
 
     @app.post("/api/v1/analyze", response_model=AnalysisResponse)
-    def analyze(request: AnalyzeRequest):
+    async def analyze(request: AnalyzeRequest, http_request: Request):
         if request.input_type != "single_claim":
             LOGGER.info(
                 "analysis_rejected",
@@ -74,15 +87,50 @@ def create_app(pipeline: AnalysisPipeline | None = None) -> FastAPI:
                 content={
                     "error": {
                         "code": "UNSUPPORTED_INPUT",
-                        "message": "Only one claim at a time is supported.",
+                        "message": "Submit one person's argument. Multi-person discussions are not supported.",
                     }
                 },
             )
-        return app.state.pipeline.analyze(
-            request.text,
-            reference_date=request.reference_date,
-            time_zone=request.time_zone,
+        cancel = Event()
+        options = dict(
+            reference_date=request.reference_date, time_zone=request.time_zone
         )
+        if isinstance(app.state.pipeline, ArgumentPipeline):
+            options["cancel_event"] = cancel
+        task = asyncio.create_task(
+            asyncio.to_thread(app.state.pipeline.analyze, request.text, **options)
+        )
+        try:
+            async with asyncio.timeout(310):
+                while True:
+                    done, _ = await asyncio.wait({task}, timeout=0.2)
+                    if done:
+                        return task.result()
+                    if await http_request.is_disconnected():
+                        cancel.set()
+                        return JSONResponse(
+                            status_code=499,
+                            content={
+                                "error": {
+                                    "code": "CANCELLED",
+                                    "message": "Analysis cancelled.",
+                                }
+                            },
+                        )
+        except TimeoutError:
+            raise DependencyUnavailable(
+                "The argument analysis time budget was exceeded. Try a shorter argument."
+            ) from None
+        finally:
+            if not task.done():
+                cancel.set()
+                # A running provider read has its own bounded timeout. Retrieve its
+                # eventual exception; never keep issuing calls after cancellation.
+                task.add_done_callback(
+                    lambda completed: (
+                        completed.exception() if not completed.cancelled() else None
+                    )
+                )
 
     return app
 

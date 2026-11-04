@@ -7,7 +7,7 @@ import pytest
 from antagonist_contracts import Observation, SeriesCandidate
 from antagonist_ml.catalog import CATALOG
 from antagonist_ml.examples import labeled_examples
-from antagonist_ml.inference.grounding import ClaimGrounder
+from tests.reference.grounding import ClaimGrounder
 from antagonist_api.verification.quantitative_verifier import QuantitativeVerifier
 
 

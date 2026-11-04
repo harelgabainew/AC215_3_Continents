@@ -1,0 +1,229 @@
+{
+  "argument": {
+    "id": "EDGE-045",
+    "submitted_text": "UNRATE was below FEDFUNDS in June 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-045:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  "statements": [
+    {
+      "id": "EDGE-045:C1",
+      "argument_id": "EDGE-045",
+      "statement": {
+        "text": "UNRATE was below FEDFUNDS in June 2018",
+        "start": 0,
+        "end": 38,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "input_status": "grounded",
+      "claim": {
+        "claim_id": "C1",
+        "claim_text": "UNRATE was below FEDFUNDS in June 2018",
+        "metric": "Unemployment Rate",
+        "series_id": "UNRATE",
+        "geography": "United States",
+        "period_a": "2018-06-01",
+        "period_b": "2018-06-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "lower",
+        "claimed_quantity": null,
+        "claimed_quantity_unit": null,
+        "unit": "Percent",
+        "unresolved_fields": [],
+        "parser_version": "jev-separated-layers-v1",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "cross",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": {
+            "series": [
+              "FEDFUNDS"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "periods": [
+            "2018-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        }
+      },
+      "required_observations": [
+        {
+          "series_id": "FEDFUNDS",
+          "date": "2018-06-01"
+        },
+        {
+          "series_id": "UNRATE",
+          "date": "2018-06-01"
+        }
+      ],
+      "status": "verified",
+      "result": {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE was below FEDFUNDS in June 2018",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2018-06-01",
+          "period_b": "2018-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "cross",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": {
+              "series": [
+                "FEDFUNDS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "periods": [
+              "2018-06"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "FEDFUNDS:2018-06-01",
+            "series_id": "FEDFUNDS",
+            "date": "2018-06-01",
+            "value": "1.82",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T17:42:15.911253Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2018-06-01",
+            "series_id": "UNRATE",
+            "date": "2018-06-01",
+            "value": "4.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:42:15.911253Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82",
+          "expression": "UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82",
+          "result": "2.18",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "FEDFUNDS:2018-06-01",
+            "UNRATE:2018-06-01"
+          ],
+          "interpretation": "All reviewed readings agree. UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82 The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree. UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82",
+        "selected_series": null,
+        "grounding": null
+      },
+      "independent_arithmetic": {
+        "verdict": "REFUTED",
+        "readings": [
+          {
+            "left_series": "UNRATE",
+            "right_series": "FEDFUNDS",
+            "a": "91/50",
+            "b": "4",
+            "result_exact": "109/50",
+            "result_rounded": "2.180000",
+            "holds": false,
+            "observations": [
+              {
+                "series_id": "FEDFUNDS",
+                "date": "2018-06-01",
+                "value": "1.82"
+              },
+              {
+                "series_id": "UNRATE",
+                "date": "2018-06-01",
+                "value": "4.0"
+              }
+            ]
+          }
+        ],
+        "displayed_result": "2.180000"
+      },
+      "arithmetic_agrees": true,
+      "request_indices": [
+        364,
+        365
+      ]
+    }
+  ]
+}

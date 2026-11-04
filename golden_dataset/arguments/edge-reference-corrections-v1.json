@@ -1,0 +1,10 @@
+{
+  "scope": "Grounding references only; graph annotations and original edge-v1 bytes are unchanged.",
+  "timing": "Corrected by source inspection before any Jev per-statement schema-population results in this experiment.",
+  "corrections": {
+    "EDGE-018:C1": {
+      "reason": "November lower than October means October is the baseline and November the lower target. Original author annotation accidentally reversed the roles.",
+      "reference": {"status": "grounded", "series": ["UNRATE"], "periods": ["2020-10", "2020-11"], "kind": "compare", "operator": "lower", "transform": "level"}
+    }
+  }
+}

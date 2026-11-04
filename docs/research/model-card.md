@@ -46,8 +46,10 @@ application and preserved in Git history. Experimental B (retriever), C
 records their actual results and failures.
 
 Use the [versioned model handoff](../milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)
-for released-checkpoint access as an alternative to local reproduction. The
-[MS3 extractor selection](../milestones/ms3/PLAN_ms3_v2.md#5-argument-extraction-and-bounded-reasoning)
-and [ERE model work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
-are separate proposed components. They need their own provenance/evaluation;
-this MiniLM card does not imply either is implemented.
+for released-checkpoint access as an alternative to local reproduction.
+
+Jev1.14.0 is now the external structured extractor; its selected prompts/compiler
+and [integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
+are separate from this MiniLM card. Jev was not trained by the project, and fresh
+independent extraction acceptance remains open. [ERE model work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
+is still proposed and needs its own training/evaluation/artifact record.

@@ -19,7 +19,10 @@ contains methods and failure analysis. Only A has an active candidate-ordering
 integration; B/C/D remain experimental. [Runtime validation](../milestones/ms2/reranker-active.md)
 and model-quality evaluation answer different questions.
 
-[Argument evaluation](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-data-and-extraction-evaluation)
-and [ERE method/data work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
-are proposed. No extraction or ERE score is claimed. Reports must retain origins,
+Jev development experiments and production regression/live checks are linked in
+[Harel’s experiments](../../experiments/harel/README.md) and the
+[integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
+They do not establish a fresh independent extraction acceptance score.
+[ERE method/data work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
+remains proposed; no ERE score is claimed. Reports must retain origins,
 counts and limitations; unmeasured values stay **unmeasured**.

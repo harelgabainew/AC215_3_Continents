@@ -1,5 +1,11 @@
 # The Antagonist — Project and Implementation Guide
 
+**November 4 update:** the Single claim mode now accepts one person's argument
+with multiple subclaims. The forum remains separate. Parent text, individual
+results/evidence and relationship factual gates are implemented; ERE is not.
+The [current argument flow](architecture/argument-verification-flow.md) documents the implemented runtime and its validation.
+
+
 **Maintained view: November 4, 2026.** This guide separates current code, dated
 MS2 evidence and the new MS3 proposal. The [complete previous guide](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/PROJECT_GUIDE.md)
 preserves the October 4 baseline, original model mathematics, work windows,
@@ -34,16 +40,17 @@ explanation connecting them. Antagonist should expose what is asserted, which
 observations test it, what the calculations establish and what remains uncertain.
 It evaluates propositions, not a person's intelligence or political preferences.
 
-The current product checks one supported-form claim per request against FRED.
-The catalog contains 1,000 descriptions; language and calculation coverage remain
-bounded by reviewed rules. Some single claims already involve multiple series
-or alternative readings. The browser shows accepted interpretation, evidence,
-calculation and provenance. Discussion and screenshot tabs are explicit demos.
+The current product extracts up to six statements from one person’s argument
+and checks eligible historical claims independently against FRED. Jev supplies
+source-linked structure and meaning; typed constraints keep ambiguous or
+unsupported interpretations unresolved. The catalog contains 1,000 descriptions.
+The browser shows the parent argument, individual evidence and factual relationship
+gates. Discussion and screenshot tabs remain explicit demos.
 
-The [MS3 draft](milestones/ms3/PLAN_ms3_v2.md) proposes the next step: bounded
-argument decomposition, independent historical checks, inference assessment,
-applicable ERE statistical evidence and faithful explanation. These capabilities
-are planned, not already delivered by the presence of UI screens or placeholders.
+Bounded argument decomposition and independent historical checks are implemented.
+The [MS3 draft](milestones/ms3/PLAN_ms3_v2.md) still requires inference assessment,
+applicable ERE statistical evidence and faithful generated explanation. Those
+remaining capabilities are not delivered by the current factual gates.
 
 For illustration only, fictional values 100 in May and 110 in June support
 “June was higher” and refute “June was lower.” They do not establish that a
@@ -75,17 +82,17 @@ its own study; technical citation tests do not establish that outcome.
 
 | Stage | Implemented today | Proposed MS3 extension |
 |---|---|---|
-| Receive input | One text claim; reference date/time zone | Bounded argument text with exact source spans |
-| Interpret | Reviewed grammar/metric phrases and typed compositional checks | Extract statements/links; preserve qualifiers, unresolved fields and coverage |
-| Retrieve | Metadata candidates, active reranking and reviewed supplemental exact-ID lookups | Reuse per quantitative subclaim |
-| Verify | Exact required FRED observations and deterministic arithmetic | Independent results with stable claim IDs and per-stage failure records |
-| Assess reasoning | Unsupported causal wording cannot obtain an arithmetic verdict | Bounded ASPIC+-inspired rule assessment, separate from premise truth |
+| Receive input | One person’s argument in Single claim mode; reference date/time zone | Discussion/forum input stays separate |
+| Interpret | Jev statements/links/context, per-claim selections and typed compiler | Broader independently evaluated wording coverage |
+| Retrieve | Per-subclaim metadata candidates, active reranking and indexed exact-ID/phrase lookups | Broader quality evaluation |
+| Verify | Independent claim IDs/results, exact FRED observations, arithmetic and partial failures | Preserve these semantics when adding ERE |
+| Assess reasoning | Factual gates only; asserted relationship stays unassessed | Bounded inference/ERE assessment, separate from premise truth |
 | Add statistical evidence | Not implemented | Eligible forecast and matched predictive-information report, with evaluated uncertainty |
 | Explain | Calculation-generated text and evidence view | Generated evidence-linked explanation that preserves values and limitations |
-| Inspect/correct | Live single-claim editing/rechecking | Proposed live argument review with unresolved items and partial coverage |
+| Inspect/correct | Parent argument editing/rechecking, subclaim evidence and unresolved items | Applicable ERE evidence and generated explanation |
 
 Retrieve candidate definitions before accepting a final metric interpretation.
-The future argument extractor precedes that per-claim flow; it does not replace
+The Jev argument extractor precedes that per-claim flow; it does not replace
 semantic validation. A claim about a past cause must not silently turn into an
 unrelated forecast. Request forecasts explicitly and label predictive context.
 
@@ -105,13 +112,14 @@ the same evidence package. A logical stage is not necessarily a separate service
 The [MS3 runtime design](milestones/ms3/PLAN_ms3_v2.md#4-runtime-design-and-boundaries)
 is the detailed proposal; full formal ASPIC+ reasoning is not required by it.
 
-### 4.2 MS2 deployment and request path
+### 4.2 Current deployment and request path
 
 Current preparation: explicit metadata refresh → committed catalog → one-off
 clean/chunk/embed ingestion → Chroma server. Ingestion does not refresh the
 catalog or need a FRED key. Current request path: browser → Nginx → analysis API
-→ metadata RAG/reranker → rule/compositional grounding → exact FRED observations
-→ deterministic result. The API owns numerical acquisition.
+→ Jev argument extraction → per-claim metadata RAG/reranker → Jev selections
+→ typed compiler → exact FRED observations → independent deterministic results
+→ separate factual gates. The API owns numerical acquisition.
 
 ### 4.3 Runtime components
 
@@ -135,7 +143,7 @@ and ERE training modules do not yet exist as runtime capabilities.
 
 Catalog fingerprint, document policy, encoder revision, collection identity,
 reranker files/policy, parser/verifier versions and observation provenance identify
-different boundaries. Contract 0.8.0 carries only part of that envelope; it is
+different boundaries. Contract 0.9.0 carries only part of that envelope; it is
 not a complete replay archive. Validate compatibility before using an artifact.
 See [compatibility](architecture/compatibility-envelope.md). ERE snapshots,
 features, splits and artifacts need their own proposed compatibility identity.
@@ -146,7 +154,8 @@ features, splits and artifacts need their own proposed compatibility identity.
 MiniLM cross-encoder `cross-encoder-16cd8f0835fdc919` is the only project-trained
 runtime model. It scores query/metadata pairs and reorders up to five candidates
 under `preserve-rules-dollar-basis-v2`. Frozen EmbeddingGemma produces retrieval
-vectors and was not trained by this project. Grounding remains reviewed rules.
+vectors and was not trained by this project. Jev 1.14.0 is the external
+extractor; the typed compiler applies reviewed semantic constraints.
 
 `active` reorders, `shadow` compares without changing ordering, and `off` skips
 loading. Missing/incompatible weights, failures or contention preserve retrieval
@@ -160,7 +169,8 @@ The [exporter](../ml/src/antagonist_ml/training/export_reranker.py) creates immu
 hash-validated artifacts; RAG loads them read-only. [Model handoff](milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md)
 also documents the released checkpoint. Training never runs during requests.
 
-For MS3, Jev or another provider must demonstrate extraction fidelity. A typed
+Jev regression replays and selected live checks are recorded, while fresh
+independent extraction acceptance remains open. A typed
 output is not proof of meaning. ERE method research selects the actual trained
 forecasting approach and evaluation; an external extraction API alone does not
 satisfy the proposed project's own cloud-training workflow. Keep extractor,
@@ -328,8 +338,8 @@ separately, not inferred from a template or an old availability note.
 
 Record what changed, what another component can consume, what was tested and what
 remains unresolved. Reviewers should be able to explain inputs, outputs,
-versions and failure behavior. The independent living audits remain separate
-until shared; silence is not agreement.
+versions and failure behavior. Harel’s sole plan audit is finished; subsequent
+engineering reviews remain separate, and silence is not agreement.
 
 <a id="ms2-plan"></a>
 ## 10. MS2 history and the MS3 execution plan
@@ -427,7 +437,7 @@ Current scope categories:
 | Deferred | OCR, additional providers, accounts/public discussions, unrestricted formal/causal reasoning and automatic retraining |
 
 A capability needs ownership, inputs, contracts, tests, operational fit and
-capacity before promotion. [Future records](architecture/README.md#proposed-ms3-architecture)
+capacity before promotion. [Future records](architecture/README.md#remaining-ms3-architecture)
 retain stable FUT IDs. The draft is subject to the team's actual recorded
 review decisions; it is not evidence that everyone has finished their audit.
 

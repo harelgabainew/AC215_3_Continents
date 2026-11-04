@@ -1,5 +1,15 @@
 # Milestone 3
 
+The [follow-up integration review](evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
+regression/live checks and release review requested after the first integration.
+
+
+**Argument integration implemented, November 4:** [current flow](../../architecture/argument-verification-flow.md)
+and [validation record](evidence/argument-integration-live-2026-11-04/README.md).
+The single-person input now extracts/subchecks arguments. ERE and cloud delivery
+remain unfinished. Earlier plan descriptions below retain their planning context.
+
+
 The [November 4 implementation plan draft](PLAN_ms3_v2.md) translates
 [Harel's completed audit](audit/audit-harel.md), the sole MS3 plan review, into
 detailed proposed work against the inspected code: required argument extraction, independent subclaim checks,
@@ -7,13 +17,31 @@ bounded inference assessment, catalog-wide ERE eligibility, evaluated forecastin
 evidence-preserving explanation, and the cloud training/deployment workflow.
 
 It names existing and proposed files, interfaces, evaluation gates, ownership,
-dependencies and a November 4–12 schedule. The extraction provider and ERE methods
-have explicit decision gates; debate agents remain optional. This is a draft
+dependencies and a November 4–12 schedule. Jev1.14.0 is now selected for extraction; independent extraction acceptance and ERE methods
+retain explicit gates; debate agents remain optional. This is a draft
 requested by Harel. His audit is finished; the draft's method choices and
 implementation still need the evidence and decisions specified in the plan.
 
-Before implementation, the documentation alignment records current behavior and
-separates it from this proposed work. Use the [documentation map](../../README.md),
+The November 4 [argument decomposition experiment plan](../../../experiments/harel/argument-decomposition-2026-11-04/PLAN.md)
+develops the extraction and asserted-inference representation using a bounded
+ASPIC+-inspired design. Harel deferred further single-claim tuning; its
+[working baseline is frozen](../../../experiments/harel/SINGLE_CLAIM_BASELINE.md).
+The [isolated 50-example evaluation](../../../experiments/harel/argument-decomposition-2026-11-04/README.md)
+now records raw extraction, supplied-span diagnostics and remaining failures. It
+does not itself establish production acceptance. The later integration promoted
+the selected refined pipeline and has its own evidence above.
+The [follow-up experiment](../../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md)
+adds edge-case evaluation and per-statement Jev schema construction through actual
+RAG, with separate development/reserved results and remaining failures.
+
+The [Jev integration proposal](JEV_INTEGRATION_PLAN.md) maps contract, model adapter,
+retrieval, orchestration, UI and deployment changes. Its prerequisite
+[live FRED handoff test](../../../experiments/harel/argument-fred-handoff-2026-11-04/README.md)
+verified 144 eligible saved schemas with independent arithmetic and offline replay;
+this does not enable discussion requests in the application.
+
+Current documentation separates implemented argument integration from remaining
+ERE, explanation and cloud work. Use the [documentation map](../../README.md),
 [task board](../../PROJECT_TRACKER.md#task-board), [team allocation](../../team/README.md)
 and [ERE method decision](ere-method-decision.md). The method record is deliberately
 unfilled until the investigation resolves its questions. New service/runbook and

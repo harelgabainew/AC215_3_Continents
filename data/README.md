@@ -42,7 +42,8 @@ checks DVC pointer **bytes**, not DVC YAML semantics, remote access or bulk cont
 It performs no writes unless `--refresh` is explicitly requested.
 
 The catalog and frozen semantic-experiment JSONL retain their exact raw hashes,
-as required by runtime compatibility and existing `.gitattributes`. Other text
+as required by runtime compatibility and existing `.gitattributes`. Compressed
+`.gz` recordings and `.zip` evidence archives use raw binary hashes. Other text
 hashes normalize CRLF to LF, so Windows and Linux checkouts agree. The manifest's
 `bytes` count refers to that declared hash representation; it is not always the
 on-disk Windows file size. Historical raw hashes remain historical evidence.
@@ -82,6 +83,9 @@ wholesale; that folder also contains duplicated/retired/smoke models and large
 diagnostic caches. Preserve historical remote objects; no garbage collection is
 part of this readiness work.
 
-MS3 argument datasets, chronological ERE training snapshots and learned ERE artifacts
-do not exist yet. Their creation and evaluation remain in the
-[implementation plan](../docs/milestones/ms3/PLAN_ms3_v2.md).
+MS3 argument development cases and captured Jev/FRED regression fixtures now
+exist under `golden_dataset/arguments/`, dated Harel experiments and
+`tests/fixtures/jev/`. The Git manifest inventories these separately from
+historical MS2 data. They are not a fresh independent extraction benchmark.
+Chronological ERE training snapshots and learned ERE artifacts remain unimplemented
+work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).

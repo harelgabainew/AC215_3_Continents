@@ -56,7 +56,7 @@ direction-only comparison, or “above 5% and below 10%” into only the first
 threshold. A positive/negative sign branch could similarly ignore an explicit
 threshold. That could decide a weaker claim than the user submitted.
 
-[composition.py](../../ml/src/antagonist_ml/inference/composition.py) now inspects
+[composition.py](https://github.com/harelgabainew/AC215_3_Continents/blob/c0897de/ml/src/antagonist_ml/inference/composition.py) now inspects
 quantities before early-return branches. It rejects multiple thresholds and
 quantified forms that its selected operation cannot represent. Supported change
 and threshold calculations remain available. The parser identity is now

@@ -1,0 +1,59 @@
+{
+  "purpose": "Independent rational arithmetic over actual rerun observations; not an extraction accuracy score.",
+  "checks": [
+    {
+      "case": "single",
+      "claim_id": "C1",
+      "verdict": "SUPPORTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "linked",
+      "claim_id": "C1",
+      "verdict": "REFUTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "linked",
+      "claim_id": "C2",
+      "verdict": "SUPPORTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "three",
+      "claim_id": "C1",
+      "verdict": "SUPPORTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "three",
+      "claim_id": "C2",
+      "verdict": "SUPPORTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "three",
+      "claim_id": "C3",
+      "verdict": "REFUTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "amount",
+      "claim_id": "C1",
+      "verdict": "SUPPORTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "annual",
+      "claim_id": "C1",
+      "verdict": "REFUTED",
+      "arithmetic_agrees": true
+    },
+    {
+      "case": "cross",
+      "claim_id": "C1",
+      "verdict": "REFUTED",
+      "arithmetic_agrees": true
+    }
+  ]
+}

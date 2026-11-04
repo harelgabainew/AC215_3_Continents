@@ -6,10 +6,14 @@ import {
   ANALYSIS_TIMEOUT_MS,
   READINESS_TIMEOUT_MS,
   checkReadiness,
-  LIVE_EXAMPLE,
   submitSingleClaim,
 } from '../api/client.ts';
-import { receipt, annualReceipt, observation } from './live-fixtures.mjs';
+import {
+  receipt,
+  annualReceipt,
+  observation,
+  REFERENCE_CLAIM as LIVE_EXAMPLE,
+} from './live-fixtures.mjs';
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,

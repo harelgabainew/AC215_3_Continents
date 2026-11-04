@@ -164,9 +164,10 @@ export default function SingleClaimInput({
         }}
       />
       <p id="live-claim-help" className="demo-note">
-        Use exact dates or relative periods such as yesterday or last month.
-        Relative dates use your browser’s time zone. Missing observations are
-        never replaced with a nearby date.
+        One person’s argument can contain several linked claims. Use exact dates
+        or relative periods such as yesterday or last month. Relative dates use
+        your browser’s time zone. Missing observations are never replaced with a
+        nearby date.
       </p>
       <details className="live-disclosure">
         <summary>Reference date for a historical claim</summary>

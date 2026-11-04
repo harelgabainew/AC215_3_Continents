@@ -10,11 +10,20 @@ contracts, small smoke inputs and resource expectations. Return actual workflow/
 IDs, endpoint/revision identity, invocation instructions and log access as they exist.
 
 The current local stack already has a separate Chroma server, structured logs and
-contract 0.8.0. Cloud training/serving remain planned. Use the
+contract0.9.0 with Jev argument extraction and independent factual results. Cloud training/serving remain planned. Use the
 [current runbooks](../../infra/runbooks/README.md) for startup and model restoration;
 the October 18 handoff below is historical, including its older topology/version
 statements and then-open acceptance. No cloud run or independent acceptance is
 created by this documentation update.
+
+## Argument integration deployment handoff
+
+The API now requires backend-only `JEV_API_KEY` and `FRED_API_KEY`; provision both
+and outbound Jev/RAG/FRED access. Ship the API and frontend together on contract0.9.0.
+The regex grounder is retired; rollback is a coordinated release revert, not a
+provider toggle. Follow [credentials](../../infra/runbooks/credentials.md) and
+[current architecture](../architecture/argument-verification-flow.md). Selected
+local live checks are recorded; cloud rollout and independent setup remain open.
 
 ## Data versioning handoff
 

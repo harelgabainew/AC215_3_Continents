@@ -8,11 +8,12 @@ provides shortcuts for common local runtime and validation commands.
 | Script | Purpose | External access |
 |---|---|---|
 | `check_data_integrity.py` | Check Git-versioned data/evidence and DVC pointer bytes against the reviewed registry; `--refresh` explicitly records intentional changes | None; Python standard library and Git. Does not verify cloud objects. See [data versioning](../data/README.md). |
-| `smoke_test.py` | Live catalog, direction and quantity checks through the web proxy | Running API/RAG and FRED |
-| `smoke_grounding_time.py` | Relative dates, Treasury wording and conservative date/frequency abstentions; `--in-process` validates before replacing the app | Running RAG and FRED; API/web for default HTTP mode |
-| `smoke_calculations.py` | Percentage, year-over-year, annual mean and abstention checks | Running API/RAG and FRED |
-| `smoke_reranker_active.py` | Verify active HTTP ordering against saved checkpoint predictions; compare live factual results with an optional pre-retirement baseline | Running stack, FRED and local evaluation output |
-| `smoke_reranker.py` | Capture shadow-off baseline, then compare searches/analyses and concurrent requests in shadow mode | Running RAG/web/API and real FRED observations |
+| `smoke_test.py` | Live one/two/three-claim arguments through the web proxy | Running API/RAG, Jev and FRED |
+| `smoke_arguments.py` | Live production pipeline, including amount, annual-mean and cross-series checks | Jev/FRED credentials and running RAG |
+| `archive/ms2/smoke_grounding_time.py` | Historical regex-grounding diagnostics; current top-level filename exits with migration guidance | Use its original checkout |
+| `archive/ms2/smoke_calculations.py` | Historical MS2 calculation/grammar smoke; use `smoke_arguments.py` for the current pipeline | Use its original checkout |
+| `smoke_reranker_active.py` | Verify active HTTP retrieval ordering, candidate preservation and concurrency against saved checkpoint predictions | Running RAG and local evaluation output |
+| `smoke_reranker.py` | Capture shadow-off retrieval baseline, then compare searches and concurrent requests in shadow mode | Running RAG |
 | `prepare_reranker_evaluation.py` | Prepare frozen candidate documents from saved experiment predictions for CPU evaluation | None; requires local experiment run outputs |
 | `export_contract_schema.py` | Export JSON schemas from the Python contracts | None |
 | `generate_examples.py` | Generate 3,000 executable templates from pinned metadata | None |
@@ -37,11 +38,14 @@ for prerequisites and score meanings.
 
 Live smoke scripts can save recorded evidence with `--output`. Such files are
 test records, never application fallback data. `export_ms2_evidence.py` is a
-comment-only historical scaffold and does not export anything. New argument
-dataset and ERE commands are specified in the
+comment-only historical scaffold and does not export anything. New argument smoke commands are implemented; ERE commands remain specified in the
 [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md); they are not available yet.
 
 The reranker helpers use only Python's standard library. Checkpoint export is a
 separate `antagonist_ml.training.export_reranker` module. See the
 [reranker report](../docs/milestones/ms2/reranker-active.md)
 for exact commands, required local files and before/after ordering.
+
+MS2 parser-specific `smoke_grounding_time.py` and `smoke_calculations.py` are
+retired with actionable replacement messages; originals are in `archive/ms2/`.
+`evaluate_baseline.py` explicitly evaluates the test-only MS2 reference grounder.

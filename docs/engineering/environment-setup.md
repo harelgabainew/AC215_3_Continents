@@ -8,15 +8,15 @@ component Dockerfiles for exact pinned image versions/digests.
 
 This describes the existing local runtime inspected for the November 4 documentation
 pass. Dated host/test findings below remain historical validation, not tests rerun
-by that pass. ERE/provider/cloud environments are proposed in the
+by that pass. Jev is now called from the existing API environment. ERE/cloud environments remain proposed in the
 [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md); their commands and dependencies are not
 installed by the current projects.
 
 ## Complete local stack
 
-From the repository root, put `FRED_API_KEY` in the ignored `.env`, then follow the
+From the repository root, put `FRED_API_KEY` and `JEV_API_KEY` in the ignored `.env`, then follow the
 [startup runbook](../../infra/runbooks/startup.md). Docker builds and the first
-embedding-model download need network access. Live analysis requires FRED access.
+embedding-model download need network access. Live analysis requires backend Jev/FRED access.
 
 The optional root [justfile](../../justfile) wraps these commands: `just up`,
 `just status`, `just test`, `just smoke`, and `just down`. Use `just --dry-run up`
@@ -36,7 +36,7 @@ npm run dev
 Open http://127.0.0.1:5176. Local `/api` requests proxy to
 `http://127.0.0.1:8002`; set server-side `API_PROXY_TARGET` if that address differs.
 The production Compose frontend is separately available at
-http://127.0.0.1:5175. Do not put FRED keys in frontend environment variables.
+http://127.0.0.1:5175. Do not put any provider keys in frontend environment variables.
 
 ```powershell
 npm run check
@@ -50,7 +50,10 @@ tests and build. Run the pinned Linux browser image for CI screenshot parity;
 see the [frontend guide](../../apps/web/README.md#validation).
 
 Node 24.3.0 on the tested Windows host produced a native libuv shutdown assertion
-after Vinext export. Node 22 was validated there. Windows and Linux screenshot
+after Vinext export. The earlier Node22 checks passed; a later native Windows integration build also
+hit a libuv shutdown assertion after output. The pinned Linux Docker build passed.
+Use the recorded command/environment evidence rather than assuming every native
+Windows build succeeds. Windows and Linux screenshot
 baselines are separate; do not replace one with the other.
 
 For Python changes, use `uv run --project services/api --locked ...` (or the

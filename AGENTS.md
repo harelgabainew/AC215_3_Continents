@@ -15,9 +15,12 @@
 
 ## Implementation boundaries
 
-- The live application currently verifies one claim. Discussion/screenshot demos,
+- The live application extracts one person's argument with Jev, verifies eligible
+  subclaims independently and records factual gates. ERE is not implemented.
+  See [the current argument flow](docs/architecture/argument-verification-flow.md).
+  Discussion/screenshot demos,
   placeholder files and a passing fixture test do not establish live functionality.
-- RAG ranks metadata candidates; reviewed grounding and deterministic verification
+- RAG ranks metadata candidates; typed grounding and deterministic verification
   control historical results. Ranking scores are not truth probabilities.
 - Production code must not import from `experiments/` or golden answer specifications.
 - Shared schemas originate in `packages/contracts/src/antagonist_contracts/models.py`.

@@ -1,5 +1,29 @@
 # Antagonist — MS3 implementation plan, November 4 draft
 
+## Implementation reconciliation — November 4, 2026
+
+This document retains the original MS3 proposal and its inspected pre-integration
+baseline. The later [Jev integration plan](JEV_INTEGRATION_PLAN.md),
+[current argument flow](../../architecture/argument-verification-flow.md), and
+[implementation evidence](evidence/argument-integration-live-2026-11-04/README.md)
+record the actual delivered slice and supersede the earlier route/module choices:
+
+- One person’s argument stays in `input_type: single_claim`; discussion remains a
+  separate demo/501 capability.
+- Contract0.9.0 carries argument structure, statement executions, independent
+  results and factual gates. No separate argument endpoint was introduced.
+- Jev1.14.0 extraction/context/typed compilation replaced the production regex
+  grounder. There is no flag-off regex fallback. Original baseline code links
+  below are pinned to the planning commit for historical inspection.
+- The parent/subclaim UI, selected evidence and whole-argument edit/recheck are
+  implemented. Relationships remain unassessed; ERE, generated explanation, cloud
+  delivery and fresh independent extraction acceptance remain unfinished.
+
+The remaining ERE/research/cloud proposal below is still planning material.
+Neither this reconciliation nor a passing local test establishes teammate
+acceptance or completion of the whole milestone.
+
+
 **Status:** Detailed proposal requested by Harel after completing his audit. Harel is the sole MS3 plan audit reviewer, and that audit is `Finished`. This plan remains a draft: audit completion does not settle its proposed method choices or establish implementation.
 
 **Code baseline inspected:** `main` at `d6ea6dedde82f6060b07e41ca36a4470ca6e019a`. Source inspection establishes structure and behavior in code; it does not establish that services, tests or cloud jobs ran today.
@@ -53,8 +77,8 @@ Preserve the working foundation. A directory, TODO or demo screen is not evidenc
 | Area | Existing location | Verified baseline and consequence |
 |---|---|---|
 | Request handling | [API entry point](../../../services/api/src/antagonist_api/main.py) | `create_app` defines the active routes. `POST /api/v1/analyze` accepts the request schema's `discussion` value but returns HTTP 501 for it. Files under `routes/` are not the active implementation. |
-| Single-claim flow | [AnalysisPipeline](../../../services/api/src/antagonist_api/orchestration/analysis_pipeline.py) | Resolves time context, retrieves candidates, grounds a claim, checks eligibility, fetches observations and verifies. Each call builds its own response envelope and analysis ID. |
-| Grounding | [grounding.py](../../../ml/src/antagonist_ml/inference/grounding.py), [composition.py](../../../ml/src/antagonist_ml/inference/composition.py) | Reviewed rules, explicit series IDs and approved phrases interpret the claim. This is not a trained intent classifier. One claim can already involve multiple series or alternative reviewed readings. |
+| Single-claim flow | [AnalysisPipeline](https://github.com/harelgabainew/AC215_3_Continents/blob/c0897de/services/api/src/antagonist_api/orchestration/analysis_pipeline.py) | Resolves time context, retrieves candidates, grounds a claim, checks eligibility, fetches observations and verifies. Each call builds its own response envelope and analysis ID. |
+| Grounding | [grounding.py](https://github.com/harelgabainew/AC215_3_Continents/blob/c0897de/ml/src/antagonist_ml/inference/grounding.py), [composition.py](https://github.com/harelgabainew/AC215_3_Continents/blob/c0897de/ml/src/antagonist_ml/inference/composition.py) | Reviewed rules, explicit series IDs and approved phrases interpret the claim. This is not a trained intent classifier. One claim can already involve multiple series or alternative reviewed readings. |
 | Deterministic calculation | [quantitative_verifier.py](../../../services/api/src/antagonist_api/verification/quantitative_verifier.py), [compositional_verifier.py](../../../services/api/src/antagonist_api/verification/compositional_verifier.py) | Exact arithmetic and evidence validation already cover reviewed changes, comparisons and thresholds. Missing/ambiguous data can abstain. Causal language is not an arithmetic operation. |
 | Historical observations | [observations.py](../../../services/api/src/antagonist_api/observations.py) | Fetches the points or complete annual windows required by a claim. It is not a long-history acquisition or training-dataset pipeline. |
 | Retrieval | [retrieval.py](../../../services/api/src/antagonist_api/retrieval.py), [RAG service](../../../services/rag_api/README.md) | Metadata retrieval uses the pinned catalog, embeddings, Chroma and an active trained cross-encoder reranker. A relevance score is not a truth or causality score. |

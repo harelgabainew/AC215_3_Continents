@@ -1,10 +1,10 @@
-# MS2 runtime topology
+# Local runtime topology, retained from MS2
 
 The implemented local stack has four long-running services: Chroma, RAG, analysis
 API and web. A one-off ingestion job uses the RAG image. Compose starts
 **Chroma healthy → ingestion succeeds → RAG healthy → API healthy → web**.
 See [compose.yaml](../../compose.yaml) and the
-[full topology](current-technical-architecture.md#6-containers-connections-and-startup).
+[current architecture](current-technical-architecture.md).
 
 Chroma owns the named `chroma` volume mounted at `/data`; it has no host port.
 Ingestion and RAG connect through `CHROMA_URL=http://chroma:8000`. An embedded
@@ -13,8 +13,9 @@ absent; it is not the Compose deployment.
 
 The canonical web service serves static files on container port 8080, exposed at
 `http://127.0.0.1:5175`; local frontend development uses port 5176. Nginx proxies
-`/api/` to the analysis API. API liveness does not prove FRED readiness: the
-separate `/api/v1/ready` probe performs a real small analysis.
+`/api/` to the analysis API. API liveness does not prove Jev/RAG/FRED readiness: the
+separate `/api/v1/ready` probe performs a real small analysis using backend
+Jev/FRED credentials. No extraction fallback is enabled when Jev is unavailable.
 
 Follow the [root setup](../../README.md#setup-and-installation),
 [startup](../../infra/runbooks/startup.md), [restore](../../infra/runbooks/restore.md)

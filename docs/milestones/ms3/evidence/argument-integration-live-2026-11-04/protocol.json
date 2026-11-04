@@ -1,0 +1,516 @@
+{
+  "base_commit": "c0897dec546224e82d66f66f968f5cbb013bb8c7",
+  "scope": "Local implementation and fixture fingerprint after validation; not a published implementation commit or a claim that every earlier receipt used identical bytes.",
+  "files": [
+    {
+      "path": "apps/web/api/client.ts",
+      "hash_mode": "lf-normalized",
+      "sha256": "403db52380ca1fe98cb33296fbb543f9abec6a50e8b5ec9b986b0c5733452240"
+    },
+    {
+      "path": "apps/web/api/contracts.ts",
+      "hash_mode": "lf-normalized",
+      "sha256": "11d454460b4307769952979a2210c65164291d38f0458614718d2796d2b19bb1"
+    },
+    {
+      "path": "apps/web/api/generated/analysis_response.ts",
+      "hash_mode": "lf-normalized",
+      "sha256": "b3c32d9fb24b8282eda8f3dbf6df0c9e43018dfa74e4d07b2667fa0282492e1a"
+    },
+    {
+      "path": "apps/web/api/generated/analyze_request.ts",
+      "hash_mode": "lf-normalized",
+      "sha256": "4434649ea19d055d0665cca058a3a828655fa2c60dd206fdc7ba942f7899ac80"
+    },
+    {
+      "path": "apps/web/features/claims/LiveClaimsScreen.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "fb656b2b1b463bab70ed09d3b43dfa44a2cd138bdb68391dfee536fe8ddaf646"
+    },
+    {
+      "path": "apps/web/features/claims/LiveVerdict.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "1ba0adffe134ae37d24641192781e815911bd01484a4865658b787d282a4f81e"
+    },
+    {
+      "path": "apps/web/features/evidence/LiveClaimReview.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "1a16a257f5f03e49939e0d15aff222e81879f3b4c2e4655cabbbd3dbb0a8841c"
+    },
+    {
+      "path": "apps/web/features/evidence/LiveEvidenceMap.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "dfc8fd578ca971561cde3dcb24d300c7088991474f52d181c69f52cd4d9c6408"
+    },
+    {
+      "path": "apps/web/features/input/InputScreen.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "b715cae32af6635642ef3cd91438f7b2a97605e2b051c3416c39e887aa06173c"
+    },
+    {
+      "path": "apps/web/features/input/SingleClaimInput.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "b692f707abc10a28db4c3d31f74e3afd4768ed8decd15b6e40850365cec18217"
+    },
+    {
+      "path": "apps/web/features/perspectives/LivePerspectivesScreen.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "233374ca6885cce822552bb2670b07a504fd9566040549aa0d5c1fd65a4a2ed7"
+    },
+    {
+      "path": "apps/web/features/review/model.ts",
+      "hash_mode": "lf-normalized",
+      "sha256": "fa04475b8e76ae0b218f58cf9aee64abb4f780e75eed358f1ddb8c6c873a952e"
+    },
+    {
+      "path": "apps/web/features/workspace/ArgumentWorkspace.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "3009e5bb421ab795fe3c8ca899e475e72a04a9ba99951ec7156d5dce934d298a"
+    },
+    {
+      "path": "apps/web/features/workspace/LiveWorkspace.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "f9083afac9a35a7ee95f67cf9e4962a8a3816c5b47648d069c9092d8e47ec7ec"
+    },
+    {
+      "path": "apps/web/features/workspace/Workspace.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "31d02493d917593f95c568cdf4799d996e9853ea65b78a13c570b660c12f098a"
+    },
+    {
+      "path": "apps/web/features/workspace/WorkspaceBoundary.tsx",
+      "hash_mode": "lf-normalized",
+      "sha256": "07ca235f82ca1c134bbad0181bfadd06f281ec7e424c0e74c9fa3cfc9f4cb6b8"
+    },
+    {
+      "path": "ml/src/README.md",
+      "hash_mode": "lf-normalized",
+      "sha256": "7511482b006f89199f95b41fdd8dbd642466076e590eedcc7b01008d7504901c"
+    },
+    {
+      "path": "ml/src/antagonist_ml/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "2849b7a857de308cc830bf226ae03d95470e07fd3468389065da69a433a9e711"
+    },
+    {
+      "path": "ml/src/antagonist_ml/catalog.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "dc013e04bb56a5a8744d53dd32188a3f31ad5d1799ac1224e7a64d60bc20395f"
+    },
+    {
+      "path": "ml/src/antagonist_ml/examples.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "ec382cf2c32a736f7bbf37dc91d0fda6962f4f5e32589c11b2a1045d89acaa1b"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "a2180995a990ff723dc764810bb41bcf33962d42b4ef8badddd768775ba7fa18"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/argument_context.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "f557f7f804262b12bf867be950519b57b960140964078bf257241a1b7849dff6"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/argument_extraction.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "e65dd10db7dd51c0e673e14ea7720da414dfa9f7b20a5c685b9cd75bfb739c26"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/argument_prompts.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "399357c89c98737a8c49db95b9ec2e31b610141530b5ce46c1567c4337d488d6"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/check_construction.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "d98dc28994bb444ad41bfa11cdb4891b5f3773dd0c3c24a12a829bf96a94a484"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/check_periods.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "bc7d7b1ee106d9c35cbd79e079eb06a5a1218f6ebcd17a749906725b261d4f77"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/explicit_ids.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "14820bf95efadef9219567c03f9bcaf1e646852a34d21ee04801c5595a91f3d8"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/grounding_compiler.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "09db6d4fdee63b9d71a4ad800cf941a6c97ade8c4943181988e4245573a0850f"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/jev_grounding.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "2fa3905ba4b7a06e236732d8b382bcdb027a2549d81c248bd5fe035238a45975"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/jev_questions.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "09faa9ce9be5aa50d66a88a61d2f612db08877aae72eff313e652e92b507505d"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/literal_dates.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "bc5126bee4a555f348b3cec62d1b116bb2dbef93632d50aa1f7bc1a66c6eeeae"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/model_extraction.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "90ba8aa93c0e27326335218513bd60998bcf18e9043580bd466c2379a2c517e9"
+    },
+    {
+      "path": "ml/src/antagonist_ml/inference/time_resolution.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "bd15901c00705450ceb4629e9680db8705c1cc492e767257f0bd1853f1ca076c"
+    },
+    {
+      "path": "ml/src/antagonist_ml/periods.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "3b6ad570c0fdae02f24aa7850ebaa3cdc65d64eb862dbc2e72b26a2c7989f8e3"
+    },
+    {
+      "path": "ml/src/antagonist_ml/training/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "433a5ad1f4a31683bcdae5139705dd9b60d94a104e2098614822034a99e04154"
+    },
+    {
+      "path": "ml/src/antagonist_ml/training/export_reranker.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "97ae00cd82b1e5a2ab529a8e3118ea494644337cde2e62f888fa87a928014d67"
+    },
+    {
+      "path": "packages/contracts/src/README.md",
+      "hash_mode": "lf-normalized",
+      "sha256": "a57e32aacc450617b89231cfa7c496815d8806fc0180fbe647b8f2dcaddfa352"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "f62722c1f29616becfe7574f5761504e9d89fdf62cad1e882e5f606d9964bd05"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/analysis_response.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "b122cdf2914b3b3c12f181095859a2afc73a91cf65d911d80156c5204e540c12"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/analyze_request.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "88a50eab239866fcc2116b52fb957351ea5ede60100c7ed16838696ee10cc5f6"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/argument.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "0acb6c582dc6137a142679c426e345aab356650e078309bd3b0b8adb9d244845"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/claim_spec.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "9bdda68076b042d7b907a893e8ee6147db7fc22f230786615a5ae52b48ed5967"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/models.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "2e795ccfc29b2344423088475fa531eccef489740eaad660badd66c7acb7b505"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/observation.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "905893923d350f4429632385e8a7a71e8d071df614d1a08f8d2af1a452daabec"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/provenance.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "76e7003df2c306aa66618569474c117df06544bce7a686fc69de2dba843328c1"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/series_candidate.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "4285f22b7a39af0653c6b04515fe11cc313aa935c9cd3c9c5695ac3230f3b4c6"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/snapshot_manifest.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "3938643271afbd77030b9feee1efcb40942b8259fd13d53e8fcc0d7b769912bd"
+    },
+    {
+      "path": "packages/contracts/src/antagonist_contracts/verification_result.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "c90ba1b27a1933efa28245ae721dce9f514526fcade156b897baa90dfcfad82f"
+    },
+    {
+      "path": "scripts/evaluate_golden.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "1b20874203811ad4610a8940bcd8bae00258bd9ac4c48b3193a2b612def98d3b"
+    },
+    {
+      "path": "scripts/smoke_arguments.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "7cee6db5e624a1494755989626f7b583db5d233a14990b3c06fddab9ed9cdc58"
+    },
+    {
+      "path": "scripts/smoke_calculations.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "f6274eafe10889848ade6786518bf78504a4ec80834fcac1dff8b4b6fda921ed"
+    },
+    {
+      "path": "scripts/smoke_grounding_time.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "f6274eafe10889848ade6786518bf78504a4ec80834fcac1dff8b4b6fda921ed"
+    },
+    {
+      "path": "scripts/smoke_reranker.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "4e92efea3100e4d656a0b7cb3d93356e45a2b780724a171a78d03ad1fa09eb53"
+    },
+    {
+      "path": "scripts/smoke_reranker_active.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "a79dce98821eb5341f2f70d0e81889b18dbcc467c7d2927a4715ca27b897c62d"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "859cf7a40036f1a30c194ba7dae034a29b7d4dc38ba97a86d7c9c7af656c5d6b"
+    },
+    {
+      "path": "services/api/src/README.md",
+      "hash_mode": "lf-normalized",
+      "sha256": "2c88f0f6f56b85cc61fec4099c8f4b63db2e53f596483644240e2b67b2724fbc"
+    },
+    {
+      "path": "services/api/src/antagonist_api/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "e89ae43ae877a66c273b16f65d143bdea6fb1775eb1e92e20158fde86f8798d7"
+    },
+    {
+      "path": "services/api/src/antagonist_api/catalog.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "d3551852b5ee3c637f7c8b38d464e73e732ec071f2040317c11d194ea29674ae"
+    },
+    {
+      "path": "services/api/src/antagonist_api/config.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "04a2950e26f831d7690658724564d63849a0a08836e682e52322ab39abc1a545"
+    },
+    {
+      "path": "services/api/src/antagonist_api/dependencies.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "a136ea5f84ac7dd2aeb2d4872b1b0e4811de92affe999ba0d43ca81aa1ea2955"
+    },
+    {
+      "path": "services/api/src/antagonist_api/discussion/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "beef488fe7c0eb2d07ebe2cd04198c6d8c3f0c23107e8ff096fd82db273472a9"
+    },
+    {
+      "path": "services/api/src/antagonist_api/discussion/claim_deduplication.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "56878fc05b6eaba24591cf10513f7491e635383965bc909a34aa06d5f3e23133"
+    },
+    {
+      "path": "services/api/src/antagonist_api/discussion/claim_extraction.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "590949b2278b729fb5e1d113ac79f0b2f76295ca90d294b58e7597b0fe85d1c2"
+    },
+    {
+      "path": "services/api/src/antagonist_api/discussion/claim_relationships.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "8a4b13535ea2f28b161fc0f030d9d9e2f88b417e19391c92ce168349f99f3631"
+    },
+    {
+      "path": "services/api/src/antagonist_api/discussion/evidence_graph.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "017029ab5ff2f561a405342728b7b9c52f490bd528216c472b421ee41f177342"
+    },
+    {
+      "path": "services/api/src/antagonist_api/errors.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "dccdcb1b237a38e6ba8ae7c3cf49120202e220a3d663a8b968c9630ababf8920"
+    },
+    {
+      "path": "services/api/src/antagonist_api/extraction/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "a5e66fb02b656bcc9fa3448773533595e598a91695a7b184182ef4b9dd28a8c8"
+    },
+    {
+      "path": "services/api/src/antagonist_api/extraction/jev_client.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "c38fecb3e9b0987bddf7705f118de37f19964a830f2259bd83057ec056aff218"
+    },
+    {
+      "path": "services/api/src/antagonist_api/logger.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "16da048485fa37c4a3cc07425c2f80d7ddb46746d5760548e90c552703fe07fd"
+    },
+    {
+      "path": "services/api/src/antagonist_api/main.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "32440a3536bcd7414fe947a77b491d351dc94dc20f72dea300beee4fec4ab270"
+    },
+    {
+      "path": "services/api/src/antagonist_api/models/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "a3f4776cd6fdbee2772a4df669258967c7ce4e37caaf7862f5c40044b57302f9"
+    },
+    {
+      "path": "services/api/src/antagonist_api/models/requests.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "dccc1ab2a994051ff640fa4950b2fb0482e3c4b6c07d383d9f0c92a3e18bef9a"
+    },
+    {
+      "path": "services/api/src/antagonist_api/models/responses.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "5edfc1671591f55121c75a5ccca7338885078ec67792ae00ff70080663067175"
+    },
+    {
+      "path": "services/api/src/antagonist_api/multimodal/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "17585e9efc370e1e2cd9df2a176998d0ca5eb835fe3b8b70332858de11a2d2af"
+    },
+    {
+      "path": "services/api/src/antagonist_api/multimodal/screenshot_input.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "75a38fdcb399ba59ed81381a8f9ddc42f197ac5b1ab47746be5a2eec30496b4b"
+    },
+    {
+      "path": "services/api/src/antagonist_api/multimodal/text_extraction.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "3161f16105f33463b009a69934931f7b71d1862312e3f33747793c8720128ff2"
+    },
+    {
+      "path": "services/api/src/antagonist_api/observations.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "80bc6d64abf12c7f8b81d2090dd9aee92fc4d752f3ebaab1b0495d5648408258"
+    },
+    {
+      "path": "services/api/src/antagonist_api/orchestration/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "e4c162977fabbeff22cd0613425c92694340e603ddd322ac4aac26dd82f1d224"
+    },
+    {
+      "path": "services/api/src/antagonist_api/orchestration/argument_gate.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "ca8c0d42fbcdfa0e6b263d2a498f0bf871de986562b107d38b9333cc5a43cd59"
+    },
+    {
+      "path": "services/api/src/antagonist_api/orchestration/argument_pipeline.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "2945b899d6628e69162ad418572cd01d094c320129b61b9d43b56049a9d0beab"
+    },
+    {
+      "path": "services/api/src/antagonist_api/retrieval.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "7feeb15bf7fab45a99824e41774b534c721c49af9c24ee703e233e7cd8509c90"
+    },
+    {
+      "path": "services/api/src/antagonist_api/routes/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "77672015aa970a635d29405cef690558a571de4d4074621a61fda7b07f3192f2"
+    },
+    {
+      "path": "services/api/src/antagonist_api/routes/analyze.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "82abd472ac048a67276e3ccefcc5c4ffd04180b0b3d52f8a873eec37b8c8da0a"
+    },
+    {
+      "path": "services/api/src/antagonist_api/routes/health.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "7fd60eb7a8e0667e7b562fe02c75b48679ecf7b2631949fe269a43f6d9d540e3"
+    },
+    {
+      "path": "services/api/src/antagonist_api/verification/__init__.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "2438d5fc041cc38e574c455642ce8820925fca19189c9eec4a740df24eafef09"
+    },
+    {
+      "path": "services/api/src/antagonist_api/verification/abstention.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "35bf02247204c1fa899e9ccdb752c05c691e2f6d1bc9d6d87acb5b98cbc01715"
+    },
+    {
+      "path": "services/api/src/antagonist_api/verification/compositional_verifier.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "b164949b4b4770907a9de9e835f0ff2d3fd63d5c5507442b89776a7b55abb543"
+    },
+    {
+      "path": "services/api/src/antagonist_api/verification/operators.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "ec78b455cb861a926d1b65ba8388a3be6cc696657e9c585ec99cef8787c1136a"
+    },
+    {
+      "path": "services/api/src/antagonist_api/verification/quantitative_verifier.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "799b3205c247fb0596edf6d9f12e6ab5ffd4031617b9dfe3de61cb682b2be52c"
+    },
+    {
+      "path": "tests/argument_arithmetic.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "e17071a4c073349d5c517188686b717fe3348457c0a26fdee1bdaf0037bfcefd"
+    },
+    {
+      "path": "tests/argument_helpers.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "a5b2b6fcb5f28663a083c85555ad986717e75deebc4a6111ec3085598f6af4ac"
+    },
+    {
+      "path": "tests/contracts/test_argument_contract.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "316ef2a6c5bc69446e99648630639d9490070aa9d67512d42a6d9ba4d2c25fdf"
+    },
+    {
+      "path": "tests/fixtures/jev/README.md",
+      "hash_mode": "lf-normalized",
+      "sha256": "48cc0e498eb5fc2583d179ca9ed221ad24c9fb32ef737031186bb25c932b2a24"
+    },
+    {
+      "path": "tests/fixtures/jev/fred.json.gz",
+      "hash_mode": "raw",
+      "sha256": "8cbd12d95abb08b19699833ba4a19ff6cbef3423ec008c657f104902a587fd03"
+    },
+    {
+      "path": "tests/fixtures/jev/live-calculations.json",
+      "hash_mode": "lf-normalized",
+      "sha256": "a72a3e68e329363a445133c103eaf33c5f4a64f002934457b9ae5165fb6b065c"
+    },
+    {
+      "path": "tests/fixtures/jev/recordings.json.gz",
+      "hash_mode": "raw",
+      "sha256": "dd18af7e6b66d895d518cf7d09795fa77f3cbd60779751e5715e6ae0eef481df"
+    },
+    {
+      "path": "tests/fixtures/jev/responses.json",
+      "hash_mode": "lf-normalized",
+      "sha256": "81d0ccd73e4bf71c996ff6377d92631e0908c47783eaf511830b1f7b1afc57cf"
+    },
+    {
+      "path": "tests/integration/test_argument_pipeline.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "8a5f5320c63639fa2883b2889a44f93c9df150daf6810df9684384c5cb4e32a2"
+    },
+    {
+      "path": "tests/unit/test_argument_gate.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "bd48a48c829f55f51018b4e8c84706506c7b9b3ecc775b4e860ab1cc08ef40f5"
+    },
+    {
+      "path": "tests/unit/test_argument_live_evidence.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "c491b2a2fd97a18fcd8552ef8f7a964be233880e9d2a69c21afeb375281e827f"
+    },
+    {
+      "path": "tests/unit/test_argument_runtime_boundary.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "8446d5f89818411653228aac44a6d6a7cc3bb170ca73213d6ba34bb2a1233e9b"
+    },
+    {
+      "path": "tests/unit/test_jev_client.py",
+      "hash_mode": "lf-normalized",
+      "sha256": "c75ddd19c1ba2013bd9fe45c456f76c7de7e7bf98be1cafe2efb70a686089e86"
+    }
+  ]
+}

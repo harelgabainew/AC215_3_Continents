@@ -81,5 +81,25 @@ class DataIntegrityTests(unittest.TestCase):
             describe_file(self.root, "../outside.json")
 
 
+
+
+class BinaryRecordingTests(unittest.TestCase):
+    def test_compressed_recordings_preserve_binary_identity(self):
+        import hashlib
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            relative = "tests/fixtures/jev/recordings.json.gz"
+            target = root / relative
+            target.parent.mkdir(parents=True)
+            raw = b"\x1f\x8b\r\n\x00\xff"
+            target.write_bytes(raw)
+            self.assertTrue(is_data_path(relative))
+            self.assertTrue(is_data_path("experiments/example/results/evidence.zip"))
+            result = describe_file(root, relative)
+            self.assertEqual(result["hash_mode"], "raw")
+            self.assertEqual(result["sha256"], hashlib.sha256(raw).hexdigest())
+
+
 if __name__ == "__main__":
     unittest.main()

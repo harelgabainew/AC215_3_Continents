@@ -1,0 +1,21 @@
+{
+  "frozen_at_utc": "2026-11-04T17:17:16.497076+00:00",
+  "selected_runner": "ground_resolved.py",
+  "selected_prompt_arm": "frozen",
+  "meaning": "v3 source/calculation prompts with new source-context resolution, explicit-ID retrieval and targeted low-confidence role checks; native v4 compiler. Frozen does not mean unchanged total pipeline.",
+  "selection_basis": "Both arms 33/33 supported and 47/47 all annotated development statements; prefer smaller v3 prompt. Reserved schema outcomes not inspected; selected runner has not run reserved statements.",
+  "source_sha256": {
+    "argument_schema.py": "e2a467e8a228ad7a2e3de742823023537f739c2a75e06292567b19f71f1352fa",
+    "build_edges.py": "c5e9a5dd26b06afb1a6ec016740b534b6ffcfa46c84d462f10a871f21fa1f7e5",
+    "evaluate_grounding.py": "dfa908a2025e5998f12f950c9fee9f87a31916c9f04b800b9a3fa6ec6ac8142c",
+    "experiment.py": "33a41ea0bf2200d0a0ee2f27314208c850462cb26d9f30eb5a7460a75a91aba0",
+    "ground_pipeline.py": "8e1a007f2df5b93661cc19b50f76f9e7f843824f7e09f1478851cdbcfc39dbfa",
+    "ground_repaired.py": "d140ea2935efec781de720ec51e59b9008fbf3afe19412487fe90f54afed6d86",
+    "ground_resolved.py": "e798c6b39dbdbd50ad55202520780a4c5208e0a1ab4a0448731c41d590e9d13f",
+    "metrics.py": "a15fda2c1900b34b92b1c5ec9a8fa0f1385658be2bb0fc97ef9eb8d6d35a3483",
+    "pipeline.py": "b1b4b2581b1ae85fc6bb46d94932bca06b602720eb23be2ef9910cf17772df48",
+    "test_context.py": "0ea2a787836a76e8bfa2437946757621649020bb407176fbed10a8bfcd8baeb4",
+    "test_pipeline.py": "fa0b51eded60f74affd3c94a380f229f5fa9392d4411cce127b7aa14533a0c13"
+  },
+  "policy": "No tuning on reserved schema outcomes."
+}

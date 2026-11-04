@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { receipt } from '../live-fixtures.mjs';
+import { receipt, REFERENCE_CLAIM } from '../live-fixtures.mjs';
 
 // Deterministic browser fixtures; these never enter the application bundle.
 async function prepare(page, respond = (text) => receipt({}, text)) {
@@ -15,6 +15,7 @@ async function prepare(page, respond = (text) => receipt({}, text)) {
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
+  await page.locator('#live-claim').fill(REFERENCE_CLAIM);
 }
 
 async function analyze(page) {
@@ -87,7 +88,9 @@ test('visual baseline: input, claim review, evidence map, drawer and perspective
   page,
 }) => {
   await prepare(page);
+  await page.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(page).toHaveScreenshot('input.png', { fullPage: true });
+  await page.locator('#live-claim').fill(REFERENCE_CLAIM);
   await analyze(page);
   await expect(page).toHaveScreenshot('claim-review.png', { fullPage: true });
   await page.getByRole('tab', { name: 'Evidence map' }).click();

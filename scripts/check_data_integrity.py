@@ -22,7 +22,7 @@ CONFIGS = {
     "configs/catalog.yaml", "configs/chunking_policy.yaml",
     "configs/verifier_policy.yaml",
 }
-DATA_SUFFIXES = {".json", ".jsonl", ".csv", ".parquet", ".npy", ".npz"}
+DATA_SUFFIXES = {".json", ".jsonl", ".csv", ".parquet", ".npy", ".npz", ".gz", ".zip"}
 
 
 def is_data_path(path: str) -> bool:
@@ -72,7 +72,7 @@ def describe_file(root: Path, path: str) -> dict:
     exact = path == "configs/fred_catalog.json" or (
         path.startswith("experiments/harel/semantic-grounding-2026-10/data/")
         and suffix == ".jsonl"
-    ) or suffix in {".parquet", ".npy", ".npz"}
+    ) or suffix in {".parquet", ".npy", ".npz", ".gz", ".zip"}
     # .gitattributes preserves exact catalog/experimental dataset bytes. Other
     # text checkouts may legitimately use CRLF on Windows and LF in CI.
     data = raw if exact else raw.replace(b"\r\n", b"\n")

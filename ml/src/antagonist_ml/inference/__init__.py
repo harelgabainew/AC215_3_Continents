@@ -1,1 +1,1 @@
-"""Rule-based claim grounding and reference-time resolution used by the API."""
+"""Jev argument extraction, typed grounding and shared calendar validation."""

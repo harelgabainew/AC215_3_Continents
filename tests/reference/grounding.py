@@ -5,7 +5,7 @@ from datetime import date
 from antagonist_contracts import ClaimSpec, SeriesCandidate
 from antagonist_ml.catalog import CATALOG
 from antagonist_ml.periods import ANNUAL_MEAN
-from .time_resolution import PERIOD, RELATIVE, resolve_period, observation_date
+from antagonist_ml.inference.time_resolution import PERIOD, RELATIVE, resolve_period, observation_date
 
 PARSER_VERSION = "fred-calculation-rules-6"
 EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
@@ -171,7 +171,7 @@ class ClaimGrounder:
 
     def _compositional(self, claim, candidates, context):
         from .composition import CompositionalGrounder, Unresolved
-        from .check_periods import observation_day, required_observations
+        from antagonist_ml.inference.check_periods import observation_day, required_observations
 
         try:
             check = CompositionalGrounder(self.catalog["series"]).ground(claim.claim_text)

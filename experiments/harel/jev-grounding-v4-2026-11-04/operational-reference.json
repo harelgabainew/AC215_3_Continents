@@ -1,0 +1,590 @@
+{
+  "check_schema": {
+    "$defs": {
+      "VerificationMetric": {
+        "additionalProperties": false,
+        "properties": {
+          "series": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Series",
+            "type": "array"
+          },
+          "transform": {
+            "default": "level",
+            "enum": [
+              "level",
+              "yoy"
+            ],
+            "title": "Transform",
+            "type": "string"
+          },
+          "magnitude": {
+            "default": false,
+            "title": "Magnitude",
+            "type": "boolean"
+          },
+          "daily": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Daily"
+          }
+        },
+        "required": [
+          "series"
+        ],
+        "title": "VerificationMetric",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "kind": {
+        "enum": [
+          "compare",
+          "cross",
+          "value",
+          "change"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "left": {
+        "$ref": "#/$defs/VerificationMetric"
+      },
+      "right": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/VerificationMetric"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "periods": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 2,
+        "minItems": 1,
+        "title": "Periods",
+        "type": "array"
+      },
+      "operator": {
+        "enum": [
+          "higher",
+          "lower",
+          "same",
+          "above",
+          "below",
+          "equal",
+          "about",
+          "more",
+          "less"
+        ],
+        "title": "Operator",
+        "type": "string"
+      },
+      "quantity": {
+        "anyOf": [
+          {
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Quantity"
+      },
+      "measure": {
+        "default": "absolute",
+        "enum": [
+          "absolute",
+          "percent",
+          "pp",
+          "percent_or_pp"
+        ],
+        "title": "Measure",
+        "type": "string"
+      },
+      "scale": {
+        "default": "1",
+        "pattern": "^-?\\d+(\\.\\d+)?$",
+        "title": "Scale",
+        "type": "string"
+      },
+      "direction": {
+        "default": 1,
+        "enum": [
+          -1,
+          1
+        ],
+        "title": "Direction",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "kind",
+      "left",
+      "periods",
+      "operator"
+    ],
+    "title": "VerificationCheck",
+    "type": "object"
+  },
+  "claim_schema": {
+    "$defs": {
+      "ResolvedPeriod": {
+        "additionalProperties": false,
+        "properties": {
+          "expression": {
+            "title": "Expression",
+            "type": "string"
+          },
+          "start": {
+            "format": "date",
+            "title": "Start",
+            "type": "string"
+          },
+          "end": {
+            "format": "date",
+            "title": "End",
+            "type": "string"
+          },
+          "granularity": {
+            "enum": [
+              "day",
+              "month",
+              "year",
+              "week",
+              "rolling_days"
+            ],
+            "title": "Granularity",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression",
+          "start",
+          "end",
+          "granularity"
+        ],
+        "title": "ResolvedPeriod",
+        "type": "object"
+      },
+      "VerificationCheck": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "compare",
+              "cross",
+              "value",
+              "change"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "left": {
+            "$ref": "#/$defs/VerificationMetric"
+          },
+          "right": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/VerificationMetric"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "periods": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Periods",
+            "type": "array"
+          },
+          "operator": {
+            "enum": [
+              "higher",
+              "lower",
+              "same",
+              "above",
+              "below",
+              "equal",
+              "about",
+              "more",
+              "less"
+            ],
+            "title": "Operator",
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "pattern": "^-?\\d+(\\.\\d+)?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Quantity"
+          },
+          "measure": {
+            "default": "absolute",
+            "enum": [
+              "absolute",
+              "percent",
+              "pp",
+              "percent_or_pp"
+            ],
+            "title": "Measure",
+            "type": "string"
+          },
+          "scale": {
+            "default": "1",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "title": "Scale",
+            "type": "string"
+          },
+          "direction": {
+            "default": 1,
+            "enum": [
+              -1,
+              1
+            ],
+            "title": "Direction",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "kind",
+          "left",
+          "periods",
+          "operator"
+        ],
+        "title": "VerificationCheck",
+        "type": "object"
+      },
+      "VerificationMetric": {
+        "additionalProperties": false,
+        "properties": {
+          "series": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Series",
+            "type": "array"
+          },
+          "transform": {
+            "default": "level",
+            "enum": [
+              "level",
+              "yoy"
+            ],
+            "title": "Transform",
+            "type": "string"
+          },
+          "magnitude": {
+            "default": false,
+            "title": "Magnitude",
+            "type": "boolean"
+          },
+          "daily": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Daily"
+          }
+        },
+        "required": [
+          "series"
+        ],
+        "title": "VerificationMetric",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "claim_id": {
+        "default": "claim-1",
+        "title": "Claim Id",
+        "type": "string"
+      },
+      "claim_text": {
+        "title": "Claim Text",
+        "type": "string"
+      },
+      "metric": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Metric"
+      },
+      "series_id": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Series Id"
+      },
+      "geography": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Geography"
+      },
+      "period_a": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Period A"
+      },
+      "period_b": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Period B"
+      },
+      "aggregation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Aggregation"
+      },
+      "transformation": {
+        "default": "absolute_change",
+        "enum": [
+          "absolute_change",
+          "relative_percent_change"
+        ],
+        "title": "Transformation",
+        "type": "string"
+      },
+      "comparison_basis": {
+        "default": "point",
+        "enum": [
+          "point",
+          "year_over_year"
+        ],
+        "title": "Comparison Basis",
+        "type": "string"
+      },
+      "operator": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Operator"
+      },
+      "claimed_quantity": {
+        "anyOf": [
+          {
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Claimed Quantity"
+      },
+      "claimed_quantity_unit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Claimed Quantity Unit"
+      },
+      "unit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Unit"
+      },
+      "unresolved_fields": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Unresolved Fields",
+        "type": "array"
+      },
+      "parser_version": {
+        "title": "Parser Version",
+        "type": "string"
+      },
+      "resolved_periods": {
+        "items": {
+          "$ref": "#/$defs/ResolvedPeriod"
+        },
+        "title": "Resolved Periods",
+        "type": "array"
+      },
+      "temporal_issue": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Temporal Issue"
+      },
+      "verification_check": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/VerificationCheck"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      }
+    },
+    "required": [
+      "claim_text",
+      "parser_version"
+    ],
+    "title": "ClaimSpec",
+    "type": "object"
+  },
+  "operators_by_kind": {
+    "compare": [
+      "higher",
+      "lower",
+      "same"
+    ],
+    "cross": [
+      "higher",
+      "lower",
+      "same"
+    ],
+    "value": [
+      "about",
+      "above",
+      "below",
+      "equal"
+    ],
+    "change": [
+      "about",
+      "less",
+      "more"
+    ]
+  },
+  "reviewed_direction_words": {
+    "increased": "higher",
+    "rose": "higher",
+    "went up": "higher",
+    "higher": "higher",
+    "decreased": "lower",
+    "fell": "lower",
+    "went down": "lower",
+    "lower": "lower",
+    "was unchanged": "unchanged",
+    "stayed the same": "unchanged"
+  },
+  "interpretation_guide": {
+    "compare": "One metric, two periods. periods[0] is reference; periods[1] is target. higher/lower describes target versus reference.",
+    "cross": "Two metrics, one period. higher/lower describes left versus right.",
+    "value": "One metric, one period, one threshold or reported value.",
+    "change": "One metric, ordered baseline and target; quantity is positive magnitude, direction is +1/-1. percent differs from percentage points.",
+    "transform": "level uses published values. yoy computes a year-over-year percentage rate from monthly levels. A published rate already uses level.",
+    "magnitude": "Signed deficit views negate the published balance; magnitude is not a different series.",
+    "precision": "Report source wording as measured/about/equal/gt/lt. Code owns precision. Existing compositional plain amounts use about, except DFEDTARU value uses equal; legacy absolute change can use exact equality. Do not guess a parser route.",
+    "boundary": "Read the claim even if false, future-dated or unsupported by the execution calendar. Eligibility is a separate stage. Never silently repair or drop part of the assertion."
+  },
+  "source_lf_sha256": {
+    "packages/contracts/src/antagonist_contracts/models.py": "747d0ee50432abbb42d7c2b7335d0a343471faa364f556799d52e33be5981ffd",
+    "ml/src/antagonist_ml/inference/grounding.py": "8552e3e8f21b646f8cf24a17b26f26c7dec805517e9b87b739c7fe6c6b044db4",
+    "ml/src/antagonist_ml/inference/composition.py": "645d7d10f85d568035387a2305e5f9454d26fbc472c40504138e5f1f7c6fc453",
+    "ml/src/antagonist_ml/inference/check_periods.py": "bc7d7b1ee106d9c35cbd79e079eb06a5a1218f6ebcd17a749906725b261d4f77",
+    "ml/src/antagonist_ml/inference/time_resolution.py": "bd15901c00705450ceb4629e9680db8705c1cc492e767257f0bd1853f1ca076c",
+    "configs/metric_phrases.json": "4323f35a9d4aec65eb5ae7565182dac88bb5b3bcf1b8a577396d63c389623a71",
+    "configs/catalog.yaml": "d4e0dd6e39f4db1a1f34dbe789c8d24350e514aa18f9c2e342537632ea71dc26",
+    "configs/fred_catalog.json": "23d86dc101334e979e3aaf0e40bfa8fed038b8fba4b62946c620408b7ca82094",
+    "services/api/src/antagonist_api/verification/compositional_verifier.py": "fa72b7d54161aa37d0dd05dbc7a37c6a90baf4b820418ec90d5df048a6b08574"
+  }
+}

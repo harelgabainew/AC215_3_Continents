@@ -1,7 +1,7 @@
 # Shared contracts
 
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
-are in `src/antagonist_contracts/models.py`. The API uses v0.8.0. Frontend transport
+are in `src/antagonist_contracts/models.py` and `argument.py`. The API uses v0.9.0. Frontend transport
 types in `apps/web/api/generated/` are generated from the exported JSON schemas;
 `apps/web/api/contracts.ts` narrows those types and validates incoming fields and
 evidence references at runtime.
@@ -14,7 +14,7 @@ alternatives, periods, transformation, comparison/threshold/change, quantity,
 unit scale and direction. Legacy interpretations leave it null. All alternatives
 must agree before a factual verdict; calculations cite the entire validated
 evidence set and explain each reading. The numeric calculation result displays
-the first reading. Deploy API and frontend together; the frontend expects v0.8.0.
+the first reading. Deploy API and frontend together; the frontend expects v0.9.0.
 The deterministic `verdict` and `eligibility` remain authoritative.
 
 `SeriesCandidate.reranking` optionally records status (`applied`, `skipped`,
@@ -22,7 +22,7 @@ The deterministic `verdict` and `eligibility` remain authoritative.
 and original/returned ranks. Non-applied results preserve position and have no
 score. `SeriesCandidate.score` still contains the original retrieval distance or
 rule marker. The envelope's `model_version` identifies a reranker applied to
-the candidate list, or null; `grounding.version` identifies the parser.
+the candidate list, or null; `grounding.version` identifies the typed compiler, with separate Jev model and prompt versions.
 
 Decimal values are strings. Missing observations are null. Amount claims have
 an explicit claimed_quantity_unit.
@@ -58,5 +58,15 @@ Contract tests check schema/model agreement and all legacy fixture examples.
 The recorded real response is `docs/milestones/ms2/evidence/unrate-live.json`.
 It is test/demo evidence only, never an application fallback.
 
-Future discussion, snapshot manifest and trained-model manifest designs remain
-outside this first implementation.
+Future multi-speaker discussion and ERE artifact/report designs remain separate
+from the implemented one-person argument contract.
+
+## Argument contract 0.9.0
+
+`single_claim` now means one speaker's submission, with zero to six statements.
+`argument` preserves verbatim spans/context and asserted links; `executions` records
+every statement, including skipped/ambiguous/provider-error cases. `relationships`
+records factual gates separately from independent `claim_results`. ERE remains
+`not_assessed`. Jev grounding records model, prompt and compiler versions. Python
+and browser validators reject dangling IDs, mismatched spans and invented passing
+gates. Deploy the generated types, frontend guards and API together.

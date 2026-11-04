@@ -4,14 +4,14 @@ import logging
 from time import perf_counter
 from uuid import uuid4
 from antagonist_contracts import AnalysisResponse, GroundingInfo
-from antagonist_ml.inference.grounding import ClaimGrounder, PARSER_VERSION
+from tests.reference.grounding import ClaimGrounder, PARSER_VERSION
 from antagonist_ml.inference.time_resolution import time_context
-from ..catalog import CATALOG, POLICY
-from ..errors import DependencyUnavailable
-from ..logger import elapsed_ms, text_fields
-from ..observations import ObservationClient
-from ..retrieval import SeriesRetriever
-from ..verification.quantitative_verifier import (
+from antagonist_api.catalog import CATALOG, POLICY
+from antagonist_api.errors import DependencyUnavailable
+from antagonist_api.logger import elapsed_ms, text_fields
+from antagonist_api.observations import ObservationClient
+from .retrieval import SeriesRetriever
+from antagonist_api.verification.quantitative_verifier import (
     QuantitativeVerifier,
     abstain,
     claim_problem,

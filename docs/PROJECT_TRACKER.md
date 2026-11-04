@@ -1,5 +1,17 @@
 # The Antagonist — living project tracker
 
+The [follow-up integration review](milestones/ms3/evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
+regression/live checks and release review requested after the first integration.
+
+
+**November 4 implementation update:** Jev argument extraction, per-claim FRED
+verification, relationship factual gates and the single-person UI are implemented
+locally. The old runtime grounder is retired. See the
+[validation record](milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
+ERE, fresh independent acceptance evaluation and cloud release remain open;
+this does not mark MS3 complete or imply teammate approval.
+
+
 **Updated November 4, 2026.** This is the current execution record. The
 [MS3 plan](milestones/ms3/PLAN_ms3_v2.md) defines proposed scope and acceptance;
 [architecture](architecture/current-technical-architecture.md) describes current code.
@@ -17,13 +29,13 @@ statuses and unconfirmed reviews. It is history, not the active task board below
 | Field | Evidence-backed record |
 |---|---|
 | Repository | [harelgabainew/AC215_3_Continents](https://github.com/harelgabainew/AC215_3_Continents); local project `the-antagonist` |
-| Current phase | Documentation alignment before implementing the November 4 MS3 plan |
-| Inspected baseline | `f1ca95c980204439a7258d7d0b641edbd41e0105`; this commit published the new plan, with application code unchanged from its stated baseline |
-| Live product in code | One quantitative claim; rule/compositional grounding, exact observations, deterministic verification and evidence UI |
+| Current phase | Jev argument integration implemented and locally validated; ERE/cloud/explanation remain open |
+| Planning baseline | `c0897de` published the integration plan; subsequent implementation evidence is linked above |
+| Live product in code | One person’s argument; Jev extraction/typed grounding, independent FRED verification, evidence selection and factual gates |
 | Retrieval/model | 1,000-series metadata catalog, chunked Chroma server index and active guarded MiniLM reranking |
-| Contract | 0.8.0; [canonical contract guide](../packages/contracts/README.md) |
+| Contract | 0.9.0; [canonical contract guide](../packages/contracts/README.md) |
 | Local runtime | Chroma → one-off ingestion → RAG → API → web; component locks and container/test entrypoints exist |
-| MS3 gaps | Live extraction/argument reasoning, ERE histories/training/evaluation/serving, generated evidence explanation and cloud workflow remain planned |
+| MS3 gaps | Independent extraction acceptance, relationship assessment, ERE histories/training/evaluation/serving, generated explanation and cloud workflow |
 | Work allocation | Pam: cloud; Harel/Martin: shared remaining implementation; task leads/reviewers recorded as work begins |
 | MS3 plan audit | Finished by Harel, the sole plan audit reviewer. No Martin/Pam audit or team-discussion dependency remains; engineering reviews and decisions are separate |
 | Independent acceptance/submission | Only claims supported by specific records count. This tracker does not establish a Canvas receipt or unrecorded teammate approval |
@@ -63,7 +75,7 @@ The active MS3 decisions are:
 | Decision | Current record | Next evidence |
 |---|---|---|
 | Required product path | Harel's direction: extraction → independent subclaim checks → inference/ERE evidence → faithful explanation | Implemented contract/examples and acceptance results |
-| Extractor/provider | Jev or a suitable alternative; not selected by this tracker | Development semantic/latency evaluation |
+| Extractor/provider | Jev 1.14.0; selected refined extraction and targeted typed grounding promoted into production | Fresh independent semantic/latency acceptance |
 | ERE task/model | Bounded investigation before a family, target, horizon and cohort are selected | [Method decision record](milestones/ms3/ere-method-decision.md) |
 | Coverage | Catalog-wide eligibility workflow, separately declared validated artifacts/reports | Metadata/history/artifact coverage counts |
 | Engineering delivery | Tracked cloud training, automated workflow, model API and monitoring | Actual run IDs, artifact identities, endpoint/log access |
@@ -79,22 +91,22 @@ are distinguished from Harel's broader product choices in the
 ## 4. MS3 task board
 
 Task letters match the plan's work packages. Shared ownership is recorded below;
-individual leads/reviewers have not been invented. All implementation rows remain
-`PLANNED` until meaningful work/evidence is recorded.
+individual leads/reviewers have not been invented. Implemented slices remain
+`IN_REVIEW` until their remaining independent acceptance is recorded.
 
 | ID | Work | Owner | Dependency | Status | Evidence / next action |
 |---|---|---|---|---|---|
 | PRE-MS3-DATA-CLOUD | Publish current DVC candidates and verify independent GCS recovery | Pam, assigned by Harel Nov 4 | Local tooling, prepared versions and local recovery evidence | PLANNED | [Concrete handoff](team/PAM.md#data-versioning-handoff); cloud work explicitly deferred to Pam, no new main pointers published yet |
 | MS3-DOC | Align current guides, historical pointers and agent onboarding | Harel-directed documentation pass | Approved file-by-file review | IN_REVIEW | Nov 4: source review, 1,067 local links/anchors, protected-record hashes and documentation-only diff checks passed. This documentation review status is separate from the finished plan audit |
 | MS3-A | Scope, rules, contracts and method decisions | Harel + Martin; Pam checks cloud constraints | Current baseline and audit | PLANNED | Freeze supported shapes and research/evaluation choices |
-| MS3-B | Extraction and synthetic argument evaluation | Harel + Martin | A argument interface | PLANNED | Real extraction outputs and independently reviewed labels |
-| MS3-C | Multi-claim grounding and verification | Harel + Martin | A, B interface | PLANNED | Shared context/IDs, faithful grounding and partial failures |
+| MS3-B | Extraction and synthetic argument evaluation | Harel + Martin | A argument interface | IN_REVIEW | Jev production extraction, recorded regressions and selected live checks exist; independent labels/acceptance remain open |
+| MS3-C | Multi-claim grounding and verification | Harel + Martin | A, B interface | IN_REVIEW | Shared context/IDs, typed grounding, partial failures and live FRED calculations validated; user/independent review remains open |
 | MS3-D | Histories, eligibility, transforms and splits | Harel + Martin | A research gate | PLANNED | Versioned histories and reproducible exclusions/cutoffs |
 | MS3-E | ERE training, evaluation and artifact export | Harel + Martin | D | PLANNED | Real fit, baseline/full/reduced report and evaluated uncertainty |
 | MS3-F | Cloud workflow and model service | Pam; Harel/Martin supply model/service code | Early interface smoke; E for release | PLANNED | Tracked pipeline, staff-accessible prediction, logs and rollback |
-| MS3-G | API/link/evidence integration | Harel + Martin | C, E/F interface | PLANNED | Applicable evidence with correct direction and temporal limits |
-| MS3-H | Explanation and live argument UI | Harel + Martin | A fixtures, then C/G integration | PLANNED | Faithful generated explanation and honest result/error states |
-| MS3-I | Integrated validation and reproduction | All, by component | B–H | PLANNED | Regression checks, live request trace and second-person reproduction |
+| MS3-G | API/link/evidence integration | Harel + Martin | C, E/F interface | IN_PROGRESS | Contract0.9 and factual gates implemented; inference/ERE evidence remains unassessed |
+| MS3-H | Explanation and live argument UI | Harel + Martin | A fixtures, then C/G integration | IN_PROGRESS | Parent/subclaim UI, selected evidence and error states implemented; generated explanation remains open |
+| MS3-I | Integrated validation and reproduction | All, by component | B–H | IN_PROGRESS | Local regression/browser/live-provider checks recorded; second-person reproduction and ERE/cloud checks remain open |
 | MS3-STRETCH | Supporting/Challenging/Judge agents | Unassigned | Required delivery accepted and time available | DEFERRED | No promised implementation or vendor choice |
 
 <a id="checkpoints"></a>
@@ -141,8 +153,10 @@ local images or GCS index storage alone do not establish this cloud workflow.
 - The 30-case grounding development set and 174 team-authored golden claims are
   existing development/regression data. They are not independent MS3 argument labels
   or ERE forecasting targets.
-- New argument development/held-out cases and ERE snapshots/reports need their own
-  provenance, family/time boundaries and versions. Record them when created.
+- Argument cases and recordings are in `golden_dataset/arguments/` and
+  `tests/fixtures/jev/`, with experiment provenance. They are development/regression
+  material. Fresh independently reviewed acceptance cases and ERE snapshots/reports
+  still need separate family/time boundaries and versions.
 - The [annotation protocol](research/annotation-protocol.md) guides review; its
   existence does not establish that annotation or independent evaluation occurred.
 
@@ -181,8 +195,8 @@ audit, plan or this board.
 ## 10. Deferred and future work
 
 The [future architecture notes](architecture/README.md) retain FUT-001–FUT-008.
-Required MS3 extraction, ERE uncertainty and cloud workflow are now planned work;
-this does not make them implemented. Full debate, additional providers, OCR,
+Required argument extraction is implemented; ERE uncertainty and cloud workflow
+remain planned work. Full debate, additional providers, OCR,
 accounts/moderation, broad causal identification and automatic retraining remain
 outside the proposed minimum. Revisit scope with actual evidence and a named owner.
 

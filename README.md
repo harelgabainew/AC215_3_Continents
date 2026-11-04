@@ -1,10 +1,16 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+The [follow-up integration review](docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
+regression/live checks and release review requested after the first integration.
+
+
 The Antagonist is an AI application built for Harvard AC215 that helps users check
-quantitative economic claims against official data. A user submits a claim in
-plain language, and the system retrieves relevant economic indicators from the
-Federal Reserve Economic Data (FRED) catalog, uses a trained model to rank candidate
-series, and applies explicit rules to interpret the claim and verify its calculation.
+quantitative economic claims against official data. A user submits an argument in
+plain language, and Jev extracts its statements and asserted relationships. For each eligible
+statement the system retrieves candidate indicators from the Federal Reserve
+Economic Data (FRED) catalog, uses a trained model to rank them, asks Jev for a
+structured interpretation, and applies deterministic
+code to verify each eligible claim's calculation.
 The interface presents the verdict alongside source observations, calculations and
 provenance so users can inspect the evidence behind the result. When the wording
 or available evidence is insufficient, the system requests clarification or abstains.
@@ -24,7 +30,15 @@ or available evidence is insufficient, the system requests clarification or abst
 
 ## Current capabilities and limits
 
-The current application checks **one quantitative economic claim at a time** and
+**November 4 integration:** the Single claim flow now accepts one person's multi-claim
+argument. Claims have independent evidence and results; relationship factual gates
+remain separate. ERE is not built. Backend `JEV_API_KEY` is required alongside
+`FRED_API_KEY`; the regex grounder has been removed from runtime. See the
+[current flow](docs/architecture/argument-verification-flow.md) and
+[integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
+
+
+The current application checks **one person's argument, with up to six extracted statements**, and
 makes the evidence behind the result inspectable. Its searchable catalog contains
 **1,000 FRED series**, covering measures such as unemployment, prices, employment,
 GDP and interest rates. Exact series IDs offer broader coverage than the reviewed
@@ -40,7 +54,7 @@ plain-language names the system can interpret automatically.
 | Two economic measures | Reviewed cross-series comparisons, with compatible units or explicitly supported conversions |
 | Changes over time | Reviewed year-over-year checks and complete calendar-year means for UNRATE, PAYEMS and CPIAUCSL |
 
-These checks use explicit interpretation rules. Support for an operation does not
+Jev interpretation is followed by typed eligibility checks. Support for an operation does not
 mean every wording, measure or combination is supported. Relative dates such as
 "last month" use a reference date and time zone so the chosen periods are visible.
 
@@ -80,7 +94,7 @@ services/api/       Analysis orchestration, FRED observations and verification
 services/rag_api/   Ingestion, cleaning, chunking, Chroma client and reranking
 services/agents/    Future agent scaffolding; outside the live path
 packages/contracts/ Shared Python/JSON/TypeScript request and response definitions
-ml/                 Shared grounding rules, period resolution and model exporter
+ml/                 Jev prompts/extraction/compiler, period resolution and exporter
 configs/            Pinned metadata and reviewed interpretation settings
 golden_dataset/    Team-authored claims, regression tests and recorded live results
 tests/             Shared backend unit, contract, integration and end-to-end tests
@@ -132,14 +146,17 @@ Copy-Item .env.example .env
 ```
 
 If `.env` already exists, skip that command and edit the existing file.
-Open `.env` in VS Code and replace the empty `FRED_API_KEY` value with your key:
+Open `.env` in VS Code and fill both backend credentials. Obtain your Jev key
+from your Typesafe account at https://console.typesafe.ai, then set:
 
 ```dotenv
-FRED_API_KEY=paste_your_key_here
+FRED_API_KEY=paste_your_fred_key_here
+JEV_API_KEY=paste_your_jev_key_here
 ```
 
 Save the file. Keep your key private and do not commit `.env` to GitHub.
-No other API key is needed to run the application.
+Both keys stay server-side. Jev is required for extraction; disabling it does
+not restore the retired regex grounder.
 
 ### 3. Download the model
 
@@ -234,7 +251,8 @@ With the application running and `uv` installed:
 uv run --project services/api --locked python scripts/smoke_test.py
 ```
 
-A successful run reports **13 comparisons, six amount claims and three abstentions**.
+A successful run verifies one-, two- and three-statement submissions through
+the live proxy/API, Jev, RAG and FRED.
 See the [test guide](tests/README.md) for the full testing instructions.
 
 </details>
@@ -261,7 +279,7 @@ docker compose build web
 | API | Claim interpretation, dates and units, FRED response handling, calculations, evidence guards, contracts, golden regressions and structured request logging |
 | RAG | Cleaning, chunking, embedded/HTTP client selection, index reuse/resume, search responses, candidate ordering, fallback and structured logs |
 | Model export | Packaging complete model files, validating hashes and refusing incomplete or conflicting exports |
-| Frontend build | Shared-contract consistency, formatting, lint, TypeScript, 68 Node unit/render checks and production compilation |
+| Frontend build | Shared-contract consistency, formatting, lint, TypeScript, Node unit/render checks and production compilation |
 
 These backend checks use controlled external responses. Chroma storage tests use
 a real temporary database with a fake encoder; they do not download the production
@@ -283,9 +301,9 @@ uv run --project services/api --locked python scripts/smoke_test.py
 
 This checks the actual frontend proxy, API, metadata retrieval, reranker-enabled
 service and FRED observation path. It checks that returned observations agree
-with the calculations and verdicts, plus expected abstentions. Success reports
-**13 comparisons, six amount claims and three abstentions**. This requires the
-running stack, internet access and your server-side FRED key.
+with the calculations and verdicts for one-, two- and three-statement arguments.
+It checks statement ownership and keeps relationship assessments unassessed.
+This requires the running stack, internet access and server-side Jev/FRED keys.
 
 ### 3. Evaluate the golden claims
 
@@ -296,8 +314,9 @@ regression tests, using recorded real observations instead of live FRED requests
 uv run --project services/api --locked python -m pytest golden_dataset/test_application.py -q
 ```
 
-This command runs 182 tests, including the 174 claims and additional regression
-checks. The API test suite above already includes these tests. The unresolved
+This command runs historical MS2 regressions against `tests/reference/`,
+including the 174 claims and additional regression checks. It does not measure
+the new Jev extractor. The API test suite above already includes these tests. The unresolved
 outside-catalog cases deliberately assert the current abstention behavior;
 passing those assertions does not count them as correct golden-label predictions.
 
@@ -326,7 +345,7 @@ benchmark of arbitrary user claims.
 The [coverage review](docs/engineering/test-coverage-review-2026-11-04.md) records
 the current test runs, fixed quantitative-parsing and same-vintage FRED retry bugs,
 frontend dependency/image repairs, and remaining live/model/coverage limits.
-The new CI data-integrity job checks 80 versioned data/evidence/pointer files;
+The CI data-integrity job checks the reviewed `data/manifest.json` inventory;
 it does not download private data or rewrite labels. No new full live golden score
 is claimed by these fixes.
 
@@ -371,8 +390,9 @@ separately recorded S&P/Dow realtime-date limitation above.
 
 - **Browser workflows and visuals:** 16 desktop/mobile Chromium checks cover input,
   review, evidence map, editing, cancellation and demo behavior with controlled API
-  responses. A separate check exercises the real browser, Nginx and analysis API
-  together with synthetic external sources.
+  responses. Separate checks exercise the real browser, Nginx and analysis API
+  with recorded Jev/FRED responses and controlled retrieval. Actual provider
+  checks are recorded separately in the [integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
 - **Training environment:** seven offline tests check frozen-data boundaries and
   safe output handling. These do not retrain the production model or measure its quality.
 - **Real model parity:** an opt-in CPU test loads the selected weights and checks
@@ -400,7 +420,7 @@ Open **http://127.0.0.1:5175**, choose **Single claim**, and wait for
 The U.S. unemployment rate increased from May 2024 to June 2024.
 ```
 
-Use one claim with a clear measure and dates. You can leave the optional question
+Start with one claim with a clear measure and dates; one person's linked argument is also supported. You can leave the optional question
 and source fields empty for this example.
 
 ### 2. Analyze it
@@ -428,7 +448,7 @@ receive an abstention when the interpretation or evidence is insufficient.
 
 ### 4. Inspect the evidence
 
-Click the **Unemployment Rate** source row to open its details. Review the exact
+Click **View evidence** on the subclaim to open its details. Review the exact
 observation dates, values, units, calculation and source provenance. Expand
 **How the claim was interpreted** to check the selected measure, comparison,
 reference date and time zone.
@@ -441,7 +461,7 @@ and calculation. The map visualizes the same analysis; it does not run another c
 Click **Edit**, change **increased** to **decreased**, and click **Save claim**.
 The application submits the revised wording for a new analysis. With the recorded
 values above, the revised claim is **Refuted**. The previous result is replaced
-only after the new request succeeds.
+by a fresh analysis; editing hides stale results until it succeeds or the edit is canceled.
 
 If the system asks for clarification, make the measure, dates or comparison more
 specific and try again. Missing observations are not replaced by nearby dates.
@@ -449,16 +469,19 @@ For wording such as "last month," use **Reference date for a historical claim**
 on the input screen when checking a claim made on an earlier date; otherwise,
 relative periods use the submission date and browser time zone.
 
-**Current workflow boundary:** single-claim checking and evidence inspection are
-live. **Compare the cases** opens a perspectives view whose synthesis is not yet
+**Current workflow boundary:** one person’s argument, individual factual checks
+and evidence inspection are live. Relationship gates report prerequisite facts;
+ERE relationship assessment remains unavailable. **Compare the cases** opens a perspectives view whose synthesis is not yet
 connected. Discussion and screenshot inputs remain demos.
 
 ## Architecture
 
-The frontend sends a claim to the analysis API. The API uses the RAG service to
-find relevant FRED series, interprets the claim with explicit rules, and retrieves
-the required official observations. It validates the evidence and calculates the
-result before returning a verdict, explanation and supporting evidence to the user.
+The frontend sends one person’s argument to the analysis API. Jev extracts
+statements and asserted links, then RAG/reranking supplies candidates for each
+statement. Jev selections pass through a typed compiler before the API fetches
+exact FRED observations and verifies each eligible claim independently. The
+response separates those results from factual relationship gates and unavailable
+ERE assessments.
 
 ### Preparing the search index
 
@@ -484,11 +507,12 @@ to it over HTTP, and RAG starts after ingestion finishes successfully.
 
 ```mermaid
 flowchart TD
-    User["User enters one claim"] --> Frontend["Frontend sends request"]
+    User["User enters one person's argument"] --> Frontend["Frontend sends request"]
     Frontend --> API["Analysis API captures reference date and time zone"]
-    API --> RAG["RAG: metadata search and MiniLM candidate reranking"]
+    API --> Extract["Jev extracts statements, context and asserted links"]
+    Extract --> RAG["Per statement: metadata search and MiniLM reranking"]
     Chroma[("Chroma database service")] -->|Candidate metadata| RAG
-    RAG --> Interpret["Rules resolve series, dates, operation and units"]
+    RAG --> Interpret["Jev source/calculation selections; typed compiler validation"]
     Interpret --> Check{"Can the claim be checked?"}
     Check -->|No| Clarify["Abstain and explain what needs clarification"]
     Check -->|Yes| FRED["Fetch required observations from FRED"]
@@ -496,6 +520,8 @@ flowchart TD
     Verify --> Result["Supported, refuted or evidence-based abstention"]
     Clarify --> Display["Frontend displays the result and available evidence"]
     Result --> Display
+    Result --> Gate["Separate relationship factual gates; ERE not implemented"]
+    Gate --> Display
 ```
 
 Reviewed metric recognition can also request exact-ID records from the index
@@ -520,7 +546,8 @@ services. Normal analysis logs use claim/query hashes rather than raw text, and
 HTTP client URL logging is suppressed to protect the FRED key.
 
 MiniLM ranks candidate series; it does not decide whether a claim is true.
-Deterministic interpretation and verification rules govern the numerical verdict.
+Jev supplies the interpretation; typed validation and deterministic calculations
+govern the numerical verdict.
 Model training runs separately from the application, and normal startup loads
 existing weights without retraining.
 
@@ -528,7 +555,7 @@ See the [technical architecture](docs/architecture/current-technical-architectur
 for current service boundaries and the [verification flow](docs/architecture/claim-verification-flow.md)
 for interpretation and evidence handling. The [documentation index](docs/README.md)
 separates maintained guides from dated release evidence and proposed work.
-Future agent workflows are outside the current single-claim path.
+Future debate-agent workflows remain outside the current argument path.
 
 ## Models and machine learning
 
@@ -539,7 +566,8 @@ The current system combines pretrained and fine-tuned neural models with a
 |---|---|---|
 | EmbeddingGemma | Converts claims and series descriptions into embeddings so Chroma can retrieve relevant metadata | Pretrained and frozen; not trained by this project |
 | MiniLM cross-encoder | Reads a claim together with each candidate description and scores their relevance to improve ordering | Pretrained model fine-tuned by us on economic-series matching pairs |
-| Deterministic interpretation and verification engine | Resolves the measure, dates, operation and units; validates FRED observations and calculates the verdict | Explicit rules and arithmetic; no learned weights |
+| Jev 1.14.0 | Extracts statements, context, asserted links and structured per-claim selections | Hosted pretrained model; not trained by this project |
+| Typed compiler and deterministic verifier | Validate selected meanings, dates, units and FRED observations, then calculate factual results | Reviewed constraints and exact arithmetic; no learned truth predictor |
 
 ### Our trained model: MiniLM
 
@@ -556,14 +584,14 @@ from whole-application verdict accuracy. See the
 
 ### Our deterministic model and its MS3 development
 
-Today, explicit interpretation rules and numerical checks handle comparisons,
+Today, Jev interpretation and deterministic numerical checks handle comparisons,
 thresholds and supported changes using exact FRED observations. For example,
 the engine can compare two unemployment rates and calculate their difference in
 percentage points. It abstains when the interpretation or evidence is insufficient.
-This is a rule-based model, not a trained time-series predictor.
+The numerical verifier is deterministic; it is not a trained time-series predictor.
 
 The [MS3 plan](docs/milestones/ms3/PLAN_ms3_v2.md) extends this foundation with
-argument extraction and an **Economic Relationship Engine (ERE)** workflow.
+the now-implemented argument extraction and a future **Economic Relationship Engine (ERE)** workflow.
 Historical subclaims retain deterministic checks; a selected statistical model
 will add forecasts with evaluated uncertainty and a held-out comparison of
 incremental predictive information. A separate generated explanation will preserve
@@ -582,7 +610,7 @@ predictive usefulness will not be presented as causal proof.
 | Embedding model | Frozen EmbeddingGemma encoder with a pinned revision; not trained by this project |
 | Trained reranker | `cross-encoder-16cd8f0835fdc919`; files validated against a hash manifest |
 | Ranking policy | `preserve-rules-dollar-basis-v2`; exact IDs and reviewed rule matches retain priority |
-| Analysis contract | `0.8.0`; extended interpretations disclosed in `verification_check` |
+| Analysis contract | `0.9.0`; graph-linked statement executions/results and factual gates; `verification_check` retains typed calculations |
 | Live observations | Required FRED points with acquisition and realtime provenance, not a frozen truth dataset |
 
 Default Compose volumes are `the-antagonist_chroma`, mounted only by the Chroma
@@ -654,8 +682,9 @@ serverless inference and monitoring. It defines catalog-wide eligibility with
 explicit validated model coverage, concrete files/interfaces, evaluation gates,
 owners and a November 4–12 schedule. Debate agents remain optional.
 
-These are proposed capabilities, not implemented results. The plan remains a
-draft with explicit decision gates for the extraction provider and ERE methods.
+Argument extraction, per-claim verification and factual-gate UI are now implemented
+with Jev 1.14.0. ERE methods, training/cloud deployment and generated explanation
+remain proposed work; the integration does not complete MS3.
 Harel's audit is finished; further planning does not wait for additional audits.
 The [milestone index](docs/milestones/ms3/README.md) preserves the earlier plans
 and the unchanged version reviewed by Harel. A discussion record is optional.

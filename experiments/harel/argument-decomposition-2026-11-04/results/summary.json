@@ -1,0 +1,1471 @@
+{
+  "golden_sha256": "83ec381882fff5974a0777ced5259111d24e28e9ef3a0df3d0d2199e2cbfe757",
+  "model": "jev-1.14.0",
+  "dataset_status": "not independently reviewed",
+  "modes": {
+    "raw": {
+      "score": {
+        "cases": 50,
+        "within_limit_cases": 49,
+        "schema_valid": 50,
+        "errors": 0,
+        "full_graph_exact": 33,
+        "spans_and_links_exact": 36,
+        "claim_spans_exact_cases": 39,
+        "link_exact_cases": 43,
+        "limit_correct": 50,
+        "expected_overflow_cases": 1,
+        "overflow_handled": 1,
+        "statement_precision": 0.8389830508474576,
+        "statement_recall": 0.8389830508474576,
+        "link_precision": 0.875,
+        "link_recall": 0.8536585365853658,
+        "attributes": {
+          "assertion_mode": {
+            "correct": 99,
+            "reference_denominator": 118,
+            "matched_span_denominator": 99
+          },
+          "statement_type": {
+            "correct": 99,
+            "reference_denominator": 118,
+            "matched_span_denominator": 99
+          },
+          "negated": {
+            "correct": 95,
+            "reference_denominator": 118,
+            "matched_span_denominator": 99
+          },
+          "date_context": {
+            "correct": 99,
+            "reference_denominator": 118,
+            "matched_span_denominator": 99
+          },
+          "subject_context": {
+            "correct": 99,
+            "reference_denominator": 118,
+            "matched_span_denominator": 99
+          }
+        },
+        "expected_claims": 118,
+        "predicted_claims": 118,
+        "matched_claims": 99,
+        "expected_links": 41,
+        "predicted_links": 40,
+        "matched_links": 35
+      },
+      "families": {
+        "causal": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 5
+        },
+        "chains": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 4,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 0.9090909090909091,
+          "link_recall": 0.9090909090909091,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "statement_type": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "negated": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "date_context": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "subject_context": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            }
+          },
+          "expected_claims": 17,
+          "predicted_claims": 17,
+          "matched_claims": 17,
+          "expected_links": 11,
+          "predicted_links": 11,
+          "matched_links": 10
+        },
+        "conditional": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 4,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 4,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 0.9230769230769231,
+          "statement_recall": 0.9230769230769231,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 12,
+              "reference_denominator": 13,
+              "matched_span_denominator": 12
+            },
+            "statement_type": {
+              "correct": 12,
+              "reference_denominator": 13,
+              "matched_span_denominator": 12
+            },
+            "negated": {
+              "correct": 12,
+              "reference_denominator": 13,
+              "matched_span_denominator": 12
+            },
+            "date_context": {
+              "correct": 12,
+              "reference_denominator": 13,
+              "matched_span_denominator": 12
+            },
+            "subject_context": {
+              "correct": 12,
+              "reference_denominator": 13,
+              "matched_span_denominator": 12
+            }
+          },
+          "expected_claims": 13,
+          "predicted_claims": 13,
+          "matched_claims": 12,
+          "expected_links": 6,
+          "predicted_links": 6,
+          "matched_links": 6
+        },
+        "context": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 2,
+          "predicted_links": 2,
+          "matched_links": 2
+        },
+        "disjunction": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 2,
+          "spans_and_links_exact": 3,
+          "claim_spans_exact_cases": 4,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 0.9166666666666666,
+          "statement_recall": 0.9166666666666666,
+          "link_precision": null,
+          "link_recall": 0.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 11,
+              "reference_denominator": 12,
+              "matched_span_denominator": 11
+            },
+            "statement_type": {
+              "correct": 11,
+              "reference_denominator": 12,
+              "matched_span_denominator": 11
+            },
+            "negated": {
+              "correct": 9,
+              "reference_denominator": 12,
+              "matched_span_denominator": 11
+            },
+            "date_context": {
+              "correct": 11,
+              "reference_denominator": 12,
+              "matched_span_denominator": 11
+            },
+            "subject_context": {
+              "correct": 11,
+              "reference_denominator": 12,
+              "matched_span_denominator": 11
+            }
+          },
+          "expected_claims": 12,
+          "predicted_claims": 12,
+          "matched_claims": 11,
+          "expected_links": 1,
+          "predicted_links": 0,
+          "matched_links": 0
+        },
+        "independent": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 2,
+          "spans_and_links_exact": 2,
+          "claim_spans_exact_cases": 2,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 0.5,
+          "statement_recall": 0.5,
+          "link_precision": null,
+          "link_recall": null,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 5,
+              "reference_denominator": 10,
+              "matched_span_denominator": 5
+            },
+            "statement_type": {
+              "correct": 5,
+              "reference_denominator": 10,
+              "matched_span_denominator": 5
+            },
+            "negated": {
+              "correct": 5,
+              "reference_denominator": 10,
+              "matched_span_denominator": 5
+            },
+            "date_context": {
+              "correct": 5,
+              "reference_denominator": 10,
+              "matched_span_denominator": 5
+            },
+            "subject_context": {
+              "correct": 5,
+              "reference_denominator": 10,
+              "matched_span_denominator": 5
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 5,
+          "expected_links": 0,
+          "predicted_links": 0,
+          "matched_links": 0
+        },
+        "inference": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 3,
+          "spans_and_links_exact": 3,
+          "claim_spans_exact_cases": 4,
+          "link_exact_cases": 3,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 0.9,
+          "statement_recall": 0.9,
+          "link_precision": 0.6,
+          "link_recall": 0.6,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 9,
+              "reference_denominator": 10,
+              "matched_span_denominator": 9
+            },
+            "statement_type": {
+              "correct": 9,
+              "reference_denominator": 10,
+              "matched_span_denominator": 9
+            },
+            "negated": {
+              "correct": 9,
+              "reference_denominator": 10,
+              "matched_span_denominator": 9
+            },
+            "date_context": {
+              "correct": 9,
+              "reference_denominator": 10,
+              "matched_span_denominator": 9
+            },
+            "subject_context": {
+              "correct": 9,
+              "reference_denominator": 10,
+              "matched_span_denominator": 9
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 9,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 3
+        },
+        "joint": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 4,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 4,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 0.8,
+          "statement_recall": 0.8,
+          "link_precision": 0.8,
+          "link_recall": 0.8,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 12,
+              "reference_denominator": 15,
+              "matched_span_denominator": 12
+            },
+            "statement_type": {
+              "correct": 12,
+              "reference_denominator": 15,
+              "matched_span_denominator": 12
+            },
+            "negated": {
+              "correct": 12,
+              "reference_denominator": 15,
+              "matched_span_denominator": 12
+            },
+            "date_context": {
+              "correct": 12,
+              "reference_denominator": 15,
+              "matched_span_denominator": 12
+            },
+            "subject_context": {
+              "correct": 12,
+              "reference_denominator": 15,
+              "matched_span_denominator": 12
+            }
+          },
+          "expected_claims": 15,
+          "predicted_claims": 15,
+          "matched_claims": 12,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 4
+        },
+        "limits_unicode": {
+          "cases": 5,
+          "within_limit_cases": 4,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 1,
+          "spans_and_links_exact": 1,
+          "claim_spans_exact_cases": 1,
+          "link_exact_cases": 3,
+          "limit_correct": 5,
+          "expected_overflow_cases": 1,
+          "overflow_handled": 1,
+          "statement_precision": 0.2727272727272727,
+          "statement_recall": 0.2727272727272727,
+          "link_precision": 0.0,
+          "link_recall": 0.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 3,
+              "reference_denominator": 11,
+              "matched_span_denominator": 3
+            },
+            "statement_type": {
+              "correct": 3,
+              "reference_denominator": 11,
+              "matched_span_denominator": 3
+            },
+            "negated": {
+              "correct": 3,
+              "reference_denominator": 11,
+              "matched_span_denominator": 3
+            },
+            "date_context": {
+              "correct": 3,
+              "reference_denominator": 11,
+              "matched_span_denominator": 3
+            },
+            "subject_context": {
+              "correct": 3,
+              "reference_denominator": 11,
+              "matched_span_denominator": 3
+            }
+          },
+          "expected_claims": 11,
+          "predicted_claims": 11,
+          "matched_claims": 3,
+          "expected_links": 1,
+          "predicted_links": 1,
+          "matched_links": 0
+        },
+        "negation_contrast": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 3,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 8,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 5
+        }
+      },
+      "usage": {
+        "calls": 266,
+        "input_tokens": 796360,
+        "output_tokens": 143828,
+        "estimated_cost_usd": 0.033447120000000004
+      },
+      "latency_ms": {
+        "median": 1317.9814999966766,
+        "p95_nearest_rank": 1876.0608000011416
+      },
+      "handoff": {
+        "abstained": 55,
+        "grounded": 34,
+        "needs_context_resolution": 6,
+        "skipped_type": 1,
+        "skipped_scope": 22
+      },
+      "nonexact_within_limit_cases": [
+        "ARG-001",
+        "ARG-003",
+        "ARG-005",
+        "ARG-007",
+        "ARG-010",
+        "ARG-019",
+        "ARG-023",
+        "ARG-029",
+        "ARG-031",
+        "ARG-034",
+        "ARG-042",
+        "ARG-043",
+        "ARG-045",
+        "ARG-047",
+        "ARG-048",
+        "ARG-049"
+      ]
+    },
+    "oracle": {
+      "score": {
+        "cases": 50,
+        "within_limit_cases": 49,
+        "schema_valid": 50,
+        "errors": 0,
+        "full_graph_exact": 43,
+        "spans_and_links_exact": 46,
+        "claim_spans_exact_cases": 49,
+        "link_exact_cases": 46,
+        "limit_correct": 50,
+        "expected_overflow_cases": 1,
+        "overflow_handled": 1,
+        "statement_precision": 1.0,
+        "statement_recall": 1.0,
+        "link_precision": 0.95,
+        "link_recall": 0.926829268292683,
+        "attributes": {
+          "assertion_mode": {
+            "correct": 118,
+            "reference_denominator": 118,
+            "matched_span_denominator": 118
+          },
+          "statement_type": {
+            "correct": 118,
+            "reference_denominator": 118,
+            "matched_span_denominator": 118
+          },
+          "negated": {
+            "correct": 114,
+            "reference_denominator": 118,
+            "matched_span_denominator": 118
+          },
+          "date_context": {
+            "correct": 118,
+            "reference_denominator": 118,
+            "matched_span_denominator": 118
+          },
+          "subject_context": {
+            "correct": 118,
+            "reference_denominator": 118,
+            "matched_span_denominator": 118
+          }
+        },
+        "expected_claims": 118,
+        "predicted_claims": 118,
+        "matched_claims": 118,
+        "expected_links": 41,
+        "predicted_links": 40,
+        "matched_links": 38
+      },
+      "families": {
+        "causal": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 5
+        },
+        "chains": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 4,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 0.9090909090909091,
+          "link_recall": 0.9090909090909091,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "statement_type": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "negated": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "date_context": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            },
+            "subject_context": {
+              "correct": 17,
+              "reference_denominator": 17,
+              "matched_span_denominator": 17
+            }
+          },
+          "expected_claims": 17,
+          "predicted_claims": 17,
+          "matched_claims": 17,
+          "expected_links": 11,
+          "predicted_links": 11,
+          "matched_links": 10
+        },
+        "conditional": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 13,
+              "reference_denominator": 13,
+              "matched_span_denominator": 13
+            },
+            "statement_type": {
+              "correct": 13,
+              "reference_denominator": 13,
+              "matched_span_denominator": 13
+            },
+            "negated": {
+              "correct": 13,
+              "reference_denominator": 13,
+              "matched_span_denominator": 13
+            },
+            "date_context": {
+              "correct": 13,
+              "reference_denominator": 13,
+              "matched_span_denominator": 13
+            },
+            "subject_context": {
+              "correct": 13,
+              "reference_denominator": 13,
+              "matched_span_denominator": 13
+            }
+          },
+          "expected_claims": 13,
+          "predicted_claims": 13,
+          "matched_claims": 13,
+          "expected_links": 6,
+          "predicted_links": 6,
+          "matched_links": 6
+        },
+        "context": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 2,
+          "predicted_links": 2,
+          "matched_links": 2
+        },
+        "disjunction": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 3,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": null,
+          "link_recall": 0.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 12,
+              "reference_denominator": 12,
+              "matched_span_denominator": 12
+            },
+            "statement_type": {
+              "correct": 12,
+              "reference_denominator": 12,
+              "matched_span_denominator": 12
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 12,
+              "matched_span_denominator": 12
+            },
+            "date_context": {
+              "correct": 12,
+              "reference_denominator": 12,
+              "matched_span_denominator": 12
+            },
+            "subject_context": {
+              "correct": 12,
+              "reference_denominator": 12,
+              "matched_span_denominator": 12
+            }
+          },
+          "expected_claims": 12,
+          "predicted_claims": 12,
+          "matched_claims": 12,
+          "expected_links": 1,
+          "predicted_links": 0,
+          "matched_links": 0
+        },
+        "independent": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": null,
+          "link_recall": null,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 0,
+          "predicted_links": 0,
+          "matched_links": 0
+        },
+        "inference": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 4,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 0.8,
+          "link_recall": 0.8,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 4
+        },
+        "joint": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 5,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 15,
+              "reference_denominator": 15,
+              "matched_span_denominator": 15
+            },
+            "statement_type": {
+              "correct": 15,
+              "reference_denominator": 15,
+              "matched_span_denominator": 15
+            },
+            "negated": {
+              "correct": 15,
+              "reference_denominator": 15,
+              "matched_span_denominator": 15
+            },
+            "date_context": {
+              "correct": 15,
+              "reference_denominator": 15,
+              "matched_span_denominator": 15
+            },
+            "subject_context": {
+              "correct": 15,
+              "reference_denominator": 15,
+              "matched_span_denominator": 15
+            }
+          },
+          "expected_claims": 15,
+          "predicted_claims": 15,
+          "matched_claims": 15,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 5
+        },
+        "limits_unicode": {
+          "cases": 5,
+          "within_limit_cases": 4,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 4,
+          "spans_and_links_exact": 4,
+          "claim_spans_exact_cases": 4,
+          "link_exact_cases": 4,
+          "limit_correct": 5,
+          "expected_overflow_cases": 1,
+          "overflow_handled": 1,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 11,
+              "reference_denominator": 11,
+              "matched_span_denominator": 11
+            },
+            "statement_type": {
+              "correct": 11,
+              "reference_denominator": 11,
+              "matched_span_denominator": 11
+            },
+            "negated": {
+              "correct": 11,
+              "reference_denominator": 11,
+              "matched_span_denominator": 11
+            },
+            "date_context": {
+              "correct": 11,
+              "reference_denominator": 11,
+              "matched_span_denominator": 11
+            },
+            "subject_context": {
+              "correct": 11,
+              "reference_denominator": 11,
+              "matched_span_denominator": 11
+            }
+          },
+          "expected_claims": 11,
+          "predicted_claims": 11,
+          "matched_claims": 11,
+          "expected_links": 1,
+          "predicted_links": 1,
+          "matched_links": 1
+        },
+        "negation_contrast": {
+          "cases": 5,
+          "within_limit_cases": 5,
+          "schema_valid": 5,
+          "errors": 0,
+          "full_graph_exact": 3,
+          "spans_and_links_exact": 5,
+          "claim_spans_exact_cases": 5,
+          "link_exact_cases": 5,
+          "limit_correct": 5,
+          "expected_overflow_cases": 0,
+          "overflow_handled": 0,
+          "statement_precision": 1.0,
+          "statement_recall": 1.0,
+          "link_precision": 1.0,
+          "link_recall": 1.0,
+          "attributes": {
+            "assertion_mode": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "statement_type": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "negated": {
+              "correct": 8,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "date_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            },
+            "subject_context": {
+              "correct": 10,
+              "reference_denominator": 10,
+              "matched_span_denominator": 10
+            }
+          },
+          "expected_claims": 10,
+          "predicted_claims": 10,
+          "matched_claims": 10,
+          "expected_links": 5,
+          "predicted_links": 5,
+          "matched_links": 5
+        }
+      },
+      "usage": {
+        "calls": 167,
+        "input_tokens": 428882,
+        "output_tokens": 76348,
+        "estimated_cost_usd": 0.018013044000000002
+      },
+      "latency_ms": {
+        "median": 768.5898499985342,
+        "p95_nearest_rank": 1247.0316999970237
+      },
+      "handoff": {
+        "abstained": 55,
+        "grounded": 35,
+        "skipped_type": 1,
+        "skipped_scope": 22,
+        "needs_context_resolution": 5
+      },
+      "nonexact_within_limit_cases": [
+        "ARG-010",
+        "ARG-023",
+        "ARG-031",
+        "ARG-034",
+        "ARG-042",
+        "ARG-045"
+      ]
+    }
+  },
+  "price_assumption_usd_per_million_input_tokens": 0.042,
+  "price_assumption_output_tokens_free": true,
+  "total_usage": {
+    "calls": 433,
+    "input_tokens": 1225242,
+    "output_tokens": 220176,
+    "estimated_cost_usd": 0.051460164
+  },
+  "post_hoc_boundary_diagnostic": {
+    "status": "Post-hoc diagnostic, not the frozen primary score or a shipped fix",
+    "trim_characters": " \t\r\n.,;:\"“”‘’",
+    "summary": {
+      "cases": 50,
+      "within_limit_cases": 49,
+      "schema_valid": 50,
+      "errors": 0,
+      "full_graph_exact": 42,
+      "spans_and_links_exact": 45,
+      "claim_spans_exact_cases": 48,
+      "link_exact_cases": 46,
+      "limit_correct": 50,
+      "expected_overflow_cases": 1,
+      "overflow_handled": 1,
+      "statement_precision": 0.9915254237288136,
+      "statement_recall": 0.9915254237288136,
+      "link_precision": 0.95,
+      "link_recall": 0.926829268292683,
+      "attributes": {
+        "assertion_mode": {
+          "correct": 117,
+          "reference_denominator": 118,
+          "matched_span_denominator": 117
+        },
+        "statement_type": {
+          "correct": 117,
+          "reference_denominator": 118,
+          "matched_span_denominator": 117
+        },
+        "negated": {
+          "correct": 113,
+          "reference_denominator": 118,
+          "matched_span_denominator": 117
+        },
+        "date_context": {
+          "correct": 117,
+          "reference_denominator": 118,
+          "matched_span_denominator": 117
+        },
+        "subject_context": {
+          "correct": 117,
+          "reference_denominator": 118,
+          "matched_span_denominator": 117
+        }
+      },
+      "expected_claims": 118,
+      "predicted_claims": 118,
+      "matched_claims": 117,
+      "expected_links": 41,
+      "predicted_links": 40,
+      "matched_links": 38
+    },
+    "changes": [
+      {
+        "case": "ARG-001",
+        "statement": "C2",
+        "old_span": [
+          50,
+          98
+        ],
+        "new_span": [
+          50,
+          97
+        ]
+      },
+      {
+        "case": "ARG-003",
+        "statement": "C2",
+        "old_span": [
+          37,
+          77
+        ],
+        "new_span": [
+          37,
+          76
+        ]
+      },
+      {
+        "case": "ARG-005",
+        "statement": "C1",
+        "old_span": [
+          0,
+          54
+        ],
+        "new_span": [
+          0,
+          53
+        ]
+      },
+      {
+        "case": "ARG-005",
+        "statement": "C2",
+        "old_span": [
+          55,
+          111
+        ],
+        "new_span": [
+          55,
+          110
+        ]
+      },
+      {
+        "case": "ARG-007",
+        "statement": "C2",
+        "old_span": [
+          46,
+          97
+        ],
+        "new_span": [
+          46,
+          96
+        ]
+      },
+      {
+        "case": "ARG-019",
+        "statement": "C1",
+        "old_span": [
+          0,
+          35
+        ],
+        "new_span": [
+          0,
+          34
+        ]
+      },
+      {
+        "case": "ARG-019",
+        "statement": "C2",
+        "old_span": [
+          36,
+          73
+        ],
+        "new_span": [
+          36,
+          72
+        ]
+      },
+      {
+        "case": "ARG-019",
+        "statement": "C3",
+        "old_span": [
+          104,
+          146
+        ],
+        "new_span": [
+          104,
+          145
+        ]
+      },
+      {
+        "case": "ARG-029",
+        "statement": "C3",
+        "old_span": [
+          88,
+          129
+        ],
+        "new_span": [
+          88,
+          128
+        ]
+      },
+      {
+        "case": "ARG-043",
+        "statement": "C3",
+        "old_span": [
+          67,
+          108
+        ],
+        "new_span": [
+          67,
+          107
+        ]
+      },
+      {
+        "case": "ARG-047",
+        "statement": "C2",
+        "old_span": [
+          56,
+          102
+        ],
+        "new_span": [
+          57,
+          102
+        ]
+      },
+      {
+        "case": "ARG-048",
+        "statement": "C1",
+        "old_span": [
+          0,
+          46
+        ],
+        "new_span": [
+          0,
+          45
+        ]
+      },
+      {
+        "case": "ARG-048",
+        "statement": "C2",
+        "old_span": [
+          47,
+          86
+        ],
+        "new_span": [
+          47,
+          85
+        ]
+      },
+      {
+        "case": "ARG-049",
+        "statement": "C2",
+        "old_span": [
+          43,
+          88
+        ],
+        "new_span": [
+          43,
+          87
+        ]
+      },
+      {
+        "case": "ARG-049",
+        "statement": "C3",
+        "old_span": [
+          89,
+          140
+        ],
+        "new_span": [
+          89,
+          139
+        ]
+      },
+      {
+        "case": "ARG-049",
+        "statement": "C4",
+        "old_span": [
+          141,
+          186
+        ],
+        "new_span": [
+          141,
+          185
+        ]
+      },
+      {
+        "case": "ARG-049",
+        "statement": "C5",
+        "old_span": [
+          187,
+          233
+        ],
+        "new_span": [
+          187,
+          232
+        ]
+      },
+      {
+        "case": "ARG-049",
+        "statement": "C6",
+        "old_span": [
+          234,
+          277
+        ],
+        "new_span": [
+          234,
+          276
+        ]
+      }
+    ],
+    "remaining_nonexact_cases": [
+      "ARG-003",
+      "ARG-010",
+      "ARG-023",
+      "ARG-031",
+      "ARG-034",
+      "ARG-042",
+      "ARG-045"
+    ]
+  },
+  "reference_handoff": {
+    "abstained": 55,
+    "grounded": 35,
+    "skipped_type": 1,
+    "skipped_scope": 22,
+    "needs_context_resolution": 5
+  }
+}

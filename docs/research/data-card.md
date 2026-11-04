@@ -51,9 +51,10 @@ server-mode restore performed during this documentation update.
 The [MS3 data plan](../milestones/ms3/PLAN_ms3_v2.md#8-ere-data-experiments-and-artifacts)
 proposes frozen numerical histories, feature/split manifests and ERE artifacts.
 The [argument-data plan](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-data-and-extraction-evaluation)
-proposes source-span/link labels and independent review. Neither dataset or
-training pipeline is claimed implemented; normal claim requests still do not
-persist a numerical history.
+now has development source-span/link cases in `golden_dataset/arguments/` and
+recordings in `tests/fixtures/jev/`; fresh independent review remains open. ERE
+training histories/pipelines remain unimplemented. Normal argument requests still
+do not persist a numerical history.
 
 ## Training and evaluation data
 

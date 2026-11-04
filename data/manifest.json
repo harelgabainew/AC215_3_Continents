@@ -281,6 +281,378 @@
       "bytes": 21131
     },
     {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/amount.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "e1b31338c41124f99655b2c284475e4ed1423c464052a962382c9e9534978dca",
+      "bytes": 7049
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/annual.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4c620ac25bd112de1020846676e4c5e0a7a0f08a3e659d34776d6b70981ac99f",
+      "bytes": 22958
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/browser-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "44989a55c26902944d42f29d5aad0f61d4f982410af890173e14de258bcb84e8",
+      "bytes": 16895
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/cross.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "84411eed25c673989518b209653cc1ec0858864e096033b966968aa505b74c86",
+      "bytes": 6813
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/linked.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ada8cc991ef71fda0e77a96fb434af994c07d4d6d8c8185ad44cd9dd85a6b7a4",
+      "bytes": 16311
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/protocol.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8cd8daf3ad6eeb200ee91b013c0068f08057dc4175c782840ffcb40552c7ef76",
+      "bytes": 20190
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/single.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "104328fd894e5ec186d0a7fc97c199ea330d326022ed28c8a3b0720026b350ab",
+      "bytes": 6681
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2958bcafecf66fa17fb20ce088b2f8536593910fa45f98b6f01654b2dea1154e",
+      "bytes": 1821
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/three.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "494af7466e23e2f32d9696c7c3205b6020e185507ad7b1ab00c88b90fe95d17e",
+      "bytes": 17292
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/arithmetic-audit.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2bd81ba3f786895c83363cc8424f87fcab8849f642fae3b63a36aa52cac794b9",
+      "bytes": 1230
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/container-security.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "42dc33c54e671521797ccd91e9696e454aa65380c779400eba88a40fd71a9e3b",
+      "bytes": 265
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/amount.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0cd6413d3ef2b8ef3cb7ea447048e19b8a8e8d0330bbc1ce0b843391e4f69456",
+      "bytes": 7376
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/annual.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9f29709d46313cb9a49027dd7f42e0a4251cd8322159876abefcff0f556f5dd8",
+      "bytes": 23148
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/cross.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f4877a91dae5286a57a177ed5fb75f3ed12d1b61458c8475a5ad691d1a3454ec",
+      "bytes": 7174
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/linked.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "215e7892442ebb2865b91b88869843c74781a1e06271010a59abe719b7b11b2a",
+      "bytes": 16943
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/single.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "20b0c2fb33ff337bdca149b76302d4aa13eccd366a52b44c5bc73d07dfff345a",
+      "bytes": 7008
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "3a386726e35ab56d01aa605e2d429636791b0f545b9bdccead96cc4299065d47",
+      "bytes": 1822
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/extended-live/three.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b3f6dc7c2fbdc3ce9ad35d402c32e277bef10d27d0adfe5e48cbbddeaca6e4ba",
+      "bytes": 17928
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/http-smoke.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "555cba75f8ce7c36f7f8bd378ead68e28972ef157b0f94ff1a8174ebed0b6c25",
+      "bytes": 46838
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/live-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5304369693f02358142186604a1dd031d77c41d7ec170c83407811790aa4ab41",
+      "bytes": 16895
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0eb3aba3e3acac3740cf11ac0723412538cf074931268c65142b710eba192a25",
+      "bytes": 1378
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/evidence-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0c3c83487fb4c362bf5e20865c5e43f5b8eac2e7c9c024a0b228215971511eee",
+      "bytes": 6677
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/evidence.zip",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "1fcd6c20d27d182af07670d12a3930a49baa1e3db8c13c57b2a69cffca47aeef",
+      "bytes": 335557
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/example-ARG-006.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "83615072f28a91f66eb37619af033240daa67e9fbe9397dd16e0d815b7eff2f6",
+      "bytes": 5190
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/example-ARG-016.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "aa14dfbea4888f55d38122666939498ee77a25bf1c1d48bde198743061bbb80b",
+      "bytes": 7256
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/example-ARG-026.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "db6e47ba40df12bb5beded411fb6d8ec25fc9ecf39ef619ff494bc4279b551ad",
+      "bytes": 3376
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2b12222dc508b5e4f2a76e1aa4cca2e7b594f71b15840be5889ff118caa40e64",
+      "bytes": 41839
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/schema.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1a5d2dd95efaaee503645afed0a99ebb2768e4fe24aab912cc6a37174a7cfdd1",
+      "bytes": 5543
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/final-candidate-freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1b0816ce1e1b3e35d467e1532baf5c5215323b90358bd38eb507a3cacc0e9de3",
+      "bytes": 685
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/natural-freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "d9dc234121ab874b13ad94f64c64556d8ce88852e5e01711f08265ee26b904f2",
+      "bytes": 710
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/evidence-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0f167f6f1743739e5050fdef6014a899fda3025ea4ba88f71edc2583b949d279",
+      "bytes": 43872
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/evidence.zip",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "41deb885b61a8d6bdd8ef81b1b633f95b72449a2a1f5460bf9b586671569b8d6",
+      "bytes": 15477713
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-ARG-006.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a28eeca9e5fa331adb914091da70d789dc512706e925938b5296bf4453a46bcd",
+      "bytes": 45976
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-EDGE-020.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "185f988cad8f3f37172bb3d19598ce805f4127daa49dee219103575aa5defe3c",
+      "bytes": 26363
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-EDGE-026.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "319ac16e50e6af612006184b23cb0ef61d9c67996b46d4fa59d52a87cf603ead",
+      "bytes": 51081
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-EDGE-040.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "53995dfad3d6ad813362d248e2290375d08de3044b9f279d0cff9feb1dfeb34b",
+      "bytes": 29124
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-EDGE-044.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "d7f7abe3585ff568a4899588049c144126714fd9c0fc5d64164117e8ac55bcea",
+      "bytes": 50939
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-EDGE-045.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8b4fae0d128a5be0b38f0f84e590f27c7f6d9bb9031a8bc78ad33c02840498cb",
+      "bytes": 24964
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-EDGE-047.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "6249460f7c8744d16bbeaa1fcc8b72ce390c4e3e6357c03cf8d91a64f663193c",
+      "bytes": 18179
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/example-natural-ARG-006.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "59565e292c78ed32524eeb0da7d610d84de851d0f7d129b0043bacaa2d7af83d",
+      "bytes": 52113
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5f288f6fbd1b954814ef8e141751a837b51b5da8c8d06305a0e4afda21d813ce",
+      "bytes": 38701
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/runtime.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "64ff9fe463b56d83a999557f82f76da65ba809263ec97a558e82f13c9ec077df",
+      "bytes": 816
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/schema-selection-freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a740dab32186bc658e98533422f8e10aaa9db50a99031c58b211d307688b44f7",
+      "bytes": 1648
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-v2-2026-11-04/selection-freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a028129998789f412022d8ca469b8d2ec5dae4ac22ff80d8aa91de21aef46909",
+      "bytes": 1481
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/arguments.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1c2f609a0408f4529383f15cfdf5f4d15214f068b58d333e79732e015c98f557",
+      "bytes": 92032,
+      "records": 112
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/evidence-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "fd4d5f9a66aff07886be9346c2cbeab738eeb826052c6182d4766e3e48ee0262",
+      "bytes": 7596
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/evidence.zip",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "1f79da2f3c5de8404c44d290e49a6b84bc26e18b5d56fdd4bb36851f2a303cb7",
+      "bytes": 899319
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/example-ARG-006.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4a1daf70f68bb031eaf7ad18330f1168ff0e007323c1798386e90512efdd37da",
+      "bytes": 19125
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/example-ARG-019.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a91f13134f93c0e7d6ce4b4a76776e1f3f7cca27c92f90825fef4a963fc3bf67",
+      "bytes": 11406
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/example-EDGE-036.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "6c647f10e36aab895de33de63e2983a3762418fddcdbdea33323d9ef474a4096",
+      "bytes": 20599
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/example-EDGE-045.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8ced85567539540ffb7494948265d5f4fa4c446d050e605283ef273067503fe8",
+      "bytes": 7072
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "42fa7a334421c0b9eb9d543fd10a38b286331fa2553906f4f3c3fcfd64e92688",
+      "bytes": 1187
+    },
+    {
+      "path": "experiments/harel/argument-fred-handoff-2026-11-04/smoke-fixture.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "84b6bdf73e92dc71af7669913b5145eb2da9e7e696c00258fb6ae99c8d2109fd",
+      "bytes": 18143
+    },
+    {
       "path": "experiments/harel/golden-grounding-2026-10-18/metrics.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
@@ -343,6 +715,162 @@
       "hash_mode": "lf-normalized",
       "sha256": "763108a552d05cd87813f2698cf30378c6f8cc7dd680760df5cf7ce0a47cd555",
       "bytes": 3519
+    },
+    {
+      "path": "experiments/harel/jev-grounding-2026-11-04/paraphrases.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "eb54a64e6d05ea0f754c327b4bdcaa26024320c089319c77a54c5514c0df689a",
+      "bytes": 29395,
+      "records": 30
+    },
+    {
+      "path": "experiments/harel/jev-grounding-2026-11-04/protocol.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c37b7a4d09f89a5f710e7a62bb9468b7b669ec04b8062422657e6b7f35912725",
+      "bytes": 8182
+    },
+    {
+      "path": "experiments/harel/jev-grounding-2026-11-04/results/connectivity-probe.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1028ce7d73604ca6cd0ee9471d2f7e3130979fe09d9e88750d738a76ebf49abc",
+      "bytes": 1014
+    },
+    {
+      "path": "experiments/harel/jev-grounding-2026-11-04/results/first-comparison.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b2f6353d980852be0b5136c996cc0dccca88dbacb5592d7127e8681ada158894",
+      "bytes": 452464
+    },
+    {
+      "path": "experiments/harel/jev-grounding-2026-11-04/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f4494978d6eca56c64cee4fcd959b55e7bcc7bdc8b5510afdbe42c69b200b843",
+      "bytes": 4043
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/challenge.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a0d17067279c814c92605cf6878bad8b199dfd98058907a2145917b4f06ead6b",
+      "bytes": 86964,
+      "records": 80
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/final-freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b41510189dbf01a50ebc16d3df94fbefee234d9218fa61f275f06f97c128b722",
+      "bytes": 1444
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/results/comparison-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5a5d21b7d5aa66491798c3ccddb2d7dabe7b08addd23f15d7e14a988408b91e7",
+      "bytes": 96261
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/results/evidence-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5944cb1fbf1e539eb7e6c6e9fecf6622cc4e62165edd425fbad042e704e6538f",
+      "bytes": 332
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/results/evidence.zip",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "36165558a9dca08459a63330f58d2f4e60e8ac1e99420c20acd0bd4ae7741221",
+      "bytes": 17108044
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/results/field-statistics.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "db076f1eee4f12963bfededcc521448aca2696b97d4502644f2dae3c2a4be65a",
+      "bytes": 3714526
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v3-2026-11-04/PROTOCOL.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5da79bc27bf6e4ec88d5f8aab54196a2b4082c99d616e2ad41d559dbcfb54836",
+      "bytes": 876
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v3-2026-11-04/final-freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0bf0c7caeabf3736173ea13497fa82301391e32d4fa48b4bea9d84df32ed0b8d",
+      "bytes": 1660
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v3-2026-11-04/fresh-cases.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "7ea0c1915deedc81dc04110c07b6c99d12803919558d4d049f48f1cbb937d603",
+      "bytes": 36285
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v3-2026-11-04/results/evidence-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ba78cb5f483096a0cec6f2030da67947f36b214bd929a2963aa957341d0c3b14",
+      "bytes": 22436
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v3-2026-11-04/results/evidence.zip",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "3689ba7faa461666d7d2123a3ef7b35873caf7ed3c0d712baaff829f224782c9",
+      "bytes": 13549934
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v3-2026-11-04/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bfc8b08a4d55beffc4c96b9067bf661161535f858562cec8ee34cc0e5392ec19",
+      "bytes": 16498
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v4-2026-11-04/freeze.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a60c225e4d1aa26fb439edfa6db4d2b07a14b2376dbffef8bf741dee9709e32d",
+      "bytes": 5269
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v4-2026-11-04/operational-reference.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f5e27f4039af4b8bcc210b2f90441eb1190893174c1a6cd39a0405c11b3c3571",
+      "bytes": 14151
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v4-2026-11-04/results/evidence-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "62e53be16e2794dc6559c8c4c6a78e82fe3385823bfe9021bbcbc45bba91384d",
+      "bytes": 11472
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v4-2026-11-04/results/evidence.zip",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "raw",
+      "sha256": "04eb1583976a9dd185d92e92507de896f8d0bef53503d63ef5661cf297234a0d",
+      "bytes": 18654942
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v4-2026-11-04/results/summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "621798fbc4aacf2c69ed0524597934c59b538d1a8d1b65913c59f4403c68976f",
+      "bytes": 13260
     },
     {
       "path": "experiments/harel/semantic-grounding-2026-10/data/challenge.jsonl",
@@ -477,6 +1005,34 @@
       "bytes": 6228
     },
     {
+      "path": "golden_dataset/arguments/edge-reference-corrections-v1.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "395e79b3a08261577930aa0e6ec5b0a0b620fb33e8a765a31077df69924552f3",
+      "bytes": 605
+    },
+    {
+      "path": "golden_dataset/arguments/edge-v1.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5938d77fdf1872db2f7c573a7e1697e684a48dbad845fa459ba7d2cb363d1703",
+      "bytes": 83045
+    },
+    {
+      "path": "golden_dataset/arguments/natural-v1.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b747302d3e6a2c1fd91ba7423c3a3b98098da78e29f80ea9cdcca21254384e91",
+      "bytes": 13095
+    },
+    {
+      "path": "golden_dataset/arguments/v1.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "83ec381882fff5974a0777ced5259111d24e28e9ef3a0df3d0d2199e2cbfe757",
+      "bytes": 89542
+    },
+    {
       "path": "golden_dataset/checks.jsonl",
       "role": "frozen-golden-data-or-evidence",
       "hash_mode": "lf-normalized",
@@ -570,6 +1126,35 @@
       "hash_mode": "lf-normalized",
       "sha256": "c77524337a142ef9852794335a09fd38266ca0b8e0dd679b7104f9d677eb0f4d",
       "bytes": 130
+    },
+    {
+      "path": "tests/fixtures/jev/fred.json.gz",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "raw",
+      "sha256": "8cbd12d95abb08b19699833ba4a19ff6cbef3423ec008c657f104902a587fd03",
+      "bytes": 10909
+    },
+    {
+      "path": "tests/fixtures/jev/live-calculations.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "a72a3e68e329363a445133c103eaf33c5f4a64f002934457b9ae5165fb6b065c",
+      "bytes": 59962,
+      "records": 9
+    },
+    {
+      "path": "tests/fixtures/jev/recordings.json.gz",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "raw",
+      "sha256": "dd18af7e6b66d895d518cf7d09795fa77f3cbd60779751e5715e6ae0eef481df",
+      "bytes": 213009
+    },
+    {
+      "path": "tests/fixtures/jev/responses.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "81d0ccd73e4bf71c996ff6377d92631e0908c47783eaf511830b1f7b1afc57cf",
+      "bytes": 151618
     },
     {
       "path": "tests/fixtures/reranker_parity.json",

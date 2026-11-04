@@ -1,7 +1,7 @@
 # Live HTTP end-to-end checks
 
 `test_claim_to_verdict.py` exercises the running web proxy and real analysis API,
-RAG and FRED. It is opt-in and needs the complete stack and a server-side FRED key:
+Jev, RAG and FRED. It is opt-in and needs the complete stack and server-side Jev/FRED keys:
 
 ```powershell
 $env:ANTAGONIST_LIVE_TESTS = '1'
@@ -14,8 +14,8 @@ The [test guide](../README.md) also documents:
 
 - `apps/web/tests/e2e/`: desktop/mobile Chromium workflows and visual regression,
   with intercepted API responses.
-- `apps/web/tests/integration/` plus `tests/frontend_integration/`: one isolated
-  browser-to-Nginx-to-FastAPI check using synthetic external sources.
+- `apps/web/tests/integration/` plus `tests/frontend_integration/`: isolated
+  browser-to-Nginx-to-FastAPI checks using recorded Jev/FRED responses and controlled retrieval.
 
 Offline browser checks cannot establish live provider availability. Generated
 agent arguments and synthesis remain future capabilities, outside this coverage.

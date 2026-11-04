@@ -125,3 +125,31 @@ def test_unknown_golden_labels_fail_instead_of_silently_scoring(tmp_path, label)
     path.write_text(json.dumps({"id": "one", "claim": "original", "label": label}), encoding="utf-8")
     with pytest.raises(ValueError):
         load_cases(path)
+
+
+def test_argument_receipts_are_scored_without_collapsing_multiple_claims():
+    from pathlib import Path
+
+    fixtures = json.loads((Path(__file__).parents[1] / "fixtures/jev/responses.json").read_text())
+    checked_single = checked_abstention = False
+    for receipt in fixtures.values():
+        label, _ = prediction(receipt, receipt["submitted_text"])
+        graph = receipt["argument"]
+        if (graph["coverage"].get("model_assessment") != "complete" or graph["uncertainties"]
+                or len(graph["statements"]) != 1 or graph["links"]
+                or not receipt["claim_results"]):
+            assert label == "ABSTAIN"
+            checked_abstention = True
+        else:
+            assert label in {"SUPPORTED", "REFUTED", "NO_CONCLUSION", "ABSTAIN", "OUT_OF_SCOPE"}
+            checked_single = True
+    assert checked_single and checked_abstention
+
+
+def test_argument_contract_mismatch_is_not_scored():
+    from pathlib import Path
+
+    receipt = next(iter(json.loads((Path(__file__).parents[1] / "fixtures/jev/responses.json").read_text()).values()))
+    receipt["argument"]["submitted_text"] = "different source"
+    with pytest.raises(ValueError):
+        prediction(receipt, receipt["submitted_text"])

@@ -111,7 +111,7 @@ Structured logs contain a query hash, candidate IDs, proposed order, scores,
 model/policy versions and scoring time; no original claim or exception text.
 Each search also logs `search_completed` (query hash and length, returned IDs,
 match types, distances, retrieval and rerank time). See the
-[log format](../api/README.md#logs) shared with the analysis API.
+[log format](../api/README.md) shared with the analysis API.
 One inference runs at a time. Active calls wait at most two seconds for the lock;
 on contention they return original candidates with `busy`. Shadow calls skip
 immediately when busy. An inference exception returns original candidates with

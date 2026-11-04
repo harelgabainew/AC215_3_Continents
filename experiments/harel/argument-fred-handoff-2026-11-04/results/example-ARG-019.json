@@ -1,0 +1,356 @@
+{
+  "argument": {
+    "id": "ARG-019",
+    "submitted_text": "Inflation was above 5% in May 2022. Wage growth was below 4% in May 2022. Combining those observations, real wage growth was negative in May 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "Combining those observations",
+          "start": 74,
+          "end": 102
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-019:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-019:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-019:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  "statements": [
+    {
+      "id": "ARG-019:C1",
+      "argument_id": "ARG-019",
+      "statement": {
+        "text": "Inflation was above 5% in May 2022",
+        "start": 0,
+        "end": 34,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "input_status": "grounded",
+      "claim": {
+        "claim_id": "C1",
+        "claim_text": "Inflation was above 5% in May 2022",
+        "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+        "series_id": "CPIAUCSL",
+        "geography": "United States",
+        "period_a": "2022-05-01",
+        "period_b": "2022-05-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "above",
+        "claimed_quantity": "5",
+        "claimed_quantity_unit": "absolute",
+        "unit": "Index 1982-1984=100",
+        "unresolved_fields": [],
+        "parser_version": "jev-separated-layers-v1",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "value",
+          "left": {
+            "series": [
+              "CPIAUCSL",
+              "CPIAUCNS"
+            ],
+            "transform": "yoy",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2022-05"
+          ],
+          "operator": "above",
+          "quantity": "5",
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        }
+      },
+      "required_observations": [
+        {
+          "series_id": "CPIAUCNS",
+          "date": "2021-05-01"
+        },
+        {
+          "series_id": "CPIAUCNS",
+          "date": "2022-05-01"
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "date": "2021-05-01"
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "date": "2022-05-01"
+        }
+      ],
+      "status": "verified",
+      "result": {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "Inflation was above 5% in May 2022",
+          "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_id": "CPIAUCSL",
+          "geography": "United States",
+          "period_a": "2022-05-01",
+          "period_b": "2022-05-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "above",
+          "claimed_quantity": "5",
+          "claimed_quantity_unit": "absolute",
+          "unit": "Index 1982-1984=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "value",
+            "left": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2022-05"
+            ],
+            "operator": "above",
+            "quantity": "5",
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "CPIAUCNS:2021-05-01",
+            "series_id": "CPIAUCNS",
+            "date": "2021-05-01",
+            "value": "269.195",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T17:39:32.879490Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCNS:2022-05-01",
+            "series_id": "CPIAUCNS",
+            "date": "2022-05-01",
+            "value": "292.296",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T17:39:32.879490Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2021-05-01",
+            "series_id": "CPIAUCSL",
+            "date": "2021-05-01",
+            "value": "268.383",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:39:32.879490Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2022-05-01",
+            "series_id": "CPIAUCSL",
+            "date": "2022-05-01",
+            "value": "291.298",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:39:32.879490Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "CPIAUCSL 2022-05: 8.538171 above 5; CPIAUCNS 2022-05: 8.581512 above 5",
+          "expression": "CPIAUCSL 2022-05: 8.538171 above 5; CPIAUCNS 2022-05: 8.581512 above 5",
+          "result": "8.538171",
+          "unit": "percent",
+          "evidence_ids": [
+            "CPIAUCNS:2021-05-01",
+            "CPIAUCNS:2022-05-01",
+            "CPIAUCSL:2021-05-01",
+            "CPIAUCSL:2022-05-01"
+          ],
+          "interpretation": "All reviewed readings agree. CPIAUCSL 2022-05: 8.538171 above 5; CPIAUCNS 2022-05: 8.581512 above 5 The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree. CPIAUCSL 2022-05: 8.538171 above 5; CPIAUCNS 2022-05: 8.581512 above 5",
+        "selected_series": null,
+        "grounding": null
+      },
+      "independent_arithmetic": {
+        "verdict": "SUPPORTED",
+        "readings": [
+          {
+            "left_series": "CPIAUCSL",
+            "right_series": null,
+            "a": null,
+            "b": "2291500/268383",
+            "result_exact": "2291500/268383",
+            "result_rounded": "8.538171",
+            "holds": true,
+            "observations": [
+              {
+                "series_id": "CPIAUCSL",
+                "date": "2021-05-01",
+                "value": "268.383"
+              },
+              {
+                "series_id": "CPIAUCSL",
+                "date": "2022-05-01",
+                "value": "291.298"
+              }
+            ]
+          },
+          {
+            "left_series": "CPIAUCNS",
+            "right_series": null,
+            "a": null,
+            "b": "462020/53839",
+            "result_exact": "462020/53839",
+            "result_rounded": "8.581512",
+            "holds": true,
+            "observations": [
+              {
+                "series_id": "CPIAUCNS",
+                "date": "2021-05-01",
+                "value": "269.195"
+              },
+              {
+                "series_id": "CPIAUCNS",
+                "date": "2022-05-01",
+                "value": "292.296"
+              }
+            ]
+          }
+        ],
+        "displayed_result": "8.538171"
+      },
+      "arithmetic_agrees": true,
+      "request_indices": [
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "id": "ARG-019:C2",
+      "argument_id": "ARG-019",
+      "statement": {
+        "text": "Wage growth was below 4% in May 2022",
+        "start": 36,
+        "end": 72,
+        "id": "C2",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "input_status": "abstained",
+      "status": "skipped",
+      "reason": "Input is not eligible: abstained",
+      "request_indices": []
+    },
+    {
+      "id": "ARG-019:C3",
+      "argument_id": "ARG-019",
+      "statement": {
+        "text": "real wage growth was negative in May 2022",
+        "start": 104,
+        "end": 145,
+        "id": "C3",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "input_status": "abstained",
+      "status": "skipped",
+      "reason": "Input is not eligible: abstained",
+      "request_indices": []
+    }
+  ]
+}

@@ -46,6 +46,6 @@ check-web:
 # Run the three backend test suites and the frontend build checks.
 test: test-api test-rag test-ml check-web
 
-# Check the running application against real FRED data; requires uv.
+# Check the running application against real Jev/RAG/FRED argument analysis; requires uv.
 smoke:
     uv run --project services/api --locked python scripts/smoke_test.py

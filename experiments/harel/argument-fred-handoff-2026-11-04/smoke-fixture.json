@@ -1,0 +1,540 @@
+{
+  "provenance": "Recorded live FRED smoke, for offline verifier guard tests only; never a runtime fallback.",
+  "cases": [
+    {
+      "id": "ARG-006:C1",
+      "argument_id": "ARG-006",
+      "statement": {
+        "text": "Inflation rose from January 2020 to January 2021",
+        "start": 0,
+        "end": 48,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "input_status": "grounded",
+      "claim": {
+        "claim_id": "C1",
+        "claim_text": "Inflation rose from January 2020 to January 2021",
+        "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+        "series_id": "CPIAUCSL",
+        "geography": "United States",
+        "period_a": "2020-01-01",
+        "period_b": "2021-01-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "higher",
+        "claimed_quantity": null,
+        "claimed_quantity_unit": null,
+        "unit": "Index 1982-1984=100",
+        "unresolved_fields": [],
+        "parser_version": "jev-separated-layers-v1",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "CPIAUCSL",
+              "CPIAUCNS"
+            ],
+            "transform": "yoy",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-01",
+            "2021-01"
+          ],
+          "operator": "higher",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        }
+      },
+      "required_observations": [
+        {
+          "series_id": "CPIAUCNS",
+          "date": "2019-01-01"
+        },
+        {
+          "series_id": "CPIAUCNS",
+          "date": "2020-01-01"
+        },
+        {
+          "series_id": "CPIAUCNS",
+          "date": "2021-01-01"
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "date": "2019-01-01"
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "date": "2020-01-01"
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "date": "2021-01-01"
+        }
+      ],
+      "status": "verified",
+      "result": {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "Inflation rose from January 2020 to January 2021",
+          "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_id": "CPIAUCSL",
+          "geography": "United States",
+          "period_a": "2020-01-01",
+          "period_b": "2021-01-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 1982-1984=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-01",
+              "2021-01"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "CPIAUCNS:2019-01-01",
+            "series_id": "CPIAUCNS",
+            "date": "2019-01-01",
+            "value": "251.712",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T17:38:04.246883Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCNS:2020-01-01",
+            "series_id": "CPIAUCNS",
+            "date": "2020-01-01",
+            "value": "257.971",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T17:38:04.246883Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCNS:2021-01-01",
+            "series_id": "CPIAUCNS",
+            "date": "2021-01-01",
+            "value": "261.582",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T17:38:04.246883Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2019-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2019-01-01",
+            "value": "252.561",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:38:04.246883Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2020-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2020-01-01",
+            "value": "259.127",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:38:04.246883Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2021-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2021-01-01",
+            "value": "262.687",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:38:04.246883Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572",
+          "expression": "CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572",
+          "result": "-1.225924",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "CPIAUCNS:2019-01-01",
+            "CPIAUCNS:2020-01-01",
+            "CPIAUCNS:2021-01-01",
+            "CPIAUCSL:2019-01-01",
+            "CPIAUCSL:2020-01-01",
+            "CPIAUCSL:2021-01-01"
+          ],
+          "interpretation": "All reviewed readings agree. CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572 The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree. CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572",
+        "selected_series": null,
+        "grounding": null
+      },
+      "independent_arithmetic": {
+        "verdict": "REFUTED",
+        "readings": [
+          {
+            "left_series": "CPIAUCSL",
+            "right_series": null,
+            "a": "656600/252561",
+            "b": "356000/259127",
+            "result_exact": "-80231072200/65445374247",
+            "result_rounded": "-1.225924",
+            "holds": false,
+            "observations": [
+              {
+                "series_id": "CPIAUCSL",
+                "date": "2019-01-01",
+                "value": "252.561"
+              },
+              {
+                "series_id": "CPIAUCSL",
+                "date": "2020-01-01",
+                "value": "259.127"
+              },
+              {
+                "series_id": "CPIAUCSL",
+                "date": "2020-01-01",
+                "value": "259.127"
+              },
+              {
+                "series_id": "CPIAUCSL",
+                "date": "2021-01-01",
+                "value": "262.687"
+              }
+            ]
+          },
+          {
+            "left_series": "CPIAUCNS",
+            "right_series": null,
+            "a": "156475/62928",
+            "b": "361100/257971",
+            "result_exact": "-17642711425/16233599088",
+            "result_rounded": "-1.086802",
+            "holds": false,
+            "observations": [
+              {
+                "series_id": "CPIAUCNS",
+                "date": "2019-01-01",
+                "value": "251.712"
+              },
+              {
+                "series_id": "CPIAUCNS",
+                "date": "2020-01-01",
+                "value": "257.971"
+              },
+              {
+                "series_id": "CPIAUCNS",
+                "date": "2020-01-01",
+                "value": "257.971"
+              },
+              {
+                "series_id": "CPIAUCNS",
+                "date": "2021-01-01",
+                "value": "261.582"
+              }
+            ]
+          }
+        ],
+        "displayed_result": "-1.225924"
+      },
+      "arithmetic_agrees": true,
+      "request_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ARG-006:C2",
+      "argument_id": "ARG-006",
+      "statement": {
+        "text": "unemployment rose from March 2020 to March 2021",
+        "start": 61,
+        "end": 108,
+        "id": "C2",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "input_status": "grounded",
+      "claim": {
+        "claim_id": "C2",
+        "claim_text": "unemployment rose from March 2020 to March 2021",
+        "metric": "Unemployment Rate",
+        "series_id": "UNRATE",
+        "geography": "United States",
+        "period_a": "2020-03-01",
+        "period_b": "2021-03-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "higher",
+        "claimed_quantity": null,
+        "claimed_quantity_unit": null,
+        "unit": "Percent",
+        "unresolved_fields": [],
+        "parser_version": "jev-separated-layers-v1",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-03",
+            "2021-03"
+          ],
+          "operator": "higher",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        }
+      },
+      "required_observations": [
+        {
+          "series_id": "UNRATE",
+          "date": "2020-03-01"
+        },
+        {
+          "series_id": "UNRATE",
+          "date": "2021-03-01"
+        }
+      ],
+      "status": "verified",
+      "result": {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "unemployment rose from March 2020 to March 2021",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2020-03-01",
+          "period_b": "2021-03-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-03",
+              "2021-03"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2020-03-01",
+            "series_id": "UNRATE",
+            "date": "2020-03-01",
+            "value": "4.4",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:38:10.416031Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2021-03-01",
+            "series_id": "UNRATE",
+            "date": "2021-03-01",
+            "value": "6.1",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T17:38:10.416031Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2020-03, 2021-03: 6.1 higher 4.4",
+          "expression": "UNRATE 2020-03, 2021-03: 6.1 higher 4.4",
+          "result": "1.7",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2020-03-01",
+            "UNRATE:2021-03-01"
+          ],
+          "interpretation": "All reviewed readings agree. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree. UNRATE 2020-03, 2021-03: 6.1 higher 4.4",
+        "selected_series": null,
+        "grounding": null
+      },
+      "independent_arithmetic": {
+        "verdict": "SUPPORTED",
+        "readings": [
+          {
+            "left_series": "UNRATE",
+            "right_series": null,
+            "a": "22/5",
+            "b": "61/10",
+            "result_exact": "17/10",
+            "result_rounded": "1.700000",
+            "holds": true,
+            "observations": [
+              {
+                "series_id": "UNRATE",
+                "date": "2020-03-01",
+                "value": "4.4"
+              },
+              {
+                "series_id": "UNRATE",
+                "date": "2021-03-01",
+                "value": "6.1"
+              }
+            ]
+          }
+        ],
+        "displayed_result": "1.700000"
+      },
+      "arithmetic_agrees": true,
+      "request_indices": [
+        6,
+        7
+      ]
+    }
+  ]
+}

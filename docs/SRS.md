@@ -1,5 +1,11 @@
 # The Antagonist — Software Requirements Specification
 
+**Implementation update, November 4:** one person's argument now uses Jev
+extraction, per-claim FRED verification and separate factual gates in contract
+0.9.0. ERE remains unimplemented. See the [current flow](architecture/argument-verification-flow.md);
+MS2 requirement history and original acceptance evidence below retain their dates.
+
+
 **Working reconciliation: November 4, 2026.** This page preserves the requirement
 IDs from the October 4 MS2 baseline while separating implemented behavior,
 unverified acceptance and proposed MS3 work. It is not evidence of new team
@@ -11,7 +17,7 @@ original wording, dated updates, participants and source basis.
 | Document ID | ANT-SRS |
 | Baseline | Version 1.0, October 4, 2026; historical MS2 planning requirements |
 | Maintained view | November 4 reconciliation against code and linked records |
-| Implemented application | Single-claim FRED verification, contract 0.8.0, active MiniLM reranking, reviewed compositional checks |
+| Implemented application | Single-person argument extraction, independent FRED verification and factual gates, contract0.9.0, active MiniLM reranking |
 | Proposed next phase | [MS3 plan](milestones/ms3/PLAN_ms3_v2.md); Harel-requested draft, not all-team ratification |
 | Team | Harel, Pam, Martin |
 | Related documents | [Guide](PROJECT_GUIDE.md), [tracker](PROJECT_TRACKER.md), [architecture](architecture/README.md), [setup](../README.md) |
@@ -39,14 +45,15 @@ choices and numerical gates are separate design decisions.
 ## 1. Purpose and product definition
 
 Antagonist checks explicit economic propositions against inspectable evidence.
-The current application accepts one supported-form claim, retrieves FRED metadata,
-interprets it through reviewed rules, fetches required observations and returns
-an exact calculation or a reasoned non-decision. MiniLM reorders candidates; it
-does not determine truth. There is no generative LLM in the implemented path.
+The current application accepts one person’s argument. Jev extracts statements,
+context and asserted links, then interprets each eligible claim against retrieved
+FRED candidates. A typed compiler validates meaning before exact observations and
+deterministic calculations produce individual factual results. MiniLM reorders
+candidates; neither it nor Jev determines truth.
 
-The proposed MS3 product extracts a bounded argument, verifies its subclaims,
-assesses asserted inference, adds applicable probabilistic evidence and explains
-the result faithfully. Two true historical statements do not establish a causal
+Argument extraction and independent subclaim checks are implemented. The
+remaining MS3 work assesses asserted inference, adds applicable probabilistic
+evidence and generates a faithful explanation. Two true historical statements do not establish a causal
 link. Optional debate agents are distinct from required proposed explanation.
 Human confirmation-bias reduction remains an unmeasured research hypothesis.
 
@@ -70,8 +77,9 @@ interpretation is not a false claim. Numerical histories are fetched on demand,
 not stored in Chroma. A pinned metadata file and DVC index backup do exist.
 
 Discussion requests still return 501. Screenshots/discussions in the browser are
-explicit demos. Forecasting, argument extraction, generated explanation, cloud
-ERE training/serving, accounts and live debate are not implemented.
+explicit demos. Forecasting, generated explanation, cloud ERE training/serving, accounts and
+live debate are not implemented. Jev argument extraction and factual gates are
+implemented within `single_claim`, independently of the discussion endpoint.
 
 ### 2.3 Proposed MS3 scope
 
@@ -158,11 +166,11 @@ acceptance conditions. [The pinned baseline](https://github.com/harelgabainew/AC
 
 | ID | Original phase | Requirement / reconciled interpretation |
 |---|---|---|
-| REQ-IN-001 | M2-C | The API shall accept nonempty English text as a single claim with an explicit input type; the initial adopted contract limit is 8,000 characters. Blank/oversized/invalid payloads shall fail validation. |
+| REQ-IN-001 | M2-C | The API shall accept nonempty English text as one person’s argument in `single_claim` mode, with an explicit input type; the initial adopted contract limit is 8,000 characters. Blank/oversized/invalid payloads shall fail validation. |
 | REQ-IN-002 | M2-T | Processing shall preserve the submitted wording separately from its normalized interpretation, so the user can see what was actually checked. |
 | REQ-IN-003 | M2-T | Relative dates or underspecified temporal comparisons shall be resolved only using an explicit, recorded reference/aggregation policy; otherwise the result shall request clarification or abstain. |
 | REQ-IN-004 | M2-T | The system shall distinguish `in_scope`, `ambiguous`, `out_of_scope`, and `not_verifiable`. Unsupported causal inference or an opinion shall not be mislabeled as a factual refutation. |
-| REQ-IN-005 | M2-S | Short-discussion mode shall extract bounded atomic claims with source-text spans and indicate the extraction limit. It shall not claim that sentence splitting alone guarantees complete atomic-claim extraction. |
+| REQ-IN-005 | M2-S | The original short-discussion requirement sought bounded atomic claims with source-text spans and a visible extraction limit. The implemented MS3 slice applies that structure to one person’s argument in Single claim mode; multi-speaker discussion remains unimplemented. It shall not claim that sentence splitting alone guarantees complete atomic-claim extraction. |
 | REQ-IN-006 | FUT | Screenshot input shall preserve extracted text, uncertainty, and user corrections before verification; a screenshot containing text shall not be presented as image-authenticity analysis. |
 
 ### 5.3 Data acquisition and storage
@@ -187,9 +195,9 @@ acceptance conditions. [The pinned baseline](https://github.com/harelgabainew/AC
 | REQ-RET-003 | M2-C | A query shall retrieve top-K candidate contexts from the real built index, returning scores with their score type and provenance. Save at least one actual query→context artifact and its logs. |
 | REQ-RET-004 | M2-C | Query embeddings and stored document embeddings shall use compatible revisions and dimensions. An incompatible required index/catalog combination shall fail readiness or analysis. Optional reranker failure may preserve retrieval only with explicit fallback provenance; it must not pretend model inference succeeded. |
 | REQ-RET-005 | M2-T | Candidate acceptance shall consider semantic compatibility, not rank alone. Similar words shall not override incompatible units, populations, geographic coverage, or time definitions. |
-| REQ-GRD-001 | M2-T | A `ClaimGrounder` shall produce a versioned `ClaimSpec` containing the accepted indicator or unresolved fields, periods, operator, aggregation, and claimed quantity where relevant. |
-| REQ-GRD-002 | M2-T | The project shall supply a reproducibly trained grounding-related baseline, artifact, evaluation and loader. The implemented MiniLM reranker is that trained runtime component; rule grounding remains separate. Frozen embedding retrieval alone is not custom training. |
-| REQ-GRD-003 | M2-T | The API shall call the inference interface rather than a training notebook. Rule-based fallback, trained-model use, and fixture behavior shall be distinguishable in run metadata/UI disclosures. |
+| REQ-GRD-001 | M2-T | Grounding shall produce a versioned `ClaimSpec` (currently Jev selections plus typed compilation) containing the accepted indicator or unresolved fields, periods, operator, aggregation, and claimed quantity where relevant. |
+| REQ-GRD-002 | M2-T | The project shall supply a reproducibly trained grounding-related baseline, artifact, evaluation and loader. The implemented MiniLM reranker is that trained runtime component; Jev extraction and deterministic validation remain separate. Frozen embedding retrieval alone is not custom training. |
+| REQ-GRD-003 | M2-T | The API shall call the inference interface rather than a training notebook. Provider/model use, deterministic validation and fixture behavior shall be distinguishable in run metadata/UI disclosures. The retired regex grounder is not a fallback. |
 | REQ-GRD-004 | FUT | Multi-task parsing/retrieval and claim–evidence aggregation shall be introduced through documented experiments and versioned contracts, not by changing the meaning of existing confidence or label fields silently. |
 
 ### 5.5 Numerical verification and abstention
@@ -201,7 +209,7 @@ acceptance conditions. [The pinned baseline](https://github.com/harelgabainew/AC
 | REQ-VER-003 | M2-T | Missing values, ambiguous aggregation, unsupported transforms, incomplete required periods, incompatible units, and unsupported zero/negative-baseline operations shall cause clarification or `INSUFFICIENT_EVIDENCE`, with a reason code. |
 | REQ-VER-004 | M2-T | The verifier shall apply the approved arithmetic policies in section 7. Changing a policy shall version the verifier and regenerate affected labels/tests. |
 | REQ-VER-005 | M2-T | The result shall distinguish factual evidence insufficiency from an unavailable service or unimplemented pipeline; technical failures shall not become `REFUTED` results. |
-| REQ-VER-006 | M2-T | Metadata/catalog compatibility shall be checked and each quantitative verification shall use a consistent acquisition/realtime interval. Current contract 0.8 retains exact evidence provenance; a broader multi-claim acquisition policy belongs in the proposed argument contract. |
+| REQ-VER-006 | M2-T | Metadata/catalog compatibility shall be checked and each quantitative verification shall use a consistent acquisition/realtime interval. Contract0.9 retains exact evidence provenance; the argument pipeline pins a shared current UTC vintage with bounded per-analysis acquisition. |
 | REQ-VER-007 | FUT | `CONFLICTING` evidence shall be a separate, defined state introduced in a contract update. Different periods/definitions, missing evidence, or one true and one false claim shall not automatically produce this state. |
 
 ### 5.6 API and frontend
@@ -256,7 +264,7 @@ annotation, source review and clean-machine acceptance need their own evidence.
 ### 6.1 Contract authority and migration
 
 Executable definitions are [antagonist_contracts](../packages/contracts/src/antagonist_contracts/models.py),
-currently 0.8.0, not the unrecovered `ef_contracts` starter. Update models, JSON
+currently 0.9.0, not the unrecovered `ef_contracts` starter. Update models, JSON
 schemas/examples, generated TypeScript, runtime guards and producer/consumer
 tests together. [Regeneration instructions](../packages/contracts/README.md)
 are authoritative for the current tools.
@@ -272,11 +280,12 @@ are authoritative for the current tools.
 | `Observation` | Decimal/null value, source metadata, acquisition time and FRED realtime interval |
 | `Calculation` | Operation, exact evidence references, result/unit and interpretation |
 | `ClaimResult` | Interpretation, eligibility/verdict, evidence and explanation; deterministic authority |
-| `AnalysisResponse` | Single-claim envelope; `model_version` is applied reranker identity or null |
+| `AnalysisResponse` | One-person argument envelope with statement executions, independent claim results and relationship gates; `model_version` is applied reranker identity or null |
+| `Argument`, `StatementExecution`, `RelationshipAssessment` | Source spans/context, claim ownership and factual prerequisites; relationship assessment remains `not_assessed` |
 
 Nullable snapshot fields remain for legacy fixture compatibility; live responses
 set them null. `SnapshotManifest` is not an active observation-store contract.
-The frontend expects 0.8.0 and exactly one claim. Proposed argument/ERE 0.1 wrappers
+The frontend now expects 0.9.0 and graph-linked statement/result lists. ERE wrappers
 in [MS3 section 6](milestones/ms3/PLAN_ms3_v2.md#6-contracts-and-api-integration)
 are not yet executable types and must not overload existing model/version fields.
 
@@ -284,12 +293,15 @@ are not yet executable types and must not overload existing model/version fields
 
 ```text
 SeriesRetriever.retrieve(text, top_k) → SeriesCandidate[]
-ClaimGrounder.ground(text, candidates, context=...) → ClaimSpec
+Jev extract(text, call) → Argument
+Jev ground(resolved_text, candidates, context, call) → compiled claim fields
+ArgumentPipeline.analyze(text, reference_date, time_zone) → AnalysisResponse
 ObservationClient.observations(claim) → Observation[]
 QuantitativeVerifier.verify(claim, evidence) → ClaimResult
 ```
 
-The API performs HTTP retrieval and in-process grounding/verification. Reviewed
+The API performs Jev provider calls, HTTP retrieval and in-process typed
+compilation/verification. Reviewed
 compositional metric mentions may request supplemental indexed records by exact
 ID; ranking does not authorize a new interpretation. The observation client
 fetches the check's required dates, not a training history.
@@ -299,9 +311,9 @@ fetches the check's required dates, not a training history.
 | Endpoint/outcome | Implemented meaning |
 |---|---|
 | `/api/v1/health` | Process liveness |
-| `/api/v1/ready` | Small real retrieval/grounding/FRED/verification probe |
+| `/api/v1/ready` | Small real Jev/retrieval/FRED/verification probe; liveness is separate |
 | `/api/v1/examples` | Catalog examples; not connected to the canonical UI picker |
-| `POST /api/v1/analyze` | Single-claim analysis; discussion returns501 |
+| `POST /api/v1/analyze` | One person’s argument in `single_claim` mode; discussion returns501 |
 | `/docs`, `/openapi.json` | FastAPI schema interfaces |
 | 200 | Analysis result or semantic abstention |
 | 422 | Invalid request |
@@ -345,7 +357,7 @@ cross-series/compositional comparisons. Relative percentage changes need a
 positive baseline; percentage points differ from percent change. Legacy amount
 precision and compositional `about` checks have their own explicit policies.
 All alternative readings must agree. A CPI level is not an inflation rate unless
-a reviewed transformation supplies that meaning. See [calculation rules](architecture/claim-verification-flow.md#5-calculation-rules-with-examples)
+a reviewed transformation supplies that meaning. See [calculation rules](architecture/ms2-claim-verification-flow.md#5-calculation-rules-with-examples)
 and [verification code](../services/api/src/antagonist_api/verification).
 
 ### 7.4 Fixture versus real evidence
@@ -455,11 +467,11 @@ quality; successful arithmetic alone does not establish argument interpretation.
 
 | Retained families | Current evidence / proposed extension |
 |---|---|
-| ID/API | Existing contracts and UI; proposed argument/ERE wrappers |
+| ID/API | Contract0.9 graph/execution/result ownership and UI; ERE wrappers remain proposed |
 | DAT/RET | Metadata catalog/index and live observation client; proposed separate frozen ERE histories |
-| GRD/ML | Rule grounder + trained reranker; proposed extractor evaluation and ERE training |
-| VER/EVD | Exact typed calculations; proposed multi-claim links and inference assessments |
-| UI | Live single claim and explicit demos; proposed live argument view |
+| GRD/ML | Jev extraction/typed compilation + trained reranker; independent acceptance and ERE training remain open |
+| VER/EVD | Exact per-claim calculations and factual gates; inference/ERE assessments remain proposed |
+| UI | Live parent/subclaim argument view and explicit discussion/screenshot demos; ERE/explanation remain proposed |
 | OPS/NFR | Local reproducibility/CI/logging; proposed cloud training, pipeline, serving and monitoring |
 | AGT/FUT | Optional/deferred scope; explanation alone does not complete debate agents |
 

@@ -1,0 +1,167 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "1fcd6c20d27d182af07670d12a3930a49baa1e3db8c13c57b2a69cffca47aeef",
+  "members": [
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/argument_schema.py",
+      "bytes": 3063,
+      "sha256": "235583504405e2d58d6bd4c3f0970ac1531bdb98ab17bad69aa1548e57027f0f"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/boundary_sensitivity.py",
+      "bytes": 1852,
+      "sha256": "506287c8184644303df37e6c87cf4491a0cdb2f889482c7f96879a04a4dc2290"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/build_golden.py",
+      "bytes": 19104,
+      "sha256": "4e8786738d5f39f727f41fac798223f398531ad64dc022d59602353987c7714f"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/evaluate.py",
+      "bytes": 5931,
+      "sha256": "a15fda2c1900b34b92b1c5ec9a8fa0f1385658be2bb0fc97ef9eb8d6d35a3483"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/extractor.py",
+      "bytes": 13756,
+      "sha256": "5a0c70ba3e3ff815b82eb662f053b8bd596f43bd0aece27f51298852a605a2ca"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/freeze.json",
+      "bytes": 1378,
+      "sha256": "0eb3aba3e3acac3740cf11ac0723412538cf074931268c65142b710eba192a25"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/freeze.py",
+      "bytes": 1264,
+      "sha256": "b6be535da1f2e0647013d6f5f192d66af0b30f15f00bd0761b08f0a5932bcb21"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/handoff.py",
+      "bytes": 3962,
+      "sha256": "b50c3a07734cfe4b81d69161e7f4d4be3dc6822a47b083373bafc7bf7becbdcf"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/package_results.py",
+      "bytes": 5831,
+      "sha256": "ccab77e2e04a07e4abdd7ed6f28b7eb1f115319bb14f3ee7e969421963a34823"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/PLAN.md",
+      "bytes": 16326,
+      "sha256": "28f2592a1491d0c3c1b3200ba507c4231bf56e8883e9c8dcf90349fcd64f6b4b"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/README.md",
+      "bytes": 11291,
+      "sha256": "8affc96d38b428f2fbbdde42b485dd4c77f1d0a3b01ad3b36b5090e3ab9abd47"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/example-ARG-006.json",
+      "bytes": 5190,
+      "sha256": "83615072f28a91f66eb37619af033240daa67e9fbe9397dd16e0d815b7eff2f6"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/example-ARG-016.json",
+      "bytes": 7256,
+      "sha256": "aa14dfbea4888f55d38122666939498ee77a25bf1c1d48bde198743061bbb80b"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/example-ARG-026.json",
+      "bytes": 3376,
+      "sha256": "db6e47ba40df12bb5beded411fb6d8ec25fc9ecf39ef619ff494bc4279b551ad"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/results/summary.json",
+      "bytes": 41839,
+      "sha256": "2b12222dc508b5e4f2a76e1aa4cca2e7b594f71b15840be5889ff118caa40e64"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/run.py",
+      "bytes": 4458,
+      "sha256": "9e1536d9dd7c67ebe95629be354eee820018fefcc23e8a365be6877782dd8e91"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/oracle/handoff.json",
+      "bytes": 172615,
+      "sha256": "fed2eb368dd2df4f6f7d29761143347ebd1f6d12ab934c9aaea404107e3e9c7b"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/oracle/results.json",
+      "bytes": 1433777,
+      "sha256": "38b7ba3b0760c13ed9730d76b4814438316efd5dc8873e371fc591c8ed85178f"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/oracle/scored.json",
+      "bytes": 93721,
+      "sha256": "96b2cdbcf3634fc3ea4a2d2436b07df7096c413d48e1d101b96fbd8da8a220c8"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/raw/boundary-sensitivity.json",
+      "bytes": 4923,
+      "sha256": "564482cdd4a43f7f04c7b362722fc7e114fd5b2918f7c59b952bf5d7db47d2a4"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/raw/handoff.json",
+      "bytes": 171613,
+      "sha256": "92010286736e37918c4108d6e74fb170740c03e559bbf5768a37793307edfb01"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/raw/results.json",
+      "bytes": 2316507,
+      "sha256": "72bd327f47bc3b05a50712ba820cac5d2dc1fd59eb49a1039520af30f0075504"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/raw/scored.json",
+      "bytes": 109300,
+      "sha256": "c21e7f1bc84332f528277d9c2da75e12778b01d64d06de209a29f257ec64356e"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/runs/reference/handoff.json",
+      "bytes": 172618,
+      "sha256": "cc8c61986dd4339b91755b4ea3aa3a0b5a28be2cdfb7b487a6e27f0a9185f55c"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/schema.json",
+      "bytes": 5804,
+      "sha256": "d53453e3c4cd9a63be085a928e259ea510009ad510e69ea3f7193ee76272e147"
+    },
+    {
+      "path": "experiments/harel/argument-decomposition-2026-11-04/test_experiment.py",
+      "bytes": 5377,
+      "sha256": "36627dc94424612622fffe485fc4464fcb0e767fa90591fcea60ff7cc3da5364"
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/pyproject.toml",
+      "bytes": 262,
+      "sha256": "2d6ee0126a4b6727442178ca957f5961e999e3824c15edf0a8adb91e05c26e8c"
+    },
+    {
+      "path": "experiments/harel/jev-grounding-v2-2026-11-04/uv.lock",
+      "bytes": 24364,
+      "sha256": "2863176c8b2a3499cb47f9be244430b03da6b638b1053bdce295db0f55fd4e83"
+    },
+    {
+      "path": "golden_dataset/arguments/.gitattributes",
+      "bytes": 115,
+      "sha256": "3619d14cf4810104b1bb82ae844c4c1f3d2858a8a04ea38f0597d0f0fa5189b3"
+    },
+    {
+      "path": "golden_dataset/arguments/CASES.md",
+      "bytes": 36292,
+      "sha256": "29eb71820c13bd5767c9f0b8d8df56e9e87861467fb31101b42049b1c1d81f7e"
+    },
+    {
+      "path": "golden_dataset/arguments/README.md",
+      "bytes": 2124,
+      "sha256": "f988630b568e43470e2cdae6f67c558515095004b204977729bf0ac11fc40169"
+    },
+    {
+      "path": "golden_dataset/arguments/v1.json",
+      "bytes": 89542,
+      "sha256": "83ec381882fff5974a0777ced5259111d24e28e9ef3a0df3d0d2199e2cbfe757"
+    }
+  ],
+  "verification": "Frozen inputs verified, provider answers checked, local secret excluded, archive members hashed."
+}

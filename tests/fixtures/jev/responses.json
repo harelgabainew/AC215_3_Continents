@@ -1,0 +1,4093 @@
+{
+  "ARG-006": {
+    "schema_version": "0.9.0",
+    "analysis_id": "1f7e22f5-36f1-41b8-a502-11228b104323",
+    "execution_mode": "live",
+    "submitted_text": "Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.",
+    "snapshot_id": null,
+    "model_version": "cross-encoder-16cd8f0835fdc919",
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "Inflation rose from January 2020 to January 2021",
+          "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_id": "CPIAUCSL",
+          "geography": "United States",
+          "period_a": "2020-01-01",
+          "period_b": "2021-01-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 1982-1984=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-01",
+              "2021-01"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "CPIAUCNS:2019-01-01",
+            "series_id": "CPIAUCNS",
+            "date": "2019-01-01",
+            "value": "251.712",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.045772Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCNS:2020-01-01",
+            "series_id": "CPIAUCNS",
+            "date": "2020-01-01",
+            "value": "257.971",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.045772Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCNS:2021-01-01",
+            "series_id": "CPIAUCNS",
+            "date": "2021-01-01",
+            "value": "261.582",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.045772Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2019-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2019-01-01",
+            "value": "252.561",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.045772Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2020-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2020-01-01",
+            "value": "259.127",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.045772Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2021-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2021-01-01",
+            "value": "262.687",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.045772Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768 — does not hold; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572 — does not hold",
+          "expression": "CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768 — does not hold; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572 — does not hold",
+          "result": "-1.225924",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "CPIAUCNS:2019-01-01",
+            "CPIAUCNS:2020-01-01",
+            "CPIAUCNS:2021-01-01",
+            "CPIAUCSL:2019-01-01",
+            "CPIAUCSL:2020-01-01",
+            "CPIAUCSL:2021-01-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768 — does not hold; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768 — does not hold; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572 — does not hold",
+        "selected_series": {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIAUCSL#2",
+          "score": 0.323196,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "applied",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": -11.477278709411621,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "unemployment rose from March 2020 to March 2021",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2020-03-01",
+          "period_b": "2021-03-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-03",
+              "2021-03"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2020-03-01",
+            "series_id": "UNRATE",
+            "date": "2020-03-01",
+            "value": "4.4",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.053409Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2021-03-01",
+            "series_id": "UNRATE",
+            "date": "2021-03-01",
+            "value": "6.1",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.053409Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2020-03, 2021-03: 6.1 higher 4.4 — holds",
+          "expression": "UNRATE 2020-03, 2021-03: 6.1 higher 4.4 — holds",
+          "result": "1.7",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2020-03-01",
+            "UNRATE:2021-03-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 — holds",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "reviewed metric alias match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "applied",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": -4.593016147613525,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Inflation rose from January 2020 to January 2021",
+          "start": 0,
+          "end": 48,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "unemployment rose from March 2020 to March 2021",
+          "start": 61,
+          "end": 108,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1"
+          ],
+          "conclusion_id": "C2",
+          "premise_combination": "all_of",
+          "relation": "asserted_inference",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": {
+            "text": "therefore",
+            "start": 50,
+            "end": 59
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": "; therefore, ",
+            "start": 48,
+            "end": 61
+          },
+          {
+            "text": ".",
+            "start": 108,
+            "end": 109
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. CPIAUCSL 2020-01, 2021-01: 1.373844 higher 2.599768 — does not hold; CPIAUCNS 2020-01, 2021-01: 1.39977 higher 2.486572 — does not hold",
+        "resolved_text": "Inflation rose from January 2020 to January 2021",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 — holds",
+        "resolved_text": "unemployment rose from March 2020 to March 2021",
+        "source_context": {},
+        "result_id": "C2"
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "failed",
+        "reason": "Argument not supported as stated: required factual checks failed for C1. Other claims retain their own verdicts.",
+        "assessment_status": "not_assessed",
+        "ere_status": "blocked"
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "ARG-019": {
+    "schema_version": "0.9.0",
+    "analysis_id": "b36df215-f9e2-4323-9d32-11ef4a983461",
+    "execution_mode": "live",
+    "submitted_text": "Inflation was above 5% in May 2022. Wage growth was below 4% in May 2022. Combining those observations, real wage growth was negative in May 2022.",
+    "snapshot_id": null,
+    "model_version": "cross-encoder-16cd8f0835fdc919",
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "Inflation was above 5% in May 2022",
+          "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_id": "CPIAUCSL",
+          "geography": "United States",
+          "period_a": "2022-05-01",
+          "period_b": "2022-05-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "above",
+          "claimed_quantity": "5",
+          "claimed_quantity_unit": "absolute",
+          "unit": "Index 1982-1984=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "value",
+            "left": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2022-05"
+            ],
+            "operator": "above",
+            "quantity": "5",
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "CPIAUCNS:2021-05-01",
+            "series_id": "CPIAUCNS",
+            "date": "2021-05-01",
+            "value": "269.195",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.063017Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCNS:2022-05-01",
+            "series_id": "CPIAUCNS",
+            "date": "2022-05-01",
+            "value": "292.296",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.063017Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2021-05-01",
+            "series_id": "CPIAUCSL",
+            "date": "2021-05-01",
+            "value": "268.383",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.063017Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2022-05-01",
+            "series_id": "CPIAUCSL",
+            "date": "2022-05-01",
+            "value": "291.298",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.063017Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "CPIAUCSL 2022-05: 8.538171 above 5 — holds; CPIAUCNS 2022-05: 8.581512 above 5 — holds",
+          "expression": "CPIAUCSL 2022-05: 8.538171 above 5 — holds; CPIAUCNS 2022-05: 8.581512 above 5 — holds",
+          "result": "8.538171",
+          "unit": "percent",
+          "evidence_ids": [
+            "CPIAUCNS:2021-05-01",
+            "CPIAUCNS:2022-05-01",
+            "CPIAUCSL:2021-05-01",
+            "CPIAUCSL:2022-05-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2022-05: 8.538171 above 5 — holds; CPIAUCNS 2022-05: 8.581512 above 5 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2022-05: 8.538171 above 5 — holds; CPIAUCNS 2022-05: 8.581512 above 5 — holds",
+        "selected_series": {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIAUCSL#2",
+          "score": 0.32865804,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 10,
+            "rank": 10
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Inflation was above 5% in May 2022. Wage growth was below 4% in May 2022. Combining those observations, real wage growth was negative in May 2022.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Inflation was above 5% in May 2022",
+          "start": 0,
+          "end": 34,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "Wage growth was below 4% in May 2022",
+          "start": 36,
+          "end": 72,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "real wage growth was negative in May 2022",
+          "start": 104,
+          "end": 145,
+          "id": "C3",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1",
+            "C2"
+          ],
+          "conclusion_id": "C3",
+          "premise_combination": "all_of",
+          "relation": "asserted_inference",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": {
+            "text": "Combining those observations",
+            "start": 74,
+            "end": 102
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ". ",
+            "start": 34,
+            "end": 36
+          },
+          {
+            "text": ". Combining those observations, ",
+            "start": 72,
+            "end": 104
+          },
+          {
+            "text": ".",
+            "start": 145,
+            "end": 146
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "joint_relation_C2:marker",
+        "spans:end_1"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. CPIAUCSL 2022-05: 8.538171 above 5 — holds; CPIAUCNS 2022-05: 8.581512 above 5 — holds",
+        "resolved_text": "Inflation was above 5% in May 2022",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "needs_clarification",
+        "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+        "resolved_text": "Wage growth was below 4% in May 2022",
+        "source_context": {},
+        "result_id": null
+      },
+      {
+        "statement_id": "C3",
+        "status": "needs_clarification",
+        "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+        "resolved_text": "real wage growth was negative in May 2022",
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "gate": "unresolved",
+        "reason": "Extraction or relationship structure needs review before assessing this argument.",
+        "assessment_status": "not_assessed",
+        "ere_status": "blocked"
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-011": {
+    "schema_version": "0.9.0",
+    "analysis_id": "e86b4665-08dc-4810-bb36-4e24eee3cb8f",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE rose from January 2019 to June 2019.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE rose from January 2019 to June 2019",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2019-01-01",
+          "period_b": "2019-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2019-01",
+              "2019-06"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2019-01-01",
+            "series_id": "UNRATE",
+            "date": "2019-01-01",
+            "value": "4.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.077627Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2019-06-01",
+            "series_id": "UNRATE",
+            "date": "2019-06-01",
+            "value": "3.6",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.077627Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2019-01, 2019-06: 3.6 higher 4 — does not hold",
+          "expression": "UNRATE 2019-01, 2019-06: 3.6 higher 4 — does not hold",
+          "result": "-0.4",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2019-01-01",
+            "UNRATE:2019-06-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2019-01, 2019-06: 3.6 higher 4 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2019-01, 2019-06: 3.6 higher 4 — does not hold",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE rose from January 2019 to June 2019.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE rose from January 2019 to June 2019",
+          "start": 0,
+          "end": 42,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 42,
+            "end": 43
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2019-01, 2019-06: 3.6 higher 4 — does not hold",
+        "resolved_text": "UNRATE rose from January 2019 to June 2019",
+        "source_context": {},
+        "result_id": "C1"
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-015": {
+    "schema_version": "0.9.0",
+    "analysis_id": "bb606065-f09a-435f-8d5b-1a25541e5c03",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE did not rise from January 2020 to February 2020.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE did not rise from January 2020 to February 2020.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE did not rise from January 2020 to February 2020",
+          "start": 0,
+          "end": 54,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": true,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 54,
+            "end": 55
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "needs_clarification",
+        "reason": "Explicit negation needs review; it is not converted to the opposite comparison.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-024": {
+    "schema_version": "0.9.0",
+    "analysis_id": "fd73b49b-ba5d-4e07-b815-3fc8ca41c6e8",
+    "execution_mode": "live",
+    "submitted_text": "If UNRATE rose from January 2013 to February 2013, then PAYEMS fell from March 2013 to April 2013.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "If UNRATE rose from January 2013 to February 2013, then PAYEMS fell from March 2013 to April 2013.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE rose from January 2013 to February 2013",
+          "start": 3,
+          "end": 49,
+          "id": "C1",
+          "assertion_mode": "hypothetical",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "PAYEMS fell from March 2013 to April 2013",
+          "start": 56,
+          "end": 97,
+          "id": "C2",
+          "assertion_mode": "hypothetical",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1"
+          ],
+          "conclusion_id": "C2",
+          "premise_combination": "all_of",
+          "relation": "conditional",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": {
+            "text": "then",
+            "start": 51,
+            "end": 55
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": "If ",
+            "start": 0,
+            "end": 3
+          },
+          {
+            "text": ", then ",
+            "start": 49,
+            "end": 56
+          },
+          {
+            "text": ".",
+            "start": 97,
+            "end": 98
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "joint_relation_C1:marker"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      },
+      {
+        "statement_id": "C2",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "unsupported",
+        "reason": "This relationship structure is not supported for factual gating.",
+        "assessment_status": "not_assessed",
+        "ere_status": "unsupported"
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-026": {
+    "schema_version": "0.9.0",
+    "analysis_id": "33ce3f12-c517-4f8a-b340-464538caf35d",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE rose from January 2015 to February 2015 and PAYEMS fell during the same period.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE rose from January 2015 to February 2015",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2015-01-01",
+          "period_b": "2015-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2015-01",
+              "2015-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2015-01-01",
+            "series_id": "UNRATE",
+            "date": "2015-01-01",
+            "value": "5.7",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.083296Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2015-02-01",
+            "series_id": "UNRATE",
+            "date": "2015-02-01",
+            "value": "5.5",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.083296Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2015-01, 2015-02: 5.5 higher 5.7 — does not hold",
+          "expression": "UNRATE 2015-01, 2015-02: 5.5 higher 5.7 — does not hold",
+          "result": "-0.2",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2015-01-01",
+            "UNRATE:2015-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2015-01, 2015-02: 5.5 higher 5.7 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2015-01, 2015-02: 5.5 higher 5.7 — does not hold",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "PAYEMS fell from January 2015 to February 2015",
+          "metric": "All Employees, Total Nonfarm",
+          "series_id": "PAYEMS",
+          "geography": "United States",
+          "period_a": "2015-01-01",
+          "period_b": "2015-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Thousands of Persons",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2015-01",
+              "2015-02"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": -1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "PAYEMS:2015-01-01",
+            "series_id": "PAYEMS",
+            "date": "2015-01-01",
+            "value": "140568",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.086488Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "PAYEMS:2015-02-01",
+            "series_id": "PAYEMS",
+            "date": "2015-02-01",
+            "value": "140827",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.086488Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "PAYEMS 2015-01, 2015-02: 140827 lower 140568 — does not hold",
+          "expression": "PAYEMS 2015-01, 2015-02: 140827 lower 140568 — does not hold",
+          "result": "259",
+          "unit": "Thousands of Persons",
+          "evidence_ids": [
+            "PAYEMS:2015-01-01",
+            "PAYEMS:2015-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. PAYEMS 2015-01, 2015-02: 140827 lower 140568 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. PAYEMS 2015-01, 2015-02: 140827 lower 140568 — does not hold",
+        "selected_series": {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PAYEMS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE rose from January 2015 to February 2015 and PAYEMS fell during the same period.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE rose from January 2015 to February 2015",
+          "start": 0,
+          "end": 46,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "PAYEMS fell during the same period",
+          "start": 51,
+          "end": 85,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "C1",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": " and ",
+            "start": 46,
+            "end": 51
+          },
+          {
+            "text": ".",
+            "start": 85,
+            "end": 86
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "joint_relation_C2:marker",
+        "spans:end_2"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2015-01, 2015-02: 5.5 higher 5.7 — does not hold",
+        "resolved_text": "UNRATE rose from January 2015 to February 2015",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. PAYEMS 2015-01, 2015-02: 140827 lower 140568 — does not hold",
+        "resolved_text": "PAYEMS fell from January 2015 to February 2015",
+        "source_context": {
+          "date": {
+            "text": "from January 2015 to February 2015",
+            "start": 12,
+            "end": 46,
+            "reference": "C1"
+          }
+        },
+        "result_id": "C2"
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-034": {
+    "schema_version": "0.9.0",
+    "analysis_id": "708c3083-a0ae-4cd0-b635-4d6ea416e873",
+    "execution_mode": "live",
+    "submitted_text": "CPIAUCSL rose from January 2003 to February 2003 or UNRATE fell from March 2003 to April 2003; either observation supports the conclusion that PAYEMS rose from May 2003 to June 2003.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C3",
+          "claim_text": "PAYEMS rose from May 2003 to June 2003",
+          "metric": "All Employees, Total Nonfarm",
+          "series_id": "PAYEMS",
+          "geography": "United States",
+          "period_a": "2003-05-01",
+          "period_b": "2003-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Thousands of Persons",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2003-05",
+              "2003-06"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "PAYEMS:2003-05-01",
+            "series_id": "PAYEMS",
+            "date": "2003-05-01",
+            "value": "130197",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.090996Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "PAYEMS:2003-06-01",
+            "series_id": "PAYEMS",
+            "date": "2003-06-01",
+            "value": "130186",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.090996Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "PAYEMS 2003-05, 2003-06: 130186 higher 130197 — does not hold",
+          "expression": "PAYEMS 2003-05, 2003-06: 130186 higher 130197 — does not hold",
+          "result": "-11",
+          "unit": "Thousands of Persons",
+          "evidence_ids": [
+            "PAYEMS:2003-05-01",
+            "PAYEMS:2003-06-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. PAYEMS 2003-05, 2003-06: 130186 higher 130197 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. PAYEMS 2003-05, 2003-06: 130186 higher 130197 — does not hold",
+        "selected_series": {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PAYEMS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "CPIAUCSL rose from January 2003 to February 2003 or UNRATE fell from March 2003 to April 2003; either observation supports the conclusion that PAYEMS rose from May 2003 to June 2003.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "CPIAUCSL rose from January 2003 to February 2003",
+          "start": 0,
+          "end": 48,
+          "id": "C1",
+          "assertion_mode": "alternative",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "UNRATE fell from March 2003 to April 2003",
+          "start": 52,
+          "end": 93,
+          "id": "C2",
+          "assertion_mode": "alternative",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "PAYEMS rose from May 2003 to June 2003",
+          "start": 143,
+          "end": 181,
+          "id": "C3",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1",
+            "C2"
+          ],
+          "conclusion_id": "C3",
+          "premise_combination": "any_of",
+          "relation": "asserted_inference",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": {
+            "text": "supports the conclusion that",
+            "start": 114,
+            "end": 142
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [
+        "C1",
+        "C2"
+      ],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": " or ",
+            "start": 48,
+            "end": 52
+          },
+          {
+            "text": "; either observation supports the conclusion that ",
+            "start": 93,
+            "end": 143
+          },
+          {
+            "text": ".",
+            "start": 181,
+            "end": 182
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "joint_relation_C1:marker",
+        "joint_relation_C2:marker"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      },
+      {
+        "statement_id": "C2",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      },
+      {
+        "statement_id": "C3",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. PAYEMS 2003-05, 2003-06: 130186 higher 130197 — does not hold",
+        "resolved_text": "PAYEMS rose from May 2003 to June 2003",
+        "source_context": {},
+        "result_id": "C3"
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "gate": "unsupported",
+        "reason": "This relationship structure is not supported for factual gating.",
+        "assessment_status": "not_assessed",
+        "ere_status": "unsupported"
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-036": {
+    "schema_version": "0.9.0",
+    "analysis_id": "68653485-8357-49cf-b29d-c1d04b632c23",
+    "execution_mode": "live",
+    "submitted_text": "CPIAUCSL rose from January 2005 to February 2005 because UNRATE fell from March 2005 to April 2005. PAYEMS rose from May 2005 to June 2005.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "CPIAUCSL rose from January 2005 to February 2005",
+          "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_id": "CPIAUCSL",
+          "geography": "United States",
+          "period_a": "2005-01-01",
+          "period_b": "2005-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 1982-1984=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2005-01",
+              "2005-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "CPIAUCSL:2005-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2005-01-01",
+            "value": "191.600",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.094975Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2005-02-01",
+            "series_id": "CPIAUCSL",
+            "date": "2005-02-01",
+            "value": "192.400",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.094975Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "CPIAUCSL 2005-01, 2005-02: 192.4 higher 191.6 — holds",
+          "expression": "CPIAUCSL 2005-01, 2005-02: 192.4 higher 191.6 — holds",
+          "result": "0.8",
+          "unit": "index points",
+          "evidence_ids": [
+            "CPIAUCSL:2005-01-01",
+            "CPIAUCSL:2005-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2005-01, 2005-02: 192.4 higher 191.6 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2005-01, 2005-02: 192.4 higher 191.6 — holds",
+        "selected_series": {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIAUCSL#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "UNRATE fell from March 2005 to April 2005",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2005-03-01",
+          "period_b": "2005-04-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2005-03",
+              "2005-04"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": -1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2005-03-01",
+            "series_id": "UNRATE",
+            "date": "2005-03-01",
+            "value": "5.2",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.097034Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2005-04-01",
+            "series_id": "UNRATE",
+            "date": "2005-04-01",
+            "value": "5.2",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.097034Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2005-03, 2005-04: 5.2 lower 5.2 — does not hold",
+          "expression": "UNRATE 2005-03, 2005-04: 5.2 lower 5.2 — does not hold",
+          "result": "0",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2005-03-01",
+            "UNRATE:2005-04-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2005-03, 2005-04: 5.2 lower 5.2 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2005-03, 2005-04: 5.2 lower 5.2 — does not hold",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C3",
+          "claim_text": "PAYEMS rose from May 2005 to June 2005",
+          "metric": "All Employees, Total Nonfarm",
+          "series_id": "PAYEMS",
+          "geography": "United States",
+          "period_a": "2005-05-01",
+          "period_b": "2005-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Thousands of Persons",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2005-05",
+              "2005-06"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "PAYEMS:2005-05-01",
+            "series_id": "PAYEMS",
+            "date": "2005-05-01",
+            "value": "133689",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.099148Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "PAYEMS:2005-06-01",
+            "series_id": "PAYEMS",
+            "date": "2005-06-01",
+            "value": "133948",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.099148Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "PAYEMS 2005-05, 2005-06: 133948 higher 133689 — holds",
+          "expression": "PAYEMS 2005-05, 2005-06: 133948 higher 133689 — holds",
+          "result": "259",
+          "unit": "Thousands of Persons",
+          "evidence_ids": [
+            "PAYEMS:2005-05-01",
+            "PAYEMS:2005-06-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. PAYEMS 2005-05, 2005-06: 133948 higher 133689 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. PAYEMS 2005-05, 2005-06: 133948 higher 133689 — holds",
+        "selected_series": {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PAYEMS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "CPIAUCSL rose from January 2005 to February 2005 because UNRATE fell from March 2005 to April 2005. PAYEMS rose from May 2005 to June 2005.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "CPIAUCSL rose from January 2005 to February 2005",
+          "start": 0,
+          "end": 48,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "UNRATE fell from March 2005 to April 2005",
+          "start": 57,
+          "end": 98,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "PAYEMS rose from May 2005 to June 2005",
+          "start": 100,
+          "end": 138,
+          "id": "C3",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C2"
+          ],
+          "conclusion_id": "C1",
+          "premise_combination": "all_of",
+          "relation": "asserted_inference",
+          "inference_kind": "causal",
+          "polarity": "positive",
+          "connective": {
+            "text": "because",
+            "start": 49,
+            "end": 56
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "incomplete",
+        "outside_statement_spans": [
+          {
+            "text": " because ",
+            "start": 48,
+            "end": 57
+          },
+          {
+            "text": ". ",
+            "start": 98,
+            "end": 100
+          },
+          {
+            "text": ".",
+            "start": 138,
+            "end": 139
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "groups:coverage",
+        "model flagged incomplete/uncertain clause coverage",
+        "spans:end_2",
+        "spans:end_3"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. CPIAUCSL 2005-01, 2005-02: 192.4 higher 191.6 — holds",
+        "resolved_text": "CPIAUCSL rose from January 2005 to February 2005",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2005-03, 2005-04: 5.2 lower 5.2 — does not hold",
+        "resolved_text": "UNRATE fell from March 2005 to April 2005",
+        "source_context": {},
+        "result_id": "C2"
+      },
+      {
+        "statement_id": "C3",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. PAYEMS 2005-05, 2005-06: 133948 higher 133689 — holds",
+        "resolved_text": "PAYEMS rose from May 2005 to June 2005",
+        "source_context": {},
+        "result_id": "C3"
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C2",
+          "C1"
+        ],
+        "gate": "unresolved",
+        "reason": "Extraction or relationship structure needs review before assessing this argument.",
+        "assessment_status": "not_assessed",
+        "ere_status": "blocked"
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-045": {
+    "schema_version": "0.9.0",
+    "analysis_id": "3b318e8b-cdc5-4dcb-b89a-49bff44b8572",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE was below FEDFUNDS in June 2018.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE was below FEDFUNDS in June 2018",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2018-06-01",
+          "period_b": "2018-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "cross",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": {
+              "series": [
+                "FEDFUNDS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "periods": [
+              "2018-06"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "FEDFUNDS:2018-06-01",
+            "series_id": "FEDFUNDS",
+            "date": "2018-06-01",
+            "value": "1.82",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.102058Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2018-06-01",
+            "series_id": "UNRATE",
+            "date": "2018-06-01",
+            "value": "4.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.102058Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82 — does not hold",
+          "expression": "UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82 — does not hold",
+          "result": "2.18",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "FEDFUNDS:2018-06-01",
+            "UNRATE:2018-06-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82 — does not hold",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE was below FEDFUNDS in June 2018.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE was below FEDFUNDS in June 2018",
+          "start": 0,
+          "end": 38,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 38,
+            "end": 39
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. UNRATE versus FEDFUNDS 2018-06: 4 lower 1.82 — does not hold",
+        "resolved_text": "UNRATE was below FEDFUNDS in June 2018",
+        "source_context": {},
+        "result_id": "C1"
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-007": {
+    "schema_version": "0.9.0",
+    "analysis_id": "98edcb32-7f87-4125-8efe-33f77961f325",
+    "execution_mode": "live",
+    "submitted_text": "Can you check the unemployment rate?",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Can you check the unemployment rate?",
+      "status": "no_claims",
+      "statements": [],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "completeness_certified": false,
+        "reason": "No asserted or hypothetical economic proposition selected",
+        "unhandled_text": "Can you check the unemployment rate?"
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "refined",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-029": {
+    "schema_version": "0.9.0",
+    "analysis_id": "40d7c24d-04ef-4218-9711-47c04fba3620",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE rose from January 2018 to February 2018. It fell from March 2018 to April 2018.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE rose from January 2018 to February 2018",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2018-01-01",
+          "period_b": "2018-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2018-01",
+              "2018-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2018-01-01",
+            "series_id": "UNRATE",
+            "date": "2018-01-01",
+            "value": "4.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.105566Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2018-02-01",
+            "series_id": "UNRATE",
+            "date": "2018-02-01",
+            "value": "4.1",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.105566Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2018-01, 2018-02: 4.1 higher 4 — holds",
+          "expression": "UNRATE 2018-01, 2018-02: 4.1 higher 4 — holds",
+          "result": "0.1",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2018-01-01",
+            "UNRATE:2018-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2018-01, 2018-02: 4.1 higher 4 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2018-01, 2018-02: 4.1 higher 4 — holds",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "UNRATE fell from March 2018 to April 2018",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2018-03-01",
+          "period_b": "2018-04-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2018-03",
+              "2018-04"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": -1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2018-03-01",
+            "series_id": "UNRATE",
+            "date": "2018-03-01",
+            "value": "4.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.107774Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2018-04-01",
+            "series_id": "UNRATE",
+            "date": "2018-04-01",
+            "value": "4.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.107774Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2018-03, 2018-04: 4 lower 4 — does not hold",
+          "expression": "UNRATE 2018-03, 2018-04: 4 lower 4 — does not hold",
+          "result": "0",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2018-03-01",
+            "UNRATE:2018-04-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2018-03, 2018-04: 4 lower 4 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2018-03, 2018-04: 4 lower 4 — does not hold",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE rose from January 2018 to February 2018. It fell from March 2018 to April 2018.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE rose from January 2018 to February 2018",
+          "start": 0,
+          "end": 46,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "It fell from March 2018 to April 2018",
+          "start": 48,
+          "end": 85,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "C1"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ". ",
+            "start": 46,
+            "end": 48
+          },
+          {
+            "text": ".",
+            "start": 85,
+            "end": 86
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "joint_relation_C2:marker",
+        "spans:end_2"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. UNRATE 2018-01, 2018-02: 4.1 higher 4 — holds",
+        "resolved_text": "UNRATE rose from January 2018 to February 2018",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2018-03, 2018-04: 4 lower 4 — does not hold",
+        "resolved_text": "UNRATE fell from March 2018 to April 2018",
+        "source_context": {
+          "subject": {
+            "text": "UNRATE",
+            "start": 0,
+            "end": 6,
+            "reference": "C1"
+          }
+        },
+        "result_id": "C2"
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-047": {
+    "schema_version": "0.9.0",
+    "analysis_id": "fa979250-3098-4074-90a5-2140f8af2bbe",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE rose last month compared with the month before.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE rose last month compared with the month before.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE rose last month compared with the month before",
+          "start": 0,
+          "end": 53,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 53,
+            "end": 54
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "spans:end_1"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "needs_clarification",
+        "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+        "resolved_text": "UNRATE rose last month compared with the month before",
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-049": {
+    "schema_version": "0.9.0",
+    "analysis_id": "883229ac-6b85-4d73-b427-4ee345ab0128",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE rose from January 2014 to February 2014",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2014-01-01",
+          "period_b": "2014-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2014-01",
+              "2014-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2014-01-01",
+            "series_id": "UNRATE",
+            "date": "2014-01-01",
+            "value": "6.6",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.120741Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2014-02-01",
+            "series_id": "UNRATE",
+            "date": "2014-02-01",
+            "value": "6.7",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.120741Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2014-01, 2014-02: 6.7 higher 6.6 — holds",
+          "expression": "UNRATE 2014-01, 2014-02: 6.7 higher 6.6 — holds",
+          "result": "0.1",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2014-01-01",
+            "UNRATE:2014-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2014-01, 2014-02: 6.7 higher 6.6 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2014-01, 2014-02: 6.7 higher 6.6 — holds",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "PAYEMS rose from January 2014 to February 2014",
+          "metric": "All Employees, Total Nonfarm",
+          "series_id": "PAYEMS",
+          "geography": "United States",
+          "period_a": "2014-01-01",
+          "period_b": "2014-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Thousands of Persons",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2014-01",
+              "2014-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "PAYEMS:2014-01-01",
+            "series_id": "PAYEMS",
+            "date": "2014-01-01",
+            "value": "137561",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.122953Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "PAYEMS:2014-02-01",
+            "series_id": "PAYEMS",
+            "date": "2014-02-01",
+            "value": "137712",
+            "units": "Thousands of Persons",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.122953Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "PAYEMS 2014-01, 2014-02: 137712 higher 137561 — holds",
+          "expression": "PAYEMS 2014-01, 2014-02: 137712 higher 137561 — holds",
+          "result": "151",
+          "unit": "Thousands of Persons",
+          "evidence_ids": [
+            "PAYEMS:2014-01-01",
+            "PAYEMS:2014-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. PAYEMS 2014-01, 2014-02: 137712 higher 137561 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. PAYEMS 2014-01, 2014-02: 137712 higher 137561 — holds",
+        "selected_series": {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PAYEMS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C3",
+          "claim_text": "CPIAUCSL rose from January 2014 to February 2014",
+          "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "series_id": "CPIAUCSL",
+          "geography": "United States",
+          "period_a": "2014-01-01",
+          "period_b": "2014-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 1982-1984=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2014-01",
+              "2014-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "CPIAUCSL:2014-01-01",
+            "series_id": "CPIAUCSL",
+            "date": "2014-01-01",
+            "value": "235.288",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.125072Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "CPIAUCSL:2014-02-01",
+            "series_id": "CPIAUCSL",
+            "date": "2014-02-01",
+            "value": "235.547",
+            "units": "Index 1982-1984=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-04T18:26:32.125072Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "CPIAUCSL 2014-01, 2014-02: 235.547 higher 235.288 — holds",
+          "expression": "CPIAUCSL 2014-01, 2014-02: 235.547 higher 235.288 — holds",
+          "result": "0.259",
+          "unit": "index points",
+          "evidence_ids": [
+            "CPIAUCSL:2014-01-01",
+            "CPIAUCSL:2014-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2014-01, 2014-02: 235.547 higher 235.288 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2014-01, 2014-02: 235.547 higher 235.288 — holds",
+        "selected_series": {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIAUCSL#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C4",
+          "claim_text": "FEDFUNDS rose from January 2014 to February 2014",
+          "metric": "Federal Funds Effective Rate",
+          "series_id": "FEDFUNDS",
+          "geography": "As defined by the FRED series",
+          "period_a": "2014-01-01",
+          "period_b": "2014-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "FEDFUNDS"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2014-01",
+              "2014-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "FEDFUNDS:2014-01-01",
+            "series_id": "FEDFUNDS",
+            "date": "2014-01-01",
+            "value": "0.07",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.127164Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "FEDFUNDS:2014-02-01",
+            "series_id": "FEDFUNDS",
+            "date": "2014-02-01",
+            "value": "0.07",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.127164Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "FEDFUNDS 2014-01, 2014-02: 0.07 higher 0.07 — does not hold",
+          "expression": "FEDFUNDS 2014-01, 2014-02: 0.07 higher 0.07 — does not hold",
+          "result": "0",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "FEDFUNDS:2014-01-01",
+            "FEDFUNDS:2014-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is refuted. FEDFUNDS 2014-01, 2014-02: 0.07 higher 0.07 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is refuted. FEDFUNDS 2014-01, 2014-02: 0.07 higher 0.07 — does not hold",
+        "selected_series": {
+          "series_id": "FEDFUNDS",
+          "title": "Federal Funds Effective Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "FEDFUNDS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C5",
+          "claim_text": "HOUST rose from January 2014 to February 2014",
+          "metric": "New Privately-Owned Housing Units Started: Total Units",
+          "series_id": "HOUST",
+          "geography": "As defined by the FRED series",
+          "period_a": "2014-01-01",
+          "period_b": "2014-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Thousands of Units",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "HOUST"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2014-01",
+              "2014-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "HOUST:2014-01-01",
+            "series_id": "HOUST",
+            "date": "2014-01-01",
+            "value": "888.0",
+            "units": "Thousands of Units",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.129198Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/HOUST",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "HOUST:2014-02-01",
+            "series_id": "HOUST",
+            "date": "2014-02-01",
+            "value": "944.0",
+            "units": "Thousands of Units",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.129198Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/HOUST",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "HOUST 2014-01, 2014-02: 944 higher 888 — holds",
+          "expression": "HOUST 2014-01, 2014-02: 944 higher 888 — holds",
+          "result": "56",
+          "unit": "Thousands of Units",
+          "evidence_ids": [
+            "HOUST:2014-01-01",
+            "HOUST:2014-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. HOUST 2014-01, 2014-02: 944 higher 888 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. HOUST 2014-01, 2014-02: 944 higher 888 — holds",
+        "selected_series": {
+          "series_id": "HOUST",
+          "title": "New Privately-Owned Housing Units Started: Total Units",
+          "units": "Thousands of Units",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "HOUST#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/HOUST",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C6",
+          "claim_text": "INDPRO rose from January 2014 to February 2014",
+          "metric": "Industrial Production: Total Index",
+          "series_id": "INDPRO",
+          "geography": "As defined by the FRED series",
+          "period_a": "2014-01-01",
+          "period_b": "2014-02-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "higher",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 2017=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v1",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "INDPRO"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2014-01",
+              "2014-02"
+            ],
+            "operator": "higher",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "INDPRO:2014-01-01",
+            "series_id": "INDPRO",
+            "date": "2014-01-01",
+            "value": "100.1599",
+            "units": "Index 2017=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.131267Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "INDPRO:2014-02-01",
+            "series_id": "INDPRO",
+            "date": "2014-02-01",
+            "value": "100.9168",
+            "units": "Index 2017=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-11-04T18:26:32.131267Z",
+            "realtime_start": "2026-11-04",
+            "realtime_end": "2026-11-04",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "INDPRO 2014-01, 2014-02: 100.9168 higher 100.1599 — holds",
+          "expression": "INDPRO 2014-01, 2014-02: 100.9168 higher 100.1599 — holds",
+          "result": "0.7569",
+          "unit": "Index 2017=100",
+          "evidence_ids": [
+            "INDPRO:2014-01-01",
+            "INDPRO:2014-02-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. INDPRO 2014-01, 2014-02: 100.9168 higher 100.1599 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. INDPRO 2014-01, 2014-02: 100.9168 higher 100.1599 — holds",
+        "selected_series": {
+          "series_id": "INDPRO",
+          "title": "Industrial Production: Total Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "INDPRO#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v1"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "UNRATE rose from January 2014 to February 2014",
+          "start": 0,
+          "end": 46,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "PAYEMS rose from January 2014 to February 2014",
+          "start": 48,
+          "end": 94,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "CPIAUCSL rose from January 2014 to February 2014",
+          "start": 96,
+          "end": 144,
+          "id": "C3",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "FEDFUNDS rose from January 2014 to February 2014",
+          "start": 146,
+          "end": 194,
+          "id": "C4",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "HOUST rose from January 2014 to February 2014",
+          "start": 196,
+          "end": 241,
+          "id": "C5",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "INDPRO rose from January 2014 to February 2014",
+          "start": 243,
+          "end": 289,
+          "id": "C6",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ". ",
+            "start": 46,
+            "end": 48
+          },
+          {
+            "text": ". ",
+            "start": 94,
+            "end": 96
+          },
+          {
+            "text": ". ",
+            "start": 144,
+            "end": 146
+          },
+          {
+            "text": ". ",
+            "start": 194,
+            "end": 196
+          },
+          {
+            "text": ". ",
+            "start": 241,
+            "end": 243
+          },
+          {
+            "text": ".",
+            "start": 289,
+            "end": 290
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "spans:end_1"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. UNRATE 2014-01, 2014-02: 6.7 higher 6.6 — holds",
+        "resolved_text": "UNRATE rose from January 2014 to February 2014",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. PAYEMS 2014-01, 2014-02: 137712 higher 137561 — holds",
+        "resolved_text": "PAYEMS rose from January 2014 to February 2014",
+        "source_context": {},
+        "result_id": "C2"
+      },
+      {
+        "statement_id": "C3",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. CPIAUCSL 2014-01, 2014-02: 235.547 higher 235.288 — holds",
+        "resolved_text": "CPIAUCSL rose from January 2014 to February 2014",
+        "source_context": {},
+        "result_id": "C3"
+      },
+      {
+        "statement_id": "C4",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is refuted. FEDFUNDS 2014-01, 2014-02: 0.07 higher 0.07 — does not hold",
+        "resolved_text": "FEDFUNDS rose from January 2014 to February 2014",
+        "source_context": {},
+        "result_id": "C4"
+      },
+      {
+        "statement_id": "C5",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. HOUST 2014-01, 2014-02: 944 higher 888 — holds",
+        "resolved_text": "HOUST rose from January 2014 to February 2014",
+        "source_context": {},
+        "result_id": "C5"
+      },
+      {
+        "statement_id": "C6",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. INDPRO 2014-01, 2014-02: 100.9168 higher 100.1599 — holds",
+        "resolved_text": "INDPRO rose from January 2014 to February 2014",
+        "source_context": {},
+        "result_id": "C6"
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "EDGE-050": {
+    "schema_version": "0.9.0",
+    "analysis_id": "3dba5286-910e-43cc-a594-1584870a9f36",
+    "execution_mode": "live",
+    "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014. CIVPART rose from January 2014 to February 2014.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014. CIVPART rose from January 2014 to February 2014.",
+      "status": "overflow",
+      "statements": [],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "completeness_certified": false,
+        "unhandled_spans": [
+          {
+            "text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014. CIVPART rose from January 2014 to February 2014.",
+            "start": 0,
+            "end": 339
+          }
+        ],
+        "reason": "Model reported more than six propositions"
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-jev-1",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v1",
+        "model_calls": null,
+        "input_tokens": null,
+        "output_tokens": null
+      }
+    },
+    "executions": [],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-04T18:00:00Z",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  }
+}

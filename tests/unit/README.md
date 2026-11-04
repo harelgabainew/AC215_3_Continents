@@ -2,7 +2,8 @@
 
 The implemented suites cover:
 
-- Rule grounding, relative time, reviewed compositional meanings and examples.
+- Jev transport validation, bounds and failures; factual relationship gates and runtime import boundaries.
+- Historical reference rule grounding and compositional meanings; shared calendars and numerical examples.
 - Exact verification, observation acquisition, provenance and failure/abstention behavior.
 - Retrieval compatibility, metadata normalization/chunking, ingestion and reranker ordering/fallback.
 - API/RAG structured logging and sanitized provider failures.

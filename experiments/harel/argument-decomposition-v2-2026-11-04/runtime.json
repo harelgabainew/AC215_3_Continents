@@ -1,0 +1,22 @@
+{
+  "finished_at_utc": "2026-11-04T17:29:25.174593+00:00",
+  "status": "Both task-owned experiment containers stopped and removed after final retrieval.",
+  "removed_containers": [
+    "antagonist-argument-v2-rag",
+    "antagonist-argument-v2-chroma"
+  ],
+  "index": "Preserved isolated antagonist-jev-v2-chroma volume; original index volume not mounted",
+  "model_cache": "Existing weights and encoder cache mounted read-only",
+  "network": "Preserved antagonist-jev-v2 network",
+  "other_containers_after": [
+    "the-antagonist-web-1 exited",
+    "the-antagonist-api-1 exited",
+    "the-antagonist-rag_api-1 exited",
+    "the-antagonist-ingest-1 exited",
+    "the-antagonist-chroma-1 exited",
+    "gateway exited",
+    "processor exited"
+  ],
+  "fred_observation_calls": 0,
+  "production_source_changes": false
+}

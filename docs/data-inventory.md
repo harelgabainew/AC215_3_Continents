@@ -53,6 +53,28 @@ The frozen semantic manifest matches the dataset raw SHA256 `047cda8240d82e834ae
 
 `golden_dataset/verify_claims.py` rewrites labels. Use `scripts/evaluate_golden.py` to evaluate the frozen labels; do not regenerate answers during an integrity audit. Keep dated runs distinct: tracked October 18 integrated live evidence measured 163/174, while a later ignored October 20 run measured 159/174 with four HTTP 503 failures.
 
+## Added during the November 4 argument integration
+
+The pre-integration inventory above and its machine-readable snapshot remain
+historical measurements. Current small-data identity is checked by
+[`data/manifest.json`](../data/manifest.json), which now also inventories:
+
+- `golden_dataset/arguments/`: agent-authored argument development/edge cases and
+  source-span/link labels, with their own [provenance](../golden_dataset/arguments/README.md).
+- Dated `experiments/harel/jev-grounding*`, `argument-decomposition*` and
+  `argument-fred-handoff*`: selected prompts, captured model outputs, evaluation
+  reports and downstream handoff evidence. Keep their original limitations.
+- `tests/fixtures/jev/`: compressed actual model/FRED recordings, replay response
+  envelopes and independent live-calculation evidence. See the [fixture guide](../tests/fixtures/jev/README.md).
+- `docs/milestones/ms3/evidence/`: actual production-pipeline/browser receipts and
+  validation records, separate from experimental scores.
+
+Compressed `.gz` recordings and `.zip` evidence archives are hashed as raw bytes.
+These additions do not alter the existing catalog, model weights, old golden
+labels, DVC pointer or historical provider snapshots. They are regression and
+selected-live evidence, not a prepared ERE training corpus or an independently
+reviewed extraction acceptance set. They require no new DVC bulk publication.
+
 ## Saved local numerical histories and experimental outputs
 
 | Path | Files / size | Provenance and status |
@@ -83,7 +105,8 @@ The active app's separate Docker volume `the-antagonist_chroma` exists while ser
 - `fred_series_413ed9a86f179cef`: 1,000 embeddings; an older collection.
 - `fred_series_embeddinggemma2`: one embedding; an older collection.
 
-The original volume remains stopped and unchanged. Its current contents differ from the old seven-file DVC snapshot; the existing `data/index-backup.dvc` still identifies that historical snapshot. A separate legacy volume, `the-antagonist-pre-pr45-1792511200648`, has a Docker-reported size of 19.83 MB. Encoder caches `the-antagonist_hf-cache` (1.521 GB) and `antagonist-training-hf-cache` (183.5 MB) are redistributable model caches, not curated project data. The legacy and encoder-cache sizes are Docker display values, not byte-accurate archive inventories.
+At that pre-integration inspection the original volume remained stopped and unchanged.
+Later runtime startup may use that volume; this inventory is not a live container-status report. Its current contents differ from the old seven-file DVC snapshot; the existing `data/index-backup.dvc` still identifies that historical snapshot. A separate legacy volume, `the-antagonist-pre-pr45-1792511200648`, has a Docker-reported size of 19.83 MB. Encoder caches `the-antagonist_hf-cache` (1.521 GB) and `antagonist-training-hf-cache` (183.5 MB) are redistributable model caches, not curated project data. The legacy and encoder-cache sizes are Docker display values, not byte-accurate archive inventories.
 
 The isolated **local DVC preflight passed** with DVC 3.67.1: add the selected
 artifacts, push to an isolated local filesystem remote, then pull into a fresh

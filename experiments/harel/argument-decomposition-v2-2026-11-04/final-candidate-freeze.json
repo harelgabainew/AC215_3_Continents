@@ -1,0 +1,13 @@
+{
+  "selected_at_utc": "2026-11-04T17:28:46.463092+00:00",
+  "graph_arm": "refined",
+  "schema_runner": "ground_natural.py",
+  "schema_prompt_arm": "targeted",
+  "selection_basis": "Same graph pipeline; targeted natural-metric candidate scores 60/62 supported edge plus 10/10 natural. Includes retrospective validation selection, not a fresh final holdout.",
+  "not_production": true,
+  "source_sha256": {
+    "pipeline.py": "b1b4b2581b1ae85fc6bb46d94932bca06b602720eb23be2ef9910cf17772df48",
+    "ground_natural.py": "fe644a66ca7275a38d346a125244f1b9a54681a73951a5c8b829ca7de527d5a8",
+    "argument_schema.py": "e2a467e8a228ad7a2e3de742823023537f739c2a75e06292567b19f71f1352fa"
+  }
+}

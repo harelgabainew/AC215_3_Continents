@@ -1,0 +1,92 @@
+{
+  "started_at": "2026-11-04T18:53:01.468539+00:00",
+  "purpose": "Live production argument integration smoke; selected examples, not an accuracy benchmark.",
+  "cases": [
+    {
+      "name": "single",
+      "expected_statement_count": 1,
+      "statement_count": 1,
+      "executions": [
+        "verified"
+      ],
+      "verdicts": [
+        "SUPPORTED"
+      ],
+      "gates": [],
+      "duration_seconds": 3.94
+    },
+    {
+      "name": "linked",
+      "expected_statement_count": 2,
+      "statement_count": 2,
+      "executions": [
+        "verified",
+        "verified"
+      ],
+      "verdicts": [
+        "REFUTED",
+        "SUPPORTED"
+      ],
+      "gates": [
+        "failed"
+      ],
+      "duration_seconds": 10.95
+    },
+    {
+      "name": "three",
+      "expected_statement_count": 3,
+      "statement_count": 3,
+      "executions": [
+        "verified",
+        "verified",
+        "verified"
+      ],
+      "verdicts": [
+        "SUPPORTED",
+        "SUPPORTED",
+        "REFUTED"
+      ],
+      "gates": [],
+      "duration_seconds": 9.74
+    },
+    {
+      "name": "amount",
+      "expected_statement_count": 1,
+      "statement_count": 1,
+      "executions": [
+        "verified"
+      ],
+      "verdicts": [
+        "SUPPORTED"
+      ],
+      "gates": [],
+      "duration_seconds": 3.85
+    },
+    {
+      "name": "annual",
+      "expected_statement_count": 1,
+      "statement_count": 1,
+      "executions": [
+        "verified"
+      ],
+      "verdicts": [
+        "REFUTED"
+      ],
+      "gates": [],
+      "duration_seconds": 3.91
+    },
+    {
+      "name": "cross",
+      "expected_statement_count": 1,
+      "statement_count": 1,
+      "executions": [
+        "verified"
+      ],
+      "verdicts": [
+        "REFUTED"
+      ],
+      "gates": [],
+      "duration_seconds": 4.45
+    }
+  ]
+}

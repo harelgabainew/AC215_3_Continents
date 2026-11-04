@@ -3,6 +3,7 @@ WORKDIR /app/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY apps/web ./
+COPY tests/fixtures/jev/responses.json /app/tests/fixtures/jev/responses.json
 COPY packages/contracts/schemas /app/packages/contracts/schemas
 RUN npm run check
 

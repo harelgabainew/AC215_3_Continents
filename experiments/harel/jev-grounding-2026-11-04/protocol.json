@@ -1,0 +1,77 @@
+{
+  "protocol_version": "jev-six-slot-comparison-v1",
+  "adapter_version": "jev-six-slot-candidates-v1",
+  "model": "jev-1.14.0",
+  "sdk": "typesafe-sdk==0.7.5",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "scope": "Isolated extraction comparison only: no production changes, FRED calls, numerical verification, training, ERE, or causal validity claims.",
+  "dataset_policy": {
+    "original": "ml/data/evaluation/grounding_development.json",
+    "original_cases": 30,
+    "companion": "paraphrases.json",
+    "companion_cases": 30,
+    "interpretation": "Reused development material plus meaning-preserving agent-authored paraphrases. Neither is an independently held-out natural-language benchmark.",
+    "freeze": "Freeze adapter, prompts, candidate policy and thresholds before evaluation. Do not tune them or revise cases using API evaluation results. Any subsequent revision requires a new recorded protocol/run.",
+    "prompt_exclusions": ["case IDs", "expected labels", "expected slots", "baseline predictions", "observed numerical values", "per-case gold examples"],
+    "baseline": "Existing production parser in its separate locked environment, mapped into the same six-slot task without repairing its interpretation. Preserve richer/unrepresentable results separately."
+  },
+  "target_slots": ["series_id", "period_a", "period_b", "operator", "claimed_quantity", "claimed_quantity_unit"],
+  "candidate_policy": {
+    "fixed_series": ["UNRATE", "PAYEMS", "CPIAUCSL"],
+    "selection": "Identical fixed three-series context for every case; not RAG retrieval, not series selected using gold labels.",
+    "metadata_allowlist": ["series_id", "title", "units", "frequency", "seasonal_adjustment", "provider"],
+    "dates": "Only source-literal ISO YYYY-MM-DD, English Month YYYY, Month day YYYY, or day Month YYYY, including common month abbreviations. No implicit year, relative-date resolution or calendar completion beyond mapping an explicit monthly period to day 1.",
+    "date_order": "Jev selects the earlier baseline and later target and expresses the later value relative to the earlier one. Code rejects reversed/equal dates rather than silently changing the interpretation.",
+    "relative_percent_baseline": "A relative-percent assertion whose stated baseline is later than its target is out of scope. Reordering dates and reversing direction would change the percent denominator; never preserve the old magnitude while doing so. The unsupported-qualifier Noul checks this semantic condition; date-order validation alone cannot establish it.",
+    "quantities": "Numeric literal spans outside detected dates/year-only temporal tokens. Retain offsets/raw spans and decimal spelling. Remove valid thousands separators only; never round or infer a quantity. Four-digit year-range literals followed by recognized amount units remain quantity candidates.",
+    "units": "Source-literal percentage point(s), index point(s), jobs, persons, thousand jobs/persons, percent or %. Normalize whitespace/case and % to percent; preserve singular/plural labels.",
+    "empty_candidates": "Provide a no_candidate placeholder to keep Choice requests well formed; it is never a grounded value. Irrelevant amount/unit choices are ignored.",
+    "limits": "No silent truncation: reject request construction if a Choice would exceed 255 options. Limit input to the existing API's 8000-character text boundary.",
+    "coverage_record": "Each request records date span count, distinct valid first-day monthly dates, amount/unit span counts and whether two explicit monthly dates exist. This measures candidate availability, not gold coverage or semantic accuracy."
+  },
+  "semantic_policy": {
+    "bare_unemployment": "Default to the U.S. general unemployment rate, consistent with reviewed project aliases.",
+    "bare_employment": "Ambiguous; do not assume total nonfarm payroll employment.",
+    "index_and_rate": "CPI level is distinct from inflation rate. Do not map an inflation-rate assertion to CPIAUCSL level.",
+    "qualifiers": "Geography, subgroup and seasonal-adjustment qualifiers must match the series. Causal, multiple-claim, every-month/monotonic, first-release/vintage, annual/relative-period, year-over-year, forecast, and amount-bound claims are outside the six-slot representation.",
+    "negation": "An explicit equality or did-not-change statement is unchanged. Did-not-rise/did-not-fall cannot uniquely select the direction and must abstain.",
+    "amount": "Positive literal change magnitude only, paired with higher/lower. Percent means relative change; percentage points mean absolute change in UNRATE. Approximate relative percent uses legacy rounding semantics; approximate absolute quantities cannot be preserved by these slots.",
+    "reviewed_units": {
+      "UNRATE": ["percentage point", "percentage points", "percent"],
+      "PAYEMS": ["jobs", "persons", "thousand jobs", "thousand persons", "percent"],
+      "CPIAUCSL": ["index point", "index points", "percent"]
+    }
+  },
+  "routing": {
+    "threshold": 0.8,
+    "calibration": "Predeclared conservative heuristic, not calibrated on this task. Requiring several gates can compound abstention. Vendor confidence is not the probability that the answer is correct.",
+    "positive_nouls": ["series_fit", "dated_period_scope", "direction_scope"],
+    "positive_rule": "All required positive Nouls must be >= 0.8.",
+    "unsupported_rule": "unsupported_qualifiers must be <= 0.2.",
+    "amount_rule": "amount_present >= 0.8 activates quantity/unit choices and requires unit_compatible >= 0.8; <= 0.2 sets both quantity slots to null and ignores their Choices/unit gate. Intermediate probability abstains.",
+    "choice_rule": "Selected option probability must be >= 0.8 for every required Choice. Store the complete probabilities and vendor confidence, but do not treat confidence as independent corroboration.",
+    "local_validation": "Selected values must come from the request's literal candidates; regenerate inventories to check provenance. Validate finite probabilities, candidate IDs, calendar dates, first-day monthly dates, chronological order, exact positive decimal strings and reviewed series/unit compatibility.",
+    "statuses": {
+      "grounded": "All applicable model gates and deterministic slot validation pass.",
+      "abstained": "A valid provider response fails predeclared model routing gates.",
+      "code_rejected": "Model routing passes but local representation/candidate validation rejects; also covers malformed caller request context.",
+      "invalid_response": "Provider answer IDs, types, choices or probability schemas are malformed. This is not semantic abstention."
+    }
+  },
+  "measurement": {
+    "requests": "One claim per API request, all independent slot/gate questions together. Root runner records raw request/response, frozen file hashes, model version, response status and errors.",
+    "latency": "Measure wall-clock duration of each live request; report warm/cold and errors separately. Cached replays are not live latency observations.",
+    "retry_policy": "Runner declares retries explicitly; initial experiment uses no automatic retries.",
+    "usage": "Record returned input_tokens and output_tokens; missing counts stay unknown. No model-provided cost or latency field is assumed.",
+    "estimated_cost": "At the documented November 4 rate: input_tokens * 0.042 / 1000000 USD; output tokens free. This is an estimate, not an invoice or subscription entitlement.",
+    "evaluation": "Report exact six-slot match and abstention policy against the frozen references; retain partial slot results, invalid responses, local code rejection, candidate coverage, and baseline representation limits separately. Do not claim causal reasoning, factual verification, catalog-wide quality, or held-out generalization."
+  },
+  "sources": [
+    "https://docs.typesafe.ai/primitives",
+    "https://docs.typesafe.ai/primitives/choice",
+    "https://docs.typesafe.ai/confidence",
+    "https://docs.typesafe.ai/models",
+    "https://docs.typesafe.ai/cookbooks/pre_parsed_value_extraction_cookbook",
+    "https://docs.typesafe.ai/model-jaggedness"
+  ]
+}

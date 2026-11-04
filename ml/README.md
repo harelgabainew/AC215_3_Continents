@@ -1,4 +1,4 @@
-# Claim grounding and reranker export
+# Jev interpretation and reranker export
 
 Harel and Martin share MS3 implementation; the existing experiment and its
 recorded authorship remain unchanged. The only project-trained model used by the application is the
@@ -7,8 +7,8 @@ still required for retrieval; it was not trained by this project.
 
 | Location | Responsibility |
 |---|---|
-| `src/antagonist_ml/inference/grounding.py` | Existing full-sentence grammar plus compositional fallback; exact IDs and reviewed phrases, no trained selector |
-| `src/antagonist_ml/inference/composition.py` | Separately extracts metrics, periods, operations and quantities; rejects unreviewed qualifiers |
+| `src/antagonist_ml/inference/argument_extraction.py`, `argument_context.py` | Source spans, statement attributes, asserted links and inherited context |
+| `src/antagonist_ml/inference/jev_grounding.py`, `jev_questions.py`, `grounding_compiler.py` | Sequential model selections and native typed compilation; no numerical truth decisions |
 | `src/antagonist_ml/inference/check_periods.py` | Exact monthly, quarterly, reviewed annual/fiscal and daily/weekly observation requirements |
 | `src/antagonist_ml/inference/time_resolution.py` | One reference clock, relative periods and frequency-aware date validation |
 | `catalog.py`, `periods.py`, `examples.py` under the package | Shared series definitions, required observation dates and generated example claims |
@@ -61,3 +61,7 @@ unchanged. See [integration results](../golden_dataset/integration-report-2026-1
 One previously unsupported development fixture (plain "unemployment rate") is now
 an accepted U.S. alias; its expectation was updated deliberately. Golden text,
 labels and `checks.jsonl` were not changed.
+
+The old regex grounder is retired from runtime; historical reference tests live
+under `tests/reference/`. No production module imports experiments or test labels.
+See the [current argument flow](../docs/architecture/argument-verification-flow.md).

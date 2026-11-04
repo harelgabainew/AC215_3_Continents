@@ -33,7 +33,7 @@ def candidate():
 
 @pytest.fixture
 def claim(candidate):
-    from antagonist_ml.inference.grounding import ClaimGrounder, EXAMPLE
+    from tests.reference.grounding import ClaimGrounder, EXAMPLE
 
     return ClaimGrounder().ground(EXAMPLE, [candidate])
 

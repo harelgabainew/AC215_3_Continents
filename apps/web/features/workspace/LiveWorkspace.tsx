@@ -9,12 +9,19 @@ import {
 } from '@/components/ui/sheet';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
 
+import ArgumentWorkspace from './ArgumentWorkspace';
 import LiveClaimsScreen from '@/features/claims/LiveClaimsScreen';
 import LivePerspectivesScreen from '@/features/perspectives/LivePerspectivesScreen';
 import type { LiveWorkspaceProps } from '@/state/live-types';
 import { useLiveWorkspace } from '@/state/use-live-workspace';
 export { default as LiveEvidenceMap } from '@/features/evidence/LiveEvidenceMap';
 export default function LiveWorkspace(props: LiveWorkspaceProps) {
+  if (props.response.argument)
+    return <ArgumentWorkspace key={props.response.analysis_id} {...props} />;
+  return <LegacyResultWorkspace {...props} />;
+}
+
+function LegacyResultWorkspace(props: LiveWorkspaceProps) {
   const state = useLiveWorkspace(props);
   const { evidenceOpen, setEvidenceOpen, response, context, step, headingRef } =
     state;

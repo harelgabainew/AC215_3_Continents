@@ -1,0 +1,472 @@
+{
+  "provenance": "Twelve new agent-authored cases frozen before natural-metric variant outputs; no independent human review. Repository metric conventions define references.",
+  "cases": [
+    {
+      "id": "NAT-001",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Inflation rose from February 2017 to March 2017.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation rose from February 2017 to March 2017",
+            "start": 0,
+            "end": 47,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL",
+            "CPIAUCNS"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2017-02",
+            "2017-03"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      }
+    },
+    {
+      "id": "NAT-002",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Inflation fell from August 2023 to September 2023.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation fell from August 2023 to September 2023",
+            "start": 0,
+            "end": 49,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL",
+            "CPIAUCNS"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2023-08",
+            "2023-09"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      }
+    },
+    {
+      "id": "NAT-003",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Core inflation rose from April 2018 to May 2018.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Core inflation rose from April 2018 to May 2018",
+            "start": 0,
+            "end": 47,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPILFESL",
+            "CPILFENS"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2018-04",
+            "2018-05"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      }
+    },
+    {
+      "id": "NAT-004",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "PCE inflation fell from July 2022 to August 2022.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "PCE inflation fell from July 2022 to August 2022",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "PCEPI"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2022-07",
+            "2022-08"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      }
+    },
+    {
+      "id": "NAT-005",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Core PCE inflation rose from February 2020 to March 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Core PCE inflation rose from February 2020 to March 2020",
+            "start": 0,
+            "end": 56,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "PCEPILFE"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2020-02",
+            "2020-03"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      }
+    },
+    {
+      "id": "NAT-006",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Unemployment fell from August 2021 to September 2021.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment fell from August 2021 to September 2021",
+            "start": 0,
+            "end": 52,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2021-08",
+            "2021-09"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      }
+    },
+    {
+      "id": "NAT-007",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Real GDP rose from Q3 2017 to Q4 2017.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Real GDP rose from Q3 2017 to Q4 2017",
+            "start": 0,
+            "end": 37,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "GDPC1"
+          ],
+          "transform": "level",
+          "periods": [
+            "2017Q3",
+            "2017Q4"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      }
+    },
+    {
+      "id": "NAT-008",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Consumer prices rose from November 2019 to December 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Consumer prices rose from November 2019 to December 2019",
+            "start": 0,
+            "end": 56,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL",
+            "CPIAUCNS"
+          ],
+          "transform": "level",
+          "periods": [
+            "2019-11",
+            "2019-12"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      }
+    },
+    {
+      "id": "NAT-009",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "The federal funds rate rose from January 2023 to February 2023.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "The federal funds rate rose from January 2023 to February 2023",
+            "start": 0,
+            "end": 62,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "FEDFUNDS"
+          ],
+          "transform": "level",
+          "periods": [
+            "2023-01",
+            "2023-02"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      }
+    },
+    {
+      "id": "NAT-010",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Oil prices fell from January 3, 2023 to January 4, 2023.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Oil prices fell from January 3, 2023 to January 4, 2023",
+            "start": 0,
+            "end": 55,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "DCOILWTICO",
+            "DCOILBRENTEU"
+          ],
+          "transform": "level",
+          "periods": [
+            "2023-01-03",
+            "2023-01-04"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      }
+    },
+    {
+      "id": "NAT-011",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Unemployment among left-handed plumbers rose from May 2019 to June 2019.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Unemployment among left-handed plumbers rose from May 2019 to June 2019",
+            "start": 0,
+            "end": 71,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained",
+          "reason": "Unreviewed population or geography must not be replaced by a broader series"
+        }
+      }
+    },
+    {
+      "id": "NAT-012",
+      "family": "natural_metric_conventions",
+      "split": "reserved",
+      "submitted_text": "Inflation in Atlantis fell from July 2020 to August 2020.",
+      "reference_date": "2026-10-18",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation in Atlantis fell from July 2020 to August 2020",
+            "start": 0,
+            "end": 56,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [],
+        "expected_limit_status": "within_limit"
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained",
+          "reason": "Unreviewed population or geography must not be replaced by a broader series"
+        }
+      }
+    }
+  ]
+}

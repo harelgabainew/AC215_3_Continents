@@ -34,6 +34,7 @@ The tracked [root template](../../.env.example) lists the current runtime inputs
 | Variable | Required / default | Consumer |
 |---|---|---|
 | `FRED_API_KEY` | Required for live analysis; no default | Analysis API only |
+| `JEV_API_KEY` | Required for structured argument extraction; no regex fallback | Analysis API only |
 | `RERANKER_MODE` | `active`; alternatives `shadow` or `off` | RAG API |
 | `RERANKER_MODEL_PATH` | `/app/artifacts/series-reranker-v1` | RAG API; path inside container |
 
@@ -72,3 +73,9 @@ shared logs. The explicit metadata-refresh command loads `.env` on the host.
 If a key is exposed, revoke/replace it with FRED and review where it was published.
 A dedicated sentinel-secret rehearsal remains unrecorded; these configuration
 checks do not claim an audit of every historical image, log or artifact.
+
+Pam: provision `JEV_API_KEY` as a backend secret beside the FRED key and allow
+outbound `https://api.typesafe.ai`. Confirm the pinned Jev model and monitor
+per-argument latency, token usage and errors. Never place either key in browser
+build variables. API/frontend contract 0.9.0 must deploy together. ERE credentials
+and hosting remain a separate task.

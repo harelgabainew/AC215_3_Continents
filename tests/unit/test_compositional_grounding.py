@@ -5,11 +5,11 @@ import pytest
 
 from antagonist_contracts import Observation
 from antagonist_ml.catalog import CATALOG
-from antagonist_ml.inference.composition import CompositionalGrounder
+from tests.reference.composition import CompositionalGrounder
 from antagonist_ml.inference.check_periods import observation_day, required_observations
 from antagonist_api.verification.compositional_verifier import verify_check
-from antagonist_ml.inference.grounding import ClaimGrounder
-from antagonist_api.orchestration.analysis_pipeline import AnalysisPipeline
+from tests.reference.grounding import ClaimGrounder
+from tests.reference.analysis_pipeline import AnalysisPipeline
 from test_time_grounding import candidate_for
 
 

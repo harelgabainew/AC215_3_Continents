@@ -19,7 +19,7 @@ from fastapi.testclient import TestClient
 from antagonist_ml.catalog import CATALOG
 from antagonist_api.main import create_app
 from antagonist_api.observations import ObservationClient
-from antagonist_api.orchestration.analysis_pipeline import AnalysisPipeline
+from tests.reference.analysis_pipeline import AnalysisPipeline
 from scripts.evaluate_golden import prediction
 
 HERE = Path(__file__).resolve().parent

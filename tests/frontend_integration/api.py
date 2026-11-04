@@ -6,7 +6,7 @@ No production environment switch or fallback can activate these sources.
 
 from antagonist_contracts import Observation, SeriesCandidate
 from antagonist_api.main import create_app
-from antagonist_api.orchestration.analysis_pipeline import AnalysisPipeline
+from tests.reference.analysis_pipeline import AnalysisPipeline
 
 
 class TestSources:
@@ -50,3 +50,23 @@ class TestSources:
 
 sources = TestSources()
 app = create_app(AnalysisPipeline(retriever=sources, observations=sources))
+
+# Argument cases exercise the NEW production pipeline with recorded external
+# model/RAG/FRED responses. Existing MS2 browser cases remain reference regressions.
+from tests.argument_helpers import RECORDINGS, replay_pipeline
+from pytest import MonkeyPatch
+reference_pipeline = app.state.pipeline
+
+
+class BrowserPipeline:
+    def analyze(self, text, **kwargs):
+        case = next((key for key,row in RECORDINGS['graphs'].items()
+                     if row['prediction']['submitted_text']==text), None)
+        if case is None:
+            return reference_pipeline.analyze(text, **kwargs)
+        with MonkeyPatch.context() as patch:
+            pipeline,_=replay_pipeline(case,patch)
+            return pipeline.analyze(text, reference_date='2026-10-18')
+
+
+app.state.pipeline = BrowserPipeline()

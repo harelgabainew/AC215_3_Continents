@@ -1,24 +1,28 @@
 # Analysis API
 
-The implemented path is reranked metadata retrieval -> exact ID/alias grounding
-with explicit date/operator rules -> bounded official FRED observation requests ->
-deterministic comparison, across a pinned 1,000-series catalog.
-UNRATE, PAYEMS and CPIAUCSL also support reviewed natural-language aliases and amount claims.
-DGS30 additionally accepts reviewed 30-year Treasury yield aliases. Relative dates
-use one captured reference date and IANA time zone per analysis; ambiguous ranges
-abstain. See [grounding time context](../../docs/milestones/ms2/grounding-time-context.md).
+The API accepts one person's argument, extracts its statements with Jev, retrieves
+metadata for each eligible factual claim, compiles native checks, fetches bounded
+FRED observations and runs the existing deterministic verifiers. Relationship
+factual gates are separate from claim verdicts. ERE is not implemented.
 
-- `GET /api/v1/health`: process liveness, no external requests.
-- `GET /api/v1/ready`: executes the example through retrieval and FRED; 503 until it works.
-- `POST /api/v1/analyze`: one text claim; returns contract v0.8.0.
-- `GET /api/v1/examples`: all 1,000 series with three executable examples each; no numeric values.
-- 422: invalid request; 501: discussion input; 503: dependency failure.
-- 200: supported/refuted claim or a reasoned abstention. Service failure never becomes a verdict.
+See the [implemented argument flow](../../docs/architecture/argument-verification-flow.md)
+for exact stages, limits, UI behavior and source files.
 
-Start everything from the repository root with `docker compose up --build -d`.
-The API is at http://127.0.0.1:8002/docs; the frontend uses its same-origin proxy.
+- `GET /api/v1/health`: process liveness; no external calls.
+- `GET /api/v1/ready`: a small live Jev/RAG/FRED example; 503 until it works.
+- `POST /api/v1/analyze`: `input_type: single_claim`, one person's argument;
+  returns contract 0.9.0 with zero to six statement executions and independent results.
+- `GET /api/v1/examples`: 1,000 catalog series and template examples, no values;
+  template availability does not certify model extraction accuracy.
+- 422: invalid input. 501: multi-person discussion. 503: extraction or total
+  dependency failure. Partial per-claim failures stay visible in a 200 response.
+- A calculated `REFUTED` result is a factual outcome, not an operational failure.
 
-For local API development while Docker serves retrieval:
+Start from the repository root with `docker compose up --build -d`. The backend
+requires `JEV_API_KEY` and `FRED_API_KEY`. Compose loads the root `.env`; the server
+only reads its environment. API docs: http://127.0.0.1:8002/docs.
+
+For local development with a running RAG service:
 
 ```powershell
 $env:PYTHONPATH = 'services/api/src'
@@ -26,73 +30,33 @@ $env:RAG_API_URL = 'http://127.0.0.1:8001'
 uv run --project services/api --locked --env-file .env python -m uvicorn antagonist_api.main:app --port 8003
 ```
 
-The server reads `FRED_API_KEY` from its environment. It does not read or expose
-the root .env itself. Compose and the explicit uv flag load that file.
-The API does not load trained artifacts or mount `artifacts/`. The former
-`GROUNDING_MODEL_PATH` and `VERDICT_MODEL_PATH` settings are removed.
-RAG owns MiniLM inference; its optional `reranking` provenance passes through
-`SeriesCandidate` separately from cosine distance. `model_version` identifies
-the applied reranker, or is null. Grounding remains rule-based and the verifier
-is the sole source of verdicts. See [active integration](../../docs/milestones/ms2/reranker-active.md).
+Jev uses a thin backend `httpx` adapter matching the tested System One protocol;
+no SDK dependency or separate experiment environment is required. Credentials
+never enter browser variables. `argument_pipeline.py` owns the runtime path;
+`argument_gate.py` owns factual prerequisites. The old regex grounder and
+`analysis_pipeline.py` were removed from runtime. No silent fallback exists.
 
-New calculations: positive-baseline relative percentages, monthly year-over-year
-comparisons, and complete calendar-year means for the three reviewed monthly
-series. Missing months abstain. Retrieval metadata must match the catalog and
-embedding/document versions; incompatible retrieval or provider failures return
-503. Reranker failure instead preserves retrieval order and adds a warning.
+The request supports up to six extracted propositions within 240 tokens and
+8,000 characters. Negation, hypothetical statements and OR alternatives are
+explicitly skipped or returned for clarification. Conflicting model selections
+cannot turn an OR alternative into an independently asserted factual claim.
 
-Current scope and validation evidence: [1,000-series expansion](../../docs/milestones/ms2/fred-1000-expansion.md).
-Tests: [root test guide](../../tests/README.md).
+Each analysis owns its acquisition state. Jev has a 64-call/180-second session
+budget with three concurrent sessions. RAG lookups and FRED requests share the
+300-second analysis deadline; every FRED HTTP attempt, including a current-only
+retry, counts against the 256-request limit. Browser cancellation prevents
+subsequent model, retrieval and observation requests; an in-flight HTTP request
+can still finish within its timeout. API response timeout is 310 seconds.
 
-The staged golden-grounding integration adds reviewed metric phrases, common
-comparison wording, thresholds, directed amount changes, monthly year-over-year
-rates and reviewed cross-series comparisons. `ClaimSpec.verification_check`
-explicitly records the additional interpretation; the original grammar and its
-relative-date, exact-amount and annual-mean behavior remain in place.
-`verification/compositional_verifier.py` validates all required observations and
-provenance before exact rational arithmetic. All alternative readings must agree.
-Unknown wording requests clarification rather than proving catalog absence.
+The RAG service owns embeddings and the trained cross-encoder. Retrieved metadata
+still must match the pinned catalog/chunk/embedding provenance. Candidate scores
+are not truth probabilities. Model metadata is preserved separately from Jev's
+`grounding.model`, prompt and compiler versions.
 
-The retrieval adapter supplements semantic candidates with real indexed exact-ID
-records for independently recognized metrics. It still validates chunk/catalog
-provenance, and never manufactures an indexed candidate. No runtime imports an
-experiment or the golden answer specifications. See the
-[dataset integration report](../../golden_dataset/integration-report-2026-10-18.md).
+Structured logs carry request correlation through retrieval, Jev stages and
+argument completion. Logs contain model identity, stage timing and token usage;
+no raw argument, provider response or credentials. HTTP client logs stay at WARNING.
+Use `docker compose logs api rag_api` to inspect the same `X-Request-ID`.
 
-## Implementation map and next boundary
-
-The active routes are defined in `src/antagonist_api/main.py`.
-`orchestration/analysis_pipeline.py` composes `retrieval.py`, the shared ML
-grounder, `observations.py` and the deterministic modules under `verification/`.
-`logger.py` supplies the logging behavior below.
-
-The separate `routes/`, `models/`, `config.py` and `dependencies.py` files are
-comment-only scaffolds; they are not alternative active implementations.
-Discussion and multimodal modules are also placeholders. The
-[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) makes argument extraction,
-independent subclaim checks, ERE client integration and an evidence-preserving
-explanation upcoming work. Harel and Martin share that implementation; Pam owns
-cloud deployment. Until it lands, discussion requests still return 501 and the
-API does not serve ERE predictions.
-
-## Logs
-
-Both this API and the RAG service write one JSON object per line to stdout
-(`python-json-logger`, configured in `logger.py`). Every line has `service`,
-`levelname`, `name` and `message`; lines written during a request also carry a
-`correlation_id`. It is taken from an incoming `X-Request-ID` header (or
-generated), returned in the response header and forwarded to the RAG service,
-so one claim can be followed across both:
-
-```powershell
-docker compose logs api rag_api | Select-String '"correlation_id": "<id>"'
-```
-
-Each request logs `request_completed` (method, path, status, duration). Health
-and readiness probes log at DEBUG unless they fail. `analysis_completed` records
-the verdict, eligibility, reason codes, chosen series, candidates and per-stage
-timings; `analysis_failed`, `rag_search_failed` and `fred_request_failed`
-identify the failing stage. Claim text is never logged (REQ-NFR-004): only its
-SHA-256 and length. The FRED key is never logged; `httpx` request logging is
-capped at WARNING because FRED URLs contain it. Set `LOG_LEVEL=DEBUG` to include
-probes and per-call RAG/FRED timings.
+Validation: [test guide](../../tests/README.md). Run the opt-in live smoke with
+`uv run --env-file .env --project services/api --locked python scripts/smoke_arguments.py --output <new-directory>`.

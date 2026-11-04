@@ -1,0 +1,7 @@
+{
+  "scanner": "Trivy 0.76.0",
+  "target": "the-antagonist-web:latest",
+  "scan": "HIGH,CRITICAL vulnerabilities in built Nginx runtime image",
+  "high_critical_findings": 0,
+  "image_id": "sha256:5530b2e3d34df422af00fb04c035af88935571e113a6c8134ee6fe222f5ddae6"
+}

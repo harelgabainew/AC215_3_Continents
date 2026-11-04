@@ -4,7 +4,7 @@ import logging
 import os
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
-from time import perf_counter
+from time import perf_counter, monotonic
 import httpx
 from antagonist_contracts import ClaimSpec, Observation
 from antagonist_ml.periods import observation_groups
@@ -34,8 +34,36 @@ def _vintage_unavailable(response: httpx.Response) -> bool:
 
 
 class ObservationClient:
-    def __init__(self, api_key: str | None = None):
+    def __init__(
+        self,
+        api_key: str | None = None,
+        *,
+        vintage=None,
+        deadline=None,
+        max_requests=256,
+        cancel_event=None,
+    ):
+        self.vintage, self.deadline, self.max_requests = vintage, deadline, max_requests
+        self.cancel_event = cancel_event
+        self.request_count = 0
         self.api_key = api_key if api_key is not None else os.getenv("FRED_API_KEY", "")
+
+    def _request(self, params):
+        # Every HTTP attempt, including the narrow ALFRED fallback, consumes the
+        # same analysis budget. Never start another request after cancellation.
+        if self.cancel_event is not None and self.cancel_event.is_set():
+            raise DependencyUnavailable("Observation acquisition was cancelled.")
+        remaining = self.deadline - monotonic() if self.deadline is not None else 30
+        if remaining <= 0 or self.request_count >= self.max_requests:
+            raise DependencyUnavailable(
+                "The observation acquisition budget was exceeded."
+            )
+        self.request_count += 1
+        return httpx.get(
+            "https://api.stlouisfed.org/fred/series/observations",
+            params=params,
+            timeout=min(30, remaining),
+        )
 
     def observations(self, claim: ClaimSpec) -> list[Observation]:
         if not self.api_key:
@@ -44,11 +72,21 @@ class ObservationClient:
                 "FRED_API_KEY is missing from the server environment."
             )
         requests = (
-            [(sid, [day]) for sid, day in required_observations(claim.verification_check, CATALOG["series"])]
-            if claim.verification_check else [(claim.series_id, group) for group in observation_groups(claim)]
+            [
+                (sid, [day])
+                for sid, day in required_observations(
+                    claim.verification_check, CATALOG["series"]
+                )
+            ]
+            if claim.verification_check
+            else [(claim.series_id, group) for group in observation_groups(claim)]
         )
         acquired = datetime.now(timezone.utc)
-        realtime = {}
+        realtime = (
+            {"realtime_start": self.vintage, "realtime_end": self.vintage}
+            if self.vintage
+            else {}
+        )
         result = []
         series_id = None
         try:
@@ -65,20 +103,16 @@ class ObservationClient:
                     "units": "lin",
                     "sort_order": "asc",
                 }
-                response = httpx.get(
-                    "https://api.stlouisfed.org/fred/series/observations",
-                    params=params,
-                    timeout=30,
-                )
+                response = self._request(params)
                 if realtime and _vintage_unavailable(response):
                     # Some current-only series (e.g. SP500) reject ALFRED pins.
                     # Retry once, but keep the original interval as the required
                     # provenance below; a newer/different vintage still fails.
-                    LOGGER.info("fred_vintage_pin_unavailable", extra={"series_id": series_id})
-                    response = httpx.get(
-                        "https://api.stlouisfed.org/fred/series/observations",
-                        params={k: v for k, v in params.items() if k not in realtime},
-                        timeout=30,
+                    LOGGER.info(
+                        "fred_vintage_pin_unavailable", extra={"series_id": series_id}
+                    )
+                    response = self._request(
+                        {k: v for k, v in params.items() if k not in realtime}
                     )
                 LOGGER.debug(
                     "fred_request_completed",
@@ -145,7 +179,13 @@ class ObservationClient:
                         )
                     )
             return result
-        except (httpx.HTTPError, ValueError, KeyError, TypeError, InvalidOperation) as error:
+        except (
+            httpx.HTTPError,
+            ValueError,
+            KeyError,
+            TypeError,
+            InvalidOperation,
+        ) as error:
             # Never log str(error) for httpx: the request URL carries the API key.
             LOGGER.error(
                 "fred_request_failed",

@@ -3,7 +3,7 @@
 from decimal import Decimal
 import httpx
 import pytest
-from antagonist_ml.inference.grounding import ClaimGrounder
+from tests.reference.grounding import ClaimGrounder
 from antagonist_ml.periods import ANNUAL_MEAN, observation_groups
 from antagonist_api.observations import ObservationClient
 from antagonist_api.verification.quantitative_verifier import QuantitativeVerifier

@@ -65,7 +65,7 @@ export default function InputScreen({
           <div className="panel-title">
             <span className="small-label">
               {mode === 'claim'
-                ? 'Check one claim against source evidence.'
+                ? 'Check one person’s argument against source evidence.'
                 : 'Illustrative demo · try a discussion or screenshot transcript.'}
             </span>
             {mode !== 'claim' && (

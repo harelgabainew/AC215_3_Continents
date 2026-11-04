@@ -1,4 +1,5 @@
-import { LIVE_EXAMPLE } from '../api/client.ts';
+export const REFERENCE_CLAIM =
+  'The U.S. unemployment rate increased from May 2024 to June 2024.';
 
 /** Synthetic API-shaped test data only; never imported by the app. */
 export const observation = (overrides = {}) => ({
@@ -19,8 +20,8 @@ export const observation = (overrides = {}) => ({
   ...overrides,
 });
 
-export const receipt = (overrides = {}, text = LIVE_EXAMPLE) => ({
-  schema_version: '0.8.0',
+export const receipt = (overrides = {}, text = REFERENCE_CLAIM) => ({
+  schema_version: '0.9.0',
   analysis_id: 'test-analysis',
   execution_mode: 'live',
   submitted_text: text,

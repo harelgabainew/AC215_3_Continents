@@ -1,5 +1,5 @@
 import pytest
-from antagonist_ml.inference.grounding import ClaimGrounder, EXAMPLE
+from tests.reference.grounding import ClaimGrounder, EXAMPLE
 
 
 @pytest.mark.parametrize(

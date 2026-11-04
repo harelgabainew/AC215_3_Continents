@@ -1,7 +1,7 @@
 # Tests
 
 Run from the repository root. Docker Desktop must be running. The root .env is
-needed by Compose interpolation; offline test containers receive no FRED key and
+needed by Compose interpolation; offline test containers receive no provider keys and
 mock external requests. Image builds require network access on first use.
 
 ```powershell
@@ -38,9 +38,9 @@ docker compose -p antagonist-frontend-check -f tests/frontend_integration/compos
 ```
 
 The first suite runs eight workflows on desktop and mobile Chromium (16 checks)
-with Linux visual references and intercepted API responses. The second runs one
-real browser → Nginx → FastAPI → parser/verifier smoke test with synthetic external
-sources. Its separate Compose project has no host ports, live volumes or credentials.
+with Linux visual references and intercepted API responses. The second runs browser → Nginx → FastAPI integration checks for the
+new argument pipeline using recorded Jev/FRED responses and controlled retrieval,
+plus the historical MS2 scenario. Its separate Compose project has no host ports, live volumes or credentials.
 Neither suite proves live FRED availability. Inspect intentional screenshot changes
 in the pinned browser image before updating references.
 
@@ -66,10 +66,10 @@ records the current rerun, fixed defects and remaining coverage limits.
 
 | Location | What actually runs |
 |---|---|
-| `unit/test_grounding.py` | Supported wording; reject negation, unsupported quantities, subgroups and causal claims |
-| `unit/test_compositional_grounding.py` | Extended calculations, reviewed fiscal calendar, unit conversion, evidence/provenance guards and abstention before fetching when quantities would otherwise be discarded |
-| `unit/test_time_grounding.py` | Calendar/time-zone/DST boundaries, relative periods, completed observations and ambiguous-period abstention |
-| `../golden_dataset/test_application.py` | Original 174 sentences through the production API/parser/retriever adapter/FRED client/verifier with recorded real observations and mocked HTTP transports; the 11 unresolved coverage cases explicitly assert abstention |
+| `unit/test_grounding.py` | Historical MS2 reference parser: supported wording; reject negation, unsupported quantities, subgroups and causal claims |
+| `unit/test_compositional_grounding.py` | Historical MS2 reference interpretation: extended calculations, reviewed fiscal calendar, unit conversion, evidence/provenance guards and abstention before fetching when quantities would otherwise be discarded |
+| `unit/test_time_grounding.py` | Shared calendars and historical MS2 reference grounding: time-zone/DST boundaries, relative periods, completed observations and ambiguous-period abstention |
+| `../golden_dataset/test_application.py` | Original 174 sentences through explicit historical API/parser/retriever references and shared FRED/verifier code with recorded real observations and mocked HTTP transports; the 11 unresolved coverage cases explicitly assert abstention |
 | `unit/test_calculations.py` | Percent rounding, baseline guards, same-month year-over-year, complete annual means and bounded acquisition |
 | `unit/test_catalog_examples.py` | All 3,000 templates across 1,000 series, synthetic arithmetic and unit-aware amounts |
 | `unit/test_grounding_evaluation.py` | Development evaluation and retrieval-failure accounting |
@@ -86,39 +86,38 @@ records the current rerun, fixed defects and remaining coverage limits.
 | `contracts/` | Pydantic contracts, decimal strings, JSON schema and fixture agreement |
 | `integration/test_chunked_store.py` | Real temporary Chroma with an offline fake encoder; stale-chunk replacement and distinct-series retrieval |
 | `integration/test_catalog_retrieval.py` | Opt-in live checks of all 1,000 exact IDs and distinct semantic results with chunk provenance |
-| `integration/test_analysis_pipeline.py` | API + real parser/verifier, with only external dependencies mocked |
+| `integration/test_analysis_pipeline.py` | Historical MS2 reference pipeline + shared verifier, with external dependencies mocked |
 | `e2e/test_claim_to_verdict.py` | Opt-in HTTP through the web proxy, real embeddings/Chroma and FRED |
 | `apps/web/tests/*.test.mjs` | Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
 | `apps/web/tests/e2e/` | Desktop/mobile Chromium workflows and Windows/Linux visual references; intercepted API responses |
 | `apps/web/tests/integration/`, `tests/frontend_integration/` | Isolated production frontend/proxy/API smoke test with synthetic external dependencies |
 
-Live checks require the running stack and a valid server-side FRED key:
+Live checks require the running stack and valid server-side Jev/FRED keys:
 
 ```powershell
 docker compose up --build -d
 python scripts/smoke_test.py
-uv run --project services/api --locked python scripts/smoke_calculations.py
 $env:ANTAGONIST_LIVE_TESTS = '1'
 uv run --project services/api --locked python -m pytest -q tests/e2e tests/integration/test_catalog_retrieval.py
 Remove-Item Env:ANTAGONIST_LIVE_TESTS
 ```
 
 For the complete frozen golden raw-text evaluation, use
-`python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json`.
+`uv run --project services/api --locked python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json`.
 It requires active RAG and full live API readiness and never rewrites the dataset.
 See [the golden dataset guide](../golden_dataset/README.md#evaluate-the-live-application-without-changing-labels)
 for mapping, denominators and limitations. Its scoring regression tests can run
 without Docker or FRED:
 
 ```powershell
-uv run --no-project --with pytest==8.4.2 python -m pytest -q tests\unit\test_golden_evaluation.py
+uv run --project services/api --locked python -m pytest -q tests/unit/test_golden_evaluation.py
 ```
 
 The live test checks current values against their arithmetic, not a hard-coded
 historical value. FRED can revise observations. To explicitly save a recorded run:
 
 ```powershell
-python scripts/smoke_test.py --output docs/milestones/ms2/evidence/fred-1000-live.json
+python scripts/smoke_test.py --output artifacts/new-live-argument-http.json
 ```
 
 Offline fixtures are synthetic unless explicitly identified as the recorded live
@@ -127,8 +126,9 @@ and collect no tests: `integration/test_retrieval_pipeline.py`,
 `smoke/test_services_start.py`, `unit/test_claim_contracts.py` and
 `unit/test_fred_normalization.py`. File counts are not passing-test evidence.
 
-The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) defines future argument,
-ERE and explanation checks. They are not part of current test coverage. Add ERE
+The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) defines remaining ERE and
+generated-explanation checks. Argument coverage is documented below; those
+unimplemented ERE/explanation layers are not covered by existing passing tests. Add ERE
 scientific dependencies in a dedicated optional test environment/CI target when
 that implementation lands, and record live/cloud evidence separately.
 
@@ -141,7 +141,36 @@ boundaries visible when reporting passing tests.
 `fixtures/reranker_parity.json` is a recorded experiment fixture: real FRED
 metadata paired with frozen model outputs. It is an inference parity check, not
 an independent quality benchmark. `scripts/smoke_reranker.py` separately compares
-real HTTP results before/after shadow activation and exercises concurrent calls.
+real HTTP retrieval results before/after shadow activation and exercises concurrent calls.
 See the [reranker validation and commands](../docs/milestones/ms2/reranker-shadow.md).
 
-`scripts/smoke_reranker_active.py` checks active HTTP order against saved real checkpoint predictions, candidate preservation, concurrency and optional pre-retirement factual comparison. Its inputs and limitations are in the active validation report.
+`scripts/smoke_reranker_active.py` checks active HTTP retrieval order against saved checkpoint predictions, candidate preservation and concurrency. Full Jev/FRED analysis is checked by `smoke_test.py` and `smoke_arguments.py`; historical combined scripts are in `scripts/archive/ms2/`. Its inputs and limitations are in the active validation report.
+
+## Jev argument integration (November 4)
+
+Production no longer imports the regex grounder. Existing MS2 grounding and
+174-sentence golden checks run against explicit `tests/reference/` copies to
+preserve their historical comparison meaning; these counts are not Jev accuracy.
+The old browser scenario is also a reference regression. New production coverage:
+
+| Tests | Coverage |
+| --- | --- |
+| `unit/test_jev_client.py` | Real wire shape, pinned model, malformed choices/probabilities, size/time/call/concurrency limits, provider errors and secret-safe logs |
+| `unit/test_argument_gate.py` | Supported facts versus failed/unknown prerequisites, OR/conditional/negative structures, incomplete extraction and unrelated failures |
+| `contracts/test_argument_contract.py` | Statement/result/link ownership, exact source spans, zero results, orphan records and false passing gates |
+| `integration/test_argument_pipeline.py` | Fourteen recorded actual Jev arguments through production prompts/context/compiler/FRED/verifier, API routing, cancellation and partial/total dependency failures |
+| `unit/test_argument_live_evidence.py` | Independent rational arithmetic for nine live results, including amount and full annual mean |
+| `../apps/web/tests/argument.test.mjs` | Real response guards, zero/one/multiple statements, selected evidence rendering and no invented relationship verdicts |
+| `../apps/web/tests/integration/argument.spec.mjs` | Browser → Nginx → actual argument pipeline with recorded external calls; selection, edits, relationship gates and narrow-screen layout |
+
+The API Docker test target includes the new argument integration suite. Frontend
+checks include the new guard/render tests; the existing frontend-integration CI
+job runs the new browser scenarios. No Jev/FRED secret is needed by default CI.
+Recordings are under `tests/fixtures/jev`; see their provenance README. Real live
+provider evidence is separate from these replays.
+
+```powershell
+uv run --project services/api --locked python -m pytest -q tests/unit/test_jev_client.py tests/unit/test_argument_gate.py tests/contracts/test_argument_contract.py tests/integration/test_argument_pipeline.py tests/unit/test_argument_live_evidence.py
+uv run --env-file .env --project services/api --locked python scripts/smoke_arguments.py --output artifacts/new-argument-smoke
+python scripts/smoke_test.py --output artifacts/new-argument-http-smoke.json
+```

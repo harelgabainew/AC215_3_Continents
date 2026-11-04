@@ -61,6 +61,7 @@ services:
       target: runtime
     environment:
       FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY in the root .env}
+      JEV_API_KEY: ${JEV_API_KEY:?Set JEV_API_KEY in the root .env}
       RAG_API_URL: http://rag_api:8001
     depends_on:
       rag_api:

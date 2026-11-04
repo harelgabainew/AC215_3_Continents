@@ -1,39 +1,36 @@
 # Architecture guides
 
-These guides describe the implemented application inspected on November 4, 2026:
-contract 0.8.0, reviewed compositional verification, active candidate reranking,
-and a separate Chroma server in Compose. Source inspection is separate from the
-dated test and live-run evidence linked in each guide.
+The current local application uses Jev argument extraction, typed per-claim
+compilation, independent FRED calculations and relationship factual gates, under
+contract **0.9.0**. RAG retains the trained cross-encoder and separate Chroma server.
+ERE relationship assessment and cloud training/serving remain unimplemented.
 
 | Guide | What it explains |
 |---|---|
-| [Current technical architecture](current-technical-architecture.md) | Components, storage, models, containers, interfaces, compatibility and implemented limits |
-| [Whole pipeline logic and flow](claim-verification-flow.md) | Preparation, request decisions, a recorded numerical example, outcomes and model training |
-| [Runtime](ms2-runtime.md) | Local containers, dependency order and operation |
+| [Current technical architecture](current-technical-architecture.md) | Active components and implementation boundaries |
+| [Argument verification](argument-verification-flow.md) | Request stages, context, individual results, factual gates, UI and failure behavior |
+| [Claim-flow entrypoint](claim-verification-flow.md) | Current flow and preserved MS2 walkthrough |
+| [Local runtime](ms2-runtime.md) | Compose topology retained from MS2 and current operation |
 | [Contracts](contracts.md) | Current schema and coordinated producer/consumer changes |
 | [Compatibility](compatibility-envelope.md) | Version checks and evidence provenance |
 
 Use the [root README](../../README.md) for setup and the
-[golden integration report](../../golden_dataset/integration-report-2026-10-18.md)
-for the compositional-grounding handoff. The [active reranker report](../milestones/ms2/reranker-active.md)
-records model deployment; the [frontend release](../milestones/ms2/frontend-integration-2026-10-17.md)
-records the canonical interface. Earlier evidence remains dated evidence.
+[argument integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
+for actual local validation. [MS2 architecture](ms2-technical-architecture.md),
+[MS2 verification](ms2-claim-verification-flow.md), reranker reports and previous
+frontend releases remain dated records of their original versions.
 
-## Proposed MS3 architecture
+## Remaining MS3 architecture
 
-The [November 4 MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) proposes required
-argument extraction, independent subclaim verification, bounded inference
-assessment, ERE forecasting/predictive-information evidence, faithful explanation,
-and cloud training/serving. Harel is the sole plan audit reviewer and has finished
-his audit. The plan records his requested direction; it remains a draft with open
-method decisions, not completed code. Debate agents remain optional.
+The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) and
+[integration plan](../milestones/ms3/JEV_INTEGRATION_PLAN.md) distinguish delivered
+argument extraction/verification from remaining inference assessment, ERE
+forecasting/predictive-information evidence, generated explanation and cloud
+training/serving. Harel’s sole plan audit is finished. Independent extraction
+acceptance and engineering decisions remain separate; debate agents are optional.
 
-The [project guide](../PROJECT_GUIDE.md#architecture), [SRS](../SRS.md#scope), and
-[tracker](../PROJECT_TRACKER.md) distinguish that proposal from current behavior.
-The [future records](future/) retain FUT-001–FUT-008 identifiers.
-
-Comment-only placeholders remain inert in `services/agents/`,
-`services/api/src/antagonist_api/discussion/`, and
-`services/api/src/antagonist_api/multimodal/`. The frontend has live single-claim
-review, an evidence map and Perspectives navigation; discussion/screenshots are
-explicit demos. A screen or directory does not establish backend implementation.
+The [guide](../PROJECT_GUIDE.md#architecture), [SRS](../SRS.md#scope) and
+[tracker](../PROJECT_TRACKER.md) record status. [Future records](future/) retain
+FUT-001–FUT-008 identities. Placeholders in `services/agents/`, API `discussion/`
+and `multimodal/` remain inert. The implemented multi-claim argument belongs to
+Single claim mode; discussion and screenshot inputs remain explicit demos.

@@ -1,0 +1,2 @@
+# Preserve exact frozen dataset fingerprints across Windows/Linux checkouts.
+*.json -text whitespace=cr-at-eol

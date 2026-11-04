@@ -3,10 +3,10 @@ import type { AnalyzeRequest } from './generated/analyze_request.ts';
 
 /** Single-claim transport. No fixture fallback or browser-side verification. */
 export const MAX_CLAIM_LENGTH = 8000;
-export const ANALYSIS_TIMEOUT_MS = 90_000;
-export const READINESS_TIMEOUT_MS = 30_000;
+export const ANALYSIS_TIMEOUT_MS = 330_000;
+export const READINESS_TIMEOUT_MS = 180_000;
 export const LIVE_EXAMPLE =
-  'The U.S. unemployment rate increased from May 2024 to June 2024.';
+  'Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.';
 
 export class ApiError extends Error {
   status: number | null;
@@ -127,7 +127,7 @@ export async function submitSingleClaim(
   if (
     !isLiveAnalysis(body) ||
     body.submitted_text !== submittedText ||
-    body.claim_results[0].claim.claim_text !== submittedText
+    (!body.argument && body.claim_results[0].claim.claim_text !== submittedText)
   ) {
     throw new ApiError(
       'The service returned an unexpected analysis response. Please retry.',

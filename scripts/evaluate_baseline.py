@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "services/api/src"))
 from antagonist_contracts import SeriesCandidate
 from antagonist_ml.catalog import CATALOG
-from antagonist_ml.inference.grounding import ClaimGrounder
+from tests.reference.grounding import ClaimGrounder
 from antagonist_api.retrieval import SeriesRetriever
 
 

@@ -1,6 +1,6 @@
 # Antagonist frontend
 
-`apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the existing Antagonist API for single claims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
+`apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
@@ -69,41 +69,73 @@ The host's `node_modules/` is excluded from Docker build inputs. The build stage
 
 The approved dependency cleanup is recorded in the component review. Interface fonts are pinned locally in `public/fonts/`, with licenses and hashes, so builds and browsers do not need Google Fonts access to preserve the validated typography.
 
-## Current integration: single claim → Claims & evidence
+## Current integration: one person's argument → Claims & evidence
 
-The default **Single claim** tab sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`. It checks `GET /api/v1/ready`, supports 1–8,000 characters, loading, cancellation and request errors, validates the schema `0.8.0` result and keeps the full response in memory. There is no fixture fallback.
+The **Single claim** tab accepts one person's argument with multiple subclaims.
+It sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`,
+checks `GET /api/v1/ready`, validates schema `0.9.0`, and retains the full response
+in memory. The browser supports 1–8,000 characters; extraction is bounded to six
+statements and 240 source tokens. Overflow requests explain those limits without
+silently dropping claims. There is no fixture fallback.
 
-A successful request opens the original **Claims & evidence** layout: question subtitle, Claim review/Evidence map tabs, All/With evidence/Unresolved filters, Edit and Include controls, verdict/explanation, compact evidence row and Original comment disclosure. Clicking the evidence row or map node opens the evidence drawer. Calculation, interpretation, per-observation provenance, processing versions and limitations are expandable. Decimal strings and missing values are preserved; calculations are displayed as supplied by the backend, never recomputed. Two observations use the paired layout; longer sets show every observation in a table.
+`ArgumentWorkspace.tsx` shows the original parent argument, each subclaim's own
+factual result, inherited context where needed, and separately asserted relationships.
+**Claim review** and **Evidence map** offer two ways to select a subclaim's evidence.
+`LiveClaimReview.tsx` displays only the selected result's observations, calculation,
+interpretation and provenance. All decimal values and missing observations come
+from the backend; the browser does not calculate a verdict.
 
-Supported, Refuted and Insufficient evidence come from the verifier. Ambiguous interpretation shows **Needs clarification**. Explicit out-of-scope or not-verifiable eligibility is displayed if the API supplies it, but is never inferred from candidate ranking. Opinion and Context-dependent remain demo-only labels. The retired verdict-model panel is removed. Separate reranking status, ranks, relevance score and model/policy versions appear under provenance; the verifier remains authoritative.
+Supported, Refuted and Insufficient evidence are factual verifier outcomes.
+Needs clarification, Not checked and Check unavailable distinguish interpretation,
+unsupported claims and dependency failures. Empty, overflow and extraction-error
+responses remain editable. The extraction may be partial; the interface keeps
+its uncertainty visible. Each relationship shows its factual gate separately from
+**Relationship: Not assessed**. Passing facts do not prove the inference, and ERE
+is not implemented.
 
-**Edit** opens an inline editor. **Save claim** re-runs the existing API and replaces the claim/evidence together only when successful. Pending or failed drafts do not inherit the old verdict. Cancelling preserves the previous verified wording. The original input is retained separately for traceability. **Edit input** returns to the input screen with optional central question and source URL; these are local review context, not additional verification inputs. Source URLs are references and are not fetched. Changing input modes or reloading discards the live result; cancelling stops the browser from waiting but does not guarantee that the backend stops its work.
+**Edit argument** hides existing results and rechecks the whole revised argument.
+A failed draft does not inherit a verdict. Cancel restores the previous result;
+reopening the editor restores its verified wording. Original wording before edits
+remains available. **New argument** starts over. Optional question/source URL are
+local context; the source page is not fetched. Cancellation aborts the browser
+request and lets the API stop subsequent work; an in-flight provider call can
+continue until its bounded timeout.
 
-**Include** controls the shared evidence selection without changing the verdict. Evidence-map nodes trace the single submitted claim and actual observations; they do not imply that discussion extraction occurred.
+The parent **Include** checkbox records the selection for future perspectives.
+The live Perspectives view explicitly says generation is unimplemented. Discussion
+and screenshot analysis, filters, case comparison, synthesis and related WebMCP
+tools remain their separate demos. Legacy non-argument receipts are rendered by
+an explicit historical compatibility view for regression checks.
 
-**Compare the cases** and **Perspectives** remain accessible for live results. The original two-column case layout, shared-source inspector, Swap sides, limitations, Arbiter synthesis section, claim breakdown and navigation remain present. Each missing generator is identified in place. Included observations are available equally to both sides, but no supporting/opposing arguments or synthesis are fabricated. Original scripted Perspectives remain available in demo mode. WebMCP tools still operate on the demo only.
+The initial text and **Load example** now use:
+
+> Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.
+
+This is an argument to investigate, not a verified assertion. The recorded/live
+checks extract two factual claims and an asserted inference. The inflation claim
+is refuted and the unemployment claim supported in the recorded run; the factual
+gate fails while the second claim retains its own verdict. FRED can revise data.
 
 ## Relative and historical dates
 
-Single-claim requests include the browser time zone. The optional historical reference date anchors words such as today, yesterday and last month. The API returns its captured clock, reference date and resolved periods; inspect them under **How the claim was interpreted**. Inline rechecking keeps that reference date. Monthly/daily mismatches and ambiguous weekly ranges explain why clarification is needed. Missing observations are never replaced by nearby dates, and an old reference date does not request old data vintages. See the [grounding time guide](../../docs/milestones/ms2/grounding-time-context.md) for supported grammar and boundaries.
+Requests include the browser time zone. An optional historical reference date
+anchors relative wording and remains fixed when editing. Inspect returned
+interpretations and resolved periods in the selected evidence. Missing observations
+are never replaced by nearby dates; a historical reference date does not request
+an old data vintage. Jev can abstain on unresolved wording. The [MS2 time guide](../../docs/milestones/ms2/grounding-time-context.md)
+describes the retired grammar, not a guarantee of current model coverage.
 
 ## Feature support and remaining backend gaps
 
-| Feature                                      | Current behavior                                                                | Backend gap                                                                                    |
-| -------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Review, filters, evidence drawer             | Live verdict/explanation/observations, full provenance and calculations         | No new endpoint needed                                                                         |
-| Evidence map                                 | Built in the browser from the real response and user context                    | No new endpoint needed                                                                         |
-| Edit and recheck                             | Save calls the existing single-claim endpoint                                   | No separate edit endpoint needed                                                               |
-| Include, shared-source selection, Swap sides | Local workspace controls; preserve the authoritative verdict                    | Agents still need to consume this selection                                                    |
-| Original comment, question and source URL    | Preserved locally; original text survives inline edits                          | URL fetching and source-content verification are absent                                        |
-| Supporting/opposing cases                    | Full UI retained with actual shared evidence and explicit unavailable state     | Support and Refute agents are TODOs in `services/agents/`                                      |
-| Arbiter synthesis                            | Section and claim breakdown retained; generated synthesis unavailable           | Arbiter is a TODO in `services/agents/arbiter.py`                                              |
-| Opinion                                      | Existing demo behavior retained                                                 | No live opinion classifier                                                                     |
-| Context-dependent                            | Existing demo behavior retained; ambiguous live input shows Needs clarification | No comparison of competing interpretations/definitions                                         |
-| Discussion extraction/grouping               | Existing discussion demo retained                                               | API accepts only a single claim; extraction and source-span/dedup handling are not implemented |
-| Screenshots                                  | Image preview and manual transcription demo retained                            | OCR/image analysis and live discussion processing are not implemented                          |
-
-Try: **The U.S. unemployment rate increased from May 2024 to June 2024.** A valid analysis can also report ambiguity or insufficient evidence; receiving an analysis does not mean that the claim was supported.
+| Feature                         | Current behavior                                                | Remaining work                                     |
+| ------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
+| Multiple claims from one person | Live extraction, independent factual results and source tracing | Fresh independent extraction acceptance evaluation |
+| Evidence and editing            | Selected claim's evidence; edit/recheck the parent              | No new endpoint needed                             |
+| Relationship assessment         | Factual prerequisites shown separately from asserted links      | ERE modeling and assessment                        |
+| Perspectives                    | Parent inclusion recorded; generation unavailable               | Support/Refute/Arbiter agents                      |
+| Discussion and screenshots      | Existing demos                                                  | Multi-speaker extraction, OCR and live grouping    |
+| Source URLs                     | Local context and safe outgoing link                            | Fetching and source verification                   |
+| Generated explanations          | Deterministic explanations from verified calculations           | Evidence-grounded narrative generation             |
 
 ## Run locally
 
@@ -175,14 +207,14 @@ Node 24.3.0 on this Windows host reported a native libuv shutdown assertion afte
 ## Reliability and maintenance
 
 - `api/generated/` comes from the backend JSON schemas in `packages/contracts/schemas/`. Run `npm run contracts:generate` after updating the backend schema exports. `npm run contracts:check` fails on drift, including schema constraints that TypeScript cannot express. Backend contract tests separately check the schemas against Pydantic. The existing runtime field and evidence-reference guards remain in `api/contracts.ts`; generated types alone do not validate network responses.
-- Requests have deadlines covering both headers and response bodies: 30 seconds for readiness, 90 seconds for analysis. Timeouts ask the user to retry; explicit cancellation remains distinct. No automatic POST retry or fixture fallback is added. Cancellation does not guarantee that server work stops.
+- Requests have deadlines covering both headers and response bodies: 180 seconds for readiness, 330 seconds for analysis. Timeouts ask the user to retry; explicit cancellation remains distinct. No automatic POST retry or fixture fallback is added. Cancellation does not guarantee that server work stops.
 - `state/workflow.ts` owns typed input modes, stages and coupled result/reset transitions. Presentation toggles remain local. Inline rechecking preserves original text and inclusion while replacing the complete verified receipt.
 - `WorkspaceBoundary.tsx` catches client render failures and offers a reload. Reloading clears the in-memory workspace. Request errors remain in the input/editor. No telemetry service is introduced.
 - `npm run format:check` enforces the existing formatter. Generated types have their own exact generation check and are excluded from formatting. `npm run format` applies formatting.
 
 ### Production-path smoke test
 
-The existing desktop/mobile Chromium workflows and screenshot references are unchanged. One isolated smoke test additionally exercises the built Nginx frontend, its same-origin proxy, real FastAPI request/response validation, parser and verifier. Only retrieval and observation dependencies are substituted with explicitly synthetic test sources. This does not prove live RAG/FRED availability.
+The isolated suite exercises the built Nginx frontend, proxy, real FastAPI contract validation and argument pipeline with recorded Jev, retrieval and FRED responses. It checks the actual default linked example, independent evidence selection, zero/one/three claims, edits, failed-edit/cancellation recovery and narrow-screen layout. An explicit historical parser scenario is retained separately. These replays do not prove live provider availability; the opt-in `tests/e2e/argument-live.spec.mjs` exercises the real default example when `LIVE_ARGUMENT_SMOKE=1` against a running stack.
 
 From the repository root:
 
@@ -205,15 +237,20 @@ The checks are named `data-integrity`, `offline`, `frontend-browser`, `frontend-
 
 ## Next integration boundary
 
-The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) makes live argument extraction, separate subclaim/inference evidence, and a generated evidence explanation required upcoming work. Support/Refute/Arbiter agents remain optional after that integration. OCR, source fetching and opinion classification remain separate future capabilities. These features are not implemented by the current discussion demo.
+Argument extraction and separate subclaim/relationship displays are implemented.
+The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) still requires ERE and an
+evidence-grounded explanation layer; supporting/refuting agents remain optional.
+The live `api/client.ts` checks the parent submitted text, and `api/contracts.ts`
+validates every graph-linked result, source span, execution and relationship gate.
+`state/use-workspace.ts` continues to route multi-person discussion input to the
+explicit demo. Argument extraction does not make that demo a live service.
 
-`state/use-workspace.ts` currently dispatches discussion input to `demo/analysis.ts` and simulated progress. `state/workflow.ts` treats only single-claim mode as live; `api/client.ts` requires the returned claim to match the entire submitted text; `api/contracts.ts` validates exactly one claim. Live argument integration must add its own typed request/result flow through these boundaries while preserving current single-claim checks and explicit screenshot demo behavior.
-
-The backend's searchable examples catalog is not yet connected to this interface; the original picker can be recovered from `a9f62a7:apps/web-legacy/src/components/ExamplePicker.tsx`.
+The backend's searchable examples catalog is not connected to this interface;
+the old picker remains recoverable at `a9f62a7:apps/web-legacy/src/components/ExamplePicker.tsx`.
 
 ## Counterpoint design
 
-Antagonist uses a neutral, typography-led interface. The Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
+Antagonist uses a neutral, typography-led interface. The demo Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
 
 The Nginx base remains pinned to the October 19 `stable-alpine` digest (nginx
 1.30.6, Alpine 3.24.2); the registry still resolved that digest on November 4.
@@ -226,3 +263,18 @@ vulnerability exceptions. Prefer a newer reviewed stable digest and remove
 these pins once it includes the fixes and passes the scan and production-path
 test. The earlier baseline is recorded in [MS2 release
 validation](../../docs/milestones/ms2/reranker-active.md).
+
+## Single-person arguments
+
+The Single claim tab now submits one person's argument, potentially with multiple
+subclaims. `ArgumentWorkspace.tsx` renders a parent submission, independent factual
+results, selectable evidence and separate relationship gates. Zero extracted claims,
+overflow, missing interpretation and provider failures stay explicit. The forum
+and screenshot modes remain demos. Editing the parent hides its old results and
+reruns extraction. ERE is not implemented; links are never labeled verified.
+
+Frontend guards accept graph-linked result lists and reject inconsistent spans,
+IDs, evidence references or gate outcomes. `LiveClaimReview` accepts a selected
+result, so C2 never borrows C1's evidence. Existing non-argument receipt views remain
+for historical fixture regressions. The analysis deadline and Nginx timeout are
+330 seconds to cover bounded multi-stage backend work.

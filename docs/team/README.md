@@ -22,11 +22,13 @@ MS2 API/verifier proposal, not a new exclusive assignment for MS3.
 
 ## What everyone should understand
 
-The implemented path is browser → analysis API → metadata retrieval/reranking →
-reviewed rule/compositional interpretation → exact FRED observations → deterministic
-verification → evidence display. Chroma is a separate server in Compose. MiniLM
+The implemented path is browser → analysis API → Jev argument extraction →
+per-claim metadata retrieval/reranking → Jev selections and typed compilation →
+exact FRED observations → independent deterministic verification → factual gates
+and selected evidence display. Chroma is a separate server in Compose. MiniLM
 ranks candidates; it does not determine truth. Discussion/screenshot inputs are
-currently demos, and ERE, live extraction and generated explanation remain planned.
+currently demos. ERE relationship assessment, generated explanation and cloud
+training/serving remain planned.
 
 Use the [architecture](../architecture/current-technical-architecture.md),
 [verification flow](../architecture/claim-verification-flow.md),

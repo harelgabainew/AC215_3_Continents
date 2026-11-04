@@ -6,9 +6,9 @@ import pytest
 from pydantic import ValidationError
 from antagonist_contracts import AnalyzeRequest, SeriesCandidate
 from antagonist_ml.catalog import CATALOG
-from antagonist_ml.inference.grounding import ClaimGrounder
+from tests.reference.grounding import ClaimGrounder
 from antagonist_ml.inference.time_resolution import resolve_period, time_context
-from antagonist_api.orchestration.analysis_pipeline import AnalysisPipeline
+from tests.reference.analysis_pipeline import AnalysisPipeline
 
 
 @pytest.fixture

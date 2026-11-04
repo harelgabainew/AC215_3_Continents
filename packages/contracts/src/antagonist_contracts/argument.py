@@ -1,0 +1,138 @@
+"""Source-linked argument structure; extraction is not a truth assessment."""
+
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class Record(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Span(Record):
+    text: str
+    start: int = Field(ge=0)
+    end: int = Field(gt=0)
+
+    @model_validator(mode="after")
+    def ordered_span(self):
+        if self.end <= self.start:
+            raise ValueError("Span must have positive length")
+        return self
+
+
+class Statement(Span):
+    id: str
+    assertion_mode: Literal["asserted", "hypothetical", "alternative", "uncertain"]
+    statement_type: Literal[
+        "historical_numeric", "forecast", "non_quantitative", "unknown"
+    ]
+    negated: bool
+    date_context: str
+    subject_context: str
+
+
+class Link(Record):
+    id: str
+    premise_ids: list[str] = Field(min_length=1)
+    conclusion_id: str
+    premise_combination: Literal["all_of", "any_of"]
+    relation: Literal["asserted_inference", "conditional", "contrast"]
+    inference_kind: Literal["unspecified", "causal", "predictive"]
+    polarity: Literal["positive", "negative"]
+    connective: Span | None
+    assessment_status: Literal["not_assessed"] = "not_assessed"
+    matched_rule_id: None = None
+
+
+class Argument(Record):
+    schema_version: Literal["argument-1.0"] = "argument-1.0"
+    submitted_text: str = Field(max_length=8000)
+    status: Literal["complete", "partial", "no_claims", "overflow", "error"]
+    statements: list[Statement] = Field(max_length=6)
+    links: list[Link] = Field(max_length=12)
+    disjunction: list[str]
+    coverage: dict
+    uncertainties: list[str] = Field(default_factory=list)
+    provenance: dict
+
+    @model_validator(mode="after")
+    def check_references(self):
+        if self.status in ("no_claims", "overflow", "error") and (
+            self.statements or self.links
+        ):
+            raise ValueError("No-result extraction cannot contain selected statements")
+        ids = {c.id for c in self.statements}
+        if len(ids) != len(self.statements):
+            raise ValueError("Duplicate statement IDs")
+        previous = 0
+        for c in self.statements:
+            if (
+                c.start < previous
+                or c.end > len(self.submitted_text)
+                or c.end <= c.start
+                or self.submitted_text[c.start : c.end] != c.text
+            ):
+                raise ValueError("Invalid or overlapping statement span")
+            previous = c.end
+            for ref in (c.date_context, c.subject_context):
+                if ref not in {"self", "none", "argument", "unresolved"} | ids:
+                    raise ValueError("Unknown context reference")
+                if ref == c.id:
+                    raise ValueError("Use self for own context")
+        if len({l.id for l in self.links}) != len(self.links):
+            raise ValueError("Duplicate link IDs")
+        seen = set()
+        for l in self.links:
+            if (
+                l.conclusion_id not in ids
+                or not set(l.premise_ids) <= ids
+                or l.conclusion_id in l.premise_ids
+            ):
+                raise ValueError("Dangling or self inference")
+            if len(set(l.premise_ids)) != len(l.premise_ids):
+                raise ValueError("Duplicate premise")
+            key = (
+                tuple(sorted(l.premise_ids)),
+                l.conclusion_id,
+                l.relation,
+                l.inference_kind,
+                l.polarity,
+            )
+            if key in seen:
+                raise ValueError("Duplicate link")
+            seen.add(key)
+            if l.connective and (
+                l.connective.end > len(self.submitted_text)
+                or self.submitted_text[l.connective.start : l.connective.end]
+                != l.connective.text
+            ):
+                raise ValueError("Invalid connective span")
+        if (
+            not set(self.disjunction) <= ids
+            or len(self.disjunction) != len(set(self.disjunction))
+            or len(self.disjunction) == 1
+        ):
+            raise ValueError("Invalid disjunction")
+        return self
+
+
+class SourceContext(Span):
+    reference: str
+
+
+class StatementExecution(Record):
+    statement_id: str
+    status: Literal["verified", "needs_clarification", "skipped", "provider_error"]
+    reason: str
+    resolved_text: str | None = None
+    source_context: dict[str, SourceContext] = Field(default_factory=dict)
+    result_id: str | None = None
+
+
+class RelationshipAssessment(Record):
+    link_id: str
+    required_statement_ids: list[str] = Field(min_length=2)
+    gate: Literal["passed", "failed", "unresolved", "unsupported"]
+    reason: str
+    assessment_status: Literal["not_assessed"] = "not_assessed"
+    ere_status: Literal["unavailable", "blocked", "unsupported"]

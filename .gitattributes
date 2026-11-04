@@ -8,3 +8,7 @@ apps/web/** text eol=lf
 # Binary assets must never pass through the frontend text normalization rule.
 *.png binary
 *.woff2 binary
+
+# Preserve compressed model/provider evidence exactly across platforms.
+*.gz binary
+*.zip binary

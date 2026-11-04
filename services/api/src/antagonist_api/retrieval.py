@@ -2,7 +2,7 @@
 
 import logging
 import os
-from time import perf_counter
+from time import perf_counter, monotonic
 import httpx
 from pydantic import ValidationError
 from antagonist_contracts import SeriesCandidate
@@ -14,7 +14,10 @@ LOGGER = logging.getLogger(__name__)
 
 
 class SeriesRetriever:
-    def __init__(self, base_url: str | None = None):
+    def __init__(
+        self, base_url: str | None = None, *, deadline=None, cancel_event=None
+    ):
+        self.deadline, self.cancel_event = deadline, cancel_event
         self.base_url = (
             base_url or os.getenv("RAG_API_URL", "http://127.0.0.1:8001")
         ).rstrip("/")
@@ -23,21 +26,40 @@ class SeriesRetriever:
         candidates = self._search(text, top_k)
         # Ranking remains semantic. Reviewed metric mentions additionally request real
         # indexed records by ID, so a missing top-five candidate is not invented.
-        from antagonist_ml.inference.composition import CompositionalGrounder, Unresolved
-        try:
-            check = CompositionalGrounder(CATALOG["series"]).ground(text)
-            ids = list(dict.fromkeys(sid for metric in (check.left, check.right) if metric for sid in metric.series))
-        except (Unresolved, ValueError, KeyError, IndexError):
-            ids = []
+        from antagonist_ml.inference.argument_context import reviewed_mentions
+        from antagonist_ml.inference.explicit_ids import (
+            explicit_series_ids,
+            REVIEWED_PATTERNS,
+        )
+        import re
+
+        ids = set(explicit_series_ids(text, CATALOG["series"]))
+        for m in re.finditer(r"\b[A-Z][A-Z0-9_]+\b", text):
+            if m[0] in CATALOG["series"] and not any(
+                x.start() <= m.start() and x.end() > m.end()
+                for pattern in REVIEWED_PATTERNS
+                for x in pattern.finditer(text)
+            ):
+                ids.add(m[0])
+        for mention in reviewed_mentions(text):
+            ids.update(mention["reading"]["series"])
+        ids = sorted(ids)
         found = {c.series_id for c in candidates}
         for sid in ids:
             if sid not in found:
-                exact = self._search(sid, 1)
+                exact = self._search(sid, 5)
                 candidates.extend(c for c in exact if c.series_id == sid)
                 found.update(c.series_id for c in exact if c.series_id == sid)
         return candidates
 
     def _search(self, text: str, top_k: int) -> list[SeriesCandidate]:
+        if self.cancel_event is not None and self.cancel_event.is_set():
+            raise DependencyUnavailable("Metadata retrieval was cancelled.")
+        remaining = self.deadline - monotonic() if self.deadline is not None else 60
+        if remaining <= 0:
+            raise DependencyUnavailable(
+                "The metadata retrieval time budget was exceeded."
+            )
         started = perf_counter()
         request_id = correlation_id_ctx.get()
         try:
@@ -45,7 +67,7 @@ class SeriesRetriever:
                 f"{self.base_url}/search",
                 json={"query": text, "top_k": top_k},
                 headers={REQUEST_ID_HEADER: request_id} if request_id else None,
-                timeout=60,
+                timeout=min(60, remaining),
             )
             response.raise_for_status()
             records = response.json()
@@ -115,7 +137,13 @@ class SeriesRetriever:
                 },
             )
             return candidates
-        except (httpx.HTTPError, ValueError, KeyError, TypeError, ValidationError) as error:
+        except (
+            httpx.HTTPError,
+            ValueError,
+            KeyError,
+            TypeError,
+            ValidationError,
+        ) as error:
             LOGGER.error(
                 "rag_search_failed",
                 extra={

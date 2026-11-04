@@ -1,0 +1,261 @@
+{
+  "$defs": {
+    "Link": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "premise_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Premise Ids",
+          "type": "array"
+        },
+        "conclusion_id": {
+          "title": "Conclusion Id",
+          "type": "string"
+        },
+        "premise_combination": {
+          "enum": [
+            "all_of",
+            "any_of"
+          ],
+          "title": "Premise Combination",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "asserted_inference",
+            "conditional",
+            "contrast"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "inference_kind": {
+          "enum": [
+            "unspecified",
+            "causal",
+            "predictive"
+          ],
+          "title": "Inference Kind",
+          "type": "string"
+        },
+        "polarity": {
+          "enum": [
+            "positive",
+            "negative"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "connective": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Span"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessment_status": {
+          "const": "not_assessed",
+          "default": "not_assessed",
+          "title": "Assessment Status",
+          "type": "string"
+        },
+        "matched_rule_id": {
+          "default": null,
+          "title": "Matched Rule Id",
+          "type": "null"
+        }
+      },
+      "required": [
+        "id",
+        "premise_ids",
+        "conclusion_id",
+        "premise_combination",
+        "relation",
+        "inference_kind",
+        "polarity",
+        "connective"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text",
+        "start",
+        "end"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "Statement": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "assertion_mode": {
+          "enum": [
+            "asserted",
+            "hypothetical",
+            "alternative",
+            "uncertain"
+          ],
+          "title": "Assertion Mode",
+          "type": "string"
+        },
+        "statement_type": {
+          "enum": [
+            "historical_numeric",
+            "forecast",
+            "non_quantitative",
+            "unknown"
+          ],
+          "title": "Statement Type",
+          "type": "string"
+        },
+        "negated": {
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "date_context": {
+          "title": "Date Context",
+          "type": "string"
+        },
+        "subject_context": {
+          "title": "Subject Context",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "start",
+        "end",
+        "id",
+        "assertion_mode",
+        "statement_type",
+        "negated",
+        "date_context",
+        "subject_context"
+      ],
+      "title": "Statement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "argument-experiment-0.1",
+      "default": "argument-experiment-0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "submitted_text": {
+      "maxLength": 8000,
+      "title": "Submitted Text",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "overflow",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "statements": {
+      "items": {
+        "$ref": "#/$defs/Statement"
+      },
+      "maxItems": 6,
+      "title": "Statements",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/Link"
+      },
+      "maxItems": 12,
+      "title": "Links",
+      "type": "array"
+    },
+    "disjunction": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Disjunction",
+      "type": "array"
+    },
+    "coverage": {
+      "additionalProperties": true,
+      "title": "Coverage",
+      "type": "object"
+    },
+    "uncertainties": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Uncertainties",
+      "type": "array"
+    },
+    "provenance": {
+      "additionalProperties": true,
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "required": [
+    "submitted_text",
+    "status",
+    "statements",
+    "links",
+    "disjunction",
+    "coverage",
+    "provenance"
+  ],
+  "title": "Argument",
+  "type": "object"
+}

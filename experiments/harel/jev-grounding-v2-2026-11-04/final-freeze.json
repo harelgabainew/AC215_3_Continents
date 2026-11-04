@@ -1,0 +1,22 @@
+{
+  "frozen_at_utc": "2026-11-04T14:56:03.776544+00:00",
+  "policy": "Freeze before inspecting reserved model/baseline outcomes. No changes to extraction, routing, candidates or thresholds based on reserved results.",
+  "model": "jev-1.14.0",
+  "semantic_version": "full-semantic-v4",
+  "hybrid_version": "baseline-first-explicit-and-unit-guards-v1",
+  "candidate_arm": "api_as_deployed_plus_source_explicit_ids",
+  "reference_date": "2026-10-18",
+  "source_lf_sha256": {
+    "semantic.py": "2ed241108582606fac3875be8dfaaf6f73b5875cbef745d9d2e5bc15bf6764af",
+    "model_extraction.py": "4783aa6581f48aadc6b0fa7bc4e3a9d0f2b0dca8d06e26c18dc5c986ceb7f7e8",
+    "explicit_ids.py": "0d34750de174c7b9b897e4a4f41eab29059bbf91f5ad77ef6cedd8d8fc39f10c",
+    "retrieval.py": "c94328f73ccd865af54f43b72712caa67c75d52a8bfd1ebbaf2dc3c47e4fff6e",
+    "hybrid.py": "a139810fa92eeedbab8f18c013b03f9263b2c4602e141697179e622efb43ff31",
+    "score_results.py": "c44e632a134372c525ad0997462d443acedbe19b93ac3e99728aa37fbe3a4ddc",
+    "dataset.py": "83e70c687868c841a5d13c74d078fd1c14c924391d407db687d31956ef764da1",
+    "runner.py": "12428e1e1b00eb60ff90255727609b7ddaf4e5371cd6628067fe3089f74101d0",
+    "challenge.json": "a0d17067279c814c92605cf6878bad8b199dfd98058907a2145917b4f06ead6b",
+    "atomic.py": "d152b6d19a1937de80f8ed0d2c8a0e53372faa6323adc602145d8eda79c9ab9f",
+    "uv.lock": "2863176c8b2a3499cb47f9be244430b03da6b638b1053bdce295db0f55fd4e83"
+  }
+}

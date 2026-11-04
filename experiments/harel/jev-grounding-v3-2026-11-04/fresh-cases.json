@@ -1,0 +1,1454 @@
+{
+  "frozen_at_utc": "2026-11-04T15:44:46.642403+00:00",
+  "limitations": "Freeze new source-ID controls before inspecting their model outcomes.\n\nAuthored by this agent, NOT independent human evidence. Candidate records come\nfrom earlier real exact-ID index lookups, selected by literal source identifiers.\nThis cohort tests interpretation with controlled retrieval, not new RAG recall.\n",
+  "cases": [
+    {
+      "id": "fresh-01",
+      "text": "Using `UNRATE`, compare 1952-01-01 with 2022-06-01: the second reading was larger.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "UNRATE",
+              "dates": [
+                "1952-01-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2022-06-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "higher"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "1952-01-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2022-06-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "higher"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "compare",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "compare",
+        "left": {
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "1952-01",
+          "2022-06"
+        ],
+        "operator": "higher",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-02",
+      "text": "For `GDP`, Q3 2018 exceeded Q1 2018.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "GDP",
+              "dates": [
+                "2018-01-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "GDP",
+              "dates": [
+                "2018-07-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "higher"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "GDP",
+                "dates": [
+                  "2018-01-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "GDP",
+                "dates": [
+                  "2018-07-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "higher"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "compare",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "compare",
+        "left": {
+          "series": [
+            "GDP"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2018Q1",
+          "2018Q3"
+        ],
+        "operator": "higher",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-03",
+      "text": "The 2023-09-12 reading of `DGS10` was smaller than its 2023-08-09 reading.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "DGS10",
+              "dates": [
+                "2023-08-09"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "DGS10",
+              "dates": [
+                "2023-09-12"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "lower"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "DGS10",
+                "dates": [
+                  "2023-08-09"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "DGS10",
+                "dates": [
+                  "2023-09-12"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "lower"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "compare",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "compare",
+        "left": {
+          "series": [
+            "DGS10"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2023-08-09",
+          "2023-09-12"
+        ],
+        "operator": "lower",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-04",
+      "text": "In `UNRATE`, February 2017 and March 2017 had equal readings.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2017-02-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2017-03-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "same"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2017-02-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2017-03-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "same"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "compare",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "compare",
+        "left": {
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2017-02",
+          "2017-03"
+        ],
+        "operator": "same",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-05",
+      "text": "`DCOILWTICO` was approximately -$37.00 on April 20, 2020.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "value",
+            "at": {
+              "series_id": "DCOILWTICO",
+              "dates": [
+                "2020-04-20"
+              ],
+              "transform": "level"
+            },
+            "condition": {
+              "operator": "interval",
+              "lower": "-7401/200",
+              "upper": "-7399/200",
+              "lower_inclusive": true,
+              "upper_inclusive": false
+            }
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "value",
+              "at": {
+                "series_id": "DCOILWTICO",
+                "dates": [
+                  "2020-04-20"
+                ],
+                "transform": "level"
+              },
+              "condition": {
+                "operator": "interval",
+                "lower": "-7401/200",
+                "upper": "-7399/200",
+                "lower_inclusive": true,
+                "upper_inclusive": false
+              }
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "value",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "value",
+        "left": {
+          "series": [
+            "DCOILWTICO"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2020-04-20"
+        ],
+        "operator": "about",
+        "quantity": "-37.00",
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-06",
+      "text": "On April 20, 2020, `DCOILWTICO` was about $-37.0.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "value",
+            "at": {
+              "series_id": "DCOILWTICO",
+              "dates": [
+                "2020-04-20"
+              ],
+              "transform": "level"
+            },
+            "condition": {
+              "operator": "interval",
+              "lower": "-741/20",
+              "upper": "-739/20",
+              "lower_inclusive": true,
+              "upper_inclusive": false
+            }
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "value",
+              "at": {
+                "series_id": "DCOILWTICO",
+                "dates": [
+                  "2020-04-20"
+                ],
+                "transform": "level"
+              },
+              "condition": {
+                "operator": "interval",
+                "lower": "-741/20",
+                "upper": "-739/20",
+                "lower_inclusive": true,
+                "upper_inclusive": false
+              }
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "value",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "value",
+        "left": {
+          "series": [
+            "DCOILWTICO"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2020-04-20"
+        ],
+        "operator": "about",
+        "quantity": "-37.0",
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-07",
+      "text": "At May 2022, `UNRATE` stood at 4.20%.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "value",
+            "at": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2022-05-01"
+              ],
+              "transform": "level"
+            },
+            "condition": {
+              "operator": "interval",
+              "lower": "839/200",
+              "upper": "841/200",
+              "lower_inclusive": true,
+              "upper_inclusive": false
+            }
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "value",
+              "at": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2022-05-01"
+                ],
+                "transform": "level"
+              },
+              "condition": {
+                "operator": "interval",
+                "lower": "839/200",
+                "upper": "841/200",
+                "lower_inclusive": true,
+                "upper_inclusive": false
+              }
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "value",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "value",
+        "left": {
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2022-05"
+        ],
+        "operator": "about",
+        "quantity": "4.20",
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-08",
+      "text": "The `UNRATE` observation for May 2022 was exactly 4.20%.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "value",
+            "at": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2022-05-01"
+              ],
+              "transform": "level"
+            },
+            "condition": {
+              "operator": "==",
+              "value": "21/5"
+            }
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "value",
+              "at": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2022-05-01"
+                ],
+                "transform": "level"
+              },
+              "condition": {
+                "operator": "==",
+                "value": "21/5"
+              }
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "value",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "value",
+        "left": {
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2022-05"
+        ],
+        "operator": "equal",
+        "quantity": "4.20",
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-09",
+      "text": "By December 2021, `GFDEBTN` was approximately $29.50 trillion.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "value",
+            "at": {
+              "series_id": "GFDEBTN",
+              "dates": [
+                "2021-10-01"
+              ],
+              "transform": "level"
+            },
+            "condition": {
+              "operator": "interval",
+              "lower": "29495000",
+              "upper": "29505000",
+              "lower_inclusive": true,
+              "upper_inclusive": false
+            }
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "value",
+              "at": {
+                "series_id": "GFDEBTN",
+                "dates": [
+                  "2021-10-01"
+                ],
+                "transform": "level"
+              },
+              "condition": {
+                "operator": "interval",
+                "lower": "29495000",
+                "upper": "29505000",
+                "lower_inclusive": true,
+                "upper_inclusive": false
+              }
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "value",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "value",
+        "left": {
+          "series": [
+            "GFDEBTN"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2021Q4"
+        ],
+        "operator": "about",
+        "quantity": "29.50",
+        "scale": "1000000000000",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-10",
+      "text": "Between June 2018 and July 2018, `PAYEMS` gained more than 250000 jobs.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "difference",
+            "a": {
+              "series_id": "PAYEMS",
+              "dates": [
+                "2018-06-01"
+              ],
+              "transform": "level"
+            },
+            "b": {
+              "series_id": "PAYEMS",
+              "dates": [
+                "2018-07-01"
+              ],
+              "transform": "level"
+            },
+            "direction": 1,
+            "condition": {
+              "operator": ">",
+              "value": "250"
+            },
+            "positive_directed_change": true,
+            "required_baseline_sign": null
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "difference",
+              "a": {
+                "series_id": "PAYEMS",
+                "dates": [
+                  "2018-06-01"
+                ],
+                "transform": "level"
+              },
+              "b": {
+                "series_id": "PAYEMS",
+                "dates": [
+                  "2018-07-01"
+                ],
+                "transform": "level"
+              },
+              "direction": 1,
+              "condition": {
+                "operator": ">",
+                "value": "250"
+              },
+              "positive_directed_change": true,
+              "required_baseline_sign": null
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "change",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "change",
+        "left": {
+          "series": [
+            "PAYEMS"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2018-06",
+          "2018-07"
+        ],
+        "operator": "more",
+        "quantity": "250000",
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-11",
+      "text": "For `UNRATE`, a decline of more than 1.25 percentage points occurred from June 2018 to July 2018.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "difference",
+            "a": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2018-06-01"
+              ],
+              "transform": "level"
+            },
+            "b": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2018-07-01"
+              ],
+              "transform": "level"
+            },
+            "direction": -1,
+            "condition": {
+              "operator": ">",
+              "value": "5/4"
+            },
+            "positive_directed_change": true,
+            "required_baseline_sign": null
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "difference",
+              "a": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2018-06-01"
+                ],
+                "transform": "level"
+              },
+              "b": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2018-07-01"
+                ],
+                "transform": "level"
+              },
+              "direction": -1,
+              "condition": {
+                "operator": ">",
+                "value": "5/4"
+              },
+              "positive_directed_change": true,
+              "required_baseline_sign": null
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "change",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "change",
+        "left": {
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2018-06",
+          "2018-07"
+        ],
+        "operator": "more",
+        "quantity": "1.25",
+        "scale": "1",
+        "measure": "pp",
+        "direction": -1
+      }
+    },
+    {
+      "id": "fresh-12",
+      "text": "From June 2018 to July 2018, `CPIAUCSL` increased by more than 1.25 percent.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "relative_percent_change",
+            "a": {
+              "series_id": "CPIAUCSL",
+              "dates": [
+                "2018-06-01"
+              ],
+              "transform": "level"
+            },
+            "b": {
+              "series_id": "CPIAUCSL",
+              "dates": [
+                "2018-07-01"
+              ],
+              "transform": "level"
+            },
+            "direction": 1,
+            "condition": {
+              "operator": ">",
+              "value": "5/4"
+            },
+            "positive_directed_change": true,
+            "required_baseline_sign": 1
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "relative_percent_change",
+              "a": {
+                "series_id": "CPIAUCSL",
+                "dates": [
+                  "2018-06-01"
+                ],
+                "transform": "level"
+              },
+              "b": {
+                "series_id": "CPIAUCSL",
+                "dates": [
+                  "2018-07-01"
+                ],
+                "transform": "level"
+              },
+              "direction": 1,
+              "condition": {
+                "operator": ">",
+                "value": "5/4"
+              },
+              "positive_directed_change": true,
+              "required_baseline_sign": 1
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "change",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "change",
+        "left": {
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2018-06",
+          "2018-07"
+        ],
+        "operator": "more",
+        "quantity": "1.25",
+        "scale": "1",
+        "measure": "percent",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-13",
+      "text": "Relative to `DGS2`, `DGS10` was higher on 2023-09-12.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "DGS10",
+              "dates": [
+                "2023-09-12"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "DGS2",
+              "dates": [
+                "2023-09-12"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "lower"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "DGS10",
+                "dates": [
+                  "2023-09-12"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "DGS2",
+                "dates": [
+                  "2023-09-12"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "lower"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "cross",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "cross",
+        "left": {
+          "series": [
+            "DGS10"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": {
+          "series": [
+            "DGS2"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "periods": [
+          "2023-09-12"
+        ],
+        "operator": "higher",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-14",
+      "text": "`ICSA` on 2022-02-12 was below its 2022-01-08 reading.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "ICSA",
+              "dates": [
+                "2022-01-08"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "ICSA",
+              "dates": [
+                "2022-02-12"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "lower"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "ICSA",
+                "dates": [
+                  "2022-01-08"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "ICSA",
+                "dates": [
+                  "2022-02-12"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "lower"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "compare",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "compare",
+        "left": {
+          "series": [
+            "ICSA"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2022-01-08",
+          "2022-02-12"
+        ],
+        "operator": "lower",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-15",
+      "text": "The `A191RL1Q225SBEA` reading for Q2 2021 was above 5.0%.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "value",
+            "at": {
+              "series_id": "A191RL1Q225SBEA",
+              "dates": [
+                "2021-04-01"
+              ],
+              "transform": "level"
+            },
+            "condition": {
+              "operator": ">",
+              "value": "5"
+            }
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "value",
+              "at": {
+                "series_id": "A191RL1Q225SBEA",
+                "dates": [
+                  "2021-04-01"
+                ],
+                "transform": "level"
+              },
+              "condition": {
+                "operator": ">",
+                "value": "5"
+              }
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "value",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "value",
+        "left": {
+          "series": [
+            "A191RL1Q225SBEA"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2021Q2"
+        ],
+        "operator": "above",
+        "quantity": "5.0",
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-16",
+      "text": "`UNRATE` was lower in October 2016 than in September 2016.",
+      "expected": {
+        "status": "grounded",
+        "readings": [
+          {
+            "operation": "compare",
+            "a": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2016-09-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "b": {
+              "series_id": "UNRATE",
+              "dates": [
+                "2016-10-01"
+              ],
+              "transform": "level",
+              "factor": "1"
+            },
+            "operator": "lower"
+          }
+        ]
+      },
+      "allowed_references": [
+        {
+          "status": "grounded",
+          "readings": [
+            {
+              "operation": "compare",
+              "a": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2016-09-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "b": {
+                "series_id": "UNRATE",
+                "dates": [
+                  "2016-10-01"
+                ],
+                "transform": "level",
+                "factor": "1"
+              },
+              "operator": "lower"
+            }
+          ]
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "compare",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": {
+        "kind": "compare",
+        "left": {
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "magnitude": false,
+          "daily": null
+        },
+        "right": null,
+        "periods": [
+          "2016-09",
+          "2016-10"
+        ],
+        "operator": "lower",
+        "quantity": null,
+        "scale": "1",
+        "measure": "absolute",
+        "direction": 1
+      }
+    },
+    {
+      "id": "fresh-17",
+      "text": "`UNRATE` rose between May and June 2020 because `CPIAUCSL` increased.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-18",
+      "text": "Every day between 2023-09-01 and 2023-09-12, `DGS10` kept rising.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-19",
+      "text": "The initial unrevised release of `PAYEMS` showed 100000 extra jobs in June 2022.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-20",
+      "text": "`CPIAUCSL` gained 2 percentage points between May and June 2020.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-21",
+      "text": "The California unemployment rate, identified here as `UNRATE`, rose from May 2020 to June 2020.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-22",
+      "text": "`UNRATE` rose from May 2035 to June 2035.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-23",
+      "text": "`UNRATE` did not exceed its June 2020 reading in July 2020.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    },
+    {
+      "id": "fresh-24",
+      "text": "`UNRATE` went up 1 percentage point and `CPIAUCSL` fell 2 percent from May 2020 to June 2020.",
+      "expected": {
+        "status": "abstained",
+        "readings": []
+      },
+      "allowed_references": [
+        {
+          "status": "abstained",
+          "readings": []
+        }
+      ],
+      "group": "fresh_source_id",
+      "split": "reserved",
+      "reference_kind": "abstention",
+      "reference_date": "2026-10-18",
+      "time_zone": "UTC",
+      "reference": null
+    }
+  ]
+}

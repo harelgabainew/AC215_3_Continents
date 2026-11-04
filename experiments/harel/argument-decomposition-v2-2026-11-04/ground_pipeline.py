@@ -1,0 +1,109 @@
+"""Actual per-statement RAG + two-call Jev, with source-linked context selection.
+
+This runner never loads references. Native compilation is a separate offline step.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+from time import perf_counter
+from dotenv import dotenv_values
+from typesafe_sdk import TypeSafeClient,RetryPolicy
+import pipeline
+
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+V3=HERE.with_name('jev-grounding-v3-2026-11-04');V2=HERE.with_name('jev-grounding-v2-2026-11-04')
+sys.path.insert(0,str(V3));import semantic,settings
+settings.ARM='series';settings.SEQUENTIAL=True
+sys.path.insert(0,str(V2));import retrieval
+
+
+def resolve_context(argument,node,call):
+    by={s['id']:s for s in argument['statements']};references={}
+    for kind in ('date','subject'):
+        ref=node[kind+'_context']
+        if ref in ('self','none'):continue
+        if ref=='unresolved':return {'status':'unresolved','reason':kind+' reference ambiguous'}
+        source=by[ref] if ref in by else {'text':argument['submitted_text'],'start':0}
+        ts=pipeline.v1.tokens(source['text'])
+        options={t['id']:{'text':t['text'],'start':t['start'],'end':t['end']} for t in ts};options['none']='Cannot resolve this reference from explicit source evidence'
+        question=f'For the target {node["text"]!r}, locate the exact inherited {kind} phrase in the supplied source. For dates copy only the date/range phrase, including both endpoints if present; exclude the source subject/predicate. For subject copy only the economic metric name or explicit series ID, not dates or verbs. Do not infer context merely because information is nearby. '
+        request={'state':{'target':node,'source_reference':source['text'],'argument':argument['submitted_text']},'questions':{
+            'start':pipeline.v1.choice(question+'First token of that phrase?',options),
+            'end':pipeline.v1.choice(question+'Last token of that phrase?',options)}}
+        d=pipeline.v1.picked(call(request,'context_'+kind),request)
+        if any(v['choice']=='none' or v['probability']<.65 for v in d.values()):return {'status':'unresolved','reason':kind+' span unresolved'}
+        lookup={t['id']:t for t in ts};a=lookup[d['start']['choice']]['start'];b=lookup[d['end']['choice']]['end']
+        if a>=b:return {'status':'unresolved','reason':'Invalid inherited span'}
+        quote=source['text'][a:b];trimmed=quote.strip(pipeline.TRIM);a+=len(quote)-len(quote.lstrip(pipeline.TRIM));b=a+len(trimmed)
+        references[kind]={'text':trimmed,'start':source['start']+a,'end':source['start']+b,'reference':ref}
+        assert argument['submitted_text'][references[kind]['start']:references[kind]['end']]==trimmed
+    query=node['text']
+    for kind,evidence in references.items():query+=' [Explicit inherited '+kind+' context: '+evidence['text']+']'
+    return {'status':'resolved','query':query,'source_context':references}
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--graphs',nargs='+',required=True);p.add_argument('--tag',required=True);args=p.parse_args()
+    out=HERE/'runs'/args.tag;out.mkdir(parents=True,exist_ok=False)
+    tasks=[];graph_sources={}
+    for name in args.graphs:
+        source=HERE/'runs'/name/'results.json';graph_sources[name]=hashlib.sha256(source.read_bytes()).hexdigest()
+        for r in json.loads(source.read_bytes())['results']:
+            if r['prediction'] and r['prediction']['status'] not in ('overflow','error'):
+                tasks.extend((r['id'],r['prediction'],s) for s in r['prediction']['statements'])
+    ready=retrieval.service_ready();key=dotenv_values(ROOT/'.env').get('JEV_API_KEY');assert key
+    protocol={'started_at_utc':datetime.now(timezone.utc).isoformat(),'graph_sources':graph_sources,'rag_ready':ready,
+        'rag_local_provenance':retrieval.local_provenance(),'model':pipeline.MODEL,'top_k':10,'arms':['frozen','targeted'],
+        'source_sha256':{f.name:hashlib.sha256(f.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for f in HERE.glob('*.py')},
+        'reference_date':'2026-10-18','schema_reference_corrections_sha256':hashlib.sha256((ROOT/'golden_dataset/arguments/edge-reference-corrections-v1.json').read_bytes()).hexdigest()}
+    (out/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n',encoding='utf-8')
+    def work(task):
+        cid,argument,node=task;stages=[];start=perf_counter()
+        row={'id':cid+':'+node['id'],'argument_id':cid,'statement':node,'source_argument':argument['submitted_text'],'stages':stages}
+        def call(request,tag):
+            with TypeSafeClient(api_key=key,base_url='https://api.typesafe.ai',model=pipeline.MODEL,timeout=30,retry=RetryPolicy(max_retries=0)) as client:
+                response=client.system_one(**request).model_dump(mode='json')
+            stages.append({'stage':tag,'request':request,'response':response});assert response['model']==pipeline.MODEL
+            return response
+        try:
+            if node['assertion_mode']!='asserted' or node['statement_type']!='historical_numeric':row.update(status='skipped_scope_or_type')
+            elif node['negated']:row.update(status='abstained',reason='Logical negation is not silently converted to an opposite comparison')
+            else:
+                context=resolve_context(argument,node,call);row['context_resolution']=context
+                if context['status']!='resolved':row.update(status='abstained',reason=context['reason'])
+                else:
+                    query=context['query'];retrieved=retrieval.retrieve(query,top_k=10);row['retrieval']=retrieved
+                    candidates=retrieved['candidate_context'];row['arms']={}
+                    for arm in ('frozen','targeted'):
+                        request=semantic.build_request(query,candidates)
+                        if arm=='targeted':
+                            request['state'].update(original_argument=argument['submitted_text'],focus_statement=node,explicit_context=context['source_context'])
+                            for q in request['questions'].values():
+                                q['instructions']='Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. '+q['instructions']
+                        first_keys={'scope','metric0','metric1','period_count'}|{k for k in request['questions'] if k.startswith('extract_')}
+                        first={'state':request['state'],'questions':{k:q for k,q in request['questions'].items() if k in first_keys}}
+                        a=call(first,arm+'_source')
+                        selected={k:{'choice':v['choice'],'selected_option':first['questions'][k]['criteria'][v['choice']],'probability':v['probabilities'][v['choice']]} for k,v in a['answers'].items()}
+                        second={'state':{**request['state'],'resolved_source_selections':selected},'questions':{k:q for k,q in request['questions'].items() if k not in first_keys}}
+                        b=call(second,arm+'_calculation')
+                        row['arms'][arm]={'request':request,'response':{'model':pipeline.MODEL,'answers':{**a['answers'],**b['answers']},'response_origin':'Local merge of disjoint actual stage responses'}}
+                    row['status']='received'
+        except Exception as e:row.update(status='error',error=type(e).__name__+': '+str(e))
+        row['latency_ms']=(perf_counter()-start)*1000
+        content=json.dumps(row,ensure_ascii=False);assert key not in content
+        (out/(row['id'].replace(':','-')+'.json')).write_text(content+'\n',encoding='utf-8')
+        return row
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results=[]
+        for i,row in enumerate(pool.map(work,tasks),1):
+            results.append(row)
+            if i%10==0 or i==len(tasks):print(json.dumps({'tag':args.tag,'completed':i,'total':len(tasks),'errors':sum(r['status']=='error' for r in results)}),flush=True)
+    report={'protocol':protocol,'results':results}
+    (out/'results.json').write_text(json.dumps(report,ensure_ascii=False)+'\n',encoding='utf-8')
+
+
+if __name__=='__main__':main()

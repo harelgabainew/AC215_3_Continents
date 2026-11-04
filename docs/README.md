@@ -11,18 +11,21 @@ is not a runtime test run.
 1. [Root README](../README.md): what runs, setup, examples and dated validation.
 2. [Current architecture](architecture/current-technical-architecture.md) and
    [verification flow](architecture/claim-verification-flow.md): implemented boundaries.
-3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): proposed argument/ERE/cloud work.
+3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): remaining MS3 ERE/cloud/explanation work; argument integration has its own implementation record.
 4. [Project tracker](PROJECT_TRACKER.md) and [team map](team/README.md): status,
    responsibilities, open decisions and handoffs.
 5. [Agent guide](../AGENTS.md), [contributing](../CONTRIBUTING.md) and
    [tests](../tests/README.md): working conventions and relevant validation.
+
+Current argument behavior is documented in the [argument flow](architecture/argument-verification-flow.md);
+MS2 walkthroughs are historical references.
 
 ## Current implementation and operations
 
 | Guide | Responsibility |
 |---|---|
 | [Technical architecture](architecture/current-technical-architecture.md) | Active services, modules, storage and interfaces |
-| [Verification flow](architecture/claim-verification-flow.md) | Retrieval, rule/compositional grounding, observations and verdict semantics |
+| [Verification flow](architecture/claim-verification-flow.md) | Jev extraction, typed grounding, observations, independent verdicts and relationship gates |
 | [Contracts](../packages/contracts/README.md) | Executable schema authority, generated consumers and compatibility |
 | [Frontend](../apps/web/README.md), [API](../services/api/README.md), [RAG](../services/rag_api/README.md), [ML](../ml/README.md) | Component behavior, commands and implementation limits |
 | [Environment](engineering/environment-setup.md) | Per-project locks, toolchains and platform notes |

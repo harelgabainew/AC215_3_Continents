@@ -1,0 +1,121 @@
+{
+  "case_id": "ARG-026",
+  "actual_prediction": {
+    "schema_version": "argument-experiment-0.1",
+    "submitted_text": "If inflation rises from January 2027 to June 2027, then unemployment will rise from June 2027 to December 2027.",
+    "status": "partial",
+    "statements": [
+      {
+        "text": "inflation rises from January 2027 to June 2027",
+        "start": 3,
+        "end": 49,
+        "id": "C1",
+        "assertion_mode": "hypothetical",
+        "statement_type": "forecast",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      {
+        "text": "unemployment will rise from June 2027 to December 2027",
+        "start": 56,
+        "end": 110,
+        "id": "C2",
+        "assertion_mode": "hypothetical",
+        "statement_type": "forecast",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 51,
+          "end": 55
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "disjunction": [],
+    "coverage": {
+      "model_assessment": "complete",
+      "outside_statement_spans": [
+        {
+          "text": "If ",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "text": ", then ",
+          "start": 49,
+          "end": 56
+        },
+        {
+          "text": ".",
+          "start": 110,
+          "end": 111
+        }
+      ],
+      "completeness_certified": false,
+      "reason": "All source spans retained; semantic completeness requires evaluation/review."
+    },
+    "uncertainties": [
+      "link_C1:marker"
+    ],
+    "provenance": {
+      "model": "jev-1.14.0",
+      "adapter": "argument-jev-1",
+      "mode": "raw"
+    }
+  },
+  "actual_offline_handoff": {
+    "id": "ARG-026",
+    "statements": [
+      {
+        "statement_id": "C1",
+        "grounding_input": {
+          "text": "inflation rises from January 2027 to June 2027",
+          "source_span": {
+            "start": 3,
+            "end": 49
+          },
+          "argument_text": "If inflation rises from January 2027 to June 2027, then unemployment will rise from June 2027 to December 2027.",
+          "context_references": []
+        },
+        "claim_spec": null,
+        "diagnostic_only": true,
+        "status": "skipped_scope",
+        "reason": "hypothetical"
+      },
+      {
+        "statement_id": "C2",
+        "grounding_input": {
+          "text": "unemployment will rise from June 2027 to December 2027",
+          "source_span": {
+            "start": 56,
+            "end": 110
+          },
+          "argument_text": "If inflation rises from January 2027 to June 2027, then unemployment will rise from June 2027 to December 2027.",
+          "context_references": []
+        },
+        "claim_spec": null,
+        "diagnostic_only": true,
+        "status": "skipped_scope",
+        "reason": "hypothetical"
+      }
+    ]
+  },
+  "note": "Native grounder with controlled full catalog; no FRED fetch or truth assessment."
+}

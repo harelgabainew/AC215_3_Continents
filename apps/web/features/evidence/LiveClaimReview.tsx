@@ -50,10 +50,12 @@ function ObservationSource({ observation }: { observation: Observation }) {
 /** Displays the validated API response. No fixture matching, arithmetic or inferred verdicts. */
 export default function LiveClaimReview({
   response,
+  selectedResult,
 }: {
   response: LiveAnalysis;
+  selectedResult?: LiveAnalysis['claim_results'][number];
 }) {
-  const result = response.claim_results[0];
+  const result = selectedResult ?? response.claim_results[0];
   const { claim, observations, calculation, selected_series: series } = result;
   const verdict = verdictDisplay(result);
   const isFred = /\bFRED\b/i.test(
@@ -76,10 +78,16 @@ export default function LiveClaimReview({
       aria-labelledby="live-claim-title"
     >
       <div className="claim-review-meta">
-        <span className="small-label">Single claim · live analysis</span>
+        <span className="small-label">
+          {selectedResult
+            ? `${result.claim.claim_id} · factual check`
+            : 'Single claim · live analysis'}
+        </span>
         <span className="small-label">{series?.provider}</span>
       </div>
-      <h2 id="live-claim-title">“{response.submitted_text}”</h2>
+      <h2 id="live-claim-title">
+        “{selectedResult ? result.claim.claim_text : response.submitted_text}”
+      </h2>
       <div className="claim-conclusion">
         <span className={`verdict ${verdict.tone}`}>
           <span aria-hidden="true">{verdict.symbol}</span>

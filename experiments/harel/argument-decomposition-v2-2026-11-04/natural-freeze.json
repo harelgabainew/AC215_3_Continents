@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-11-04T17:23:26.314201+00:00",
+  "purpose": "Additional natural-language probe; fixes proposed from original development ARG-006, not from new natural-v1 outcomes. No tuning after these outcomes.",
+  "golden_sha256": "b747302d3e6a2c1fd91ba7423c3a3b98098da78e29f80ea9cdcca21254384e91",
+  "source_sha256": {
+    "ground_natural.py": "fe644a66ca7275a38d346a125244f1b9a54681a73951a5c8b829ca7de527d5a8",
+    "natural_graph.py": "0f0bb6c0e4a688a498d24a0ee11af38ea3fc156108af82e26478345fe4e1d316",
+    "evaluate_natural.py": "d7daabe22d608920b7f8f3f901ae7392c345b24d40c84435c4e7a88426949c1a"
+  },
+  "metric_rules_sha256": "6643954ebfa4f32d51c241e95db2b9e324ac27b19ac958b2f32dcad124e01538"
+}

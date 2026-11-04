@@ -1,0 +1,3354 @@
+[
+  {
+    "id": "ARG-001",
+    "submitted_text": "Inflation rose from January 2020 to January 2021. Unemployment fell from March 2020 to March 2021.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-001:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-001:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-002",
+    "submitted_text": "UNRATE rose from May 2019 to June 2019, and CPIAUCSL fell from July 2019 to August 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-002:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-002:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-003",
+    "submitted_text": "In June 2022, inflation exceeded 8%. In July 2022, unemployment was below 4%.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-003:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-003:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-004",
+    "submitted_text": "The 10-year Treasury yield rose between January 3, 2022 and June 1, 2022; oil prices declined between June 1, 2022 and December 1, 2022.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-004:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-004:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-005",
+    "submitted_text": "GDP grew between the first and second quarter of 2021. Payroll employment increased from May 2021 to June 2021.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-005:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-005:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-006",
+    "submitted_text": "Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 50,
+          "end": 59
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-006:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-006:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-007",
+    "submitted_text": "UNRATE fell from May 2020 to June 2020. Thus, payroll employment rose from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "Thus",
+          "start": 40,
+          "end": 44
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-007:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-007:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-008",
+    "submitted_text": "Oil prices were higher in June 2022 than in June 2021; hence, inflation was higher in June 2022 than in June 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "hence",
+          "start": 55,
+          "end": 60
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-008:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-008:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-009",
+    "submitted_text": "Real GDP increased from Q1 2021 to Q2 2021. On that basis, unemployment decreased from April 2021 to June 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "On that basis",
+          "start": 44,
+          "end": 57
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-009:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-009:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-010",
+    "submitted_text": "Inflation will be lower in December 2027; I infer this from the fact that oil prices fell from June 2026 to September 2026.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "predictive",
+        "polarity": "positive",
+        "connective": {
+          "text": "I infer this from",
+          "start": 42,
+          "end": 59
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-010:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-010:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-011",
+    "submitted_text": "Unemployment rose from January 2020 to April 2020 because inflation increased from October 2019 to January 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "because",
+          "start": 50,
+          "end": 57
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-011:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-011:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-012",
+    "submitted_text": "Oil prices rose from January 2022 to March 2022, which caused inflation to rise from March 2022 to June 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "caused",
+          "start": 55,
+          "end": 61
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-012:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-012:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-013",
+    "submitted_text": "Inflation fell from June 2022 to December 2022 because unemployment rose from June 2022 to December 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "because",
+          "start": 47,
+          "end": 54
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-013:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-013:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-014",
+    "submitted_text": "Mortgage rates increased from January 2022 to October 2022, causing building permits to decrease from October 2022 to January 2023.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "causing",
+          "start": 60,
+          "end": 67
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-014:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-014:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-015",
+    "submitted_text": "Payroll employment rose from May 2021 to June 2021 as a result of real GDP increasing from Q1 2021 to Q2 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "as a result of",
+          "start": 51,
+          "end": 65
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-015:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-015:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-016",
+    "submitted_text": "Inflation rose from January 2021 to June 2021 and unemployment rose from January 2021 to June 2021; taken together, these facts imply real wages fell from June 2021 to December 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "imply",
+          "start": 128,
+          "end": 133
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-016:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-016:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-016:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-017",
+    "submitted_text": "Oil prices fell from June 2022 to July 2022, and import prices fell from June 2022 to July 2022. Together, these support the conclusion that inflation fell from July 2022 to August 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "support the conclusion that",
+          "start": 113,
+          "end": 140
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-017:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-017:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-017:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-018",
+    "submitted_text": "Unemployment declined from January 2019 to March 2019 because both payroll employment rose from January 2019 to March 2019 and labor force participation fell from January 2019 to March 2019.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2",
+          "C3"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "because",
+          "start": 54,
+          "end": 61
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-018:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-018:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-018:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-019",
+    "submitted_text": "Inflation was above 5% in May 2022. Wage growth was below 4% in May 2022. Combining those observations, real wage growth was negative in May 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "Combining those observations",
+          "start": 74,
+          "end": 102
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-019:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-019:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-019:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-020",
+    "submitted_text": "Real GDP rose from Q1 2021 to Q2 2021 and retail sales rose from April 2021 to June 2021; both are premises for the conclusion that payroll employment rose from June 2021 to July 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "premises for the conclusion that",
+          "start": 99,
+          "end": 131
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-020:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-020:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-020:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-021",
+    "submitted_text": "Oil prices rose from January 2021 to March 2021; therefore inflation rose from March 2021 to May 2021; therefore unemployment rose from May 2021 to July 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 49,
+          "end": 58
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 103,
+          "end": 112
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-021:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-021:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-021:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-022",
+    "submitted_text": "Inflation rose from January 2022 to June 2022. This is my reason for concluding that unemployment rose from June 2022 to July 2022. The same inflation observation also supports the conclusion that real wages fell from June 2022 to July 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "reason for concluding that",
+          "start": 58,
+          "end": 84
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "supports the conclusion that",
+          "start": 168,
+          "end": 196
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-022:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-022:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-022:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-023",
+    "submitted_text": "Building permits fell from June 2022 to August 2022 because mortgage rates rose from March 2022 to June 2022. Consequently, construction employment fell from August 2022 to October 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "because",
+          "start": 52,
+          "end": 59
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "Consequently",
+          "start": 110,
+          "end": 122
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-023:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-023:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-023:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-024",
+    "submitted_text": "UNRATE fell from May 2019 to June 2019; therefore PAYEMS rose from May 2019 to June 2019. CPIAUCSL rose from May 2019 to June 2019; therefore real wages fell from May 2019 to June 2019.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 40,
+          "end": 49
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C3"
+        ],
+        "conclusion_id": "C4",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 132,
+          "end": 141
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-024:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-024:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-024:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-024:C4",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-025",
+    "submitted_text": "Inflation fell from June 2022 to July 2022; therefore real wages rose from July 2022 to August 2022; therefore retail sales rose from August 2022 to September 2022; therefore payroll employment rose from September 2022 to October 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 44,
+          "end": 53
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 101,
+          "end": 110
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L3",
+        "premise_ids": [
+          "C3"
+        ],
+        "conclusion_id": "C4",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 165,
+          "end": 174
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-025:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-025:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-025:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-025:C4",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-026",
+    "submitted_text": "If inflation rises from January 2027 to June 2027, then unemployment will rise from June 2027 to December 2027.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 51,
+          "end": 55
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-026:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-026:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-027",
+    "submitted_text": "Unemployment would have fallen from May 2020 to June 2020 if payroll employment had risen from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "if",
+          "start": 58,
+          "end": 60
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-027:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-027:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-028",
+    "submitted_text": "If oil prices fell from June 2022 to July 2022 and import prices fell from June 2022 to July 2022, then inflation fell from July 2022 to August 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 99,
+          "end": 103
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-028:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-028:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-028:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-029",
+    "submitted_text": "If UNRATE rose from May 2020 to June 2020, then PAYEMS fell from May 2020 to June 2020. CPIAUCSL rose from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 43,
+          "end": 47
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-029:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-029:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-029:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-030",
+    "submitted_text": "If unemployment falls from January 2028 to February 2028, then wages will rise from February 2028 to March 2028; in that event, retail sales will rise from March 2028 to April 2028.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 58,
+          "end": 62
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "in that event",
+          "start": 113,
+          "end": 126
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-030:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-030:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-030:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-031",
+    "submitted_text": "Inflation rose from May 2021 to June 2021, but unemployment did not rise from May 2021 to June 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "contrast",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "but",
+          "start": 43,
+          "end": 46
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-031:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-031:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-032",
+    "submitted_text": "Unemployment rose from May 2020 to June 2020, not because inflation rose from April 2020 to May 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "negative",
+        "connective": {
+          "text": "not because",
+          "start": 46,
+          "end": 57
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-032:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-032:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-033",
+    "submitted_text": "Although real GDP grew from Q1 2021 to Q2 2021, unemployment rose from April 2021 to June 2021.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "contrast",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "Although",
+          "start": 0,
+          "end": 8
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-033:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-033:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-034",
+    "submitted_text": "Inflation did not exceed 3% in June 2019; therefore unemployment was below 5% in July 2019.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 42,
+          "end": 51
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-034:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-034:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-035",
+    "submitted_text": "Texas unemployment rose from May 2020 to June 2020, whereas California unemployment fell from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "contrast",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "whereas",
+          "start": 52,
+          "end": 59
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-035:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-035:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-036",
+    "submitted_text": "Inflation rose from January 2021 to June 2021; unemployment fell during the same period.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-036:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-036:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-037",
+    "submitted_text": "The U.S. unemployment rate rose from January 2020 to April 2020. It then fell from April 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-037:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-037:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-038",
+    "submitted_text": "Between January 2021 and June 2021, inflation rose and unemployment fell.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-038:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-038:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-039",
+    "submitted_text": "Inflation increased; therefore unemployment increased from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 21,
+          "end": 30
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-039:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-039:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-040",
+    "submitted_text": "Inflation rose from January 2021 to June 2021. This caused unemployment to rise over the same interval.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "caused",
+          "start": 52,
+          "end": 58
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-040:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-040:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-041",
+    "submitted_text": "Either inflation rose from May 2020 to June 2020 or unemployment fell from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-041:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-041:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-042",
+    "submitted_text": "Oil prices fell from June 2022 to July 2022 or import prices fell from June 2022 to July 2022; either observation supports the conclusion that inflation fell from July 2022 to August 2022.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "any_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "supports the conclusion that",
+          "start": 114,
+          "end": 142
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-042:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-042:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-042:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-043",
+    "submitted_text": "In June 2021, UNRATE was below 4% or PAYEMS was above 150 million. CPIAUCSL rose from May 2021 to June 2021.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-043:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-043:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-043:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-044",
+    "submitted_text": "Either real GDP will grow from Q1 2027 to Q2 2027 or unemployment will rise from April 2027 to June 2027.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-044:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-044:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-045",
+    "submitted_text": "Unemployment did not rise from May 2019 to June 2019, or payroll employment did not fall from May 2019 to June 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-045:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "ARG-045:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-046",
+    "submitted_text": "UNRATE rose between January and June 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-046:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-047",
+    "submitted_text": "“Inflation rose from May 2020 to June 2020”; therefore, “unemployment fell from June 2020 to July 2020”.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 45,
+          "end": 54
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "ARG-047:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-047:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-048",
+    "submitted_text": "WTI crude was about -$37.00 on April 20, 2020. UNRATE was exactly 104.20% in May 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-048:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-048:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-049",
+    "submitted_text": "Inflation rose from May 2020 to June 2020. Unemployment fell from May 2020 to June 2020. Payroll employment rose from May 2020 to June 2020. Retail sales rose from May 2020 to June 2020. Import prices fell from May 2020 to June 2020. Oil prices fell from May 2020 to June 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "ARG-049:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-049:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-049:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-049:C4",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-049:C5",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "ARG-049:C6",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "ARG-050",
+    "submitted_text": "Inflation rose from May 2020 to June 2020. Unemployment fell from May 2020 to June 2020. Payroll employment rose from May 2020 to June 2020. Retail sales rose from May 2020 to June 2020. Import prices fell from May 2020 to June 2020. Oil prices fell from May 2020 to June 2020. Industrial production rose from May 2020 to June 2020.",
+    "extraction_status": "overflow",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-001",
+    "submitted_text": "",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-002",
+    "submitted_text": "Hello!",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-003",
+    "submitted_text": "Thanks for your help.",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-004",
+    "submitted_text": "UNRATE",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-005",
+    "submitted_text": "January 2020 and June 2020",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-006",
+    "submitted_text": "Please explain what inflation means.",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-011",
+    "submitted_text": "UNRATE rose from January 2019 to June 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-011:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-012",
+    "submitted_text": "PAYEMS fell between March 2020 and April 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-012:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-013",
+    "submitted_text": "CPIAUCSL increased from January 2018 to December 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-013:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-014",
+    "submitted_text": "UNRATE was unchanged between May 2017 and June 2017.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-014:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-015",
+    "submitted_text": "UNRATE did not rise from January 2020 to February 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-015:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-016",
+    "submitted_text": "“FEDFUNDS rose from July 2021 to August 2021.”",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-016:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-021",
+    "submitted_text": "UNRATE rose from January 2010 to February 2010. PAYEMS fell from March 2010 to April 2010.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-021:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-021:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-022",
+    "submitted_text": "UNRATE rose from January 2011 to February 2011; therefore PAYEMS fell from March 2011 to April 2011.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 48,
+          "end": 57
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-022:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-022:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-023",
+    "submitted_text": "PAYEMS fell from March 2012 to April 2012 because UNRATE rose from January 2012 to February 2012.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "because",
+          "start": 42,
+          "end": 49
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-023:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-023:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-024",
+    "submitted_text": "If UNRATE rose from January 2013 to February 2013, then PAYEMS fell from March 2013 to April 2013.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 51,
+          "end": 55
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-024:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-024:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-025",
+    "submitted_text": "Either UNRATE rose from January 2014 to February 2014 or PAYEMS fell from March 2014 to April 2014.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-025:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-025:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-026",
+    "submitted_text": "UNRATE rose from January 2015 to February 2015 and PAYEMS fell during the same period.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-026:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-026:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-031",
+    "submitted_text": "CPIAUCSL rose from January 2000 to February 2000. UNRATE fell from March 2000 to April 2000. PAYEMS rose from May 2000 to June 2000.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-031:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-031:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-031:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-032",
+    "submitted_text": "CPIAUCSL rose from January 2001 to February 2001; therefore UNRATE fell from March 2001 to April 2001; therefore PAYEMS rose from May 2001 to June 2001.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 50,
+          "end": 59
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 103,
+          "end": 112
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-032:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-032:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-032:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-033",
+    "submitted_text": "CPIAUCSL rose from January 2002 to February 2002 and UNRATE fell from March 2002 to April 2002; together these support the conclusion that PAYEMS rose from May 2002 to June 2002.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "support the conclusion that",
+          "start": 111,
+          "end": 138
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-033:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-033:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-033:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-034",
+    "submitted_text": "CPIAUCSL rose from January 2003 to February 2003 or UNRATE fell from March 2003 to April 2003; either observation supports the conclusion that PAYEMS rose from May 2003 to June 2003.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "any_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "supports the conclusion that",
+          "start": 114,
+          "end": 142
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-034:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-034:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-034:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-035",
+    "submitted_text": "If CPIAUCSL rose from January 2004 to February 2004 and UNRATE fell from March 2004 to April 2004, then PAYEMS rose from May 2004 to June 2004.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "conditional",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "then",
+          "start": 99,
+          "end": 103
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-035:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-035:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-035:C3",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-036",
+    "submitted_text": "CPIAUCSL rose from January 2005 to February 2005 because UNRATE fell from March 2005 to April 2005. PAYEMS rose from May 2005 to June 2005.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "because",
+          "start": 49,
+          "end": 56
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-036:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-036:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-036:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-041",
+    "submitted_text": "UNRATE rose from January 2019 to February 2019. UNRATE rose from January 2019 to February 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-041:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-041:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-042",
+    "submitted_text": "UNRATE rose, and PAYEMS fell.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-042:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-042:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-043",
+    "submitted_text": "From January 2021 to February 2021, UNRATE rose and PAYEMS fell.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-043:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-043:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-044",
+    "submitted_text": "UNRATE rose from January 2018 to February 2018 and fell from March 2018 to April 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-044:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-044:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-045",
+    "submitted_text": "UNRATE was below FEDFUNDS in June 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-045:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-046",
+    "submitted_text": "UNRATE did not rise from January 2019 to February 2019, or PAYEMS did not fall from March 2019 to April 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-046:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-046:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-007",
+    "submitted_text": "Can you check the unemployment rate?",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-008",
+    "submitted_text": "What happened to GDP in 2021?",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-009",
+    "submitted_text": "...",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-010",
+    "submitted_text": "Show me a chart of PAYEMS.",
+    "extraction_status": "no_claims",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-017",
+    "submitted_text": "GDPC1 increased between Q1 2018 and Q2 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-017:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-018",
+    "submitted_text": "The UNRATE reading in November 2020 was lower than the reading in October 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-018:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-019",
+    "submitted_text": "DCOILWTICO rose between January 3, 2022 and January 4, 2022.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-019:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-020",
+    "submitted_text": "Between January 2016 and February 2016, PAYEMS decreased.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-020:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-027",
+    "submitted_text": "UNRATE rose from January 2016 to February 2016, but UNRATE did not fall from March 2016 to April 2016.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-027:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-027:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-028",
+    "submitted_text": "PAYEMS fell from March 2017 to April 2017, not because UNRATE rose from January 2017 to February 2017.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "negative",
+        "connective": {
+          "text": "not because",
+          "start": 43,
+          "end": 54
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-028:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-028:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-029",
+    "submitted_text": "UNRATE rose from January 2018 to February 2018. It fell from March 2018 to April 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-029:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-029:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-030",
+    "submitted_text": "UNRATE rose from January 2019 to February 2019; hence PAYEMS fell from March 2019 to April 2019.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "causal",
+        "polarity": "positive",
+        "connective": {
+          "text": "hence",
+          "start": 48,
+          "end": 53
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-030:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-030:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-037",
+    "submitted_text": "CPIAUCSL rose from January 2006 to February 2006. UNRATE fell from March 2006 to April 2006. PAYEMS rose from May 2006 to June 2006.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-037:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-037:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-037:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-038",
+    "submitted_text": "CPIAUCSL rose from January 2007 to February 2007; therefore UNRATE fell from March 2007 to April 2007; therefore PAYEMS rose from May 2007 to June 2007.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 50,
+          "end": 59
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      },
+      {
+        "id": "L2",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 103,
+          "end": 112
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-038:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-038:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-038:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-039",
+    "submitted_text": "CPIAUCSL rose from January 2008 to February 2008 and UNRATE fell from March 2008 to April 2008; together these support the conclusion that PAYEMS rose from May 2008 to June 2008.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "support the conclusion that",
+          "start": 111,
+          "end": 138
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-039:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-039:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-039:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-040",
+    "submitted_text": "CPIAUCSL rose from January 2009 to February 2009 or UNRATE fell from March 2009 to April 2009; either observation supports the conclusion that PAYEMS rose from May 2009 to June 2009.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1",
+          "C2"
+        ],
+        "conclusion_id": "C3",
+        "premise_combination": "any_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "supports the conclusion that",
+          "start": 114,
+          "end": 142
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-040:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-040:C2",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-040:C3",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-047",
+    "submitted_text": "UNRATE rose last month compared with the month before.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-047:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-048",
+    "submitted_text": "UNRATE will rise from January 2028 to February 2028; I infer this from PAYEMS falling from March 2026 to April 2026.",
+    "extraction_status": "partial",
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C2"
+        ],
+        "conclusion_id": "C1",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "predictive",
+        "polarity": "positive",
+        "connective": {
+          "text": "I infer this from",
+          "start": 53,
+          "end": 70
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-048:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      },
+      {
+        "id": "EDGE-048:C2",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-049",
+    "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "EDGE-049:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-049:C2",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-049:C3",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-049:C4",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-049:C5",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      },
+      {
+        "id": "EDGE-049:C6",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "EDGE-050",
+    "submitted_text": "UNRATE rose from January 2014 to February 2014. PAYEMS rose from January 2014 to February 2014. CPIAUCSL rose from January 2014 to February 2014. FEDFUNDS rose from January 2014 to February 2014. HOUST rose from January 2014 to February 2014. INDPRO rose from January 2014 to February 2014. CIVPART rose from January 2014 to February 2014.",
+    "extraction_status": "overflow",
+    "links": [],
+    "statement_outcomes": [],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-001",
+    "submitted_text": "Inflation rose from February 2017 to March 2017.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-001:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-002",
+    "submitted_text": "Inflation fell from August 2023 to September 2023.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-002:C1",
+        "status": "verified",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          {
+            "code": "AMBIGUOUS_READING",
+            "message": "Reviewed interpretations do not agree: CPIAUCSL 2023-08, 2023-09: 3.687207 lower 3.722505; CPIAUCNS 2023-08, 2023-09: 3.699698 lower 3.665112"
+          }
+        ]
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-003",
+    "submitted_text": "Core inflation rose from April 2018 to May 2018.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-003:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-004",
+    "submitted_text": "PCE inflation fell from July 2022 to August 2022.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-004:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-005",
+    "submitted_text": "Core PCE inflation rose from February 2020 to March 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-005:C1",
+        "status": "verified",
+        "verdict": "REFUTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-006",
+    "submitted_text": "Unemployment fell from August 2021 to September 2021.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-006:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-007",
+    "submitted_text": "Real GDP rose from Q3 2017 to Q4 2017.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-007:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-008",
+    "submitted_text": "Consumer prices rose from November 2019 to December 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-008:C1",
+        "status": "verified",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "reasons": [
+          {
+            "code": "AMBIGUOUS_READING",
+            "message": "Reviewed interpretations do not agree: CPIAUCNS 2019-11, 2019-12: 256.974 higher 257.208; CPIAUCSL 2019-11, 2019-12: 258.63 higher 257.879"
+          }
+        ]
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-009",
+    "submitted_text": "The federal funds rate rose from January 2023 to February 2023.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-009:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-010",
+    "submitted_text": "Oil prices fell from January 3, 2023 to January 4, 2023.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-010:C1",
+        "status": "verified",
+        "verdict": "SUPPORTED",
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-011",
+    "submitted_text": "Unemployment among left-handed plumbers rose from May 2019 to June 2019.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-011:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  },
+  {
+    "id": "NAT-012",
+    "submitted_text": "Inflation in Atlantis fell from July 2020 to August 2020.",
+    "extraction_status": "partial",
+    "links": [],
+    "statement_outcomes": [
+      {
+        "id": "NAT-012:C1",
+        "status": "skipped",
+        "verdict": null,
+        "reasons": []
+      }
+    ],
+    "note": "Reasoning links retain not_assessed; no aggregate argument truth is calculated."
+  }
+]

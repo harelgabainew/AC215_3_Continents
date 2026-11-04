@@ -16,7 +16,7 @@ records a later 159/174 with four provider errors. Keep these dated runs distinc
 | [`integration-report-2026-10-18.md`](integration-report-2026-10-18.md) | Staged integration, test results, live evaluation and remaining coverage gaps. |
 | `evidence/grounding-observations-2026-10-18.json` | Label-free real FRED observations for offline application regression; never a runtime fallback. |
 
-Every label is computed from the series in our Chroma database (the pinned catalog
+Every single-claim numerical label described below is computed from the series in our Chroma database (the pinned catalog
 `configs/fred_catalog.json`, which ingestion indexes) and observations fetched from FRED (D14);
 none is written by hand. **The following command rewrites dataset labels.** Use
 it only for an intentional provider revalidation, separately from application
@@ -70,6 +70,13 @@ revalidated against provider revisions. `verify_claims.py` is a different,
 label-writing operation; do not run it as part of this frozen-label evaluation.
 Team-authored/reused claims and a joint label review do not form an untouched
 independent benchmark.
+
+## Separate argument extraction golden set
+
+The new [argument golden set v1](arguments/README.md) contains 50 agent-authored
+examples of multi-statement extraction and asserted reasoning links. Its semantic
+annotations are not computed from FRED, have not been independently reviewed, and
+do not replace these single-claim regressions.
 
 ## Labels
 

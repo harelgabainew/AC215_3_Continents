@@ -1,0 +1,854 @@
+{
+  "graph": {
+    "schema_version": "argument-experiment-0.1",
+    "submitted_text": "Between January 2016 and February 2016, PAYEMS decreased.",
+    "status": "partial",
+    "statements": [
+      {
+        "text": "PAYEMS decreased",
+        "start": 40,
+        "end": 56,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "argument",
+        "subject_context": "self"
+      }
+    ],
+    "links": [],
+    "disjunction": [],
+    "coverage": {
+      "model_assessment": "incomplete",
+      "outside_statement_spans": [
+        {
+          "text": "Between January 2016 and February 2016, ",
+          "start": 0,
+          "end": 40
+        },
+        {
+          "text": ".",
+          "start": 56,
+          "end": 57
+        }
+      ],
+      "completeness_certified": false,
+      "reason": "All source spans retained; semantic completeness requires evaluation/review."
+    },
+    "uncertainties": [
+      "model flagged incomplete/uncertain clause coverage",
+      "spans:start_1"
+    ],
+    "provenance": {
+      "model": "jev-1.14.0",
+      "adapter": "argument-v2-refined",
+      "mode": "raw"
+    }
+  },
+  "native_schema_results": [
+    {
+      "id": "EDGE-020:C1",
+      "argument_id": "EDGE-020",
+      "statement": {
+        "text": "PAYEMS decreased",
+        "start": 40,
+        "end": 56,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "argument",
+        "subject_context": "self"
+      },
+      "source_status": "received",
+      "arms": {
+        "frozen": {
+          "status": "grounded",
+          "canonical": {
+            "status": "grounded",
+            "readings": [
+              {
+                "operation": "compare",
+                "a": {
+                  "series_id": "PAYEMS",
+                  "dates": [
+                    "2016-01-01"
+                  ],
+                  "transform": "level",
+                  "factor": "1"
+                },
+                "b": {
+                  "series_id": "PAYEMS",
+                  "dates": [
+                    "2016-02-01"
+                  ],
+                  "transform": "level",
+                  "factor": "1"
+                },
+                "operator": "lower"
+              }
+            ]
+          },
+          "interpretation": {
+            "decisions": {
+              "scope": {
+                "choice": "single",
+                "probability": 1.0
+              },
+              "period_count": {
+                "choice": "two",
+                "probability": 1.0
+              },
+              "metric0": {
+                "choice": "PAYEMS",
+                "probability": 0.99
+              },
+              "metric1": {
+                "choice": "none",
+                "probability": 0.99
+              },
+              "relation": {
+                "choice": "lower",
+                "probability": 1.0
+              },
+              "comparison_target": {
+                "choice": "p1",
+                "probability": 0.84
+              },
+              "amount_comparator": {
+                "choice": "lt",
+                "probability": 0.58
+              },
+              "change_direction": {
+                "choice": "decrease",
+                "probability": 1.0
+              },
+              "change_baseline": {
+                "choice": "p0",
+                "probability": 0.54
+              },
+              "implicit_amount": {
+                "choice": "none",
+                "probability": 0.99
+              },
+              "extract_quantity": {
+                "choice": "none",
+                "probability": 1.0
+              },
+              "extract_unit_start": {
+                "choice": "none",
+                "probability": 1.0
+              },
+              "extract_unit_end": {
+                "choice": "none",
+                "probability": 0.94
+              },
+              "extract_unit_concept": {
+                "choice": "none",
+                "probability": 1.0
+              },
+              "extract_p0_date": {
+                "choice": "d0",
+                "probability": 1.0
+              },
+              "extract_p1_date": {
+                "choice": "d1",
+                "probability": 1.0
+              },
+              "calculation": {
+                "choice": "compare_level",
+                "probability": 0.99
+              },
+              "definition_fit": {
+                "choice": "yes",
+                "probability": 0.97
+              },
+              "form": {
+                "choice": "compare",
+                "probability": 0.99,
+                "derived_from": "calculation"
+              },
+              "view0": {
+                "choice": "level",
+                "probability": 0.99,
+                "derived_from": "calculation"
+              },
+              "view1": {
+                "choice": "level",
+                "probability": 0.99,
+                "derived_from": "calculation"
+              },
+              "aggregation": {
+                "choice": "observation",
+                "probability": 0.99,
+                "derived_from": "calculation"
+              }
+            },
+            "extraction": {
+              "version": "jev-source-candidates-v1",
+              "status": "decoded",
+              "active_periods": 2,
+              "periods": [
+                {
+                  "role": "p0",
+                  "status": "resolved",
+                  "kind": "month",
+                  "period": "2016-01",
+                  "start": null,
+                  "end": null,
+                  "source_span": {
+                    "text": "January 2016",
+                    "start": 25,
+                    "end": 37
+                  },
+                  "used_components": [
+                    "extract_p0_date"
+                  ],
+                  "issues": []
+                },
+                {
+                  "role": "p1",
+                  "status": "resolved",
+                  "kind": "month",
+                  "period": "2016-02",
+                  "start": null,
+                  "end": null,
+                  "source_span": {
+                    "text": "February 2016",
+                    "start": 42,
+                    "end": 55
+                  },
+                  "used_components": [
+                    "extract_p1_date"
+                  ],
+                  "issues": []
+                }
+              ],
+              "quantity": null,
+              "scale": "1",
+              "unit": null,
+              "quantity_span": null,
+              "unit_span": null,
+              "component_probabilities": {
+                "extract_quantity": 1.0,
+                "extract_unit_start": 1.0,
+                "extract_unit_end": 0.94,
+                "extract_unit_concept": 1.0,
+                "extract_p0_date": 1.0,
+                "extract_p1_date": 1.0
+              },
+              "raw_components": {
+                "extract_quantity": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "q0": 0.0,
+                    "q1": 0.0,
+                    "none": 1.0
+                  }
+                },
+                "extract_unit_start": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "t0": 0.0,
+                    "t1": 0.0,
+                    "t2": 0.0,
+                    "t3": 0.0,
+                    "t4": 0.0,
+                    "t5": 0.0,
+                    "t6": 0.0,
+                    "t7": 0.0,
+                    "none": 1.0
+                  }
+                },
+                "extract_unit_end": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 0.93,
+                  "probabilities": {
+                    "t0": 0.0,
+                    "t1": 0.0,
+                    "t2": 0.0,
+                    "t3": 0.0,
+                    "t4": 0.0,
+                    "t5": 0.0,
+                    "t6": 0.0,
+                    "t7": 0.06,
+                    "none": 0.94
+                  }
+                },
+                "extract_unit_concept": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "none": 1.0,
+                    "relative_percent": 0.0,
+                    "percentage_points": 0.0,
+                    "basis_points": 0.0,
+                    "index_points": 0.0,
+                    "currency": 0.0,
+                    "count": 0.0,
+                    "physical": 0.0,
+                    "other": 0.0,
+                    "unclear": 0.0
+                  }
+                },
+                "extract_p0_date": {
+                  "type": "choice",
+                  "choice": "d0",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "d0": 1.0,
+                    "d1": 0.0,
+                    "none": 0.0,
+                    "unresolved": 0.0
+                  }
+                },
+                "extract_p1_date": {
+                  "type": "choice",
+                  "choice": "d1",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "d0": 0.0,
+                    "d1": 1.0,
+                    "none": 0.0,
+                    "unresolved": 0.0
+                  }
+                }
+              },
+              "used_components": [
+                "extract_p0_date",
+                "extract_p1_date",
+                "extract_quantity"
+              ],
+              "issues": [],
+              "provenance_issues": []
+            },
+            "source_dates": [
+              "2016-01",
+              "2016-02"
+            ],
+            "quantity": null,
+            "scale": "1",
+            "unit": null,
+            "scope": "single",
+            "metric0": [
+              "PAYEMS"
+            ],
+            "metric1": []
+          },
+          "construction": {
+            "status": "constructed",
+            "claim": {
+              "claim_id": "C1",
+              "claim_text": "PAYEMS decreased",
+              "metric": "All Employees, Total Nonfarm",
+              "series_id": "PAYEMS",
+              "geography": "United States",
+              "period_a": "2016-01-01",
+              "period_b": "2016-02-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "lower",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Thousands of Persons",
+              "unresolved_fields": [],
+              "parser_version": "jev-separated-layers-v1",
+              "resolved_periods": [],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "PAYEMS"
+                  ],
+                  "transform": "level",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2016-01",
+                  "2016-02"
+                ],
+                "operator": "lower",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": -1
+              }
+            },
+            "weak_fields": [],
+            "calendar_notes": []
+          },
+          "eligibility": {
+            "eligible": true,
+            "issues": []
+          },
+          "canonicalization_issue": null
+        },
+        "targeted": {
+          "status": "grounded",
+          "canonical": {
+            "status": "grounded",
+            "readings": [
+              {
+                "operation": "compare",
+                "a": {
+                  "series_id": "PAYEMS",
+                  "dates": [
+                    "2016-01-01"
+                  ],
+                  "transform": "level",
+                  "factor": "1"
+                },
+                "b": {
+                  "series_id": "PAYEMS",
+                  "dates": [
+                    "2016-02-01"
+                  ],
+                  "transform": "level",
+                  "factor": "1"
+                },
+                "operator": "lower"
+              }
+            ]
+          },
+          "interpretation": {
+            "decisions": {
+              "scope": {
+                "choice": "single",
+                "probability": 1.0
+              },
+              "period_count": {
+                "choice": "two",
+                "probability": 0.98
+              },
+              "metric0": {
+                "choice": "PAYEMS",
+                "probability": 0.99
+              },
+              "metric1": {
+                "choice": "none",
+                "probability": 0.97
+              },
+              "relation": {
+                "choice": "lower",
+                "probability": 1.0
+              },
+              "comparison_target": {
+                "choice": "p1",
+                "probability": 0.84
+              },
+              "amount_comparator": {
+                "choice": "none",
+                "probability": 0.47
+              },
+              "change_direction": {
+                "choice": "decrease",
+                "probability": 0.99
+              },
+              "change_baseline": {
+                "choice": "p0",
+                "probability": 0.64
+              },
+              "implicit_amount": {
+                "choice": "none",
+                "probability": 0.99
+              },
+              "extract_quantity": {
+                "choice": "none",
+                "probability": 1.0
+              },
+              "extract_unit_start": {
+                "choice": "none",
+                "probability": 0.75
+              },
+              "extract_unit_end": {
+                "choice": "none",
+                "probability": 0.72
+              },
+              "extract_unit_concept": {
+                "choice": "none",
+                "probability": 1.0
+              },
+              "extract_p0_date": {
+                "choice": "d0",
+                "probability": 0.96
+              },
+              "extract_p1_date": {
+                "choice": "d1",
+                "probability": 1.0
+              },
+              "calculation": {
+                "choice": "compare_level",
+                "probability": 1.0
+              },
+              "definition_fit": {
+                "choice": "yes",
+                "probability": 0.99
+              },
+              "form": {
+                "choice": "compare",
+                "probability": 1.0,
+                "derived_from": "calculation"
+              },
+              "view0": {
+                "choice": "level",
+                "probability": 1.0,
+                "derived_from": "calculation"
+              },
+              "view1": {
+                "choice": "level",
+                "probability": 1.0,
+                "derived_from": "calculation"
+              },
+              "aggregation": {
+                "choice": "observation",
+                "probability": 1.0,
+                "derived_from": "calculation"
+              }
+            },
+            "extraction": {
+              "version": "jev-source-candidates-v1",
+              "status": "decoded",
+              "active_periods": 2,
+              "periods": [
+                {
+                  "role": "p0",
+                  "status": "resolved",
+                  "kind": "month",
+                  "period": "2016-01",
+                  "start": null,
+                  "end": null,
+                  "source_span": {
+                    "text": "January 2016",
+                    "start": 25,
+                    "end": 37
+                  },
+                  "used_components": [
+                    "extract_p0_date"
+                  ],
+                  "issues": []
+                },
+                {
+                  "role": "p1",
+                  "status": "resolved",
+                  "kind": "month",
+                  "period": "2016-02",
+                  "start": null,
+                  "end": null,
+                  "source_span": {
+                    "text": "February 2016",
+                    "start": 42,
+                    "end": 55
+                  },
+                  "used_components": [
+                    "extract_p1_date"
+                  ],
+                  "issues": []
+                }
+              ],
+              "quantity": null,
+              "scale": "1",
+              "unit": null,
+              "quantity_span": null,
+              "unit_span": null,
+              "component_probabilities": {
+                "extract_quantity": 1.0,
+                "extract_unit_start": 0.75,
+                "extract_unit_end": 0.72,
+                "extract_unit_concept": 1.0,
+                "extract_p0_date": 0.96,
+                "extract_p1_date": 1.0
+              },
+              "raw_components": {
+                "extract_quantity": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "q0": 0.0,
+                    "q1": 0.0,
+                    "none": 1.0
+                  }
+                },
+                "extract_unit_start": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 0.72,
+                  "probabilities": {
+                    "t0": 0.06,
+                    "t1": 0.19,
+                    "t2": 0.0,
+                    "t3": 0.0,
+                    "t4": 0.0,
+                    "t5": 0.0,
+                    "t6": 0.0,
+                    "t7": 0.0,
+                    "none": 0.75
+                  }
+                },
+                "extract_unit_end": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 0.68,
+                  "probabilities": {
+                    "t0": 0.03,
+                    "t1": 0.23,
+                    "t2": 0.0,
+                    "t3": 0.0,
+                    "t4": 0.01,
+                    "t5": 0.0,
+                    "t6": 0.0,
+                    "t7": 0.01,
+                    "none": 0.72
+                  }
+                },
+                "extract_unit_concept": {
+                  "type": "choice",
+                  "choice": "none",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "none": 1.0,
+                    "relative_percent": 0.0,
+                    "percentage_points": 0.0,
+                    "basis_points": 0.0,
+                    "index_points": 0.0,
+                    "currency": 0.0,
+                    "count": 0.0,
+                    "physical": 0.0,
+                    "other": 0.0,
+                    "unclear": 0.0
+                  }
+                },
+                "extract_p0_date": {
+                  "type": "choice",
+                  "choice": "d0",
+                  "confidence": 0.95,
+                  "probabilities": {
+                    "d0": 0.96,
+                    "d1": 0.01,
+                    "none": 0.02,
+                    "unresolved": 0.01
+                  }
+                },
+                "extract_p1_date": {
+                  "type": "choice",
+                  "choice": "d1",
+                  "confidence": 1.0,
+                  "probabilities": {
+                    "d0": 0.0,
+                    "d1": 1.0,
+                    "none": 0.0,
+                    "unresolved": 0.0
+                  }
+                }
+              },
+              "used_components": [
+                "extract_p0_date",
+                "extract_p1_date",
+                "extract_quantity"
+              ],
+              "issues": [],
+              "provenance_issues": []
+            },
+            "source_dates": [
+              "2016-01",
+              "2016-02"
+            ],
+            "quantity": null,
+            "scale": "1",
+            "unit": null,
+            "scope": "single",
+            "metric0": [
+              "PAYEMS"
+            ],
+            "metric1": []
+          },
+          "construction": {
+            "status": "constructed",
+            "claim": {
+              "claim_id": "C1",
+              "claim_text": "PAYEMS decreased",
+              "metric": "All Employees, Total Nonfarm",
+              "series_id": "PAYEMS",
+              "geography": "United States",
+              "period_a": "2016-01-01",
+              "period_b": "2016-02-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "lower",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Thousands of Persons",
+              "unresolved_fields": [],
+              "parser_version": "jev-separated-layers-v1",
+              "resolved_periods": [],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "PAYEMS"
+                  ],
+                  "transform": "level",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2016-01",
+                  "2016-02"
+                ],
+                "operator": "lower",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": -1
+              }
+            },
+            "weak_fields": [],
+            "calendar_notes": []
+          },
+          "eligibility": {
+            "eligible": true,
+            "issues": []
+          },
+          "canonicalization_issue": null
+        },
+        "baseline": {
+          "status": "grounded",
+          "canonical": {
+            "status": "grounded",
+            "readings": [
+              {
+                "operation": "compare",
+                "a": {
+                  "series_id": "PAYEMS",
+                  "dates": [
+                    "2016-01-01"
+                  ],
+                  "transform": "level",
+                  "factor": "1"
+                },
+                "b": {
+                  "series_id": "PAYEMS",
+                  "dates": [
+                    "2016-02-01"
+                  ],
+                  "transform": "level",
+                  "factor": "1"
+                },
+                "operator": "lower"
+              }
+            ]
+          },
+          "raw": {
+            "status": "grounded",
+            "prediction": {
+              "status": "grounded",
+              "readings": [
+                {
+                  "operation": "compare",
+                  "a": {
+                    "series_id": "PAYEMS",
+                    "dates": [
+                      "2016-01-01"
+                    ],
+                    "transform": "level",
+                    "factor": "1"
+                  },
+                  "b": {
+                    "series_id": "PAYEMS",
+                    "dates": [
+                      "2016-02-01"
+                    ],
+                    "transform": "level",
+                    "factor": "1"
+                  },
+                  "operator": "lower"
+                }
+              ]
+            },
+            "raw_claim": {
+              "claim_id": "claim-1",
+              "claim_text": "PAYEMS decreased Between January 2016 and February 2016",
+              "metric": "All Employees, Total Nonfarm",
+              "series_id": "PAYEMS",
+              "geography": "United States",
+              "period_a": "2016-01-01",
+              "period_b": "2016-02-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "lower",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Thousands of Persons",
+              "unresolved_fields": [],
+              "parser_version": "fred-calculation-rules-6",
+              "resolved_periods": [],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "PAYEMS"
+                  ],
+                  "transform": "level",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2016-01",
+                  "2016-02"
+                ],
+                "operator": "lower",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": 1
+              }
+            },
+            "reason": null,
+            "latency_ms": 1.6208000015467405
+          }
+        }
+      }
+    }
+  ],
+  "source_resolution_and_retrieval": [
+    {
+      "id": "EDGE-020:C1",
+      "context": {
+        "status": "resolved",
+        "query": "PAYEMS decreased Between January 2016 and February 2016",
+        "source_context": {
+          "date": {
+            "text": "Between January 2016 and February 2016",
+            "start": 0,
+            "end": 38,
+            "reference": "argument"
+          }
+        },
+        "rendering_steps": [
+          "Replace explicit date anaphor or append shared date phrase selected from source"
+        ],
+        "original_text": "PAYEMS decreased"
+      },
+      "candidate_ids": [
+        "PAYEMS"
+      ]
+    }
+  ],
+  "note": "Actual predictions; unresolved cases preserved. No FRED fetch or factual verdict."
+}
