@@ -1,13 +1,6 @@
 # MS3 individual living audit — Martin
 
-**Retired scaffold — November 4, 2026.** Harel is the sole MS3 plan audit reviewer,
-and [his audit](audit-harel.md) is finished. Martin is not assigned an audit;
-retirement does not imply a completed review or approval. This file had status
-`Not started` and no recorded observations before retirement. Its original
-instructions and blank fields remain below solely as history; do not execute them.
-See the [current workflow](README.md) and [implementation responsibilities](../../../team/README.md).
-
-## Original instructions (inactive)
+## Start here
 
 **Martin, read the pinned MS3 plan and bring your first reaction, question, or concern.** You can start anywhere and think out loud. If you are working with a coding agent, tell it: “Open `audit-martin.md` and follow the instructions at the top.” Review independently. Leave the other two audits closed until everyone has finished and shared theirs.
 
@@ -23,8 +16,7 @@ See the [current workflow](README.md) and [implementation responsibilities](../.
 ## Audit details
 
 - **Reviewer:** Martin
-- **Status:** Retired — no audit required
-- **Status before retirement:** Not started
+- **Status:** In progress
 - **ID prefix:** `R2`
 - **Plan:** [November 3 revised MS3 draft](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md)
 - **Plan path:** `docs/milestones/ms3/PLAN_ms3.md`
@@ -36,18 +28,91 @@ Change the status to `In progress` when the first observation is recorded.
 
 Use this layout for each actual observation. Start with `R2-01`. Never renumber or reuse an ID.
 
-### R2-NN
+### R2-01
 
-- **Plan section or pinned link:**
-- **Martin’s original observation and reasoning:**
-- **Agent analysis or pushback:**
-- **Evidence checked and source:**
-- **Judgment or unresolved question:**
-- **Related item or correction:**
+- **Plan section or pinned link:** [Section 1: What we are delivering](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#1-what-we-are-delivering); [Section 2: ERE task, data and experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#2-ere-task-data-and-experiment).
+- **Martin’s original observation and reasoning:** "in 1 I dont know if the ERE should forecast the unemployment. A forecast does not confirm nor refute anything, it is not really related to what we are supposed to do. Unless we are talking about doing regressions."
+- **Agent analysis or pushback:** This questions the purpose of the ERE, not merely its target variable. The plan explicitly separates historical verification, forecasting, and held-out predictive contribution, and disclaims causal identification. That limits its claims but does not establish that forecasting belongs in Antagonist. A forecast can inform the plausibility of a forward-looking claim, and its performance can later be evaluated against outcomes; it cannot by itself confirm or refute the asserted economic explanation. Regression is not automatically a solution: it can also be used for forecasting, and association alone does not establish causation. What Martin intends regressions to test needs clarification.
+- **Evidence checked and source:** Read the exact pinned plan. Section 1 proposes unemployment forecasting and explains the deterministic/probabilistic/generative distinction; Section 2 proposes a full-versus-reduced held-out comparison and requires `causal_status: not_established`. These are proposed capabilities, not verified implementation. The official course brief has not been checked for this observation.
+- **Judgment or unresolved question:** Open. Justify the forecasting task against the product's purpose and clarify what a regression-based alternative would assess before endorsing the proposed ERE scope. Course-requirement alignment remains unverified.
+- **Related item or correction:** None.
+
+### R2-02
+
+- **Plan section or pinned link:** [Section 1: What we are delivering](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#1-what-we-are-delivering); [Section 2: ERE task, data and experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#2-ere-task-data-and-experiment).
+- **Martin’s original observation and reasoning:** "I dont know what it should do. But if we are making a claim that A causes B, the regression will (probably) also show that B can be explained by A.  Correl(A,B) = Correl(B,A). If we introduce lags, this might be mitigated of coursem but still could lead to supporint claims that dont make sense. If A and B are correlated. If economic growth causes wage increases, but economic growth growth is correlated to car sales, we could claim that car sales lead to wage increases and the ERE would agree."
+- **Agent analysis or pushback:** This clarifies that regression is not an endorsed replacement in R2-01. Martin is concerned that a predictive association could be presented as support for a causal explanation, including when a variable is merely a proxy for a shared economic driver. Correlation is symmetric; fitted regressions generally are not symmetric under swapping predictor and outcome, but neither establishes causal direction by itself. Lagging inputs can establish temporal ordering without excluding confounding, proxy effects, or omitted variables. The car-sales example is a hypothetical illustration, not a verified economic finding. The proposed ERE does not accept arbitrary pairs such as car sales and wages, and explicitly disclaims causal identification, so the example does not demonstrate that the specified service would actually agree. The unresolved product risk is whether presenting predictive evidence alongside a causal argument would nevertheless imply endorsement.
+- **Evidence checked and source:** The pinned plan's Section 1 says a predicted outcome may be plausible when the named factor adds little predictive value and that none of its layers identifies a causal effect. Section 2 restricts the task to three-month unemployment change, compares full and reduced models, and requires `causal_status: not_established`. No implementation, dataset, or empirical regression was checked for this observation.
+- **Judgment or unresolved question:** Open. Define what predictive evidence can legitimately support about an argument, and how the product will avoid treating a correlated proxy or lagged association as confirmation of causation. Martin has not proposed a replacement ERE task.
+- **Related item or correction:** Clarifies R2-01: the mention of regressions was exploratory, not a recommendation that regression solves the purpose or causality problem.
+
+### R2-03
+
+- **Plan section or pinned link:** [Section 1: What we are delivering](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#1-what-we-are-delivering); [Section 2: ERE task, data and experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#2-ere-task-data-and-experiment).
+- **Martin’s original observation and reasoning:** "economic time series are highly correlated and there is multicolinearity all over the place. If we cannot use the ERE for refuting or accepting claims, why use them at all?"
+- **Agent analysis or pushback:** The central concern is product value: what claim-related decision does ERE enable beyond producing a forecast? Multicollinearity can make individual regression coefficients unstable and variable attribution ambiguous, but does not by itself make held-out prediction useless. Its extent in the proposed dataset has not been measured. Correlated inputs also limit interpretation of the full-versus-reduced comparison: little incremental value from inflation could reflect information already present in other inputs, not absence of a causal effect; improved prediction would not establish causation either. The plan supports a narrower empirical question about whether adding inflation improves forecasts over these particular controls, dates, and models. That is not acceptance or refutation of an economic causal claim. A causal effect would need an identification strategy and defensible assumptions beyond the specified predictive comparison. A useful predictive task is possible, but its relevance to Antagonist still needs justification.
+- **Evidence checked and source:** The exact pinned plan's Section 1 commits to a forecasting service and separates forecasts from causal conclusions. Section 2 defines the full/reduced comparison as held-out predictive contribution, not causal identification. No correlation matrix, fitted model, causal study, or official course requirement was checked for this observation.
+- **Judgment or unresolved question:** Open team decision. Identify the specific user question and action that ERE's noncausal result serves. If causal claim assessment is the intended role, the current design is insufficient; the team must reconsider its scope or supply an appropriate causal-evidence approach rather than treating prediction as claim validation.
+- **Related item or correction:** Extends R2-01's purpose objection and R2-02's proxy/confounding concern. Does not propose a replacement method or a decision to remove ERE.
+
+#### Follow-up: why this work serves claim verification
+
+- **Martin’s original follow-up:** "Ok... so if we want to confirm or refute a claim... why the fuck are we doing these regressions or forecasts?"
+- **Agent analysis:** This reiterates R2-03's unresolved purpose question rather than introducing a new objection. The proposed forecast and full/reduced comparison answer prediction questions, not the truth of an arbitrary economic explanation. Historical quantitative claims can be checked against observations; a future numerical prediction can be scored once its outcome is observed; causal claims need appropriate causal evidence and assumptions, or an explicit insufficient-evidence result. Regression can test a specified statistical hypothesis under assumptions, but is not a general claim-verification mechanism. The plan presents cloud training and serving as course requirements and forecasting as a team choice; that explains the proposed deliverable structure, not why forecasting serves the product. The official rubric has not been independently checked here. The team still needs to justify the predictive capability as a useful, explicitly separate feature or reconsider its scope; Martin has not authorized removing it.
+
+#### Agent evidence follow-up: official MS3 requirements
+
+- **Source checked:** [Official MS3 assignment](https://harvard-iacs.github.io/2026-AC215/milestone3/), read November 3 after Martin requested other relevant details. This is agent-verified context, not an additional opinion attributed to Martin.
+- **Verified requirements:** A reproducible tracked cloud training run, serverless model/API deployment accessible to staff, an automated ML workflow, monitoring/logging, and a documented/tested prediction API. The assignment does not prescribe unemployment forecasting, JEV, or a new model family. This supports distinguishing the required engineering workflow from the team's choice of predictive task. It does not by itself establish that any particular alternative implementation would satisfy staff expectations.
+- **Deadline discrepancy:** The official submission instructions currently say November 12 at **10:00 PM ET**; the pinned plan states **9:00 PM ET**. Reconcile the stated deadline with the team; an earlier internal target may be intentional. The shared plan was not edited.
+
+### R2-04
+
+- **Plan section or pinned link:** [Section 4: JEV contract](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#4-jev-represent-the-users-reasoning-not-just-their-claims-p1).
+- **Martin’s original observation and reasoning:** "I thought jev did not produce strings but only binary, categorical or values,... what you are showing requires producing strings... or not?"
+- **Agent analysis or pushback:** My earlier example was a human-readable explanation, not an actual JEV response or a requirement to generate explanatory prose. A categorical label may be serialized as a string without being free-form language generation. The revised plan proposes structured extraction: claim IDs, roles/types, inference references, and exact source spans/source wording. Those source fields contain or reference the user's text rather than requiring invented prose; character offsets could reference text, although the plan does not specify that encoding. Consequently, the proposal is not strictly a binary/numeric-only contract, but neither does the example establish a requirement for free-form explanations. The proposed JEV extraction role must also be distinguished from the verifier's categorical verdicts.
+- **Evidence checked and source:** The pinned Section 4 assigns `claims[]` and `inference_links[]` to JEV, rule assessment to code, and evidence attachment to the verifier or ERE. The working-tree revised plan has the same contract wording; the earlier `docs/milestones/ms3/PLAN.md` Section 10 also requests source spans. Existing single-claim contracts in `packages/contracts/src/antagonist_contracts/models.py` define `ClaimSpec` with text and structured fields, and `ClaimResult` with categorical verdicts and an explanation string. These existing contracts are not evidence of an implemented JEV schema. Martin's recollection of the original JEV contract has not been independently verified.
+- **Judgment or unresolved question:** Open clarification: confirm the intended JEV responsibility and exact output schema, separating bounded categories and values, copied source text or span references, and any generated prose. Do not treat the agent's explanatory example as an agreed output contract.
+- **Related item or correction:** Corrects the ambiguity in the agent's conversational JEV explanation; separate from R2-01 through R2-03's ERE purpose concerns.
+
+### R2-05
+
+- **Plan section or pinned link:** [Section 2: ERE task, data and experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#2-ere-task-data-and-experiment); [Section 3: Training, deployment and the user-visible result](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#3-training-deployment-and-the-user-visible-result); [Section 5: Scope exclusions](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#5-owners-checkpoints-and-recovery).
+- **Martin’s original observation and reasoning:** "is there a way to scale this idea? this would require training one model for each variable, using every other variable as input! or is it trained or demand for each ad hoc claim?"
+- **Agent analysis or pushback:** The specified design trains the full and reduced unemployment models offline, selects an approved artifact, and serves predictions without retraining on a request. Arbitrary targets and FRED pairs are explicitly excluded. Generalizing forecasting does not inherently require a separate model per variable or every other variable as an input: possible designs include a curated set of target-specific models, multi-output models, or shared models across series. These are architectural alternatives, not evaluated recommendations for this project. Adding arbitrary inputs can increase overfitting and data-alignment problems rather than improve prediction. Shared models also do not eliminate target-specific evaluation or the cost of controlled full/reduced comparisons for different proposed factors. On-demand fitting would require validated data preparation, temporal evaluation, provenance, and explicit latency/cost limits; the plan does not implement that approach. None of these scaling approaches resolves causal identification.
+- **Evidence checked and source:** The pinned Section 2 specifies one three-month unemployment target and two input configurations. Section 3 explicitly says not to retrain on request and requires approved, versioned artifacts. Section 5 excludes arbitrary FRED pairs or horizons. No generalized or on-demand training implementation was examined.
+- **Judgment or unresolved question:** Open product-scope question: is ERE intended as a single supported forecasting task, a bounded catalog, or a general relationship service? The current proposal specifies only the first. Scaling alternatives have not been selected or validated.
+- **Related item or correction:** Extends R2-01 and R2-03's purpose/scope concerns. Martin has not authorized a generalization implementation or on-demand training.
+
+### R2-06
+
+- **Plan section or pinned link:** [Section 1: What we are delivering](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#1-what-we-are-delivering); [Section 3: Training, deployment and the user-visible result](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#3-training-deployment-and-the-user-visible-result); [Section 5: Scope exclusions](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#5-owners-checkpoints-and-recovery).
+- **Martin’s original observation and reasoning:** "Unless you did not explain the idea clearly, I think this \"toy example\" does not scale, and is thus useless as a proof of concept."
+- **Agent analysis or pushback:** The plan really does specify one fixed unemployment forecasting task; the explanation has not omitted a documented general mechanism for arbitrary claims. However, the available evidence supports "generalization is not demonstrated" rather than proving forecasting cannot scale. A narrow task can be a valid proof of concept when it tests a mechanism that transfers to the intended product. Here the proposed training-to-serving workflow could demonstrate cloud ML integration, while the forecast and ablation do not demonstrate acceptance/refutation of general economic arguments. Expanding the number of targets would not by itself bridge that conceptual gap. The value judgment therefore depends on which concept the team claims to demonstrate: operational model integration or Antagonist's broader claim-assessment capability.
+- **Evidence checked and source:** The pinned Sections 1 and 3 promise a forecasting task and a traceable deployed request; Section 5 excludes arbitrary FRED pairs/horizons and causal identification. The official MS3 assignment, checked in the R2-03 follow-up, requires a running model system but does not prescribe this forecasting task. No scalability benchmark or generalization experiment was checked.
+- **Judgment or unresolved question:** Martin questions the usefulness of the proposed toy task as a product proof of concept, conditional on the explanation being complete. The team must specify the capability this example demonstrates and justify its transfer to the intended product. No decision to remove ERE or change implementation has been authorized.
+- **Related item or correction:** Strengthens R2-05's scalability concern and connects it to R2-01/R2-03's product-purpose objection. Preserve the earlier exploratory questions.
+
+### R2-07
+
+- **Plan section or pinned link:** [Section 4: JEV and independent claim checks](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#4-jev-represent-the-users-reasoning-not-just-their-claims-p1); [Section 5: Scope exclusions](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md#5-owners-checkpoints-and-recovery).
+- **Martin’s original observation and reasoning:** "So maybe we could decompose the claim into its components... say unemployment increased at the same time as inflation, but establishing a causal relationship is out of scope... I mean... academics write entire papers trying to determine these causations, and oftentimes the only way of assessing this is by means of natural experiments, which are difficult to come by."
+- **Agent analysis or pushback:** This proposes a narrower, claim-centered workflow: extract factual components and the asserted relationship, check eligible facts and temporal overlap against specified observations, and explicitly leave causal identification out of scope. Confirming both changes and their timing must not become confirmation of the causal conclusion. Missing dates, geography, or metric definitions must remain unresolved rather than be silently supplied. This is conceptually consistent with the plan's JEV representation and independent verification, but implementing multi-claim decomposition and temporal checks still requires validation; their existence is not established by the proposal. Natural experiments can support causal identification, but are not the only possible route; the decisive issue is a defensible research design and assumptions, not simply having a regression. Martin's suggestion does not require the system to solve those research problems.
+- **Evidence checked and source:** The pinned Section 4 explicitly separates premises, a causal conclusion, and the inference connecting them; it says verification of both historical changes does not justify the inference and forbids averaging verdicts into an overall truth score. Section 5 excludes causal identification. No causal study or natural-experiment dataset was checked for this observation.
+- **Judgment or unresolved question:** Proposed product direction, not a finalized team decision: assess verifiable components and report the causal relationship as outside the system's assessed scope. Determine whether this should become the central user workflow, how ambiguous/unsupported components are presented, and what role, if any, remains for forecasting.
+- **Related item or correction:** Offers a possible response to R2-01 through R2-03 and R2-06 without withdrawing those concerns. Unlike R2-04's schema question, this proposes what the extracted structure would be used to assess. No shared-plan or implementation changes were authorized.
 
 ## Open items
 
 List each open question with its observation ID so the team can trace it back.
+
+- **R2-01:** What should ERE establish about a user's argument, and does unemployment forecasting serve that purpose? R2-02 clarifies that regression is not an endorsed alternative; R2-07 proposes factual decomposition with causality out of scope.
+- **R2-02:** How will the product distinguish predictive association from support for a causal explanation, including correlated proxies and lagged associations?
+- **R2-03:** What concrete user question or decision justifies a noncausal ERE in Antagonist? How will results be interpreted when correlated inputs share predictive information?
+- **R2-04:** Is JEV intended as a structured extractor, a categorical evaluator, or both? Specify whether its output includes copied source text/span references or generated prose.
+- **R2-05:** How, if at all, should ERE generalize beyond its single target, and what training/evaluation cost would that entail? The proposed service does not train per ad hoc claim.
+- **R2-06:** Is this intended as a proof of cloud ML integration or of Antagonist's claim-assessment capability? What evidence connects the narrow example to the broader product?
+- **R2-07:** Should factual decomposition and independent verification become the core workflow, with causal conclusions explicitly outside scope? Define handling of temporal overlap, ambiguity, and partial results, and resolve the remaining role of forecasting.
 
 ## Closing summary
 
