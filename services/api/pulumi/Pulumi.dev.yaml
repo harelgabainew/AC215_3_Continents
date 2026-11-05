@@ -1,0 +1,7 @@
+config:
+  gcp:project: the-antagonist-513806
+  antagonist-api:ragApiUrl: https://ragapiurl
+  antagonist-api:fredApiKey:
+    secure: AAABAPdZmkfN8Kux0y334BBr3Pf/emRRvF7D48J+ylriC4A38j8MTVv3NQQC8ucuF9s/wRUPbdxSw/FGkJkeYQ==
+  antagonist-api:jevApiKey:
+    secure: AAABAJ89ra+wCtA/kYVy7NhznI6+l0bjzsC/CCNvdf1Fk9Fg

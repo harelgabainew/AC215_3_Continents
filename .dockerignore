@@ -21,3 +21,4 @@ services/rag_api/chroma
 artifacts
 experiments
 **/*.ipynb
+services/api/pulumi

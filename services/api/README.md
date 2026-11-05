@@ -60,3 +60,6 @@ Use `docker compose logs api rag_api` to inspect the same `X-Request-ID`.
 
 Validation: [test guide](../../tests/README.md). Run the opt-in live smoke with
 `uv run --env-file .env --project services/api --locked python scripts/smoke_arguments.py --output <new-directory>`.
+
+Cloud Run deployment code (Pulumi, JavaScript) is in [pulumi/](pulumi/README.md).
+It deploys only this API; the RAG service must already be reachable from Cloud Run.
