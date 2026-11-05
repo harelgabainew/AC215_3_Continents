@@ -150,6 +150,11 @@ Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `
 
 `npm start` uses Vite's local preview server. Production uses the exported `dist/client` files served by unprivileged Nginx on port 8080, with same-origin `/api` forwarding to `api:8000`. Docker Compose exposes it at http://127.0.0.1:5175. Browser assets contain no API credentials.
 
+The separate [OpenAI Sites preview](../../infra/runbooks/share-preview.md) publishes
+this frontend in a Sites source repository using a Worker proxy to the temporary
+local backend connection. It requires a separate Sites publication after frontend
+changes; a GitHub push does not deploy it. The normal Compose build stays as above.
+
 From the repository root, with the existing API stack running:
 
 ```sh

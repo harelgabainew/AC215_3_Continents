@@ -118,6 +118,12 @@ Exported inference files are restored into `artifacts/` and mounted read-only by
 
 ## Setup and installation
 
+The [shared preview](https://evidence-forum-antagonist.harelgabai.chatgpt.site)
+uses the current frontend with a temporary connection to Harel's local stack.
+Analysis requires his computer, Docker and the connection to remain running.
+See the [sharing runbook](infra/runbooks/share-preview.md) for operation and
+verified publication details; pushing GitHub main alone does not update Sites.
+
 These instructions use Windows PowerShell commands. Before starting, install
 Docker Desktop, which runs the frontend, backend and data services in containers
 without requiring you to install their dependencies separately. You need internet

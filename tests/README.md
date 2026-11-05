@@ -66,6 +66,7 @@ records the current rerun, fixed defects and remaining coverage limits.
 
 | Location | What actually runs |
 |---|---|
+| `unit/test_share_preview_gateway.py` | Temporary preview authentication, route restrictions, input bounds, readiness cache, concurrency/quota limits, cancellation and sanitized upstream failures |
 | `unit/test_grounding.py` | Historical MS2 reference parser: supported wording; reject negation, unsupported quantities, subgroups and causal claims |
 | `unit/test_compositional_grounding.py` | Historical MS2 reference interpretation: extended calculations, reviewed fiscal calendar, unit conversion, evidence/provenance guards and abstention before fetching when quantities would otherwise be discarded |
 | `unit/test_time_grounding.py` | Shared calendars and historical MS2 reference grounding: time-zone/DST boundaries, relative periods, completed observations and ambiguous-period abstention |

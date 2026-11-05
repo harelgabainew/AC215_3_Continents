@@ -3,6 +3,7 @@
 - [Startup](startup.md): complete local stack, ports, health and readiness.
 - [Troubleshooting](troubleshooting.md): common failures and recovery.
 - [Credentials](credentials.md): server-side key setup and handling.
+- [Shared preview](share-preview.md): the existing OpenAI Sites link, temporary backend connection and restart procedure.
 - [Index/model recovery](restore.md): rebuilding generated state and locating model instructions.
 
 For MS3, Pam owns cloud deployment; Harel and Martin share the remaining
