@@ -1,5 +1,17 @@
 # Milestone 3
 
+**November 6 ERE integration:** Martin's notebook handoff at `6ae860e` now has
+[reproducible frozen-data selection](evidence/ere-stage1-2026-11-06/README.md), an
+[internal report service](evidence/ere-stage2-2026-11-06/README.md), and
+[application/UI integration](evidence/ere-stage3-2026-11-06/README.md). Passed gates
+with exact supported metrics can display frozen predictor-selection context.
+This is in-sample evidence, with no causal judgment or evaluated forecast.
+The [ERE integration plan](ERE_INTEGRATION_PLAN.md) tracks the remaining broader
+coverage, held-out evaluation, uncertainty, cloud and release work.
+
+[Martin's ERE review handoff](ERE_MARTIN_REVIEW.md) is the detailed guide to what
+changed, what was preserved, how to reproduce it, and what still needs review.
+
 The [follow-up integration review](evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
 regression/live checks and release review requested after the first integration.
 

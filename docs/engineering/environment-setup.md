@@ -8,7 +8,7 @@ component Dockerfiles for exact pinned image versions/digests.
 
 This describes the existing local runtime inspected for the November 4 documentation
 pass. Dated host/test findings below remain historical validation, not tests rerun
-by that pass. Jev is now called from the existing API environment. ERE/cloud environments remain proposed in the
+by that pass. Jev is now called from the existing API environment. ERE now has a separate locked scientific extra in `ml` and lightweight serving project in `services/ere`; cloud execution remains proposed in the
 [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md); their commands and dependencies are not
 installed by the current projects.
 

@@ -49,12 +49,21 @@ The October 19 restore account above remains its original evidence, not a new
 server-mode restore performed during this documentation update.
 
 The [MS3 data plan](../milestones/ms3/PLAN_ms3_v2.md#8-ere-data-experiments-and-artifacts)
-proposes frozen numerical histories, feature/split manifests and ERE artifacts.
+proposes numerical histories, chronological splits and ERE artifacts. The
+[November 6 pilot](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) now
+freezes seven monthly FRED histories for January 2000–September 2025, with raw
+SHA-256 identities and acquisition/vintage metadata. Its fitted selection bundle
+is served read-only; requests do not retrain it or fetch a full history. Bulk
+histories and the runnable bundle remain local, with remote publication and
+independent recovery pending. The current [inventory](../data-inventory.md) and
+[review handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md) identify these separately
+from the Chroma snapshot and historical MiniLM data. No chronological held-out
+forecast evaluation or all-catalog numerical corpus is established by this pilot.
 The [argument-data plan](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-data-and-extraction-evaluation)
 now has development source-span/link cases in `golden_dataset/arguments/` and
-recordings in `tests/fixtures/jev/`; fresh independent review remains open. ERE
-training histories/pipelines remain unimplemented. Normal argument requests still
-do not persist a numerical history.
+recordings in `tests/fixtures/jev/`; fresh independent review remains open.
+Tracked cloud training and forecasting pipelines remain unfinished. Normal
+argument requests still do not persist a numerical history.
 
 ## Training and evaluation data
 

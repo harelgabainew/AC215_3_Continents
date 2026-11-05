@@ -1,8 +1,9 @@
 # Current UI decisions
 
-**November 4 update:** the Single claim mode now accepts one person's argument
+**November 6 update:** the Single claim mode now accepts one person's argument
 with multiple subclaims. The forum remains separate. Parent text, individual
-results/evidence and relationship factual gates are implemented; ERE is not.
+results/evidence and relationship factual gates are implemented, with separate
+optional ERE statistical context for compatible passed gates.
 The [current argument flow](../architecture/argument-verification-flow.md) defines the implemented runtime and evidence boundaries.
 
 
@@ -20,6 +21,7 @@ Current work allocation is in the [team map](../team/README.md).
 | Review controls | Parent argument editing/recheck and inclusion, original input, independently selected subclaims, evidence map and evidence sheet |
 | Interpretation and calculation | Render authoritative API fields and evidence IDs; no browser recalculation of live truth |
 | Verdicts | Supported, Refuted, Insufficient evidence and eligibility-specific notices; ambiguous input shows Needs clarification. Opinion and Context-dependent remain demo-only classifications. |
+| Statistical context | Neutral ERE panel after exact metric/gate checks; expandable fitted/claim windows, controls, lags, BIC history, limitations and artifact provenance; errors preserve factual results |
 | Perspectives | Live included evidence and navigation work; generated opposing cases and synthesis show unavailable states until backend support exists |
 | Discussion and screenshot | Explicit demos retain fixture analysis, scripted cases, image preview and manual transcription; no live extraction or automated OCR |
 | Errors | HTTP/network/validation failures stay distinct from verdicts; no automatic demo fallback. Readiness/analysis browser deadlines are 180/330 seconds with separate cancellation; the API bounds analysis at 310 seconds. |
@@ -45,5 +47,12 @@ unresolved cases. Editing the parent reruns the entire argument and hides stale
 results. Discussion remains a separate demo.
 
 The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md#10-explanation-and-the-live-frontend)
-still requires applicable inference/ERE evidence and faithful generated explanation.
+still requires broader validated ERE coverage, evaluated forecasting/uncertainty
+and faithful generated explanation. The current frozen report is in-sample
+predictor-selection context, not a causal assessment or a factual verdict.
+
+The current heading **Relationship: Not assessed** describes the unestablished
+inference; it can coexist with a completed ERE report. **Predictor not retained**
+means the predictor was removed by model selection over the report's full fitted
+sample, not that either historical claim is false. See [stage 3 evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
 Debate agents remain optional; OCR is outside the proposed minimum.

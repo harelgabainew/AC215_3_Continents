@@ -1,0 +1,25 @@
+schema_version: ere-pilot-1
+profile_id: martin-monthly-cpi-unrate-diagnostic-v1
+status: experimental_not_released
+operation: predictor_selection
+evaluation_mode: in_sample
+causal_status: not_established
+method: adf_backward_block_bic_v1
+target: unemployment
+claim_predictor: cpi
+frequency: MS
+start: '2000-01-01'
+end: '2025-09-30'
+series:
+  unemployment: UNRATE
+  cpi: CPIAUCSL
+  industrial_production: INDPRO
+  policy_rate: FEDFUNDS
+  retail_sales: RSAFS
+  business_loans: BUSLOANS
+  oil_price: MCOILWTICO
+selection:
+  max_lags: 6
+  adf_alpha: 0.05
+  min_observations: 60
+  min_residual_df: 10

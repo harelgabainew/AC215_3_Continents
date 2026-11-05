@@ -22,7 +22,7 @@ the API adds a warning. The API no longer loads selector/verdict artifacts.
 The immutable checkpoint's original policy and runtime ordering policy have
 separate identifiers. See [active validation](../milestones/ms2/reranker-active.md).
 
-Contract0.9.0 retains `verification_check` introduced in0.8.0. The compositional verifier validates
+Contract 0.10.0 retains `verification_check` introduced in 0.8.0. The compositional verifier validates
 its required observation set, units, dates, unique IDs and common acquisition/
 realtime provenance; all alternative readings must agree. See the
 [contract instructions](../../packages/contracts/README.md) and
@@ -35,6 +35,26 @@ metadata index, not a numerical-history snapshot for a live claim. Its
 The current argument contract checks source spans, statement/result ownership
 and link/gate references. Jev model/prompt/compiler versions accompany the
 per-claim grounding; analysis-time observations use a shared acquisition policy.
-The [ERE compatibility design](../milestones/ms3/PLAN_ms3_v2.md#6-contracts-and-api-integration)
-remains proposed; its artifact/report fields must ship with producer/consumer validation. Shared workstream: Martin, Harel and Pam. Broader
-reproducibility acceptance remains separate from current compatibility checks.
+
+The optional ERE service validates the immutable profile/report/manifest bundle
+before serving it. The application and browser bind attached results to analysis,
+link, premise and conclusion IDs, exact target/predictor transformations and an
+inclusive month-start window contained in the fitted sample. The pure mapping
+requires explicit adjacent-month CPIAUCSL percentage change and UNRATE level
+checks; it rejects alternate series and ordinary year-over-year inflation. A
+different metric cannot reuse this report just because its series name is similar.
+
+ERE provenance includes profile, method version, run ID, snapshot ID, report hash,
+data vintage and fitted sample. The result retains `context_only: true`,
+`evaluation_mode: in_sample`, `causal_status: not_established`,
+`direction_status: not_assessed` and `uncertainty_status: not_evaluated`.
+These checks establish a compatible frozen diagnostic, not held-out forecasting
+quality, a causal relationship or a live reconstruction of the original data vintage.
+Failures preserve factual results and become separate ERE states.
+
+See the [ERE application integration record](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+and [remaining compatibility design](../milestones/ms3/PLAN_ms3_v2.md#6-contracts-and-api-integration).
+Deploy the 0.10.0 API and browser together; Python's ability to read historical
+0.9.0 fixtures is not browser/API version compatibility. Shared workstream:
+Martin, Harel and Pam. Broader reproducibility acceptance remains separate from
+current compatibility checks.

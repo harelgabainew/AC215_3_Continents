@@ -51,5 +51,10 @@ for released-checkpoint access as an alternative to local reproduction.
 Jev1.14.0 is now the external structured extractor; its selected prompts/compiler
 and [integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
 are separate from this MiniLM card. Jev was not trained by the project, and fresh
-independent extraction acceptance remains open. [ERE model work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
-is still proposed and needs its own training/evaluation/artifact record.
+independent extraction acceptance remains open. The separate ERE pilot now has
+[frozen histories, fitted predictor selection and notebook parity](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md),
+an internal report service and [application/UI attachment](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
+It serves in-sample monthly CPI-growth → unemployment-level context, with no
+held-out forecast score, calibrated uncertainty or causal finding. This MiniLM
+card does not describe that model. [Martin's review handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md)
+explains its method, artifacts, supported profile and outstanding review.

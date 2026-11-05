@@ -7,6 +7,15 @@ dependencies = [
     "pyyaml==6.0.2",
 ]
 
+[project.optional-dependencies]
+ere = [
+    "numpy==2.5.4",
+    "pandas==3.1.1",
+    "scipy==1.18.1",
+    "statsmodels==0.15.0",
+    "httpx==0.28.1",
+]
+
 [dependency-groups]
 dev = ["pytest==8.4.2"]
 

@@ -1,12 +1,14 @@
 # The Antagonist — Software Requirements Specification
 
-**Implementation update, November 4:** one person's argument now uses Jev
-extraction, per-claim FRED verification and separate factual gates in contract
-0.9.0. ERE remains unimplemented. See the [current flow](architecture/argument-verification-flow.md);
+**Implementation update, November 6:** one person's argument uses Jev extraction,
+per-claim FRED verification and separate factual gates in contract 0.10.0.
+Compatible passed gates can receive optional frozen ERE predictor-selection
+context. This is an in-sample diagnostic; causal inference, evaluated forecasting
+and cloud deployment remain unfinished. See the [current flow](architecture/argument-verification-flow.md);
 MS2 requirement history and original acceptance evidence below retain their dates.
 
 
-**Working reconciliation: November 4, 2026.** This page preserves the requirement
+**Maintained reconciliation: November 6, 2026.** This page preserves the requirement
 IDs from the October 4 MS2 baseline while separating implemented behavior,
 unverified acceptance and proposed MS3 work. It is not evidence of new team
 approval or implementation. The [complete prior specification](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/SRS.md) preserves
@@ -16,8 +18,8 @@ original wording, dated updates, participants and source basis.
 |---|---|
 | Document ID | ANT-SRS |
 | Baseline | Version 1.0, October 4, 2026; historical MS2 planning requirements |
-| Maintained view | November 4 reconciliation against code and linked records |
-| Implemented application | Single-person argument extraction, independent FRED verification and factual gates, contract0.9.0, active MiniLM reranking |
+| Maintained view | November 6 reconciliation against code and linked records |
+| Implemented application | Single-person argument extraction, independent FRED verification, factual gates and optional ERE context, contract 0.10.0, active MiniLM reranking |
 | Proposed next phase | [MS3 plan](milestones/ms3/PLAN_ms3_v2.md); Harel-requested draft, not all-team ratification |
 | Team | Harel, Pam, Martin |
 | Related documents | [Guide](PROJECT_GUIDE.md), [tracker](PROJECT_TRACKER.md), [architecture](architecture/README.md), [setup](../README.md) |
@@ -51,9 +53,10 @@ FRED candidates. A typed compiler validates meaning before exact observations an
 deterministic calculations produce individual factual results. MiniLM reorders
 candidates; neither it nor Jev determines truth.
 
-Argument extraction and independent subclaim checks are implemented. The
-remaining MS3 work assesses asserted inference, adds applicable probabilistic
-evidence and generates a faithful explanation. Two true historical statements do not establish a causal
+Argument extraction, independent subclaim checks and a narrow ERE context path
+are implemented. The remaining MS3 work includes broader validated statistical
+coverage, held-out forecasting and uncertainty evaluation, and a faithful generated
+explanation. Two true historical statements do not establish a causal
 link. Optional debate agents are distinct from required proposed explanation.
 Human confirmation-bias reduction remains an unmeasured research hypothesis.
 
@@ -80,6 +83,10 @@ Discussion requests still return 501. Screenshots/discussions in the browser are
 explicit demos. Forecasting, generated explanation, cloud ERE training/serving, accounts and
 live debate are not implemented. Jev argument extraction and factual gates are
 implemented within `single_claim`, independently of the discussion endpoint.
+The optional ERE service attaches a frozen report only for an explicit
+adjacent-month CPIAUCSL percentage-change premise and a UNRATE level-comparison
+conclusion, with both facts supported. Ordinary year-over-year inflation is not
+that metric. See the [integration record](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
 
 ### 2.3 Proposed MS3 scope
 
@@ -87,8 +94,9 @@ implemented within `single_claim`, independently of the discussion endpoint.
 the product dependency order, independent historical checks, bounded inference,
 ERE eligibility/forecasting/predictive-information evidence and faithful
 explanation. Catalog-wide routing includes explicit unsupported cases; it does
-not promise validated models for every series/pair. ERE method/provider choices
-remain gated research decisions. The draft separately maps tracked serverless
+not promise validated models for every series/pair. The monthly CPI-growth pilot
+is implemented; forecasting methods, broader profiles and evaluation gates still
+require research and review. The draft separately maps tracked serverless
 training, an automated workflow, a staff-accessible model/API and monitoring to
 the course brief. None is marked complete here.
 
@@ -123,7 +131,9 @@ Current Compose runs web, analysis API, RAG and a separate Chroma server. A
 one-off ingestion job reads the committed catalog; metadata refresh is a separate
 command. RAG/ingestion connect through `CHROMA_URL`; embedded mode is available
 when unset. Training is an explicit separate job. Contracts are a dependency,
-not a service. See [current architecture](architecture/current-technical-architecture.md).
+not a service. An optional internal `ere` service mounts a verified selection
+bundle read-only; it neither refits nor fetches provider data on requests.
+See [current architecture](architecture/current-technical-architecture.md).
 
 ### 4.2 Important distinctions
 
@@ -135,7 +145,7 @@ not a service. See [current architecture](architecture/current-technical-archite
 | Vintage | Provider historical information state; retrieval time alone does not reconstruct it |
 | Abstention | Method/interpretation/evidence cannot justify a factual decision |
 | Operational failure | Missing/unavailable/incompatible dependency, not a truth verdict |
-| Recorded run | Dated saved output; never silently served as new analysis |
+| Recorded run | Dated saved output; never silently substituted for fresh observed evidence. A served frozen ERE report is explicitly identified as context. |
 | Evidence graph | Typed links between records; no graph database or neural graph model is implied |
 | Natural claim | Attributable source material with recorded context; synthetic/team-authored text remains labeled as such |
 
@@ -181,7 +191,7 @@ acceptance conditions. [The pinned baseline](https://github.com/harelgabainew/AC
 | REQ-DAT-002 | M2-C | Ingestion reads a committed, versioned metadata catalog, cleans/chunks it and writes metadata/vectors to Chroma. This does not populate numerical observation histories. D16/D19 supersede the original no-files/no-manifests restriction. |
 | REQ-DAT-003 | M2-C | Catalog, encoder revision and chunk/document policy shall identify the index. Current collection identity incorporates these fingerprints; source code and run records provide additional provenance. Secrets shall not be stored or logged. |
 | REQ-DAT-004 | M2-C | Ingestion shall reuse complete expected chunk sets and rebuild incomplete series without duplicates. Versioned collections preserve earlier identities; DVC provides a separate restorable index snapshot. This supersedes the original in-place-only/no-retained-state assumption. |
-| REQ-DAT-005 | M2-C | Live historical claim observations shall come from FRED with exact series/date, decimal/null value, units, provider, acquisition time and realtime interval. Missing stays missing. Current historical first-release claims remain unsupported; proposed ERE snapshots have their own explicit data policy. |
+| REQ-DAT-005 | M2-C | Live historical claim observations shall come from FRED with exact series/date, decimal/null value, units, provider, acquisition time and realtime interval. Missing stays missing. Current historical first-release claims remain unsupported; the separate ERE pilot snapshot has its own explicit acquisition/vintage policy. |
 | REQ-DAT-006 | M2-C | The pipeline and the analysis-time observation client shall fail clearly on missing credentials, malformed responses, unavailable provider, or incompatible data. Retries shall be bounded and logged; a failed ingestion run shall fail visibly rather than report success, and a failed observation fetch is an operational failure, not a verdict. |
 | REQ-DAT-007 | M2-C | Data distribution decisions shall record source-use/attribution review. The existence of a FRED API endpoint shall not be treated as permission to redistribute every underlying series. |
 | REQ-DAT-008 | FUT | Additional providers shall integrate through versioned adapters and documented unit, geography, period, population, revision, and provenance mappings. Multiple hosts of the same underlying observations shall not count as independent corroboration. |
@@ -209,7 +219,7 @@ acceptance conditions. [The pinned baseline](https://github.com/harelgabainew/AC
 | REQ-VER-003 | M2-T | Missing values, ambiguous aggregation, unsupported transforms, incomplete required periods, incompatible units, and unsupported zero/negative-baseline operations shall cause clarification or `INSUFFICIENT_EVIDENCE`, with a reason code. |
 | REQ-VER-004 | M2-T | The verifier shall apply the approved arithmetic policies in section 7. Changing a policy shall version the verifier and regenerate affected labels/tests. |
 | REQ-VER-005 | M2-T | The result shall distinguish factual evidence insufficiency from an unavailable service or unimplemented pipeline; technical failures shall not become `REFUTED` results. |
-| REQ-VER-006 | M2-T | Metadata/catalog compatibility shall be checked and each quantitative verification shall use a consistent acquisition/realtime interval. Contract0.9 retains exact evidence provenance; the argument pipeline pins a shared current UTC vintage with bounded per-analysis acquisition. |
+| REQ-VER-006 | M2-T | Metadata/catalog compatibility shall be checked and each quantitative verification shall use a consistent acquisition/realtime interval. Contract 0.10 retains exact evidence provenance; the argument pipeline pins a shared current UTC vintage with bounded per-analysis acquisition. |
 | REQ-VER-007 | FUT | `CONFLICTING` evidence shall be a separate, defined state introduced in a contract update. Different periods/definitions, missing evidence, or one true and one false claim shall not automatically produce this state. |
 
 ### 5.6 API and frontend
@@ -264,7 +274,7 @@ annotation, source review and clean-machine acceptance need their own evidence.
 ### 6.1 Contract authority and migration
 
 Executable definitions are [antagonist_contracts](../packages/contracts/src/antagonist_contracts/models.py),
-currently 0.9.0, not the unrecovered `ef_contracts` starter. Update models, JSON
+currently 0.10.0, not the unrecovered `ef_contracts` starter. Update models, JSON
 schemas/examples, generated TypeScript, runtime guards and producer/consumer
 tests together. [Regeneration instructions](../packages/contracts/README.md)
 are authoritative for the current tools.
@@ -281,13 +291,18 @@ are authoritative for the current tools.
 | `Calculation` | Operation, exact evidence references, result/unit and interpretation |
 | `ClaimResult` | Interpretation, eligibility/verdict, evidence and explanation; deterministic authority |
 | `AnalysisResponse` | One-person argument envelope with statement executions, independent claim results and relationship gates; `model_version` is applied reranker identity or null |
-| `Argument`, `StatementExecution`, `RelationshipAssessment` | Source spans/context, claim ownership and factual prerequisites; relationship assessment remains `not_assessed` |
+| `Argument`, `StatementExecution`, `RelationshipAssessment` | Source spans/context, claim ownership, factual prerequisites and optional typed ERE request/response; causal relationship assessment remains `not_assessed` |
+| `ERERequest`, `EREResponse`, `ERESelectionResult` | Exact profile/metric/window and statement references; frozen in-sample selection result or explicit unsupported/unavailable/error outcome |
 
-Nullable snapshot fields remain for legacy fixture compatibility; live responses
-set them null. `SnapshotManifest` is not an active observation-store contract.
-The frontend now expects 0.9.0 and graph-linked statement/result lists. ERE wrappers
-in [MS3 section 6](milestones/ms3/PLAN_ms3_v2.md#6-contracts-and-api-integration)
-are not yet executable types and must not overload existing model/version fields.
+Legacy nullable factual snapshot fields remain for fixture compatibility; live
+per-claim observation results set them null. ERE results carry their own frozen
+`snapshot_id` and do not change factual observation provenance. `SnapshotManifest` is not an active observation-store contract.
+The frontend expects 0.10.0 and graph-linked statement/result lists.
+`ere-service-1.0` envelopes are embedded in relationship assessments; their
+profile/run/snapshot/report identities stay separate from reranker and Jev
+provenance. Python and browser validators bind diagnostics to actual factual
+checks, supported gates, metrics, windows and IDs. Completed ERE means context
+retrieval completed, not that the speaker's causal explanation was established.
 
 ### 6.3 Implementation interfaces
 
@@ -298,6 +313,8 @@ Jev ground(resolved_text, candidates, context, call) → compiled claim fields
 ArgumentPipeline.analyze(text, reference_date, time_zone) → AnalysisResponse
 ObservationClient.observations(claim) → Observation[]
 QuantitativeVerifier.verify(claim, evidence) → ClaimResult
+map_ere_request(analysis_id, link, claims) → ERERequest or unsupported reason
+EREClient.analyze(request, deadline, cancel_event) → EREResponse
 ```
 
 The API performs Jev provider calls, HTTP retrieval and in-process typed
@@ -320,7 +337,9 @@ fetches the check's required dates, not a training history.
 | 501 | Unsupported input capability |
 | 503 | Required dependency failure or failed readiness |
 
-Per-claim partial results are a proposed MS3 contract policy, not current behavior.
+Per-claim partial results are implemented: one dependency failure need not discard
+another claim's verified evidence. Optional ERE failures also preserve factual
+results. All ERE links share a ten-second stage budget within the analysis deadline.
 
 ### 6.5 Claim eligibility and verdict matrix
 
@@ -376,11 +395,14 @@ alone does not establish fidelity. Forecast improvement does not prove causality
 
 ### 8.1 Model progression
 
-MiniLM is the only project-trained runtime model. Frozen EmbeddingGemma supplies
-retrieval vectors. The logistic selector/verdict tree are [retired](research/retired-models.md);
-their original design/experiments remain historical. Current grounding is rules,
-not trained intent classification. [MS3](milestones/ms3/PLAN_ms3_v2.md) proposes
-provider-based argument extraction plus a separately trained/evaluated ERE model.
+MiniLM performs the project-trained request-time reranking. Frozen EmbeddingGemma
+supplies retrieval vectors. The logistic selector/verdict tree are
+[retired](research/retired-models.md); their original experiments remain historical.
+Jev supplies argument extraction and grounding selections; typed rules validate
+the resulting interpretation. ERE serves the result of an offline fitted
+ADF/BIC predictor-selection pilot, with no request-time fitting or forecasts.
+The [MS3 plan](milestones/ms3/PLAN_ms3_v2.md) still requires held-out predictive
+evaluation and tracked cloud training/deployment beyond this local diagnostic.
 
 ### 8.2 Supervision and label integrity
 
@@ -404,7 +426,9 @@ keeps the early 1/174, later 163/174 and October 20 159/174 records distinct; th
 are reused development cases. None is an untouched natural-claim benchmark.
 The [annotation protocol](research/annotation-protocol.md) is proposed, not
 completed independent review. ERE chronological splits, calibration, forecast
-losses and paired full/reduced comparisons are specified in the new draft.
+losses and paired full/reduced comparisons are specified in the draft and remain
+unimplemented. The pilot's notebook parity, software tests and selected live
+checks establish reproduction/integration, not predictive or causal accuracy.
 
 <a id="nonfunctional"></a>
 ## 9. Non-functional requirements
@@ -467,11 +491,11 @@ quality; successful arithmetic alone does not establish argument interpretation.
 
 | Retained families | Current evidence / proposed extension |
 |---|---|
-| ID/API | Contract0.9 graph/execution/result ownership and UI; ERE wrappers remain proposed |
-| DAT/RET | Metadata catalog/index and live observation client; proposed separate frozen ERE histories |
-| GRD/ML | Jev extraction/typed compilation + trained reranker; independent acceptance and ERE training remain open |
-| VER/EVD | Exact per-claim calculations and factual gates; inference/ERE assessments remain proposed |
-| UI | Live parent/subclaim argument view and explicit discussion/screenshot demos; ERE/explanation remain proposed |
+| ID/API | Contract 0.10 graph/execution/result ownership and embedded typed ERE context; coordinated Python/browser validation |
+| DAT/RET | Metadata catalog/index, live point observations and a separate local seven-series frozen ERE history snapshot; remote ERE recovery remains open |
+| GRD/ML | Jev extraction/typed compilation, trained reranker and offline fitted ERE diagnostic; independent acceptance, held-out forecasting and cloud training remain open |
+| VER/EVD | Exact per-claim calculations, factual gates and optional fixed-profile statistical context; causal inference remains unassessed |
+| UI | Parent/subclaim evidence and separate ERE statistical details; discussion/screenshot demos remain separate and generated explanation remains proposed |
 | OPS/NFR | Local reproducibility/CI/logging; proposed cloud training, pipeline, serving and monitoring |
 | AGT/FUT | Optional/deferred scope; explanation alone does not complete debate agents |
 

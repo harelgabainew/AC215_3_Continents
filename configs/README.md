@@ -1,6 +1,6 @@
 # Reviewed, non-secret configuration
 
-These files describe the current runtime. Keep secrets and machine-specific
+These files describe current runtime and explicit offline workflows. Keep secrets and machine-specific
 paths out of them.
 
 | Active file | Responsibility | Consumer |
@@ -10,6 +10,7 @@ paths out of them.
 | `metric_phrases.json` | Reviewed compositional metric vocabulary; no claim IDs, dates, quantities or verdicts | `ml/src/antagonist_ml/inference/argument_context.py` and API retrieval |
 | `verifier_policy.yaml` | Versioned deterministic calculation and abstention policy | `services/api/src/antagonist_api/catalog.py` and verifier |
 | `chunking_policy.yaml` | Metadata document/chunk policy | `services/rag_api/chunking.py` and shared compatibility metadata |
+| `ere_pilot.yaml` | Experimental seven-series ADF/BIC selection profile; its validated frozen report supplies optional application context, with scientific release approval still pending | Offline `antagonist_ml.ere.runner` snapshot/select commands; exported profile validated by the report service |
 
 `grounding_model.yaml`, `retrieval.yaml` and `limits.yaml` are unused comment-only
 scaffolds. They do not select a trained grounder or configure current retrieval
@@ -23,3 +24,14 @@ The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes
 `argument_rules.yaml` and `ere.yaml` for bounded reasoning and ERE operation
 profiles. Those files and their consumers do not exist yet. Document active
 settings here when their implementation lands.
+
+`ere_pilot.yaml` is a separate, executable **offline** profile, not the planned
+general ERE operation registry. The runner validates its exact supported shape:
+UNRATE target, CPI predictor, five fixed controls, monthly 2000–September 2025
+history and explicit ADF/BIC settings. Editing it does not enable new application
+coverage; unsupported profiles are rejected. See the [ML commands](../ml/README.md#offline-ere-pilot),
+[integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) and
+[stage 1 evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md).
+The API enables attachment with `ERE_API_URL`; the exact supported claim mapping
+is in shared contracts, not a new YAML rule inferred from the user's words.
+See [application evidence](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).

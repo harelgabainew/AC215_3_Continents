@@ -1,0 +1,41 @@
+{
+  "source_commit": "6ae860e126fc0d278be5be0d76c2adbb6c171512",
+  "snapshot_id": "1622076668a96b251c7782c8c587f5716eff96125ef3396cb898fe0eea2525d9",
+  "comparison": "original notebook cells run offline on the same frozen snapshot as packaged selection",
+  "same_selected_lags": true,
+  "same_retained_predictors": true,
+  "same_removal_order": true,
+  "max_coefficient_difference": 0.0,
+  "max_lag_bic_difference": 0.0,
+  "max_selection_bic_difference": 0.0,
+  "selected_lags": 3,
+  "retained_predictors": [
+    "industrial_production",
+    "policy_rate",
+    "business_loans"
+  ],
+  "claim_predictor_retained": false,
+  "sample": {
+    "raw_start": "2000-01-01",
+    "raw_end": "2025-09-01",
+    "raw_count": 309,
+    "transformed_start": "2000-02-01",
+    "transformation_warmup_rows": 1,
+    "lag_warmup_rows": 6,
+    "start": "2000-08-01",
+    "end": "2025-09-01",
+    "nobs": 302
+  },
+  "original_saved_output_bic_rounded": [
+    505.477146,
+    470.450215
+  ],
+  "fresh_snapshot_bic": [
+    505.47714581931115,
+    470.45021472689757
+  ],
+  "limitations": [
+    "Snapshot freshly acquired; Martin did not commit his complete original numerical inputs.",
+    "Equal algorithm output on common data does not establish held-out performance or causality."
+  ]
+}

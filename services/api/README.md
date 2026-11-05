@@ -3,7 +3,9 @@
 The API accepts one person's argument, extracts its statements with Jev, retrieves
 metadata for each eligible factual claim, compiles native checks, fetches bounded
 FRED observations and runs the existing deterministic verifiers. Relationship
-factual gates are separate from claim verdicts. ERE is not implemented.
+factual gates are separate from claim verdicts. Passed gates may receive an
+optional ERE predictor-selection diagnostic when their exact metrics match a
+frozen report. This context never changes a factual or causal verdict.
 
 See the [implemented argument flow](../../docs/architecture/argument-verification-flow.md)
 for exact stages, limits, UI behavior and source files.
@@ -11,7 +13,8 @@ for exact stages, limits, UI behavior and source files.
 - `GET /api/v1/health`: process liveness; no external calls.
 - `GET /api/v1/ready`: a small live Jev/RAG/FRED example; 503 until it works.
 - `POST /api/v1/analyze`: `input_type: single_claim`, one person's argument;
-  returns contract 0.9.0 with zero to six statement executions and independent results.
+  returns contract 0.10.0 with zero to six statement executions, independent results
+  and separate relationship context.
 - `GET /api/v1/examples`: 1,000 catalog series and template examples, no values;
   template availability does not certify model extraction accuracy.
 - 422: invalid input. 501: multi-person discussion. 503: extraction or total
@@ -47,6 +50,26 @@ budget with three concurrent sessions. RAG lookups and FRED requests share the
 retry, counts against the 256-request limit. Browser cancellation prevents
 subsequent model, retrieval and observation requests; an in-flight HTTP request
 can still finish within its timeout. API response timeout is 310 seconds.
+
+## Optional ERE statistical context
+
+Set `ERE_API_URL=http://ere:8003` in the root `.env` and start with
+`docker compose --profile ere up --build -d`. The ERE service requires a verified
+selection bundle; see its [setup](../ere/README.md). A blank URL disables attachment
+without preventing factual verification. Deploy the API and frontend together.
+
+`orchestration/ere_adapter.py` runs after factual gates. The shared pure mapper
+accepts one premise expressed as an explicit adjacent-month CPIAUCSL percentage
+change and one UNRATE level comparison, each with a single resolved series.
+Ordinary year-over-year inflation, alternative series and joint multi-premise
+links remain explicit unsupported cases. Reports describe their full fitted
+window; they do not refit or test causation for the user's short period.
+
+All links share a ten-second ERE budget within the existing 300-second pipeline
+deadline. Identical metric/window requests reuse a validated report within the
+analysis. Timeout, cancellation, unavailable artifacts and invalid service
+responses preserve every completed factual result. `assessment_status` remains
+`not_assessed` even when `ere_status` is `completed`.
 
 The RAG service owns embeddings and the trained cross-encoder. Retrieved metadata
 still must match the pinned catalog/chunk/embedding provenance. Candidate scores

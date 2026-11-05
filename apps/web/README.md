@@ -73,7 +73,7 @@ The approved dependency cleanup is recorded in the component review. Interface f
 
 The **Single claim** tab accepts one person's argument with multiple subclaims.
 It sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`,
-checks `GET /api/v1/ready`, validates schema `0.9.0`, and retains the full response
+checks `GET /api/v1/ready`, validates schema `0.10.0`, and retains the full response
 in memory. The browser supports 1–8,000 characters; extraction is bounded to six
 statements and 240 source tokens. Overflow requests explain those limits without
 silently dropping claims. There is no fixture fallback.
@@ -90,8 +90,20 @@ Needs clarification, Not checked and Check unavailable distinguish interpretatio
 unsupported claims and dependency failures. Empty, overflow and extraction-error
 responses remain editable. The extraction may be partial; the interface keeps
 its uncertainty visible. Each relationship shows its factual gate separately from
-**Relationship: Not assessed**. Passing facts do not prove the inference, and ERE
-is not implemented.
+**Relationship: Not assessed**. Passing facts do not prove the inference. A separate
+**Statistical context** panel displays the optional ERE service's diagnostic when
+the factual gate passes and the exact claim metrics match its supported profile.
+The current profile compares monthly CPI percentage change as a predictor of the
+unemployment-rate level. Generic inflation, year-over-year change, ambiguous
+series and multiple premises do not silently map to that profile.
+
+The panel labels predictor retention as in-sample model selection, with no causal
+or overall argument verdict. Its expandable evidence shows predictor and target
+definitions, control variables, claim and fitted-data windows, sample size, lags,
+BIC removal history, limitations and artifact identifiers. Blocked, unsupported,
+unavailable and failed diagnostics are explicit; each claim retains its factual
+result. Editing the parent hides old statistical context along with the old
+claim evidence. Cancellation restores the original result.
 
 **Edit argument** hides existing results and rechecks the whole revised argument.
 A failed draft does not inherit a verdict. Cancel restores the previous result;
@@ -127,15 +139,15 @@ describes the retired grammar, not a guarantee of current model coverage.
 
 ## Feature support and remaining backend gaps
 
-| Feature                         | Current behavior                                                | Remaining work                                     |
-| ------------------------------- | --------------------------------------------------------------- | -------------------------------------------------- |
-| Multiple claims from one person | Live extraction, independent factual results and source tracing | Fresh independent extraction acceptance evaluation |
-| Evidence and editing            | Selected claim's evidence; edit/recheck the parent              | No new endpoint needed                             |
-| Relationship assessment         | Factual prerequisites shown separately from asserted links      | ERE modeling and assessment                        |
-| Perspectives                    | Parent inclusion recorded; generation unavailable               | Support/Refute/Arbiter agents                      |
-| Discussion and screenshots      | Existing demos                                                  | Multi-speaker extraction, OCR and live grouping    |
-| Source URLs                     | Local context and safe outgoing link                            | Fetching and source verification                   |
-| Generated explanations          | Deterministic explanations from verified calculations           | Evidence-grounded narrative generation             |
+| Feature                         | Current behavior                                                | Remaining work                                          |
+| ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| Multiple claims from one person | Live extraction, independent factual results and source tracing | Fresh independent extraction acceptance evaluation      |
+| Evidence and editing            | Selected claim's evidence; edit/recheck the parent              | No new endpoint needed                                  |
+| Relationship assessment         | Factual gates and optional contextual ERE selection diagnostic  | Held-out forecasting, uncertainty and causal assessment |
+| Perspectives                    | Parent inclusion recorded; generation unavailable               | Support/Refute/Arbiter agents                           |
+| Discussion and screenshots      | Existing demos                                                  | Multi-speaker extraction, OCR and live grouping         |
+| Source URLs                     | Local context and safe outgoing link                            | Fetching and source verification                        |
+| Generated explanations          | Deterministic explanations from verified calculations           | Evidence-grounded narrative generation                  |
 
 ## Run locally
 
@@ -221,6 +233,16 @@ Node 24.3.0 on this Windows host reported a native libuv shutdown assertion afte
 
 The isolated suite exercises the built Nginx frontend, proxy, real FastAPI contract validation and argument pipeline with recorded Jev, retrieval and FRED responses. It checks the actual default linked example, independent evidence selection, zero/one/three claims, edits, failed-edit/cancellation recovery and narrow-screen layout. An explicit historical parser scenario is retained separately. These replays do not prove live provider availability; the opt-in `tests/e2e/argument-live.spec.mjs` exercises the real default example when `LIVE_ARGUMENT_SMOKE=1` against a running stack.
 
+The separate `tests/e2e/ere-live.spec.mjs` uses `LIVE_ERE_SMOKE=1` to test the
+real Jev → RAG → FRED → ERE path through the frontend proxy. Point
+`PLAYWRIGHT_BASE_URL` at a running frontend with ERE enabled, then run
+`npx playwright test tests/e2e/ere-live.spec.mjs --project desktop`. It submits
+an explicit adjacent-month CPI percentage-change premise and UNRATE comparison,
+checks both factual results, validates and opens the statistical context, and
+inspects C2's evidence. It saves the HTTP response and screenshots. This test uses
+real provider requests; it is skipped by default and does not establish general
+extraction accuracy, forecasting quality or cloud deployment.
+
 From the repository root:
 
 ```sh
@@ -243,8 +265,12 @@ The checks are named `data-integrity`, `offline`, `frontend-browser`, `frontend-
 ## Next integration boundary
 
 Argument extraction and separate subclaim/relationship displays are implemented.
-The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) still requires ERE and an
-evidence-grounded explanation layer; supporting/refuting agents remain optional.
+The optional ERE integration shows a frozen predictor-selection diagnostic, not
+forecast evaluation or causal identification. The
+[ERE integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) records
+its scope. The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) still requires
+the remaining model evaluation and an evidence-grounded explanation layer;
+supporting/refuting agents remain optional.
 The live `api/client.ts` checks the parent submitted text, and `api/contracts.ts`
 validates every graph-linked result, source span, execution and relationship gate.
 `state/use-workspace.ts` continues to route multi-person discussion input to the
@@ -276,10 +302,18 @@ subclaims. `ArgumentWorkspace.tsx` renders a parent submission, independent fact
 results, selectable evidence and separate relationship gates. Zero extracted claims,
 overflow, missing interpretation and provider failures stay explicit. The forum
 and screenshot modes remain demos. Editing the parent hides its old results and
-reruns extraction. ERE is not implemented; links are never labeled verified.
+reruns extraction. Optional ERE diagnostics appear as separate statistical context;
+links are never labeled verified.
 
 Frontend guards accept graph-linked result lists and reject inconsistent spans,
 IDs, evidence references or gate outcomes. `LiveClaimReview` accepts a selected
 result, so C2 never borrows C1's evidence. Existing non-argument receipt views remain
 for historical fixture regressions. The analysis deadline and Nginx timeout are
 330 seconds to cover bounded multi-stage backend work.
+
+`api/ere-contract.ts` checks service envelopes, source-claim metric mapping,
+reference identity, monthly sample coverage and model-selection consistency before
+rendering a diagnostic. BIC validation compares decimal strings exactly. Synthetic
+Node and browser tests cover these checks, separate factual verdicts, responsive
+statistical evidence, service failure and stale-result hiding during edits. These
+fixtures do not establish real-model accuracy or cloud deployment.

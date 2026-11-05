@@ -9,6 +9,7 @@ import {
 import { sourceUrl, verdictDisplay } from '@/api/contracts';
 import type { LiveWorkspaceProps } from '@/state/live-types';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
+import ERERelationshipEvidence from './ERERelationshipEvidence';
 import {
   Sheet,
   SheetContent,
@@ -332,17 +333,14 @@ export default function ArgumentWorkspace({
                   <strong>Factual checks:</strong> {a?.reason}
                 </p>
                 <p>
-                  <strong>Relationship: Not assessed.</strong>{' '}
-                  {a?.ere_status === 'blocked'
-                    ? 'Required factual or extraction checks prevent this assessment.'
-                    : a?.ere_status === 'unsupported'
-                      ? 'This relationship structure is not supported.'
-                      : 'ERE is not implemented yet.'}
+                  <strong>Relationship: Not assessed.</strong> The
+                  speaker&apos;s inference has not been established.
                 </p>
                 <p className="small-label">
                   Supported facts do not prove an inference. Correlation or
                   predictive improvement alone would not establish causation.
                 </p>
+                {a && <ERERelationshipEvidence assessment={a} />}
               </article>
             );
           })}

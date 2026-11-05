@@ -14,6 +14,7 @@ recoverable version.
 | Chroma index backup | DVC pointer [index-backup.dvc](index-backup.dvc); private GCS stores the content; restoring the live volume is a separate deliberate operation |
 | Selected reranker | Existing checksum-verified private GitHub release; a local DVC candidate is prepared, pending authenticated remote publication |
 | Historical FRED experiment snapshots | Local DVC candidate prepared with original bytes and a source manifest; not a prepared MS3 training corpus, and remote publication is pending |
+| November 6 ERE pilot snapshot/report | Seven histories frozen locally with raw SHA256/vintage manifests; compact [reproduction evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) is in Git; bulk cloud/DVC publication and independent restore are pending |
 | Downloadable encoder caches, duplicated model copies, browser logs, image archives and vulnerability databases | Rebuild/download as appropriate; excluded from curated dataset publication |
 
 **Harel's November 4 direction:** install and verify locally now; Pam completes
@@ -87,5 +88,6 @@ MS3 argument development cases and captured Jev/FRED regression fixtures now
 exist under `golden_dataset/arguments/`, dated Harel experiments and
 `tests/fixtures/jev/`. The Git manifest inventories these separately from
 historical MS2 data. They are not a fresh independent extraction benchmark.
-Chronological ERE training snapshots and learned ERE artifacts remain unimplemented
-work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).
+The local seven-series ERE snapshot and fitted selection bundle now exist, with
+raw-byte provenance and compact Git evidence. Remote publication/recovery,
+chronological held-out evaluation and forecasting artifacts remain open work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).

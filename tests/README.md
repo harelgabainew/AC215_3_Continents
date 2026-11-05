@@ -1,6 +1,7 @@
 # Tests
 
-Run from the repository root. Docker Desktop must be running. The root .env is
+Run from the repository root. Docker Desktop must be running for container
+commands; the isolated local ERE tests below do not require it. The root .env is
 needed by Compose interpolation; offline test containers receive no provider keys and
 mock external requests. Image builds require network access on first use.
 
@@ -37,15 +38,18 @@ docker compose -p antagonist-frontend-check -f tests/frontend_integration/compos
 docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml down --volumes
 ```
 
-The first suite runs eight workflows on desktop and mobile Chromium (16 checks)
+The first suite runs workflows on desktop and mobile Chromium
 with Linux visual references and intercepted API responses. The second runs browser → Nginx → FastAPI integration checks for the
 new argument pipeline using recorded Jev/FRED responses and controlled retrieval,
-plus the historical MS2 scenario. Its separate Compose project has no host ports, live volumes or credentials.
+plus the historical MS2 scenario and a browser → API → ERE HTTP round trip using
+an explicitly synthetic report bundle and claim inputs. Its separate Compose
+project has no host ports, live volumes or credentials.
 Neither suite proves live FRED availability. Inspect intentional screenshot changes
 in the pinned browser image before updating references.
 
-The [CI workflow](../.github/workflows/test.yml) runs `data-integrity`, `offline`,
-`frontend-browser`, `frontend-integration` and `frontend-security`. The first job
+The [CI workflow](../.github/workflows/test.yml) defines `data-integrity`, `offline`,
+`ere-offline`, `frontend-browser`, `frontend-integration` and `frontend-security`.
+The data-integrity job
 tests the data validator and checks committed source hashes and DVC pointer metadata
 without cloud credentials. It does not establish that remote DVC objects are retrievable.
 The last job audits npm dependencies and scans the shipped frontend image for
@@ -61,6 +65,43 @@ the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 [shadow validation](../docs/milestones/ms2/reranker-shadow.md) remains history.
 The [November 4 coverage review](../docs/engineering/test-coverage-review-2026-11-04.md)
 records the current rerun, fixed defects and remaining coverage limits.
+
+## Offline ERE checks
+
+The standalone [ERE report service](../services/ere/README.md) has additional
+tests in `tests/ere/`, artifact validation in `tests/ml/test_ere_artifacts.py`,
+standalone schemas in `tests/contracts/test_ere_contracts.py` and client failure/
+deadline checks in `tests/unit/test_ere_client.py`. The `ere-offline` CI job also
+builds `services/ere/Dockerfile --target tests` and runs it without network access.
+This lightweight service image does not install the scientific extra. Real HTTP
+and Docker evidence is recorded in the [stage 2 report](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).
+
+The stage 1 ERE tests use synthetic history and mocked provider responses. They
+exercise complete monthly calendars, guarded transformations, common-sample BIC
+selection, whole predictor blocks, acquisition/vintage validation, snapshot hashes
+and immutable report replay. They do not evaluate forecasting accuracy or causal
+truth. Application attachment is covered separately by
+`tests/contracts/test_ere_application.py`, `tests/unit/test_ere_adapter.py` and
+`tests/integration/test_argument_ere.py`, plus frontend guards and browser tests.
+These exercise exact metric mapping, gate blocking, request reuse, shared budgets,
+malformed responses and preservation of facts when ERE fails.
+
+Run in the separate locked scientific environment, from the repository root:
+
+```powershell
+uv run --link-mode copy --project ml --extra ere --locked --isolated python -m pytest -q tests/ml/test_ere_features.py tests/ml/test_ere_selection.py tests/ml/test_ere_history.py tests/ml/test_ere_runner.py
+docker build --target ere-tests -f ml/Dockerfile -t antagonist-ere-tests .
+docker run --rm --network none antagonist-ere-tests
+```
+
+The new `ere-offline` CI job builds that target and runs it without network access.
+The default ML/exporter test image excludes the ERE test files, preserving its
+lightweight dependencies. The [stage 1 evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
+records the initial Windows execution and Docker-engine blocker. The subsequent
+[stage 2 record](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
+records completed local container checks after Docker recovered. Added CI configuration is
+not evidence of a successful GitHub run. Live snapshot acquisition is an explicit
+[runner command](../ml/README.md#offline-ere-pilot), never a default test action.
 
 ## Test map
 
@@ -82,6 +123,8 @@ records the current rerun, fixed defects and remaining coverage limits.
 | `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
 | `unit/test_reranker.py`, additional `test_rag_api.py` cases | Active/shadow/off behavior, rule/dollar-unit priority, stable ordering, file hashes, failure fallback and bounded concurrency |
 | `ml/test_reranker_export.py` | Complete immutable checkpoint export and recorded-weight validation |
+| `ml/test_ere_features.py`, `ml/test_ere_selection.py` | Offline monthly/transform eligibility, lag direction, common samples, BIC block selection and finite noncausal reports |
+| `ml/test_ere_history.py`, `ml/test_ere_runner.py` | Mocked FRED acquisition, snapshot integrity and immutable offline selection workflow |
 | `integration/test_reranker_runtime.py` | Opt-in real CPU checkpoint parity and frozen policy evaluation; skipped in ordinary CI without local weights |
 | `unit/test_fred.py`, `test_cleaning.py`, `test_chroma_store.py`, `test_rag_api.py`, `test_ingest.py` | Sentence chunks, distinct-series search, full-chunk readiness and resumable ingestion |
 | `contracts/` | Pydantic contracts, decimal strings, JSON schema and fixture agreement |
@@ -128,10 +171,12 @@ and collect no tests: `integration/test_retrieval_pipeline.py`,
 `unit/test_fred_normalization.py`. File counts are not passing-test evidence.
 
 The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) defines remaining ERE and
-generated-explanation checks. Argument coverage is documented below; those
-unimplemented ERE/explanation layers are not covered by existing passing tests. Add ERE
-scientific dependencies in a dedicated optional test environment/CI target when
-that implementation lands, and record live/cloud evidence separately.
+generated-explanation checks. Argument coverage is documented below. The offline
+ERE foundation now has its optional scientific environment and CI target; future
+held-out evaluation, calibrated forecasts and generated explanation are not
+established by those tests. Serving/application tests and live evidence are
+recorded in [stage 3](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md). Record cloud
+evidence separately from offline checks.
 
 The 3,000 generated catalog cases establish reviewed template behavior, not broad
 natural-language understanding. Golden cases reuse development material. Ordinary

@@ -20,6 +20,10 @@ Personal handoff history remains in [Harel](HAREL.md), [Martin](MARTIN.md) and
 [Pam](PAM.md). [D01](../decisions/D01-api-verifier-ownership.md) records the original
 MS2 API/verifier proposal, not a new exclusive assignment for MS3.
 
+Martin's current [ERE integration review handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md)
+documents the notebook-to-application changes and exact review questions.
+Review is pending; the completed integration does not imply teammate acceptance.
+
 ## What everyone should understand
 
 The implemented path is browser → analysis API → Jev argument extraction →
@@ -27,8 +31,9 @@ per-claim metadata retrieval/reranking → Jev selections and typed compilation 
 exact FRED observations → independent deterministic verification → factual gates
 and selected evidence display. Chroma is a separate server in Compose. MiniLM
 ranks candidates; it does not determine truth. Discussion/screenshot inputs are
-currently demos. ERE relationship assessment, generated explanation and cloud
-training/serving remain planned.
+currently demos. Exact compatible passed gates can receive the optional frozen
+ERE diagnostic as Statistical context; it establishes no causal relationship.
+Held-out forecasting, generated explanation and cloud training/serving remain planned.
 
 Use the [architecture](../architecture/current-technical-architecture.md),
 [verification flow](../architecture/claim-verification-flow.md),
@@ -48,8 +53,8 @@ older notes is not the current runtime inventory.
 - Pam owns cloud configuration/execution; Harel/Martin supply the model/application
   entrypoints, artifact contracts and resource expectations. Diagnose that interface
   early with a small smoke, then distinguish real fitting and release evidence.
-- Current observation fetching remains bounded and on demand. Proposed ERE training
-  snapshots are a separate data workflow; metadata retrieval is not a history store.
+- Current observation fetching remains bounded and on demand. The local ERE pilot
+  freezes seven histories separately; metadata retrieval is not a history store.
 - Preserve original results and distinguish completed implementation from unrecorded
   review, independent reproduction or submission.
 

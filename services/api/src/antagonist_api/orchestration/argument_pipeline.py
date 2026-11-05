@@ -1,6 +1,7 @@
-"""One person's submission -> Jev graph -> independent factual results -> gates."""
+"""One person's submission -> Jev graph -> factual results -> gates -> ERE context."""
 
 import logging
+import os
 from time import monotonic
 from uuid import uuid4
 from pydantic import ValidationError
@@ -13,6 +14,7 @@ from antagonist_ml.inference.grounding_compiler import VERSION
 from antagonist_ml.inference.time_resolution import time_context
 from ..catalog import CATALOG, POLICY
 from ..errors import DependencyUnavailable
+from ..ere_client import EREClient
 from ..extraction.jev_client import JevClient
 from ..observations import ObservationClient
 from ..retrieval import SeriesRetriever
@@ -22,6 +24,7 @@ from ..verification.quantitative_verifier import (
     abstain,
 )
 from .argument_gate import assess_relationships
+from .ere_adapter import enrich_relationships
 
 LOGGER = logging.getLogger(__name__)
 PROMPT_VERSION = "argument-refined-targeted-1"
@@ -36,6 +39,7 @@ class ArgumentPipeline:
         extractor=extract,
         grounder=ground,
         context_resolver=resolve_context,
+        ere_client=None,
     ):
         self.retriever = retriever
         self.observations = observations
@@ -46,6 +50,7 @@ class ArgumentPipeline:
             context_resolver,
         )
         self.verifier = QuantitativeVerifier()
+        self.ere_client = ere_client if ere_client is not None else EREClient(os.getenv("ERE_API_URL"))
 
     def analyze(
         self, text, *, reference_date=None, time_zone="UTC", now=None, cancel_event=None
@@ -203,6 +208,11 @@ class ArgumentPipeline:
             raise DependencyUnavailable(
                 "The dependencies needed to check this argument are unavailable. Please retry."
             )
+        relationships = enrich_relationships(
+            analysis_id=analysis_id, graph=graph, results=results,
+            assessments=assess_relationships(graph, results), client=self.ere_client,
+            deadline=started + 300, cancel_event=cancel_event,
+        )
         response = AnalysisResponse(
             analysis_id=analysis_id,
             execution_mode="live",
@@ -216,7 +226,7 @@ class ArgumentPipeline:
             claim_results=results,
             argument=graph,
             executions=executions,
-            relationships=assess_relationships(graph, results),
+            relationships=relationships,
             warnings=(
                 [
                     "Candidate reranking was unavailable for part of this argument; retrieval order was retained."
@@ -226,7 +236,7 @@ class ArgumentPipeline:
             )
             + [
                 "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
-                "Factual verdicts concern individual claims. Relationships remain unassessed; ERE is not implemented.",
+                "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
                 "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases.",
             ],
         )

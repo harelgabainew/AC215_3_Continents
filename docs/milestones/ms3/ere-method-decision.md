@@ -1,9 +1,17 @@
 # MS3 ERE method decision
 
-**Status: Open — decision template, not a selected method or completed experiment.**
+**Status: Open — forecasting/evaluation decision template; independent acceptance pending.**
 Prepared November 4, 2026 from the [active plan](PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation).
 Harel and Martin share the investigation; Pam checks training/serving constraints.
 Record actual participants and decisions when the investigation occurs.
+
+**November 6 implementation context:** Martin's monthly ADF/BIC predictor-selection
+pilot has been reproduced, packaged and attached to eligible factual gates as
+in-sample context. See [Martin's review handoff](ERE_MARTIN_REVIEW.md) and the
+[integration record](evidence/ere-stage3-2026-11-06/README.md). It establishes an
+implemented diagnostic, not a forecasting method, evaluated uncertainty or team
+approval of the choices below. Preserve the blank decision fields until actual
+decisions and participants are recorded; do not infer acceptance from a push.
 
 ## Required question and outputs
 

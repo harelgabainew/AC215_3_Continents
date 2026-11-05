@@ -7,6 +7,14 @@ Site ID: `appgprj_6ab4fb9d28ec8191b2b150afa772fd16`.
 The hosted frontend has a separate Sites source repository. A GitHub main push
 does not publish a Sites version. Preserve that Site ID and audience on updates.
 
+**November 6 compatibility note:** the local application now uses contract 0.10.0
+and includes ERE statistical context. The last verified Sites publication below
+uses the earlier argument frontend; it has not been republished for this change.
+Deploy a matching 0.10.0 Sites frontend before pointing it at the updated API;
+a working tunnel alone does not establish contract compatibility. The internal
+ERE endpoint requires no additional public route, because its result travels
+inside the existing `/api/v1/analyze` response.
+
 ## Temporary live preview
 
 The frontend is hosted by Sites. Its server-side proxy reaches a temporary

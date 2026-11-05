@@ -9,6 +9,8 @@ provides shortcuts for common local runtime and validation commands.
 |---|---|---|
 | `check_data_integrity.py` | Check Git-versioned data/evidence and DVC pointer bytes against the reviewed registry; `--refresh` explicitly records intentional changes | None; Python standard library and Git. Does not verify cloud objects. See [data versioning](../data/README.md). |
 | `smoke_test.py` | Live one/two/three-claim arguments through the web proxy | Running API/RAG, Jev and FRED |
+| `smoke_ere.py` | Real HTTP readiness/capabilities, matching diagnostic and YoY refusal against the standalone frozen-report service | Reachable ERE service only; no FRED or Jev calls |
+| `smoke_argument_ere.py` | Live two-claim argument through Jev, RAG, FRED, factual gates and the HTTP ERE service; asserts exact metrics and preserved limits | Running web/API/RAG and enabled ERE; backend Jev/FRED credentials |
 | `share_preview_gateway.py` | Authenticated, bounded temporary bridge from Sites to the local stack; see [sharing runbook](../infra/runbooks/share-preview.md) | Local stack and separately configured tunnel; token supplied at a hidden prompt |
 | `smoke_arguments.py` | Live production pipeline, including amount, annual-mean and cross-series checks | Jev/FRED credentials and running RAG |
 | `archive/ms2/smoke_grounding_time.py` | Historical regex-grounding diagnostics; current top-level filename exits with migration guidance | Use its original checkout |
@@ -39,8 +41,19 @@ for prerequisites and score meanings.
 
 Live smoke scripts can save recorded evidence with `--output`. Such files are
 test records, never application fallback data. `export_ms2_evidence.py` is a
-comment-only historical scaffold and does not export anything. New argument smoke commands are implemented; ERE commands remain specified in the
-[MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md); they are not available yet.
+comment-only historical scaffold and does not export anything. New argument smoke
+commands are implemented. The offline ERE snapshot/select entrypoint is a package
+module, `antagonist_ml.ere.runner`, rather than a top-level script; its
+[locked commands](../ml/README.md#offline-ere-pilot) use `--project ml --extra ere`.
+Snapshot acquisition needs FRED access; selection consumes a hash-checked local
+snapshot without network access. Choose fresh output directories for immutable
+runs. Do not use the API environment for these scientific dependencies.
+
+The [ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) still
+describes remaining evaluation, forecasting and cloud work. The offline command
+prepares the bundle; the optional report service and application adapter expose
+compatible diagnostics. See the [stage 3 record](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+for application validation and the earlier stage records for their original scope.
 
 The reranker helpers use only Python's standard library. Checkpoint export is a
 separate `antagonist_ml.training.export_reranker` module. See the

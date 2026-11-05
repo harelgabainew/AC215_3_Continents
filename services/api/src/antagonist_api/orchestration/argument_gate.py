@@ -71,7 +71,7 @@ def assess_relationships(graph, results):
             else:
                 gate, reason = (
                     "passed",
-                    "Factual claims supported; relationship not assessed. ERE is not implemented.",
+                    "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
                 )
         assessments.append(
             RelationshipAssessment(

@@ -77,5 +77,8 @@ checks do not claim an audit of every historical image, log or artifact.
 Pam: provision `JEV_API_KEY` as a backend secret beside the FRED key and allow
 outbound `https://api.typesafe.ai`. Confirm the pinned Jev model and monitor
 per-argument latency, token usage and errors. Never place either key in browser
-build variables. API/frontend contract 0.9.0 must deploy together. ERE credentials
-and hosting remain a separate task.
+build variables. API/frontend contract 0.10.0 must deploy together. The internal
+ERE report service receives no Jev/FRED credentials: it reads a mounted verified
+bundle. Explicit offline history acquisition uses the FRED key. Set the API's
+`ERE_API_URL` to its internal address to enable compatible diagnostics; cloud
+identity, access control, artifact hosting and deployment remain Pam's follow-up.

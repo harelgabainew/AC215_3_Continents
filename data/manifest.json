@@ -421,6 +421,55 @@
       "bytes": 16895
     },
     {
+      "path": "docs/milestones/ms3/evidence/ere-stage1-2026-11-06/notebook-parity.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "34f523a1fc902004113bc1497135675557a8cfe99da2d4be31459deaee886b7f",
+      "bytes": 1265
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/ere-stage1-2026-11-06/run-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c5d35c245595f67dea5181ec5fe0e9694981cea81ff49f6a8b5cf150a4714532",
+      "bytes": 1504
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/ere-stage1-2026-11-06/selection-report.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676",
+      "bytes": 5575
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/ere-stage1-2026-11-06/snapshot-manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "794ef13f4f29ef6faaa67ecef24016fc9dede9839f2926c3882263f10d2abb40",
+      "bytes": 6275
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/ere-stage2-2026-11-06/http-smoke.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "69e823351d2cbea77887ebe45a6a236d32b7a43379e831e76fecb1c10766fa35",
+      "bytes": 5917
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/ere-stage3-2026-11-06/live-argument-http.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ded8e0d27c8ed99c8de1eb8527cac0bff2727803d1e06879d09393ddc0c74903",
+      "bytes": 20043
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/ere-stage3-2026-11-06/live-argument-regression.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "de1ea927da0ed3ebb2a51d48b806d42f947c6078d9ffb3cbf5caeb8dc9f4ab6d",
+      "bytes": 47239
+    },
+    {
       "path": "experiments/harel/argument-decomposition-2026-11-04/freeze.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",

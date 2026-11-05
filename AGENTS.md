@@ -16,7 +16,14 @@
 ## Implementation boundaries
 
 - The live application extracts one person's argument with Jev, verifies eligible
-  subclaims independently and records factual gates. ERE is not implemented.
+  subclaims independently and records factual gates. Contract 0.10.0 can attach
+  optional ERE statistical context after a passed gate, using the frozen report
+  service under `services/ere` and the offline pilot in `ml/src/antagonist_ml/ere/`.
+  Its current profile maps an explicit adjacent-month CPIAUCSL percentage change
+  to a UNRATE level comparison; ordinary year-over-year inflation does not match.
+  ERE is in-sample predictor-selection context, not causal assessment or a new
+  factual verdict. Service failure never changes completed factual results.
+  See the [stage 3 record](docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
   See [the current argument flow](docs/architecture/argument-verification-flow.md).
   Discussion/screenshot demos,
   placeholder files and a passing fixture test do not establish live functionality.

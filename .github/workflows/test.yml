@@ -3,6 +3,19 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  ere-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build locked ERE test environment
+        run: docker build --target ere-tests -f ml/Dockerfile -t antagonist-ere-tests .
+      - name: Test snapshot integrity and predictor selection without network
+        run: docker run --rm --network none antagonist-ere-tests
+      - name: Build lightweight ERE report service tests
+        run: docker build --target tests -f services/ere/Dockerfile -t antagonist-ere-service-tests .
+      - name: Test report service and API client without network
+        run: docker run --rm --network none antagonist-ere-service-tests
+
   data-integrity:
     runs-on: ubuntu-latest
     steps:

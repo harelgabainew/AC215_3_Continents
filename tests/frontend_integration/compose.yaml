@@ -1,5 +1,18 @@
 # Isolated test project: no host ports, credentials, live stack or data volumes.
 services:
+  ere:
+    build:
+      context: ../..
+      dockerfile: services/ere/Dockerfile
+      target: tests
+    environment:
+      PYTHONPATH: /app/tests/frontend_integration:/app/services/api/src
+    command: [python, -m, uvicorn, ere_fixture:app, --host, 0.0.0.0, --port, '8003', --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8003/api/v1/ready', timeout=5)"]
+      interval: 3s
+      timeout: 6s
+      retries: 20
   api:
     build:
       context: ../..
@@ -7,6 +20,10 @@ services:
       target: tests
     environment:
       PYTHONPATH: /app/tests/frontend_integration:/app/services/api/src
+      ERE_API_URL: http://ere:8003
+    depends_on:
+      ere:
+        condition: service_healthy
     command: [python, -m, uvicorn, api:app, --host, 0.0.0.0, --port, '8000', --no-access-log]
     healthcheck:
       test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=5)"]

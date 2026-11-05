@@ -1,0 +1,146 @@
+# ERE frozen diagnostic service
+
+This service loads one hash-verified report from the
+[offline ERE pilot](../../ml/README.md#offline-ere-pilot). It returns **in-sample
+predictor-selection context** for monthly CPI growth → unemployment-rate level.
+It does not fit models, fetch FRED/Jev data, forecast, assess causal effects or
+change a factual verdict. The main application can attach compatible results
+after factual gates; the frontend displays them as separate Statistical context.
+
+The package serves a complete report bundle produced by
+`antagonist_ml.ere.runner select`: `manifest.json`, `profile.json` and `report.json`.
+The loader verifies hashes, profile/report consistency and interpretation limits.
+The original raw histories need not be present in the serving container. They
+remain required for reproducing the fitted report.
+
+## Run locally
+
+From the repository root, after producing or obtaining the exact frozen bundle:
+
+```powershell
+$env:ERE_ARTIFACT_DIR = (Resolve-Path artifacts/ere/martin-pilot-2026-11-06/selection).Path
+uv run --project services/ere --locked python -m uvicorn antagonist_ere.main:app --host 127.0.0.1 --port 8003 --no-access-log
+```
+
+`ERE_ARTIFACT_DIR` is server configuration, never a request field. A missing or
+invalid artifact leaves liveness available and readiness false. The service loads
+the bundle once at process creation; restart it to validate and serve a new
+immutable version. Mount the bundle read-only in containers. No provider
+credentials are needed. The service is intended for an internal network or a
+loopback listener; cloud exposure requires the deployment authentication design.
+
+The scientific stack is unnecessary for report serving. The service depends on
+the lightweight shared contracts and artifact validator, not on training imports.
+
+For the optional internal Compose service:
+
+```powershell
+# ERE_BUNDLE_PATH defaults to the stage 1 selection directory in .env.example.
+docker compose --profile ere up -d --build ere
+docker compose logs ere
+```
+
+`ERE_BUNDLE_PATH` selects the host bundle directory mounted read-only at
+`/app/ere-bundle`. Compose sets `ERE_ARTIFACT_DIR` to that container path and uses
+the `runtime` Docker target. The service listens at `http://ere:8003` inside the
+Compose network; it publishes no host port. To connect the application, also set
+`ERE_API_URL=http://ere:8003` in the root `.env` and recreate the API with
+`docker compose --profile ere up --build -d api web ere`. A blank URL disables
+attachment. Publishing the hosted frontend is a separate release operation.
+
+## Verification
+
+The `tests` Docker target includes the lightweight service, artifact, contract
+and API-client checks. It needs no scientific extra or provider credentials:
+
+```powershell
+docker build --target tests -f services/ere/Dockerfile -t antagonist-ere-service-tests .
+docker run --rm --network none antagonist-ere-service-tests
+```
+
+With the loopback server above running, exercise actual HTTP readiness, matching
+diagnostic retrieval and the intentional year-over-year refusal:
+
+```powershell
+uv run --project services/ere --locked python scripts/smoke_ere.py --url http://127.0.0.1:8003 --output artifacts/ere/service-smoke-new.json
+```
+
+Use a new output filename; receipts cannot overwrite an earlier run. This smoke
+uses the loaded frozen report, not FRED/Jev or the application's factual gate.
+See the [stage 2 record](../../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
+for executed checks and their actual limits rather than treating these commands
+as evidence of a completed run.
+
+## Endpoints
+
+| Endpoint | Behavior |
+|---|---|
+| `GET /api/v1/health` | Process liveness, without dependency calls |
+| `GET /api/v1/ready` | 200 with loaded profile/run/report identity; 503 without a validated artifact |
+| `GET /api/v1/capabilities` | Actual loaded profile, target/predictor definitions and fitted sample coverage; explicitly no forecasts or causal identification |
+| `POST /api/v1/relationships/analyze` | Typed frozen diagnostic response or explicit unsupported/unavailable result |
+| `GET /docs`, `GET /openapi.json` | Generated service contract documentation |
+
+Example request for a matching profile (this alone does not establish that its
+historical factual prerequisites passed):
+
+```json
+{
+  "schema_version": "ere-service-1.0",
+  "operation": "predictor_selection",
+  "analysis_id": "example-analysis",
+  "link_id": "L1",
+  "premise_statement_id": "C1",
+  "conclusion_statement_id": "C2",
+  "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+  "target": {"series_id": "UNRATE", "transform": "level"},
+  "predictor": {"series_id": "CPIAUCSL", "transform": "monthly_percentage_change"},
+  "claim_window": {"start": "2020-01-01", "end": "2021-01-01"}
+}
+```
+
+All period boundaries use month-start dates. The claim window must lie inside
+the fitted report sample. The response still describes the **full fitted sample**,
+not a newly fitted analysis or causal test of the requested subperiod. It echoes
+the analysis/link/statement IDs and profile, and includes the loaded result's run,
+snapshot and report hashes, transforms, controls, BIC selection history and limits.
+Numeric estimates are finite decimal strings; they are not exact observations.
+
+`completed` means report retrieval completed. `context_only: true`,
+`evaluation_mode: in_sample`, `causal_status: not_established`,
+`direction_status: not_assessed` and `uncertainty_status: not_evaluated` remain
+explicit. The original pilot removed CPI; that must never be presented as a false
+inflation claim or proof against a causal effect.
+
+Unknown profiles return `unsupported/profile_not_available`. Swapped direction,
+different series or a year-over-year inflation definition return
+`unsupported/metric_mismatch`. Unsupported windows return
+`unsupported/period_out_of_scope`. These are HTTP 200 typed outcomes. Missing or
+invalid bundles return HTTP 503 with `unavailable`; malformed requests return a
+sanitized 422. POST bodies are bounded to 32 KiB and a ten-second acquisition
+window. The server generates an `X-Request-ID`, disables response caching and logs
+status/duration/request ID without raw bodies, query strings or artifact paths.
+
+## Integration boundary
+
+The upstream application must check factual prerequisites before making this
+request. A caller-supplied statement ID is correlation metadata, not evidence of
+a supported factual claim. The service cannot independently establish that gate.
+The current app commonly uses year-over-year CPI, which intentionally does not
+match this monthly-growth profile. Serving this report does not broaden those
+grounding semantics. The application now attaches compatible results to passed
+factual gates and displays them separately as Statistical context.
+
+`services/api/src/antagonist_api/ere_client.py` supplies a validated service
+client used by `orchestration/ere_adapter.py`. All relationships share a ten-second
+stage budget bounded by the remaining analysis deadline, with cancellation and
+response validation. Set `ERE_API_URL=http://ere:8003` on the API and start the
+`ere` Compose profile to enable it. A blank URL leaves ERE unavailable while
+factual checks continue. `AnalysisResponse` and the frontend now use 0.10.0;
+the standalone service contract remains `ere-service-1.0`.
+
+See the [integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) and
+[stage 1 reproduction record](../../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md).
+Offline contract/service tests and live HTTP checks have separate evidence; a
+working report endpoint is not held-out model validation or completed MS3 cloud
+training/deployment.

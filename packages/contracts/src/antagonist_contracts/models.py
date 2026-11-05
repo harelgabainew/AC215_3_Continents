@@ -15,7 +15,7 @@ from pydantic import (
 
 from .argument import Argument, StatementExecution, RelationshipAssessment
 
-SCHEMA_VERSION = "0.9.0"
+SCHEMA_VERSION = "0.10.0"
 DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
 
 
@@ -293,14 +293,14 @@ class AnalysisResponse(Contract):
                 for sid in required
             ):
                 raise ValueError("Passing gate requires supported factual results")
-            if (
-                a.ere_status
-                != {
-                    "passed": "unavailable",
-                    "failed": "blocked",
-                    "unresolved": "blocked",
-                    "unsupported": "unsupported",
-                }[a.gate]
-            ):
-                raise ValueError("Gate and ERE status disagree")
+            if a.ere_request is not None:
+                from .ere_mapping import EREMappingUnsupported, map_ere_request
+
+                expected = map_ere_request(
+                    analysis_id=self.analysis_id,
+                    link=link,
+                    claims={sid: result.claim for sid, result in results.items()},
+                )
+                if isinstance(expected, EREMappingUnsupported) or a.ere_request != expected:
+                    raise ValueError("ERE request must match its factual claims and argument references")
         return self

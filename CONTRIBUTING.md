@@ -12,6 +12,9 @@ CI jobs are `offline`, `frontend-browser`, `frontend-integration` and
 source-data inventory and DVC pointer bytes without credentials; it does not prove
 cloud availability. Run `python scripts/check_data_integrity.py` locally and see
 the [data guide](data/README.md) before intentionally refreshing its manifest.
+The separate `ere-offline` job installs the optional scientific dependencies and
+tests the offline ERE pilot without network access. Its Docker target and local
+equivalent are documented in the [test guide](tests/README.md#offline-ere-checks).
 The separate, path-filtered
 [reranker training workflow](.github/workflows/reranker-training.yml) checks the
 locked training environment and data boundaries offline.

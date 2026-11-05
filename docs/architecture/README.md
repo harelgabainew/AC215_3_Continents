@@ -2,8 +2,10 @@
 
 The current local application uses Jev argument extraction, typed per-claim
 compilation, independent FRED calculations and relationship factual gates, under
-contract **0.9.0**. RAG retains the trained cross-encoder and separate Chroma server.
-ERE relationship assessment and cloud training/serving remain unimplemented.
+contract **0.10.0**. Passed gates can receive optional ERE in-sample statistical
+context from the frozen monthly CPI-growth/UNRATE report. Relationship validity
+and causation remain unassessed. RAG retains the trained cross-encoder and separate
+Chroma server; held-out ERE forecasting and cloud training/serving remain unfinished.
 
 | Guide | What it explains |
 |---|---|
@@ -15,8 +17,10 @@ ERE relationship assessment and cloud training/serving remain unimplemented.
 | [Compatibility](compatibility-envelope.md) | Version checks and evidence provenance |
 
 Use the [root README](../../README.md) for setup and the
-[argument integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
-for actual local validation. [MS2 architecture](ms2-technical-architecture.md),
+[ERE application integration record](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+for validation scope and remaining limits. Earlier
+[argument integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md),
+[MS2 architecture](ms2-technical-architecture.md),
 [MS2 verification](ms2-claim-verification-flow.md), reranker reports and previous
 frontend releases remain dated records of their original versions.
 
@@ -24,10 +28,12 @@ frontend releases remain dated records of their original versions.
 
 The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) and
 [integration plan](../milestones/ms3/JEV_INTEGRATION_PLAN.md) distinguish delivered
-argument extraction/verification from remaining inference assessment, ERE
+argument extraction/verification and optional statistical context from remaining inference assessment, ERE
 forecasting/predictive-information evidence, generated explanation and cloud
 training/serving. Harel’s sole plan audit is finished. Independent extraction
 acceptance and engineering decisions remain separate; debate agents are optional.
+The [ERE integration plan](../milestones/ms3/ERE_INTEGRATION_PLAN.md) records the
+staged offline-report, service and application work.
 
 The [guide](../PROJECT_GUIDE.md#architecture), [SRS](../SRS.md#scope) and
 [tracker](../PROJECT_TRACKER.md) record status. [Future records](future/) retain

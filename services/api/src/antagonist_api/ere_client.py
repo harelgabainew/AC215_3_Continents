@@ -1,0 +1,138 @@
+"""Bounded report client used after factual gates and exact metric mapping."""
+
+import asyncio
+import logging
+from time import monotonic
+from urllib.parse import urlsplit
+
+import httpx
+from pydantic import ValidationError
+
+from antagonist_contracts import ERERequest, EREResponse
+
+LOGGER = logging.getLogger(__name__)
+REFERENCE_FIELDS = ("analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id", "profile_id")
+
+
+def _outcome(request, status, code, message):
+    return EREResponse(**{field: getattr(request, field) for field in REFERENCE_FIELDS},
+                       status=status, code=code, message=message)
+
+
+class EREClient:
+    def __init__(self, base_url=None, *, transport=None, timeout=10, clock=monotonic):
+        if not 0 < timeout <= 10:
+            raise ValueError("ERE timeout must be greater than zero and at most ten seconds")
+        if base_url:
+            parsed = urlsplit(base_url)
+            if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                    or parsed.username or parsed.password or parsed.query or parsed.fragment
+                    or parsed.path not in ("", "/")):
+                raise ValueError("Configure an HTTP service origin without credentials, query or path")
+        self.base_url = base_url.rstrip("/") if base_url else None
+        self.transport, self.timeout, self.clock = transport, timeout, clock
+
+    def analyze(self, request: ERERequest, *, deadline=None, cancel_event=None):
+        """Synchronous pipeline boundary; async callers must use analyze_async."""
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return asyncio.run(self.analyze_async(request, deadline=deadline, cancel_event=cancel_event))
+        raise RuntimeError("An event loop is running; await EREClient.analyze_async instead")
+
+    async def analyze_async(self, request: ERERequest, *, deadline=None, cancel_event=None):
+        """Apply one wall-clock deadline and interrupt pending reads on cancellation."""
+        started = self.clock()
+        deadline = min(deadline, started + self.timeout) if deadline is not None else started + self.timeout
+
+        def check_budget():
+            if cancel_event is not None and cancel_event.is_set():
+                return _outcome(request, "error", "cancelled", "Statistical context was cancelled.")
+            if self.clock() >= deadline:
+                return _outcome(request, "error", "timeout", "Statistical context exceeded its time budget.")
+            return None
+
+        async def exchange():
+            async with httpx.AsyncClient(transport=self.transport, follow_redirects=False, trust_env=False) as client:
+                async with client.stream(
+                    "POST", self.base_url + "/api/v1/relationships/analyze",
+                    json=request.model_dump(mode="json"),
+                    headers={"Accept": "application/json"},
+                    timeout=max(0.001, min(self.timeout, deadline - self.clock())),
+                ) as response:
+                    if response.status_code not in (200, 503):
+                        return _outcome(request, "error", "service_failure", "The statistical context service returned an unexpected response.")
+                    raw = bytearray()
+                    async for chunk in response.aiter_bytes():
+                        failure = check_budget()
+                        if failure is not None:
+                            return failure
+                        raw.extend(chunk)
+                        if len(raw) > 262_144:
+                            return _outcome(request, "error", "invalid_response", "The statistical context response exceeded its size bound.")
+                    failure = check_budget()
+                    if failure is not None:
+                        return failure
+                    response_body = EREResponse.model_validate_json(raw)
+                    if any(getattr(response_body, field) != getattr(request, field) for field in REFERENCE_FIELDS):
+                        raise ValueError("Response identity mismatch")
+                    if response.status_code == 503 and response_body.status not in ("error", "unavailable"):
+                        raise ValueError("Invalid unavailable response")
+                    if response_body.result is not None:
+                        report = response_body.result
+                        if (report.target != request.target or report.predictor != request.predictor
+                                or report.sample.start > request.claim_window.start
+                                or report.sample.end < request.claim_window.end):
+                            raise ValueError("Response metric or temporal mismatch")
+                    return response_body
+
+        async def wait_for_cancellation():
+            while not cancel_event.is_set():
+                await asyncio.sleep(0.05)
+
+        result = None
+        operation = watcher = None
+        try:
+            result = check_budget()
+            if result is not None:
+                return result
+            if not self.base_url:
+                result = _outcome(request, "unavailable", "not_configured", "The statistical context service is not configured.")
+                return result
+            # HTTPX limits individual I/O waits. asyncio.timeout separately caps
+            # the entire operation, including a peer that sends occasional chunks.
+            async with asyncio.timeout(max(0, deadline - self.clock())):
+                operation = asyncio.create_task(exchange())
+                if cancel_event is None:
+                    result = await operation
+                else:
+                    watcher = asyncio.create_task(wait_for_cancellation())
+                    done, _ = await asyncio.wait({operation, watcher}, return_when=asyncio.FIRST_COMPLETED)
+                    if watcher in done:
+                        result = _outcome(request, "error", "cancelled", "Statistical context was cancelled.")
+                    else:
+                        result = await operation
+                result = check_budget() or result
+        except (TimeoutError, httpx.TimeoutException):
+            result = _outcome(request, "error", "timeout", "The statistical context service timed out.")
+        except httpx.HTTPError:
+            result = _outcome(request, "unavailable", "service_unavailable", "The statistical context service is unavailable.")
+        except (ValidationError, ValueError, TypeError):
+            result = _outcome(request, "error", "invalid_response", "The statistical context response could not be validated.")
+        except asyncio.CancelledError:
+            result = _outcome(request, "error", "cancelled", "Statistical context was cancelled.")
+            raise
+        finally:
+            pending = [task for task in (operation, watcher) if task is not None]
+            for task in pending:
+                if not task.done():
+                    task.cancel()
+            if pending:
+                await asyncio.gather(*pending, return_exceptions=True)
+            LOGGER.info("ere_request_completed", extra={
+                "analysis_id": request.analysis_id, "link_id": request.link_id,
+                "status": result.status if result is not None else "error",
+                "reason_code": result.code if result is not None else "internal_error",
+                "duration_ms": round((self.clock() - started) * 1000),
+            })
+        return result

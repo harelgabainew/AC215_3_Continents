@@ -1,5 +1,16 @@
 # Current data and model inventory
 
+**November 6 addition:** the [ERE stage 1 record](milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
+adds seven frozen numerical histories (309 months each, 211,992 raw bytes) under
+`artifacts/ere/martin-pilot-2026-11-06/history/`, plus an offline fitted selection
+report. Compact manifests/report/parity evidence are registered in the source-data
+manifest; the ignored raw histories and complete run have no verified remote
+recovery yet. The optional ERE service now consumes the verified selection bundle
+at runtime; Chroma and factual observation acquisition remain separate. See
+[application integration](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+and [Martin's review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md). The November 4
+inspection and its counts below remain historical.
+
 **Inspection record · November 4, 2026.** The baseline is main commit
 [`e481b140301ef18c9efd83ccd2e530657486627e`](https://github.com/harelgabainew/AC215_3_Continents/tree/e481b140301ef18c9efd83ccd2e530657486627e),
 before the current versioning changes. The [companion inventory](../data/inventory-2026-11-04.json)
@@ -10,8 +21,9 @@ Local presence does not establish remote recovery. No credentials or `.env`
 contents were inspected.
 
 The [source-data registry](../data/manifest.json) and
-[integrity checker](../scripts/check_data_integrity.py) separately cover 80 Git
-input, fixture, scientific-evidence and DVC-pointer files. The broader inspection
+[integrity checker](../scripts/check_data_integrity.py) covered 80 Git
+input, fixture, scientific-evidence and DVC-pointer files at that inspection;
+the November 6 registry validates 170 files after subsequent evidence additions. The broader inspection
 inventory records ignored bulk files as well. Each registry fingerprint states
 whether it covers exact bytes or LF-normalized text; the checker validates those
 versions without downloading data or changing labels. Its result does not verify
@@ -174,7 +186,7 @@ because the directory is ignored.
 
 Nine of twelve sampled Git input/config files have CRLF working-copy bytes and LF committed bytes. Every one of those comparisons is identical after line-ending normalization. This is **not a semantic data change**. The catalog and frozen semantic dataset preserve exact bytes through existing `.gitattributes`; generated example data is explicitly LF. New cross-platform manifests should state whether each fingerprint covers exact bytes, Git-normalized text or parsed semantic content. Preserve raw identities already embedded in historical reports. A portable Git dataset checker should not accidentally reject a Linux checkout because it hardcodes a Windows raw SHA256.
 
-Planned MS3 files `ml/data/evaluation/arguments_development.jsonl`, `arguments_holdout.jsonl`, `arguments_manifest.json` and `artifacts/ere/` are absent. There is no verified argument-decomposition dataset, all-catalog prepared numerical corpus, trained ERE model, or cloud training result in this inventory. Planned paths are not implemented assets.
+The planned `ml/data/evaluation/arguments_development.jsonl`, `arguments_holdout.jsonl` and `arguments_manifest.json` paths remain absent; actual argument development/recording paths are listed above. `artifacts/ere/martin-pilot-2026-11-06/` now contains seven frozen histories and a fitted selection bundle (see the November 6 addition). This is local in-sample pilot evidence, not an all-catalog numerical corpus, held-out forecast evaluation or cloud training result.
 
 Remaining versioning work:
 

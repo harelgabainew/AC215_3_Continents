@@ -49,7 +49,7 @@ def test_real_api_accepts_multiclaim_in_single_claim_mode(monkeypatch):
         },
     )
     assert response.status_code == 200, response.text
-    assert response.json()["schema_version"] == "0.9.0"
+    assert response.json()["schema_version"] == "0.10.0"
     assert len(response.json()["claim_results"]) == 2
     assert (
         api.post(

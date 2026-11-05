@@ -1,0 +1,188 @@
+{
+  "checked_at": "2026-11-05T22:41:34.778070+00:00",
+  "scope": "real HTTP to frozen report service; supplied metric request, not application factual gating",
+  "ready": {
+    "ready": true,
+    "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+    "run_id": "337269060e00f6b9d79b3cd062d17d891c9c10a59d1d851e931ee99bbd5ae22e",
+    "report_sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676",
+    "mode": "frozen_diagnostic"
+  },
+  "capabilities": {
+    "schema_version": "ere-service-1.0",
+    "ready": true,
+    "operations": [
+      "predictor_selection"
+    ],
+    "forecast_available": false,
+    "causal_identification_available": false,
+    "profiles": [
+      {
+        "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+        "target": {
+          "series_id": "UNRATE",
+          "transform": "level"
+        },
+        "predictor": {
+          "series_id": "CPIAUCSL",
+          "transform": "monthly_percentage_change"
+        },
+        "sample": {
+          "start": "2000-08-01",
+          "end": "2025-09-01",
+          "nobs": 302
+        },
+        "report_sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676",
+        "evaluation_mode": "in_sample",
+        "context_only": true,
+        "experimental": true
+      }
+    ]
+  },
+  "request": {
+    "analysis_id": "ere-service-smoke",
+    "link_id": "L1",
+    "premise_statement_id": "C1",
+    "conclusion_statement_id": "C2",
+    "schema_version": "ere-service-1.0",
+    "operation": "predictor_selection",
+    "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+    "target": {
+      "series_id": "UNRATE",
+      "transform": "level"
+    },
+    "predictor": {
+      "series_id": "CPIAUCSL",
+      "transform": "monthly_percentage_change"
+    },
+    "claim_window": {
+      "start": "2020-01-01",
+      "end": "2021-01-01"
+    }
+  },
+  "completed": {
+    "analysis_id": "ere-service-smoke",
+    "link_id": "L1",
+    "premise_statement_id": "C1",
+    "conclusion_statement_id": "C2",
+    "schema_version": "ere-service-1.0",
+    "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+    "status": "completed",
+    "code": "diagnostic_completed",
+    "message": "Frozen in-sample statistical context; this does not establish causation or an effect in the submitted period.",
+    "result": {
+      "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+      "run_id": "337269060e00f6b9d79b3cd062d17d891c9c10a59d1d851e931ee99bbd5ae22e",
+      "snapshot_id": "1622076668a96b251c7782c8c587f5716eff96125ef3396cb898fe0eea2525d9",
+      "report_sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676",
+      "data_vintage": "2026-11-05",
+      "method_version": "monthly-adf-bic-1",
+      "target": {
+        "series_id": "UNRATE",
+        "transform": "level"
+      },
+      "predictor": {
+        "series_id": "CPIAUCSL",
+        "transform": "monthly_percentage_change"
+      },
+      "target_variable": "unemployment",
+      "predictor_variable": "cpi",
+      "sample": {
+        "start": "2000-08-01",
+        "end": "2025-09-01",
+        "nobs": 302
+      },
+      "selected_lags": 3,
+      "predictor_retained": false,
+      "controls": [
+        {
+          "variable": "industrial_production",
+          "metric": {
+            "series_id": "INDPRO",
+            "transform": "monthly_percentage_change"
+          }
+        },
+        {
+          "variable": "policy_rate",
+          "metric": {
+            "series_id": "FEDFUNDS",
+            "transform": "level"
+          }
+        },
+        {
+          "variable": "retail_sales",
+          "metric": {
+            "series_id": "RSAFS",
+            "transform": "monthly_percentage_change"
+          }
+        },
+        {
+          "variable": "business_loans",
+          "metric": {
+            "series_id": "BUSLOANS",
+            "transform": "monthly_percentage_change"
+          }
+        },
+        {
+          "variable": "oil_price",
+          "metric": {
+            "series_id": "MCOILWTICO",
+            "transform": "level"
+          }
+        }
+      ],
+      "retained_predictors": [
+        "industrial_production",
+        "policy_rate",
+        "business_loans"
+      ],
+      "selection_history": [
+        {
+          "removed": "start",
+          "bic": "505.47714581931115",
+          "nobs": 302
+        },
+        {
+          "removed": "cpi",
+          "bic": "489.25831184128856",
+          "nobs": 302
+        },
+        {
+          "removed": "oil_price",
+          "bic": "473.0737320708672",
+          "nobs": 302
+        },
+        {
+          "removed": "retail_sales",
+          "bic": "470.45021472689757",
+          "nobs": 302
+        }
+      ],
+      "bic": "470.45021472689757",
+      "evaluation_mode": "in_sample",
+      "causal_status": "not_established",
+      "direction_status": "not_assessed",
+      "uncertainty_status": "not_evaluated",
+      "context_only": true,
+      "limitations": [
+        "In-sample predictor selection; no held-out forecast performance or calibrated intervals.",
+        "Causation and the claimed effect direction are not established.",
+        "CPI's selected transformation is explicit below; this is not the app's year-over-year inflation profile.",
+        "Revised-data retrospective analysis; lags do not reconstruct historical release availability.",
+        "Experimental seven-series profile, not a released application capability."
+      ]
+    }
+  },
+  "yoy_refusal": {
+    "analysis_id": "ere-service-smoke",
+    "link_id": "L1",
+    "premise_statement_id": "C1",
+    "conclusion_statement_id": "C2",
+    "schema_version": "ere-service-1.0",
+    "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+    "status": "unsupported",
+    "code": "metric_mismatch",
+    "message": "This report requires monthly CPI percentage change predicting the unemployment-rate level, in that direction.",
+    "result": null
+  }
+}

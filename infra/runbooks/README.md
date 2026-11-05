@@ -5,6 +5,7 @@
 - [Credentials](credentials.md): server-side key setup and handling.
 - [Shared preview](share-preview.md): the existing OpenAI Sites link, temporary backend connection and restart procedure.
 - [Index/model recovery](restore.md): rebuilding generated state and locating model instructions.
+- [Internal ERE service](../../services/ere/README.md): optional profile, verified read-only bundle, readiness and exact-profile diagnostics; cloud artifact publication/recovery remains pending.
 
 For MS3, Pam owns cloud deployment; Harel and Martin share the remaining
 implementation and supply the application/model handoff. See the

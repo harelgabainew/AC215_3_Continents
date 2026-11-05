@@ -1,5 +1,23 @@
 # Antagonist — MS3 implementation plan, November 4 draft
 
+## Implementation reconciliation — November 6, 2026
+
+The ERE diagnostic slice is now integrated through the application and UI on
+contract 0.10.0: frozen seven-series histories → packaged notebook-equivalent
+selection → internal read-only service → exact metric mapping after passed
+factual gates → separate Statistical context. See the
+[integration record](evidence/ere-stage3-2026-11-06/README.md) and
+[Martin's review handoff](ERE_MARTIN_REVIEW.md) for implemented files, actual tests
+and reproduction requirements. Monthly CPI growth and unemployment levels are
+the current supported pair; ordinary YoY inflation does not match this report.
+
+This supplements the earlier reconciliation below. The broader proposal's
+chronological forecasting evaluation, uncertainty, generated explanation and
+cloud workflow remain unfinished. The diagnostic does not validate the claimed
+causal inference. Martin's review, remote artifact recovery and shared Sites
+publication are separate from this implementation and its Git publication.
+The original proposal and November 3 audit baseline remain preserved.
+
 ## Implementation reconciliation — November 4, 2026
 
 This document retains the original MS3 proposal and its inspected pre-integration

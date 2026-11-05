@@ -23,7 +23,23 @@ latest implemented coverage. Preserve it and its original responses.
 These are different dated executions on reused team-authored claims, not fresh
 measurements or independent generalization estimates. Improved application
 coverage came from explicit interpretation/calculation changes; do not attribute
-it to retraining MiniLM. No MS3 extraction/ERE measurements exist yet.
+it to retraining MiniLM. Later MS3 evidence is recorded separately below.
+
+## November 6 ERE integration evidence
+
+The [offline reproduction](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
+matches Martin's notebook and the packaged selection algorithm on the same
+frozen FRED histories. The [service record](../milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
+and [application record](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+separate synthetic offline tests, real HTTP/Docker checks and live Jev/FRED/browser
+execution. These establish reproducibility and integration behavior, not an
+independent forecasting score or causal accuracy. Predictor selection is in-sample;
+held-out comparison and uncertainty remain open. [Martin's review handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md)
+lists the precise review questions without implying his acceptance.
+
+Jev's earlier [integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
+and dated argument experiments have their own development/replay limitations.
+Neither they nor this ERE work rewrite the October measurements below.
 
 ## October 18 joint review and raw-text application evaluation
 

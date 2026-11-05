@@ -1,12 +1,14 @@
 # The Antagonist — Project and Implementation Guide
 
-**November 4 update:** the Single claim mode now accepts one person's argument
+**November 6 update:** the Single claim mode now accepts one person's argument
 with multiple subclaims. The forum remains separate. Parent text, individual
-results/evidence and relationship factual gates are implemented; ERE is not.
+results/evidence and relationship factual gates are implemented. Compatible
+passed gates can now display optional frozen ERE statistical context, with
+causal assessment still unestablished.
 The [current argument flow](architecture/argument-verification-flow.md) documents the implemented runtime and its validation.
 
 
-**Maintained view: November 4, 2026.** This guide separates current code, dated
+**Maintained view: November 6, 2026.** This guide separates current code, dated
 MS2 evidence and the new MS3 proposal. The [complete previous guide](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/PROJECT_GUIDE.md)
 preserves the October 4 baseline, original model mathematics, work windows,
 ownership proposals, update notes and submission/presentation material.
@@ -45,12 +47,15 @@ and checks eligible historical claims independently against FRED. Jev supplies
 source-linked structure and meaning; typed constraints keep ambiguous or
 unsupported interpretations unresolved. The catalog contains 1,000 descriptions.
 The browser shows the parent argument, individual evidence and factual relationship
-gates. Discussion and screenshot tabs remain explicit demos.
+gates and a separate statistical-context panel for the supported ERE profile.
+Discussion and screenshot tabs remain explicit demos.
 
 Bounded argument decomposition and independent historical checks are implemented.
-The [MS3 draft](milestones/ms3/PLAN_ms3_v2.md) still requires inference assessment,
-applicable ERE statistical evidence and faithful generated explanation. Those
-remaining capabilities are not delivered by the current factual gates.
+The [MS3 draft](milestones/ms3/PLAN_ms3_v2.md) still requires broader model
+coverage, evaluated forecasting/uncertainty, cloud delivery and a faithful
+generated explanation. The [current ERE pilot](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+attaches in-sample selection context; neither that report nor the factual gates
+establishes the speaker's causal inference.
 
 For illustration only, fictional values 100 in May and 110 in June support
 “June was higher” and refute “June was lower.” They do not establish that a
@@ -85,11 +90,11 @@ its own study; technical citation tests do not establish that outcome.
 | Receive input | One person’s argument in Single claim mode; reference date/time zone | Discussion/forum input stays separate |
 | Interpret | Jev statements/links/context, per-claim selections and typed compiler | Broader independently evaluated wording coverage |
 | Retrieve | Per-subclaim metadata candidates, active reranking and indexed exact-ID/phrase lookups | Broader quality evaluation |
-| Verify | Independent claim IDs/results, exact FRED observations, arithmetic and partial failures | Preserve these semantics when adding ERE |
-| Assess reasoning | Factual gates only; asserted relationship stays unassessed | Bounded inference/ERE assessment, separate from premise truth |
-| Add statistical evidence | Not implemented | Eligible forecast and matched predictive-information report, with evaluated uncertainty |
+| Verify | Independent claim IDs/results, exact FRED observations, arithmetic and partial failures | Preserve these semantics when expanding ERE |
+| Assess reasoning | Factual gates and exact-profile eligibility; asserted relationship stays unassessed | Bounded inference analysis, separate from premise truth |
+| Add statistical evidence | Frozen monthly CPI-growth → UNRATE selection report after passed facts; explicit unsupported/error states | Eligible forecast and matched predictive-information report, with evaluated uncertainty |
 | Explain | Calculation-generated text and evidence view | Generated evidence-linked explanation that preserves values and limitations |
-| Inspect/correct | Parent argument editing/rechecking, subclaim evidence and unresolved items | Applicable ERE evidence and generated explanation |
+| Inspect/correct | Parent argument editing/rechecking, subclaim evidence, ERE report details and unresolved items | Wider ERE coverage and generated explanation |
 
 Retrieve candidate definitions before accepting a final metric interpretation.
 The Jev argument extractor precedes that per-claim flow; it does not replace
@@ -119,40 +124,45 @@ clean/chunk/embed ingestion → Chroma server. Ingestion does not refresh the
 catalog or need a FRED key. Current request path: browser → Nginx → analysis API
 → Jev argument extraction → per-claim metadata RAG/reranker → Jev selections
 → typed compiler → exact FRED observations → independent deterministic results
-→ separate factual gates. The API owns numerical acquisition.
+→ separate factual gates → optional internal ERE report → separately displayed
+statistical context. The API owns numerical acquisition; ERE reads a frozen
+artifact and does not refit for the user's period.
 
 ### 4.3 Runtime components
 
 | Component | Implemented boundary |
 |---|---|
 | `apps/web` | React/TypeScript review workspace; static Vinext/Vite export served by Nginx |
-| `services/api` | FastAPI orchestration, retrieval adapter, observation client, verifier |
+| `services/api` | FastAPI orchestration, retrieval/observation clients, verifier, factual gates and bounded ERE adapter/client |
+| `services/ere` | Optional read-only frozen-report service with its own lock and Docker image; no provider credentials |
 | `services/rag_api` | Metadata search, embeddings and optional active MiniLM reranking |
 | `chroma` Compose service | Persistent server with volume at `/data`; no host port |
 | `ingest` Compose job | Same RAG image; waits for Chroma, builds/reuses index, exits |
-| `ml` | Shared catalog, grounding/period logic and reranker exporter |
+| `ml` | Grounding/period logic, reranker exporter and offline ERE snapshot/selection/artifact package; scientific dependencies are optional |
 | `packages/contracts` | Executable Python models, JSON schemas and generated consumer types |
 | Separate experiment training project | Locked CPU MiniLM training job; never imported by production |
 
 RAG/ingestion use `CHROMA_URL`. Embedded Chroma remains an alternate local/test
 mode when unset, not the Compose topology. The [architecture guide](architecture/current-technical-architecture.md)
-contains code links, interfaces and current limits. Proposed `services/ere_api/`
-and ERE training modules do not yet exist as runtime capabilities.
+contains code links, interfaces and current limits. The original plan's
+`services/ere_api/` path was superseded by the implemented `services/ere/`.
+Forecast evaluation and cloud training entrypoints remain unfinished.
 
 ### 4.4 A compatibility envelope
 
 Catalog fingerprint, document policy, encoder revision, collection identity,
 reranker files/policy, parser/verifier versions and observation provenance identify
-different boundaries. Contract 0.9.0 carries only part of that envelope; it is
+different boundaries. Contract 0.10.0 carries only part of that envelope; it is
 not a complete replay archive. Validate compatibility before using an artifact.
-See [compatibility](architecture/compatibility-envelope.md). ERE snapshots,
-features, splits and artifacts need their own proposed compatibility identity.
+See [compatibility](architecture/compatibility-envelope.md). ERE has separate
+profile, method, snapshot, run and raw report-hash identities. Chronological
+evaluation splits and forecasting artifacts remain future work.
 
 <a id="trained-model"></a>
 ## 5. The actual trained model
 
-MiniLM cross-encoder `cross-encoder-16cd8f0835fdc919` is the only project-trained
-runtime model. It scores query/metadata pairs and reorders up to five candidates
+MiniLM cross-encoder `cross-encoder-16cd8f0835fdc919` performs the project-trained
+request-time ranking. It scores query/metadata pairs and reorders up to five candidates
 under `preserve-rules-dollar-basis-v2`. Frozen EmbeddingGemma produces retrieval
 vectors and was not trained by this project. Jev 1.14.0 is the external
 extractor; the typed compiler applies reviewed semantic constraints.
@@ -171,8 +181,9 @@ also documents the released checkpoint. Training never runs during requests.
 
 Jev regression replays and selected live checks are recorded, while fresh
 independent extraction acceptance remains open. A typed
-output is not proof of meaning. ERE method research selects the actual trained
-forecasting approach and evaluation; an external extraction API alone does not
+output is not proof of meaning. The ERE service consumes a fitted model-selection
+report; forecasting methods and held-out evaluation still require research.
+In particular, an external extraction API alone does not
 satisfy the proposed project's own cloud-training workflow. Keep extractor,
 reranker and ERE provenance separate. See [model card](research/model-card.md).
 
@@ -214,15 +225,17 @@ series and preserves differently versioned collections. Use the
 [data card](research/data-card.md) and [restore runbook](../infra/runbooks/restore.md).
 Do not follow historical embedded-store mount commands for the server deployment.
 
-### 6.5 Live observations, recorded runs and proposed histories
+### 6.5 Live observations, recorded runs and ERE histories
 
 Runtime FRED observations have acquisition/realtime provenance. Later revisions
 can change a fresh result; retrieval today does not reconstruct first-release
 history. Recorded real runs and synthetic fixtures remain labeled, never silent
-fallbacks. The [MS3 proposal](milestones/ms3/PLAN_ms3_v2.md#8-ere-data-experiments-and-artifacts)
-adds separate immutable numerical histories for training/evaluation and explicit
-revision/cutoff policies. That work is not implemented by the existing point-fetch
-client or metadata DVC snapshot.
+fallbacks. The ERE pilot has a separate immutable seven-series monthly snapshot
+with raw hashes and vintage/acquisition provenance. It is prepared by
+`antagonist_ml.ere.runner`, not the point-fetch client or metadata DVC snapshot.
+The [MS3 proposal](milestones/ms3/PLAN_ms3_v2.md#8-ere-data-experiments-and-artifacts)
+still requires chronological evaluation splits, broader coverage and remote
+artifact publication/recovery.
 
 ### 6.6 Source access and permitted use
 
@@ -351,8 +364,8 @@ Harel's new required MS3 product scope.
 
 The [November 4 plan](milestones/ms3/PLAN_ms3_v2.md) is the detailed next-step
 draft: it maps code changes, interfaces, owners, dependencies, research gates,
-training/deployment and verification. Extraction is required; ERE method choice
-needs bounded investigation; explanation is required and debate is optional.
+training/deployment and verification. Extraction and the narrow ERE diagnostic
+are implemented; forecasting method choice needs bounded investigation; explanation is required and debate is optional.
 Product sequencing and course engineering obligations are tracked separately.
 No old MS2 checkbox or newer plan section constitutes a completed implementation.
 
@@ -361,8 +374,9 @@ No old MS2 checkbox or newer plan section constitutes a completed implementation
 
 ### 11.1 Environments
 
-API/ML and RAG use their separately pinned Python projects; frontend uses Node
-for builds and Nginx for static runtime. The selected reranker training has its
+API/ML, RAG and ERE serving use separately pinned Python projects. Offline ERE
+fitting uses the ML project's optional locked scientific extra. The frontend uses
+Node for builds and Nginx for static runtime. The selected reranker training has its
 own locked CPU container. Follow [environment setup](engineering/environment-setup.md)
 and executable manifests, not the old starter's proposed Python range.
 
@@ -370,13 +384,17 @@ and executable manifests, not the old starter's proposed Python range.
 
 `make run` is implemented as `docker compose up --build -d`; the root README also
 provides direct Compose and optional just commands. Prerequisites include runtime
-FRED credentials and optional downloaded/reproduced reranker weights. Ingestion
+backend Jev/FRED credentials and downloaded/reproduced reranker weights for
+active reranking. Ingestion
 reads committed metadata and does not require FRED access; an initial encoder
 download still needs network access.
 
 Compose starts Chroma → successful ingestion → ready RAG → live API process →
 web. A separate API readiness request probes real retrieval/grounding/FRED/
 verification. An API liveness response alone does not prove full analysis works.
+To enable ERE context, configure the verified report bundle and API
+`ERE_API_URL=http://ere:8003`, then start the `ere` profile. The service is optional
+for factual verification; its own readiness checks the frozen artifact.
 Use [startup](../infra/runbooks/startup.md) and [troubleshooting](../infra/runbooks/troubleshooting.md).
 
 ### 11.3 Modes
@@ -389,8 +407,8 @@ while required RAG/FRED failures remain operational errors.
 
 ### 11.4 Configuration and artifacts
 
-Current consumers use `FRED_API_KEY`, `RAG_API_URL`, `CHROMA_URL`,
-`RERANKER_MODE` and `RERANKER_MODEL_PATH`. See `.env.example`, Compose and service
+Current consumers use `JEV_API_KEY`, `FRED_API_KEY`, `RAG_API_URL`, `CHROMA_URL`,
+`RERANKER_MODE`, `RERANKER_MODEL_PATH`, optional `ERE_API_URL` and `ERE_BUNDLE_PATH`. See `.env.example`, Compose and service
 READMEs for defaults and additional settings. Never put secrets in browser
 bundles. Host/container addresses differ; test actual proxy/service paths.
 

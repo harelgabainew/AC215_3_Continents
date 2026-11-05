@@ -15,6 +15,17 @@ observations and corrections remain the source for the requested
 discussion is a prerequisite. Implementation reviews and engineering decision
 gates remain separate; the completed plan audit does not establish team agreement.
 
+## November 6 ERE integration handoff
+
+The monthly CPI-growth → unemployment-level pilot is connected to passed factual
+gates and a separate statistical-context panel on contract 0.10.0. The
+[implementation record](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+separates offline, browser and real-provider validation. Harel requested the
+documentation update, [Martin's detailed review](../milestones/ms3/ERE_MARTIN_REVIEW.md)
+and publication to main. This does not imply Martin's approval, cloud deployment
+or completed MS3 forecasting. Broader profiles, held-out evaluation, calibrated
+uncertainty and shared-host publication remain explicit follow-ups.
+
 The following handoff is preserved as October 18 history. Its contract version and
 then-next steps describe that release. Current interfaces and coverage are in the
 [contract guide](../../packages/contracts/README.md) and

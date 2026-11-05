@@ -1,7 +1,8 @@
 # Shared contracts
 
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
-are in `src/antagonist_contracts/models.py` and `argument.py`. The API uses v0.9.0. Frontend transport
+are in `src/antagonist_contracts/models.py`, `argument.py` and `ere.py`.
+The live analysis API uses v0.10.0. Frontend transport
 types in `apps/web/api/generated/` are generated from the exported JSON schemas;
 `apps/web/api/contracts.ts` narrows those types and validates incoming fields and
 evidence references at runtime.
@@ -14,7 +15,7 @@ alternatives, periods, transformation, comparison/threshold/change, quantity,
 unit scale and direction. Legacy interpretations leave it null. All alternatives
 must agree before a factual verdict; calculations cite the entire validated
 evidence set and explain each reading. The numeric calculation result displays
-the first reading. Deploy API and frontend together; the frontend expects v0.9.0.
+the first reading. Deploy API and frontend together; the frontend expects v0.10.0.
 The deterministic `verdict` and `eligibility` remain authoritative.
 
 `SeriesCandidate.reranking` optionally records status (`applied`, `skipped`,
@@ -58,15 +59,72 @@ Contract tests check schema/model agreement and all legacy fixture examples.
 The recorded real response is `docs/milestones/ms2/evidence/unrate-live.json`.
 It is test/demo evidence only, never an application fallback.
 
-Future multi-speaker discussion and ERE artifact/report designs remain separate
-from the implemented one-person argument contract.
+Future multi-speaker discussion remains separate from the implemented one-person
+argument contract. The internal ERE service has its own versioned interface;
+its request/response envelopes can now be attached to an assessed factual gate.
 
-## Argument contract 0.9.0
+## Argument contract 0.10.0
 
 `single_claim` now means one speaker's submission, with zero to six statements.
 `argument` preserves verbatim spans/context and asserted links; `executions` records
 every statement, including skipped/ambiguous/provider-error cases. `relationships`
-records factual gates separately from independent `claim_results`. ERE remains
-`not_assessed`. Jev grounding records model, prompt and compiler versions. Python
+records factual gates separately from independent `claim_results`. Relationship
+`assessment_status` remains `not_assessed`, including when ERE context completes.
+Jev grounding records model, prompt and compiler versions. Python
 and browser validators reject dangling IDs, mismatched spans and invented passing
-gates. Deploy the generated types, frontend guards and API together.
+gates. Deploy the generated types, frontend guards and API together. Python still
+reads historical 0.9.0 fixtures; this does not authorize mixing a current API with
+an older browser build.
+
+Each relationship has `ere_status` (`completed`, `unsupported`, `unavailable`,
+`error` or `blocked`) and nullable `ere_code`, `ere_message`, `ere_request` and
+`ere_response`. A local mapping refusal needs no fabricated service exchange.
+When envelopes are present, both are required, their status/code/message must
+match the assessment, and their IDs/profile must agree. Completed and error
+states require envelopes; historical unavailable/blocked/unsupported records can
+omit them. Only a passed factual gate may carry an ERE exchange.
+
+`ere_mapping.py` is the shared pure mapping authority for the backend and contract
+validator. The current profile accepts one asserted premise and one conclusion:
+an explicit `CPIAUCSL` percentage change between adjacent months, followed by a
+`UNRATE` level comparison between two ordered months. Both checks must use one
+series, level inputs, scale one and no right-hand metric,
+magnitude conversion or daily qualifier. Alternative series are ambiguous; ordinary
+year-over-year inflation and multi-month CPI changes do not match this profile.
+Rise/decline predicate direction does not change the signed metric; either is
+eligible, without implying that ERE assesses the direction of the relationship.
+The request window spans all months used by the two checks. Attached requests
+must equal this mapping of the actual factual claims, not a reinterpretation of
+their prose. Completed reports must match both metrics and contain the whole claim
+window in their fitted sample. The diagnostic remains about that full sample;
+there is no new fit for the requested subperiod.
+
+## Standalone ERE service contract
+
+`ere.py` defines `ERERequest` and `EREResponse` under `ere-service-1.0`. They are
+exported as `schemas/ere_request.json` and
+`schemas/ere_response.json` by the same `scripts/export_contract_schema.py`
+command. The same types are embedded in `AnalysisResponse` 0.10.0 relationship
+records and generated frontend types. The browser validates them before rendering
+the separate statistical-context panel; it does not call the ERE service directly.
+
+Requests bind analysis/link/statement IDs, profile, target and predictor metrics,
+and an inclusive month-start claim window. Metric identities distinguish levels,
+monthly percentage changes and year-over-year transformations. Responses echo
+the correlation fields and carry either a completed diagnostic result or an
+explicit unsupported/unavailable/error state. A completed result includes frozen
+run/snapshot/report identities, the full fitted sample, lag selection and BIC
+removal history, retained predictors and limits. Numeric estimates are finite
+decimal strings; they are not observed numerical facts.
+
+The validators enforce sample/ID consistency, complete removal history,
+monotonically improving accepted BIC removals and status/payload agreement.
+`context_only: true`, `evaluation_mode: in_sample`,
+`causal_status: not_established`, `direction_status: not_assessed` and
+`uncertainty_status: not_evaluated` cannot be promoted to a causal or factual
+verdict. The application establishes the factual gate before calling the service;
+the standalone service cannot infer that gate from caller-supplied correlation IDs.
+
+See the [ERE service commands and endpoints](../../services/ere/README.md),
+[stage 3 evidence](../../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+and the [integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md).

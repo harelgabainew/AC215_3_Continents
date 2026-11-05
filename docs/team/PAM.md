@@ -10,7 +10,7 @@ contracts, small smoke inputs and resource expectations. Return actual workflow/
 IDs, endpoint/revision identity, invocation instructions and log access as they exist.
 
 The current local stack already has a separate Chroma server, structured logs and
-contract0.9.0 with Jev argument extraction and independent factual results. Cloud training/serving remain planned. Use the
+contract0.10.0 with Jev argument extraction and independent factual results. Cloud training/serving remain planned. Use the
 [current runbooks](../../infra/runbooks/README.md) for startup and model restoration;
 the October 18 handoff below is historical, including its older topology/version
 statements and then-open acceptance. No cloud run or independent acceptance is
@@ -19,11 +19,30 @@ created by this documentation update.
 ## Argument integration deployment handoff
 
 The API now requires backend-only `JEV_API_KEY` and `FRED_API_KEY`; provision both
-and outbound Jev/RAG/FRED access. Ship the API and frontend together on contract0.9.0.
+and outbound Jev/RAG/FRED access. Ship the API and frontend together on contract0.10.0.
 The regex grounder is retired; rollback is a coordinated release revert, not a
 provider toggle. Follow [credentials](../../infra/runbooks/credentials.md) and
 [current architecture](../architecture/argument-verification-flow.md). Selected
 local live checks are recorded; cloud rollout and independent setup remain open.
+
+## ERE deployment handoff — November 6
+
+The optional internal `services/ere` container serves a read-only verified bundle,
+with no FRED/Jev credentials or request-time fitting. Mount its three selection
+files and set API `ERE_API_URL` to the internal service address. Publish API and
+frontend together; the browser uses the existing analysis route. ERE readiness
+checks the artifact while API factual checks remain available if ERE is offline.
+Cloud identity/authentication, artifact hosting/recovery, monitored rollout and
+independent verification are still Pam's delivery work, not completed local tests.
+
+The current local bundle is `artifacts/ere/martin-pilot-2026-11-06/selection`;
+its source histories are in the sibling `history` directory. Preserve both for
+reproduction and publish an ERE-specific pointer only after remote recovery is
+verified; do not replace the Chroma pointer. Exact hashes and limits are in the
+[stage 1 record](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md), with
+[application evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+separate from cloud release. The result is an in-sample diagnostic, not evaluated
+forecasting or a causal verdict.
 
 ## Data versioning handoff
 

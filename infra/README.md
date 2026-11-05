@@ -1,10 +1,14 @@
 # Runtime, containers and runbooks
 
-Component Dockerfiles live beside `apps/web`, `services/api`, `services/rag_api`
-and `ml`; root `compose.yaml` and `Makefile` provide the local runtime/test entry
+Component Dockerfiles live beside `apps/web`, `services/api`, `services/rag_api`,
+`services/ere` and `ml`; root `compose.yaml` and `Makefile` provide the local runtime/test entry
 points. The optional [justfile](../justfile) wraps existing Docker/uv commands,
 including `just up`, `just test` and `just smoke`. The frontend is a static export served by unprivileged Nginx, alongside
 the analysis API and persistent metadata RAG service.
+The optional [ERE service](../services/ere/README.md) serves a read-only frozen
+report on the internal network. With `ERE_API_URL` enabled, eligible passed
+factual gates receive separate statistical context. It exposes no host port and
+does not fit models or need provider credentials at request time.
 
 The selected reranker also has a separate [training job and Dockerfile](../experiments/harel/semantic-grounding-2026-10/TRAINING.md).
 It uses its own locked CPU environment, cache and output directory, outside

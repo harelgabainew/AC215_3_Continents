@@ -3,6 +3,8 @@
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .ere import ERERequest, EREResponse
+
 
 class Record(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -135,4 +137,57 @@ class RelationshipAssessment(Record):
     gate: Literal["passed", "failed", "unresolved", "unsupported"]
     reason: str
     assessment_status: Literal["not_assessed"] = "not_assessed"
-    ere_status: Literal["unavailable", "blocked", "unsupported"]
+    ere_status: Literal["unavailable", "blocked", "unsupported", "completed", "error"]
+    ere_code: str | None = None
+    ere_message: str | None = None
+    ere_request: ERERequest | None = None
+    ere_response: EREResponse | None = None
+
+    @model_validator(mode="after")
+    def diagnostic_consistency(self):
+        """Statistical context cannot promote or replace the factual gate."""
+        if self.gate == "passed":
+            if self.ere_status == "blocked":
+                raise ValueError("A passed gate cannot have a blocked ERE status")
+        elif self.ere_status != {
+            "failed": "blocked",
+            "unresolved": "blocked",
+            "unsupported": "unsupported",
+        }[self.gate]:
+            raise ValueError("Gate and ERE status disagree")
+        if (self.ere_code is None) != (self.ere_message is None):
+            raise ValueError("ERE code and message must be provided together")
+        if (self.ere_request is None) != (self.ere_response is None):
+            raise ValueError("ERE request and response must be provided together")
+        if self.ere_status in {"completed", "error"} and self.ere_response is None:
+            raise ValueError("Completed or error ERE status requires request and response")
+        if self.ere_request is None:
+            return self
+        if self.gate != "passed":
+            raise ValueError("ERE diagnostics require a passed factual gate")
+        request, response = self.ere_request, self.ere_response
+        if (
+            response.status != self.ere_status
+            or response.code != self.ere_code
+            or response.message != self.ere_message
+        ):
+            raise ValueError("ERE status, code and message must match its response")
+        if request.link_id != self.link_id or set(self.required_statement_ids) != {
+            request.premise_statement_id, request.conclusion_statement_id
+        } or len(self.required_statement_ids) != 2:
+            raise ValueError("ERE references must match the assessed relationship")
+        for field in (
+            "analysis_id", "link_id", "premise_statement_id",
+            "conclusion_statement_id", "profile_id",
+        ):
+            if getattr(request, field) != getattr(response, field):
+                raise ValueError("ERE response references must match its request")
+        result = response.result
+        if result is not None and (
+            result.target != request.target
+            or result.predictor != request.predictor
+            or result.sample.start > request.claim_window.start
+            or result.sample.end < request.claim_window.end
+        ):
+            raise ValueError("ERE result metrics and sample must cover its request")
+        return self

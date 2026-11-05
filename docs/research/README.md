@@ -1,6 +1,6 @@
 # Research records
 
-Reviewed for navigation on November 4, 2026. Original MS2 workstreams were
+Maintained navigation updated November 6, 2026. Original MS2 workstreams were
 Harel (model/evaluation) and Martin (data); the [MS3 draft](../milestones/ms3/PLAN_ms3_v2.md)
 proposes shared Harel/Martin research and application work, with Pam leading cloud.
 
@@ -23,6 +23,11 @@ Jev development experiments and production regression/live checks are linked in
 [Harel’s experiments](../../experiments/harel/README.md) and the
 [integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
 They do not establish a fresh independent extraction acceptance score.
-[ERE method/data work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
-remains proposed; no ERE score is claimed. Reports must retain origins,
+Martin's monthly predictor-selection method now has a
+[frozen-data reproduction](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md),
+[internal report service](../milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
+and [application/UI integration](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
+It is in-sample context for monthly CPI growth → unemployment level. Broader
+[ERE method/evaluation work](../milestones/ms3/PLAN_ms3_v2.md#7-ere-research-resolve-methods-before-full-implementation)
+remains proposed; no held-out forecast or causal accuracy score is claimed. Reports must retain origins,
 counts and limitations; unmeasured values stay **unmeasured**.

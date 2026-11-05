@@ -25,7 +25,7 @@ test('Nginx forwards analysis and rechecks to the real API and verifier', async 
   const response = await result;
   expect(response.status()).toBe(200);
   const body = await response.json();
-  expect(body.schema_version).toBe('0.9.0');
+  expect(body.schema_version).toBe('0.10.0');
   expect(body.time_context.reference_date).toBe('2024-07-15');
   expect(body.time_context.reference_source).toBe('user_supplied');
   expect(body.claim_results[0].claim.period_b).toBe('2024-06-01');

@@ -10,6 +10,8 @@ const examples = JSON.parse(
     new URL('../../../tests/fixtures/jev/responses.json', import.meta.url),
   ),
 );
+// Preserve the historical recordings; exercise them under the current envelope.
+for (const body of Object.values(examples)) body.schema_version = '0.10.0';
 const Workspace = await loadComponent(
   new URL('../features/workspace/LiveWorkspace.tsx', import.meta.url),
 );

@@ -3,6 +3,7 @@ import type {
   ClaimResult as WireClaimResult,
   ClaimSpec as WireClaimSpec,
 } from './generated/analysis_response.ts';
+import { validEREAssessment } from './ere-contract.ts';
 export type {
   Calculation,
   Observation,
@@ -23,7 +24,7 @@ export type LiveAnalysis = Omit<
   AnalysisResponse,
   'claim_results' | 'schema_version' | 'execution_mode' | 'warnings'
 > & {
-  schema_version: '0.9.0';
+  schema_version: '0.10.0';
   execution_mode: 'live';
   claim_results: ClaimResult[];
   warnings: string[];
@@ -121,7 +122,7 @@ function validVerificationCheck(value: unknown): boolean {
 export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
   if (
     !record(value) ||
-    value.schema_version !== '0.9.0' ||
+    value.schema_version !== '0.10.0' ||
     value.execution_mode !== 'live' ||
     !string(value.analysis_id) ||
     !value.analysis_id.trim() ||
@@ -473,7 +474,13 @@ function validArgumentRecords(value: Record<string, unknown>): boolean {
       !oneOf(a.gate, ['passed', 'failed', 'unresolved', 'unsupported']) ||
       !string(a.reason) ||
       a.assessment_status !== 'not_assessed' ||
-      !oneOf(a.ere_status, ['blocked', 'unsupported', 'unavailable'])
+      !oneOf(a.ere_status, [
+        'blocked',
+        'unsupported',
+        'unavailable',
+        'completed',
+        'error',
+      ])
     )
       return false;
     const l = links.get(a.link_id)!;
@@ -515,13 +522,7 @@ function validArgumentRecords(value: Record<string, unknown>): boolean {
       )
     )
       return false;
-    const expected =
-      a.gate === 'passed'
-        ? 'unavailable'
-        : a.gate === 'unsupported'
-          ? 'unsupported'
-          : 'blocked';
-    if (a.ere_status !== expected) return false;
+    if (!validEREAssessment(a, l, value.analysis_id, results)) return false;
     assessed.add(a.link_id);
   }
   return assessed.size === links.size;

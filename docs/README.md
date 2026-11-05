@@ -11,7 +11,7 @@ is not a runtime test run.
 1. [Root README](../README.md): what runs, setup, examples and dated validation.
 2. [Current architecture](architecture/current-technical-architecture.md) and
    [verification flow](architecture/claim-verification-flow.md): implemented boundaries.
-3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): remaining MS3 ERE/cloud/explanation work; argument integration has its own implementation record.
+3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): remaining MS3 forecasting/cloud/explanation work; argument integration has its own implementation record.
 4. [Project tracker](PROJECT_TRACKER.md) and [team map](team/README.md): status,
    responsibilities, open decisions and handoffs.
 5. [Agent guide](../AGENTS.md), [contributing](../CONTRIBUTING.md) and
@@ -19,6 +19,11 @@ is not a runtime test run.
 
 Current argument behavior is documented in the [argument flow](architecture/argument-verification-flow.md);
 MS2 walkthroughs are historical references.
+Optional ERE context is implemented in the [service](../services/ere/README.md)
+and recorded in [stage 3 evidence](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md);
+held-out forecasting and cloud release remain unfinished.
+The [Martin review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md) explains the
+notebook-to-application changes, evidence and remaining modeling decisions.
 
 ## Current implementation and operations
 

@@ -1,6 +1,6 @@
 # Local runtime topology, retained from MS2
 
-The implemented local stack has four long-running services: Chroma, RAG, analysis
+The default local stack has four long-running services: Chroma, RAG, analysis
 API and web. A one-off ingestion job uses the RAG image. Compose starts
 **Chroma healthy → ingestion succeeds → RAG healthy → API healthy → web**.
 See [compose.yaml](../../compose.yaml) and the
@@ -20,15 +20,24 @@ Jev/FRED credentials. No extraction fallback is enabled when Jev is unavailable.
 Follow the [root setup](../../README.md#setup-and-installation),
 [startup](../../infra/runbooks/startup.md), [restore](../../infra/runbooks/restore.md)
 and [troubleshooting](../../infra/runbooks/troubleshooting.md) instructions.
-The isolated browser/API check uses test sources and is described in the
+The isolated browser/API/ERE check uses test sources and a synthetic report and is described in the
 [frontend guide](../../apps/web/README.md#production-path-smoke-test).
 
 RAG loads MiniLM once from a read-only artifact mount. Default `active` mode
 reorders candidates; `shadow` compares and `off` rolls back. A two-second lock
 wait bounds active contention; missing weights/errors preserve retrieval with
 explicit status. Index readiness and model availability remain distinct.
-The API has no selector/verdict artifact mount. See [operation](../../services/rag_api/README.md#candidate-reranker)
+The API has no selector/verdict artifact mount. See [reranker operation](../../services/rag_api/README.md#candidate-reranker)
 and [recorded validation](../milestones/ms2/reranker-active.md).
+
+The optional `ere` Compose profile adds a fifth long-running service on internal
+port 8003, with no host port or provider credentials. It mounts a verified
+selection bundle read-only. API `ERE_API_URL=http://ere:8003` enables report
+attachment after passed factual gates and exact metric mapping; a blank URL
+keeps ERE disabled. All links share a ten-second budget within the analysis
+deadline, and optional-service failures preserve factual results. ERE readiness
+validates its artifact; API readiness remains a factual path check. See the
+[ERE service guide](../../services/ere/README.md).
 
 Pam's MS2 runtime work and a separately recorded clean-machine rehearsal are
 not evidence that cloud serving exists. The [MS3 cloud design](../milestones/ms3/PLAN_ms3_v2.md#11-training-cloud-serving-and-operational-handoff)

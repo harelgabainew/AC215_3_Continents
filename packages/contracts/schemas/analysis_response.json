@@ -414,6 +414,431 @@
       "title": "ClaimSpec",
       "type": "object"
     },
+    "EREMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "yoy"
+          ],
+          "title": "Transform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform"
+      ],
+      "title": "EREMetric",
+      "type": "object"
+    },
+    "ERERequest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "link_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "premise_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Premise Statement Id",
+          "type": "string"
+        },
+        "conclusion_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Conclusion Statement Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "ere-service-1.0",
+          "default": "ere-service-1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "operation": {
+          "const": "predictor_selection",
+          "default": "predictor_selection",
+          "title": "Operation",
+          "type": "string"
+        },
+        "profile_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/EREMetric"
+        },
+        "predictor": {
+          "$ref": "#/$defs/EREMetric"
+        },
+        "claim_window": {
+          "$ref": "#/$defs/EREWindow"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "link_id",
+        "premise_statement_id",
+        "conclusion_statement_id",
+        "profile_id",
+        "target",
+        "predictor",
+        "claim_window"
+      ],
+      "title": "ERERequest",
+      "type": "object"
+    },
+    "EREResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "link_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "premise_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Premise Statement Id",
+          "type": "string"
+        },
+        "conclusion_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Conclusion Statement Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "ere-service-1.0",
+          "default": "ere-service-1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "profile_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "unsupported",
+            "unavailable",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ERESelectionResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "analysis_id",
+        "link_id",
+        "premise_statement_id",
+        "conclusion_statement_id",
+        "profile_id",
+        "status",
+        "code",
+        "message"
+      ],
+      "title": "EREResponse",
+      "type": "object"
+    },
+    "ERESample": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "nobs": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Nobs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "nobs"
+      ],
+      "title": "ERESample",
+      "type": "object"
+    },
+    "ERESelectionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "profile_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "report_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Report Sha256",
+          "type": "string"
+        },
+        "data_vintage": {
+          "format": "date",
+          "title": "Data Vintage",
+          "type": "string"
+        },
+        "method_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/EREMetric"
+        },
+        "predictor": {
+          "$ref": "#/$defs/EREMetric"
+        },
+        "target_variable": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Target Variable",
+          "type": "string"
+        },
+        "predictor_variable": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Predictor Variable",
+          "type": "string"
+        },
+        "sample": {
+          "$ref": "#/$defs/ERESample"
+        },
+        "selected_lags": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Selected Lags",
+          "type": "integer"
+        },
+        "predictor_retained": {
+          "title": "Predictor Retained",
+          "type": "boolean"
+        },
+        "controls": {
+          "items": {
+            "$ref": "#/$defs/EREVariable"
+          },
+          "maxItems": 30,
+          "title": "Controls",
+          "type": "array"
+        },
+        "retained_predictors": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 31,
+          "title": "Retained Predictors",
+          "type": "array"
+        },
+        "selection_history": {
+          "items": {
+            "$ref": "#/$defs/ERESelectionStep"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Selection History",
+          "type": "array"
+        },
+        "bic": {
+          "maxLength": 128,
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "title": "Bic",
+          "type": "string"
+        },
+        "evaluation_mode": {
+          "const": "in_sample",
+          "default": "in_sample",
+          "title": "Evaluation Mode",
+          "type": "string"
+        },
+        "causal_status": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Causal Status",
+          "type": "string"
+        },
+        "direction_status": {
+          "const": "not_assessed",
+          "default": "not_assessed",
+          "title": "Direction Status",
+          "type": "string"
+        },
+        "uncertainty_status": {
+          "const": "not_evaluated",
+          "default": "not_evaluated",
+          "title": "Uncertainty Status",
+          "type": "string"
+        },
+        "context_only": {
+          "const": true,
+          "default": true,
+          "title": "Context Only",
+          "type": "boolean"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "profile_id",
+        "run_id",
+        "snapshot_id",
+        "report_sha256",
+        "data_vintage",
+        "method_version",
+        "target",
+        "predictor",
+        "target_variable",
+        "predictor_variable",
+        "sample",
+        "selected_lags",
+        "predictor_retained",
+        "controls",
+        "retained_predictors",
+        "selection_history",
+        "bic",
+        "limitations"
+      ],
+      "title": "ERESelectionResult",
+      "type": "object"
+    },
+    "ERESelectionStep": {
+      "additionalProperties": false,
+      "properties": {
+        "removed": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Removed",
+          "type": "string"
+        },
+        "bic": {
+          "maxLength": 128,
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "title": "Bic",
+          "type": "string"
+        },
+        "nobs": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Nobs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "removed",
+        "bic",
+        "nobs"
+      ],
+      "title": "ERESelectionStep",
+      "type": "object"
+    },
+    "EREVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "variable": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Variable",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/EREMetric"
+        }
+      },
+      "required": [
+        "variable",
+        "metric"
+      ],
+      "title": "EREVariable",
+      "type": "object"
+    },
+    "EREWindow": {
+      "additionalProperties": false,
+      "description": "Inclusive observation months, represented by their first calendar day.",
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "EREWindow",
+      "type": "object"
+    },
     "GroundingInfo": {
       "additionalProperties": false,
       "properties": {
@@ -762,10 +1187,58 @@
           "enum": [
             "unavailable",
             "blocked",
-            "unsupported"
+            "unsupported",
+            "completed",
+            "error"
           ],
           "title": "Ere Status",
           "type": "string"
+        },
+        "ere_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ere Code"
+        },
+        "ere_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ere Message"
+        },
+        "ere_request": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ERERequest"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ere_response": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EREResponse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -1357,7 +1830,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "default": "0.9.0",
+      "default": "0.10.0",
       "title": "Schema Version",
       "type": "string"
     },

@@ -1,0 +1,23 @@
+FROM python:3.13-slim AS runtime
+COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+WORKDIR /app
+ENV UV_PROJECT_ENVIRONMENT=/app/.venv
+COPY packages/contracts packages/contracts
+COPY ml ml
+COPY services/ere services/ere
+RUN uv sync --project services/ere --locked --no-dev
+ENV PATH="/app/.venv/bin:$PATH" ERE_ARTIFACT_DIR=/app/ere-bundle
+USER 10001:10001
+EXPOSE 8003
+CMD ["python", "-m", "uvicorn", "antagonist_ere.main:app", "--host", "0.0.0.0", "--port", "8003", "--no-access-log"]
+
+FROM runtime AS tests
+USER root
+RUN uv sync --project services/ere --locked
+COPY tests tests
+COPY configs configs
+COPY services/api/src services/api/src
+COPY pytest.ini pytest.ini
+COPY scripts/smoke_ere.py scripts/smoke_ere.py
+ENV PYTHONPATH=/app/services/api/src
+CMD ["python", "-m", "pytest", "-q", "tests/ere", "tests/ml/test_ere_artifacts.py", "tests/contracts/test_ere_contracts.py", "tests/unit/test_ere_client.py"]

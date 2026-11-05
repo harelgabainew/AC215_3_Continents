@@ -1,0 +1,21 @@
+[project]
+name = "antagonist-ere"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "antagonist-contracts",
+  "antagonist-ml",
+  "fastapi==0.142.2",
+  "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "httpx==0.28.1"]
+
+[tool.uv.sources]
+antagonist-contracts = { path = "../../packages/contracts", editable = true }
+antagonist-ml = { path = "../../ml", editable = true }
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"

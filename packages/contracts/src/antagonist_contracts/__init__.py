@@ -1,4 +1,15 @@
 from .argument import Argument, StatementExecution, RelationshipAssessment
+from .ere import (
+    ERE_SCHEMA_VERSION,
+    EREMetric,
+    EREWindow,
+    ERESample,
+    ERERequest,
+    EREVariable,
+    ERESelectionStep,
+    ERESelectionResult,
+    EREResponse,
+)
 from .models import (
     SCHEMA_VERSION,
     AnalysisResponse,
@@ -18,6 +29,15 @@ from .models import (
 )
 
 __all__ = [
+    "ERE_SCHEMA_VERSION",
+    "EREMetric",
+    "EREWindow",
+    "ERESample",
+    "ERERequest",
+    "EREVariable",
+    "ERESelectionStep",
+    "ERESelectionResult",
+    "EREResponse",
     "Argument",
     "StatementExecution",
     "RelationshipAssessment",

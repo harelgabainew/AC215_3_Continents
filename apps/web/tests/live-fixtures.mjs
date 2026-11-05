@@ -21,7 +21,7 @@ export const observation = (overrides = {}) => ({
 });
 
 export const receipt = (overrides = {}, text = REFERENCE_CLAIM) => ({
-  schema_version: '0.9.0',
+  schema_version: '0.10.0',
   analysis_id: 'test-analysis',
   execution_mode: 'live',
   submitted_text: text,

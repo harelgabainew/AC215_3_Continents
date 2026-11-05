@@ -1,6 +1,6 @@
 # Argument verification: implemented flow
 
-**Current implementation · November 4, 2026 · contract 0.9.0.** One person submits
+**Current implementation · November 6, 2026 · contract 0.10.0.** One person submits
 an argument through **Single claim**. It may contain zero to six extracted
 statements. Multi-person discussion and screenshots remain demo experiences.
 
@@ -30,9 +30,15 @@ statements. Multi-person discussion and screenshots remain demo experiences.
    it does not overwrite the conclusion's independent verdict. Missing evidence or
    uncertain extraction blocks the gate. OR, conditional and negated relationships
    remain explicitly unsupported for assessment.
-8. ERE is **not implemented**. Even when every required claim is supported, the
-   relationship remains `not_assessed`. No claim of causation or logical validity
-   follows from factual support, correlation or predictive improvement alone.
+8. After a passed factual gate, a pure adapter checks whether the exact verified
+   metrics match the optional ERE profile. A matching request retrieves the frozen
+   in-sample predictor-selection report; other metrics or structures receive an
+   explicit unsupported state. The optional service has one shared ten-second
+   stage budget and cannot discard or change completed factual results.
+9. The UI displays statistical context separately from the factual gate. The
+   relationship remains `not_assessed`, including when report retrieval completes.
+   No claim of causation or logical validity follows from factual support,
+   predictor retention, correlation or predictive improvement alone.
 
 ## Workflow diagram
 
@@ -49,11 +55,38 @@ flowchart TD
     B --> J[Unclear or unsupported statements stay visible]
     E --> J
     J --> I
-    H -. All required facts supported .-> K[ERE relationship assessment: future work]
+    H -->|All required facts supported| K[Check exact ERE metric and period eligibility]
+    K -->|Compatible and configured| L[Fetch frozen in-sample selection report]
+    K -->|Unsupported or unavailable| M[Explicit context status]
+    L --> N[Separate statistical context and limitations]
+    L -->|Error or timeout| M
+    N --> I
+    M --> I
 ```
 
 A failed factual prerequisite does not change another subclaim's own verdict.
 Passing the gate does not establish that an asserted causal explanation is true.
+
+## ERE eligibility and interpretation
+
+The initial profile supports one asserted premise and one conclusion. The premise
+must verify an explicit percentage change of `CPIAUCSL` between adjacent months;
+the conclusion must compare `UNRATE` levels between two ordered months. Each check
+must have exactly one series, level input and scale one, with
+no second metric, magnitude conversion or daily qualifier. This maps the CPI
+change to `monthly_percentage_change`; it does not rename ordinary year-over-year
+inflation or infer a different metric from the argument's words. Alternative
+series, multi-premise links and other metric definitions are unsupported. Either
+rise or decline predicates can use this signed metric; ERE still does not assess
+the direction of the asserted relationship.
+
+The request's month-start window includes every period in both checks and must
+fit inside the frozen report's sample. The result describes that **full fitted
+sample**, not a new fit or a test of the requested subperiod. It shows selected
+lags, BIC selection history, controls, retained predictors and run/snapshot/report
+identities. Predictor retention is in-sample model-selection context. Causation
+is not established; effect direction and forecast uncertainty are not assessed.
+Broader coverage, held-out forecasts and causal assessment remain future work.
 
 ## UI and contracts
 
@@ -63,23 +96,34 @@ calculation and provenance. The evidence map distinguishes source evidence from
 asserted links. Editing the parent hides its old results and reruns the full
 analysis; canceling an edit restores the unchanged original result.
 
+Each relationship also shows **Statistical context**. A completed diagnostic has
+a separate evidence disclosure for the fitted window, transformations, controls,
+selection history, limitations and reproducibility IDs. Unsupported, unavailable,
+blocked and error states explain why no statistical conclusion is available while
+leaving every individual claim's own factual result visible.
+
 `AnalysisResponse.argument`, `executions` and `relationships` link stable statement
 IDs to `claim_results`. No-result inputs have empty results, never dummy claims.
 Python validators and frontend guards check IDs, source spans, result ownership
-and factual-gate consistency. Schema exports and generated frontend types move
-together. Historical one-result fixtures remain testable under the new schema.
+and factual-gate consistency. Optional `ere_request`/`ere_response` envelopes must
+match the actual claims, graph references, metrics and claim window. Completed
+reports must cover that window. Schema exports and generated frontend types move
+together. Historical one-result and 0.9.0 fixtures remain readable by Python;
+the current browser expects a coordinated 0.10.0 API.
 
 ## Implementation locations
 
 | Responsibility | Location |
 | --- | --- |
-| Shared graph/result contracts | `packages/contracts/src/antagonist_contracts/{argument,models}.py` |
+| Shared graph/result contracts and exact ERE mapping | `packages/contracts/src/antagonist_contracts/{argument,models,ere,ere_mapping}.py` |
 | Prompts, source extraction/context, typed compilation | `ml/src/antagonist_ml/inference/{argument_extraction,argument_prompts,argument_context,jev_questions,jev_grounding,grounding_compiler}.py` |
 | Source components and explicit IDs | `ml/src/antagonist_ml/inference/{model_extraction,literal_dates,explicit_ids}.py` |
 | Backend provider | `services/api/src/antagonist_api/extraction/jev_client.py` |
 | Orchestration and factual gate | `services/api/src/antagonist_api/orchestration/{argument_pipeline,argument_gate}.py` |
+| Optional ERE adapter and client | `services/api/src/antagonist_api/orchestration/ere_adapter.py`; `services/api/src/antagonist_api/ere_client.py` |
+| Frozen report service and offline selection | `services/ere/`; `ml/src/antagonist_ml/ere/` |
 | Metadata and numbers | Existing `retrieval.py`, `observations.py`, `verification/` |
-| Browser view | `apps/web/features/workspace/ArgumentWorkspace.tsx`; existing `LiveClaimReview.tsx` evidence inspector |
+| Browser view | `apps/web/features/workspace/{ArgumentWorkspace,ERERelationshipEvidence}.tsx`; existing `LiveClaimReview.tsx` evidence inspector |
 
 ## Operations and retirement
 
@@ -87,6 +131,12 @@ Set `JEV_API_KEY` and `FRED_API_KEY` on the backend; Compose loads them from the
 root `.env`. No browser key or experiment import is needed. Missing Jev credentials
 produce an explicit dependency failure. There is **no regex-grounding fallback**.
 Harel requested its removal after the initial plan proposed a flag-off fallback.
+
+ERE is optional. Set `ERE_API_URL=http://ere:8003` and start the Compose `ere`
+profile with a valid `ERE_BUNDLE_PATH` to attach matching report context. Leaving
+the URL blank preserves factual verification and reports ERE as unavailable for
+compatible requests. The service is internal, uses a read-only report bundle and
+does not fetch FRED or call Jev. See [service setup](../../services/ere/README.md).
 
 The previous grammar, compositional text parser and single-result orchestrator
 were removed from runtime packages. Their reference copies under `tests/reference/`
@@ -103,12 +153,19 @@ current-only retry counts against the same acquisition budget. API analysis
 has a 310-second overall deadline; browser/proxy allow 330 seconds. Liveness
 makes no external calls; readiness runs a small live example, including Jev.
 Logs identify stages/model versions, timing and token usage without raw input or keys.
+ERE calls share at most ten seconds across relationships, within the remaining
+analysis budget; identical metric/profile/window requests reuse one response
+within the analysis with validated relationship IDs. Service errors, malformed
+responses, deadlines and cancellation become ERE status records without changing
+factual results. ERE availability is not a prerequisite for core factual readiness.
 
 Pam: provision both secrets, validate outbound Jev/RAG/FRED connectivity, monitor
 cost/latency/abstentions, and deploy API/frontend together. Rollback means reverting
 the release; a disabled Jev provider does not reactivate the old grounder. Cloud
-hosting, ERE training and ERE deployment remain separate unfinished MS3 work.
+hosting, managed ERE training/deployment and held-out evaluation remain unfinished
+MS3 work; local frozen-report integration does not establish those capabilities.
 
-See [integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
+See [ERE application integration evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md),
+[earlier argument integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
 and [tests](../../tests/README.md). Selected smoke success is not a claim of perfect
 extraction accuracy or a new independent holdout score.

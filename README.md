@@ -1,5 +1,22 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**November 6 ERE integration:** the argument workflow can now attach optional
+statistical context after its factual prerequisites pass, with a separate evidence
+panel in the UI. The [stage 3 record](docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+describes validation and remaining limits. The initial profile covers explicit
+monthly CPI percentage growth → unemployment-rate level. Ordinary year-over-year
+inflation is a different metric and remains unsupported by this profile.
+
+This uses the [offline predictor-selection pilot](docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
+and [internal frozen-report service](docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).
+Its output is in-sample model-selection context, not a causal finding or a new
+factual verdict. Held-out forecasting, uncertainty evaluation and cloud release
+remain unfinished.
+
+Martin: start with the [ERE integration review handoff](docs/milestones/ms3/ERE_MARTIN_REVIEW.md)
+for the exact changes to your prototype, reproduction commands and questions
+awaiting your review.
+
 The [follow-up integration review](docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
 regression/live checks and release review requested after the first integration.
 
@@ -30,9 +47,9 @@ or available evidence is insufficient, the system requests clarification or abst
 
 ## Current capabilities and limits
 
-**November 4 integration:** the Single claim flow now accepts one person's multi-claim
-argument. Claims have independent evidence and results; relationship factual gates
-remain separate. ERE is not built. Backend `JEV_API_KEY` is required alongside
+The Single claim flow accepts one person's multi-claim argument. Claims have
+independent evidence and results; relationship factual gates and optional ERE
+statistical context remain separate. Backend `JEV_API_KEY` is required alongside
 `FRED_API_KEY`; the regex grounder has been removed from runtime. See the
 [current flow](docs/architecture/argument-verification-flow.md) and
 [integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
@@ -65,6 +82,10 @@ series, exact source observations, units, calculation and provenance. You can
 open the evidence details, explore the evidence map, and edit a claim to run a new
 check. MiniLM helps rank candidate series; numerical verification determines the
 result.
+For eligible passed relationships, the **Statistical context** panel can display
+the frozen ERE report's fitted period, transformations, selected lags, controls,
+predictor retention and reproducibility IDs. It also displays explicit unsupported,
+unavailable or error states; each claim retains its own factual result.
 
 ### Current boundaries
 
@@ -81,6 +102,11 @@ result.
   demos. Generated supporting/opposing cases and arbiter synthesis are not connected.
   The backend's generated examples catalog is also not yet available as a browsable
   frontend feature.
+- **Statistical context has narrow coverage.** The current ERE profile requires
+  one explicit adjacent-month `CPIAUCSL` percentage-change premise and one `UNRATE`
+  level-comparison conclusion, both factually supported. It describes a frozen
+  fitted sample, not a new fit for the claim's period. It establishes neither
+  causation nor effect direction, and provides no evaluated forecast uncertainty.
 
 For the supported interpretation rules and date handling, see the
 [verification flow](docs/architecture/claim-verification-flow.md) and
@@ -92,6 +118,7 @@ For the supported interpretation rules and date handling, see the
 apps/web/           Canonical frontend, demo behavior and browser tests
 services/api/       Analysis orchestration, FRED observations and verification
 services/rag_api/   Ingestion, cleaning, chunking, Chroma client and reranking
+services/ere/       Optional internal frozen ERE report service
 services/agents/    Future agent scaffolding; outside the live path
 packages/contracts/ Shared Python/JSON/TypeScript request and response definitions
 ml/                 Jev prompts/extraction/compiler, period resolution and exporter
@@ -222,6 +249,22 @@ docker compose down
 ```
 
 This keeps your saved index and model cache for the next start.
+
+### Optional: enable statistical context
+
+First produce or restore the frozen report bundle described in the
+[ERE service guide](services/ere/README.md). Set `ERE_BUNDLE_PATH` to that bundle
+and `ERE_API_URL=http://ere:8003` in `.env`, then start the optional service and
+recreate the API with its updated configuration:
+
+```powershell
+docker compose --profile ere up --build -d ere api
+```
+
+The ERE service publishes no host port and uses no Jev/FRED keys. Leave
+`ERE_API_URL` blank to run factual verification without it. Unsupported metrics,
+missing bundles and ERE failures remain separate from the factual verdicts. This
+local setup does not publish or update the shared Sites frontend.
 
 ### Optional: shorter commands with just
 
@@ -477,7 +520,8 @@ relative periods use the submission date and browser time zone.
 
 **Current workflow boundary:** one person’s argument, individual factual checks
 and evidence inspection are live. Relationship gates report prerequisite facts;
-ERE relationship assessment remains unavailable. **Compare the cases** opens a perspectives view whose synthesis is not yet
+optional ERE reports add separate statistical context while relationship validity
+remains unassessed. **Compare the cases** opens a perspectives view whose synthesis is not yet
 connected. Discussion and screenshot inputs remain demos.
 
 ## Architecture
@@ -486,8 +530,9 @@ The frontend sends one person’s argument to the analysis API. Jev extracts
 statements and asserted links, then RAG/reranking supplies candidates for each
 statement. Jev selections pass through a typed compiler before the API fetches
 exact FRED observations and verifies each eligible claim independently. The
-response separates those results from factual relationship gates and unavailable
-ERE assessments.
+response separates those results from factual relationship gates and optional ERE
+statistical context. Only a passed gate with compatible metrics reaches the
+internal frozen-report service; causal validity remains unassessed.
 
 ### Preparing the search index
 
@@ -526,8 +571,11 @@ flowchart TD
     Verify --> Result["Supported, refuted or evidence-based abstention"]
     Clarify --> Display["Frontend displays the result and available evidence"]
     Result --> Display
-    Result --> Gate["Separate relationship factual gates; ERE not implemented"]
+    Result --> Gate["Separate relationship factual gates"]
     Gate --> Display
+    Gate -->|Passed and eligible| ERE["Optional frozen ERE statistical context"]
+    ERE --> Context["Separate evidence, provenance and limitations"]
+    Context --> Display
 ```
 
 Reviewed metric recognition can also request exact-ID records from the index
@@ -543,6 +591,7 @@ error rather than treating the failure as a factual verdict.
 | Frontend / Nginx | Display the interface and proxy analysis requests to the API | `apps/web/Dockerfile` | http://127.0.0.1:5175 |
 | Analysis API | Interpret claims, fetch observations, validate evidence and calculate verdicts | `services/api/Dockerfile` | http://127.0.0.1:8002/docs |
 | RAG service | Search Chroma over HTTP and rerank candidate series | `services/rag_api/Dockerfile` | http://127.0.0.1:8001/docs |
+| ERE service (optional) | Serve hash-verified in-sample predictor-selection context | `services/ere/Dockerfile` | Internal only: `http://ere:8003` |
 | Chroma database | Persist metadata chunks and embeddings; serve ingestion and RAG | `chromadb/chroma:1.5.9` image | Internal only: `http://chroma:8000` |
 | Ingestion job | Prepare or reuse the persistent search index before RAG starts | Reuses the RAG image | No HTTP port |
 
@@ -574,6 +623,7 @@ The current system combines pretrained and fine-tuned neural models with a
 | MiniLM cross-encoder | Reads a claim together with each candidate description and scores their relevance to improve ordering | Pretrained model fine-tuned by us on economic-series matching pairs |
 | Jev 1.14.0 | Extracts statements, context, asserted links and structured per-claim selections | Hosted pretrained model; not trained by this project |
 | Typed compiler and deterministic verifier | Validate selected meanings, dates, units and FRED observations, then calculate factual results | Reviewed constraints and exact arithmetic; no learned truth predictor |
+| Optional ERE report | Add frozen in-sample predictor-selection context to matching passed factual gates | Offline fitted monthly lagged model; immutable report serving, no request-time training or causal verdict |
 
 ### Our trained model: MiniLM
 
@@ -597,14 +647,13 @@ percentage points. It abstains when the interpretation or evidence is insufficie
 The numerical verifier is deterministic; it is not a trained time-series predictor.
 
 The [MS3 plan](docs/milestones/ms3/PLAN_ms3_v2.md) extends this foundation with
-the now-implemented argument extraction and a future **Economic Relationship Engine (ERE)** workflow.
-Historical subclaims retain deterministic checks; a selected statistical model
-will add forecasts with evaluated uncertainty and a held-out comparison of
-incremental predictive information. A separate generated explanation will preserve
-the evidence and its limits. Eligibility will be explicit across the catalog;
-validated model coverage will be declared separately. The provider, ERE task/model
-and evaluation details have decision gates. These capabilities are planned, and
-predictive usefulness will not be presented as causal proof.
+argument extraction and an **Economic Relationship Engine (ERE)** workflow.
+The implemented ERE step attaches a frozen in-sample predictor-selection report
+for a narrow monthly CPI-growth/UNRATE profile. Historical subclaims retain their
+deterministic checks and verdicts. Held-out forecasting, evaluated uncertainty,
+broader statistical coverage and a separate generated explanation remain planned.
+The existing report does not establish incremental out-of-sample predictive value
+or causation; those claims need their own evaluation and design decisions.
 
 ## Data and model versions
 
@@ -616,7 +665,8 @@ predictive usefulness will not be presented as causal proof.
 | Embedding model | Frozen EmbeddingGemma encoder with a pinned revision; not trained by this project |
 | Trained reranker | `cross-encoder-16cd8f0835fdc919`; files validated against a hash manifest |
 | Ranking policy | `preserve-rules-dollar-basis-v2`; exact IDs and reviewed rule matches retain priority |
-| Analysis contract | `0.9.0`; graph-linked statement executions/results and factual gates; `verification_check` retains typed calculations |
+| Analysis contract | `0.10.0`; graph-linked factual results/gates and optional typed ERE envelopes; `verification_check` retains typed calculations |
+| ERE service/report | `ere-service-1.0`; profile, method, run/snapshot/report hashes, data vintage and fitted sample accompany the frozen diagnostic |
 | Live observations | Required FRED points with acquisition and realtime provenance, not a frozen truth dataset |
 
 Default Compose volumes are `the-antagonist_chroma`, mounted only by the Chroma
@@ -625,7 +675,8 @@ server at `/data`, for metadata/documents/embeddings, and
 are not stored in Chroma. Recorded regression observations are separate test
 evidence and never an API fallback.
 
-MiniLM is the only project-trained runtime model. `RERANKER_MODE=active` applies
+MiniLM performs project-trained neural inference at request time; the optional
+ERE service returns an offline fitted model-selection report. `RERANKER_MODE=active` applies
 its ordering; `shadow` records a comparison and `off` disables it. Reranking cannot
 recover a candidate absent from retrieval. Training and export do not replace the
 selected artifact automatically. See [model setup](ml/README.md),
@@ -688,9 +739,11 @@ serverless inference and monitoring. It defines catalog-wide eligibility with
 explicit validated model coverage, concrete files/interfaces, evaluation gates,
 owners and a November 4–12 schedule. Debate agents remain optional.
 
-Argument extraction, per-claim verification and factual-gate UI are now implemented
-with Jev 1.14.0. ERE methods, training/cloud deployment and generated explanation
-remain proposed work; the integration does not complete MS3.
+Argument extraction, per-claim verification and factual-gate UI are implemented
+with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
+0.10.0. Held-out ERE evaluation, calibrated forecasts, managed training/cloud
+deployment and generated explanation remain unfinished; this integration does
+not complete MS3.
 Harel's audit is finished; further planning does not wait for additional audits.
 The [milestone index](docs/milestones/ms3/README.md) preserves the earlier plans
 and the unchanged version reviewed by Harel. A discussion record is optional.

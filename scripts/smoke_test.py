@@ -25,7 +25,7 @@ def run(base_url='http://127.0.0.1:5175'):
     responses=[]
     for text,count in CASES:
         body=request(base_url,'/api/v1/analyze',{'text':text,'input_type':'single_claim'})
-        assert body['schema_version']=='0.9.0' and body['submitted_text']==text
+        assert body['schema_version']=='0.10.0' and body['submitted_text']==text
         assert len(body['argument']['statements'])==count
         assert len(body['executions'])==count and len(body['claim_results'])==count
         assert all(e['status']=='verified' for e in body['executions'])

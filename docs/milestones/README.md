@@ -3,6 +3,10 @@
 **Active planning:** [Milestone 3](ms3/README.md), using the November 4 implementation
 plan and a separate method decision record. Planned work is not completed capability.
 
+The current [ERE diagnostic integration](ms3/evidence/ere-stage3-2026-11-06/README.md)
+has local API/UI and real-provider evidence. [Martin's review handoff](ms3/ERE_MARTIN_REVIEW.md)
+separates this delivered slice from remaining forecasting, cloud and acceptance work.
+
 | Milestone | Record and status |
 |---|---|
 | [MS1](ms1/README.md) | Historical proposal record; unknown submitted-artifact identity remains unknown |

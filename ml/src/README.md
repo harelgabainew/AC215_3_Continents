@@ -12,5 +12,8 @@ grounder and composition parser were removed from production; historical copies
 live only in `tests/reference/`.
 
 See the [module map](../README.md) and [current argument flow](../../docs/architecture/argument-verification-flow.md).
-RAG owns locally loaded reranker inference. ERE model/training modules remain
-planned work; Jev is an external model, not a model trained by this project.
+RAG owns locally loaded reranker inference. `antagonist_ml.ere` now contains
+immutable history acquisition, monthly features, predictor selection, the offline
+runner and the lightweight artifact validator used by the ERE report service.
+Held-out evaluation and forecasting remain planned. Jev is an external model,
+not a model trained by this project. See [Martin's review handoff](../../docs/milestones/ms3/ERE_MARTIN_REVIEW.md).

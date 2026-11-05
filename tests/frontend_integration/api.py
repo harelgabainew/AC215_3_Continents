@@ -55,11 +55,18 @@ app = create_app(AnalysisPipeline(retriever=sources, observations=sources))
 # model/RAG/FRED responses. Existing MS2 browser cases remain reference regressions.
 from tests.argument_helpers import RECORDINGS, replay_pipeline
 from pytest import MonkeyPatch
+from antagonist_api.ere_client import EREClient
+from tests.integration.test_argument_ere import ere_pipeline
 reference_pipeline = app.state.pipeline
 
 
 class BrowserPipeline:
     def analyze(self, text, **kwargs):
+        # An explicit test-only scenario, using actual API -> ERE HTTP. The
+        # module and controlled sources are absent from both runtime images.
+        ere, ere_text = ere_pipeline(ere_client=EREClient("http://ere:8003"))
+        if text == ere_text:
+            return ere.analyze(text, **kwargs)
         case = next((key for key,row in RECORDINGS['graphs'].items()
                      if row['prediction']['submitted_text']==text), None)
         if case is None:
