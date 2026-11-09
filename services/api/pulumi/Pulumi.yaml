@@ -1,0 +1,6 @@
+name: antagonist-api
+description: Deploys services/api to Google Cloud Run.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

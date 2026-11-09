@@ -1,0 +1,181 @@
+"use strict";
+
+// Deploys services/api (the analysis API) to Google Cloud Run.
+// Builds services/api/Dockerfile (target: runtime) from the repository root,
+// pushes it to Artifact Registry, stores the provider keys in Secret Manager
+// and runs the image under a dedicated service account.
+
+const path = require("path");
+const pulumi = require("@pulumi/pulumi");
+const gcp = require("@pulumi/gcp");
+const dockerBuild = require("@pulumi/docker-build");
+
+const gcpConfig = new pulumi.Config("gcp");
+const project = gcpConfig.require("project");
+const region = gcpConfig.get("region") || "us-central1";
+
+const config = new pulumi.Config();
+const serviceName = config.get("serviceName") || "antagonist-api";
+const repositoryId = config.get("repositoryId") || "antagonist";
+// The API calls the RAG service over HTTP; it must be reachable from Cloud Run.
+const ragApiUrl = config.require("ragApiUrl");
+const fredApiKey = config.requireSecret("fredApiKey");
+const jevApiKey = config.requireSecret("jevApiKey");
+const logLevel = config.get("logLevel") || "INFO";
+const allowUnauthenticated = config.getBoolean("allowUnauthenticated") ?? false;
+const minInstances = config.getNumber("minInstances") ?? 0;
+const maxInstances = config.getNumber("maxInstances") ?? 3;
+const cpu = config.get("cpu") || "1";
+const memory = config.get("memory") || "1Gi";
+// Each analysis can run up to 300 s and the API responds within 310 s.
+const requestTimeout = config.get("requestTimeout") || "330s";
+
+const repoRoot = path.resolve(__dirname, "..", "..", "..");
+
+// ---- Required Google APIs -------------------------------------------------
+const apis = ["run.googleapis.com", "artifactregistry.googleapis.com", "secretmanager.googleapis.com"].map(
+    (service) =>
+        new gcp.projects.Service(service.split(".")[0], {
+            project,
+            service,
+            disableOnDestroy: false,
+        }),
+);
+
+// ---- Container image ------------------------------------------------------
+const repository = new gcp.artifactregistry.Repository(
+    "images",
+    {
+        project,
+        location: region,
+        repositoryId,
+        format: "DOCKER",
+        description: "The Antagonist container images",
+    },
+    { dependsOn: apis },
+);
+
+const registryServer = `${region}-docker.pkg.dev`;
+const imageName = pulumi.interpolate`${registryServer}/${project}/${repository.repositoryId}/api`;
+const accessToken = gcp.organizations.getClientConfigOutput().accessToken;
+
+// Built with BuildKit (buildx); requires a running Docker daemon.
+const image = new dockerBuild.Image("api-image", {
+    context: { location: repoRoot },
+    dockerfile: { location: path.join(repoRoot, "services", "api", "Dockerfile") },
+    target: "runtime",
+    platforms: [dockerBuild.Platform.Linux_amd64],
+    push: true,
+    tags: [pulumi.interpolate`${imageName}:latest`],
+    registries: [
+        {
+            address: registryServer,
+            username: "oauth2accesstoken",
+            password: pulumi.secret(accessToken),
+        },
+    ],
+});
+// Deploy by digest so every new image rolls out a new Cloud Run revision.
+const imageRef = pulumi.interpolate`${imageName}@${image.digest}`;
+
+// ---- Secrets --------------------------------------------------------------
+const runtimeAccount = new gcp.serviceaccount.Account("api-runtime", {
+    project,
+    accountId: `${serviceName}-run`.slice(0, 30),
+    displayName: "The Antagonist API (Cloud Run runtime)",
+});
+
+function providerSecret(name, envName, value) {
+    const secret = new gcp.secretmanager.Secret(
+        name,
+        {
+            project,
+            secretId: `${serviceName}-${name}`,
+            replication: { auto: {} },
+        },
+        { dependsOn: apis },
+    );
+    const version = new gcp.secretmanager.SecretVersion(`${name}-version`, {
+        secret: secret.id,
+        secretData: value,
+    });
+    const access = new gcp.secretmanager.SecretIamMember(`${name}-access`, {
+        project,
+        secretId: secret.secretId,
+        role: "roles/secretmanager.secretAccessor",
+        member: pulumi.interpolate`serviceAccount:${runtimeAccount.email}`,
+    });
+    return {
+        access,
+        env: {
+            name: envName,
+            valueSource: {
+                // Pin the version so a new key value rolls out a new revision.
+                secretKeyRef: { secret: secret.secretId, version: version.version },
+            },
+        },
+    };
+}
+
+const fredSecret = providerSecret("fred-api-key", "FRED_API_KEY", fredApiKey);
+const jevSecret = providerSecret("jev-api-key", "JEV_API_KEY", jevApiKey);
+
+// ---- Cloud Run service ----------------------------------------------------
+const healthProbe = { httpGet: { path: "/api/v1/health", port: 8000 } };
+
+const service = new gcp.cloudrunv2.Service(
+    "api",
+    {
+        project,
+        name: serviceName,
+        location: region,
+        ingress: "INGRESS_TRAFFIC_ALL",
+        deletionProtection: false,
+        template: {
+            serviceAccount: runtimeAccount.email,
+            timeout: requestTimeout,
+            scaling: { minInstanceCount: minInstances, maxInstanceCount: maxInstances },
+            containers: [
+                {
+                    image: imageRef,
+                    ports: { containerPort: 8000 },
+                    resources: { limits: { cpu, memory } },
+                    envs: [
+                        { name: "RAG_API_URL", value: ragApiUrl },
+                        { name: "LOG_LEVEL", value: logLevel },
+                        fredSecret.env,
+                        jevSecret.env,
+                    ],
+                    startupProbe: {
+                        ...healthProbe,
+                        initialDelaySeconds: 0,
+                        periodSeconds: 5,
+                        timeoutSeconds: 3,
+                        failureThreshold: 12,
+                    },
+                    livenessProbe: {
+                        ...healthProbe,
+                        periodSeconds: 30,
+                        timeoutSeconds: 5,
+                        failureThreshold: 3,
+                    },
+                },
+            ],
+        },
+    },
+    { dependsOn: [...apis, fredSecret.access, jevSecret.access] },
+);
+
+if (allowUnauthenticated) {
+    new gcp.cloudrunv2.ServiceIamMember("api-public-invoker", {
+        project,
+        location: region,
+        name: service.name,
+        role: "roles/run.invoker",
+        member: "allUsers",
+    });
+}
+
+exports.url = service.uri;
+exports.image = imageRef;
+exports.serviceAccount = runtimeAccount.email;
