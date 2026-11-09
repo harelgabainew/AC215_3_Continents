@@ -50,7 +50,7 @@ class ArgumentPipeline:
             context_resolver,
         )
         self.verifier = QuantitativeVerifier()
-        self.ere_client = ere_client if ere_client is not None else EREClient(os.getenv("ERE_API_URL"))
+        self.ere_client = ere_client if ere_client is not None else EREClient(os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"))
 
     def analyze(
         self, text, *, reference_date=None, time_zone="UTC", now=None, cancel_event=None

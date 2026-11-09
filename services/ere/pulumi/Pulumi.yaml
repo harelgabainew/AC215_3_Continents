@@ -1,0 +1,6 @@
+name: antagonist-ere
+description: Deploys services/ere to Google Cloud Run.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

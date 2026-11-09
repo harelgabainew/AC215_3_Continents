@@ -12,7 +12,7 @@ uses `package = false`; Docker and the local development command expose
 | `orchestration/argument_pipeline.py` | Parent context, Jev extraction, independent per-claim grounding/FRED verification and partial failures |
 | `orchestration/argument_gate.py` | Factual prerequisites for asserted relationships; no ERE/causality verdict |
 | `orchestration/ere_adapter.py` | Exact-profile mapping after passed facts; shared ERE budget, request reuse and context attachment |
-| `ere_client.py` | Internal HTTP report client with bounded reads, cancellation, typed outcomes and validated identities |
+| `ere_client.py` | Internal HTTP report client with bounded reads, cancellation, typed outcomes and validated identities; optional `ERE_AUTH=google-id-token` attaches a cached Cloud Run metadata-server ID token (audience = `ERE_API_URL`) within the same budget; forwards the request's `X-Request-ID` so ERE logs share its `correlation_id` |
 | `retrieval.py` | RAG HTTP adapter, catalog compatibility and indexed exact-ID/phrase supplementation |
 | `observations.py` | Bounded FRED requests, shared acquisition policy and observation validation |
 | `verification/quantitative_verifier.py`, `verification/compositional_verifier.py` | Deterministic calculations and evidence/eligibility checks |

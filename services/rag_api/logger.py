@@ -1,6 +1,7 @@
 """JSON logs with a per-request correlation ID.
 
-Keep identical to services/rag_api/logger.py; the two images share no package.
+Keep identical across services/api, services/rag_api and services/ere; the images
+share no package.
 Never log submitted claim text (REQ-NFR-004): log `text_fields(...)` instead.
 """
 
@@ -36,6 +37,9 @@ class SafeJsonFormatter(jsonlogger.JsonFormatter):  # type: ignore
         message_dict: dict[str, Any],
     ) -> None:
         super().add_fields(log_data, record, message_dict)
+        # Cloud Logging reads `severity` from JSON lines (stderr here); `levelname` stays for
+        # existing queries.
+        log_data["severity"] = record.levelname
         if self.service is not None:
             log_data["service"] = self.service
         cor_id = correlation_id_ctx.get()

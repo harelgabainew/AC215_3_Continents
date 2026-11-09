@@ -1,6 +1,8 @@
 """HTTP service integration with verified synthetic bundles, never live FRED."""
 
+import io
 import json
+import logging
 from pathlib import Path
 import subprocess
 import sys
@@ -11,6 +13,7 @@ from fastapi.testclient import TestClient
 
 from antagonist_contracts import ERERequest, EREResponse
 from antagonist_ere import main as service
+from antagonist_ere.logger import SafeJsonFormatter
 from antagonist_ml.ere.artifacts import load_bundle
 from tests.ml.test_ere_artifacts import synthetic_bundle
 
@@ -150,30 +153,108 @@ def test_loaded_report_is_reused_until_restart_even_if_disk_changes(synthetic_bu
     assert restarted.get("/api/v1/ready").status_code == 503
 
 
-def test_service_logs_status_and_server_request_id_without_body_or_paths(synthetic_bundle, caplog):
+@pytest.fixture
+def logs():
+    """Capture every log line as the production JSON formatter writes it."""
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(SafeJsonFormatter("%(levelname)s %(name)s %(message)s", service="ere"))
+    root = logging.getLogger()
+    level = root.level
+    root.addHandler(handler)
+    root.setLevel(logging.DEBUG)
+    yield stream
+    root.removeHandler(handler)
+    root.setLevel(level)
+
+
+def lines(stream, message=None):
+    parsed = [json.loads(line) for line in stream.getvalue().splitlines()]
+    return [line for line in parsed if message is None or line["message"] == message]
+
+
+def test_service_logs_caller_request_id_without_body_query_or_paths(synthetic_bundle, logs):
     directory, profile, _, _ = synthetic_bundle
     client = TestClient(service.create_app(artifact_dir=directory))
     payload = request_payload(profile)
     payload["private_extra"] = "private-body-marker"
-    service.LOGGER.addHandler(caplog.handler)
-    try:
-        response = client.post(
-            "/api/v1/relationships/analyze?token=private-query-marker", json=payload,
-            headers={"X-Request-ID": "untrusted-caller-request-id"},
-        )
-    finally:
-        service.LOGGER.removeHandler(caplog.handler)
-    records = [json.loads(record.getMessage()) for record in caplog.records
-               if record.name == service.LOGGER.name]
-    assert len(records) == 1
-    event = records[0]
-    assert event["event"] == "ere_request"
-    assert event["status"] == 422
-    assert event["request_id"] == response.headers["x-request-id"]
-    assert event["duration_ms"] >= 0
-    encoded = json.dumps(records)
-    for marker in ("private-body-marker", "private-query-marker", "untrusted-caller-request-id", str(directory)):
-        assert marker not in encoded
+    response = client.post(
+        "/api/v1/relationships/analyze?token=private-query-marker", json=payload,
+        headers={"X-Request-ID": "api-request-42", "Authorization": "Bearer private-credential-marker"},
+    )
+    assert response.status_code == 422
+    assert response.headers["x-request-id"] == "api-request-42"
+    assert response.headers["cache-control"] == "no-store"
+    [invalid] = lines(logs, "ere_request_invalid")
+    assert (invalid["severity"], invalid["error_count"]) == ("WARNING", 1)
+    [request] = lines(logs, "request_completed")
+    assert (request["service"], request["severity"], request["levelname"]) == ("ere", "WARNING", "WARNING")
+    assert (request["path"], request["status_code"]) == ("/api/v1/relationships/analyze", 422)
+    assert request["duration_ms"] >= 0
+    assert invalid["correlation_id"] == request["correlation_id"] == "api-request-42"
+    for marker in ("private-body-marker", "private-query-marker", "private-credential-marker", str(directory)):
+        assert marker not in logs.getvalue()
+
+
+def test_unsafe_request_id_is_replaced_and_refusals_keep_headers(synthetic_bundle, logs):
+    directory, _, _, _ = synthetic_bundle
+    client = TestClient(service.create_app(artifact_dir=directory))
+    response = client.post(
+        "/api/v1/relationships/analyze", content=b"x" * (service.MAX_BODY_BYTES + 1),
+        headers={"Content-Type": "application/json", "X-Request-ID": "not safe!"},
+    )
+    assert response.status_code == 413
+    request_id = response.headers["x-request-id"]
+    assert request_id != "not safe!" and len(request_id) == 32
+    assert response.headers["cache-control"] == "no-store"
+    [request] = lines(logs, "request_completed")
+    assert (request["correlation_id"], request["status_code"]) == (request_id, 413)
+    assert "not safe!" not in logs.getvalue()
+
+
+def test_bundle_load_and_completed_analysis_are_logged(synthetic_bundle, logs):
+    directory, profile, _, manifest = synthetic_bundle
+    client = TestClient(service.create_app(artifact_dir=directory))
+    [loaded] = lines(logs, "ere_bundle_loaded")
+    assert (loaded["service"], loaded["severity"]) == ("ere", "INFO")
+    assert loaded["profile_id"] == profile["profile_id"]
+    assert loaded["run_id"] == manifest["run_id"]
+    assert loaded["report_sha256"] == client.get("/api/v1/ready").json()["report_sha256"]
+    assert lines(logs, "request_completed")[-1]["severity"] == "DEBUG"
+    client.post("/api/v1/relationships/analyze", json=request_payload(profile),
+                headers={"X-Request-ID": "api-request-43"})
+    [done] = lines(logs, "ere_analysis_completed")
+    assert done == {**done, "severity": "INFO", "correlation_id": "api-request-43",
+                    "analysis_id": "analysis-1", "link_id": "L1", "profile_id": profile["profile_id"],
+                    "status": "completed", "code": "diagnostic_completed"}
+    assert "claim_window" not in done and str(directory) not in logs.getvalue()
+
+
+@pytest.mark.parametrize(("failure", "code", "severity"), [
+    ("unconfigured", "artifact_unconfigured", "WARNING"),
+    ("missing", None, "ERROR"),
+    ("tampered", None, "ERROR"),
+])
+def test_unavailable_bundle_logs_code_without_artifact_path(synthetic_bundle, logs, failure, code, severity):
+    directory, profile, _, _ = synthetic_bundle
+    if failure == "unconfigured":
+        directory = ""
+    elif failure == "missing":
+        directory = directory / "private-path-must-not-leak"
+    else:
+        (directory / "report.json").write_text('{"secret": "must-not-leak"}')
+    client = TestClient(service.create_app(artifact_dir=directory))
+    [unavailable] = lines(logs, "ere_bundle_unavailable")
+    ready = client.get("/api/v1/ready").json()
+    assert unavailable["severity"] == severity
+    assert unavailable["code"] == ready["code"] == (code or ready["code"])
+    client.post("/api/v1/relationships/analyze", json=request_payload(profile))
+    [done] = lines(logs, "ere_analysis_completed")
+    assert (done["severity"], done["status"], done["code"]) == ("WARNING", "unavailable", ready["code"])
+    encoded = logs.getvalue()
+    assert "must-not-leak" not in encoded
+    if failure != "unconfigured":
+        assert str(directory) not in encoded
 
 
 def test_service_load_needs_no_scientific_or_acquisition_modules(synthetic_bundle):
@@ -215,3 +296,27 @@ def test_real_service_response_passes_application_client_validation(synthetic_bu
     assert response.link_id == "L1"
     assert response.result.run_id == manifest["run_id"]
     assert response.result.snapshot_id == report["snapshot_id"]
+
+
+def test_api_request_id_reaches_service_logs_through_the_client(synthetic_bundle, logs):
+    from antagonist_api.ere_client import EREClient
+    from antagonist_api.logger import correlation_id_ctx
+
+    directory, profile, _, _ = synthetic_bundle
+    server = TestClient(service.create_app(artifact_dir=directory))
+
+    def bridge(request):
+        response = server.post(request.url.path, content=request.content, headers={
+            "Content-Type": "application/json", "X-Request-ID": request.headers["X-Request-ID"],
+        })
+        return httpx.Response(response.status_code, content=response.content, headers=response.headers)
+
+    client = EREClient("http://ere", transport=httpx.MockTransport(bridge))
+    token = correlation_id_ctx.set("api-request-44")
+    try:
+        assert client.analyze(ERERequest.model_validate(request_payload(profile))).status == "completed"
+    finally:
+        correlation_id_ctx.reset(token)
+    [done] = lines(logs, "ere_analysis_completed")
+    [request] = lines(logs, "request_completed")
+    assert done["correlation_id"] == request["correlation_id"] == "api-request-44"

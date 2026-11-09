@@ -2,11 +2,8 @@
 
 import asyncio
 from decimal import Decimal
-import json
 import logging
 import os
-from time import monotonic
-from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -16,13 +13,10 @@ from pydantic import ValidationError
 from antagonist_contracts.ere import ERERequest, EREResponse, ERESelectionResult
 from antagonist_ml.ere.artifacts import BundleError, load_bundle
 
+from .logger import add_request_logging, setup_logging
+
+# No raw input, query strings, caller headers, credentials or file paths in logs.
 LOGGER = logging.getLogger(__name__)
-LOGGER.setLevel(logging.INFO)
-if not LOGGER.handlers:
-    handler = logging.StreamHandler()
-    handler.setFormatter(logging.Formatter("%(message)s"))
-    LOGGER.addHandler(handler)
-LOGGER.propagate = False
 MAX_BODY_BYTES = 32_768
 BODY_READ_SECONDS = 10
 
@@ -139,24 +133,30 @@ def create_app(*, artifact_dir=None, loader=load_bundle):
             unavailable_code = "invalid_artifact"
     app.state.result = result
     app.state.unavailable_code = unavailable_code
+    if result is not None:
+        LOGGER.info("ere_bundle_loaded", extra={
+            "profile_id": result.profile_id, "run_id": result.run_id,
+            "report_sha256": result.report_sha256,
+        })
+    else:
+        # The code only: the configured directory is deployment detail.
+        LOGGER.log(logging.WARNING if not configured else logging.ERROR,
+                   "ere_bundle_unavailable", extra={"code": unavailable_code})
 
     @app.middleware("http")
-    async def request_metadata(request: Request, call_next):
-        request_id = str(uuid4())
-        started = monotonic()
+    async def no_store(request: Request, call_next):
         response = await call_next(request)
-        response.headers["X-Request-ID"] = request_id
         response.headers["Cache-Control"] = "no-store"
-        # No raw input, query strings, caller headers, credentials or file paths.
-        LOGGER.info(json.dumps({
-            "event": "ere_request", "request_id": request_id,
-            "status": response.status_code,
-            "duration_ms": round((monotonic() - started) * 1000),
-        }))
         return response
 
+    # Outermost: accepts a safe caller X-Request-ID (the API forwards its own) or
+    # generates one, and logs one line per request, including 408/413 refusals.
+    add_request_logging(app, frozenset({"/api/v1/health", "/api/v1/ready"}))
+
     @app.exception_handler(RequestValidationError)
-    async def invalid_request(_request, _exc):
+    async def invalid_request(_request, exc):
+        # Error count only; validation details echo submitted values.
+        LOGGER.warning("ere_request_invalid", extra={"error_count": len(exc.errors())})
         return JSONResponse(
             status_code=422,
             content={"error": {"code": "invalid_request", "message": "Provide a valid typed diagnostic request; see the service schema."}},
@@ -200,6 +200,12 @@ def create_app(*, artifact_dir=None, loader=load_bundle):
         )}
 
         def respond(status, code, message, *, payload=None, http_status=200):
+            LOGGER.log(
+                logging.WARNING if status == "unavailable" else logging.INFO,
+                "ere_analysis_completed",
+                extra={"analysis_id": request.analysis_id, "link_id": request.link_id,
+                       "profile_id": request.profile_id, "status": status, "code": code},
+            )
             envelope = EREResponse(**identity, status=status, code=code, message=message, result=payload)
             return JSONResponse(status_code=http_status, content=envelope.model_dump(mode="json"))
 
@@ -220,4 +226,6 @@ def create_app(*, artifact_dir=None, loader=load_bundle):
     return app
 
 
+# Before create_app so the import-time bundle line is JSON.
+setup_logging("ere")
 app = create_app()

@@ -21,3 +21,11 @@ COPY pytest.ini pytest.ini
 COPY scripts/smoke_ere.py scripts/smoke_ere.py
 ENV PYTHONPATH=/app/services/api/src
 CMD ["python", "-m", "pytest", "-q", "tests/ere", "tests/ml/test_ere_artifacts.py", "tests/contracts/test_ere_contracts.py", "tests/unit/test_ere_client.py"]
+
+# Cloud Run image with the frozen bundle baked in (services/ere/pulumi). Build only
+# with the named context: --build-context ere-bundle=<bundle directory>.
+FROM runtime AS cloudrun
+USER root
+COPY --from=ere-bundle . /app/ere-bundle
+RUN chmod -R a+rX,go-w /app/ere-bundle
+USER 10001:10001

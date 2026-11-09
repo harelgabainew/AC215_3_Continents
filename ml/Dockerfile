@@ -19,6 +19,11 @@ COPY tests tests
 COPY pytest.ini pytest.ini
 CMD ["python", "-m", "pytest", "-q", "tests/ml/test_ere_features.py", "tests/ml/test_ere_selection.py", "tests/ml/test_ere_history.py", "tests/ml/test_ere_runner.py"]
 
+# Vertex AI pipeline steps (services/ere/vertexpipeline): the ere image plus the
+# stdlib-only step package, run as `python -m ere_pipeline_steps.<step>` from /app.
+FROM ere AS ere-pipeline
+COPY services/ere/vertexpipeline/ere_pipeline_steps /app/ere_pipeline_steps
+
 FROM runtime AS tests
 RUN uv sync --project ml --locked
 COPY tests tests

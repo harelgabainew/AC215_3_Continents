@@ -19,6 +19,10 @@ const serviceName = config.get("serviceName") || "antagonist-api";
 const repositoryId = config.get("repositoryId") || "antagonist";
 // The API calls the RAG service over HTTP; it must be reachable from Cloud Run.
 const ragApiUrl = config.require("ragApiUrl");
+// Optional ERE statistical-context service, deployed by services/ere/pulumi as a
+// private Cloud Run service. Set to that stack's fully qualified name, e.g.
+// `organization/antagonist-ere/dev`. Leave unset to deploy without ERE.
+const ereStackName = config.get("ereStack");
 const fredApiKey = config.requireSecret("fredApiKey");
 const jevApiKey = config.requireSecret("jevApiKey");
 const logLevel = config.get("logLevel") || "INFO";
@@ -120,6 +124,29 @@ function providerSecret(name, envName, value) {
 const fredSecret = providerSecret("fred-api-key", "FRED_API_KEY", fredApiKey);
 const jevSecret = providerSecret("jev-api-key", "JEV_API_KEY", jevApiKey);
 
+// ---- ERE access -----------------------------------------------------------
+// The ERE service has no invokers of its own. This stack grants only the API
+// runtime account roles/run.invoker on it, and the API attaches a Google ID
+// token (audience = ERE URL) from the metadata server on each call.
+let ereEnvs = [];
+let ereInvoker = [];
+if (ereStackName) {
+    const ere = new pulumi.StackReference(ereStackName);
+    const ereUrl = ere.requireOutput("url");
+    const invoker = new gcp.cloudrunv2.ServiceIamMember("ere-api-invoker", {
+        project: ere.requireOutput("project"),
+        location: ere.requireOutput("region"),
+        name: ere.requireOutput("serviceName"),
+        role: "roles/run.invoker",
+        member: pulumi.interpolate`serviceAccount:${runtimeAccount.email}`,
+    });
+    ereEnvs = [
+        { name: "ERE_API_URL", value: ereUrl },
+        { name: "ERE_AUTH", value: "google-id-token" },
+    ];
+    ereInvoker = [invoker];
+}
+
 // ---- Cloud Run service ----------------------------------------------------
 const healthProbe = { httpGet: { path: "/api/v1/health", port: 8000 } };
 
@@ -145,6 +172,7 @@ const service = new gcp.cloudrunv2.Service(
                         { name: "LOG_LEVEL", value: logLevel },
                         fredSecret.env,
                         jevSecret.env,
+                        ...ereEnvs,
                     ],
                     startupProbe: {
                         ...healthProbe,
@@ -163,7 +191,7 @@ const service = new gcp.cloudrunv2.Service(
             ],
         },
     },
-    { dependsOn: [...apis, fredSecret.access, jevSecret.access] },
+    { dependsOn: [...apis, fredSecret.access, jevSecret.access, ...ereInvoker] },
 );
 
 if (allowUnauthenticated) {
@@ -179,3 +207,4 @@ if (allowUnauthenticated) {
 exports.url = service.uri;
 exports.image = imageRef;
 exports.serviceAccount = runtimeAccount.email;
+exports.ereApiUrl = ereEnvs.length ? ereEnvs[0].value : "";
