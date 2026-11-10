@@ -71,7 +71,10 @@ records the current rerun, fixed defects and remaining coverage limits.
 The standalone [ERE report service](../services/ere/README.md) has additional
 tests in `tests/ere/`, artifact validation in `tests/ml/test_ere_artifacts.py`,
 standalone schemas in `tests/contracts/test_ere_contracts.py` and client failure/
-deadline checks in `tests/unit/test_ere_client.py`. The `ere-offline` CI job also
+deadline checks (including mocked Cloud Run ID-token
+authentication and `X-Request-ID` forwarding) in `tests/unit/test_ere_client.py`.
+`tests/ere/test_service.py` also checks the service's JSON log events, request-ID
+correlation and exclusion of bodies, credentials and artifact paths. The `ere-offline` CI job also
 builds `services/ere/Dockerfile --target tests` and runs it without network access.
 This lightweight service image does not install the scientific extra. Real HTTP
 and Docker evidence is recorded in the [stage 2 report](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).

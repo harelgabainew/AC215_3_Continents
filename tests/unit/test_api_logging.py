@@ -72,7 +72,7 @@ def test_analysis_logs_outcome_and_timings_without_claim_text(pipeline, logs):
     assert done["series_id"] == "UNRATE"
     assert {"retrieval_ms", "observations_ms", "duration_ms"} <= done.keys()
     [request] = lines(logs, "request_completed")
-    assert request["levelname"] == "INFO"
+    assert request["levelname"] == request["severity"] == "INFO"
     assert (request["method"], request["path"], request["status_code"]) == (
         "POST",
         "/api/v1/analyze",

@@ -1,0 +1,15 @@
+{
+  "name": "antagonist-ere-pulumi",
+  "private": true,
+  "description": "Pulumi program that deploys the ERE Vertex AI pipeline and the ERE Cloud Run service.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@pulumi/docker-build": "^0.0.23",
+    "@pulumi/gcp": "^8.30.0",
+    "@pulumi/pulumi": "^3.170.0",
+    "js-yaml": "^4.3.2"
+  }
+}

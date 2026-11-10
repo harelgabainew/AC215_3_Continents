@@ -27,7 +27,12 @@ invalid artifact leaves liveness available and readiness false. The service load
 the bundle once at process creation; restart it to validate and serve a new
 immutable version. Mount the bundle read-only in containers. No provider
 credentials are needed. The service is intended for an internal network or a
-loopback listener; cloud exposure requires the deployment authentication design.
+loopback listener. For Cloud Run, [pulumi/](pulumi/README.md) deploys it as a
+private, IAM-only service invoked by the API runtime service account, together
+with the [Vertex AI pipeline](vertexpipeline/README.md) that produces bundles in
+Cloud Storage. A promoted pipeline run is mounted read-only (`bundleRun`); the
+`cloudrun` Docker target instead copies a local bundle from the named build
+context `ere-bundle` (`bundlePath`). No cloud deployment has been recorded yet.
 
 The scientific stack is unnecessary for report serving. The service depends on
 the lightweight shared contracts and artifact validator, not on training imports.
@@ -49,6 +54,17 @@ Compose network; it publishes no host port. To connect the application, also set
 attachment. Publishing the hosted frontend is a separate release operation.
 
 ## Verification
+
+After a Cloud Run deployment, `node services/ere/e2e-local-tester.js` checks the
+deployed API -> ERE hop from your machine. It confirms an unauthenticated call is
+refused, takes an ID token as the API runtime service account (audience = ERE URL),
+checks readiness, sends a matching analysis request and a year-over-year request
+that must be refused, and finds the request's `X-Request-ID` as ERE's
+`correlation_id` in Cloud Logging. It needs `gcloud`, the Pulumi stacks (or
+`ERE_URL`/`API_SA`), and `roles/iam.serviceAccountTokenCreator` for your user on
+the API runtime service account; it never changes IAM and prints the grant command
+if impersonation is refused. It does not exercise the API's metadata-server token
+path, which runs only inside Cloud Run.
 
 The `tests` Docker target includes the lightweight service, artifact, contract
 and API-client checks. It needs no scientific extra or provider credentials:
@@ -118,8 +134,20 @@ different series or a year-over-year inflation definition return
 `unsupported/period_out_of_scope`. These are HTTP 200 typed outcomes. Missing or
 invalid bundles return HTTP 503 with `unavailable`; malformed requests return a
 sanitized 422. POST bodies are bounded to 32 KiB and a ten-second acquisition
-window. The server generates an `X-Request-ID`, disables response caching and logs
-status/duration/request ID without raw bodies, query strings or artifact paths.
+window. Responses disable caching.
+
+Logs are JSON lines on stdout from `src/antagonist_ere/logger.py`, a copy of the
+API and RAG loggers. Each line carries `service: "ere"`, `severity` (read by Cloud
+Logging; `levelname` is kept) and, during a request, `correlation_id`. A safe
+incoming `X-Request-ID` (1-64 of `A-Za-z0-9._-`) becomes the correlation ID and is
+echoed; otherwise the server generates one. The API client forwards its own request
+ID, so one search spans both services, for example
+`jsonPayload.correlation_id="<id>"` with `resource.labels.service_name` matching
+the API or ERE service. Events are `request_completed` per request (probes at
+DEBUG), `ere_bundle_loaded` (profile, run, report hash) or `ere_bundle_unavailable`
+(code only) at startup, `ere_analysis_completed` (analysis/link/profile IDs, status,
+code) and `ere_request_invalid` (error count). Logs never contain raw bodies, query
+strings, caller headers, credentials or artifact paths.
 
 ## Integration boundary
 

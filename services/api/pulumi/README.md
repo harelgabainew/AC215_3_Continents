@@ -13,6 +13,14 @@ Status: deployment code only; no cloud deployment has been recorded yet.
 - a runtime service account that can read only those two secrets;
 - a Cloud Run v2 service on port 8000 with `/api/v1/health` startup and liveness probes.
 
+When `ereStack` is set, it also reads the [ERE stack](../../ere/pulumi/README.md)
+outputs, grants the API runtime service account `roles/run.invoker` on the private
+ERE Cloud Run service, and sets `ERE_API_URL` (the ERE service URL) and
+`ERE_AUTH=google-id-token` so the API attaches a metadata-server ID token to each
+ERE call. No other identity is granted access by these stacks. Deploy the ERE
+stack first. Without `ereStack`, `ERE_API_URL` is unset and statistical context
+is disabled.
+
 The RAG service is **not** deployed by this program. Set `ragApiUrl` to a RAG API
 reachable from Cloud Run; until it is, `/api/v1/ready` stays 503 and analyses fail.
 
@@ -34,6 +42,8 @@ pulumi config set gcp:region us-central1
 pulumi config set ragApiUrl https://<rag-service-url>
 pulumi config set --secret fredApiKey <key>
 pulumi config set --secret jevApiKey <key>
+# Optional, after deploying services/ere/pulumi:
+pulumi config set ereStack <org>/antagonist-ere/<stack>
 pulumi up
 ```
 
@@ -50,6 +60,7 @@ calls the deployed service with your `gcloud` identity token (default path
 | `gcp:region` | `us-central1` | Region for Cloud Run and Artifact Registry |
 | `ragApiUrl` | required | Sets `RAG_API_URL` |
 | `fredApiKey`, `jevApiKey` | required (secret) | Stored in Secret Manager |
+| `ereStack` | unset | Fully qualified ERE stack name; sets `ERE_API_URL`/`ERE_AUTH` and grants the API `run.invoker` on ERE |
 | `serviceName` | `antagonist-api` | Cloud Run service and secret name prefix |
 | `repositoryId` | `antagonist` | Artifact Registry repository |
 | `allowUnauthenticated` | `false` | Grants `roles/run.invoker` to `allUsers` |
