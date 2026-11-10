@@ -6,3 +6,4 @@ config:
     secure: AAABAIKn85M0dth9dnZ9Ew+E0XmwK5jiQnScCrsqHzKaw+wo9uP8dKzVEMy3Xfac/qKr1U8p3IlFAA0HqU7A0y9i0mIlA/a8bfREEvu2N2iYz4KOKbwsGwHQ/ak3MYqjEpPDNqY+jOf+nPzKWus3yvV/ePmVVsq9gHPUHcmxtXdva0DCyJMW4hD7rA==
   antagonist-api:ereStack: pamelafahimhlaing-gmail-com-org/antagonist-ere/dev
   antagonist-api:ragStack: pamelafahimhlaing-gmail-com-org/antagonist-rag/dev
+  antagonist-api:authStack: pamelafahimhlaing-gmail-com-org/antagonist-auth/dev

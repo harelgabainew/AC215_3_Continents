@@ -124,6 +124,7 @@ not evidence of a successful GitHub run. Live snapshot acquisition is an explici
 | `unit/test_api_logging.py`, `unit/test_rag_logging.py` | Request correlation, stage failures, readiness logs and exclusion of query text, keys and full request URLs |
 | `unit/test_data_integrity.py`, `../scripts/check_data_integrity.py` | Source manifest validation and DVC pointer metadata; independent of remote artifact availability |
 | `unit/test_retrieval_adapter.py` | Catalog, embedding/document policy compatibility, chunk provenance and malformed responses |
+| `unit/test_api_auth.py` | Firebase ID-token sign-in (`AUTH_MODE=firebase`) with locally signed RS256 tokens: protected routes, 401/403/503 cases, allowlist, no token or email in logs, CORS preflight |
 | `unit/test_rag_auth.py` | Mocked Cloud Run ID-token authentication to a private RAG service (`RAG_AUTH`): audience, caching, refresh, 401/403 invalidation, credential failures, no token in logs |
 | `unit/test_reranker.py`, additional `test_rag_api.py` cases | Active/shadow/off behavior, rule/dollar-unit priority, stable ordering, file hashes, failure fallback and bounded concurrency |
 | `ml/test_reranker_export.py` | Complete immutable checkpoint export and recorded-weight validation |

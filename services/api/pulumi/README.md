@@ -30,6 +30,19 @@ does, through `services/rag_api`); the variable and network path are in place fo
 direct use or a co-located RAG. Without `dataStack`, the service has no VPC access
 and `CHROMA_URL` is unset.
 
+When `authStack` is set, it reads the [auth stack](../../auth/pulumi/README.md)
+outputs and sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` (the stack's
+`audience`) and `AUTH_ALLOWED_EMAILS` (its `allowedEmails`, comma-separated). Every
+route except `/api/v1/health` then requires a Firebase ID token from a verified,
+allowlisted Google account. Cloud Run's IAM check accepts only Google identity
+tokens for granted accounts and would reject every Firebase token before the API
+sees it, so with `authStack` the service also allows unauthenticated invocation
+(`allowUnauthenticated` defaults to `true`) and the API enforces sign-in. Without
+`authStack`, no token is checked by the API and the service stays IAM-only.
+
+`corsOrigins` (a list) sets `CORS_ALLOWED_ORIGINS` for browsers that call the API
+directly from another origin. Unset, no CORS headers are sent.
+
 The RAG service is **not** deployed by this program. Set exactly one of:
 
 - `ragStack`: the [RAG stack](../../rag_api/pulumi/README.md)'s fully qualified
@@ -78,10 +91,35 @@ pulumi up
 `pulumi stack output chromaUrl` prints the internal Chroma URL (empty without
 `dataStack`).
 
-`pulumi stack output url` prints the service URL. The service requires IAM
-authentication unless `allowUnauthenticated` is `true`. `node tester.js [path]`
-calls the deployed service with your `gcloud` identity token (default path
-`/api/v1/health`; set `API_URL` to skip the stack lookup).
+### Sign-in (Firebase)
+
+Deploy the [auth stack](../../auth/pulumi/README.md) first. Then, from this
+directory:
+
+```powershell
+pulumi config set authStack pamelafahimhlaing-gmail-com-org/antagonist-auth/dev
+pulumi up   # rebuilds the image and rolls out a revision with AUTH_* set
+```
+
+Get a Firebase ID token with `node token-helper.js` in `services/auth/pulumi`, then:
+
+```powershell
+API_TOKEN=<token> node tester.js /api/v1/examples
+```
+
+`/api/v1/health` stays open for Cloud Run's probes. To change who has access,
+edit `allowedEmails` and run `pulumi up` in the auth stack, then `pulumi up` here:
+`AUTH_ALLOWED_EMAILS` changes, so a new revision rolls out. Tokens are bearer
+credentials; tester.js never prints them.
+
+### Calling the service
+
+`pulumi stack output url` prints the service URL. Without `authStack`, the service
+requires IAM authentication unless `allowUnauthenticated` is `true`. `node
+tester.js [path]` calls the deployed service (default path `/api/v1/health`; set
+`API_URL` to skip the stack lookup). It sends `API_TOKEN` when set (a Firebase ID
+token, needed with `authStack`), otherwise your `gcloud` identity token, which
+works only without `authStack`.
 
 ## Configuration
 
@@ -96,7 +134,9 @@ calls the deployed service with your `gcloud` identity token (default path
 | `dataStack` | unset | Fully qualified data stack name; adds Direct VPC egress with the Chroma client tag and sets `CHROMA_URL`. Subnet must be in `gcp:region` |
 | `serviceName` | `antagonist-api` | Cloud Run service and secret name prefix |
 | `repositoryId` | `antagonist` | Artifact Registry repository |
-| `allowUnauthenticated` | `false` | Grants `roles/run.invoker` to `allUsers` |
+| `authStack` | unset | Fully qualified auth stack name; sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` and `AUTH_ALLOWED_EMAILS` |
+| `corsOrigins` | unset | List of browser origins; sets `CORS_ALLOWED_ORIGINS` |
+| `allowUnauthenticated` | `true` with `authStack`, else `false` | Grants `roles/run.invoker` to `allUsers`. With `authStack`, `false` makes Cloud Run reject Firebase tokens (warning); without it, `true` leaves the API fully open |
 | `minInstances` / `maxInstances` | `0` / `3` | Autoscaling bounds |
 | `cpu` / `memory` | `1` / `1Gi` | Container limits |
 | `requestTimeout` | `330s` | Above the API's 310-second response limit |

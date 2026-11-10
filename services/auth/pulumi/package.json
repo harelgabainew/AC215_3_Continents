@@ -1,0 +1,13 @@
+{
+  "name": "antagonist-auth-pulumi",
+  "private": true,
+  "description": "Pulumi program that configures Firebase Authentication with Google sign-in.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@pulumi/gcp": "^8.30.0",
+    "@pulumi/pulumi": "^3.170.0"
+  }
+}
