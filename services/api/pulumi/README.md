@@ -21,6 +21,15 @@ ERE call. No other identity is granted access by these stacks. Deploy the ERE
 stack first. Without `ereStack`, `ERE_API_URL` is unset and statistical context
 is disabled.
 
+When `dataStack` is set, it reads the [data stack](../../data/pulumi/README.md)
+outputs and attaches the service to that VPC with Direct VPC egress
+(`PRIVATE_RANGES_ONLY`, so public endpoints keep their normal internet path),
+tagged with the data stack's `chromaClientTag` so the Chroma firewall admits it.
+It also sets `CHROMA_URL`. The API code does not read `CHROMA_URL` today (RAG
+does, through `services/rag_api`); the variable and network path are in place for
+direct use or a co-located RAG. Without `dataStack`, the service has no VPC access
+and `CHROMA_URL` is unset.
+
 The RAG service is **not** deployed by this program. Set `ragApiUrl` to a RAG API
 reachable from Cloud Run; until it is, `/api/v1/ready` stays 503 and analyses fail.
 
@@ -47,6 +56,19 @@ pulumi config set ereStack <org>/antagonist-ere/<stack>
 pulumi up
 ```
 
+### Chroma access
+
+Deploy the [data stack](../../data/pulumi/README.md) first, in the same region as this stack (its subnet
+must be in `gcp:region`). Then, from this directory:
+
+```powershell
+pulumi config set dataStack <org>/antagonist-data/<stack>
+pulumi up
+```
+
+`pulumi stack output chromaUrl` prints the internal Chroma URL (empty without
+`dataStack`).
+
 `pulumi stack output url` prints the service URL. The service requires IAM
 authentication unless `allowUnauthenticated` is `true`. `node tester.js [path]`
 calls the deployed service with your `gcloud` identity token (default path
@@ -61,6 +83,7 @@ calls the deployed service with your `gcloud` identity token (default path
 | `ragApiUrl` | required | Sets `RAG_API_URL` |
 | `fredApiKey`, `jevApiKey` | required (secret) | Stored in Secret Manager |
 | `ereStack` | unset | Fully qualified ERE stack name; sets `ERE_API_URL`/`ERE_AUTH` and grants the API `run.invoker` on ERE |
+| `dataStack` | unset | Fully qualified data stack name; adds Direct VPC egress with the Chroma client tag and sets `CHROMA_URL`. Subnet must be in `gcp:region` |
 | `serviceName` | `antagonist-api` | Cloud Run service and secret name prefix |
 | `repositoryId` | `antagonist` | Artifact Registry repository |
 | `allowUnauthenticated` | `false` | Grants `roles/run.invoker` to `allUsers` |

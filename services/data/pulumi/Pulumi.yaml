@@ -1,0 +1,6 @@
+name: antagonist-data
+description: Deploys the private Chroma vector store and the Cloud Run ingest job.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
