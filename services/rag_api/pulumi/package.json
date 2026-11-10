@@ -1,0 +1,13 @@
+{
+  "name": "antagonist-rag-pulumi",
+  "private": true,
+  "description": "Pulumi program that deploys the RAG API to Cloud Run.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@pulumi/gcp": "^8.30.0",
+    "@pulumi/pulumi": "^3.170.0"
+  }
+}

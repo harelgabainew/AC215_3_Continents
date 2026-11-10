@@ -17,8 +17,16 @@ const region = gcpConfig.get("region") || "us-central1";
 const config = new pulumi.Config();
 const serviceName = config.get("serviceName") || "antagonist-api";
 const repositoryId = config.get("repositoryId") || "antagonist";
-// The API calls the RAG service over HTTP; it must be reachable from Cloud Run.
-const ragApiUrl = config.require("ragApiUrl");
+// The API calls the RAG service over HTTP. Set exactly one of:
+//   ragStack: the RAG stack's fully qualified name (services/rag_api/pulumi),
+//     e.g. `organization/antagonist-rag/dev`. RAG is private; this stack grants
+//     only the API runtime account roles/run.invoker on it.
+//   ragApiUrl: any other RAG API URL reachable from Cloud Run.
+const ragStackName = config.get("ragStack");
+const ragApiUrl = config.get("ragApiUrl");
+if (!ragStackName === !ragApiUrl) {
+    throw new pulumi.RunError("Set exactly one of ragStack or ragApiUrl.");
+}
 // Optional ERE statistical-context service, deployed by services/ere/pulumi as a
 // private Cloud Run service. Set to that stack's fully qualified name, e.g.
 // `organization/antagonist-ere/dev`. Leave unset to deploy without ERE.
@@ -151,6 +159,29 @@ if (ereStackName) {
     ereInvoker = [invoker];
 }
 
+// ---- RAG access -----------------------------------------------------------
+// The RAG service has no invokers of its own (the web app never calls it; only
+// the API does). This grant makes the API runtime account its only invoker, and
+// RAG_AUTH makes the API's RAG client attach a metadata-server ID token
+// (audience = RAG URL), as ERE_AUTH does for ERE.
+let ragUrl = ragApiUrl;
+let ragAuthEnvs = [];
+let ragInvoker = [];
+if (ragStackName) {
+    const rag = new pulumi.StackReference(ragStackName);
+    ragUrl = rag.requireOutput("url");
+    ragAuthEnvs = [{ name: "RAG_AUTH", value: "google-id-token" }];
+    ragInvoker = [
+        new gcp.cloudrunv2.ServiceIamMember("rag-api-invoker", {
+            project: rag.requireOutput("project"),
+            location: rag.requireOutput("region"),
+            name: rag.requireOutput("serviceName"),
+            role: "roles/run.invoker",
+            member: pulumi.interpolate`serviceAccount:${runtimeAccount.email}`,
+        }),
+    ];
+}
+
 // ---- Chroma access ---------------------------------------------------------
 // Chroma has no authentication; the data stack's VPC firewall admits only
 // workloads carrying its client network tag. The API joins that VPC through
@@ -198,7 +229,8 @@ const service = new gcp.cloudrunv2.Service(
                     ports: { containerPort: 8000 },
                     resources: { limits: { cpu, memory } },
                     envs: [
-                        { name: "RAG_API_URL", value: ragApiUrl },
+                        { name: "RAG_API_URL", value: ragUrl },
+                        ...ragAuthEnvs,
                         { name: "LOG_LEVEL", value: logLevel },
                         fredSecret.env,
                         jevSecret.env,
@@ -222,7 +254,7 @@ const service = new gcp.cloudrunv2.Service(
             ],
         },
     },
-    { dependsOn: [...apis, fredSecret.access, jevSecret.access, ...ereInvoker] },
+    { dependsOn: [...apis, fredSecret.access, jevSecret.access, ...ereInvoker, ...ragInvoker] },
 );
 
 if (allowUnauthenticated) {
@@ -238,5 +270,6 @@ if (allowUnauthenticated) {
 exports.url = service.uri;
 exports.image = imageRef;
 exports.serviceAccount = runtimeAccount.email;
+exports.ragApiUrl = ragUrl;
 exports.ereApiUrl = ereEnvs.length ? ereEnvs[0].value : "";
 exports.chromaUrl = chromaEnvs.length ? chromaEnvs[0].value : "";

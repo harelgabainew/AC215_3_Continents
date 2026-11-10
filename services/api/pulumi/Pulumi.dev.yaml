@@ -1,8 +1,8 @@
 config:
   gcp:project: the-antagonist-513806
-  antagonist-api:ragApiUrl: https://ragapiurl
   antagonist-api:fredApiKey:
     secure: AAABAPdZmkfN8Kux0y334BBr3Pf/emRRvF7D48J+ylriC4A38j8MTVv3NQQC8ucuF9s/wRUPbdxSw/FGkJkeYQ==
   antagonist-api:jevApiKey:
     secure: AAABAIKn85M0dth9dnZ9Ew+E0XmwK5jiQnScCrsqHzKaw+wo9uP8dKzVEMy3Xfac/qKr1U8p3IlFAA0HqU7A0y9i0mIlA/a8bfREEvu2N2iYz4KOKbwsGwHQ/ak3MYqjEpPDNqY+jOf+nPzKWus3yvV/ePmVVsq9gHPUHcmxtXdva0DCyJMW4hD7rA==
   antagonist-api:ereStack: pamelafahimhlaing-gmail-com-org/antagonist-ere/dev
+  antagonist-api:ragStack: pamelafahimhlaing-gmail-com-org/antagonist-rag/dev

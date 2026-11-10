@@ -1,0 +1,6 @@
+name: antagonist-rag
+description: Deploys services/rag_api to Google Cloud Run.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

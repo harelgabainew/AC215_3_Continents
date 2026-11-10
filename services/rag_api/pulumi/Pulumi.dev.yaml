@@ -1,0 +1,3 @@
+config:
+  gcp:project: the-antagonist-513806
+  antagonist-rag:dataStack: pamelafahimhlaing-gmail-com-org/antagonist-data/dev
