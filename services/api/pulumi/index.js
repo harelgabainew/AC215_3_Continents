@@ -23,6 +23,10 @@ const ragApiUrl = config.require("ragApiUrl");
 // private Cloud Run service. Set to that stack's fully qualified name, e.g.
 // `organization/antagonist-ere/dev`. Leave unset to deploy without ERE.
 const ereStackName = config.get("ereStack");
+// Optional private Chroma server, deployed by services/data/pulumi. Set to that
+// stack's fully qualified name, e.g. `organization/antagonist-data/dev`. Leave
+// unset to deploy without VPC access or CHROMA_URL.
+const dataStackName = config.get("dataStack");
 const fredApiKey = config.requireSecret("fredApiKey");
 const jevApiKey = config.requireSecret("jevApiKey");
 const logLevel = config.get("logLevel") || "INFO";
@@ -147,6 +151,31 @@ if (ereStackName) {
     ereInvoker = [invoker];
 }
 
+// ---- Chroma access ---------------------------------------------------------
+// Chroma has no authentication; the data stack's VPC firewall admits only
+// workloads carrying its client network tag. The API joins that VPC through
+// Direct VPC egress with the tag. PRIVATE_RANGES_ONLY keeps Jev, FRED, ERE and
+// other public endpoints on the normal internet path. The data stack's subnet
+// must be in the same region as this service (`gcp:region`).
+// The API code does not read CHROMA_URL today (RAG does, via services/rag_api);
+// the env and network path are in place for direct use or a co-located RAG.
+let chromaEnvs = [];
+let vpcAccess;
+if (dataStackName) {
+    const data = new pulumi.StackReference(dataStackName);
+    vpcAccess = {
+        networkInterfaces: [
+            {
+                network: data.requireOutput("network"),
+                subnetwork: data.requireOutput("subnetwork"),
+                tags: [data.requireOutput("chromaClientTag")],
+            },
+        ],
+        egress: "PRIVATE_RANGES_ONLY",
+    };
+    chromaEnvs = [{ name: "CHROMA_URL", value: data.requireOutput("chromaUrl") }];
+}
+
 // ---- Cloud Run service ----------------------------------------------------
 const healthProbe = { httpGet: { path: "/api/v1/health", port: 8000 } };
 
@@ -162,6 +191,7 @@ const service = new gcp.cloudrunv2.Service(
             serviceAccount: runtimeAccount.email,
             timeout: requestTimeout,
             scaling: { minInstanceCount: minInstances, maxInstanceCount: maxInstances },
+            vpcAccess,
             containers: [
                 {
                     image: imageRef,
@@ -173,6 +203,7 @@ const service = new gcp.cloudrunv2.Service(
                         fredSecret.env,
                         jevSecret.env,
                         ...ereEnvs,
+                        ...chromaEnvs,
                     ],
                     startupProbe: {
                         ...healthProbe,
@@ -208,3 +239,4 @@ exports.url = service.uri;
 exports.image = imageRef;
 exports.serviceAccount = runtimeAccount.email;
 exports.ereApiUrl = ereEnvs.length ? ereEnvs[0].value : "";
+exports.chromaUrl = chromaEnvs.length ? chromaEnvs[0].value : "";
