@@ -1,0 +1,149 @@
+# RAG service Google Cloud deployment (Pulumi)
+
+Status: deployment code only; no cloud deployment has been recorded yet.
+
+Pulumi JavaScript program (project `antagonist-rag`) that deploys the
+[RAG metadata search service](../README.md) (`services/rag_api`, the compose
+`rag_api` service) to Cloud Run as a private service that queries the Chroma
+server owned by the [data stack](../../data/pulumi/README.md).
+[index.js](index.js) holds configuration and resources.
+
+## Data stack reference
+
+Config `dataStack` (required) is the fully qualified data stack name, for example
+`pamelafahimhlaing-gmail-com-org/antagonist-data/dev`. Through a StackReference
+this stack reads `chromaUrl`, `network`, `subnetwork`, `chromaClientTag`,
+`ragImage`, `project` and `region`.
+
+This stack builds no image. It deploys the data stack's `ragImage`
+([services/rag_api/Dockerfile](../Dockerfile), target `runtime`), which the data
+stack builds and pushes for the ingest job. The Chroma collection name is derived
+from the catalog, chunking policy and embedding revision baked into the code, so
+the server and the ingest job must come from the same build; otherwise `/ready`
+returns 503. After changing `services/rag_api` code:
+
+1. `pulumi up` in `services/data/pulumi` (rebuilds the image, updates the job);
+2. rerun the ingest job (`eval "$(pulumi stack output ingestCommand)"` there);
+3. `pulumi up` here.
+
+## What `pulumi up` creates
+
+- the runtime service account `antagonist-rag-run` with no project roles;
+- the Cloud Run v2 service `antagonist-rag` (config `serviceName`):
+  - port 8001, second-generation execution environment, startup CPU boost on;
+  - 0 to 2 instances (scales to zero), 2 vCPU, 8 GiB, concurrency 10 per
+    instance, 120 s request timeout;
+  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE`,
+    `HF_HOME=/tmp/huggingface` and `LOG_LEVEL`;
+  - Direct VPC egress on the data stack's subnet with its `chroma-client` tag.
+
+Memory: at each cold start the embedding model files are downloaded into Cloud
+Run's in-memory filesystem and the float32 weights are loaded, and both count
+against the limit. The ingest job, which loads the same model, ran out of memory
+at 4Gi, so 8Gi is a starting point; lower it after measuring.
+
+`RERANKER_MODE` defaults to `off` (compose defaults to `active`): the trained
+reranker under `artifacts/` is mounted in compose but is not in the image.
+
+## Network
+
+The tag is what the Chroma VM's firewall admits on TCP 8000; Chroma has no
+authentication of its own (see the data stack's access model). Egress is
+`PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range uses the subnet.
+The Hugging Face model download keeps Cloud Run's normal internet path, so no
+Cloud NAT is needed.
+
+## Startup and probes
+
+The model loads in the FastAPI lifespan, before uvicorn opens the port. The
+startup probe is therefore a TCP check on 8001 that allows up to 240 s. There is
+no liveness probe on `/ready`: it returns 503 while the index is incomplete, and
+that should not restart instances.
+
+A cold start costs roughly the model download plus load; the ingest job took
+about 25 s for this in us-central1. The API's RAG client
+([retrieval.py](../../api/src/antagonist_api/retrieval.py)) gives each `/search`
+call at most 60 s (less if the 300 s analysis budget is nearly spent), so a cold
+start uses a large part of the first call's timeout.
+
+## Access model
+
+The service is private: IAM authentication is required, `allUsers` has no access,
+and this stack grants `roles/run.invoker` to nobody. Only the API calls RAG (the
+web app calls only the API's `/api/v1/*`), so the API is meant to be its only
+invoker:
+
+- The [API stack](../../api/pulumi/README.md)'s `ragStack` config grants the API
+  runtime service account `roles/run.invoker` on this service, as `ereStack` does
+  for ERE, and sets the API's `RAG_API_URL` to this stack's `url` and
+  `RAG_AUTH=google-id-token`.
+- With `RAG_AUTH` set, the API's RAG client
+  ([retrieval.py](../../api/src/antagonist_api/retrieval.py)) attaches a
+  metadata-server ID token whose audience is this service's URL, using the shared
+  helper [id_tokens.py](../../api/src/antagonist_api/id_tokens.py) that the ERE
+  client also uses.
+
+Project Owners and Editors can still invoke it through their basic project roles,
+which is what `tester.js` relies on.
+
+## Prerequisites
+
+- The data stack deployed and its ingest job run successfully; otherwise `/ready`
+  returns 503.
+- Node.js 20+ and the Pulumi CLI, logged in to Pulumi Cloud (organization
+  `pamelafahimhlaing-gmail-com-org`).
+- `gcloud auth application-default login` and
+  `gcloud auth application-default set-quota-project <project-id>`, with permission
+  to manage Cloud Run and IAM service accounts, and `iam.serviceAccounts.actAs` on
+  the runtime account (project Owner has both).
+- No Docker: nothing is built here.
+
+## Deploy and test
+
+```sh
+npm install
+pulumi stack init pamelafahimhlaing-gmail-com-org/dev
+pulumi config set dataStack pamelafahimhlaing-gmail-com-org/antagonist-data/dev   # already in Pulumi.dev.yaml
+pulumi up
+node tester.js            # GET /ready
+```
+
+`node tester.js [path]` (default `/ready`) calls the service with
+`gcloud auth print-identity-token`; your identity needs `roles/run.invoker` on the
+service or project (Owner and Editor include it). Set `RAG_URL` to skip the stack
+lookup. To try a search:
+
+```sh
+curl -X POST "$(pulumi stack output url)/search" \
+  -H "Authorization: Bearer $(gcloud auth print-identity-token)" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "unemployment rate", "top_k": 5}'
+```
+
+## Configuration
+
+| Key | Default | Notes |
+| --- | --- | --- |
+| `gcp:project` | required | Target project |
+| `gcp:region` | `us-central1` | Must match the data stack's region |
+| `dataStack` | required | Fully qualified data stack name |
+| `serviceName` | `antagonist-rag` | Cloud Run service name |
+| `minInstances` / `maxInstances` | `0` / `2` | Autoscaling bounds |
+| `cpu` / `memory` | `2` / `8Gi` | Container limits; see the memory note above |
+| `concurrency` | `10` | Requests per instance |
+| `requestTimeout` | `120s` | Above the API's 60 s per-search timeout |
+| `rerankerMode` | `off` | Sets `RERANKER_MODE`; the reranker model is not in the image |
+| `logLevel` | `INFO` | Sets `LOG_LEVEL` |
+
+Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` and
+`chromaUrl`.
+
+## Operations and cost
+
+- Cloud Run bills only while instances run; with `minInstances` 0 an idle service
+  costs nothing, but each request after idling pays a cold start. See the
+  [Cloud Run pricing](https://cloud.google.com/run/pricing) page.
+- Startup and search logs (`startup_completed`, `search_completed`,
+  `index_incomplete`) are in Cloud Logging under the service.
+- `pulumi destroy` removes the service and its runtime account; the image, Chroma
+  and the index belong to the data stack.

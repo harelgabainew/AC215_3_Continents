@@ -30,8 +30,17 @@ does, through `services/rag_api`); the variable and network path are in place fo
 direct use or a co-located RAG. Without `dataStack`, the service has no VPC access
 and `CHROMA_URL` is unset.
 
-The RAG service is **not** deployed by this program. Set `ragApiUrl` to a RAG API
-reachable from Cloud Run; until it is, `/api/v1/ready` stays 503 and analyses fail.
+The RAG service is **not** deployed by this program. Set exactly one of:
+
+- `ragStack`: the [RAG stack](../../rag_api/pulumi/README.md)'s fully qualified
+  name. It sets `RAG_API_URL` from that stack's `url` and `RAG_AUTH=google-id-token`,
+  and grants only this service's runtime account `roles/run.invoker` on the
+  private RAG service. The API's RAG client then attaches a metadata-server ID
+  token (audience = the RAG URL) to each search, as it does for ERE. Only the API
+  calls RAG; the web app calls only `/api/v1/*` on the API.
+- `ragApiUrl`: any other RAG API URL reachable from Cloud Run.
+
+Until RAG answers, `/api/v1/ready` stays 503 and analyses fail.
 
 ## Prerequisites
 
@@ -48,7 +57,7 @@ npm install
 pulumi stack init dev
 pulumi config set gcp:project <project-id>
 pulumi config set gcp:region us-central1
-pulumi config set ragApiUrl https://<rag-service-url>
+pulumi config set ragStack <org>/antagonist-rag/<stack>   # or: ragApiUrl https://<rag-service-url>
 pulumi config set --secret fredApiKey <key>
 pulumi config set --secret jevApiKey <key>
 # Optional, after deploying services/ere/pulumi:
@@ -80,7 +89,8 @@ calls the deployed service with your `gcloud` identity token (default path
 | --- | --- | --- |
 | `gcp:project` | required | Target project |
 | `gcp:region` | `us-central1` | Region for Cloud Run and Artifact Registry |
-| `ragApiUrl` | required | Sets `RAG_API_URL` |
+| `ragStack` | unset | Fully qualified RAG stack name; sets `RAG_API_URL`/`RAG_AUTH` and grants the API `run.invoker` on RAG. Set this or `ragApiUrl` |
+| `ragApiUrl` | unset | Sets `RAG_API_URL` directly. Set this or `ragStack` |
 | `fredApiKey`, `jevApiKey` | required (secret) | Stored in Secret Manager |
 | `ereStack` | unset | Fully qualified ERE stack name; sets `ERE_API_URL`/`ERE_AUTH` and grants the API `run.invoker` on ERE |
 | `dataStack` | unset | Fully qualified data stack name; adds Direct VPC egress with the Chroma client tag and sets `CHROMA_URL`. Subnet must be in `gcp:region` |

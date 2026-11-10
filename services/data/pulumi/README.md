@@ -19,20 +19,20 @@ Chroma has no authentication of its own, so the network is its boundary:
 
 - The VM has no external IP. Its only ingress rule allows TCP 8000 from workloads
   carrying the network tag `chroma-client` (config `chromaClientTag`).
-- Two workloads carry that tag, both through Cloud Run Direct VPC egress on this
+- These workloads carry that tag, all through Cloud Run Direct VPC egress on this
   stack's subnet:
   - the ingest job (this stack);
+  - the RAG service ([RAG stack](../../rag_api/pulumi/README.md));
   - the API service, once the API stack sets `dataStack` (see the
     [API stack README](../../api/pulumi/README.md)).
-- Both use egress `PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range
+- All use egress `PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range
   goes through the subnet. Public calls (the Hugging Face model download, Jev, FRED,
   ERE) keep Cloud Run's normal internet path, so no Cloud NAT is needed.
 - The VM pulls the Chroma image through an Artifact Registry remote repository
   (`dockerhub`, a Docker Hub proxy) over Private Google Access.
 
 In compose, the RAG service (`services/rag_api`) is the component that queries
-Chroma; the API does not read `CHROMA_URL` today. A Cloud Run RAG service will also
-need the `chroma-client` tag on this subnet to reach Chroma.
+Chroma; the API does not read `CHROMA_URL` today.
 
 ## What `pulumi up` creates
 

@@ -24,3 +24,4 @@ experiments
 services/api/pulumi
 services/ere/pulumi
 services/data/pulumi
+services/rag_api/pulumi

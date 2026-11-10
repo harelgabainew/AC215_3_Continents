@@ -1,11 +1,8 @@
 """Bounded report client used after factual gates and exact metric mapping."""
 
 import asyncio
-import base64
-import json
 import logging
-import re
-from time import monotonic, time
+from time import monotonic
 from urllib.parse import urlsplit
 
 import httpx
@@ -13,30 +10,17 @@ from pydantic import ValidationError
 
 from antagonist_contracts import ERERequest, EREResponse
 
+from .id_tokens import (
+    AUTH_MODES,
+    METADATA_IDENTITY_URL,
+    CredentialsUnavailable,
+    accept_token,
+    cache_seconds,
+)
 from .logger import REQUEST_ID_HEADER, correlation_id_ctx
 
 LOGGER = logging.getLogger(__name__)
 REFERENCE_FIELDS = ("analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id", "profile_id")
-AUTH_MODES = ("google-id-token",)
-# Cloud Run/GCE metadata server; the API's runtime service account signs the ID token.
-METADATA_IDENTITY_URL = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity"
-TOKEN_REFRESH_MARGIN = 300
-TOKEN_FALLBACK_LIFETIME = 600
-JWT_PATTERN = re.compile(r"^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]*$")
-
-
-class CredentialsUnavailable(Exception):
-    """The metadata server did not provide a usable ID token; details stay private."""
-
-
-def _token_lifetime(token):
-    """Seconds until the unverified JWT `exp`; the receiving service verifies the signature."""
-    try:
-        payload = token.split(".")[1]
-        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
-        return float(claims["exp"]) - time()
-    except (IndexError, KeyError, TypeError, ValueError):
-        return None
 
 
 def _outcome(request, status, code, message):
@@ -79,12 +63,10 @@ class EREClient:
             raise
         except httpx.HTTPError as error:
             raise CredentialsUnavailable from error
-        token = response.text.strip() if response.status_code == 200 and len(response.content) <= 16_384 else ""
-        if not JWT_PATTERN.fullmatch(token):
-            raise CredentialsUnavailable
-        lifetime = _token_lifetime(token)
-        lifetime = TOKEN_FALLBACK_LIFETIME if lifetime is None else max(0, lifetime - TOKEN_REFRESH_MARGIN)
-        self._token_cache = (token, self.clock() + lifetime)
+        # Shared validation and refresh rules (id_tokens.py); this async fetch stays
+        # here because it uses the request's AsyncClient and deadline.
+        token = accept_token(response)
+        self._token_cache = (token, self.clock() + cache_seconds(token))
         return token
 
     def analyze(self, request: ERERequest, *, deadline=None, cancel_event=None):
