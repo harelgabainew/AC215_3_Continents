@@ -1,0 +1,6 @@
+name: antagonist-auth
+description: Firebase Authentication (Identity Platform) with Google sign-in for The Antagonist.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

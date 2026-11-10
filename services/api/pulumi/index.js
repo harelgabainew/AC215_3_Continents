@@ -35,10 +35,30 @@ const ereStackName = config.get("ereStack");
 // stack's fully qualified name, e.g. `organization/antagonist-data/dev`. Leave
 // unset to deploy without VPC access or CHROMA_URL.
 const dataStackName = config.get("dataStack");
+// Optional Firebase sign-in, deployed by services/auth/pulumi. Set to that
+// stack's fully qualified name, e.g. `organization/antagonist-auth/dev`. The API
+// then requires a Firebase ID token from an allowlisted Google account on every
+// route except /api/v1/health. Leave unset to deploy without sign-in.
+const authStackName = config.get("authStack");
+// Optional browser origins allowed to call the API directly, as a list, e.g.
+// `["https://app.example.com"]`. Sets CORS_ALLOWED_ORIGINS; unset means no CORS.
+const corsOrigins = config.getObject("corsOrigins") || [];
+if (!Array.isArray(corsOrigins)) {
+    throw new pulumi.RunError("corsOrigins must be a list of origins.");
+}
 const fredApiKey = config.requireSecret("fredApiKey");
 const jevApiKey = config.requireSecret("jevApiKey");
 const logLevel = config.get("logLevel") || "INFO";
-const allowUnauthenticated = config.getBoolean("allowUnauthenticated") ?? false;
+// Cloud Run's IAM check accepts only Google identity tokens for granted accounts
+// and would reject every Firebase token before the API sees it, so with authStack
+// the service allows unauthenticated invocation and the API enforces sign-in.
+// Without authStack, true would make the API fully open, so it remains opt-in.
+const allowUnauthenticated = config.getBoolean("allowUnauthenticated") ?? Boolean(authStackName);
+if (authStackName && !allowUnauthenticated) {
+    pulumi.log.warn(
+        "authStack is set but allowUnauthenticated is false: Cloud Run IAM will reject browsers' Firebase tokens.",
+    );
+}
 const minInstances = config.getNumber("minInstances") ?? 0;
 const maxInstances = config.getNumber("maxInstances") ?? 3;
 const cpu = config.get("cpu") || "1";
@@ -207,6 +227,20 @@ if (dataStackName) {
     chromaEnvs = [{ name: "CHROMA_URL", value: data.requireOutput("chromaUrl") }];
 }
 
+// ---- Sign-in (Firebase) ----------------------------------------------------
+// The auth stack owns the Firebase project and the email allowlist. Changing the
+// list there changes AUTH_ALLOWED_EMAILS here, which rolls out a new revision.
+let authEnvs = [];
+if (authStackName) {
+    const auth = new pulumi.StackReference(authStackName);
+    authEnvs = [
+        { name: "AUTH_MODE", value: "firebase" },
+        { name: "FIREBASE_PROJECT_ID", value: auth.requireOutput("audience") },
+        { name: "AUTH_ALLOWED_EMAILS", value: auth.requireOutput("allowedEmails").apply((list) => list.join(",")) },
+    ];
+}
+const corsEnvs = corsOrigins.length ? [{ name: "CORS_ALLOWED_ORIGINS", value: corsOrigins.join(",") }] : [];
+
 // ---- Cloud Run service ----------------------------------------------------
 const healthProbe = { httpGet: { path: "/api/v1/health", port: 8000 } };
 
@@ -236,6 +270,8 @@ const service = new gcp.cloudrunv2.Service(
                         jevSecret.env,
                         ...ereEnvs,
                         ...chromaEnvs,
+                        ...authEnvs,
+                        ...corsEnvs,
                     ],
                     startupProbe: {
                         ...healthProbe,
@@ -273,3 +309,5 @@ exports.serviceAccount = runtimeAccount.email;
 exports.ragApiUrl = ragUrl;
 exports.ereApiUrl = ereEnvs.length ? ereEnvs[0].value : "";
 exports.chromaUrl = chromaEnvs.length ? chromaEnvs[0].value : "";
+exports.authMode = authStackName ? "firebase" : "";
+exports.corsOrigins = corsOrigins;

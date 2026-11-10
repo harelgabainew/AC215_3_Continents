@@ -1,0 +1,13 @@
+config:
+  gcp:project: the-antagonist-513806
+  # Identity Platform and Firebase management APIs need a quota project when
+  # called with user credentials (gcloud application-default login).
+  gcp:userProjectOverride: "true"
+  gcp:billingProject: the-antagonist-513806
+  antagonist-auth:googleClientId: 98041580027-341fr3707djlkmcimq35fcul0b093f96.apps.googleusercontent.com
+  antagonist-auth:googelClientSecret:
+    secure: AAABAGRwN1QU6lW8k+vBufzNY5DpAZhakPl5SM6PqJgB6EdReW0yfTzNqB43n/VDQO+6c8VA4lahgeACVMweH4/c2Q==
+  antagonist-auth:allowedEmails:
+    - pamelafahimhlaing@gmail.com
+  antagonist-auth:googleClientSecret:
+    secure: AAABAPcY6C3ZrymalF3K90fJdoUT7NvwbEK58HcCc0QruGLAinY2Pgt9XDNR+NQQM2kozgmgI2DNUjU98cns2YvXhA==

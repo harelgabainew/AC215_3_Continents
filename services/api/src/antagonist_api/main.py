@@ -2,26 +2,73 @@
 
 import logging
 import asyncio
+import os
 from threading import Event
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from antagonist_contracts import AnalyzeRequest, AnalysisResponse
 
 EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
 from antagonist_ml.examples import series_examples
+from .auth import AuthError, Authenticator, AuthSettings
 from .catalog import CATALOG
 from .errors import DependencyUnavailable
-from .logger import add_request_logging, setup_logging
+from .logger import REQUEST_ID_HEADER, add_request_logging, setup_logging
 from .orchestration.argument_pipeline import ArgumentPipeline
 
 LOGGER = logging.getLogger(__name__)
 
 
-def create_app(pipeline: ArgumentPipeline | None = None) -> FastAPI:
+def cors_origins(env=None):
+    """CORS_ALLOWED_ORIGINS: comma-separated browser origins allowed to call the API directly."""
+    env = os.environ if env is None else env
+    return [origin.strip().rstrip("/") for origin in (env.get("CORS_ALLOWED_ORIGINS") or "").split(",") if origin.strip()]
+
+
+def create_app(
+    pipeline: ArgumentPipeline | None = None,
+    *,
+    authenticator: Authenticator | None = None,
+    allowed_origins: list[str] | None = None,
+) -> FastAPI:
     app = FastAPI(title="The Antagonist", version="0.1.0")
     app.state.pipeline = pipeline if pipeline is not None else ArgumentPipeline()
+    # AUTH_MODE=firebase requires a Firebase ID token from an allowlisted Google
+    # account on every route except /api/v1/health; unset, nothing is checked.
+    app.state.authenticator = (
+        authenticator if authenticator is not None else Authenticator(AuthSettings.from_env())
+    )
     add_request_logging(app, frozenset({"/api/v1/health", "/api/v1/ready"}))
+    origins = cors_origins() if allowed_origins is None else allowed_origins
+    if origins:
+        # Bearer tokens, not cookies, so credentials stay off.
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=origins,
+            allow_methods=["GET", "POST"],
+            allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER],
+            expose_headers=[REQUEST_ID_HEADER],
+            max_age=600,
+        )
+
+    def require_user(request: Request):
+        claims = request.app.state.authenticator.check(request.headers.get("authorization"))
+        if claims is not None:
+            request.state.user_id = claims["sub"]
+        return claims
+
+    @app.exception_handler(AuthError)
+    async def auth_failed(_request, exc):
+        # The reason is a fixed code; token text and emails are never logged.
+        LOGGER.warning("auth_rejected", extra={"status_code": exc.status, "reason": exc.reason})
+        headers = {"WWW-Authenticate": 'Bearer error="invalid_token"'} if exc.status == 401 else None
+        return JSONResponse(
+            status_code=exc.status,
+            content={"error": {"code": exc.code, "message": exc.message}},
+            headers=headers,
+        )
 
     @app.exception_handler(DependencyUnavailable)
     async def unavailable(_request, exc):
@@ -36,7 +83,7 @@ def create_app(pipeline: ArgumentPipeline | None = None) -> FastAPI:
     def health():
         return {"status": "ok"}
 
-    @app.get("/api/v1/ready")
+    @app.get("/api/v1/ready", dependencies=[Depends(require_user)])
     def ready():
         # A complete small probe checks the actual index, interpreter and FRED client.
         response = app.state.pipeline.analyze(EXAMPLE)
@@ -68,14 +115,14 @@ def create_app(pipeline: ArgumentPipeline | None = None) -> FastAPI:
             ],
         }
 
-    @app.get("/api/v1/examples")
+    @app.get("/api/v1/examples", dependencies=[Depends(require_user)])
     def examples():
         return {
             "catalog_version": CATALOG["metadata_version"],
             "series": series_examples(),
         }
 
-    @app.post("/api/v1/analyze", response_model=AnalysisResponse)
+    @app.post("/api/v1/analyze", response_model=AnalysisResponse, dependencies=[Depends(require_user)])
     async def analyze(request: AnalyzeRequest, http_request: Request):
         if request.input_type != "single_claim":
             LOGGER.info(
