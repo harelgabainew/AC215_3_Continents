@@ -26,3 +26,4 @@ services/ere/pulumi
 services/data/pulumi
 services/rag_api/pulumi
 services/auth/pulumi
+apps/pulumi

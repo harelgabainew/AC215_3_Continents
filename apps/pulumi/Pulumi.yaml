@@ -1,0 +1,6 @@
+name: antagonist-web
+description: Deploys apps/web (static export) to Firebase Hosting.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

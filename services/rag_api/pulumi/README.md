@@ -16,10 +16,13 @@ this stack reads `chromaUrl`, `network`, `subnetwork`, `chromaClientTag`,
 `ragImage`, `project` and `region`.
 
 This stack builds no image. It deploys the data stack's `ragImage`
-([services/rag_api/Dockerfile](../Dockerfile), target `runtime`), which the data
-stack builds and pushes for the ingest job. The Chroma collection name is derived
-from the catalog, chunking policy and embedding revision baked into the code, so
-the server and the ingest job must come from the same build; otherwise `/ready`
+([services/rag_api/Dockerfile](../Dockerfile), target `cloudrun`), which the data
+stack builds and pushes for the ingest job. That target is `runtime` with the
+pinned embedding model baked in (`HF_HOME=/app/hf-cache`) and Hugging Face offline
+(`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`), about 1.6 GB larger uncompressed
+(about 0.9 GB compressed). The Chroma collection name is derived from the
+catalog, chunking policy and embedding revision baked into the code, so the
+server and the ingest job must come from the same build; otherwise `/ready`
 returns 503. After changing `services/rag_api` code:
 
 1. `pulumi up` in `services/data/pulumi` (rebuilds the image, updates the job);
@@ -33,14 +36,16 @@ returns 503. After changing `services/rag_api` code:
   - port 8001, second-generation execution environment, startup CPU boost on;
   - 0 to 2 instances (scales to zero), 2 vCPU, 8 GiB, concurrency 10 per
     instance, 120 s request timeout;
-  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE`,
-    `HF_HOME=/tmp/huggingface` and `LOG_LEVEL`;
+  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE` and
+    `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
+    and overriding it would break offline loading;
   - Direct VPC egress on the data stack's subnet with its `chroma-client` tag.
 
-Memory: at each cold start the embedding model files are downloaded into Cloud
-Run's in-memory filesystem and the float32 weights are loaded, and both count
-against the limit. The ingest job, which loads the same model, ran out of memory
-at 4Gi, so 8Gi is a starting point; lower it after measuring.
+Memory: the float32 weights count against the limit. The model files are in the
+image, not in Cloud Run's in-memory filesystem. The ingest job, which loads the
+same model, ran out of memory at 4Gi when it still downloaded the files into that
+filesystem, so 8Gi stays the default; it can likely be lowered now, but measure
+first.
 
 `RERANKER_MODE` defaults to `off` (compose defaults to `active`): the trained
 reranker under `artifacts/` is mounted in compose but is not in the image.
@@ -49,9 +54,10 @@ reranker under `artifacts/` is mounted in compose but is not in the image.
 
 The tag is what the Chroma VM's firewall admits on TCP 8000; Chroma has no
 authentication of its own (see the data stack's access model). Egress is
-`PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range uses the subnet.
-The Hugging Face model download keeps Cloud Run's normal internet path, so no
-Cloud NAT is needed.
+`PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range uses the subnet;
+other public traffic keeps Cloud Run's normal internet path, so no Cloud NAT is
+needed. Hugging Face is not contacted at runtime: the model is in the image and
+the image sets Hugging Face offline mode.
 
 ## Startup and probes
 
@@ -60,11 +66,14 @@ startup probe is therefore a TCP check on 8001 that allows up to 240 s. There is
 no liveness probe on `/ready`: it returns 503 while the index is incomplete, and
 that should not restart instances.
 
-A cold start costs roughly the model download plus load; the ingest job took
-about 25 s for this in us-central1. The API's RAG client
+A cold start is image start plus model load from the image; nothing is
+downloaded. Previously each cold start downloaded the model from Hugging Face: the
+ingest job took about 25 s for download plus load in us-central1, a service cold
+start was observed at about 62 s, past the 60 s that the API's RAG client
 ([retrieval.py](../../api/src/antagonist_api/retrieval.py)) gives each `/search`
-call at most 60 s (less if the 300 s analysis budget is nearly spent), so a cold
-start uses a large part of the first call's timeout.
+call (less if the 300 s analysis budget is nearly spent), and parallel instances
+were rate limited (HTTP 429) by Hugging Face. The cold-start time with the baked
+model has not been measured on Cloud Run yet.
 
 ## Access model
 

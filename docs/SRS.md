@@ -219,7 +219,7 @@ acceptance conditions. [The pinned baseline](https://github.com/harelgabainew/AC
 | REQ-VER-003 | M2-T | Missing values, ambiguous aggregation, unsupported transforms, incomplete required periods, incompatible units, and unsupported zero/negative-baseline operations shall cause clarification or `INSUFFICIENT_EVIDENCE`, with a reason code. |
 | REQ-VER-004 | M2-T | The verifier shall apply the approved arithmetic policies in section 7. Changing a policy shall version the verifier and regenerate affected labels/tests. |
 | REQ-VER-005 | M2-T | The result shall distinguish factual evidence insufficiency from an unavailable service or unimplemented pipeline; technical failures shall not become `REFUTED` results. |
-| REQ-VER-006 | M2-T | Metadata/catalog compatibility shall be checked and each quantitative verification shall use a consistent acquisition/realtime interval. Contract 0.10 retains exact evidence provenance; the argument pipeline pins a shared current UTC vintage with bounded per-analysis acquisition. |
+| REQ-VER-006 | M2-T | Metadata/catalog compatibility shall be checked and each quantitative verification shall use a consistent acquisition/realtime interval. Contract 0.10 retains exact evidence provenance; the argument pipeline pins a shared current vintage, dated in FRED's time zone (America/Chicago), with bounded per-analysis acquisition. |
 | REQ-VER-007 | FUT | `CONFLICTING` evidence shall be a separate, defined state introduced in a contract update. Different periods/definitions, missing evidence, or one true and one false claim shall not automatically produce this state. |
 
 ### 5.6 API and frontend

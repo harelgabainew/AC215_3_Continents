@@ -41,7 +41,9 @@ sees it, so with `authStack` the service also allows unauthenticated invocation
 `authStack`, no token is checked by the API and the service stays IAM-only.
 
 `corsOrigins` (a list) sets `CORS_ALLOWED_ORIGINS` for browsers that call the API
-directly from another origin. Unset, no CORS headers are sent.
+directly from another origin, such as the Firebase Hosting frontend. The default
+`["*"]` allows any origin: access is controlled by the Firebase ID token, and the
+API uses no cookies. Set `[]` for no CORS headers, or a list of origins to restrict.
 
 The RAG service is **not** deployed by this program. Set exactly one of:
 
@@ -135,7 +137,7 @@ works only without `authStack`.
 | `serviceName` | `antagonist-api` | Cloud Run service and secret name prefix |
 | `repositoryId` | `antagonist` | Artifact Registry repository |
 | `authStack` | unset | Fully qualified auth stack name; sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` and `AUTH_ALLOWED_EMAILS` |
-| `corsOrigins` | unset | List of browser origins; sets `CORS_ALLOWED_ORIGINS` |
+| `corsOrigins` | `["*"]` | Browser origins allowed by CORS (`CORS_ALLOWED_ORIGINS`); `*` allows any, `[]` sends no CORS headers |
 | `allowUnauthenticated` | `true` with `authStack`, else `false` | Grants `roles/run.invoker` to `allUsers`. With `authStack`, `false` makes Cloud Run reject Firebase tokens (warning); without it, `true` leaves the API fully open |
 | `minInstances` / `maxInstances` | `0` / `3` | Autoscaling bounds |
 | `cpu` / `memory` | `1` / `1Gi` | Container limits |

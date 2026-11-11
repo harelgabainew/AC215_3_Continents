@@ -336,3 +336,46 @@ def test_cancelled_fetch_does_not_start_next_http_request(
     with pytest.raises(DependencyUnavailable, match="cancelled"):
         client.observations(claim)
     assert len(calls) == 1
+
+
+@pytest.mark.parametrize(
+    "instant, expected",
+    [
+        # 18:05 CST on Nov 10: the UTC date (Nov 11) is ahead of FRED's today.
+        ("2026-11-11T00:05:00+00:00", "2026-11-10"),
+        ("2026-11-11T05:59:59+00:00", "2026-11-10"),
+        ("2026-11-11T06:00:00+00:00", "2026-11-11"),
+        ("2026-11-10T12:00:00+00:00", "2026-11-10"),
+        # Daylight time (CDT, UTC-5) moves the boundary to 05:00 UTC.
+        ("2026-07-01T04:59:59+00:00", "2026-06-30"),
+        ("2026-07-01T05:00:00+00:00", "2026-07-01"),
+        # Instants in other zones convert the same way.
+        ("2026-11-11T09:30:00+09:00", "2026-11-10"),
+    ],
+)
+def test_fred_vintage_uses_fred_calendar_date(instant, expected):
+    from antagonist_api.observations import fred_vintage
+
+    assert fred_vintage(datetime.fromisoformat(instant)) == expected
+
+
+def test_pipeline_pins_fred_vintage_in_fred_time_zone(monkeypatch):
+    from antagonist_api.orchestration import argument_pipeline
+
+    captured = {}
+
+    class Stop(Exception):
+        pass
+
+    def fake_client(**kwargs):
+        captured.update(kwargs)
+        raise Stop
+
+    monkeypatch.setattr(argument_pipeline, "ObservationClient", fake_client)
+    pipeline = argument_pipeline.ArgumentPipeline(provider=object(), retriever=object())
+    with pytest.raises(Stop):
+        pipeline.analyze(
+            "The unemployment rate rose.",
+            now=datetime(2026, 11, 11, 0, 5, tzinfo=timezone.utc),
+        )
+    assert captured["vintage"] == "2026-11-10"

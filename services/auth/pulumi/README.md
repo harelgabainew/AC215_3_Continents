@@ -92,9 +92,13 @@ external app, so create it in the console (project `the-antagonist-513806`):
 2. **APIs & Services → Credentials → Create credentials → OAuth client ID:**
    - type *Web application*;
    - authorized JavaScript origins: `https://the-antagonist-513806.firebaseapp.com`,
-     `http://localhost` and `http://localhost:5001`;
-   - authorized redirect URI:
-     `https://the-antagonist-513806.firebaseapp.com/__/auth/handler`.
+     `https://the-antagonist-513806.web.app`, `http://localhost` and
+     `http://localhost:5001`;
+   - authorized redirect URIs:
+     `https://the-antagonist-513806.firebaseapp.com/__/auth/handler` and
+     `https://the-antagonist-513806.web.app/__/auth/handler`. The deployed frontend
+     ([apps/pulumi](../../../apps/pulumi/README.md)) uses the `web.app` domain as its
+     `authDomain`, so sign-in stays on the site's own domain.
 3. Copy the client ID and secret into the stack config (next section). Add the
    frontend's origin to the client and to `authorizedDomains` when it has one.
 

@@ -460,3 +460,20 @@ def test_no_configured_origins_means_no_cors_headers(pipeline, monkeypatch):
         assert not any(name.startswith("access-control-") for name in response.headers)
         response = client.get("/api/v1/health", headers={"Origin": ORIGIN})
         assert not any(name.startswith("access-control-") for name in response.headers)
+
+
+def test_wildcard_origin_allows_any_origin_without_credentials(pipeline):
+    client = cors_client(pipeline, ["*"])
+    for origin in (ORIGIN, "https://the-antagonist-513806.web.app"):
+        response = client.options("/api/v1/analyze", headers={"Origin": origin, **PREFLIGHT})
+        assert response.status_code == 200
+        assert response.headers["access-control-allow-origin"] == "*"
+        assert "authorization" in response.headers["access-control-allow-headers"].lower()
+        assert "access-control-allow-credentials" not in response.headers
+    # The wildcard opens CORS, not the API: requests still need a valid token.
+    assert_unauthenticated(client.get("/api/v1/examples", headers={"Origin": ORIGIN}))
+    response = client.post(
+        "/api/v1/analyze", json=ANALYZE_BODY, headers={"Origin": ORIGIN, **bearer(token())}
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "*"

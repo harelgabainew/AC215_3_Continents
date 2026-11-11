@@ -1,9 +1,11 @@
 "use strict";
 
-// The Cloud Run job that builds the Chroma index: the same image, command and
-// CHROMA_URL as the compose `ingest` service. On start it downloads the public
-// embedding model (google/embeddinggemma-2 at a pinned revision; no token),
-// embeds the pinned FRED catalog and writes it to Chroma. Ingestion is
+// The Cloud Run job that builds the Chroma index: the same command and
+// CHROMA_URL as the compose `ingest` service. Its image is the Dockerfile's
+// `cloudrun` target, which bakes in the embedding model (google/embeddinggemma-2
+// at a pinned revision) and runs Hugging Face offline, so the job downloads
+// nothing and is not subject to Hugging Face rate limits. It embeds the pinned
+// FRED catalog and writes it to Chroma. Ingestion is
 // idempotent: a complete index is reused and a partial one resumes, so the job
 // can be executed again safely. Pulumi never executes it; see `ingestCommand`
 // in index.js.
@@ -15,13 +17,14 @@ const dockerBuild = require("@pulumi/docker-build");
 
 function createIngest({ project, region, repoRoot, apis, registry, network, chromaUrl, settings }) {
     // ---- Image -----------------------------------------------------------------
-    // The same image will serve the RAG API later (compose `rag_api` uses it too);
-    // the job only overrides the command.
+    // The same image serves the RAG API (exported as `ragImage`); the job only
+    // overrides the command. Target `cloudrun` is `runtime` plus the model files
+    // (about 1.6 GB larger uncompressed); compose and CI keep `runtime`.
     const imageName = pulumi.interpolate`${registry.prefix}/rag`;
     const image = new dockerBuild.Image("rag-image", {
         context: { location: repoRoot },
         dockerfile: { location: path.join(repoRoot, "services", "rag_api", "Dockerfile") },
-        target: "runtime",
+        target: "cloudrun",
         platforms: [dockerBuild.Platform.Linux_amd64],
         push: true,
         tags: [pulumi.interpolate`${imageName}:latest`],
@@ -32,7 +35,7 @@ function createIngest({ project, region, repoRoot, apis, registry, network, chro
 
     // ---- Runtime identity --------------------------------------------------------
     // No project roles: the job calls no Google APIs. It only talks to Chroma over
-    // the VPC and downloads the model from the internet. Cloud Run writes its
+    // the VPC; the model is in the image. Cloud Run writes its
     // stdout/stderr to Cloud Logging without a role on this account.
     const account = new gcp.serviceaccount.Account(
         "ingest-runtime",
@@ -72,19 +75,17 @@ function createIngest({ project, region, repoRoot, apis, registry, network, chro
                             envs: [
                                 { name: "CHROMA_URL", value: chromaUrl },
                                 { name: "LOG_LEVEL", value: settings.logLevel },
-                                // Cloud Run's filesystem is in-memory and writable, so
-                                // the model download counts against the memory limit
-                                // alongside the float32 weights. Nothing persists
-                                // between executions; each run downloads it again.
-                                { name: "HF_HOME", value: "/tmp/huggingface" },
+                                // No HF_HOME here: the image sets it to the baked
+                                // cache (/app/hf-cache), and overriding it would
+                                // break offline loading.
                             ],
                         },
                     ],
                     // Direct VPC egress with the client network tag is what lets the
                     // job through the Chroma firewall. PRIVATE_RANGES_ONLY sends only
-                    // private-range traffic (Chroma) into the VPC and keeps the
-                    // Hugging Face download on Cloud Run's normal internet path, so
-                    // no Cloud NAT is needed.
+                    // private-range traffic (Chroma) into the VPC; any public
+                    // traffic keeps Cloud Run's normal internet path, so no Cloud
+                    // NAT is needed. Hugging Face is not contacted at runtime.
                     vpcAccess: {
                         networkInterfaces: [
                             {
