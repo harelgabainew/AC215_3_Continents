@@ -119,6 +119,10 @@ and Cloud Logging on November 11 — [ere-pipeline-run.json](ere-pipeline-run.js
 | `select` | SUCCEEDED | 07:12:52 | 07:15:46 |
 | `validate` | SUCCEEDED | 07:15:46 | 07:18:20 |
 
+![Vertex AI pipeline run 4640159590015565824 with snapshot, select and validate completed](vertex-pipeline-run.png)
+
+The console shows times in MST (UTC−7); the table above uses UTC.
+
 Pipeline state: `PIPELINE_STATE_SUCCEEDED`. Parameters: vintage `2026-11-05`, bundle
 root `gs://the-antagonist-513806-ere-bundles/ere/runs`. Service account
 `ere-pipeline@the-antagonist-513806.iam.gserviceaccount.com`.
@@ -150,5 +154,4 @@ the ERE service.
 - **Access.** The API admits only allowlisted Google accounts
   ([auth stack](../../../../../services/auth/pulumi/README.md)). Teaching staff need
   their accounts added before they can use it.
-- **Pending screenshots:** the web app with a verdict after sign-in, and the Vertex
-  AI pipeline graph.
+- **Pending screenshot:** the web app with a verdict after sign-in.
