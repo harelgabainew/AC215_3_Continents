@@ -14,5 +14,6 @@ config:
     - havy211@gmail.com
     - mam4769@g.harvard.edu
     - pyf095@g.harvard.edu
+    - martinnmayer@gmail.com
   antagonist-auth:googleClientSecret:
     secure: AAABAPcY6C3ZrymalF3K90fJdoUT7NvwbEK58HcCc0QruGLAinY2Pgt9XDNR+NQQM2kozgmgI2DNUjU98cns2YvXhA==
