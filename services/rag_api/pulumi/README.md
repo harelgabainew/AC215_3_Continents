@@ -1,6 +1,6 @@
 # RAG service Google Cloud deployment (Pulumi)
 
-Status: deployment code only; no cloud deployment has been recorded yet.
+Status: deployed to the `dev` stack (`RERANKER_MODE=off`); search through the live API recorded November 11, 2026 in the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 
 Pulumi JavaScript program (project `antagonist-rag`) that deploys the
 [RAG metadata search service](../README.md) (`services/rag_api`, the compose

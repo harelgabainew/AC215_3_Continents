@@ -9,7 +9,7 @@ infrastructure for ERE:
   promoted bundle ([service.js](service.js)).
 
 [index.js](index.js) holds configuration and wiring.
-Status: deployment code only; no cloud deployment or pipeline run has been recorded yet.
+Status: deployed to the `dev` stack; pipeline run `4640159590015565824` succeeded November 9, 2026 and its bundle is served by `antagonist-ere`. See the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 
 ## What `pulumi up` creates
 

@@ -1,0 +1,77 @@
+{
+  "pipeline_job": {
+    "name": "projects/98041580027/locations/us-central1/pipelineJobs/4640159590015565824",
+    "display_name": "ere-bundle",
+    "state": "PIPELINE_STATE_SUCCEEDED",
+    "create_time": "2026-11-09T07:05:36.755204Z",
+    "start_time": "2026-11-09T07:06:53.518927Z",
+    "end_time": "2026-11-09T07:18:20.289455Z",
+    "service_account": "ere-pipeline@the-antagonist-513806.iam.gserviceaccount.com",
+    "template_uri": null,
+    "parameters": {
+      "bundle_root": "gs://the-antagonist-513806-ere-bundles/ere/runs",
+      "fred_secret": "projects/the-antagonist-513806/secrets/antagonist-api-fred-api-key/versions/latest",
+      "vintage": "2026-11-05"
+    },
+    "pipeline_root": "gs://the-antagonist-513806-ere-bundles/pipeline-root",
+    "tasks": [
+      {
+        "task": "snapshot",
+        "state": "SUCCEEDED",
+        "start_time": "2026-11-09T07:06:54.531910Z",
+        "end_time": "2026-11-09T07:12:51.863110Z"
+      },
+      {
+        "task": "select",
+        "state": "SUCCEEDED",
+        "start_time": "2026-11-09T07:12:52.303827Z",
+        "end_time": "2026-11-09T07:15:46.077608Z"
+      },
+      {
+        "task": "validate",
+        "state": "SUCCEEDED",
+        "start_time": "2026-11-09T07:15:46.585573Z",
+        "end_time": "2026-11-09T07:18:20.076789Z"
+      }
+    ]
+  },
+  "validate_log": {
+    "timestamp": "2026-11-09T07:18:44.094886019Z",
+    "resource_type": "ml_job",
+    "jsonPayload": {
+      "asctime": "2026-11-09 07:17:54,372",
+      "bic": 470.45021472689746,
+      "bundle_gcs_uri": "gs://the-antagonist-513806-ere-bundles/ere/runs/4640159590015565824/selection",
+      "claim_predictor_retained": false,
+      "correlation_id": "4640159590015565824",
+      "data_vintage": "2026-11-05",
+      "levelname": "INFO",
+      "message": "bundle_validated",
+      "pipeline_job": "4640159590015565824",
+      "removed_predictors": [
+        "cpi",
+        "retail_sales",
+        "oil_price"
+      ],
+      "report_sha256": "88f46775b0faa218a85cf7a7f22a1e8190f59b906a48e53084f31e541fd7db01",
+      "retained_predictors": [
+        "industrial_production",
+        "policy_rate",
+        "business_loans"
+      ],
+      "reviewed_comparison": {
+        "bic_matches": false,
+        "informational_only": true,
+        "removed_predictors_match": true,
+        "reviewed_bic": 470.45021472689757,
+        "selected_lags_match": true
+      },
+      "run_id": "70d49a24e01625f893ff82c8e52e31caa8cc960574d955bc37a5f17baf2ca892",
+      "selected_lags": 3,
+      "service": "ere-pipeline",
+      "snapshot_id": "a138ba06de40200f99416ac58efdae91fe094e378fa4aafac4a90bf6c3b74d90",
+      "step": "validate",
+      "timestamp": "2026-11-09T07:17:54.372Z"
+    }
+  }
+}
