@@ -41,8 +41,11 @@ const dataStackName = config.get("dataStack");
 // route except /api/v1/health. Leave unset to deploy without sign-in.
 const authStackName = config.get("authStack");
 // Optional browser origins allowed to call the API directly, as a list, e.g.
-// `["https://app.example.com"]`. Sets CORS_ALLOWED_ORIGINS; unset means no CORS.
-const corsOrigins = config.getObject("corsOrigins") || [];
+// `["https://app.example.com"]`. Sets CORS_ALLOWED_ORIGINS.
+// Default ["*"]: any origin. Access is controlled by the Firebase ID token, not by
+// origin, and the API uses no cookies, so a wildcard exposes nothing extra.
+// Set [] to send no CORS headers, or a list of origins to restrict.
+const corsOrigins = config.getObject("corsOrigins") ?? ["*"];
 if (!Array.isArray(corsOrigins)) {
     throw new pulumi.RunError("corsOrigins must be a list of origins.");
 }

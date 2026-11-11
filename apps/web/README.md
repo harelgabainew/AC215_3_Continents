@@ -162,6 +162,41 @@ Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `
 
 `npm start` uses Vite's local preview server. Production uses the exported `dist/client` files served by unprivileged Nginx on port 8080, with same-origin `/api` forwarding to `api:8000`. Docker Compose exposes it at http://127.0.0.1:5175. Browser assets contain no API credentials.
 
+### Runtime configuration and sign-in
+
+At startup the app fetches `/app-config.json` once (`cache: 'no-store'`). A
+deployment can write this file at the site root; both keys are optional:
+
+```json
+{
+  "apiBaseUrl": "https://antagonist-api-xxxx.run.app",
+  "firebase": {
+    "apiKey": "…",
+    "authDomain": "…",
+    "projectId": "…",
+    "appId": "…"
+  }
+}
+```
+
+- **No file** (HTTP 404, or a host's HTML single-page fallback): the app behaves
+  as before, with no sign-in and same-origin `/api/v1/...` requests. Local dev,
+  `npm start`, Compose and the tests need no file. Nginx returns 404 for it.
+- **`apiBaseUrl`**: an absolute `https` URL (`http` only for localhost); requests
+  go to `${apiBaseUrl}/api/v1/...`. The API must allow this site's origin (CORS).
+- **`firebase`**: `features/auth/AuthGate.tsx` lazily loads the Firebase SDK and
+  requires Google sign-in (popup, or redirect when the popup is blocked). The
+  workspace renders only when signed in, with the account and **Sign out** in the
+  header. `api/session.ts` supplies the user's Firebase ID token to
+  `api/client.ts` as `Authorization: Bearer …`; tokens are not stored or logged.
+  HTTP 401 returns to the sign-in screen; 403 says the account is not allowed.
+- **Invalid file** (malformed JSON, `firebase` object or `apiBaseUrl`): a
+  configuration error screen; the workspace does not load.
+
+Nothing renders while the file loads, so no API request starts before the
+origin and token provider are known. The Firebase web configuration is public
+client configuration, not a secret; the API verifies tokens itself.
+
 The separate [OpenAI Sites preview](../../infra/runbooks/share-preview.md) publishes
 this frontend in a Sites source repository using a Worker proxy to the temporary
 local backend connection. It requires a separate Sites publication after frontend
@@ -254,7 +289,7 @@ The isolated stack exposes no host ports, mounts no live data and needs no crede
 
 ### Dependency and image maintenance
 
-`npm run audit:check` checks the complete npm dependency tree and rejects unexcepted high/critical advisories. Vite is pinned to 8.1.6, the earliest fixed Vite 8 release for the Windows editor-launch vulnerability [GHSA-587h-7wmj-h5pm](https://github.com/vitejs/launch-editor/security/advisories/GHSA-587h-7wmj-h5pm), which failed the November 4 CI run on 8.0.16. This stays within Vinext's Vite 8 peer range. React/RSC have received patch updates; targeted overrides update `image-size`, `tinypool` and `esbuild` without replacing Vinext. Review/remove overrides when their parent dependencies incorporate the fixes. The schema generator is a development-only dependency.
+`npm run audit:check` checks the complete npm dependency tree and rejects unexcepted high/critical advisories. Vite is pinned to 8.1.6, the earliest fixed Vite 8 release for the Windows editor-launch vulnerability [GHSA-587h-7wmj-h5pm](https://github.com/vitejs/launch-editor/security/advisories/GHSA-587h-7wmj-h5pm), which failed the November 4 CI run on 8.0.16. This stays within Vinext's Vite 8 peer range. React/RSC have received patch updates; targeted overrides update `image-size`, `tinypool` and `esbuild` without replacing Vinext. `firebase` 12.19.0 pins `@grpc/grpc-js` ~1.9 through Firestore (Node-only and never imported here; the app loads only `firebase/app` and `firebase/auth`), so an override raises it to 1.14.6 for [GHSA-m9gg-hp2v-232j](https://github.com/advisories/GHSA-m9gg-hp2v-232j). Review/remove overrides when their parent dependencies incorporate the fixes. The schema generator is a development-only dependency.
 
 There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) in `braces`, for which no patched version was available on 2026-10-17. It processes repository globs during builds and is absent from the shipped static/Nginx image. The exception expires on **2026-11-16**; it does not suppress other advisories. Do not expose development servers publicly or add untrusted glob inputs. This is a documented remaining dependency issue, not a zero-vulnerability claim.
 

@@ -5,6 +5,7 @@ import os
 from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 from time import perf_counter, monotonic
+from zoneinfo import ZoneInfo
 import httpx
 from antagonist_contracts import ClaimSpec, Observation
 from antagonist_ml.periods import observation_groups
@@ -14,6 +15,14 @@ from .errors import DependencyUnavailable
 from .logger import elapsed_ms
 
 LOGGER = logging.getLogger(__name__)
+# FRED's "today" (St. Louis). A realtime date after it is rejected with HTTP 400,
+# which a UTC date is every evening from 18:00/19:00 Central until midnight.
+FRED_TIME_ZONE = ZoneInfo("America/Chicago")
+
+
+def fred_vintage(at: datetime) -> str:
+    """The current FRED vintage date at instant `at`: its calendar date in FRED's time zone."""
+    return at.astimezone(FRED_TIME_ZONE).date().isoformat()
 
 
 def _vintage_unavailable(response: httpx.Response) -> bool:

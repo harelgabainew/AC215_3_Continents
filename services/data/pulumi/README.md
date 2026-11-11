@@ -8,7 +8,8 @@ infrastructure for the RAG data layer:
   service, on a Compute Engine VM ([chroma.js](chroma.js));
 - a Cloud Run job that runs what the compose `ingest` service runs,
   `python -m services.rag_api.ingest`, against that Chroma server
-  ([ingest.js](ingest.js)).
+  ([ingest.js](ingest.js)). Its image has the embedding model baked in and runs
+  Hugging Face offline, so the job downloads no model files.
 
 [index.js](index.js) holds configuration and wiring.
 Status: deployment code only; no cloud deployment or ingest run has been recorded yet.
@@ -26,8 +27,9 @@ Chroma has no authentication of its own, so the network is its boundary:
   - the API service, once the API stack sets `dataStack` (see the
     [API stack README](../../api/pulumi/README.md)).
 - All use egress `PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range
-  goes through the subnet. Public calls (the Hugging Face model download, Jev, FRED,
-  ERE) keep Cloud Run's normal internet path, so no Cloud NAT is needed.
+  goes through the subnet. Public calls (Jev, FRED, ERE) keep Cloud Run's normal
+  internet path, so no Cloud NAT is needed. Hugging Face is not contacted at
+  runtime: the model is in the image.
 - The VM pulls the Chroma image through an Artifact Registry remote repository
   (`dockerhub`, a Docker Hub proxy) over Private Google Access.
 
@@ -48,7 +50,13 @@ Chroma; the API does not read `CHROMA_URL` today.
   address survive VM replacement;
 - the service account `chroma-vm` (log and metric writing, read on `dockerhub`);
 - the RAG image ([services/rag_api/Dockerfile](../../rag_api/Dockerfile), target
-  `runtime`), built for `linux/amd64` and pushed by digest;
+  `cloudrun`), built for `linux/amd64` and pushed by digest. `cloudrun` is the
+  compose/CI `runtime` target plus the pinned embedding model, cached at build time
+  under `HF_HOME=/app/hf-cache` with `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`
+  set, so the image is about 1.6 GB larger uncompressed (about 0.9 GB compressed)
+  and neither the job nor the RAG service downloads the model (no Hugging Face
+  rate limits). Do not set `HF_HOME` on the job or service; it would hide the
+  baked cache;
 - the service account `antagonist-ingest-run` with no project roles;
 - the Cloud Run job `antagonist-ingest` (2 vCPU, 8 GiB, one-hour timeout).
 
@@ -104,7 +112,7 @@ The ingest logs are in Cloud Logging under the job's executions
 | `diskSizeGb` | `10` | Data disk size; the boot disk is a fixed 10 GB |
 | `repositoryId` | `antagonist-data` | Artifact Registry repository for the RAG image |
 | `ingestJobName` | `antagonist-ingest` | Cloud Run job name |
-| `ingestCpu`, `ingestMemory` | `2`, `8Gi` | Job resources; the model files and float32 weights both count against memory (4Gi ran out) |
+| `ingestCpu`, `ingestMemory` | `2`, `8Gi` | Job resources; 4Gi ran out when the downloaded model files also sat in the in-memory filesystem. The files are now in the image and only the float32 weights count, so less may do; measure first |
 | `ingestTimeout` | `3600s` | Task timeout |
 | `logLevel` | `INFO` | Job log level |
 

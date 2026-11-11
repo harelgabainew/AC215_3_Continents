@@ -1,10 +1,20 @@
 import { isLiveAnalysis, type LiveAnalysis } from './contracts.ts';
 import type { AnalyzeRequest } from './generated/analyze_request.ts';
+import {
+  apiUrl,
+  getTokenProvider,
+  notifySessionExpired,
+  type TokenProvider,
+} from './session.ts';
 
 /** Single-claim transport. No fixture fallback or browser-side verification. */
 export const MAX_CLAIM_LENGTH = 8000;
 export const ANALYSIS_TIMEOUT_MS = 330_000;
 export const READINESS_TIMEOUT_MS = 180_000;
+export const SESSION_EXPIRED_MESSAGE =
+  'Your sign-in has expired. Sign in again.';
+export const ACCOUNT_NOT_ALLOWED_MESSAGE =
+  'This Google account is not allowed to use The Antagonist.';
 export const LIVE_EXAMPLE =
   'Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.';
 
@@ -43,22 +53,48 @@ async function readJson(response: Response): Promise<unknown> {
 }
 
 function failure(response: Response): ApiError {
+  if (response.status === 401) {
+    notifySessionExpired();
+    return new ApiError(SESSION_EXPIRED_MESSAGE, 401);
+  }
   const message =
-    response.status === 400 || response.status === 422
-      ? 'The claim could not be submitted. Use 1–8,000 characters, a valid reference date and a named time zone.'
-      : response.status === 501
-        ? 'This input is not supported by the analysis service.'
-        : response.status === 503
-          ? 'The analysis service is not ready. Please retry shortly.'
-          : response.status === 502 || response.status === 504
-            ? 'The analysis service could not be reached. Please retry.'
-            : `The analysis service returned an error (HTTP ${response.status}).`;
+    response.status === 403
+      ? ACCOUNT_NOT_ALLOWED_MESSAGE
+      : response.status === 400 || response.status === 422
+        ? 'The claim could not be submitted. Use 1–8,000 characters, a valid reference date and a named time zone.'
+        : response.status === 501
+          ? 'This input is not supported by the analysis service.'
+          : response.status === 503
+            ? 'The analysis service is not ready. Please retry shortly.'
+            : response.status === 502 || response.status === 504
+              ? 'The analysis service could not be reached. Please retry.'
+              : `The analysis service returned an error (HTTP ${response.status}).`;
   return new ApiError(message, response.status);
+}
+
+type RequestOptions = Omit<RequestInit, 'headers'> & {
+  headers?: Record<string, string>;
+};
+
+/** Adds the signed-in user's ID token. The token is never logged or kept. */
+async function withToken(
+  options: RequestOptions,
+  getToken: TokenProvider,
+): Promise<RequestOptions> {
+  const token = await getToken();
+  if (!token) {
+    notifySessionExpired();
+    throw new ApiError(SESSION_EXPIRED_MESSAGE, 401);
+  }
+  return {
+    ...options,
+    headers: { ...options.headers, Authorization: `Bearer ${token}` },
+  };
 }
 
 async function request(
   path: string,
-  options: RequestInit,
+  options: RequestOptions,
   signal: AbortSignal,
   timeout: number,
 ): Promise<{ response: Response; body: unknown }> {
@@ -71,8 +107,12 @@ async function request(
     timeout,
   );
   try {
-    const response = await fetch(`/api/v1/${path}`, {
-      ...options,
+    // Without a sign-in gate the request starts synchronously, as before.
+    const getToken = getTokenProvider();
+    const init = getToken ? await withToken(options, getToken) : options;
+    controller.signal.throwIfAborted();
+    const response = await fetch(apiUrl(path), {
+      ...init,
       signal: controller.signal,
     });
     if (!response.ok) throw failure(response);

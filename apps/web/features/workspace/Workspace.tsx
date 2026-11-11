@@ -4,6 +4,7 @@ import { AlertCircle, ArrowRight, Check } from 'lucide-react';
 
 import DemoEvidenceDrawer from '@/demo/DemoEvidenceDrawer';
 import DemoWorkspace from '@/demo/DemoWorkspace';
+import AccountControl from '@/features/auth/AccountControl';
 import InputScreen from '@/features/input/InputScreen';
 import { useWorkspace } from '@/state/use-workspace';
 export default function Workspace() {
@@ -33,14 +34,16 @@ export default function Workspace() {
         <div className="brand" aria-label="Antagonist">
           antagonist<span>.</span>
         </div>
-        <details className="demo-info">
-          <summary>{mode === 'claim' ? 'Live single claim' : 'Demo'}</summary>
-          <p>
-            {mode === 'claim'
-              ? 'Single claims use live analysis and source observations. The full review, evidence map and Perspectives workspace are available. Live case generation and synthesis are not built yet. Discussion, screenshot, Opinion and Context-dependent still use the demo.'
-              : 'Illustrative data and scripted cases. No live fact checking or automatic OCR in this mode. Your input stays in this page and clears on refresh.'}
-          </p>
-        </details>
+        <AccountControl>
+          <details className="demo-info">
+            <summary>{mode === 'claim' ? 'Live single claim' : 'Demo'}</summary>
+            <p>
+              {mode === 'claim'
+                ? 'Single claims use live analysis and source observations. The full review, evidence map and Perspectives workspace are available. Live case generation and synthesis are not built yet. Discussion, screenshot, Opinion and Context-dependent still use the demo.'
+                : 'Illustrative data and scripted cases. No live fact checking or automatic OCR in this mode. Your input stays in this page and clears on refresh.'}
+            </p>
+          </details>
+        </AccountControl>
       </header>
       <main
         className={`workspace step-${step}`}

@@ -48,18 +48,23 @@ def make_client(path: str | Path, url: str | None = None):
     return chromadb.HttpClient(host=parts.hostname, port=port, ssl=ssl)
 
 
+def load_model() -> SentenceTransformer:
+    """The pinned text-only CPU encoder; prefetch_model caches the same files."""
+    return SentenceTransformer(
+        MODEL,
+        revision=REVISION,
+        config_kwargs={"vision_config": None, "audio_config": None},
+        model_kwargs={"torch_dtype": torch.float32},
+    )
+
+
 class FredVectorStore:
     def __init__(
         self,
         path: str | Path = Path(__file__).parent / "chroma",
         url: str | None = None,
     ) -> None:
-        self.model = SentenceTransformer(
-            MODEL,
-            revision=REVISION,
-            config_kwargs={"vision_config": None, "audio_config": None},
-            model_kwargs={"torch_dtype": torch.float32},
-        )
+        self.model = load_model()
         self.collection = make_client(path, url).get_or_create_collection(
             name=COLLECTION,
             configuration={"hnsw": {"space": "cosine"}},

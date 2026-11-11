@@ -16,7 +16,7 @@ from ..catalog import CATALOG, POLICY
 from ..errors import DependencyUnavailable
 from ..ere_client import EREClient
 from ..extraction.jev_client import JevClient
-from ..observations import ObservationClient
+from ..observations import ObservationClient, fred_vintage
 from ..retrieval import SeriesRetriever
 from ..verification.quantitative_verifier import (
     QuantitativeVerifier,
@@ -61,13 +61,15 @@ class ArgumentPipeline:
         results, executions = [], []
         reranker_models = set()
         reranking_unavailable = False
-        # Per-analysis acquisition policy: all production reads request the same UTC
-        # current vintage. User reference_date controls interpretation, not vintage.
+        # Per-analysis acquisition policy: all production reads request the same
+        # current vintage, dated in FRED's time zone (a UTC date can be ahead of
+        # FRED's "today" and is rejected). User reference_date controls
+        # interpretation, not vintage.
         observations = (
             self.observations
             if self.observations is not None
             else ObservationClient(
-                vintage=context.analyzed_at.date().isoformat(),
+                vintage=fred_vintage(context.analyzed_at),
                 deadline=started + 300,
                 max_requests=256,
                 cancel_event=cancel_event,

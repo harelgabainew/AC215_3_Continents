@@ -52,9 +52,10 @@ const settings = {
     },
     ingest: {
         jobName: config.get("ingestJobName") || "antagonist-ingest",
-        // The embedding model is loaded in float32 on CPU, and its downloaded
-        // files sit in Cloud Run's in-memory filesystem. 4Gi was exceeded on the
-        // first batch (2026-11-10); 8Gi is the most Cloud Run allows with 2 vCPU.
+        // The embedding model is loaded in float32 on CPU. 4Gi was exceeded on the
+        // first batch (2026-11-10), when the downloaded model files also sat in
+        // Cloud Run's in-memory filesystem; they are now in the image, so less
+        // may do (measure first). 8Gi is the most Cloud Run allows with 2 vCPU.
         cpu: config.get("ingestCpu") || "2",
         memory: config.get("ingestMemory") || "8Gi",
         timeout: config.get("ingestTimeout") || "3600s",

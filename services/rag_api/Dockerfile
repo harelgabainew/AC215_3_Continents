@@ -12,6 +12,18 @@ ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app"
 EXPOSE 8001
 CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
 
+# Google Cloud image (Cloud Run service and ingest job): the pinned embedding
+# model is baked in so instances never download it. Downloading on each cold
+# start took ~62 s (past the API's 60 s RAG timeout) and parallel instances were
+# rate limited (HTTP 429) by Hugging Face. Compose and CI keep `runtime`, which
+# uses the hf-cache volume instead.
+FROM runtime AS cloudrun
+ENV HF_HOME=/app/hf-cache
+RUN python -m services.rag_api.prefetch_model
+# Set after the prefetch so only the build contacts Hugging Face; at runtime a
+# missing file fails fast instead of downloading.
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+
 FROM runtime AS tests
 RUN uv sync --project services/rag_api --locked
 COPY tests tests

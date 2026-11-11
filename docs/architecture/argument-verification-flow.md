@@ -19,8 +19,9 @@ statements. Multi-person discussion and screenshots remain demo experiences.
    dates, units, definitions, candidate membership and confidence before fetching.
    Ambiguity remains a clarification request. Negation is not silently reversed.
 5. The existing FRED observation client fetches only required points. Each
-   production analysis requests a shared current UTC vintage, with a 256-request
-   acquisition bound. User reference dates anchor interpretation, not historical
+   production analysis requests a shared current vintage dated in FRED's time zone
+   (America/Chicago; a UTC date can be ahead of FRED's "today" and is rejected),
+   with a 256-request acquisition bound. User reference dates anchor interpretation, not historical
    first releases. Missing values and incompatible vintages remain unresolved.
 6. The unchanged deterministic verifiers calculate each eligible statement's
    result. A refuted claim does not stop the other claims. Per-claim dependency

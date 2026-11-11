@@ -1,0 +1,8 @@
+config:
+  gcp:project: the-antagonist-513806
+  # The Firebase Hosting API needs a quota project when called with user
+  # credentials (gcloud application-default login).
+  gcp:userProjectOverride: "true"
+  gcp:billingProject: the-antagonist-513806
+  antagonist-web:authStack: pamelafahimhlaing-gmail-com-org/antagonist-auth/dev
+  antagonist-web:apiStack: pamelafahimhlaing-gmail-com-org/antagonist-api/dev

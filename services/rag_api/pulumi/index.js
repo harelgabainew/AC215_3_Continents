@@ -3,7 +3,9 @@
 // Deploys services/rag_api (the RAG API) to Google Cloud Run as a private
 // service that scales to zero, connected to the data stack's Chroma server.
 //
-// The image is the data stack's `ragImage`, the same build its ingest job runs.
+// The image is the data stack's `ragImage`, the same build its ingest job runs:
+// the Dockerfile's `cloudrun` target, with the embedding model baked in and
+// Hugging Face offline, so instances never download it.
 // The Chroma collection name is derived from the catalog, chunking policy and
 // embedding revision in that code, so the server and the index it reads must
 // come from one build; otherwise /ready reports 503.
@@ -22,8 +24,9 @@ const serviceName = config.get("serviceName") || "antagonist-rag";
 const minInstances = config.getNumber("minInstances") ?? 0;
 const maxInstances = config.getNumber("maxInstances") ?? 2;
 const cpu = config.get("cpu") || "2";
-// Each cold start downloads the embedding model into the in-memory filesystem
-// and loads float32 weights; the ingest job ran out of memory at 4Gi.
+// The float32 weights load into memory; the model files are in the image, not
+// the in-memory filesystem. The ingest job ran out of memory at 4Gi when it
+// still downloaded the files there; less than 8Gi likely works now (measure first).
 const memory = config.get("memory") || "8Gi";
 // Embedding is CPU-bound; keep per-instance load low and let Cloud Run add instances.
 const concurrency = config.getNumber("concurrency") ?? 10;
@@ -44,7 +47,7 @@ const apis = ["run.googleapis.com", "iam.googleapis.com"].map(
 
 // ---- Runtime identity -----------------------------------------------------
 // No project roles: the service calls no Google APIs. It reads Chroma over the
-// VPC and downloads the model from Hugging Face.
+// VPC; the model is in the image.
 const runtimeAccount = new gcp.serviceaccount.Account(
     "rag-runtime",
     {
@@ -56,8 +59,9 @@ const runtimeAccount = new gcp.serviceaccount.Account(
 );
 
 // ---- Cloud Run service ----------------------------------------------------
-// The model loads in the FastAPI lifespan before uvicorn opens the port, so a
-// TCP startup probe passes only once the model is loaded (up to 240 s here).
+// The model loads from the image in the FastAPI lifespan before uvicorn opens
+// the port, so a TCP startup probe passes only once it is loaded (up to 240 s
+// here). A cold start is image start plus model load; nothing is downloaded.
 // No liveness probe on /ready: it returns 503 while the index is incomplete,
 // which should not restart instances.
 const service = new gcp.cloudrunv2.Service(
@@ -75,8 +79,9 @@ const service = new gcp.cloudrunv2.Service(
             executionEnvironment: "EXECUTION_ENVIRONMENT_GEN2",
             scaling: { minInstanceCount: minInstances, maxInstanceCount: maxInstances },
             // Direct VPC egress with the data stack's client tag is what the
-            // Chroma VM firewall admits. PRIVATE_RANGES_ONLY keeps the Hugging Face
-            // download on Cloud Run's normal internet path, so no Cloud NAT.
+            // Chroma VM firewall admits. PRIVATE_RANGES_ONLY keeps any public
+            // traffic on Cloud Run's normal internet path, so no Cloud NAT.
+            // Hugging Face is not contacted at runtime.
             vpcAccess: {
                 networkInterfaces: [
                     {
@@ -99,7 +104,8 @@ const service = new gcp.cloudrunv2.Service(
                     envs: [
                         { name: "CHROMA_URL", value: data.requireOutput("chromaUrl") },
                         { name: "RERANKER_MODE", value: rerankerMode },
-                        { name: "HF_HOME", value: "/tmp/huggingface" },
+                        // No HF_HOME: the image sets it to the baked model cache
+                        // (/app/hf-cache); overriding it would break offline loading.
                         { name: "LOG_LEVEL", value: logLevel },
                     ],
                     startupProbe: {

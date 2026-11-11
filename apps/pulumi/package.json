@@ -1,0 +1,14 @@
+{
+  "name": "antagonist-web-pulumi",
+  "private": true,
+  "description": "Pulumi program that deploys apps/web to Firebase Hosting.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@pulumi/command": "1.2.1",
+    "@pulumi/gcp": "^8.30.0",
+    "@pulumi/pulumi": "^3.170.0"
+  }
+}
