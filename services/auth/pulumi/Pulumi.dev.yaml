@@ -9,5 +9,10 @@ config:
     secure: AAABAGRwN1QU6lW8k+vBufzNY5DpAZhakPl5SM6PqJgB6EdReW0yfTzNqB43n/VDQO+6c8VA4lahgeACVMweH4/c2Q==
   antagonist-auth:allowedEmails:
     - pamelafahimhlaing@gmail.com
+    - gabaiharel1994@gmail.com
+    - hag046@g.harvard.edu
+    - havy211@gmail.com
+    - mam4769@g.harvard.edu
+    - pyf095@g.harvard.edu
   antagonist-auth:googleClientSecret:
     secure: AAABAPcY6C3ZrymalF3K90fJdoUT7NvwbEK58HcCc0QruGLAinY2Pgt9XDNR+NQQM2kozgmgI2DNUjU98cns2YvXhA==
