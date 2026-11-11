@@ -9,7 +9,7 @@ It does not record teammate acceptance, a submitted commit or a quality evaluati
 
 | MS3 objective | Covered here | Not covered here |
 |---|---|---|
-| 2. Serverless deployment | API, RAG and ERE run on Cloud Run; web on Firebase Hosting; sign-in gate verified | Browser sign-in screenshot (pending) |
+| 2. Serverless deployment | API, RAG and ERE run on Cloud Run; web on Firebase Hosting with Google sign-in (screenshot); sign-in gate verified | Browser screenshot of a returned verdict |
 | 3. ML workflow with Vertex AI | ERE pipeline run `4640159590015565824` (snapshot → select → validate) succeeded | MiniLM training is not part of this pipeline |
 | 4. Production monitoring | Structured logs in Cloud Logging; one request traced across API and RAG; access commands below | Dashboards and alerting policies |
 | 5. Working API | Live `/health`, `/ready` and `/analyze` calls with a real FRED-backed verdict | API reference and tests live in [services/api](../../../../../services/api/README.md) and [tests](../../../../../tests/README.md) |
@@ -39,6 +39,13 @@ each stack README: [data](../../../../../services/data/pulumi/README.md),
 [auth](../../../../../services/auth/pulumi/README.md),
 [API](../../../../../services/api/pulumi/README.md) and
 [web](../../../../../apps/pulumi/README.md).
+
+The hosted web app after Google sign-in with an allowlisted account. The header
+shows the signed-in account, and the status line reads "Live analysis ready",
+which the app shows only after its readiness call to the API succeeds. The
+screenshot shows the input form with a claim entered, before submission:
+
+![Hosted web app signed in, showing Live analysis ready and a claim entered](web-app-signed-in.png)
 
 ## API checks
 
@@ -156,4 +163,5 @@ the ERE service.
   the list held one account. Later on November 11 it was expanded to six,
   including the course TA's account, and applied to `antagonist-api` as revision
   `antagonist-api-00008-xjd` (same image).
-- **Pending screenshot:** the web app with a verdict after sign-in.
+- **No browser result screenshot.** The web app screenshot shows sign-in and
+  readiness; the verdict for a submitted claim is shown through the API response above.
