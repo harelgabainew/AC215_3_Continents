@@ -152,6 +152,8 @@ the ERE service.
 - **One claim.** This shows the deployed path works; it is not an accuracy
   evaluation. FRED revisions can change later results.
 - **Access.** The API admits only allowlisted Google accounts
-  ([auth stack](../../../../../services/auth/pulumi/README.md)). Teaching staff need
-  their accounts added before they can use it.
+  ([auth stack](../../../../../services/auth/pulumi/README.md)). During these checks
+  the list held one account. Later on November 11 it was expanded to six,
+  including the course TA's account, and applied to `antagonist-api` as revision
+  `antagonist-api-00008-xjd` (same image).
 - **Pending screenshot:** the web app with a verdict after sign-in.
