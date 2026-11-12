@@ -12,7 +12,7 @@ infrastructure for the RAG data layer:
   Hugging Face offline, so the job downloads no model files.
 
 [index.js](index.js) holds configuration and wiring.
-Status: deployment code only; no cloud deployment or ingest run has been recorded yet.
+Status: deployed to the `dev` stack; Chroma VM running and ingest execution `antagonist-ingest-xd2v6` succeeded November 10, 2026. See the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 
 ## Access model
 

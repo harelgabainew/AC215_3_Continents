@@ -1,5 +1,11 @@
 # Milestone 3
 
+**November 11 cloud deployment:** the [cloud deployment evidence](evidence/cloud-deploy-2026-11-11/README.md)
+records the Google Cloud `dev` deployment (API, RAG, ERE, Chroma VM, ingest job,
+Firebase sign-in and Hosting), live `/ready` and `/analyze` calls, a request traced
+in Cloud Logging, and the succeeded Vertex AI ERE pipeline run. The trained MiniLM
+reranker is off in the cloud, and W&B tracking and Vertex AI training remain open.
+
 **November 6 ERE integration:** Martin's notebook handoff at `6ae860e` now has
 [reproducible frozen-data selection](evidence/ere-stage1-2026-11-06/README.md), an
 [internal report service](evidence/ere-stage2-2026-11-06/README.md), and

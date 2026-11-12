@@ -1,6 +1,6 @@
 # Web Firebase Hosting deployment (Pulumi)
 
-Status: deployment code only; no cloud deployment has been recorded yet.
+Status: deployed; https://the-antagonist-513806.web.app served the app and its `/app-config.json` pointed to the API on November 11, 2026. See the [cloud deployment evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 
 Pulumi JavaScript program (project `antagonist-web`) that deploys
 [apps/web](../web/README.md) to Firebase Hosting on the project's existing default

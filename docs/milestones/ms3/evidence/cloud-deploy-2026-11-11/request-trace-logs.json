@@ -1,0 +1,268 @@
+[
+  {
+    "timestamp": "2026-11-11T12:37:43.575699Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:43,576",
+      "call_count": 1,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 127,
+      "input_tokens": 618,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 73,
+      "service": "api",
+      "stage": "count"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:43.688553Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:43,689",
+      "call_count": 2,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 113,
+      "input_tokens": 2724,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 345,
+      "service": "api",
+      "stage": "spans"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:43.779276Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:43,780",
+      "call_count": 3,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 90,
+      "input_tokens": 4096,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 580,
+      "service": "api",
+      "stage": "attributes_C1"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:43.858850Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:43,859",
+      "call_count": 4,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 79,
+      "input_tokens": 4720,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 656,
+      "service": "api",
+      "stage": "groups"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:43.944592Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:43,945",
+      "call_count": 5,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 85,
+      "input_tokens": 5771,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 721,
+      "service": "api",
+      "stage": "joint_relation_C1"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:44.178314Z",
+    "service": "antagonist-rag",
+    "revision": "antagonist-rag-00002-z5s",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:44,177",
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "levelname": "INFO",
+      "message": "search_completed",
+      "name": "services.rag_api.api",
+      "query_chars": 63,
+      "query_sha256": "57f6648f559432becbf2027968d50573828951e19dc9dbdfd23fbc1ebf8d1745",
+      "rerank_ms": 0.1,
+      "results": [
+        {
+          "distance": 0,
+          "id": "UNRATE",
+          "match_type": "reviewed_alias"
+        },
+        {
+          "distance": 0.2759,
+          "id": "U4RATE",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2786,
+          "id": "U6RATE",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2791,
+          "id": "UEMPLT5",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2831,
+          "id": "UEMP27OV",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2875,
+          "id": "UEMP5TO14",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2915,
+          "id": "UEMP15T26",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2917,
+          "id": "LNS14000036",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.2918,
+          "id": "UEMP15OV",
+          "match_type": "semantic"
+        },
+        {
+          "distance": 0.295,
+          "id": "LNS14027662",
+          "match_type": "semantic"
+        }
+      ],
+      "retrieval_ms": 180.7,
+      "semantic_only": false,
+      "service": "rag_api",
+      "top_k": 10
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:44.179099Z",
+    "service": "antagonist-rag",
+    "revision": "antagonist-rag-00002-z5s",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:44,178",
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 182.6,
+      "levelname": "INFO",
+      "message": "request_completed",
+      "method": "POST",
+      "name": "request",
+      "path": "/search",
+      "service": "rag_api",
+      "status_code": 200
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:44.329174Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:44,330",
+      "call_count": 6,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 124,
+      "input_tokens": 14226,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 1568,
+      "service": "api",
+      "stage": "source"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:44.431331Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:44,432",
+      "call_count": 7,
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 102,
+      "input_tokens": 21332,
+      "levelname": "INFO",
+      "message": "jev_stage_completed",
+      "model": "jev-1.14.0",
+      "name": "antagonist_api.extraction.jev_client",
+      "output_tokens": 2086,
+      "service": "api",
+      "stage": "calculation"
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:44.907223Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "analysis_id": "7812cf1a-a3dc-4ff6-921f-63c4bacfeaf6",
+      "asctime": "2026-11-11 12:37:44,908",
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 1469,
+      "levelname": "INFO",
+      "message": "argument_completed",
+      "name": "antagonist_api.orchestration.argument_pipeline",
+      "result_count": 1,
+      "service": "api",
+      "statement_count": 1
+    }
+  },
+  {
+    "timestamp": "2026-11-11T12:37:44.908400Z",
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00007-ghb",
+    "severity": "INFO",
+    "jsonPayload": {
+      "asctime": "2026-11-11 12:37:44,909",
+      "correlation_id": "824cf527b5334867b1403158fd899ad8",
+      "duration_ms": 1475.8,
+      "levelname": "INFO",
+      "message": "request_completed",
+      "method": "POST",
+      "name": "request",
+      "path": "/api/v1/analyze",
+      "service": "api",
+      "status_code": 200
+    }
+  }
+]

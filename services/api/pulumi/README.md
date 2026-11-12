@@ -1,7 +1,7 @@
 # API Cloud Run deployment (Pulumi)
 
 Pulumi JavaScript program that deploys [services/api](../README.md) to Google Cloud Run.
-Status: deployment code only; no cloud deployment has been recorded yet.
+Status: deployed to the `dev` stack; live `/health`, `/ready` and `/analyze` checks recorded November 11, 2026 in the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 
 `pulumi up` creates:
 

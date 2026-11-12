@@ -1,6 +1,6 @@
 # Auth Google Cloud deployment (Pulumi)
 
-Status: deployment code only; no cloud deployment has been recorded yet.
+Status: deployed to the `dev` stack; the API's sign-in gate (401 without a token, 200 with an allowlisted Firebase token) was recorded November 11, 2026 in the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 
 Pulumi JavaScript program (project `antagonist-auth`) that sets up Firebase
 Authentication (Identity Platform) with **Google sign-in only**, and owns the list

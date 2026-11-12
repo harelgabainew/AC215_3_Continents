@@ -2,8 +2,10 @@
 
 **Status: proposed cloud delivery, code only (November 8, 2026).** The pipeline
 compiles and the step package passes offline tests (stubbed Secret Manager and
-runner, the stage 1 bundle rebuilt from committed evidence). No Vertex AI run has
-been recorded. Deployment and triggering are in
+runner, the stage 1 bundle rebuilt from committed evidence). Vertex AI run
+`4640159590015565824` succeeded on November 9, 2026; see the
+[cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run).
+Deployment and triggering are in
 [`services/ere/pulumi`](../pulumi/README.md) (the `antagonist-ere` stack).
 
 The pipeline `ere-bundle` produces a **new** ERE report bundle entirely in Google
