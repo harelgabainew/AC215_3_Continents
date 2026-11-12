@@ -3,8 +3,9 @@
 **November 12 reconciliation:** Firebase sign-in/Hosting, Cloud Run services,
 Chroma VM/ingestion, Cloud Logging and the Vertex ERE bundle pipeline are
 implemented, with [November 11 deployment evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-The cloud reranker is disabled. W&B/Vertex MiniLM training, forecasting evaluation
-and complete operational acceptance remain open; deployment is not MS3 completion.
+The [Vertex/W&B experiment](../experiments/pam/reranker-vertex-ai/README.md) records
+six completed MiniLM training runs. The cloud reranker is disabled; forecasting
+evaluation, model promotion and complete operational acceptance remain open.
 
 **Implementation update, November 6:** one person's argument uses Jev extraction,
 per-claim FRED verification and separate factual gates in contract 0.10.0.
@@ -107,7 +108,8 @@ is implemented; forecasting methods, broader profiles and evaluation gates still
 require research and review. The draft separately maps tracked serverless
 training, an automated workflow, a staff-accessible model/API and monitoring to
 the course brief. Deployed services, the ERE bundle workflow and logging have
-dated evidence; W&B/Vertex MiniLM training, dashboards/alerts, held-out evaluation
+dated evidence. Six separate tracked Vertex/W&B MiniLM training runs are recorded;
+dashboards/alerts, model promotion, held-out evaluation
 and complete acceptance remain open.
 
 ### 2.4 Deferred scope
@@ -414,8 +416,9 @@ Jev supplies argument extraction and grounding selections; typed rules validate
 the resulting interpretation. ERE serves the result of an offline fitted
 ADF/BIC predictor-selection pilot, with no request-time fitting or forecasts.
 The [MS3 plan](milestones/ms3/PLAN_ms3_v2.md) still requires held-out predictive
-evaluation and tracked MiniLM training. The deployed Vertex ERE pipeline fits
-the selection diagnostic and validates its bundle; it is not that training run
+evaluation. The separate [Vertex/W&B experiment](../experiments/pam/reranker-vertex-ai/README.md)
+records tracked MiniLM training. The deployed Vertex ERE pipeline fits
+the selection diagnostic and validates its bundle; it is not that training pipeline
 or an out-of-sample evaluation. Cloud RAG has the trained reranker off.
 
 ### 8.2 Supervision and label integrity
@@ -507,10 +510,10 @@ quality; successful arithmetic alone does not establish argument interpretation.
 |---|---|
 | ID/API | Contract 0.10 graph/execution/result ownership and embedded typed ERE context; coordinated Python/browser validation |
 | DAT/RET | Metadata catalog/index, live point observations and a separate seven-series frozen ERE pilot; cloud pipeline/GCS bundle recorded, independent recovery remains open |
-| GRD/ML | Jev extraction/typed compilation, local trained reranker and fitted ERE diagnostic; cloud reranker off; independent acceptance, held-out forecasting and W&B/Vertex MiniLM training remain open |
+| GRD/ML | Jev extraction/typed compilation, local released reranker, six separate tracked Vertex/W&B training runs and fitted ERE diagnostic; cloud reranker off; independent acceptance and held-out forecasting remain open |
 | VER/EVD | Exact per-claim calculations, factual gates and optional fixed-profile statistical context; causal inference remains unassessed |
 | UI | Parent/subclaim evidence and separate ERE statistical details; discussion/screenshot demos remain separate and generated explanation remains proposed |
-| OPS/NFR | Local reproducibility/CI, deployed cloud services/auth/Hosting, successful Vertex ERE pipeline and correlated logging; W&B/Vertex MiniLM training, dashboards/alerts and operational acceptance remain open |
+| OPS/NFR | Local reproducibility/CI, deployed cloud services/auth/Hosting, successful Vertex ERE and tracked reranker pipelines, correlated logging; model promotion, dashboards/alerts and operational acceptance remain open |
 | AGT/FUT | Optional/deferred scope; explanation alone does not complete debate agents |
 
 M2-S REQ-IN-005 becomes required work in the MS3 proposal; EVD-002 and relevant

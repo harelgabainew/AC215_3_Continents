@@ -21,8 +21,10 @@ and model-quality evaluation answer different questions.
 
 The [November 11 cloud evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 records services, access, a factual API request and a successful Vertex ERE bundle
-pipeline, not a held-out evaluation. Cloud RAG disables MiniLM; W&B/Vertex
-MiniLM training and an end-to-end cloud ERE request are not recorded as complete.
+pipeline, not a held-out evaluation. Cloud RAG disables MiniLM.
+The later [Vertex/W&B reranker experiment](../../experiments/pam/reranker-vertex-ai/README.md)
+records six completed training runs, screenshots and results. Its checkpoints
+remain experimental; cloud ERE invocation is separate from those training runs.
 
 Jev development experiments and production regression/live checks are linked in
 [Harel’s experiments](../../experiments/harel/README.md) and the

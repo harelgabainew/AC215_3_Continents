@@ -27,6 +27,8 @@ causation or provide a forecast.
 - [Models and machine learning](#models-and-machine-learning)
 - [Data and model versions](#data-and-model-versions)
 - [Milestone 3 deliverables](#milestone-3-deliverables)
+- [Milestone 3 quickstart](#milestone-3-quickstart)
+- [What a probabilistic layer adds](#what-a-probabilistic-layer-adds)
 - [Historical milestone 2 deliverables](#milestone-2-deliverables)
 - [Milestone 3: remaining work and plan](#milestone-3-remaining-work-and-plan)
 
@@ -694,7 +696,8 @@ a refresh. Generated examples have grounding labels, not assumed truth labels.
 ## Milestone 3 deliverables
 
 Milestone 3 adds argument verification, optional statistical context and cloud
-deployment to the application built in milestone 2.
+deployment to the application built in milestone 2. It also adds a reproducible
+Vertex AI training experiment with W&B tracking and CPU/T4 comparisons.
 
 | Deliverable | What is implemented | Documentation |
 |---|---|---|
@@ -703,16 +706,145 @@ deployment to the application built in milestone 2.
 | Statistical analysis | Reproducible predictor selection using seven saved monthly histories | [ERE method and results](docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) |
 | Optional ERE service | A precomputed statistical report for supported monthly CPI-growth/unemployment arguments, displayed separately from factual verdicts | [Service setup](services/ere/README.md), [application integration](docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md) |
 | Automated ML workflow | A Vertex AI pipeline snapshots data, fits the selection model, validates the report and publishes a serving bundle to GCS | [Pipeline guide](services/ere/vertexpipeline/README.md) |
+| Cloud training and experiment tracking | Six completed MiniLM training runs compare three/six epochs, CPU/T4 execution and repeated runs; W&B records configuration, curves, metrics and artifacts | [Training and reproduction](experiments/pam/reranker-vertex-ai/README.md), [results](experiments/pam/reranker-vertex-ai/evidence/vertex/3861054446666514432/comparison.md) |
 | Cloud deployment | API, RAG and ERE services on Cloud Run; ingestion as a Cloud Run job; Chroma on a Compute Engine VM | [Deployment details](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
 | Hosted frontend and sign-in | Firebase Hosting, Google sign-in and an API email allowlist | [Web deployment](apps/pulumi/README.md), [authentication](services/auth/pulumi/README.md) |
 | Analysis API | Health/readiness endpoints and authenticated analysis with typed factual results and source evidence | [API guide](services/api/README.md) |
 | Monitoring | Structured Cloud Logging and request IDs that connect API and RAG logs | [Logging guide](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#monitoring-and-logs) |
 | Automated checks | Backend, frontend and browser tests, data-integrity checks, dependency auditing and frontend image scanning | [Test guide](tests/README.md) |
+| Presentation and demonstration | Unified 11-slide deck, speaker notes, a 12-minute run-of-show and captured hosted requests | [Slides and demo guide](docs/milestones/ms3/presentation/README.md), [running-system evidence](docs/milestones/ms3/evidence/submission-2026-11-12/README.md) |
 
 The ERE pipeline produces a fitted-sample report, not a forecasting evaluation or
-a MiniLM training run. Cloud MiniLM reranking is disabled, and end-to-end cloud
-validation of an ERE analysis request remains outstanding. For detailed results
-and limitations, see the [milestone 3 documentation](docs/milestones/ms3/README.md).
+a MiniLM training run. The separate reranker pipeline performs the tracked
+training. Its experimental checkpoints have not replaced the released model:
+local Compose can use the released reranker, while cloud MiniLM reranking remains
+disabled. See the [milestone 3 documentation](docs/milestones/ms3/README.md) for
+the different models and their limitations.
+
+## Milestone 3 quickstart
+
+### Reproduce the tracked training
+
+The [training guide](experiments/pam/reranker-vertex-ai/README.md#1-reproduce-the-training-runs)
+contains the pinned data/model identities, environment, seed and job configuration.
+The [recorded full run](experiments/pam/reranker-vertex-ai/evidence/vertex/3861054446666514432/pipeline-job.json)
+succeeded with six training tasks and a comparison step. W&B screenshots and
+exported metrics are included in that experiment, so they can be reviewed without
+starting another job.
+
+To run it again, you need an authorized cloud account, Pulumi, Node.js 20+,
+Docker/buildx, a W&B API key and quota for three T4 tasks. From the repository
+root, use **Git Bash**:
+
+```bash
+cd experiments/pam/reranker-vertex-ai/pulumi
+npm ci
+pulumi stack select dev
+pulumi config set --secret wandbApiKey
+pulumi config set runKind smoke
+pulumi up
+eval "$(pulumi stack output runCommand)"
+# After a successful diagnostic run:
+pulumi config set runKind full
+pulumi up
+eval "$(pulumi stack output runCommand)"
+```
+
+Use your own configured stack for a new project; the guide lists the project,
+region and resource settings. These commands create billable runs. The recorded
+full comparison took about 1 hour 45 minutes; it need not be rerun just to review
+the submission. W&B groups the six runs by Vertex job ID and records loss curves,
+ranking metrics, timings and artifact identities. The results use reused
+development queries, not an independent benchmark.
+
+### Run the ERE pipeline
+
+The [ERE deployment guide](services/ere/pulumi/README.md#deploy-and-promote)
+explains infrastructure setup, the FRED secret and bundle promotion. For an
+already configured stack, trigger snapshot, selection and validation from
+**Git Bash**:
+
+```bash
+cd services/ere/pulumi
+pulumi stack select dev
+eval "$(pulumi stack output runCommand)"
+```
+
+Inspect the run in **Vertex AI → Pipelines** and review the validation logs before
+promoting its bundle. New runs never replace the serving bundle automatically.
+
+### Deploy or redeploy
+
+The component guides cover [data/Chroma](services/data/pulumi/README.md),
+[RAG](services/rag_api/pulumi/README.md), [ERE](services/ere/pulumi/README.md),
+[authentication](services/auth/pulumi/README.md), [API](services/api/pulumi/README.md)
+and [web Hosting](apps/pulumi/README.md). They list configuration, secrets,
+permissions and stack dependencies. A new project must provision the FRED secret
+before the ERE pipeline can acquire data.
+
+For example, to redeploy an existing API stack from the repository root in
+**PowerShell**:
+
+```powershell
+Push-Location services\api\pulumi
+npm ci
+pulumi stack select dev
+pulumi preview
+pulumi up
+pulumi stack output url
+Pop-Location
+```
+
+Select your team's authorized stack; do not overwrite a shared deployment with
+unreviewed configuration. The API reads `ragStack`, `ereStack`, `authStack` and
+optional `dataStack` references from its configuration.
+
+### Call the deployed API
+
+The API base URL is `https://antagonist-api-dha4u3j3ja-uc.a.run.app`.
+Interactive endpoint and schema documentation is available at
+[/docs](https://antagonist-api-dha4u3j3ja-uc.a.run.app/docs).
+`/api/v1/health` is public; ready/examples/analyze require a Firebase ID token
+from an allowlisted Google account.
+
+Obtain a short-lived token using the [sign-in helper](services/auth/pulumi/token-helper.js)
+and keep it in your local session as `API_TOKEN`. Never include the token or
+Authorization header value in screenshots, logs or commits.
+
+```powershell
+$apiUrl = 'https://antagonist-api-dha4u3j3ja-uc.a.run.app'
+$headers = @{ Authorization = "Bearer $env:API_TOKEN" }
+$body = @{
+    text = 'The U.S. unemployment rate increased from May 2024 to June 2024.'
+    input_type = 'single_claim'
+} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$apiUrl/api/v1/analyze" `
+    -Headers $headers -ContentType 'application/json' -Body $body
+```
+
+See the [API guide](services/api/README.md#example-request-and-response) for
+response fields and failure states, and the [submission evidence](docs/milestones/ms3/evidence/submission-2026-11-12/README.md)
+for captured requests and screenshots. To trace a request, use its
+`X-Request-ID` with the [Cloud Logging commands](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#how-to-read-the-logs).
+Reading logs requires project permissions separate from application sign-in.
+
+## What a probabilistic layer adds
+
+For an argument such as "Inflation rose, so unemployment will rise," each layer
+answers a different question:
+
+- **Deterministic:** do the specified historical FRED observations support the
+  factual claims, with the right dates, units and calculations?
+- **Probabilistic:** what future outcome is plausible, with what uncertainty,
+  and does inflation improve predictions over a baseline on unseen dates?
+- **Generative:** how should the argument and results be interpreted and
+  explained, including disagreements, uncertainty and missing evidence?
+
+The current ERE implementation provides a narrower first step: a frozen
+in-sample predictor-selection report. It does not yet produce evaluated forecasts
+or calibrated intervals. Predictor retention, a plausible forecast and true
+historical premises do not establish causation. The factual checks remain
+available when statistical context is unsupported or unavailable.
 
 ## Milestone 2 deliverables
 
@@ -750,11 +882,11 @@ readiness:
 - Evaluate ERE on held-out data, compare against baselines and measure forecast
   uncertainty before offering predictive results.
 - Expand statistical coverage beyond the current monthly CPI-growth/UNRATE profile.
-- Add W&B experiment tracking, run MiniLM training on Vertex AI and enable the
-  trained reranker in the cloud deployment.
+- Validate and promote a trained reranker into the cloud deployment; the completed
+  Vertex/W&B experiments do not automatically change production.
 - Generate faithful argument-level explanations without treating correlation or
   predictive information as proof of causation.
-- Add monitoring dashboards and alerts, complete end-to-end cloud ERE checks and
+- Add monitoring dashboards and alerts, independently reproduce cloud ERE checks and
   verify independent recovery of shared data artifacts.
 - Evaluate the argument extractor on fresh, independently reviewed claims.
 

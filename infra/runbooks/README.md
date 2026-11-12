@@ -18,7 +18,9 @@
 
 For MS3, Pam owns cloud deployment; Harel and Martin share the remaining
 implementation and supply the application/model handoff. See the
-[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md). MiniLM cloud training,
-W&B tracking and dashboards/alerts remain unfinished. The runbooks and stack
+[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md). The separate
+[Vertex/W&B training guide](../../experiments/pam/reranker-vertex-ai/README.md)
+records six completed runs and their reproduction commands. Dashboards/alerts
+and cloud reranker promotion remain unfinished. The runbooks and stack
 guides distinguish local operation, implemented cloud procedures and dated
 evidence; they do not establish a new independent full-stack setup rehearsal.

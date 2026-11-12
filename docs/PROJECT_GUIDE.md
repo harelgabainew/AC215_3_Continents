@@ -2,9 +2,11 @@
 
 **November 12 reconciliation:** the [cloud record](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 now establishes November 11 deployment/access, a live factual API check, correlated
-logs and a successful Vertex ERE bundle pipeline. Cloud MiniLM is off. W&B/Vertex
-MiniLM training, held-out ERE evaluation and complete operational acceptance
-remain open. Earlier dated handoffs retain their original scope.
+logs and a successful Vertex ERE bundle pipeline. The separate
+[Vertex/W&B experiment](../experiments/pam/reranker-vertex-ai/README.md) records six
+completed CPU/T4 training runs. Cloud MiniLM remains off; held-out ERE evaluation,
+model promotion and complete operational acceptance remain open. Earlier dated
+handoffs retain their original scope.
 
 **November 6 update:** the Single claim mode now accepts one person's argument
 with multiple subclaims. The forum remains separate. Parent text, individual
@@ -58,7 +60,7 @@ Discussion and screenshot tabs remain explicit demos.
 
 Bounded argument decomposition and independent historical checks are implemented.
 The [MS3 draft](milestones/ms3/PLAN_ms3_v2.md) still requires broader model
-coverage, evaluated forecasting/uncertainty, tracked cloud MiniLM training and a faithful
+coverage, evaluated forecasting/uncertainty and a faithful
 generated explanation. The [current ERE pilot](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
 attaches in-sample selection context; neither that report nor the factual gates
 establishes the speaker's causal inference.
@@ -466,8 +468,8 @@ Current scope categories:
 
 | Category | Work |
 |---|---|
-| Implemented | Jev argument/subclaim verification, factual gates, narrow frozen ERE diagnostic, evidence UI, local active reranker, containers/CI, Firebase access/Hosting, cloud services/logging and Vertex ERE bundle pipeline |
-| Remaining MS3 work | Independent extraction acceptance, broader inference/ERE coverage, held-out forecasting/uncertainty, generated explanation, W&B/Vertex MiniLM training, cloud reranker and integrated cloud ERE/operational acceptance |
+| Implemented | Jev argument/subclaim verification, factual gates, narrow frozen ERE diagnostic, evidence UI, local active reranker, containers/CI, Firebase access/Hosting, cloud services/logging, Vertex ERE bundle pipeline and six tracked Vertex/W&B MiniLM training runs |
+| Remaining MS3 work | Independent extraction acceptance, broader inference/ERE coverage, held-out forecasting/uncertainty, generated explanation, cloud reranker promotion and operational acceptance |
 | Optional after required integration | Support/Refute/Judge agents |
 | Deferred | OCR, additional providers, persistent profiles/public discussions/moderation, unrestricted formal/causal reasoning and automatic retraining |
 

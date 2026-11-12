@@ -7,8 +7,9 @@ context from the frozen monthly CPI-growth/UNRATE report. Relationship validity
 and causation remain unassessed. RAG retains the trained cross-encoder and separate
 Chroma server. Cloud services, Firebase sign-in/Hosting and the Vertex ERE bundle
 pipeline have [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-That cloud RAG revision disables MiniLM. Held-out ERE forecasting, W&B tracking
-and Vertex MiniLM training remain unfinished.
+That cloud RAG revision disables MiniLM. The separate
+[Vertex/W&B experiment](../../experiments/pam/reranker-vertex-ai/README.md) records
+six completed training runs. Held-out ERE forecasting and model promotion remain unfinished.
 
 | Guide | What it explains |
 |---|---|
@@ -34,7 +35,7 @@ The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) and
 [integration plan](../milestones/ms3/JEV_INTEGRATION_PLAN.md) distinguish delivered
 argument extraction/verification and optional statistical context from remaining inference assessment, ERE
 forecasting/predictive-information evidence, generated explanation and cloud
-training requirements and operational acceptance. Harel’s sole plan audit is finished. Independent extraction
+model promotion and operational acceptance. Harel’s sole plan audit is finished. Independent extraction
 acceptance and engineering decisions remain separate; debate agents are optional.
 The [ERE integration plan](../milestones/ms3/ERE_INTEGRATION_PLAN.md) records the
 staged offline-report, service and application work.

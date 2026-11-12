@@ -48,4 +48,4 @@ test: test-api test-rag test-ml check-web
 
 # Check the running application against real Jev/RAG/FRED argument analysis; requires uv.
 smoke:
-    uv run --project services/api --locked python scripts/smoke_test.py
+    uv run --no-project --python 3.13 python scripts/smoke_test.py

@@ -5,6 +5,8 @@ on:
       - '.gitattributes'
       - 'Makefile'
       - 'experiments/harel/semantic-grounding-2026-10/**'
+      - 'experiments/pam/reranker-vertex-ai/**'
+      - 'services/ere/vertexpipeline/**'
       - 'ml/**'
       - 'packages/contracts/**'
       - 'configs/**'
@@ -17,6 +19,8 @@ on:
       - '.gitattributes'
       - 'Makefile'
       - 'experiments/harel/semantic-grounding-2026-10/**'
+      - 'experiments/pam/reranker-vertex-ai/**'
+      - 'services/ere/vertexpipeline/**'
       - 'ml/**'
       - 'packages/contracts/**'
       - 'configs/**'
@@ -29,9 +33,25 @@ permissions:
 jobs:
   training:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dockerfile:
+          - experiments/harel/semantic-grounding-2026-10/Dockerfile
+          - experiments/pam/reranker-vertex-ai/Dockerfile
     steps:
       - uses: actions/checkout@v4
       - name: Build locked CPU training and test environment
-        run: docker build --target tests -f experiments/harel/semantic-grounding-2026-10/Dockerfile -t antagonist-training-tests .
+        run: docker build --target tests -f ${{ matrix.dockerfile }} -t antagonist-training-tests .
       - name: Validate dataset boundaries and immutable run handling offline
         run: docker run --rm --network none antagonist-training-tests
+  vertex-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Pulumi program syntax
+        run: node --check experiments/pam/reranker-vertex-ai/pulumi/index.js
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.12.16'
+      - name: Verify the reranker pipeline specification matches source
+        run: uv run --python 3.13 --project services/ere/vertexpipeline --locked python experiments/pam/reranker-vertex-ai/vertexpipeline/pipeline.py --check

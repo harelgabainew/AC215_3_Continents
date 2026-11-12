@@ -28,8 +28,10 @@ never replaces the factual results.
 The cross-encoder in RAG performs learned inference at request time; ERE serves
 the result of an offline fitted model-selection experiment. It does not refit or
 forecast during analysis. Jev is an external extraction model. Its use does not
-fulfill MS3's own training requirements. Pam owns cloud delivery;
-Harel and Martin share the remaining implementation. Held-out ERE evaluation,
+fulfill MS3's own training requirements. The separate
+[Vertex/W&B reranker experiment](../../experiments/pam/reranker-vertex-ai/README.md)
+records six completed CPU/T4 training runs without changing production weights.
+Pam owns cloud delivery; Harel and Martin share the remaining implementation. Held-out ERE evaluation,
 forecast uncertainty, broader model coverage and generated explanation remain
 unfinished.
 
@@ -56,9 +58,15 @@ establish cloud model inference.
 The [Vertex ERE pipeline](../../services/ere/vertexpipeline/README.md) runs
 snapshot → select → validate and publishes a frozen serving bundle to GCS.
 Its successful run and ERE bundle-load event are recorded, but no cloud ERE
-diagnostic request is recorded. This workflow is not held-out forecasting or a
-Vertex MiniLM training job. W&B tracking, that training run, dashboards/alerts
-and independent artifact-recovery acceptance remain open. Source build commits
+diagnostic request is recorded in that November 11 evidence. This workflow is
+not held-out forecasting or the separate tracked MiniLM training pipeline.
+
+The [November 12 hosted request](../milestones/ms3/evidence/submission-2026-11-12/README.md)
+subsequently returned two supported facts, a passed factual gate and a completed
+ERE diagnostic. The relationship remained unassessed. Its report identity matches
+the recorded cloud bundle; a fresh correlated logging trace was not captured.
+
+Dashboards/alerts and independent artifact-recovery acceptance remain open. Source build commits
 were not captured in the deployment record; do not infer them from image digests.
 
 Shared contract definitions live in `packages/contracts`, prompt/compiler logic

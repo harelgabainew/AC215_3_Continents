@@ -34,6 +34,13 @@ snapshot/selection/validation run with bundle loading. It contains no cloud ERE
 diagnostic request, held-out forecast score or MiniLM training run; cloud
 reranking is off. These deployment checks do not replace the measurements below.
 
+The later [Vertex/W&B experiment](../../experiments/pam/reranker-vertex-ai/README.md)
+records six completed MiniLM training runs. Ranking top-1 improved from 0.8543
+before training to 0.9108–0.9160 on 762 reused development queries, depending on
+device and epochs. These results do not measure production EmbeddingGemma
+retrieval, whole-application verdict accuracy or held-out forecasting. The
+experimental checkpoints were not promoted.
+
 The [offline reproduction](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
 matches Martin's notebook and the packaged selection algorithm on the same
 frozen FRED histories. The [service record](../milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)

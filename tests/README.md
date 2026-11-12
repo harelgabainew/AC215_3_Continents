@@ -25,6 +25,22 @@ downloads. The separate `Reranker training environment` CI workflow runs them.
 Real short training,
 export and loading are recorded separately from these offline tests.
 
+The [tracked Vertex/W&B experiment](../experiments/pam/reranker-vertex-ai/README.md)
+adds training and pipeline-step tests:
+
+```powershell
+docker build --target tests -f experiments/pam/reranker-vertex-ai/Dockerfile -t antagonist-ms3-training-tests .
+docker run --rm --network none antagonist-ms3-training-tests
+uv run --project services/ere/vertexpipeline --locked python experiments/pam/reranker-vertex-ai/vertexpipeline/pipeline.py --check
+```
+
+The `Reranker training environment` workflow runs both Docker test environments
+and checks the compiled Vertex reranker pipeline against its source.
+
+`just smoke` runs the dependency-free live smoke script with uv-managed Python
+3.13, without synchronizing the application virtual environment. It requires the
+running local Compose stack and live provider keys; it is not an offline test.
+
 The web image runs contract drift, formatting, lint, TypeScript, Node's built-in
 unit/render tests and the static production build before producing its Nginx
 runtime. Use Node 22 with `npm ci` and `npm run check` inside `apps/web`.

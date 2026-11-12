@@ -1,5 +1,1 @@
 node_modules/
-# Verbose logs from `pulumi up --logtostderr ... | Tee-Object pulumi.log`
-*.log
-# State directory if a local backend (`pulumi login --local`) is ever used
-.pulumi/

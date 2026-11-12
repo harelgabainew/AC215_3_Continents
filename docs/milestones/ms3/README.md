@@ -1,10 +1,23 @@
 # Milestone 3
 
+The submission includes [tracked Vertex AI reranker training](../../../experiments/pam/reranker-vertex-ai/README.md),
+six completed CPU/T4 runs with W&B screenshots and exported results, plus the
+[team presentation](presentation/README.md). The experimental checkpoints have
+not replaced the production release; cloud reranking remains off.
+
+The [submission evidence](evidence/submission-2026-11-12/README.md) records real
+hosted factual and ERE-backed HTTP responses. The
+[presentation guide](presentation/README.md) links the unified 11-slide deck,
+12-minute run-of-show, live demo and Q&A preparation.
+Start with the [quickstart](../../../README.md#milestone-3-quickstart) for training,
+deployment, pipeline execution and API access.
+
 **November 11 cloud deployment:** the [cloud deployment evidence](evidence/cloud-deploy-2026-11-11/README.md)
 records the Google Cloud `dev` deployment (API, RAG, ERE, Chroma VM, ingest job,
 Firebase sign-in and Hosting), live `/ready` and `/analyze` calls, a request traced
 in Cloud Logging, and the succeeded Vertex AI ERE pipeline run. The trained MiniLM
-reranker is off in the cloud, and W&B tracking and Vertex AI training remain open.
+reranker was off in that cloud deployment. The later tracked training is linked
+above; the dated cloud record retains its original scope.
 
 **November 6 ERE integration:** Martin's notebook handoff at `6ae860e` now has
 [reproducible frozen-data selection](evidence/ere-stage1-2026-11-06/README.md), an
@@ -61,8 +74,8 @@ verified 144 eligible saved schemas with independent arithmetic and offline repl
 this does not enable discussion requests in the application.
 
 Current documentation separates implemented argument/diagnostic integration and
-cloud deployment from remaining held-out forecasting, explanation, tracked
-MiniLM training and operational acceptance. Use the [documentation map](../../README.md),
+cloud deployment from remaining held-out forecasting, explanation and operational acceptance. The tracked MiniLM experiments above are
+separate from ERE forecasting. Use the [documentation map](../../README.md),
 [task board](../../PROJECT_TRACKER.md#task-board), [team allocation](../../team/README.md)
 and [ERE method decision](ere-method-decision.md). The method record is deliberately
 unfilled until actual forecasting decisions and participants are recorded.

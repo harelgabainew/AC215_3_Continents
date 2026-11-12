@@ -13,7 +13,7 @@ is not a runtime test run.
 1. [Root README](../README.md): what runs, setup, examples and dated validation.
 2. [Current architecture](architecture/current-technical-architecture.md) and
    [verification flow](architecture/claim-verification-flow.md): implemented boundaries.
-3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): remaining MS3 forecasting/cloud/explanation work; argument integration has its own implementation record.
+3. [MS3 deliverables](../README.md#milestone-3-deliverables) and [plan](milestones/ms3/PLAN_ms3_v2.md): implemented training/deployment and remaining forecasting/explanation work.
 4. [Project tracker](PROJECT_TRACKER.md) and [team map](team/README.md): status,
    responsibilities, open decisions and handoffs.
 5. [Agent guide](../AGENTS.md), [contributing](../CONTRIBUTING.md) and
@@ -26,8 +26,9 @@ and recorded in [stage 3 evidence](milestones/ms3/evidence/ere-stage3-2026-11-06
 held-out forecasting remains unfinished. The
 [November 11 cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 records deployed services, Firebase sign-in/Hosting, live API calls, correlated
-logs and a successful Vertex ERE pipeline. Cloud MiniLM reranking is off;
-W&B tracking and Vertex MiniLM training remain open.
+logs and a successful Vertex ERE pipeline. Cloud MiniLM reranking is off.
+The separate [Vertex/W&B experiment](../experiments/pam/reranker-vertex-ai/README.md)
+records six completed training runs; its checkpoints are not promoted to production.
 The [Martin review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md) explains the
 notebook-to-application changes, evidence and remaining modeling decisions.
 

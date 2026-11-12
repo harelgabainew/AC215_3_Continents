@@ -18,8 +18,10 @@ Vertex ERE snapshot/select/validate workflow. The
 [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 records cloud execution, not a fresh check: cloud RAG had reranking off, and the
 pipeline was in-sample ERE selection, not MiniLM training or held-out forecasting.
-W&B tracking, a Vertex MiniLM training run and independent bulk recovery remain
-unfinished.
+The separate [Vertex/W&B reranker project](../../experiments/pam/reranker-vertex-ai/README.md)
+has its own lock, CPU/CUDA image variants and six completed tracked training runs.
+It is not installed into the serving environments. Independent bulk recovery
+remains unfinished.
 
 ## Complete local stack
 

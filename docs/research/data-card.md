@@ -66,7 +66,9 @@ The [argument-data plan](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-d
 now has development source-span/link cases in `golden_dataset/arguments/` and
 recordings in `tests/fixtures/jev/`; fresh independent review remains open.
 The ERE snapshot/selection/validation pipeline is implemented and has a successful
-cloud run; W&B/Vertex MiniLM training and forecasting evaluation remain unfinished. Normal
+cloud run. The separate [Vertex/W&B training experiment](../../experiments/pam/reranker-vertex-ai/README.md)
+records six runs on the existing frozen reranker data; ERE forecasting evaluation
+remains unfinished. Normal
 argument requests still do not persist a numerical history.
 
 ## Training and evaluation data

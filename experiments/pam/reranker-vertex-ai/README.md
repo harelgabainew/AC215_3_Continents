@@ -321,8 +321,9 @@ revisions and image digests checked on November 11 are in the
 ## 4. Access the API
 
 Base URL: `https://antagonist-api-dha4u3j3ja-uc.a.run.app` (`pulumi stack output url`
-in `services/api/pulumi`). Every route except `/api/v1/health` needs a Firebase ID
-token from an allowlisted Google account.
+in `services/api/pulumi`). `/api/v1/ready`, `/api/v1/analyze` and
+`/api/v1/examples` need a Firebase ID token from an allowlisted Google account.
+Health, `/docs` and `/openapi.json` are public.
 
 | Endpoint | Purpose |
 |---|---|

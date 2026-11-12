@@ -25,9 +25,11 @@ correlated API/RAG logs, and a successful Vertex ERE snapshot/selection/validati
 pipeline whose bundle loaded in ERE. Stack READMEs and run/revision identities
 are linked there.
 
-The cloud MiniLM reranker is off. W&B tracking, Vertex MiniLM training,
-dashboards/alerts, rollback/recovery acceptance, independent setup and a cloud
-ERE diagnostic request remain open. Pipeline GCS publication does not complete
+Pam's later [Vertex/W&B reranker experiment](../../experiments/pam/reranker-vertex-ai/README.md)
+records six completed CPU/T4 training runs, screenshots and comparison outputs.
+The cloud MiniLM reranker is still off; those experimental weights are not deployed.
+Dashboards/alerts, rollback/recovery acceptance and independent setup remain open.
+Pipeline GCS publication does not complete
 the separate DVC candidate handoff below. No build-source commit or teammate
 acceptance is inferred from deployed image identities.
 

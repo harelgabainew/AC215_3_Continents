@@ -37,7 +37,9 @@ The [November 11 record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/READ
 documents cloud services, Firebase sign-in/Hosting, live factual API checks,
 correlated logging and the successful Vertex ERE bundle pipeline. Cloud RAG
 disables MiniLM; local active-reranker evidence is not cloud inference evidence.
-Held-out forecasting, generated explanation, W&B/Vertex MiniLM training and
+Pam's [Vertex/W&B experiment](../../experiments/pam/reranker-vertex-ai/README.md)
+records six completed training runs without promoting new weights.
+Held-out forecasting, generated explanation, cloud reranker promotion and
 independent operational/recovery acceptance remain open.
 
 Use the [architecture](../architecture/current-technical-architecture.md),
