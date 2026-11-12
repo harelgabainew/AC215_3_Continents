@@ -1,0 +1,254 @@
+{
+  "pipeline_job": "3861054446666514432",
+  "run_kind": "full",
+  "runs": [
+    {
+      "run": "cpu-3ep",
+      "device": "CPU",
+      "accelerator": null,
+      "epochs": 3,
+      "run_kind": "full",
+      "training_seconds": 2818.243239986,
+      "train_loss": 0.345899029377234,
+      "before": {
+        "n": 762,
+        "top1_accuracy": 0.8543307086614174,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.881496062992126
+      },
+      "after": {
+        "n": 762,
+        "top1_accuracy": 0.9120734908136483,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.9140419947506562
+      },
+      "weights_sha256": "f42f103178e9ad707a9c910ea18895c474d8b78a3a37e4db7b4cfdcb422d5ebf",
+      "wandb_url": "https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/wynjvdyx"
+    },
+    {
+      "run": "cpu-6ep",
+      "device": "CPU",
+      "accelerator": null,
+      "epochs": 6,
+      "run_kind": "full",
+      "training_seconds": 5656.711869007,
+      "train_loss": 0.20748096010019193,
+      "before": {
+        "n": 762,
+        "top1_accuracy": 0.8543307086614174,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.881496062992126
+      },
+      "after": {
+        "n": 762,
+        "top1_accuracy": 0.916010498687664,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.916010498687664
+      },
+      "weights_sha256": "f4b02c5297854d0b3b3396caf8d056a736f74774b3e4a949bff757f5206f1155",
+      "wandb_url": "https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/q359fliz"
+    },
+    {
+      "run": "cpu-3ep-repeat",
+      "device": "CPU",
+      "accelerator": null,
+      "epochs": 3,
+      "run_kind": "full",
+      "training_seconds": 3128.9770529119996,
+      "train_loss": 0.3458989955523759,
+      "before": {
+        "n": 762,
+        "top1_accuracy": 0.8543307086614174,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.881496062992126
+      },
+      "after": {
+        "n": 762,
+        "top1_accuracy": 0.9120734908136483,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.9140419947506562
+      },
+      "weights_sha256": "7069fae313be8b1977cf6b7efb830891299c057f6b896a705c6ff0f7c3d85476",
+      "wandb_url": "https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/u8z1g63r"
+    },
+    {
+      "run": "gpu-3ep",
+      "device": "CUDA",
+      "accelerator": "Tesla T4",
+      "epochs": 3,
+      "run_kind": "full",
+      "training_seconds": 97.138691429,
+      "train_loss": 0.3547818298041154,
+      "before": {
+        "n": 762,
+        "top1_accuracy": 0.8543307086614174,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.881496062992126
+      },
+      "after": {
+        "n": 762,
+        "top1_accuracy": 0.910761154855643,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.9133858267716536
+      },
+      "weights_sha256": "abbb6b844e0ae95849d44e69ff04ac9279b5a593c4119d3e5c9137f6ca73123c",
+      "wandb_url": "https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/geiphc5s"
+    },
+    {
+      "run": "gpu-6ep",
+      "device": "CUDA",
+      "accelerator": "Tesla T4",
+      "epochs": 6,
+      "run_kind": "full",
+      "training_seconds": 156.06395527299998,
+      "train_loss": 0.21419780693342666,
+      "before": {
+        "n": 762,
+        "top1_accuracy": 0.8543307086614174,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.881496062992126
+      },
+      "after": {
+        "n": 762,
+        "top1_accuracy": 0.916010498687664,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.916010498687664
+      },
+      "weights_sha256": "350e146f84527d4b8c7493e008b0852074d65119059ad635360becf9a67b249b",
+      "wandb_url": "https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/n4e8tw5u"
+    },
+    {
+      "run": "gpu-3ep-repeat",
+      "device": "CUDA",
+      "accelerator": "Tesla T4",
+      "epochs": 3,
+      "run_kind": "full",
+      "training_seconds": 88.95398650500005,
+      "train_loss": 0.3547540575065869,
+      "before": {
+        "n": 762,
+        "top1_accuracy": 0.8543307086614174,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.881496062992126
+      },
+      "after": {
+        "n": 762,
+        "top1_accuracy": 0.910761154855643,
+        "recall_at_5": 0.916010498687664,
+        "hit_at_5": 0.916010498687664,
+        "mrr_at_5": 0.9133858267716536
+      },
+      "weights_sha256": "bd09d06347989c0276c334b30e12538b32c11a1fbba9e1943ce51c0c924afda6",
+      "wandb_url": "https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/d9f32kd0"
+    }
+  ],
+  "pairs": [
+    {
+      "question": "noise",
+      "baseline": "cpu-3ep",
+      "compared": "cpu-3ep-repeat",
+      "weights_identical": false,
+      "after_delta": {
+        "top1_accuracy": 0.0,
+        "mrr_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "recall_at_5": 0.0
+      },
+      "queries": 762,
+      "top1_changed": 0,
+      "top1_fixed": 0,
+      "top1_broken": 0
+    },
+    {
+      "question": "noise",
+      "baseline": "gpu-3ep",
+      "compared": "gpu-3ep-repeat",
+      "weights_identical": false,
+      "after_delta": {
+        "top1_accuracy": 0.0,
+        "mrr_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "recall_at_5": 0.0
+      },
+      "queries": 762,
+      "top1_changed": 0,
+      "top1_fixed": 0,
+      "top1_broken": 0
+    },
+    {
+      "question": "epochs",
+      "baseline": "cpu-3ep",
+      "compared": "cpu-6ep",
+      "weights_identical": false,
+      "after_delta": {
+        "top1_accuracy": 0.003937007874015741,
+        "mrr_at_5": 0.0019685039370078705,
+        "hit_at_5": 0.0,
+        "recall_at_5": 0.0
+      },
+      "queries": 762,
+      "top1_changed": 18,
+      "top1_fixed": 3,
+      "top1_broken": 0
+    },
+    {
+      "question": "epochs",
+      "baseline": "gpu-3ep",
+      "compared": "gpu-6ep",
+      "weights_identical": false,
+      "after_delta": {
+        "top1_accuracy": 0.005249343832021025,
+        "mrr_at_5": 0.002624671916010457,
+        "hit_at_5": 0.0,
+        "recall_at_5": 0.0
+      },
+      "queries": 762,
+      "top1_changed": 15,
+      "top1_fixed": 4,
+      "top1_broken": 0
+    },
+    {
+      "question": "device",
+      "baseline": "cpu-3ep",
+      "compared": "gpu-3ep",
+      "weights_identical": false,
+      "after_delta": {
+        "top1_accuracy": -0.001312335958005284,
+        "mrr_at_5": -0.0006561679790025865,
+        "hit_at_5": 0.0,
+        "recall_at_5": 0.0
+      },
+      "queries": 762,
+      "top1_changed": 15,
+      "top1_fixed": 0,
+      "top1_broken": 1
+    },
+    {
+      "question": "device",
+      "baseline": "cpu-6ep",
+      "compared": "gpu-6ep",
+      "weights_identical": false,
+      "after_delta": {
+        "top1_accuracy": 0.0,
+        "mrr_at_5": 0.0,
+        "hit_at_5": 0.0,
+        "recall_at_5": 0.0
+      },
+      "queries": 762,
+      "top1_changed": 10,
+      "top1_fixed": 0,
+      "top1_broken": 0
+    }
+  ]
+}

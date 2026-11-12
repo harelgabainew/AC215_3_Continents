@@ -1,0 +1,3 @@
+# Training provenance records code and lock hashes; keep bytes identical across OSes.
+*.py text eol=lf
+uv.lock text eol=lf

@@ -1,0 +1,6 @@
+name: reranker-vertex-ai
+description: Vertex AI training pipeline for the reranker epoch/device comparison (experiments/pam).
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
