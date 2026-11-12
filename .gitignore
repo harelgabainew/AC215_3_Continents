@@ -21,3 +21,17 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+
+# Personal workspace files
+/.vscode/settings.json
+/martin_notes.md
+
+# Generated files and caches
+.ipynb_checkpoints/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.DS_Store
+Thumbs.db
+desktop.ini

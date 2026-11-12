@@ -1,46 +1,20 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
-**November 12 documentation reconciliation:** the [November 11 cloud record](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-documents Firebase Hosting and Google sign-in, API/RAG/ERE Cloud Run services,
-Chroma on a VM, a completed ingestion job, a successful Vertex AI ERE
-snapshot → select → validate pipeline, and a real FRED-backed API verdict.
-Use https://the-antagonist-513806.web.app with an allowlisted Google account.
-These are dated deployment observations, not a fresh availability or accuracy
-check. **The cloud RAG deployment has MiniLM reranking disabled.** W&B tracking,
-a Vertex AI MiniLM training run, held-out ERE forecasting, dashboards/alerts and
-an end-to-end cloud ERE request remain unverified or unfinished.
-
-**November 6 ERE integration:** the argument workflow can now attach optional
-statistical context after its factual prerequisites pass, with a separate evidence
-panel in the UI. The [stage 3 record](docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
-describes validation and remaining limits. The initial profile covers explicit
-monthly CPI percentage growth → unemployment-rate level. Ordinary year-over-year
-inflation is a different metric and remains unsupported by this profile.
-
-This uses the [offline predictor-selection pilot](docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
-and [internal frozen-report service](docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).
-Its output is in-sample model-selection context, not a causal finding or a new
-factual verdict. Held-out forecasting and uncertainty evaluation remain
-unfinished; the later cloud deployment is recorded above.
-
-Martin: start with the [ERE integration review handoff](docs/milestones/ms3/ERE_MARTIN_REVIEW.md)
-for the exact changes to your prototype, reproduction commands and questions
-awaiting your review.
-
-The [follow-up integration review](docs/milestones/ms3/evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
-regression/live checks and release review requested after the first integration.
-
-
 The Antagonist is an AI application built for Harvard AC215 that helps users check
 quantitative economic claims against official data. A user submits an argument in
-plain language, and Jev extracts its statements and asserted relationships. For each eligible
-statement the system retrieves candidate indicators from the Federal Reserve
-Economic Data (FRED) catalog, uses a trained model to rank them, asks Jev for a
-structured interpretation, and applies deterministic
-code to verify each eligible claim's calculation.
+plain language, and Jev identifies its individual claims and how they relate.
+The system matches each eligible claim to indicators from the Federal Reserve
+Economic Data (FRED) catalog, retrieves the observations and checks the numbers.
+An optional trained MiniLM model helps rank candidate indicators.
 The interface presents the verdict alongside source observations, calculations and
 provenance so users can inspect the evidence behind the result. When the wording
 or available evidence is insufficient, the system requests clarification or abstains.
+
+Try the [hosted application](https://the-antagonist-513806.web.app) with an
+allowlisted Google account, or follow the [local setup](#setup-and-installation).
+The app also offers optional statistical context for a limited set of economic
+relationships. This context supplements the factual checks; it does not establish
+causation or provide a forecast.
 
 ## Table of contents
 
@@ -52,17 +26,16 @@ or available evidence is insufficient, the system requests clarification or abst
 - [Architecture](#architecture)
 - [Models and machine learning](#models-and-machine-learning)
 - [Data and model versions](#data-and-model-versions)
-- [Milestone 2 deliverables](#milestone-2-deliverables)
-- [Milestone 3: future work and plan](#milestone-3-future-work-and-plan)
+- [Milestone 3 deliverables](#milestone-3-deliverables)
+- [Historical milestone 2 deliverables](#milestone-2-deliverables)
+- [Milestone 3: remaining work and plan](#milestone-3-remaining-work-and-plan)
 
 ## Current capabilities and limits
 
-The Single claim flow accepts one person's multi-claim argument. Claims have
-independent evidence and results; relationship factual gates and optional ERE
-statistical context remain separate. Backend `JEV_API_KEY` is required alongside
-`FRED_API_KEY`; the regex grounder has been removed from runtime. See the
-[current flow](docs/architecture/argument-verification-flow.md) and
-[integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
+The **Single claim** screen accepts one person's argument with **up to six
+extracted statements**. Each eligible statement gets its own factual result and
+supporting evidence. Checks of an argument's factual premises and any optional
+statistical context are shown separately.
 
 The hosted app uses Firebase Google sign-in and an API email allowlist. This
 access gate does not add application profiles, saved workspaces or discussion
@@ -70,8 +43,7 @@ history. Local Compose and hosted deployment are separate configurations; see
 the [auth stack](services/auth/pulumi/README.md) and
 [web deployment guide](apps/pulumi/README.md).
 
-The current application checks **one person's argument, with up to six extracted statements**, and
-makes the evidence behind the result inspectable. Its searchable catalog contains
+The searchable catalog contains
 **1,000 FRED series**, covering measures such as unemployment, prices, employment,
 GDP and interest rates. Exact series IDs offer broader coverage than the reviewed
 plain-language names the system can interpret automatically.
@@ -411,31 +383,30 @@ requested clarification rather than the expected `OUT_OF_SCOPE` label, and remai
 failures in the score. This is a reused development set, not an independent
 benchmark of arbitrary user claims.
 
-### November 4 pre-MS3 readiness
+### Data integrity and recovery
 
-The [coverage review](docs/engineering/test-coverage-review-2026-11-04.md) records
-the current test runs, fixed quantitative-parsing and same-vintage FRED retry bugs,
-frontend dependency/image repairs, and remaining live/model/coverage limits.
-The CI data-integrity job checks the reviewed `data/manifest.json` inventory;
-it does not download private data or rewrite labels. No new full live golden score
-is claimed by these fixes.
+The CI data-integrity job checks the versioned `data/manifest.json` inventory.
+It detects missing or modified files without downloading private data or changing
+evaluation labels.
 
 The [data inventory](docs/data-inventory.md) maps existing datasets and artifacts.
-Current index, model and historical FRED candidates passed local DVC recovery;
-[Pam's handoff](docs/team/PAM.md#data-versioning-handoff) owns the deliberately
-deferred GCS publication and remote restore. The [data guide](data/README.md)
-explains the boundaries and local commands.
+The index, model and historical FRED archives have been restored locally with DVC;
+shared GCS publication and independent remote recovery remain unfinished.
+See the [data guide](data/README.md) for available archives and recovery commands.
+
+<details>
+<summary>Historical validation: October 20, 2026</summary>
 
 <a id="latest-command-check-october-20-2026"></a>
 ### Historical command check: October 20, 2026
 
-The software checks passed after the PR updates: 3,431 API tests; 87 RAG tests with two optional tests
+The software checks passed: 3,431 API tests; 87 RAG tests with two optional tests
 skipped; six export tests; 68 frontend checks and the production build; 16 browser
 workflows; one isolated browser/API check; seven training-environment tests; and
 one explicitly enabled real-model CPU parity test. The separate golden regression
 command passed all 182 tests; these are already included in the API suite.
 
-The new full live evaluation completed all 174 claims but returned a nonzero exit
+The live evaluation completed all 174 claims but returned a nonzero exit
 code: **159/174 correct (91.38%)**, with **four HTTP 503 errors** and the same
 11 outside-catalog label mismatches. The first 20 still scored 20/20; there were
 no wrong decided verdicts. The original sentences and runtime identity stayed
@@ -445,22 +416,22 @@ The four errors reproduced for S&P 500 and Dow Jones claims. Their initial FRED
 responses supplied an October 18 realtime date; explicitly pinning the next request
 to that date caused FRED to reject it because those series are unavailable in
 ALFRED. The API correctly surfaced a dependency error rather than inventing a
-verdict. A compatible observation-fetching strategy needs separate review; the
-test commands and model ranking are not the cause. The historical 163/174 result
-above remains a dated record, not a promise that today's live provider calls pass.
+verdict. The [November 4 coverage review](docs/engineering/test-coverage-review-2026-11-04.md)
+documents subsequent observation-fetching fixes and remaining coverage limits.
+Neither historical score measures the current Jev extractor's accuracy.
 
-The PR #4/#5 integration was then validated on this machine with the real
-standalone Chroma service and the selected MiniLM model: the existing 1,000-series,
-1,288-chunk index was reused, all four runtime services became healthy, the
-13-comparison/six-amount/three-abstention smoke passed, and an unmocked browser
-analysis, evidence map and source drawer worked without page errors. Request IDs
-were verified across API/RAG JSON logs. This does not resolve or reclassify the
-separately recorded S&P/Dow realtime-date limitation above.
+The local integration check used standalone Chroma and the selected MiniLM model.
+It reused the 1,000-series, 1,288-chunk index, and all four runtime services became
+healthy. The smoke check passed 13 comparisons, six amount checks and three
+abstentions. Browser analysis, the evidence map and source drawer worked without
+page errors, and request IDs matched across API/RAG logs.
+
+</details>
 
 ### Additional coverage
 
 - **Browser workflows and visuals:** 20 desktop/mobile Chromium checks in the
-  [November 12 local CI repair validation](tests/README.md#november-12-ci-repair) cover input,
+  [browser test guide](tests/README.md#frontend-workflow-and-production-path-checks) cover input,
   review, evidence map, editing, cancellation and demo behavior with controlled API
   responses. Separate checks exercise the real browser, Nginx and analysis API
   with recorded Jev/FRED responses and controlled retrieval. Actual provider
@@ -720,11 +691,34 @@ A changed metadata fingerprint selects a separate collection; old collections
 remain available and partial ingestion resumes. Review model compatibility after
 a refresh. Generated examples have grounding labels, not assumed truth labels.
 
+## Milestone 3 deliverables
+
+Milestone 3 adds argument verification, optional statistical context and cloud
+deployment to the application built in milestone 2.
+
+| Deliverable | What is implemented | Documentation |
+|---|---|---|
+| Argument verification | Jev extracts up to six statements and their relationships; eligible statements receive independent FRED-backed factual checks | [Argument flow](docs/architecture/argument-verification-flow.md) |
+| Evidence interface | Individual claim results, source observations, calculations, an evidence map and whole-argument editing | [Frontend guide](apps/web/README.md) |
+| Statistical analysis | Reproducible predictor selection using seven saved monthly histories | [ERE method and results](docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) |
+| Optional ERE service | A precomputed statistical report for supported monthly CPI-growth/unemployment arguments, displayed separately from factual verdicts | [Service setup](services/ere/README.md), [application integration](docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md) |
+| Automated ML workflow | A Vertex AI pipeline snapshots data, fits the selection model, validates the report and publishes a serving bundle to GCS | [Pipeline guide](services/ere/vertexpipeline/README.md) |
+| Cloud deployment | API, RAG and ERE services on Cloud Run; ingestion as a Cloud Run job; Chroma on a Compute Engine VM | [Deployment details](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
+| Hosted frontend and sign-in | Firebase Hosting, Google sign-in and an API email allowlist | [Web deployment](apps/pulumi/README.md), [authentication](services/auth/pulumi/README.md) |
+| Analysis API | Health/readiness endpoints and authenticated analysis with typed factual results and source evidence | [API guide](services/api/README.md) |
+| Monitoring | Structured Cloud Logging and request IDs that connect API and RAG logs | [Logging guide](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#monitoring-and-logs) |
+| Automated checks | Backend, frontend and browser tests, data-integrity checks, dependency auditing and frontend image scanning | [Test guide](tests/README.md) |
+
+The ERE pipeline produces a fitted-sample report, not a forecasting evaluation or
+a MiniLM training run. Cloud MiniLM reranking is disabled, and end-to-end cloud
+validation of an ERE analysis request remains outstanding. For detailed results
+and limitations, see the [milestone 3 documentation](docs/milestones/ms3/README.md).
+
 ## Milestone 2 deliverables
 
-This is a historical MS2 implementation/evidence index. Capture dates and recorded
-limitations belong to those runs; current setup is documented above. Unrecorded
-team acceptance or submission cannot be inferred from a later documentation update.
+Milestone 2 established the containerized application, trained reranker,
+reproducible environments and initial evaluation. These links collect its
+original examples and supporting material.
 
 | Deliverable | Files and evidence | Status |
 |---|---|---|
@@ -738,39 +732,31 @@ team acceptance or submission cannot be inferred from a later documentation upda
 | Credentials | [Key creation steps](infra/runbooks/credentials.md), [.env.example](.env.example) | Runtime injection; no supplied keys |
 | Claim, retrieved series and calculation | [Worked example and screenshots](docs/milestones/ms2/evidence/harel-2026-10-19/README.md), [request](docs/milestones/ms2/evidence/harel-2026-10-19/example-request.json), [response](docs/milestones/ms2/evidence/harel-2026-10-19/example-response.json), [logs](docs/milestones/ms2/evidence/harel-2026-10-19/runtime-log-excerpt.txt) | Live capture recorded October 19 |
 | Evaluation | [Golden integration report](golden_dataset/integration-report-2026-10-18.md), [test guide](tests/README.md) | Recorded tests and development-set results |
-| DVC and Chroma recovery | [Snapshot pointer](data/index-backup.dvc), [recovery guide](infra/runbooks/restore.md), [recorded restore evidence](docs/milestones/ms2/evidence/dvc-restore-2026-10-19.json) | GCS snapshot and isolated restore verified October 19; server-mode recovery instructions updated by PR #4 |
+| DVC and Chroma recovery | [Snapshot pointer](data/index-backup.dvc), [recovery guide](infra/runbooks/restore.md), [recorded restore evidence](docs/milestones/ms2/evidence/dvc-restore-2026-10-19.json) | GCS snapshot and isolated restore verified October 19 |
 | Chunking comparison | [Existing integration evidence](docs/milestones/ms2/chunked-retrieval-integration.md) | Controlled with/without-chunking experiment pending |
-| Presentation | [Editable PowerPoint](docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](docs/milestones/ms2/presentation/README.md) | Historical assembled material; final rehearsal/submission status is not established by this record |
+| Presentation | [Editable PowerPoint](docs/milestones/ms2/presentation/antagonist-ms2.pptx), [speaker notes and rehearsal plan](docs/milestones/ms2/presentation/README.md) | Milestone 2 slides and speaker notes |
 
 The instances screenshot renders actual Docker command output for readability;
 it is not a Docker Desktop UI capture. The frontend screenshots use the real live
-application without mocked responses. This evidence does not establish the final
-submitted commit, its startup/reuse checks or Canvas receipt. Keep any verified
-submission record separate from current development status.
+application without mocked responses. Use the setup instructions above for the
+current application.
 
-## Milestone 3: future work and plan
+<a id="milestone-3-future-work-and-plan"></a>
+## Milestone 3: remaining work and plan
 
-The [November 4 MS3 plan draft](docs/milestones/ms3/PLAN_ms3_v2.md), based on
-[Harel's completed audit](docs/milestones/ms3/audit/audit-harel.md) as the sole
-individual MS3 plan review, maps proposed work to the existing implementation.
-It makes argument extraction with Jev or a suitable alternative required,
-followed by independent subclaim checks, bounded inference assessment, applicable
-ERE evidence and a faithful generated explanation. Predictive information must
-not be presented as proof of causation.
+The remaining work focuses on model evaluation, broader coverage and operational
+readiness:
 
-ERE research and cloud setup proceed in parallel with the argument workflow.
-The draft separates product priorities from tracked training, automated workflows,
-serverless inference and monitoring. It defines catalog-wide eligibility with
-explicit validated model coverage, concrete files/interfaces, evaluation gates,
-owners and a November 4–12 schedule. Debate agents remain optional.
+- Evaluate ERE on held-out data, compare against baselines and measure forecast
+  uncertainty before offering predictive results.
+- Expand statistical coverage beyond the current monthly CPI-growth/UNRATE profile.
+- Add W&B experiment tracking, run MiniLM training on Vertex AI and enable the
+  trained reranker in the cloud deployment.
+- Generate faithful argument-level explanations without treating correlation or
+  predictive information as proof of causation.
+- Add monitoring dashboards and alerts, complete end-to-end cloud ERE checks and
+  verify independent recovery of shared data artifacts.
+- Evaluate the argument extractor on fresh, independently reviewed claims.
 
-Argument extraction, per-claim verification and factual-gate UI are implemented
-with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
-0.10.0. Cloud services, Firebase sign-in/Hosting, structured Cloud Logging and the
-Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-Held-out ERE evaluation, calibrated forecasts, W&B/Vertex MiniLM training, cloud
-reranker activation and generated explanation remain unfinished; the deployed
-selection diagnostic does not complete MS3.
-Harel's audit is finished; further planning does not wait for additional audits.
-The [milestone index](docs/milestones/ms3/README.md) preserves the earlier plans
-and the unchanged version reviewed by Harel. A discussion record is optional.
+See the [MS3 plan](docs/milestones/ms3/PLAN_ms3_v2.md) for the proposed design and
+the [project tracker](docs/PROJECT_TRACKER.md) for current work.
