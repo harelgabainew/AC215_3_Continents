@@ -4,6 +4,7 @@
 |---|---|
 | `test_analysis_pipeline.py` | Historical MS2 reference API/parser plus shared verifier, with external dependencies mocked |
 | `test_argument_pipeline.py` | Production argument extraction, context, typed grounding and verification with recorded providers; partial failures, cancellation and route coverage; included in API image |
+| `test_argument_ere.py` | Optional report attachment after factual gates, exact-profile mapping and preserved factual results on ERE failures; synthetic report/client inputs, not a live forecasting evaluation; included in API image |
 | `test_chunked_store.py` | Real temporary Chroma with deterministic fake embeddings; included in the RAG test image |
 | `test_catalog_retrieval.py` | Running RAG and real embeddings/index; opt in with `ANTAGONIST_LIVE_TESTS=1` |
 | `test_reranker_runtime.py` | Real exported checkpoint parity/evaluation; requires `RERANKER_TEST_MODEL_PATH`, with `RERANKER_EVALUATION_INPUT` for the frozen evaluation case |

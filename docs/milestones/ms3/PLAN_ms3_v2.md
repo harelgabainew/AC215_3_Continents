@@ -1,5 +1,22 @@
 # Antagonist — MS3 implementation plan, November 4 draft
 
+## Implementation reconciliation — November 12, 2026
+
+The [November 11 cloud record](evidence/cloud-deploy-2026-11-11/README.md)
+supersedes the earlier unfinished-cloud status below: Pulumi deployment stacks,
+Firebase sign-in/Hosting, Cloud Run API/RAG/ERE, Chroma VM/ingestion, correlated
+Cloud Logging and a successful Vertex ERE snapshot/selection/validation pipeline
+now have implementation and execution evidence. Cloud RAG runs with the trained
+MiniLM reranker off; a cloud ERE diagnostic request is not recorded.
+
+The pipeline publishes a fitted selection bundle, not evaluated forecasts or
+a MiniLM training run. W&B tracking, Vertex MiniLM training, held-out ERE
+evaluation/uncertainty, generated explanation and full operational/recovery
+acceptance remain open. Source build commits and teammate approvals are not
+inferred from image/run IDs. This documentation pass adds no new execution.
+Earlier reconciliation notes and the original proposal below retain their dates;
+the pinned November 3 plan and Harel's finished audit remain unchanged.
+
 ## Implementation reconciliation — November 6, 2026
 
 The ERE diagnostic slice is now integrated through the application and UI on

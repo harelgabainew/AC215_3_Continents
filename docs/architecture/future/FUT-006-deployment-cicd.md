@@ -1,6 +1,6 @@
 # Deployment, CI/CD, monitoring, promotion/rollback
 
-> **Partly implemented foundation; proposed MS3 cloud work** · Tracker: FUT-006 · Cloud owner proposed by Harel: Pam
+> **Cloud deployment/workflow implemented; training and operational gates remain** · Tracker: FUT-006 · Cloud owner: Pam
 
 The repository already has real [application CI](../../../.github/workflows/test.yml)
 and [training-environment checks](../../../.github/workflows/reranker-training.yml).
@@ -11,14 +11,25 @@ claim that workflows did not exist and tests were comment-only is superseded.
 Local Compose operation, locks and health/job-completion checks are implemented.
 They do not establish a serverless training run or deployed model endpoint.
 
+Pulumi now defines [data/Chroma](../../../services/data/pulumi/README.md),
+[RAG](../../../services/rag_api/pulumi/README.md),
+[ERE](../../../services/ere/pulumi/README.md),
+[auth](../../../services/auth/pulumi/README.md),
+[API](../../../services/api/pulumi/README.md) and
+[web Hosting](../../../apps/pulumi/README.md). The
+[Vertex ERE pipeline](../../../services/ere/vertexpipeline/README.md) prepares
+a snapshot, fits predictor selection and validates a GCS serving bundle.
+
+The [November 11 evidence](../../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records actual cloud services, ingestion, sign-in, live factual API checks,
+correlated Cloud Logging and a successful ERE pipeline. The cloud reranker is off.
+This is not a MiniLM training run or held-out forecasting evaluation.
 The [MS3 cloud plan](../../milestones/ms3/PLAN_ms3_v2.md#11-training-cloud-serving-and-operational-handoff)
-proposes tracked Vertex training, an automated preparation/training/evaluation
-workflow, Cloud Run ERE serving, monitoring and artifact/revision rollback.
-These are required planned engineering work; Pam owns cloud deployment while
-Harel/Martin supply the application/model code and contracts. Automatic
-retraining and broader infrastructure remain outside that minimum.
+still has open W&B/Vertex MiniLM training, trained cloud-reranker delivery,
+dashboards/alerts, rollback/recovery acceptance and an integrated cloud ERE request.
+Automatic retraining remains outside the proposed minimum.
 
 REQ-OPS-009 and REQ-NFR-011 retain their broader lifecycle intent. Current
 credential/access instructions belong in the [runtime runbooks](../../../infra/runbooks/README.md),
-not historical repository-token setup advice. No cloud completion or teammate
-sign-off is asserted here.
+not historical repository-token setup advice. These implemented slices do not
+establish complete MS3 acceptance or teammate sign-off.

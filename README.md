@@ -1,5 +1,15 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**November 12 documentation reconciliation:** the [November 11 cloud record](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents Firebase Hosting and Google sign-in, API/RAG/ERE Cloud Run services,
+Chroma on a VM, a completed ingestion job, a successful Vertex AI ERE
+snapshot → select → validate pipeline, and a real FRED-backed API verdict.
+Use https://the-antagonist-513806.web.app with an allowlisted Google account.
+These are dated deployment observations, not a fresh availability or accuracy
+check. **The cloud RAG deployment has MiniLM reranking disabled.** W&B tracking,
+a Vertex AI MiniLM training run, held-out ERE forecasting, dashboards/alerts and
+an end-to-end cloud ERE request remain unverified or unfinished.
+
 **November 6 ERE integration:** the argument workflow can now attach optional
 statistical context after its factual prerequisites pass, with a separate evidence
 panel in the UI. The [stage 3 record](docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
@@ -10,8 +20,8 @@ inflation is a different metric and remains unsupported by this profile.
 This uses the [offline predictor-selection pilot](docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
 and [internal frozen-report service](docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).
 Its output is in-sample model-selection context, not a causal finding or a new
-factual verdict. Held-out forecasting, uncertainty evaluation and cloud release
-remain unfinished.
+factual verdict. Held-out forecasting and uncertainty evaluation remain
+unfinished; the later cloud deployment is recorded above.
 
 Martin: start with the [ERE integration review handoff](docs/milestones/ms3/ERE_MARTIN_REVIEW.md)
 for the exact changes to your prototype, reproduction commands and questions
@@ -54,6 +64,11 @@ statistical context remain separate. Backend `JEV_API_KEY` is required alongside
 [current flow](docs/architecture/argument-verification-flow.md) and
 [integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
 
+The hosted app uses Firebase Google sign-in and an API email allowlist. This
+access gate does not add application profiles, saved workspaces or discussion
+history. Local Compose and hosted deployment are separate configurations; see
+the [auth stack](services/auth/pulumi/README.md) and
+[web deployment guide](apps/pulumi/README.md).
 
 The current application checks **one person's argument, with up to six extracted statements**, and
 makes the evidence behind the result inspectable. Its searchable catalog contains
@@ -145,8 +160,15 @@ Exported inference files are restored into `artifacts/` and mounted read-only by
 
 ## Setup and installation
 
-The [shared preview](https://evidence-forum-antagonist.harelgabai.chatgpt.site)
-uses the current frontend with a temporary connection to Harel's local stack.
+The [hosted app](https://the-antagonist-513806.web.app) uses Firebase Hosting and
+the Cloud Run API with allowlisted Google sign-in. Deployment/access commands and
+the observed November 11 limits are in the
+[cloud evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+The following steps instead start the local Compose stack, including its active
+reranker when the released model is restored.
+
+The separate [Sites preview](https://evidence-forum-antagonist.harelgabai.chatgpt.site)
+uses a temporary connection to Harel's local stack.
 Analysis requires his computer, Docker and the connection to remain running.
 See the [sharing runbook](infra/runbooks/share-preview.md) for operation and
 verified publication details; pushing GitHub main alone does not update Sites.
@@ -437,7 +459,8 @@ separately recorded S&P/Dow realtime-date limitation above.
 
 ### Additional coverage
 
-- **Browser workflows and visuals:** 16 desktop/mobile Chromium checks cover input,
+- **Browser workflows and visuals:** 20 desktop/mobile Chromium checks in the
+  [November 12 local CI repair validation](tests/README.md#november-12-ci-repair) cover input,
   review, evidence map, editing, cancellation and demo behavior with controlled API
   responses. Separate checks exercise the real browser, Nginx and analysis API
   with recorded Jev/FRED responses and controlled retrieval. Actual provider
@@ -679,7 +702,9 @@ MiniLM performs project-trained neural inference at request time; the optional
 ERE service returns an offline fitted model-selection report. `RERANKER_MODE=active` applies
 its ordering; `shadow` records a comparison and `off` disables it. Reranking cannot
 recover a candidate absent from retrieval. Training and export do not replace the
-selected artifact automatically. See [model setup](ml/README.md),
+selected artifact automatically. This describes the local active configuration;
+the November 11 cloud deployment uses `off` and has no trained weights in its RAG
+image. See [model setup](ml/README.md),
 [training](experiments/harel/semantic-grounding-2026-10/TRAINING.md), and
 [ranking decisions](docs/decisions/D22-active-reranking-and-model-retirement.md).
 
@@ -741,9 +766,11 @@ owners and a November 4–12 schedule. Debate agents remain optional.
 
 Argument extraction, per-claim verification and factual-gate UI are implemented
 with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
-0.10.0. Held-out ERE evaluation, calibrated forecasts, managed training/cloud
-deployment and generated explanation remain unfinished; this integration does
-not complete MS3.
+0.10.0. Cloud services, Firebase sign-in/Hosting, structured Cloud Logging and the
+Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Held-out ERE evaluation, calibrated forecasts, W&B/Vertex MiniLM training, cloud
+reranker activation and generated explanation remain unfinished; the deployed
+selection diagnostic does not complete MS3.
 Harel's audit is finished; further planning does not wait for additional audits.
 The [milestone index](docs/milestones/ms3/README.md) preserves the earlier plans
 and the unchanged version reviewed by Harel. A discussion record is optional.

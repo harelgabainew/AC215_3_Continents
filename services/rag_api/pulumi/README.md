@@ -1,6 +1,9 @@
 # RAG service Google Cloud deployment (Pulumi)
 
-Status: deployed to the `dev` stack (`RERANKER_MODE=off`); search through the live API recorded November 11, 2026 in the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Deployment evidence: search through the `dev` stack API was recorded November
+11, 2026 with `RERANKER_MODE=off` in the
+[cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+This is not a new availability check or evidence of cloud MiniLM inference.
 
 Pulumi JavaScript program (project `antagonist-rag`) that deploys the
 [RAG metadata search service](../README.md) (`services/rag_api`, the compose
@@ -21,9 +24,10 @@ stack builds and pushes for the ingest job. That target is `runtime` with the
 pinned embedding model baked in (`HF_HOME=/app/hf-cache`) and Hugging Face offline
 (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`), about 1.6 GB larger uncompressed
 (about 0.9 GB compressed). The Chroma collection name is derived from the
-catalog, chunking policy and embedding revision baked into the code, so the
-server and the ingest job must come from the same build; otherwise `/ready`
-returns 503. After changing `services/rag_api` code:
+catalog, chunking policy and embedding revision baked into the code.
+`/ready` returns 503 if that policy-derived collection is absent or incomplete. Builds
+with unchanged catalog/embedding/document identities may reuse the index; image
+digest equality is not a readiness condition. After changing `services/rag_api` code:
 
 1. `pulumi up` in `services/data/pulumi` (rebuilds the image, updates the job);
 2. rerun the ingest job (`eval "$(pulumi stack output ingestCommand)"` there);
@@ -110,7 +114,7 @@ which is what `tester.js` relies on.
 ## Deploy and test
 
 ```sh
-npm install
+npm ci
 pulumi stack init pamelafahimhlaing-gmail-com-org/dev
 pulumi config set dataStack pamelafahimhlaing-gmail-com-org/antagonist-data/dev   # already in Pulumi.dev.yaml
 pulumi up

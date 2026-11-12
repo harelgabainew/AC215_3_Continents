@@ -12,7 +12,7 @@ records a later 159/174 with four provider errors. Keep these dated runs distinc
 | `golden_claims.jsonl` | The dataset: `id`, `claim`, `label` (`SUPPORTED`, `REFUTED`, `NO_CONCLUSION`, `OUT_OF_SCOPE`). |
 | `checks.jsonl` | How each claim (same `id`) is checked: series, periods, and comparison. |
 | [`verify_claims.py`](verify_claims.py) | Checks every claim and writes its label; its docstring states all rules. |
-| [`test_application.py`](test_application.py) | Unchanged sentences through the production API and verification pipeline, with recorded real observations and mocked external HTTP transports. |
+| [`test_application.py`](test_application.py) | Unchanged sentences through the explicit historical MS2 API/parser/retrieval references and shared current verifier, with recorded real observations and mocked external HTTP transports; not the production Jev pipeline. |
 | [`integration-report-2026-10-18.md`](integration-report-2026-10-18.md) | Staged integration, test results, live evaluation and remaining coverage gaps. |
 | `evidence/grounding-observations-2026-10-18.json` | Label-free real FRED observations for offline application regression; never a runtime fallback. |
 
@@ -38,15 +38,19 @@ uv run --project services/api --locked python -m pytest golden_dataset/test_appl
 
 This checks all 174 original sentences. The 163 supported/refuted/missing-evidence
 cases must match their frozen labels. The 11 outside-catalog examples explicitly
-assert the current clarification behavior; those test passes do **not** count as
+assert the historical parser's clarification behavior; those test passes do **not** count as
 correct `OUT_OF_SCOPE` predictions in the accuracy report. Additional tests reject
 causal, vintage, negated and unreviewed geographic claims. The API test Docker
 target runs this file in CI. Neither the production image nor inference imports
 the dataset, answer checks or recorded fixture.
+Since November 4, these regressions use `tests/reference/` to preserve the MS2
+comparison. Their passing counts and the October live scores are not Jev
+argument-extraction accuracy.
 
 ## Evaluate the live application without changing labels
 
-From the repository root, with the live stack and active trained reranker ready:
+From the repository root, with the local unauthenticated stack and active trained
+reranker ready:
 
 ```powershell
 python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json
@@ -63,6 +67,11 @@ Interpretation abstentions (`ambiguous` or `not_verifiable`, with no verdict)
 are separate `ABSTAIN` outcomes, not automatic correct missing-evidence labels.
 Decided accuracy is undefined when the application decides no claims.
 This measures the full raw-text pipeline, not reranker ranking accuracy.
+The command now reaches the Jev argument pipeline, so a new run is not an exact
+replay of the October parser implementation. The evaluator sends no Firebase
+authorization header and requires an active ready reranker; the November 11
+authenticated cloud deployment with `RERANKER_MODE=off` does not meet those
+prerequisites.
 
 The report pins input hashes, the reference date, code/evaluator identities and
 before/after model/index readiness. Labels are frozen for comparison, not freshly

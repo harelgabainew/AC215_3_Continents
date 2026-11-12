@@ -12,7 +12,11 @@ infrastructure for the RAG data layer:
   Hugging Face offline, so the job downloads no model files.
 
 [index.js](index.js) holds configuration and wiring.
-Status: deployed to the `dev` stack; Chroma VM running and ingest execution `antagonist-ingest-xd2v6` succeeded November 10, 2026. See the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Deployment evidence: the `dev` stack Chroma VM was observed running on November
+11, 2026; ingest execution `antagonist-ingest-xd2v6` succeeded November 10. See
+the [cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md),
+not a fresh VM/job check. The image contains the embedding model, not the trained
+MiniLM reranker; the recorded RAG service had reranking off.
 
 ## Access model
 
@@ -75,7 +79,7 @@ Chroma; the API does not read `CHROMA_URL` today.
 ## Deploy and ingest
 
 ```sh
-npm install
+npm ci
 pulumi stack init pamelafahimhlaing-gmail-com-org/dev
 pulumi up
 
@@ -83,7 +87,9 @@ pulumi up
 eval "$(pulumi stack output ingestCommand)"
 ```
 
-Then connect the API (from `services/api/pulumi`):
+Then deploy the [RAG stack](../../rag_api/pulumi/README.md) with this data stack
+and configure the API's `ragStack`. That is the implemented retrieval path.
+Optionally connect the API directly to the VPC (from `services/api/pulumi`):
 
 ```sh
 pulumi config set dataStack pamelafahimhlaing-gmail-com-org/antagonist-data/dev
@@ -92,6 +98,9 @@ pulumi up
 
 The ingest logs are in Cloud Logging under the job's executions
 (`ingest_started`, `ingest_progress`, `ingest_completed`, or `ingest_reused`).
+These snippets use Bash; `eval` is not a PowerShell command. In PowerShell,
+inspect `pulumi stack output ingestCommand` and run the printed
+`gcloud run jobs execute ... --wait` command directly.
 
 ## Configuration
 

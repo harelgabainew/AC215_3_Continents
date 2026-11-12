@@ -6,11 +6,20 @@ Node 22.23.3 for the frontend build. Python dependencies use the committed uv lo
 frontend dependencies use `apps/web/package-lock.json` and `npm ci`. See the
 component Dockerfiles for exact pinned image versions/digests.
 
-This describes the existing local runtime inspected for the November 4 documentation
-pass. Dated host/test findings below remain historical validation, not tests rerun
-by that pass. Jev is now called from the existing API environment. ERE now has a separate locked scientific extra in `ml` and lightweight serving project in `services/ere`; cloud execution remains proposed in the
-[MS3 plan](../milestones/ms3/PLAN_ms3_v2.md); their commands and dependencies are not
-installed by the current projects.
+**Current implementation · reconciled November 12, 2026.** Dated host/test
+findings below remain historical validation, not tests rerun by this documentation
+pass. Jev runs from the API environment. ERE has a locked scientific extra in
+`ml`, a lightweight serving project in `services/ere`, and an isolated KFP project
+in `services/ere/vertexpipeline`. They are not installed into one shared environment.
+
+The [cloud stack guides](../../infra/README.md#cloud-operations) cover the
+implemented Pulumi deployment, Firebase sign-in, private service identity and
+Vertex ERE snapshot/select/validate workflow. The
+[November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records cloud execution, not a fresh check: cloud RAG had reranking off, and the
+pipeline was in-sample ERE selection, not MiniLM training or held-out forecasting.
+W&B tracking, a Vertex MiniLM training run and independent bulk recovery remain
+unfinished.
 
 ## Complete local stack
 
@@ -65,13 +74,15 @@ another machine.
 
 ## Python environment boundaries and training
 
-Use the component projects: `services/api`, `services/rag_api`, `ml`, and
+Use the component projects: `services/api`, `services/rag_api`, `services/ere`,
+`services/ere/vertexpipeline`, `ml`, and
 `experiments/harel/semantic-grounding-2026-10` for the selected reranker's CPU
 training. Each has its own checked-in `uv.lock`; use `uv sync --project <path>
 --locked` or `uv run --project <path> --locked ...`. The empty root
 `pyproject.toml` placeholder was removed. There is no root installation or
 single shared environment: the API/ML/training use Python 3.13, while RAG uses
-Python 3.14. Contracts are a library locked by consuming projects, not another
+Python 3.14. ERE serving and pipeline compilation also use Python 3.13.
+Contracts are a library locked by consuming projects, not another
 runtime service. The frontend uses npm and its own lockfile.
 
 The [training guide](../../experiments/harel/semantic-grounding-2026-10/TRAINING.md)

@@ -28,7 +28,7 @@ version-sensitive instructions when selecting dependencies or deploying.
 
 | Source | Repository authority |
 |---|---|
-| [Cloud Run container contract](https://docs.cloud.google.com/run/docs/container-contract) and [Vertex pipeline guide](https://cloud.google.com/vertex-ai/docs/pipelines/build-pipeline) | Planned MS3 cloud work; pin actual SDK/images and document executed commands when implemented. |
+| [Cloud Run container contract](https://docs.cloud.google.com/run/docs/container-contract) and [Vertex pipeline guide](https://cloud.google.com/vertex-ai/docs/pipelines/build-pipeline) | Cloud stacks and ERE bundle pipeline are implemented; [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) records execution. Repository locks/configuration and stack guides determine commands; forecasting evaluation and tracked MiniLM training remain open. |
 | [Chroma](https://docs.trychroma.com/), [Docker Compose](https://docs.docker.com/compose/), [uv](https://docs.astral.sh/uv/) | General tool references. Existing configuration, locks and the maintained runbooks determine this project's current commands. |
 | [FRED API keys](https://fred.stlouisfed.org/docs/api/api_key.html) and [terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html) | Credential/provider-use references; no secret belongs in Git or browser bundles. |
 

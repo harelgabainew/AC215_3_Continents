@@ -1,5 +1,11 @@
 # Golden grounding integration — October 18, 2026
 
+**Historical MS2 evidence.** The results and commands below describe the
+October 18 deterministic-parser implementation, not today's Jev argument path.
+Since November 4, `golden_dataset/test_application.py` uses explicit
+`tests/reference/` copies for that historical regression. For current commands
+and evaluation prerequisites, use the [dataset guide](README.md).
+
 **The integrated production path scored 163/174 exact label matches (93.68%)**, including **20/20 of the first 20**. The complete live run submitted every original sentence through **web proxy → FastAPI → real RAG/MiniLM → FRED → deterministic verification**. No experiment imports, answer specifications, rewritten claims, replay fixtures or expected labels were supplied to inference.
 
 This report records pre-publication validation on **`integrate/golden-grounding`**, based on `cb4a3fac31b862b05338c5ebe8687b722d4d8d5f`. Publication is recorded in Git history. The original experimental results, golden sentences, labels and `checks.jsonl` are preserved.

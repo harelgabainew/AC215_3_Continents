@@ -9,7 +9,14 @@ infrastructure for ERE:
   promoted bundle ([service.js](service.js)).
 
 [index.js](index.js) holds configuration and wiring.
-Status: deployed to the `dev` stack; pipeline run `4640159590015565824` succeeded November 9, 2026 and its bundle is served by `antagonist-ere`. See the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Deployment evidence: `dev` pipeline run `4640159590015565824` succeeded November
+9, 2026 and the service logged its promoted bundle load. See the
+[November 11 cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+No cloud ERE diagnostic request is recorded there; this guide is not a fresh
+deployment/readiness check. Snapshot/select/validate produces in-sample context,
+not held-out forecasts or W&B/Vertex MiniLM training. Pipeline GCS publication
+does not establish independent recovery or publication of the separate DVC
+candidates. Image source build commits were not recorded.
 
 ## What `pulumi up` creates
 
@@ -65,11 +72,14 @@ mapping, or lacks the image placeholder; recompile it as described in the
 
 ## Deploy and promote
 
-The full sequence, with no bundle files on your machine:
+The full sequence, with no bundle files on your machine. These snippets use
+Bash (for example Git Bash on Windows): `runCommand` emits a Bash command
+containing `&&` and `sleep`, not PowerShell syntax. For an existing shared stack,
+use `pulumi stack select` instead of `stack init`.
 
-```powershell
+```sh
 # 1. Pipeline infrastructure only (no bundle chosen yet)
-npm install
+npm ci
 pulumi stack init pamelafahimhlaing-gmail-com-org/dev
 pulumi up
 
@@ -77,7 +87,7 @@ pulumi up
 eval "$(pulumi stack output runCommand)"
 
 # 3. Review the run's validate step in Vertex AI > Pipelines > Runs, then promote it
-pulumi config set bundleRun <pipeline job name>      # e.g. ere-bundle-20261108120000
+pulumi config set bundleRun <pipeline job name>      # recorded run: 4640159590015565824
 pulumi up
 
 # 4. Connect the API (from services/api/pulumi)
@@ -200,10 +210,12 @@ Outputs: `project`, `region`, `bucket`, `bundleRoot`, `pipelineRoot`,
 `serviceAccount` and `bundleSource`. The API stack reads `url`, `serviceName`,
 `region` and `project`.
 
-Stack files (`Pulumi.<stack>.yaml`) hold only encrypted secrets and may be committed.
-`pulumi destroy` removes everything except the bucket while run outputs remain
-(`forceDestroy` is off on purpose) and the API stack's FRED secret (only the
-member grant is removed).
+Stack files (`Pulumi.<stack>.yaml`) contain configuration and encrypted secret
+values. Commit secret values only in their Pulumi-encrypted form.
+`pulumi destroy` attempts to delete the bucket, but a nonempty bucket blocks its
+deletion because `forceDestroy` is off; do not treat this as a retention policy
+for an empty bucket or the other stack resources. The API stack's FRED secret
+is external to this stack (only its member grant is removed).
 
 ## Cost
 

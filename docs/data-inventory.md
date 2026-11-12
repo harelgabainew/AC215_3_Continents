@@ -1,5 +1,15 @@
 # Current data and model inventory
 
+**November 12 current-use note:** the
+[November 11 cloud record](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run)
+documents a separate Vertex ERE snapshot → select → validate run, its GCS
+history/selection outputs and a promoted service bundle-load event. That is not
+publication or independent restore of the original November 6 local pilot or
+the prepared DVC candidates below. The cloud run has its own snapshot/run hashes;
+its BIC differs slightly from the reviewed local run. Cloud RAG had
+`RERANKER_MODE=off`, so the local selected-model evidence does not establish
+cloud MiniLM inference. No new cloud or recovery checks were run for this note.
+
 **November 6 addition:** the [ERE stage 1 record](milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
 adds seven frozen numerical histories (309 months each, 211,992 raw bytes) under
 `artifacts/ere/martin-pilot-2026-11-06/history/`, plus an offline fitted selection
@@ -194,6 +204,9 @@ Remaining versioning work:
 2. **Pam, during the deferred cloud work:** verify authenticated GCS access, publish the locally verified candidates and repeat recovery into an empty cache from GCS. Follow the [data-versioning handoff](team/PAM.md#data-versioning-handoff). Keep the snapshot manifest, active collection, counts, catalog/policy fingerprints and file checksums with the new version. Publish replacement pointers only after remote verification; preserve the historical pointer identity in Git history.
 3. Retain member validation and the existing release checksum recovery path when publishing the **canonical selected reranker bundle**. Do not publish duplicate restores, smoke models or diagnostic caches as the active model.
 4. Preserve the prepared historical response-cache bundle with its provenance manifest. Label it as historical provider snapshots, not a universal MS3 training corpus; keep the original experiment labels, manifests and measurements unchanged.
-5. Create MS3 argument data, chronological numerical splits and ERE artifacts only through their planned design/evaluation gates. Keep development and untouched evaluation roles explicit.
+5. Extend the existing argument development data and ERE pilot/cloud bundles only
+   through their design/evaluation gates. Chronological held-out numerical splits
+   and forecasting artifacts remain unfinished; keep development and untouched
+   evaluation roles explicit.
 
 Do not run `dvc add artifacts` wholesale: it mixes the selected model, multiple duplicates, retired models, smoke runs, logs, build images and large vulnerability databases.

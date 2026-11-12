@@ -1,5 +1,14 @@
 # The Antagonist — living project tracker
 
+**November 12 documentation reconciliation:** the
+[November 11 cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records deployed API/RAG/ERE, Chroma VM/ingestion, Firebase sign-in/Hosting, a live
+factual API result, correlated logs and a successful Vertex ERE bundle pipeline.
+This supersedes earlier cloud-not-yet-implemented statements below. Cloud MiniLM
+is off; W&B/Vertex MiniLM training, held-out ERE forecasting, dashboards/alerts,
+independent recovery and an end-to-end cloud ERE diagnostic remain open.
+This reconciliation adds no new cloud run, acceptance or submission.
+
 **November 6 ERE integration:** the [stage 1 record](milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
 freezes seven FRED histories and reproduces Martin's notebook; the
 [stage 2 record](milestones/ms3/evidence/ere-stage2-2026-11-06/README.md) packages the
@@ -7,8 +16,9 @@ internal report service. The [stage 3 record](milestones/ms3/evidence/ere-stage3
 documents optional application attachment and Statistical context UI under
 contract 0.10.0. Exact compatible passed gates receive an in-sample selection
 diagnostic; causal inference remains unassessed. Held-out forecasting, intervals,
-cloud execution and artifact publication remain open. These are local changes,
-not evidence of a GitHub release or teammate approval.
+cloud execution and artifact publication were still open at that local handoff.
+Later cloud execution is recorded above; teammate approval and independent
+artifact recovery are not inferred from publication.
 
 **Publication/review handoff:** Harel requested publication of the integrated pilot
 and updated documentation to main, with a detailed commit message. The
@@ -24,11 +34,12 @@ regression/live checks and release review requested after the first integration.
 verification, relationship factual gates and the single-person UI are implemented
 locally. The old runtime grounder is retired. See the
 [validation record](milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
-Evaluated ERE forecasting, fresh independent acceptance evaluation and cloud release remain open;
-this does not mark MS3 complete or imply teammate approval.
+Evaluated ERE forecasting, fresh independent acceptance evaluation and cloud release
+were open at that checkpoint; later cloud evidence is linked above. Neither record
+marks MS3 complete or implies teammate approval.
 
 
-**Updated November 6, 2026.** This is the current execution record. The
+**Updated November 12, 2026.** This is the current execution record. The
 [MS3 plan](milestones/ms3/PLAN_ms3_v2.md) defines proposed scope and acceptance;
 [architecture](architecture/current-technical-architecture.md) describes current code.
 No MS3 training, cloud deployment or application implementation is recorded as
@@ -45,13 +56,14 @@ statuses and unconfirmed reviews. It is history, not the active task board below
 | Field | Evidence-backed record |
 |---|---|
 | Repository | [harelgabainew/AC215_3_Continents](https://github.com/harelgabainew/AC215_3_Continents); local project `the-antagonist` |
-| Current phase | Jev factual workflow and optional ERE context implemented; evaluated forecasting/cloud/explanation remain open |
+| Current phase | Jev factual workflow and optional ERE context implemented; cloud deployment/bundle pipeline recorded; evaluated forecasting, tracked MiniLM training and generated explanation remain open |
 | Planning baseline | `c0897de` published the integration plan; subsequent implementation evidence is linked above |
 | Live product in code | One person’s argument; Jev extraction/typed grounding, independent FRED verification, evidence selection, factual gates and optional exact-profile ERE context |
-| Retrieval/model | 1,000-series metadata catalog, chunked Chroma server index and active guarded MiniLM reranking |
+| Retrieval/model | 1,000-series metadata catalog and chunked Chroma index; guarded MiniLM active locally with restored weights, off in the recorded cloud deployment |
 | Contract | 0.10.0; [canonical contract guide](../packages/contracts/README.md) |
 | Local runtime | Chroma → one-off ingestion → RAG → API → web, optional internal ERE; component locks and tests exist |
-| MS3 gaps | Independent extraction acceptance, broader ERE coverage, held-out forecasting/uncertainty, generated explanation and cloud workflow |
+| Cloud runtime | Cloud Run API/RAG/ERE, Chroma VM, ingestion job, Firebase auth/Hosting, GCS ERE bundle and succeeded Vertex snapshot/selection/validation pipeline; [dated evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
+| MS3 gaps | Independent extraction acceptance, broader ERE coverage, held-out forecasting/uncertainty, generated explanation, W&B/Vertex MiniLM training, cloud reranker, operational/recovery acceptance and cloud ERE request |
 | Work allocation | Pam: cloud; Harel/Martin: shared remaining implementation; task leads/reviewers recorded as work begins |
 | MS3 plan audit | Finished by Harel, the sole plan audit reviewer. No Martin/Pam audit or team-discussion dependency remains; engineering reviews and decisions are separate |
 | Independent acceptance/submission | Only claims supported by specific records count. This tracker does not establish a Canvas receipt or unrecorded teammate approval |
@@ -94,10 +106,10 @@ The active MS3 decisions are:
 | Extractor/provider | Jev 1.14.0; selected refined extraction and targeted typed grounding promoted into production | Fresh independent semantic/latency acceptance |
 | ERE task/model | Monthly CPI-growth → unemployment level selection pilot; forecasting target/horizon/evaluation remain open | [Method decision record](milestones/ms3/ere-method-decision.md) |
 | Coverage | Catalog-wide eligibility workflow, separately declared validated artifacts/reports | Metadata/history/artifact coverage counts |
-| Engineering delivery | Tracked cloud training, automated workflow, model API and monitoring | Actual run IDs, artifact identities, endpoint/log access |
+| Engineering delivery | Cloud services, auth, ERE workflow and correlated logging have [run evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md); W&B/Vertex MiniLM training and dashboards/alerts are absent | Trained cloud reranker, training identity, rollback/recovery and end-to-end ERE access |
 | Ownership | Pam cloud; Harel/Martin shared remainder | Task-level lead/reviewer and concrete handoff |
 | Demonstration | One actual argument request through required layers, exact example still open | Integrated result and matching request logs |
-| Optional work | Debate agents optional; OCR/additional providers/accounts remain outside the proposed minimum | Explicit later scope decision |
+| Optional work | Debate agents optional; OCR/additional providers/persistent profiles and discussion history remain outside the proposed minimum; Firebase sign-in is implemented | Explicit later scope decision |
 
 The course requirements and Javier's written short-note/API-demonstration feedback
 are distinguished from Harel's broader product choices in the
@@ -117,12 +129,12 @@ individual leads/reviewers have not been invented. Implemented slices remain
 | MS3-A | Scope, rules, contracts and method decisions | Harel + Martin; Pam checks cloud constraints | Current baseline and audit | PLANNED | Freeze supported shapes and research/evaluation choices |
 | MS3-B | Extraction and synthetic argument evaluation | Harel + Martin | A argument interface | IN_REVIEW | Jev production extraction, recorded regressions and selected live checks exist; independent labels/acceptance remain open |
 | MS3-C | Multi-claim grounding and verification | Harel + Martin | A, B interface | IN_REVIEW | Shared context/IDs, typed grounding, partial failures and live FRED calculations validated; user/independent review remains open |
-| MS3-D | Histories, eligibility, transforms and splits | Harel + Martin | A research gate | IN_PROGRESS | Nov 6: hash-verified seven-series pilot snapshot and monthly guards; cloud recovery, broader profiles and evaluation splits remain open |
-| MS3-E | ERE training, evaluation and artifact export | Harel + Martin | D | IN_PROGRESS | Nov 6: offline fitted selection report with notebook parity; held-out comparison, interval evaluation and cloud-published serving artifact remain open |
+| MS3-D | Histories, eligibility, transforms and splits | Harel + Martin | A research gate | IN_PROGRESS | Seven-series frozen pilot and monthly guards; Nov 11 evidence records Vertex snapshot execution/GCS bundle publication. Independent recovery, broader profiles and evaluation splits remain open |
+| MS3-E | ERE training, evaluation and artifact export | Harel + Martin | D | IN_PROGRESS | Notebook-parity selection report and cloud-published serving bundle exist; no held-out comparison or interval evaluation. The Vertex selection pipeline is not MiniLM training |
 | MS3-F | Cloud workflow and model service | Pam; Harel/Martin supply model/service code | Early interface smoke; E for release | IN_PROGRESS | Nov 11: [cloud deployment evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) records the `dev` deployment, live API calls behind Firebase sign-in, Cloud Logging trace and succeeded ERE Vertex AI pipeline run. Allowlist expanded to seven accounts including the course TA (revision `antagonist-api-00009-4l7`). Open: MiniLM reranker off in cloud, W&B tracking, Vertex AI training run, dashboards/alerts, rollback procedure |
 | MS3-G | API/link/evidence integration | Harel + Martin | C, E/F interface | IN_PROGRESS | Contract 0.10, passed-gate ERE adapter and separate statistical evidence implemented; causal relationship remains unassessed |
 | MS3-H | Explanation and live argument UI | Harel + Martin | A fixtures, then C/G integration | IN_PROGRESS | Parent/subclaim UI, selected evidence and error states implemented; generated explanation remains open |
-| MS3-I | Integrated validation and reproduction | All, by component | B–H | IN_PROGRESS | Local regression/browser/live-provider checks recorded; second-person reproduction and cloud checks remain open |
+| MS3-I | Integrated validation and reproduction | All, by component | B–H | IN_PROGRESS | Local regression/browser/live-provider checks and Nov 11 cloud factual/auth/log checks recorded; second-person reproduction and cloud ERE request remain open |
 | MS3-STRETCH | Supporting/Challenging/Judge agents | Unassigned | Required delivery accepted and time available | DEFERRED | No promised implementation or vendor choice |
 
 <a id="checkpoints"></a>
@@ -136,10 +148,10 @@ marking them passed. The official deadline is November 12 at 10 PM ET.
 | Gate | Current state | Required evidence |
 |---|---|---|
 | Documentation/source alignment | IN_REVIEW | Current guides checked against code; local links, protected records and Markdown-only scope verified. No additional individual plan audits are required |
-| Provider/method/contracts | NOT RECORDED | Reviewed task/profile/evaluation decisions and executable interfaces |
-| Local argument and cloud candidate | NOT RECORDED | Actual subclaim results and explicitly diagnostic staging predictions |
-| Evaluated release/integration | NOT RECORDED | Holdout/report review precedes artifact promotion; one integrated argument |
-| Reproduction and access | NOT RECORDED | Independent invocation, staff access, version identity and operational checks |
+| Provider/method/contracts | PARTIAL EVIDENCE | Jev and contract 0.10.0 implemented; forecasting/evaluation decision record and independent acceptance remain open |
+| Local argument and cloud candidate | PARTIAL EVIDENCE | Local argument/ERE integration and Nov 11 factual cloud request/pipeline recorded; no cloud ERE diagnostic request |
+| Evaluated release/integration | NOT RECORDED | Diagnostic bundle is deployed, but no held-out forecast/report approval or complete integrated acceptance |
+| Reproduction and access | PARTIAL EVIDENCE | Allowlisted sign-in, API calls and image/run IDs recorded; independent recovery, staff invocation and source build commit remain unrecorded |
 
 <a id="integration"></a>
 ## 6. Artifact and handoff register
@@ -153,8 +165,8 @@ versions and access procedures. Avoid a second copied version table that drifts.
 | Metadata catalog/index | Pinned catalog, versioned complete chunks and DVC index snapshot | Not an ERE numerical-history dataset |
 | Reranker | `cross-encoder-16cd8f0835fdc919`, restored/exported immutable bundle | Existing trained relevance model, not an ERE predictor |
 | Rule/verifier policies | Executable source and reviewed configs | Historical calculations remain authoritative |
-| ERE snapshot/model/report | Seven-series local snapshot, frozen selection bundle and read-only report service | [Reproduction and service evidence](milestones/ms3/evidence/ere-stage1-2026-11-06/README.md); remote recovery and held-out evaluation remain open |
-| Cloud service/workflow | Not implemented/recorded | Pam supplies run/revision/access/log identities |
+| ERE snapshot/model/report | Seven-series pilot, frozen selection bundle and read-only report service; Vertex-generated GCS bundle loaded in cloud ERE | [Local reproduction](milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) and [cloud run/bundle identities](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md); independent recovery and held-out evaluation remain open |
+| Cloud service/workflow | Pulumi services/auth/Hosting and successful Vertex ERE pipeline; API/RAG request trace and live factual verdict recorded | [Nov 11 evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md); no cloud MiniLM inference, training run or cloud ERE request |
 
 Harel/Martin hand Pam locked code/images, dataset/config manifests, artifact contracts,
 resource expectations, a small smoke input and failure behavior. Pam returns actual
@@ -211,9 +223,9 @@ audit, plan or this board.
 ## 10. Deferred and future work
 
 The [future architecture notes](architecture/README.md) retain FUT-001–FUT-008.
-Required argument extraction is implemented; ERE uncertainty and cloud workflow
-remain planned work. Full debate, additional providers, OCR,
-accounts/moderation, broad causal identification and automatic retraining remain
+Required argument extraction and cloud ERE bundle workflow are implemented; ERE
+uncertainty and W&B/Vertex MiniLM training remain open. Full debate, additional providers, OCR,
+persistent profiles/discussion/moderation, broad causal identification and automatic retraining remain
 outside the proposed minimum. Revisit scope with actual evidence and a named owner.
 
 <a id="submission"></a>
@@ -227,6 +239,8 @@ submission or teammate acceptance record. Original MS2 submission fields remain
 
 | Date | Change | Evidence/limit |
 |---|---|---|
+| Nov 12, 2026 | Current Markdown reconciled with merged deployment/auth/pipeline code and Nov 11 evidence | Documentation-only; no new runtime measurement, acceptance, build-source hash or submission receipt |
+| Nov 11, 2026 | Pam recorded cloud deployment, sign-in, real API verdict, request logs and succeeded Vertex ERE pipeline | [Cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md); cloud reranker off, ERE request and advanced training not demonstrated |
 | Nov 4, 2026 | Harel finished the individual audit and requested a detailed new MS3 plan | [Audit](milestones/ms3/audit/audit-harel.md); later sole-reviewer clarification recorded below |
 | Nov 4, 2026 | New plan published alone to main | [f1ca95c](https://github.com/harelgabainew/AC215_3_Continents/commit/f1ca95c980204439a7258d7d0b641edbd41e0105); no application implementation |
 | Nov 4, 2026 | Documentation alignment authorized after a repository-wide review | Source/link/diff and protected-record checks passed; no new runtime/model results or inferred team approval |

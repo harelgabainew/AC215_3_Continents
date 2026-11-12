@@ -21,12 +21,31 @@ selector/verdict Makefile targets have been removed.
 - [Runtime architecture](../docs/architecture/ms2-runtime.md): service relationships, volumes and jobs.
 - [Tests](../tests/README.md): isolated checks and opt-in live validation.
 
-Structured API/RAG logs, health checks and readiness already exist locally.
-Cloud training, deployment, cloud log access and artifact promotion are not
-implemented. The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes a
-Vertex training workflow and a dedicated Cloud Run ERE service; it does not
-assume that the whole web/API/RAG/Chroma stack is cloud-hosted.
+## Cloud operations
+
+**Current implementation · reconciled November 12, 2026.** Pulumi manages
+[data/Chroma](../services/data/pulumi/README.md),
+[RAG](../services/rag_api/pulumi/README.md),
+[ERE](../services/ere/pulumi/README.md),
+[Firebase auth](../services/auth/pulumi/README.md),
+[API](../services/api/pulumi/README.md) and
+[Firebase Hosting](../apps/pulumi/README.md).
+The [November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+observed these deployments, a live factual API result, sign-in/readiness in the
+hosted browser and correlated API/RAG Cloud Logging entries. These are dated
+observations, not a fresh availability check. Image digests were recorded; their
+source build commits were not.
+
+Cloud RAG used `RERANKER_MODE=off`, not the locally restored MiniLM reranker.
+The Vertex ERE workflow runs snapshot → select → validate, writes GCS bundles
+and supports manual promotion to the private report service. A successful run
+and bundle-load event are recorded, but no cloud ERE diagnostic request is.
+This is in-sample predictor selection, not held-out forecasting or MiniLM
+training. W&B tracking, a Vertex MiniLM training run, dashboards/alerts and
+independent bulk-artifact recovery remain open. Pipeline GCS bundles do not
+establish publication or restore of the separate DVC candidates.
 
 Pam owns cloud deployment. Harel and Martin share application/model code,
 contracts and the executable handoff to Pam. The dated recovery evidence does
-not establish a fresh independent full-stack setup rehearsal or cloud deployment.
+not establish a fresh independent full-stack setup rehearsal; cloud observations
+have their separate dated record above.

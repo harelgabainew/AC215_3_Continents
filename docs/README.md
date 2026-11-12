@@ -1,6 +1,8 @@
 # Documentation index
 
-**Maintained guide · November 4, 2026.** The initial documentation review inspected
+**Maintained guide · reconciled November 12, 2026 against `main` at `7c8cf18`.**
+This source/documentation pass is not a new runtime or cloud test.
+The initial November 4 documentation review inspected
 `f1ca95c980204439a7258d7d0b641edbd41e0105`; that commit adds the MS3 plan without
 changing application code. The subsequent [readiness review](engineering/test-coverage-review-2026-11-04.md)
 records the test/CI fixes and actual executed checks. Documentation review alone
@@ -21,7 +23,11 @@ Current argument behavior is documented in the [argument flow](architecture/argu
 MS2 walkthroughs are historical references.
 Optional ERE context is implemented in the [service](../services/ere/README.md)
 and recorded in [stage 3 evidence](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md);
-held-out forecasting and cloud release remain unfinished.
+held-out forecasting remains unfinished. The
+[November 11 cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records deployed services, Firebase sign-in/Hosting, live API calls, correlated
+logs and a successful Vertex ERE pipeline. Cloud MiniLM reranking is off;
+W&B tracking and Vertex MiniLM training remain open.
 The [Martin review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md) explains the
 notebook-to-application changes, evidence and remaining modeling decisions.
 
@@ -33,6 +39,7 @@ notebook-to-application changes, evidence and remaining modeling decisions.
 | [Verification flow](architecture/claim-verification-flow.md) | Jev extraction, typed grounding, observations, independent verdicts and relationship gates |
 | [Contracts](../packages/contracts/README.md) | Executable schema authority, generated consumers and compatibility |
 | [Frontend](../apps/web/README.md), [API](../services/api/README.md), [RAG](../services/rag_api/README.md), [ML](../ml/README.md) | Component behavior, commands and implementation limits |
+| [Cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md), [web deployment](../apps/pulumi/README.md), [auth](../services/auth/pulumi/README.md), [Vertex pipeline](../services/ere/vertexpipeline/README.md) | Dated deployed resources, access, ERE workflow and remaining training/serving limits |
 | [Environment](engineering/environment-setup.md) | Per-project locks, toolchains and platform notes |
 | [Startup](../infra/runbooks/startup.md), [troubleshooting](../infra/runbooks/troubleshooting.md), [restore](../infra/runbooks/restore.md), [credentials](../infra/runbooks/credentials.md) | Implemented local procedures |
 | [Test guide](../tests/README.md) and [script inventory](../scripts/README.md) | Actual checks, opt-ins and evidence limits |
@@ -82,9 +89,10 @@ was actually tested or observed at a particular time.
 - Check local links and fragments after edits or moves. Inspect commands against
   actual entrypoints. For implementation changes, run the relevant tests and record
   their real scope; for documentation-only changes, do not invent application runs.
-- Add ERE service/runbook/data/model/evaluation documents with the corresponding
-  decisions, implementation or measurements. Until then, link the plan and explicitly
-  unfilled decision record rather than advertising nonexistent commands or results.
+- Use the implemented ERE service, cloud-stack and pipeline guides for existing
+  commands. Add forecasting/model-evaluation documents only with corresponding
+  decisions, implementation or measurements. The forecasting decision record is
+  still unfilled; deployed selection reports do not establish forecasting results.
 
 Current working ownership is in the [team map](team/README.md). Publication to
 `main`, independent acceptance and a milestone's submitted commit are separate

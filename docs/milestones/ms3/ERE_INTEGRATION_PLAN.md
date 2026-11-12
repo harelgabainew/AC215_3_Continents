@@ -1,5 +1,14 @@
 # ERE integration plan — Martin's predictor-selection prototype
 
+**November 12 reconciliation:** the [November 11 cloud record](evidence/cloud-deploy-2026-11-11/README.md)
+adds a successful [Vertex snapshot/selection/validation pipeline](../../../services/ere/vertexpipeline/README.md),
+GCS bundle publication and deployed Cloud Run ERE bundle loading. Cloud
+deployment is no longer wholly proposed. Stage 4 forecasting/evaluation remains
+unimplemented; stage 5 has partial evidence, not full acceptance: independent
+recovery, an end-to-end cloud ERE request and complete rollout/rollback evidence
+remain open. W&B/Vertex MiniLM training is a separate unmet requirement.
+The earlier proposal and November 6 inspection below retain their original scope.
+
 **Stages 1–3 implemented locally · November 6, 2026.** Harel authorized continued
 integration. The [stage 1 record](evidence/ere-stage1-2026-11-06/README.md) covers
 frozen histories and notebook parity, [stage 2](evidence/ere-stage2-2026-11-06/README.md)
@@ -295,8 +304,9 @@ tracker with actual implementation/evidence at each stage. Record supported prof
 in capabilities, not duplicated hard-coded lists across docs. Publish GitHub and
 the [Sites frontend](../../../infra/runbooks/share-preview.md) separately; ERE
 requires no new public browser route if it remains behind `/api/v1/analyze`.
-Pam should review the existing `origin/feature/api-pulumi-deploy` branch for reuse;
-its existence is not evidence of a running ERE service and it was not merged here.
+That original handoff proposed reviewing `origin/feature/api-pulumi-deploy` for
+reuse. The stacks are now merged and cloud execution has the later evidence
+above; branch existence alone was never execution evidence.
 
 ## 9. Decisions to confirm before implementation
 
@@ -312,5 +322,6 @@ its existence is not evidence of a running ERE service and it was not merged her
 The stage 1 offline foundation now has its own implementation record above.
 The internal diagnostic service and exact-profile application/UI attachment are
 also implemented. Next: independent review of the pilot, wider semantic profiles,
-chronological evaluation and the cloud/artifact handoff. Evaluated forecasting
+chronological evaluation, independent artifact recovery and cloud ERE request
+acceptance. Evaluated forecasting
 remains a later stage.

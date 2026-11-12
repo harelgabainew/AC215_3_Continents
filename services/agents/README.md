@@ -10,7 +10,8 @@ component; it does not depend on implementing debate agents.
 
 The eventual handoff should reuse authoritative claim results within a typed,
 versioned argument evidence package. Its final agent contract remains deferred;
-the current single-claim `AnalysisResponse` alone is not a completed design for it.
+the current one-person argument `AnalysisResponse` 0.10.0 and optional frozen
+ERE context are not an implemented debate-agent contract.
 
 ```text
 verified shared evidence pool (immutable, versioned)
@@ -30,3 +31,7 @@ verified shared evidence pool (immutable, versioned)
 - The Arbiter preserves verified arithmetic and never declares a rhetorical winner.
 - Evidence expansion goes back through the shared retrieval layer, creates a new package version visible to both sides, and runs with bounded rounds.
 - Agent failure degrades to the claim/evidence results.
+
+`evidence_guard.py` is comment-only scaffolding, not an enforcing runtime guard.
+The production argument pipeline and browser's live Perspectives-unavailable
+state do not invoke these agents. Scripted demo cases/synthesis are separate.

@@ -14,7 +14,8 @@ recoverable version.
 | Chroma index backup | DVC pointer [index-backup.dvc](index-backup.dvc); private GCS stores the content; restoring the live volume is a separate deliberate operation |
 | Selected reranker | Existing checksum-verified private GitHub release; a local DVC candidate is prepared, pending authenticated remote publication |
 | Historical FRED experiment snapshots | Local DVC candidate prepared with original bytes and a source manifest; not a prepared MS3 training corpus, and remote publication is pending |
-| November 6 ERE pilot snapshot/report | Seven histories frozen locally with raw SHA256/vintage manifests; compact [reproduction evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) is in Git; bulk cloud/DVC publication and independent restore are pending |
+| November 6 ERE pilot snapshot/report | Seven histories frozen locally with raw SHA256/vintage manifests; compact [reproduction evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) is in Git; publication and independent restore of this original bulk bundle are not recorded |
+| Cloud ERE pipeline outputs | Separate snapshot/selection bundles written to the private pipeline GCS bucket; the [November 11 record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run) records a successful run and serving bundle load, not independent recovery or DVC candidate publication |
 | Downloadable encoder caches, duplicated model copies, browser logs, image archives and vulnerability databases | Rebuild/download as appropriate; excluded from curated dataset publication |
 
 **Harel's November 4 direction:** install and verify locally now; Pam completes
@@ -71,12 +72,14 @@ individual Google Cloud authentication, an empty-cache download and isolated-vol
 restore. Use an explicit `-r gcs`; no default remote is currently configured.
 Do not put credentials in Git, Docker images, the registry or evidence reports.
 
-On this machine, the November 4 GCS check lacked Application Default Credentials
+On Harel's machine, the November 4 GCS check lacked Application Default Credentials
 and received HTTP 401. DVC 3.67.1 still printed an in-sync message and exited zero
 after the errors when no local cache was present. That message is not acceptance:
 require an actual download, matching output hashes and a usable restored artifact.
-Remote publication is explicitly deferred to Pam until access and independent
-recovery succeed. This is separate from the verified local DVC recovery.
+Publication of the prepared DVC candidates remains assigned to Pam until access
+and independent recovery succeed. This is separate from the verified local DVC
+recovery and the later ERE pipeline's GCS outputs; the latter do not establish
+recovery of the DVC candidates.
 
 Current snapshots are prepared from the stopped index, selected model and historical
 provider responses without modifying their originals. Do not run `dvc add artifacts`
@@ -89,5 +92,8 @@ exist under `golden_dataset/arguments/`, dated Harel experiments and
 `tests/fixtures/jev/`. The Git manifest inventories these separately from
 historical MS2 data. They are not a fresh independent extraction benchmark.
 The local seven-series ERE snapshot and fitted selection bundle now exist, with
-raw-byte provenance and compact Git evidence. Remote publication/recovery,
-chronological held-out evaluation and forecasting artifacts remain open work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).
+raw-byte provenance and compact Git evidence. A separate cloud
+snapshot → select → validate pipeline and manual bundle promotion are implemented, with the
+dated cloud evidence above. Independent bulk recovery, publication of the
+original local/DVC candidates, chronological held-out evaluation and forecasting
+artifacts remain open work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).

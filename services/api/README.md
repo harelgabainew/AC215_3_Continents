@@ -40,8 +40,11 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8002/api/v1/analyze -Conten
   -Body '{"text":"The U.S. unemployment rate increased from May 2024 to June 2024.","input_type":"single_claim"}'
 ```
 
-Cloud Run (every route except `/api/v1/health` needs a Firebase ID token from an
-allowlisted Google account; see [auth](../auth/pulumi/README.md)):
+With `AUTH_MODE=firebase`, `/api/v1/ready`, `/api/v1/examples` and
+`/api/v1/analyze` need a Firebase ID token from an allowlisted Google account
+(see [auth](../auth/pulumi/README.md)). `/api/v1/health`, `/docs`,
+`/redoc` and `/openapi.json` are not protected by this application dependency.
+For the Cloud Run deployment:
 
 ```sh
 curl -X POST "$API_URL/api/v1/analyze" \
@@ -95,19 +98,39 @@ claim is not checked; `reasons` explains abstentions. The full response is in th
 [cloud deployment evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json).
 Sign-in errors use `{"error": {"code": ..., "message": ...}}`: 401
 `UNAUTHENTICATED` without a valid token and 403 `FORBIDDEN` for an account not on
-the allowlist.
+the allowlist or without a verified Google email/provider. A public-key retrieval
+failure returns 503 `DEPENDENCY_UNAVAILABLE`.
 Interactive schema docs are served at `/docs` (locally http://127.0.0.1:8002/docs).
 
 Start from the repository root with `docker compose up --build -d`. The backend
 requires `JEV_API_KEY` and `FRED_API_KEY`. Compose loads the root `.env`; the server
 only reads its environment. API docs: http://127.0.0.1:8002/docs.
 
+## Authentication and service configuration
+
+| Environment input | Implemented behavior |
+|---|---|
+| `AUTH_MODE` | Blank disables user authentication; `firebase` enables Firebase ID-token checks. `AUTH_ENABLED` is not read. |
+| `FIREBASE_PROJECT_ID` | Required with Firebase mode; fixes the accepted token audience and issuer. RS256 signatures use Google's cached public keys. |
+| `AUTH_ALLOWED_EMAILS` | Comma-separated, case-insensitive verified Google email allowlist; an empty list admits nobody. |
+| `CORS_ALLOWED_ORIGINS` | Comma-separated browser origins for direct API access; permits GET/POST and authorization/content/request-ID headers, and exposes `X-Request-ID`. Not needed for the same-origin Compose proxy. |
+| `RAG_API_URL`, `RAG_AUTH` | Metadata-service origin; `RAG_AUTH=google-id-token` obtains a cached metadata-server ID token with that HTTPS origin as audience. |
+| `ERE_API_URL`, `ERE_AUTH` | Optional report-service origin; `ERE_AUTH=google-id-token` uses a separate cached metadata-server ID token for that HTTPS origin. Blank URL disables report attachment. |
+
+Firebase user tokens and Cloud Run service-identity tokens are different
+credentials. The API does not forward the browser's token to RAG or ERE.
+Cloud Run IAM checks service tokens before requests reach those containers.
+The [API stack](pulumi/README.md) wires the identities and invocation grants.
+Root Compose passes neither the user-auth/CORS inputs nor `RAG_AUTH`/`ERE_AUTH`;
+putting them in `.env` alone does not enable them in those containers. Local
+`uv` processes can read them when loaded explicitly.
+
 For local development with a running RAG service:
 
 ```powershell
 $env:PYTHONPATH = 'services/api/src'
 $env:RAG_API_URL = 'http://127.0.0.1:8001'
-uv run --project services/api --locked --env-file .env python -m uvicorn antagonist_api.main:app --port 8003
+uv run --project services/api --locked --env-file .env python -m uvicorn antagonist_api.main:app --port 8002
 ```
 
 Jev uses a thin backend `httpx` adapter matching the tested System One protocol;
@@ -157,6 +180,16 @@ Structured logs carry request correlation through retrieval, Jev stages and
 argument completion. Logs contain model identity, stage timing and token usage;
 no raw argument, provider response or credentials. HTTP client logs stay at WARNING.
 Use `docker compose logs api rag_api` to inspect the same `X-Request-ID`.
+
+The API, RAG and ERE loggers emit JSON with `service`, Cloud Logging `severity`
+and request `correlation_id`. Safe incoming `X-Request-ID` values (1–64
+letters/digits/`._-`) are reused and echoed; otherwise one is generated.
+Retrieval and ERE clients forward it. Request completion events include path,
+method, status and duration; successful health/readiness probes are DEBUG.
+See the [November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+for an observed API/RAG trace and authenticated FRED-backed result. That recorded
+deployment had `RERANKER_MODE=off`; it does not establish trained-reranker
+deployment, held-out ERE quality or a returned browser verdict.
 
 Validation: [test guide](../../tests/README.md). Run the opt-in live smoke with
 `uv run --env-file .env --project services/api --locked python scripts/smoke_arguments.py --output <new-directory>`.

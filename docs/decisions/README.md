@@ -25,6 +25,13 @@ See the [tracker](../PROJECT_TRACKER.md) and [document authority](../PROJECT_GUI
 
 ## Next-step decisions
 
+The [current tracker](../PROJECT_TRACKER.md) records selected Jev extraction,
+contract 0.10.0, the narrow ERE diagnostic and deployed cloud/auth/pipeline slices.
+The [November 11 cloud record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+does not establish formal approval of the remaining forecasting method, source-use,
+independent evaluation or operational acceptance decisions. D22 describes the local
+active-reranking policy; the recorded cloud RAG deployment instead uses `off`.
+
 The [MS3 draft](../milestones/ms3/PLAN_ms3_v2.md#15-decisions-still-open-and-scope-recovery)
 records Harel's direction and unresolved provider, ERE method, scope, hosting and
 task-lead choices. Pam-cloud/Harel-and-Martin-shared ownership is the proposed

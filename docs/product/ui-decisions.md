@@ -1,5 +1,11 @@
 # Current UI decisions
 
+**November 12 deployment reconciliation:** Firebase Google sign-in, account
+controls, runtime API/auth configuration and Firebase Hosting are implemented.
+The [November 11 screenshot/checks](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+show hosted sign-in/readiness and a separate API verdict, not a browser result
+screenshot or complete cloud ERE flow. Local Compose still uses Nginx.
+
 **November 6 update:** the Single claim mode now accepts one person's argument
 with multiple subclaims. The forum remains separate. Parent text, individual
 results/evidence and relationship factual gates are implemented, with separate
@@ -14,7 +20,8 @@ Current work allocation is in the [team map](../team/README.md).
 
 | Topic | Implemented behavior |
 |---|---|
-| Canonical app | `apps/web`; React/TypeScript with Vinext/Vite static export, served by unprivileged Nginx |
+| Canonical app | `apps/web`; React/TypeScript static export, served by local unprivileged Nginx or Firebase Hosting with runtime API configuration |
+| Hosted access | Firebase Google sign-in/account control, ID tokens and API email allowlist; not saved analyses, persistent profiles or discussion history |
 | Styling | Existing Tailwind/global styles, locally pinned licensed fonts, Base UI primitives and Lucide icons; approved unused layout/template styles removed |
 | Workspace | Input → Claims & evidence → Perspectives, with claim review and evidence-map tabs |
 | Live input | Single claim accepts one person’s argument and calls Jev through the backend; a local example fills the input. The backend searchable examples picker is not connected. |

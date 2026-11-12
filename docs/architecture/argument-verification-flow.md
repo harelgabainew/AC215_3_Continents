@@ -1,9 +1,13 @@
 # Argument verification: implemented flow
 
-**Current implementation · November 6, 2026 · contract 0.10.0.** One person submits
+**Current implementation · reconciled November 12, 2026 · contract 0.10.0.** One person submits
 an argument through **Single claim**. It may contain zero to six extracted
 statements. Multi-person discussion and screenshots remain demo experiences.
 
+0. When authentication is enabled, the browser signs in with Google through
+   Firebase and sends its ID token to the API. The API enforces token verification
+   and an email allowlist. Local unauthenticated operation is a separate
+   configuration, not evidence that the hosted API is public.
 1. The API captures one reference date/time zone. Backend-only Jev 1.14.0 calls
    count statements, select verbatim source spans, identify context and represent
    the speaker's asserted relationships. The source selection limit is 240 tokens;
@@ -162,9 +166,13 @@ factual results. ERE availability is not a prerequisite for core factual readine
 
 Pam: provision both secrets, validate outbound Jev/RAG/FRED connectivity, monitor
 cost/latency/abstentions, and deploy API/frontend together. Rollback means reverting
-the release; a disabled Jev provider does not reactivate the old grounder. Cloud
-hosting, managed ERE training/deployment and held-out evaluation remain unfinished
-MS3 work; local frozen-report integration does not establish those capabilities.
+the release; a disabled Jev provider does not reactivate the old grounder.
+The [November 11 cloud record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents Firebase Hosting/sign-in, Cloud Run services, a live factual request,
+correlated logs and a successful Vertex ERE snapshot/selection/validation run.
+It does not include a cloud ERE diagnostic request. Cloud MiniLM reranking is off;
+W&B/Vertex MiniLM training and held-out evaluation remain unfinished. See
+[current deployment boundaries](current-technical-architecture.md#cloud-deployment).
 
 See [ERE application integration evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md),
 [earlier argument integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)

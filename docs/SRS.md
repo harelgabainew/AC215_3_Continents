@@ -1,14 +1,20 @@
 # The Antagonist — Software Requirements Specification
 
+**November 12 reconciliation:** Firebase sign-in/Hosting, Cloud Run services,
+Chroma VM/ingestion, Cloud Logging and the Vertex ERE bundle pipeline are
+implemented, with [November 11 deployment evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+The cloud reranker is disabled. W&B/Vertex MiniLM training, forecasting evaluation
+and complete operational acceptance remain open; deployment is not MS3 completion.
+
 **Implementation update, November 6:** one person's argument uses Jev extraction,
 per-claim FRED verification and separate factual gates in contract 0.10.0.
 Compatible passed gates can receive optional frozen ERE predictor-selection
 context. This is an in-sample diagnostic; causal inference, evaluated forecasting
-and cloud deployment remain unfinished. See the [current flow](architecture/argument-verification-flow.md);
+remain unfinished. The later cloud slice is recorded above. See the [current flow](architecture/argument-verification-flow.md);
 MS2 requirement history and original acceptance evidence below retain their dates.
 
 
-**Maintained reconciliation: November 6, 2026.** This page preserves the requirement
+**Maintained reconciliation: November 12, 2026.** This page preserves the requirement
 IDs from the October 4 MS2 baseline while separating implemented behavior,
 unverified acceptance and proposed MS3 work. It is not evidence of new team
 approval or implementation. The [complete prior specification](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/SRS.md) preserves
@@ -18,8 +24,8 @@ original wording, dated updates, participants and source basis.
 |---|---|
 | Document ID | ANT-SRS |
 | Baseline | Version 1.0, October 4, 2026; historical MS2 planning requirements |
-| Maintained view | November 6 reconciliation against code and linked records |
-| Implemented application | Single-person argument extraction, independent FRED verification, factual gates and optional ERE context, contract 0.10.0, active MiniLM reranking |
+| Maintained view | November 12 reconciliation against code and dated records; no new runtime checks |
+| Implemented application | Single-person argument extraction, independent FRED verification, factual gates and optional ERE context, contract 0.10.0; local active MiniLM, cloud mode off; Firebase sign-in/Hosting and cloud services |
 | Proposed next phase | [MS3 plan](milestones/ms3/PLAN_ms3_v2.md); Harel-requested draft, not all-team ratification |
 | Team | Harel, Pam, Martin |
 | Related documents | [Guide](PROJECT_GUIDE.md), [tracker](PROJECT_TRACKER.md), [architecture](architecture/README.md), [setup](../README.md) |
@@ -80,8 +86,10 @@ interpretation is not a false claim. Numerical histories are fetched on demand,
 not stored in Chroma. A pinned metadata file and DVC index backup do exist.
 
 Discussion requests still return 501. Screenshots/discussions in the browser are
-explicit demos. Forecasting, generated explanation, cloud ERE training/serving, accounts and
-live debate are not implemented. Jev argument extraction and factual gates are
+explicit demos. Forecasting, generated explanation, persistent profiles/discussion
+history and live debate are not implemented. Firebase sign-in/allowlisting,
+cloud ERE serving and a Vertex snapshot/selection/validation pipeline are
+implemented separately. Jev argument extraction and factual gates are
 implemented within `single_claim`, independently of the discussion endpoint.
 The optional ERE service attaches a frozen report only for an explicit
 adjacent-month CPIAUCSL percentage-change premise and a UNRATE level-comparison
@@ -98,12 +106,14 @@ not promise validated models for every series/pair. The monthly CPI-growth pilot
 is implemented; forecasting methods, broader profiles and evaluation gates still
 require research and review. The draft separately maps tracked serverless
 training, an automated workflow, a staff-accessible model/API and monitoring to
-the course brief. None is marked complete here.
+the course brief. Deployed services, the ERE bundle workflow and logging have
+dated evidence; W&B/Vertex MiniLM training, dashboards/alerts, held-out evaluation
+and complete acceptance remain open.
 
 ### 2.4 Deferred scope
 
 Debate agents are optional after required MS3 integration. Full ASPIC+ reasoning,
-universal causal identification, OCR, new providers, accounts, public commenting
+universal causal identification, OCR, new providers, persistent profiles, public commenting
 and automatic retraining are outside the proposed minimum. Preserve these ideas
 without making their placeholder directories imply implementation.
 
@@ -133,6 +143,8 @@ command. RAG/ingestion connect through `CHROMA_URL`; embedded mode is available
 when unset. Training is an explicit separate job. Contracts are a dependency,
 not a service. An optional internal `ere` service mounts a verified selection
 bundle read-only; it neither refits nor fetches provider data on requests.
+Cloud deployment additionally uses Firebase Hosting/sign-in, Cloud Run
+API/RAG/ERE, a Chroma VM, an ingestion job and GCS ERE bundles.
 See [current architecture](architecture/current-technical-architecture.md).
 
 ### 4.2 Important distinctions
@@ -402,7 +414,9 @@ Jev supplies argument extraction and grounding selections; typed rules validate
 the resulting interpretation. ERE serves the result of an offline fitted
 ADF/BIC predictor-selection pilot, with no request-time fitting or forecasts.
 The [MS3 plan](milestones/ms3/PLAN_ms3_v2.md) still requires held-out predictive
-evaluation and tracked cloud training/deployment beyond this local diagnostic.
+evaluation and tracked MiniLM training. The deployed Vertex ERE pipeline fits
+the selection diagnostic and validates its bundle; it is not that training run
+or an out-of-sample evaluation. Cloud RAG has the trained reranker off.
 
 ### 8.2 Supervision and label integrity
 
@@ -492,11 +506,11 @@ quality; successful arithmetic alone does not establish argument interpretation.
 | Retained families | Current evidence / proposed extension |
 |---|---|
 | ID/API | Contract 0.10 graph/execution/result ownership and embedded typed ERE context; coordinated Python/browser validation |
-| DAT/RET | Metadata catalog/index, live point observations and a separate local seven-series frozen ERE history snapshot; remote ERE recovery remains open |
-| GRD/ML | Jev extraction/typed compilation, trained reranker and offline fitted ERE diagnostic; independent acceptance, held-out forecasting and cloud training remain open |
+| DAT/RET | Metadata catalog/index, live point observations and a separate seven-series frozen ERE pilot; cloud pipeline/GCS bundle recorded, independent recovery remains open |
+| GRD/ML | Jev extraction/typed compilation, local trained reranker and fitted ERE diagnostic; cloud reranker off; independent acceptance, held-out forecasting and W&B/Vertex MiniLM training remain open |
 | VER/EVD | Exact per-claim calculations, factual gates and optional fixed-profile statistical context; causal inference remains unassessed |
 | UI | Parent/subclaim evidence and separate ERE statistical details; discussion/screenshot demos remain separate and generated explanation remains proposed |
-| OPS/NFR | Local reproducibility/CI/logging; proposed cloud training, pipeline, serving and monitoring |
+| OPS/NFR | Local reproducibility/CI, deployed cloud services/auth/Hosting, successful Vertex ERE pipeline and correlated logging; W&B/Vertex MiniLM training, dashboards/alerts and operational acceptance remain open |
 | AGT/FUT | Optional/deferred scope; explanation alone does not complete debate agents |
 
 M2-S REQ-IN-005 becomes required work in the MS3 proposal; EVD-002 and relevant

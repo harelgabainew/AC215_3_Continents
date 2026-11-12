@@ -5,7 +5,10 @@ compilation, independent FRED calculations and relationship factual gates, under
 contract **0.10.0**. Passed gates can receive optional ERE in-sample statistical
 context from the frozen monthly CPI-growth/UNRATE report. Relationship validity
 and causation remain unassessed. RAG retains the trained cross-encoder and separate
-Chroma server; held-out ERE forecasting and cloud training/serving remain unfinished.
+Chroma server. Cloud services, Firebase sign-in/Hosting and the Vertex ERE bundle
+pipeline have [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+That cloud RAG revision disables MiniLM. Held-out ERE forecasting, W&B tracking
+and Vertex MiniLM training remain unfinished.
 
 | Guide | What it explains |
 |---|---|
@@ -13,6 +16,7 @@ Chroma server; held-out ERE forecasting and cloud training/serving remain unfini
 | [Argument verification](argument-verification-flow.md) | Request stages, context, individual results, factual gates, UI and failure behavior |
 | [Claim-flow entrypoint](claim-verification-flow.md) | Current flow and preserved MS2 walkthrough |
 | [Local runtime](ms2-runtime.md) | Compose topology retained from MS2 and current operation |
+| [Cloud delivery](future/FUT-006-deployment-cicd.md) | Implemented stacks/workflow, recorded deployment and remaining operational gates |
 | [Contracts](contracts.md) | Current schema and coordinated producer/consumer changes |
 | [Compatibility](compatibility-envelope.md) | Version checks and evidence provenance |
 
@@ -30,7 +34,7 @@ The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) and
 [integration plan](../milestones/ms3/JEV_INTEGRATION_PLAN.md) distinguish delivered
 argument extraction/verification and optional statistical context from remaining inference assessment, ERE
 forecasting/predictive-information evidence, generated explanation and cloud
-training/serving. Harel’s sole plan audit is finished. Independent extraction
+training requirements and operational acceptance. Harel’s sole plan audit is finished. Independent extraction
 acceptance and engineering decisions remain separate; debate agents are optional.
 The [ERE integration plan](../milestones/ms3/ERE_INTEGRATION_PLAN.md) records the
 staged offline-report, service and application work.

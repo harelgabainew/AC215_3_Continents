@@ -1,5 +1,11 @@
 # Argument integration documentation review — November 4, 2026
 
+**Historical review.** Later [November 6 ERE integration](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+and [November 11 cloud evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+supersede the then-open implementation boundaries below. Preserve this review's
+original contract version, findings and scope; current behavior is in the
+[architecture](../architecture/current-technical-architecture.md).
+
 This follow-up searches Markdown across the repository and reconciles maintained
 entrypoints against the implemented Jev argument pipeline. It is documentation
 work, not a new model score, teammate sign-off or cloud deployment result. The

@@ -1,10 +1,12 @@
 # ERE report bundle pipeline (Vertex AI Pipelines)
 
-**Status: proposed cloud delivery, code only (November 8, 2026).** The pipeline
-compiles and the step package passes offline tests (stubbed Secret Manager and
-runner, the stage 1 bundle rebuilt from committed evidence). Vertex AI run
+**Current implementation · reconciled November 12, 2026.** The pipeline and
+offline step tests are implemented (stubbed Secret Manager/runner and a stage 1
+bundle rebuilt from committed evidence). Separately, Vertex AI run
 `4640159590015565824` succeeded on November 9, 2026; see the
 [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run).
+Its bundle was promoted and loaded by ERE; no cloud diagnostic request is
+recorded there. No cloud commands or tests were rerun for this documentation pass.
 Deployment and triggering are in
 [`services/ere/pulumi`](../pulumi/README.md) (the `antagonist-ere` stack).
 
@@ -42,8 +44,10 @@ exit 1, and an unexpected exception also exits 1. Each failure logs `step_failed
 - **Not the reviewed bundle.** Each run is a new acquisition with new timestamps,
   so its `snapshot_id` and `run_id` differ from the
   [stage 1 record](../../../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md).
-  The pinned vintage is meant to keep observations stable, but that has not been
-  verified in the cloud, and the fitted results can differ. `validate` reports
+  The pinned vintage constrains acquisition, but does not guarantee byte-identical
+  bundles or fitted results. The recorded cloud run matched the reviewed lag order
+  and removed predictors; its BIC was 470.45021472689746 versus the reviewed
+  470.45021472689757, so exact BIC equality was false. `validate` reports
   whether the BIC (470.45021472689757), removed predictors and lag order match the
   reviewed run. The comparison is informational and never fails the run.
 - **No automatic promotion.** Nothing changes the serving ERE service. A person
@@ -51,6 +55,9 @@ exit 1, and an unexpected exception also exits 1. Each failure logs `step_failed
   `pulumi config set bundleRun <pipeline job name>` and deploys.
 - In-sample predictor-selection diagnostic only, with the same limitations as the
   offline pilot. No forecasting, held-out evaluation or causal assessment.
+- Not a MiniLM training pipeline: no W&B tracking or Vertex MiniLM training job
+  is established by this run. GCS bundle outputs do not establish publication
+  or independent restore of the separate DVC candidates or original local pilot.
 - Caching is disabled on every task. Steps are not retried: run directories are
   immutable and the runner refuses existing outputs.
 
@@ -120,9 +127,10 @@ metadata token are never passed to a log call; and every line, tracebacks
 included, is redacted for `api_key=…`, `Bearer …` and the literal key and token
 values. Secret Manager response bodies are never logged.
 
-Vertex AI sends a step's stdout/stderr to Cloud Logging. JSON lines with a
-`severity` field are **expected** to be parsed into `jsonPayload` with that
-severity; this has **not been verified** on a real run. If a run shows the lines
+Vertex AI sends a step's stdout/stderr to Cloud Logging. The stored
+[cloud run JSON](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/ere-pipeline-run.json)
+records `bundle_validated` as `jsonPayload`, including `severity: INFO`.
+This is one recorded event, not verification of every log path. If a run shows lines
 as `textPayload` instead, search the text (the job name appears on every line).
 Steps log to stdout so that an unparsed line is not shown as `ERROR`.
 
@@ -168,7 +176,9 @@ creates a **paused** Cloud Scheduler job. That job submits the spec **inline** a
 is submitted, not something Vertex reads. Cloud Scheduler refuses to run a paused
 job, so start a run with the stack's command, which resumes, runs and pauses it:
 
-```powershell
+The exported command uses Bash (`eval`, `&&` and `sleep`), not PowerShell:
+
+```sh
 eval "$(pulumi stack output runCommand)"   # from services/ere/pulumi
 ```
 

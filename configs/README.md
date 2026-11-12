@@ -35,3 +35,14 @@ coverage; unsupported profiles are rejected. See the [ML commands](../ml/README.
 The API enables attachment with `ERE_API_URL`; the exact supported claim mapping
 is in shared contracts, not a new YAML rule inferred from the user's words.
 See [application evidence](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
+
+The [Vertex AI bundle pipeline](../services/ere/vertexpipeline/README.md) also
+uses the fixed pilot profile for explicit snapshot/select/validate steps;
+validated bundles require separate promotion to serving. The
+[November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents that path, not broader metric support or forecasting validation.
+Firebase authentication (`AUTH_MODE=firebase`), CORS, private-service identity
+tokens (`RAG_AUTH`/`ERE_AUTH`) and frontend `/app-config.json` are environment/
+deployment inputs, not settings consumed from these YAML scaffolds. See the
+[API configuration](../services/api/README.md#authentication-and-service-configuration)
+and [web runtime configuration](../apps/web/README.md#runtime-configuration-and-sign-in).

@@ -1,5 +1,13 @@
 # D22: active candidate reranking and classifier retirement
 
+**November 12 current-use note:** this decision records the October 18 local
+model-role change, not the current complete request path. The
+[current flow](../architecture/argument-verification-flow.md) now uses Jev and
+typed compilation under contract 0.10.0. Local active reranking remains supported;
+the [November 11 cloud deployment](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+has `RERANKER_MODE=off` and no trained MiniLM weights in its RAG image. Original
+authorization, contract version, results and review limits below remain history.
+
 Date: October 18, 2026. Authorized by Harel. Supersedes D21's shadow-only
 deployment restriction and the active classifier roles in D17/D18. Broader team
 review and milestone acceptance remain separate.

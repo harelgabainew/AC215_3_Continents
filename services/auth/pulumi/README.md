@@ -1,6 +1,9 @@
 # Auth Google Cloud deployment (Pulumi)
 
-Status: deployed to the `dev` stack; the API's sign-in gate (401 without a token, 200 with an allowlisted Firebase token) was recorded November 11, 2026 in the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Deployment evidence: the `dev` stack API's sign-in gate (401 without a token,
+200 with an allowlisted Firebase token) was recorded November 11, 2026 in the
+[cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+This is not a new sign-in check or acceptance by every allowlisted account.
 
 Pulumi JavaScript program (project `antagonist-auth`) that sets up Firebase
 Authentication (Identity Platform) with **Google sign-in only**, and owns the list
@@ -38,11 +41,14 @@ The API enforces this when its stack sets `authStack` (see the
 
 - The API stack passes `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` (this stack's
   `audience`) and `AUTH_ALLOWED_EMAILS` (this stack's `allowedEmails`) to the API.
-- [auth.py](../../api/src/antagonist_api/auth.py) checks every route except
-  `/api/v1/health`:
+- [main.py](../../api/src/antagonist_api/main.py) applies
+  [auth.py](../../api/src/antagonist_api/auth.py) to `/api/v1/ready`,
+  `/api/v1/examples` and `/api/v1/analyze`:
   - no token, or an invalid or expired one: 401 with `WWW-Authenticate: Bearer`;
   - a valid token whose verified Google email isn't on the list: 403;
   - Google's signing keys unreachable: 503.
+- `/api/v1/health` and the generated `/docs`, `/redoc` and `/openapi.json` have
+  no application-layer sign-in check.
 - The API service allows unauthenticated invocation at the Cloud Run IAM layer.
   Cloud Run's IAM check accepts only Google identity tokens for granted accounts
   and would reject every Firebase token before the app saw it, so the app's own
@@ -105,7 +111,7 @@ external app, so create it in the console (project `the-antagonist-513806`):
 ## Deploy
 
 ```sh
-npm install
+npm ci
 pulumi stack init pamelafahimhlaing-gmail-com-org/dev
 
 # Adopt the existing Identity Platform config (once per stack)
@@ -128,7 +134,7 @@ Prerequisites:
   Platform and Firebase APIs need one when called with user credentials.
 - Project Owner, or Firebase Admin plus Identity Platform Admin.
 
-## Test sign-in before the frontend exists
+## Test sign-in with the local helper
 
 ```sh
 node token-helper.js        # then open http://localhost:5001
