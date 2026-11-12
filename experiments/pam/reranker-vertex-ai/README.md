@@ -96,7 +96,7 @@ Repository copies of the W&B record:
 |---|---|
 | [evidence/wandb/3861054446666514432/runs.json](evidence/wandb/3861054446666514432/runs.json) | Per run: name, ID, URL, group, tags, key config, full summary |
 | [evidence/wandb/3861054446666514432/history.csv](evidence/wandb/3861054446666514432/history.csv) | Every logged training step: loss, learning rate, gradient norm, epoch |
-| [evidence/wandb-gpu-3ep-charts.png](evidence/wandb-gpu-3ep-charts.png), [-6ep](evidence/wandb-gpu-6ep-charts.png), [-3ep-repeat](evidence/wandb-gpu-3ep-repeat-charts.png) | W&B dashboard screenshots |
+| [docs evidence record](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md): [gpu-3ep](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-3ep-charts.png), [gpu-6ep](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-6ep-charts.png), [gpu-3ep-repeat](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-3ep-repeat-charts.png) | W&B dashboard screenshots |
 | [evidence/vertex/3861054446666514432/](evidence/vertex/3861054446666514432/) | `comparison.json`/`.md` from the pipeline, and `pipeline-job.json` (task states, times, machine specs and images, read from the Vertex AI API) |
 
 [`export_wandb.py`](export_wandb.py) regenerates the W&B files. It runs in the CPU
@@ -111,7 +111,7 @@ MSYS_NO_PATHCONV=1 docker run --rm -e WANDB_API_KEY --mount "type=bind,source=$(
 
 It refuses to overwrite an existing export.
 
-![W&B charts for gpu-6ep](evidence/wandb-gpu-6ep-charts.png)
+![W&B charts for gpu-6ep](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-6ep-charts.png)
 
 ## 1. Reproduce the training runs
 
