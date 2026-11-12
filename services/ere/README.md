@@ -1,7 +1,8 @@
 # ERE frozen diagnostic service
 
-This service loads one hash-verified report from the
-[offline ERE pilot](../../ml/README.md#offline-ere-pilot). It returns **in-sample
+This service loads one hash-verified report produced by the
+[offline ERE runner](../../ml/README.md#offline-ere-pilot), either locally or in
+the Vertex AI bundle pipeline. It returns **in-sample
 predictor-selection context** for monthly CPI growth → unemployment-rate level.
 It does not fit models, fetch FRED/Jev data, forecast, assess causal effects or
 change a factual verdict. The main application can attach compatible results
@@ -32,7 +33,21 @@ private, IAM-only service invoked by the API runtime service account, together
 with the [Vertex AI pipeline](vertexpipeline/README.md) that produces bundles in
 Cloud Storage. A promoted pipeline run is mounted read-only (`bundleRun`); the
 `cloudrun` Docker target instead copies a local bundle from the named build
-context `ere-bundle` (`bundlePath`). No cloud deployment has been recorded yet.
+context `ere-bundle` (`bundlePath`). The
+[November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents the private service and successful snapshot → select → validate
+pipeline run `4640159590015565824`. This is bundle production/serving evidence,
+not a recorded cloud diagnostic request, held-out forecast validation or MiniLM
+training. Successful pipeline
+completion does not automatically promote a bundle; `bundleRun` selects it
+separately.
+
+For private Cloud Run invocation, the API sets `ERE_AUTH=google-id-token` and
+`ERE_API_URL` to the HTTPS service origin. Its client obtains a metadata-server
+ID token for that audience within the existing ERE deadline and forwards
+`X-Request-ID`. Cloud Run IAM checks the token using the API runtime account's
+invoker grant; the ERE application itself has no Firebase sign-in middleware.
+Compose leaves this mode off and does not pass `ERE_AUTH`.
 
 The scientific stack is unnecessary for report serving. The service depends on
 the lightweight shared contracts and artifact validator, not on training imports.
@@ -136,12 +151,12 @@ invalid bundles return HTTP 503 with `unavailable`; malformed requests return a
 sanitized 422. POST bodies are bounded to 32 KiB and a ten-second acquisition
 window. Responses disable caching.
 
-Logs are JSON lines on stdout from `src/antagonist_ere/logger.py`, a copy of the
+Logs are JSON lines on stderr from `src/antagonist_ere/logger.py`, a copy of the
 API and RAG loggers. Each line carries `service: "ere"`, `severity` (read by Cloud
 Logging; `levelname` is kept) and, during a request, `correlation_id`. A safe
 incoming `X-Request-ID` (1-64 of `A-Za-z0-9._-`) becomes the correlation ID and is
 echoed; otherwise the server generates one. The API client forwards its own request
-ID, so one search spans both services, for example
+ID, so one diagnostic request spans both services, for example
 `jsonPayload.correlation_id="<id>"` with `resource.labels.service_name` matching
 the API or ERE service. Events are `request_completed` per request (probes at
 DEBUG), `ere_bundle_loaded` (profile, run, report hash) or `ere_bundle_unavailable`
@@ -170,5 +185,6 @@ the standalone service contract remains `ere-service-1.0`.
 See the [integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) and
 [stage 1 reproduction record](../../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md).
 Offline contract/service tests and live HTTP checks have separate evidence; a
-working report endpoint is not held-out model validation or completed MS3 cloud
-training/deployment.
+working report endpoint is not held-out model validation, trained-reranker cloud
+inference or completion of all MS3 training requirements. The November 11 record
+above provides the separate cloud deployment/pipeline evidence.

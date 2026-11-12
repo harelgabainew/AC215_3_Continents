@@ -1,6 +1,6 @@
 # Team responsibilities and handoffs
 
-**Current working allocation · November 4, 2026.** Harel requested the MS3 plan
+**Current working allocation · reconciled November 12, 2026.** Harel requested the MS3 plan
 and documentation alignment. This allocation records that direction; it does not
 invent Pam's or Martin's individual sign-off or availability.
 
@@ -33,7 +33,12 @@ and selected evidence display. Chroma is a separate server in Compose. MiniLM
 ranks candidates; it does not determine truth. Discussion/screenshot inputs are
 currently demos. Exact compatible passed gates can receive the optional frozen
 ERE diagnostic as Statistical context; it establishes no causal relationship.
-Held-out forecasting, generated explanation and cloud training/serving remain planned.
+The [November 11 record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents cloud services, Firebase sign-in/Hosting, live factual API checks,
+correlated logging and the successful Vertex ERE bundle pipeline. Cloud RAG
+disables MiniLM; local active-reranker evidence is not cloud inference evidence.
+Held-out forecasting, generated explanation, W&B/Vertex MiniLM training and
+independent operational/recovery acceptance remain open.
 
 Use the [architecture](../architecture/current-technical-architecture.md),
 [verification flow](../architecture/claim-verification-flow.md),

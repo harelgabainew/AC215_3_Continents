@@ -1,20 +1,35 @@
 # Pam — workstream
 
-**Current workstream · November 4, 2026.** See the [team allocation](README.md)
+**Current workstream · reconciled November 12, 2026.** See the [team allocation](README.md)
 and [MS3 task board](../PROJECT_TRACKER.md#task-board).
 
-Pam owns the planned cloud training execution, pipeline/deployment configuration,
+Pam owns cloud training execution, pipeline/deployment configuration,
 identities/access, versioned artifact hosting, operational logs and rollback.
 Harel and Martin supply model/application code, locked entrypoints, data/artifact
 contracts, small smoke inputs and resource expectations. Return actual workflow/run
 IDs, endpoint/revision identity, invocation instructions and log access as they exist.
 
 The current local stack already has a separate Chroma server, structured logs and
-contract0.10.0 with Jev argument extraction and independent factual results. Cloud training/serving remain planned. Use the
+contract 0.10.0 with Jev argument extraction and independent factual results. Use the
 [current runbooks](../../infra/runbooks/README.md) for startup and model restoration;
 the October 18 handoff below is historical, including its older topology/version
 statements and then-open acceptance. No cloud run or independent acceptance is
 created by this documentation update.
+
+## November 11 cloud delivery
+
+Pam's [deployment record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents Cloud Run API/RAG/ERE, Chroma VM, successful ingestion, Firebase
+sign-in/Hosting, live API readiness and a supported FRED-backed result,
+correlated API/RAG logs, and a successful Vertex ERE snapshot/selection/validation
+pipeline whose bundle loaded in ERE. Stack READMEs and run/revision identities
+are linked there.
+
+The cloud MiniLM reranker is off. W&B tracking, Vertex MiniLM training,
+dashboards/alerts, rollback/recovery acceptance, independent setup and a cloud
+ERE diagnostic request remain open. Pipeline GCS publication does not complete
+the separate DVC candidate handoff below. No build-source commit or teammate
+acceptance is inferred from deployed image identities.
 
 ## Argument integration deployment handoff
 
@@ -23,7 +38,8 @@ and outbound Jev/RAG/FRED access. Ship the API and frontend together on contract
 The regex grounder is retired; rollback is a coordinated release revert, not a
 provider toggle. Follow [credentials](../../infra/runbooks/credentials.md) and
 [current architecture](../architecture/argument-verification-flow.md). Selected
-local live checks are recorded; cloud rollout and independent setup remain open.
+local and cloud factual checks are recorded; independent setup and complete
+rollout acceptance remain open.
 
 ## ERE deployment handoff — November 6
 
@@ -32,8 +48,9 @@ with no FRED/Jev credentials or request-time fitting. Mount its three selection
 files and set API `ERE_API_URL` to the internal service address. Publish API and
 frontend together; the browser uses the existing analysis route. ERE readiness
 checks the artifact while API factual checks remain available if ERE is offline.
-Cloud identity/authentication, artifact hosting/recovery, monitored rollout and
-independent verification are still Pam's delivery work, not completed local tests.
+The later cloud delivery above supplies identities/authentication, bundle hosting
+and correlated logs; independent artifact recovery, full ERE request verification
+and rollout/rollback acceptance remain open. Local tests alone establish none of them.
 
 The current local bundle is `artifacts/ere/martin-pilot-2026-11-06/selection`;
 its source histories are in the sibling `history` directory. Preserve both for

@@ -1,4 +1,12 @@
-# Sharing the current app through OpenAI Sites
+# Sharing the temporary OpenAI Sites preview
+
+**Current-use note · November 12, 2026.** This is the dated temporary Sites
+preview procedure, not the current cloud deployment guide. Firebase Hosting,
+Cloud Run API/RAG/ERE, Google sign-in and a live factual API result are recorded
+in the [November 11 cloud evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+That record does not establish a newer Sites publication or current tunnel
+availability. The original November 5 publication and November 6 compatibility
+warning below remain unchanged.
 
 The verified existing Site is **Antagonist**, owned by Harel, with public audience:
 https://evidence-forum-antagonist.harelgabai.chatgpt.site
@@ -58,8 +66,8 @@ short-lived: obtain fresh Sites repository access when publishing. Credentials,
 expanded environments and private headers must not enter source, logs or reports.
 
 Stop sharing by stopping the tunnel and gateway. Preserve the normal Compose
-stack and its volumes. Pam's permanent hosting can replace the temporary bridge
-once its routing, authentication, artifacts and operational access are established.
+stack and its volumes. For Pam's separately recorded permanent deployment,
+use the [cloud stack guides](../README.md#cloud-operations), not this bridge.
 
 [Cloudflare Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 describes the temporary lifetime and lack of uptime guarantees.

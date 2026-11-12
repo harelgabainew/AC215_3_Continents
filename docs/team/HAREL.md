@@ -1,6 +1,6 @@
 # Harel — workstream
 
-**Current workstream · November 4, 2026.** See the [team allocation](README.md)
+**Current workstream · reconciled November 12, 2026.** See the [team allocation](README.md)
 and [MS3 task board](../PROJECT_TRACKER.md#task-board).
 
 Harel and Martin share argument extraction, verification integration, ERE research,
@@ -14,6 +14,13 @@ observations and corrections remain the source for the requested
 [November 4 draft](../milestones/ms3/PLAN_ms3_v2.md). No Martin/Pam audit or team
 discussion is a prerequisite. Implementation reviews and engineering decision
 gates remain separate; the completed plan audit does not establish team agreement.
+
+Pam's [November 11 cloud record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+now supplies deployed services, Firebase sign-in/Hosting, a live factual API
+result, correlated logs and a successful Vertex ERE bundle pipeline. Cloud MiniLM
+is off. Shared follow-up remains independent semantic acceptance, broader ERE
+profiles, held-out evaluation/uncertainty and generated explanation; cloud
+training/operational gaps remain explicit in that record.
 
 ## November 6 ERE integration handoff
 

@@ -27,10 +27,15 @@ The selected model now has a separate [reranker-only CPU training image and uv
 project](../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
 Dockerfile here keeps a lightweight exporter/test environment and adds separate
 optional `ere` and `ere-tests` targets.
+The `ere-pipeline` target adds the
+`services/ere/vertexpipeline/ere_pipeline_steps` package to the scientific image
+for cloud snapshot/select/validate steps; it does not add MiniLM training.
 
 The [ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) separates
 the implemented offline foundation, report serving and optional application
-context from future held-out evaluation, forecasting and cloud delivery.
+context from future held-out evaluation and forecasting. Cloud bundle production
+and report serving now have [recorded November 11 evidence](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md);
+that deployment used RAG reranking off and did not train/deploy the MiniLM model.
 Default ML installation remains lightweight; the scientific dependencies require
 the explicit locked `ere` extra.
 
@@ -81,8 +86,12 @@ separate CI job. The [stage 1 evidence](../docs/milestones/ms3/evidence/ere-stag
 records the initial checks and limitations. The subsequent
 [stage 2 record](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
 records successful scientific-container execution after Docker recovered. Local
-checks do not establish a completed CI run or cloud deployment. The original
-notebook is unchanged; serving is handled by the separate service above.
+checks do not establish a completed CI run or cloud deployment. The later cloud
+record above documents a Vertex AI snapshot → select → validate run and serving
+of its selected bundle. Promotion is explicit, not automatic after validation.
+It remains in-sample model selection, not held-out forecast or causal evidence.
+Production uses the promoted package rather than importing the notebook;
+serving is handled by the separate service above.
 
 ## Existing reranker export
 

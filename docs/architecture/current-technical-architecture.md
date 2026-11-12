@@ -1,15 +1,16 @@
 # The Antagonist: current technical architecture
 
-**Implemented · November 6, 2026 · contract 0.10.0.** See the
+**Implemented · reconciled November 12, 2026 · contract 0.10.0.** Cloud observations
+below are from November 11, not a new deployment or health check. See the
 [argument verification flow](argument-verification-flow.md) for the complete request
 sequence, factual gates, errors, UI and provider limits.
 
 | Component | Current responsibility |
 | --- | --- |
-| Web / Nginx | Single-person argument input; parent/subclaim review; selected evidence; separate statistical context and provenance; same-origin API proxy |
+| Web | Single-person argument input; parent/subclaim review; selected evidence; separate statistical context and provenance; local Nginx proxy or Firebase Hosting with runtime API configuration and Google sign-in |
 | Analysis API | Backend-only Jev extraction, source context, per-statement RAG, typed compilation, FRED calls, deterministic verdicts, factual gates and bounded optional ERE calls |
 | Jev 1.14.0 | Hosted structured extraction; never a source of observed numerical evidence or truth verdicts |
-| RAG API | Metadata search, frozen embeddings and the project-trained cross-encoder reranker |
+| RAG API | Metadata search and frozen embeddings; optional project-trained cross-encoder reranking (active locally with restored weights, off in the recorded cloud deployment) |
 | Chroma | Persistent index of 1,000 series descriptions, 1,288 chunks; no numerical histories |
 | FRED | Exact observations acquired on demand, with dates, vintage and source provenance |
 | ERE report service | Optional frozen predictor-selection report for monthly CPI growth → UNRATE level; in-sample context, with relationship assessments still unassessed |
@@ -27,9 +28,38 @@ never replaces the factual results.
 The cross-encoder in RAG performs learned inference at request time; ERE serves
 the result of an offline fitted model-selection experiment. It does not refit or
 forecast during analysis. Jev is an external extraction model. Its use does not
-fulfill MS3's own training and deployment requirements. Pam owns cloud delivery;
+fulfill MS3's own training requirements. Pam owns cloud delivery;
 Harel and Martin share the remaining implementation. Held-out ERE evaluation,
-forecast uncertainty, broader model coverage and cloud release remain unfinished.
+forecast uncertainty, broader model coverage and generated explanation remain
+unfinished.
+
+## Cloud deployment
+
+Pulumi stacks implement [data/Chroma](../../services/data/pulumi/README.md),
+[RAG](../../services/rag_api/pulumi/README.md),
+[ERE](../../services/ere/pulumi/README.md),
+[Firebase auth](../../services/auth/pulumi/README.md),
+[API](../../services/api/pulumi/README.md) and
+[Firebase Hosting](../../apps/pulumi/README.md). In this topology the browser calls
+the configured Cloud Run API directly; it does not use the local Nginx proxy.
+The API verifies Firebase ID tokens and an email allowlist when authentication
+is enabled. Backend clients support Cloud Run identity tokens for private
+downstream services. Sign-in is access control, not saved analysis/history.
+
+The [November 11 record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+observed API/RAG/ERE Cloud Run services, Chroma on a Compute Engine VM, a completed
+Cloud Run ingestion job, Firebase Hosting/sign-in, a live factual verdict and
+correlated API/RAG Cloud Logging entries. Cloud RAG had `RERANKER_MODE=off`
+because trained weights were absent; local active-reranker evidence does not
+establish cloud model inference.
+
+The [Vertex ERE pipeline](../../services/ere/vertexpipeline/README.md) runs
+snapshot → select → validate and publishes a frozen serving bundle to GCS.
+Its successful run and ERE bundle-load event are recorded, but no cloud ERE
+diagnostic request is recorded. This workflow is not held-out forecasting or a
+Vertex MiniLM training job. W&B tracking, that training run, dashboards/alerts
+and independent artifact-recovery acceptance remain open. Source build commits
+were not captured in the deployment record; do not infer them from image digests.
 
 Shared contract definitions live in `packages/contracts`, prompt/compiler logic
 in `ml`, orchestration/provider clients in `services/api`, and rendering in

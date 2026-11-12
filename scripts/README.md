@@ -22,7 +22,7 @@ provides shortcuts for common local runtime and validation commands.
 | `generate_examples.py` | Generate 3,000 executable templates from pinned metadata | None |
 | `refresh_fred_catalog.py` | Explicitly refresh the 1,000-series metadata catalog | FRED key, loaded with `--env-file .env` |
 | `evaluate_baseline.py` | Grounding development evaluation; `--live-retrieval` checks retrieval too | None unless live retrieval enabled |
-| `evaluate_golden.py` | Frozen raw-text live evaluation; reports errors/abstentions separately and never rewrites sentences or labels | Ready API/RAG and FRED |
+| `evaluate_golden.py` | Frozen raw-text live evaluation; reports errors/abstentions separately and never rewrites sentences or labels | Unauthenticated local API, active ready trained RAG reranker, backend Jev/FRED credentials |
 
 The selector/verdict jobs are retired; use [Git recovery](../docs/research/retired-models.md)
 to reproduce those historical experiments. The MiniLM training workflow remains
@@ -38,6 +38,16 @@ uv run --project services/api --locked python -m scripts.evaluate_golden --refer
 That date reproduces the documented comparison context; choose and record the
 intended context for a new evaluation. See the [golden evaluation guide](../golden_dataset/README.md#evaluate-the-live-application-without-changing-labels)
 for prerequisites and score meanings.
+The evaluator now calls the production Jev argument path; its October parser
+scores remain historical, not current accuracy. Multiple/uncertain statements or
+links abstain rather than being graded as one decided sentence.
+
+The standard HTTP smoke/evaluation helpers do not attach Firebase user tokens
+or Cloud Run identity tokens. Their default URLs target local unauthenticated
+Compose services, not the protected hosted deployment. For cloud checks use the
+component testers and their authentication prerequisites; the
+[November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records executed checks separately. No smoke command alone establishes a result.
 
 Live smoke scripts can save recorded evidence with `--output`. Such files are
 test records, never application fallback data. `export_ms2_evidence.py` is a
@@ -50,10 +60,15 @@ snapshot without network access. Choose fresh output directories for immutable
 runs. Do not use the API environment for these scientific dependencies.
 
 The [ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) still
-describes remaining evaluation, forecasting and cloud work. The offline command
+describes remaining held-out evaluation and forecasting work. The offline command
 prepares the bundle; the optional report service and application adapter expose
 compatible diagnostics. See the [stage 3 record](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
 for application validation and the earlier stage records for their original scope.
+The implemented [Vertex AI wrapper](../services/ere/vertexpipeline/README.md)
+now runs snapshot → select → validate and writes candidate bundles to Cloud
+Storage; promotion to the report service is a separate `bundleRun` setting.
+November 11 evidence records one successful pipeline and deployment, not
+held-out ERE quality or trained-reranker cloud inference (`RERANKER_MODE=off`).
 
 The reranker helpers use only Python's standard library. Checkpoint export is a
 separate `antagonist_ml.training.export_reranker` module. See the

@@ -1,6 +1,10 @@
 # Web Firebase Hosting deployment (Pulumi)
 
-Status: deployed; https://the-antagonist-513806.web.app served the app and its `/app-config.json` pointed to the API on November 11, 2026. See the [cloud deployment evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Deployment evidence: https://the-antagonist-513806.web.app served the app and its
+`/app-config.json` pointed to the API on November 11, 2026. The
+[cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+also shows Google sign-in and readiness, not a browser verdict screenshot.
+These are dated observations, not a fresh availability check.
 
 Pulumi JavaScript program (project `antagonist-web`) that deploys
 [apps/web](../web/README.md) to Firebase Hosting on the project's existing default
@@ -55,7 +59,7 @@ Hosting; the last release stays live.
 (`/__/auth/handler`) on every Hosting domain, and keeping it on the page's own
 domain means browsers that block third-party storage don't break sign-in. The
 auth stack already lists `<project>.web.app` in Identity Platform's authorized
-domains; the OAuth client needs it too (follow-up 1 below).
+domains; the OAuth client needs it too (see the manual prerequisite below).
 
 ### Why the browser calls the API directly
 
@@ -110,7 +114,7 @@ cd apps/web && npm ci && npm run check
 Then, from this directory:
 
 ```sh
-npm install
+npm ci
 pulumi stack init pamelafahimhlaing-gmail-com-org/dev
 pulumi up
 ```
@@ -122,7 +126,7 @@ When nothing has changed, it still shows an update to `deploy`: the access token
 in its environment is new on every run. That update only re-prints the current
 release; nothing is uploaded or released.
 
-## Required follow-ups
+## OAuth client configuration (manual prerequisite)
 
 1. **OAuth client.** Because `authDomain` is the `web.app` domain, add to the web
    OAuth client (**APIs & Services → Credentials**, the client set in the auth
@@ -131,8 +135,9 @@ release; nothing is uploaded or released.
    - authorized redirect URI
      `https://the-antagonist-513806.web.app/__/auth/handler`.
 
-   Until then, Google rejects sign-in from the deployed site with
-   `redirect_uri_mismatch`.
+   A missing redirect URI causes `redirect_uri_mismatch`. Sign-in was recorded
+   for the shared site on November 11; this remains a prerequisite for a new
+   site/client, not an uncompleted claim about that recorded deployment.
 
 ## Rollback
 

@@ -1,5 +1,12 @@
 # Test coverage review — November 4, 2026
 
+**Historical pre-integration review.** Subsequent
+[argument integration](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md),
+[ERE integration](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md) and
+[cloud deployment](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+have their own evidence. The executed counts, failures and then-open gaps below
+remain this review's dated observations, not the current feature inventory.
+
 **Scope:** the implemented single-claim application before MS3 work. This review
 checks existing behavior and repairs reproduced defects; it does not implement
 argument extraction, inference evaluation, forecasting or cloud deployment.

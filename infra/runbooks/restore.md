@@ -7,10 +7,19 @@ has a DVC-managed backup in private Google Cloud Storage; encoder and reranker
 weights are restored separately.
 
 The [November 4 inventory](../../docs/data-inventory.md) distinguishes the historical
-pointer below from the current stopped local volume and pending new data versions.
+pointer below from the stopped local volume inspected then and prepared data versions.
 The [data guide](../../data/README.md) explains Git source-data integrity checks.
-On Harel's machine, authenticated GCS recovery is currently unverified: ADC is
-absent. Do not treat the historical rehearsal as current access evidence.
+Harel's November 4 inspection lacked ADC, so authenticated GCS recovery was
+unverified there. Do not treat that inspection or the October rehearsal as
+current access evidence.
+
+**November 12 scope note:** the [November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records a separate ERE pipeline bundle in GCS and a serving bundle-load event.
+It does not establish publication or independent restore of the prepared DVC
+index/model/history candidates, or recovery of the original November 6 pilot.
+Cloud ERE promotion/rollback is implemented in the
+[ERE stack guide](../../services/ere/pulumi/README.md#deploy-and-promote);
+it is not the DVC procedure below.
 
 ## DVC setup and access
 
@@ -86,7 +95,7 @@ This avoids accidentally using the repository's existing backup or cache:
 
 ```powershell
 $repo = (Get-Location).Path
-$scratch = Join-Path $env:TEMP ("antagonist-dvc-check-" + [guid]::NewGuid().ToString("N"))
+$scratch = Join-Path $repo ("artifacts\antagonist-dvc-check-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path "$scratch\download" -ErrorAction Stop | Out-Null
 Copy-Item data\index-backup.dvc "$scratch\download\index-backup.dvc"
 Set-Location "$scratch\download"
@@ -241,7 +250,9 @@ The October 19 rehearsal establishes Chroma snapshot recovery on Martin's
 machine with a warmed encoder cache. Model recovery, cold-machine acceptance and
 full application/FRED checks are separate; they are not established by it.
 
-This runbook restores the metadata index and existing reranker. The
-[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) proposes separate ERE history
-snapshots, trained artifacts and cloud revisions. Their recovery procedures
-belong with that implementation; this DVC index backup does not contain them.
+This runbook restores the metadata index and existing local reranker. The
+[ERE pipeline](../../services/ere/vertexpipeline/README.md) now writes separate
+history snapshots and in-sample selection bundles, with manual cloud revision
+promotion. The DVC index backup contains none of those outputs. Independent
+bulk recovery, held-out forecasting and MiniLM cloud training remain separate
+unfinished work; a successful pipeline run does not establish them.

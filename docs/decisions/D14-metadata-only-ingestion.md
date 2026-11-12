@@ -1,5 +1,14 @@
 # D14 — Metadata-only ingestion; observations fetched from FRED at analysis time
 
+**November 12 current-use note:** the separate
+[ERE pilot](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) now freezes
+seven numerical histories for offline selection, and the
+[cloud pipeline record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+adds a GCS serving bundle and deployed ERE service. These are separate from
+metadata ingestion and on-demand factual observation fetching; they do not
+implement a historical as-of API or held-out forecasts. The November 4
+reconciliation and original decision below retain their dates and scope.
+
 **November 4 reconciliation — original storage wording partly superseded:**
 [D16](D16-fred-1000-examples.md) adds the committed metadata snapshot;
 [D19](D19-chunked-metadata-integration.md) versions complete chunk collections;

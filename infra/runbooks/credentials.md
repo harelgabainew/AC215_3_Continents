@@ -16,7 +16,8 @@ metadata snapshot.
    already exists, edit it instead of replacing it.
 6. Set `FRED_API_KEY=your_issued_key` in the repository-root `.env`. The placeholder
    is not a usable key. Keep this file untracked.
-7. Start with `docker compose up --build -d`. If changing a running API's key, use
+7. Set the separately required backend `JEV_API_KEY` too, then start with
+   `docker compose up --build -d`. If changing a running API's key, use
    `docker compose up -d api`. Nginx uses Docker DNS with a 10-second cache; allow
    address refresh and check proxy/API health if requests still fail.
 8. Check `http://127.0.0.1:8002/api/v1/ready`, then submit the documented claim
@@ -42,10 +43,16 @@ The analysis API's `RAG_API_URL` is supplied by Compose as `http://rag_api:8001`
 The browser uses its same-origin `/api` proxy and receives no provider key.
 Reranker settings are configuration, not secrets.
 
-These are the implemented local-runtime inputs. The
-[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) adds provider and cloud
-authentication decisions; their environment names and invocation procedures
-are not implemented yet. Keep those credentials server-side when added.
+These are local-runtime inputs. The [API cloud stack](../../services/api/pulumi/README.md)
+stores both provider keys in Secret Manager. Its `authStack` configuration sets
+`AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` and `AUTH_ALLOWED_EMAILS`.
+`/api/v1/ready`, `/api/v1/examples` and `/api/v1/analyze` then require an
+allowlisted verified Google account's Firebase ID token. Health and generated
+API docs/schema have no application-layer sign-in check.
+The hosted browser reads public Firebase/API configuration
+from `/app-config.json`, not provider secrets. Private downstream RAG/ERE calls
+use `RAG_AUTH=google-id-token` and `ERE_AUTH=google-id-token` with metadata-server
+tokens and scoped invoker grants. Compose does not enable these cloud auth modes.
 
 ## Model access and downloads
 
@@ -53,7 +60,9 @@ are not implemented yet. Keep those credentials server-side when added.
   `gh auth login` locally if needed, then use the
   [download and checksum instructions](../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell).
   GitHub CLI authentication is used on the host; do not pass its token into Compose.
-- The frozen embedding model downloads during initial ingestion. The current
+- The frozen embedding model downloads during initial local ingestion. The cloud
+  RAG/ingest image instead bakes in the pinned encoder and runs Hugging Face
+  offline; the recorded cloud RAG has reranking off. The current
   runtime has no configured Hugging Face token variable. If upstream access policy
   changes, resolve it explicitly rather than adding a secret to an image.
 - No OpenAI, Anthropic or other LLM API key is used. Offline training uses public
@@ -74,11 +83,15 @@ If a key is exposed, revoke/replace it with FRED and review where it was publish
 A dedicated sentinel-secret rehearsal remains unrecorded; these configuration
 checks do not claim an audit of every historical image, log or artifact.
 
-Pam: provision `JEV_API_KEY` as a backend secret beside the FRED key and allow
-outbound `https://api.typesafe.ai`. Confirm the pinned Jev model and monitor
+Pam owns cloud credentials and deployment. The API stack now provisions
+`JEV_API_KEY` beside the FRED key; allow outbound `https://api.typesafe.ai`.
+Confirm the pinned Jev model and monitor
 per-argument latency, token usage and errors. Never place either key in browser
 build variables. API/frontend contract 0.10.0 must deploy together. The internal
 ERE report service receives no Jev/FRED credentials: it reads a mounted verified
 bundle. Explicit offline history acquisition uses the FRED key. Set the API's
-`ERE_API_URL` to its internal address to enable compatible diagnostics; cloud
-identity, access control, artifact hosting and deployment remain Pam's follow-up.
+`ERE_API_URL` to its internal address for Compose, or configure the cloud API's
+`ereStack` to set the URL and identity mode. The ERE pipeline reads the FRED
+secret for explicit snapshot acquisition; report serving does not receive it.
+See the [November 11 deployment evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+for recorded sign-in/API checks, not a new credential or cloud verification.

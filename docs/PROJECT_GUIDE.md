@@ -1,5 +1,11 @@
 # The Antagonist — Project and Implementation Guide
 
+**November 12 reconciliation:** the [cloud record](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+now establishes November 11 deployment/access, a live factual API check, correlated
+logs and a successful Vertex ERE bundle pipeline. Cloud MiniLM is off. W&B/Vertex
+MiniLM training, held-out ERE evaluation and complete operational acceptance
+remain open. Earlier dated handoffs retain their original scope.
+
 **November 6 update:** the Single claim mode now accepts one person's argument
 with multiple subclaims. The forum remains separate. Parent text, individual
 results/evidence and relationship factual gates are implemented. Compatible
@@ -8,7 +14,7 @@ causal assessment still unestablished.
 The [current argument flow](architecture/argument-verification-flow.md) documents the implemented runtime and its validation.
 
 
-**Maintained view: November 6, 2026.** This guide separates current code, dated
+**Maintained view: November 12, 2026.** This guide separates current code, dated
 MS2 evidence and the new MS3 proposal. The [complete previous guide](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/PROJECT_GUIDE.md)
 preserves the October 4 baseline, original model mathematics, work windows,
 ownership proposals, update notes and submission/presentation material.
@@ -52,7 +58,7 @@ Discussion and screenshot tabs remain explicit demos.
 
 Bounded argument decomposition and independent historical checks are implemented.
 The [MS3 draft](milestones/ms3/PLAN_ms3_v2.md) still requires broader model
-coverage, evaluated forecasting/uncertainty, cloud delivery and a faithful
+coverage, evaluated forecasting/uncertainty, tracked cloud MiniLM training and a faithful
 generated explanation. The [current ERE pilot](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
 attaches in-sample selection context; neither that report nor the factual gates
 establishes the speaker's causal inference.
@@ -89,7 +95,7 @@ its own study; technical citation tests do not establish that outcome.
 |---|---|---|
 | Receive input | One person’s argument in Single claim mode; reference date/time zone | Discussion/forum input stays separate |
 | Interpret | Jev statements/links/context, per-claim selections and typed compiler | Broader independently evaluated wording coverage |
-| Retrieve | Per-subclaim metadata candidates, active reranking and indexed exact-ID/phrase lookups | Broader quality evaluation |
+| Retrieve | Per-subclaim metadata candidates and indexed exact-ID/phrase lookups; local active reranking, recorded cloud mode off | Broader quality evaluation and cloud trained-reranker delivery |
 | Verify | Independent claim IDs/results, exact FRED observations, arithmetic and partial failures | Preserve these semantics when expanding ERE |
 | Assess reasoning | Factual gates and exact-profile eligibility; asserted relationship stays unassessed | Bounded inference analysis, separate from premise truth |
 | Add statistical evidence | Frozen monthly CPI-growth → UNRATE selection report after passed facts; explicit unsupported/error states | Eligible forecast and matched predictive-information report, with evaluated uncertainty |
@@ -101,7 +107,8 @@ The Jev argument extractor precedes that per-claim flow; it does not replace
 semantic validation. A claim about a past cause must not silently turn into an
 unrelated forecast. Request forecasts explicitly and label predictive context.
 
-The current app has no persistent accounts/discussion history. An evidence graph
+The hosted app has Firebase Google sign-in and API allowlist enforcement, but no
+saved analysis/profile or persistent discussion history. An evidence graph
 can be ordinary typed records; it does not require a graph database or neural
 network. OCR, public commenting and debate agents are separate future work.
 
@@ -121,18 +128,25 @@ is the detailed proposal; full formal ASPIC+ reasoning is not required by it.
 
 Current preparation: explicit metadata refresh → committed catalog → one-off
 clean/chunk/embed ingestion → Chroma server. Ingestion does not refresh the
-catalog or need a FRED key. Current request path: browser → Nginx → analysis API
+catalog or need a FRED key. Local request path: browser → Nginx → analysis API
 → Jev argument extraction → per-claim metadata RAG/reranker → Jev selections
 → typed compiler → exact FRED observations → independent deterministic results
 → separate factual gates → optional internal ERE report → separately displayed
 statistical context. The API owns numerical acquisition; ERE reads a frozen
 artifact and does not refit for the user's period.
 
+The cloud path uses Firebase Hosting → configured Cloud Run API with Firebase
+ID-token/allowlist enforcement → Cloud Run RAG and optional private ERE.
+Chroma runs on a VM and ingestion is a Cloud Run job. The
+[November 11 evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records a real factual request and ERE bundle loading, not an end-to-end ERE
+diagnostic request. Cloud RAG disables the trained reranker.
+
 ### 4.3 Runtime components
 
 | Component | Implemented boundary |
 |---|---|
-| `apps/web` | React/TypeScript review workspace; static Vinext/Vite export served by Nginx |
+| `apps/web` | React/TypeScript review workspace; static export served by local Nginx or Firebase Hosting, with runtime API/auth configuration |
 | `services/api` | FastAPI orchestration, retrieval/observation clients, verifier, factual gates and bounded ERE adapter/client |
 | `services/ere` | Optional read-only frozen-report service with its own lock and Docker image; no provider credentials |
 | `services/rag_api` | Metadata search, embeddings and optional active MiniLM reranking |
@@ -146,7 +160,9 @@ RAG/ingestion use `CHROMA_URL`. Embedded Chroma remains an alternate local/test
 mode when unset, not the Compose topology. The [architecture guide](architecture/current-technical-architecture.md)
 contains code links, interfaces and current limits. The original plan's
 `services/ere_api/` path was superseded by the implemented `services/ere/`.
-Forecast evaluation and cloud training entrypoints remain unfinished.
+The [Vertex ERE entrypoint](../services/ere/vertexpipeline/README.md) now runs
+snapshot/selection/validation. Forecast evaluation and tracked MiniLM cloud
+training remain unfinished.
 
 ### 4.4 A compatibility envelope
 
@@ -163,7 +179,8 @@ evaluation splits and forecasting artifacts remain future work.
 
 MiniLM cross-encoder `cross-encoder-16cd8f0835fdc919` performs the project-trained
 request-time ranking. It scores query/metadata pairs and reorders up to five candidates
-under `preserve-rules-dollar-basis-v2`. Frozen EmbeddingGemma produces retrieval
+under `preserve-rules-dollar-basis-v2` in local active mode. The recorded cloud
+deployment has this reranker off. Frozen EmbeddingGemma produces retrieval
 vectors and was not trained by this project. Jev 1.14.0 is the external
 extractor; the typed compiler applies reviewed semantic constraints.
 
@@ -449,10 +466,10 @@ Current scope categories:
 
 | Category | Work |
 |---|---|
-| Implemented | Single-claim evidence checking, reviewed operations, active reranker, local containers/CI |
-| Required in MS3 draft | Extraction, subclaim/inference assessment, eligible ERE evidence, faithful explanation, integrated view and cloud workflow |
+| Implemented | Jev argument/subclaim verification, factual gates, narrow frozen ERE diagnostic, evidence UI, local active reranker, containers/CI, Firebase access/Hosting, cloud services/logging and Vertex ERE bundle pipeline |
+| Remaining MS3 work | Independent extraction acceptance, broader inference/ERE coverage, held-out forecasting/uncertainty, generated explanation, W&B/Vertex MiniLM training, cloud reranker and integrated cloud ERE/operational acceptance |
 | Optional after required integration | Support/Refute/Judge agents |
-| Deferred | OCR, additional providers, accounts/public discussions, unrestricted formal/causal reasoning and automatic retraining |
+| Deferred | OCR, additional providers, persistent profiles/public discussions/moderation, unrestricted formal/causal reasoning and automatic retraining |
 
 A capability needs ownership, inputs, contracts, tests, operational fit and
 capacity before promotion. [Future records](architecture/README.md#remaining-ms3-architecture)
@@ -465,8 +482,9 @@ review decisions; it is not evidence that everyone has finished their audit.
 ### 14.1 Decisions still open
 
 Use [plan section15](milestones/ms3/PLAN_ms3_v2.md#15-decisions-still-open-and-scope-recovery)
-for current provider, ERE task/model, coverage, evaluation gate, hosting and
-capacity decisions. Use the [decision index](decisions/README.md) for historical
+for the original provider, ERE task/model, coverage, evaluation and hosting proposals;
+the [tracker](PROJECT_TRACKER.md) records which slices now exist and which decisions
+remain open. Use the [decision index](decisions/README.md) for historical
 authority. Old model/runtime/catalog questions may have implementation records
 without a formal teammate-approval record; keep that distinction.
 

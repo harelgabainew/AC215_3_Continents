@@ -1,5 +1,14 @@
 # Martin's ERE integration — implementation and review handoff
 
+**November 12 current-use note:** the [November 11 cloud evidence](evidence/cloud-deploy-2026-11-11/README.md)
+records a Vertex ERE bundle run, GCS publication and Cloud Run ERE bundle loading,
+plus Firebase sign-in/Hosting and a factual API request. It does not record an
+end-to-end cloud ERE diagnostic, independent recovery of the original local
+snapshot/bundle, or Martin's method acceptance. The original November 6 review
+request, local artifact identities, reproduction commands and measurements below
+remain unchanged; a newly generated cloud bundle must not be substituted as an
+exact-byte copy of the original run.
+
 **Prepared for Martin · November 6, 2026 · review pending.** Harel
 requested this handoff after the local integration checks. Your
 [notebook](../../../experiments/martin/predictor_selection_design.ipynb) and

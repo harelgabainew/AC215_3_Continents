@@ -13,7 +13,8 @@ reranker is off in the cloud, and W&B tracking and Vertex AI training remain ope
 with exact supported metrics can display frozen predictor-selection context.
 This is in-sample evidence, with no causal judgment or evaluated forecast.
 The [ERE integration plan](ERE_INTEGRATION_PLAN.md) tracks the remaining broader
-coverage, held-out evaluation, uncertainty, cloud and release work.
+coverage, held-out evaluation, uncertainty and release acceptance. The November 11
+cloud record supersedes that plan's earlier cloud-not-yet-implemented statements.
 
 [Martin's ERE review handoff](ERE_MARTIN_REVIEW.md) is the detailed guide to what
 changed, what was preserved, how to reproduce it, and what still needs review.
@@ -25,7 +26,8 @@ regression/live checks and release review requested after the first integration.
 **Argument integration implemented, November 4:** [current flow](../../architecture/argument-verification-flow.md)
 and [validation record](evidence/argument-integration-live-2026-11-04/README.md).
 The single-person input now extracts/subchecks arguments. ERE and cloud delivery
-remain unfinished. Earlier plan descriptions below retain their planning context.
+were unfinished at that November 4 checkpoint; the November 6 and 11 records
+above describe the later implemented slices. Earlier plans retain their context.
 
 
 The [November 4 implementation plan draft](PLAN_ms3_v2.md) translates
@@ -58,12 +60,14 @@ retrieval, orchestration, UI and deployment changes. Its prerequisite
 verified 144 eligible saved schemas with independent arithmetic and offline replay;
 this does not enable discussion requests in the application.
 
-Current documentation separates implemented argument integration from remaining
-ERE, explanation and cloud work. Use the [documentation map](../../README.md),
+Current documentation separates implemented argument/diagnostic integration and
+cloud deployment from remaining held-out forecasting, explanation, tracked
+MiniLM training and operational acceptance. Use the [documentation map](../../README.md),
 [task board](../../PROJECT_TRACKER.md#task-board), [team allocation](../../team/README.md)
 and [ERE method decision](ere-method-decision.md). The method record is deliberately
-unfilled until the investigation resolves its questions. New service/runbook and
-evaluation documents will accompany real implementation and evidence.
+unfilled until actual forecasting decisions and participants are recorded.
+Implemented service/stack/pipeline guides now exist; future forecasting evaluation
+documents still require their own measured evidence.
 
 The [November 3 plan](PLAN_ms3.md) remains the unchanged source for
 [Harel's completed living audit](audit/README.md), pinned there to its exact commit.

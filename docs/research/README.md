@@ -1,6 +1,6 @@
 # Research records
 
-Maintained navigation updated November 6, 2026. Original MS2 workstreams were
+Maintained navigation reconciled November 12, 2026. Original MS2 workstreams were
 Harel (model/evaluation) and Martin (data); the [MS3 draft](../milestones/ms3/PLAN_ms3_v2.md)
 proposes shared Harel/Martin research and application work, with Pam leading cloud.
 
@@ -18,6 +18,11 @@ The [A/B/C/D experiment](../../experiments/harel/semantic-grounding-2026-10/READ
 contains methods and failure analysis. Only A has an active candidate-ordering
 integration; B/C/D remain experimental. [Runtime validation](../milestones/ms2/reranker-active.md)
 and model-quality evaluation answer different questions.
+
+The [November 11 cloud evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records services, access, a factual API request and a successful Vertex ERE bundle
+pipeline, not a held-out evaluation. Cloud RAG disables MiniLM; W&B/Vertex
+MiniLM training and an end-to-end cloud ERE request are not recorded as complete.
 
 Jev development experiments and production regression/live checks are linked in
 [Harel’s experiments](../../experiments/harel/README.md) and the

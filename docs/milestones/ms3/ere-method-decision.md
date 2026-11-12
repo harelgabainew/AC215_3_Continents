@@ -13,6 +13,11 @@ implemented diagnostic, not a forecasting method, evaluated uncertainty or team
 approval of the choices below. Preserve the blank decision fields until actual
 decisions and participants are recorded; do not infer acceptance from a push.
 
+The [November 11 cloud record](evidence/cloud-deploy-2026-11-11/README.md)
+adds a succeeded Vertex snapshot/selection/validation run and deployed bundle.
+This operational evidence does not resolve any blank forecasting/evaluation
+decision below or change the pilot into a causal or held-out prediction result.
+
 ## Required question and outputs
 
 The chosen method must serve the argument workflow: historical subclaims retain

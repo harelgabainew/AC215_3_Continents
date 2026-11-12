@@ -4,6 +4,14 @@ Original model-card owner: Harel; model release dated October 18, 2026.
 Evidence navigation reconciled November 4 without new model measurements.
 Independent human review and broader generalization remain unfinished.
 
+**November 12 deployment reconciliation:** local Compose supports active loading
+of this released checkpoint, but the
+[November 11 cloud deployment](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+runs RAG with `RERANKER_MODE=off` and no trained weights in its image.
+The cloud factual result is not evidence of MiniLM inference. W&B tracking and
+a Vertex MiniLM training run remain undone. The succeeded Vertex ERE selection
+pipeline is a different model/workflow; no new model-quality score is claimed.
+
 The project's remaining fine-tuned runtime model is the cross-encoder from
 experiment A. It scores query/metadata pairs and reorders at most five retrieved
 candidates inside RAG. It neither grounds an unreviewed subject nor predicts

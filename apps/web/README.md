@@ -1,6 +1,6 @@
 # Antagonist frontend
 
-`apps/web` is the canonical frontend used by Docker Compose and CI. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
+`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
@@ -42,7 +42,7 @@ These are maintained configuration and documentation, not temporary output:
 | Quality       | `.oxfmtrc.json`                     | Formatting rules and generated-file exclusions.                                                                                                       |
 | Quality       | `.oxlintrc.json`                    | Lint rules for correctness, TypeScript and React usage.                                                                                               |
 | Containers    | `Dockerfile`                        | Build, browser-test and production image stages.                                                                                                      |
-| Serving       | `nginx.conf`                        | Production static-file serving, `/api/` proxy, caching and `/healthz`.                                                                                |
+| Serving       | `nginx.conf`                        | Compose/container static-file serving, `/api/` proxy, caching and `/healthz`; not used by Firebase Hosting.                                           |
 | Testing       | `playwright.config.mjs`             | Desktop/mobile Chromium workflows, screenshot references and failure artifacts.                                                                       |
 | Testing       | `playwright.integration.config.mjs` | Production-path smoke test against the isolated Docker stack.                                                                                         |
 | Git           | `.gitignore`                        | Excludes local dependencies, generated output and environment files from Git; the repository `.dockerignore` separately controls Docker build inputs. |
@@ -160,7 +160,13 @@ npm run dev
 
 Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `npm start`. Both local servers forward `/api` to the backend. Set the server-side `API_PROXY_TARGET` environment variable before starting if the API uses another address. No FRED credentials belong in this frontend.
 
-`npm start` uses Vite's local preview server. Production uses the exported `dist/client` files served by unprivileged Nginx on port 8080, with same-origin `/api` forwarding to `api:8000`. Docker Compose exposes it at http://127.0.0.1:5175. Browser assets contain no API credentials.
+`npm start` uses Vite's local preview server. The Compose/container runtime serves
+exported `dist/client` files through unprivileged Nginx on port 8080, with
+same-origin `/api` forwarding to `api:8000`. Docker Compose exposes it at
+http://127.0.0.1:5175. The separate [Firebase Hosting deployment](../pulumi/README.md)
+serves those static files directly, without Nginx or an API rewrite; runtime
+configuration points the browser to the Cloud Run API with CORS and Firebase
+sign-in. Browser assets contain no backend provider credentials.
 
 ### Runtime configuration and sign-in
 
@@ -196,6 +202,9 @@ deployment can write this file at the site root; both keys are optional:
 Nothing renders while the file loads, so no API request starts before the
 origin and token provider are known. The Firebase web configuration is public
 client configuration, not a secret; the API verifies tokens itself.
+The API session/client modules do not persist tokens; Firebase manages its own
+authentication-session persistence. Reloading clears argument workspace state,
+not necessarily the Firebase sign-in session.
 
 The separate [OpenAI Sites preview](../../infra/runbooks/share-preview.md) publishes
 this frontend in a Sites source repository using a Worker proxy to the temporary
@@ -210,6 +219,13 @@ docker compose up -d --no-deps web
 ```
 
 The frontend build checks contract drift, formatting, lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The unused legacy frontend was removed after reference and baseline checks; Git commit `a9f62a7` preserves it.
+
+The Firebase stack instead runs `npm ci` and `npm run build`; it does not run
+`npm run check` automatically. Run that gate separately before publication. The
+[November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents Hosting, signed-in readiness and an authenticated API verdict, not a
+browser screenshot of a returned verdict or general model quality. Its RAG
+deployment had `RERANKER_MODE=off`, so it is not trained-reranker serving evidence.
 
 ## Demo walkthrough
 
@@ -329,6 +345,14 @@ vulnerability exceptions. Prefer a newer reviewed stable digest and remove
 these pins once it includes the fixes and passes the scan and production-path
 test. The earlier baseline is recorded in [MS2 release
 validation](../../docs/milestones/ms2/reranker-active.md).
+
+The November 12 CI scan found five additional high-severity package findings:
+`libxslt` (CVE-2026-87636, CVE-2026-9947), `musl`/`musl-utils`
+(CVE-2026-107891) and `zlib` (CVE-2026-85091). The stable tag still resolves to
+the same digest. The runtime patch list therefore also pins `libxslt` 1.1.43-r4,
+`musl`/`musl-utils` 1.2.6-r3 and the repository's available `zlib` 1.4-r0.
+The existing high/critical scan gate and unprivileged runtime remain unchanged;
+no advisory is suppressed.
 
 ## Single-person arguments
 

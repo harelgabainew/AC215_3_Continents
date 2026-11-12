@@ -1,5 +1,10 @@
 # Startup runbook
 
+This procedure is for local Compose. For the separately deployed cloud topology
+and its November 11 evidence, see [cloud operations](../README.md#cloud-operations).
+The recorded cloud RAG ran with reranking off; the active MiniLM defaults below
+are local.
+
 Run commands from the repository root with Docker Desktop using Linux containers.
 Create an ignored root `.env` containing `FRED_API_KEY=your_key_here` and
 `JEV_API_KEY=your_jev_key_here`. Builds,

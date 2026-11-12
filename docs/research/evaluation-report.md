@@ -27,6 +27,13 @@ it to retraining MiniLM. Later MS3 evidence is recorded separately below.
 
 ## November 6 ERE integration evidence
 
+**Later operational evidence:** the
+[November 11 cloud record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+contains a live factual API verdict, request logs and a successful Vertex ERE
+snapshot/selection/validation run with bundle loading. It contains no cloud ERE
+diagnostic request, held-out forecast score or MiniLM training run; cloud
+reranking is off. These deployment checks do not replace the measurements below.
+
 The [offline reproduction](../milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
 matches Martin's notebook and the packaged selection algorithm on the same
 frozen FRED histories. The [service record](../milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)

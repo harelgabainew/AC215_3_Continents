@@ -54,15 +54,19 @@ proposes numerical histories, chronological splits and ERE artifacts. The
 freezes seven monthly FRED histories for January 2000–September 2025, with raw
 SHA-256 identities and acquisition/vintage metadata. Its fitted selection bundle
 is served read-only; requests do not retrain it or fetch a full history. Bulk
-histories and the runnable bundle remain local, with remote publication and
-independent recovery pending. The current [inventory](../data-inventory.md) and
+histories and original runnable bundle were local at that checkpoint. The later
+[November 11 cloud record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+documents a Vertex-generated GCS bundle and Cloud Run loading, not independent
+recovery of the original local snapshot/bundle or the prepared DVC candidates.
+The current [inventory](../data-inventory.md) and
 [review handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md) identify these separately
 from the Chroma snapshot and historical MiniLM data. No chronological held-out
 forecast evaluation or all-catalog numerical corpus is established by this pilot.
 The [argument-data plan](../milestones/ms3/PLAN_ms3_v2.md#9-synthetic-argument-data-and-extraction-evaluation)
 now has development source-span/link cases in `golden_dataset/arguments/` and
 recordings in `tests/fixtures/jev/`; fresh independent review remains open.
-Tracked cloud training and forecasting pipelines remain unfinished. Normal
+The ERE snapshot/selection/validation pipeline is implemented and has a successful
+cloud run; W&B/Vertex MiniLM training and forecasting evaluation remain unfinished. Normal
 argument requests still do not persist a numerical history.
 
 ## Training and evaluation data

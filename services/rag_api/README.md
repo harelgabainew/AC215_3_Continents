@@ -40,6 +40,23 @@ Exact-ID and alias scores are rule markers, not semantic distances or
 probabilities. The main API checks metadata, document policy and revision compatibility before
 using a candidate.
 
+## Cloud deployment and access
+
+The [RAG stack](pulumi/README.md) deploys a private Cloud Run service using the
+data stack's image and Chroma VM connection. Its `cloudrun` image bakes in the
+frozen embedding model for offline loading; it does not include the trained
+cross-encoder checkpoint. The stack defaults `rerankerMode` to `off`, unlike
+Compose's `active` default. The
+[November 11 deployment record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+also observed `RERANKER_MODE=off`: metadata retrieval and an API verdict were
+checked, not trained-reranker cloud inference.
+
+Cloud Run IAM, not a Firebase middleware inside this service, enforces private
+invocation. The API's `RAG_AUTH=google-id-token` obtains a metadata-server ID token
+for the HTTPS `RAG_API_URL` audience; the API runtime account needs
+`roles/run.invoker`. Local Compose uses its internal HTTP address without that
+mode. Do not send Firebase user tokens to this service.
+
 ## Candidate reranker
 
 `reranker.py` loads the trained MiniLM cross-encoder once at startup, on CPU.
@@ -112,6 +129,9 @@ model/policy versions and scoring time; no original claim or exception text.
 Each search also logs `search_completed` (query hash and length, returned IDs,
 match types, distances, retrieval and rerank time). See the
 [log format](../api/README.md) shared with the analysis API.
+JSON lines include `service: "rag_api"`, `severity` and `correlation_id`.
+The request logger reuses and echoes a safe `X-Request-ID`, or generates one;
+the API forwards its own ID so one trace spans retrieval and analysis.
 One inference runs at a time. Active calls wait at most two seconds for the lock;
 on contention they return original candidates with `busy`. Shadow calls skip
 immediately when busy. An inference exception returns original candidates with
@@ -144,9 +164,11 @@ date windows, decimal validation and consistent FRED realtime intervals. The
 proposed RAG `/data` endpoint is deferred; `fred.get_data` remains only an
 exploration-notebook helper and is not used by verification or training.
 The root `.env` supplies `FRED_API_KEY` to the analysis API, not to RAG ingestion.
-The [MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md) reuses this retrieval
-service for extracted claims and proposes separate numerical-history acquisition
-for ERE. It does not turn the current metadata index into a time-series dataset.
+The argument pipeline reuses this retrieval service for extracted claims.
+The separate [ERE snapshot runner](../../ml/README.md#offline-ere-pilot) now
+acquires numerical histories explicitly; its cloud wrapper is recorded in the
+November 11 evidence above. Neither path turns the metadata index into a
+time-series dataset.
 
 Ingestion writes through the Chroma server, so it no longer needs exclusive
 access to the volume. To pick up new images:

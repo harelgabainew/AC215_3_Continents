@@ -39,7 +39,10 @@ deadline, and optional-service failures preserve factual results. ERE readiness
 validates its artifact; API readiness remains a factual path check. See the
 [ERE service guide](../../services/ere/README.md).
 
-Pam's MS2 runtime work and a separately recorded clean-machine rehearsal are
-not evidence that cloud serving exists. The [MS3 cloud design](../milestones/ms3/PLAN_ms3_v2.md#11-training-cloud-serving-and-operational-handoff)
-proposes Vertex training/workflows and a Cloud Run ERE service under Pam's cloud
-ownership; those are future implementation work.
+This guide describes local Compose, not the cloud topology. The
+[November 11 cloud evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+records Cloud Run API/RAG/ERE, a Chroma VM, a completed ingestion job, Firebase
+Hosting/sign-in and a successful Vertex ERE bundle pipeline under Pam's cloud
+workstream. Cloud RAG uses `RERANKER_MODE=off`, unlike local active mode.
+W&B/Vertex MiniLM training and held-out forecasting remain open; see
+[current cloud architecture](current-technical-architecture.md#cloud-deployment).

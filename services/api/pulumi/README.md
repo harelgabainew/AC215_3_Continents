@@ -1,7 +1,10 @@
 # API Cloud Run deployment (Pulumi)
 
 Pulumi JavaScript program that deploys [services/api](../README.md) to Google Cloud Run.
-Status: deployed to the `dev` stack; live `/health`, `/ready` and `/analyze` checks recorded November 11, 2026 in the [cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Deployment evidence: `dev` stack `/health`, `/ready` and `/analyze` checks were
+recorded November 11, 2026 in the [cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md),
+not rerun for this guide. That record identifies image digests, not source build
+commits, and the downstream cloud RAG had `RERANKER_MODE=off`.
 
 `pulumi up` creates:
 
@@ -32,9 +35,11 @@ and `CHROMA_URL` is unset.
 
 When `authStack` is set, it reads the [auth stack](../../auth/pulumi/README.md)
 outputs and sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` (the stack's
-`audience`) and `AUTH_ALLOWED_EMAILS` (its `allowedEmails`, comma-separated). Every
-route except `/api/v1/health` then requires a Firebase ID token from a verified,
-allowlisted Google account. Cloud Run's IAM check accepts only Google identity
+`audience`) and `AUTH_ALLOWED_EMAILS` (its `allowedEmails`, comma-separated).
+`/api/v1/ready`, `/api/v1/examples` and `/api/v1/analyze` then require a Firebase
+ID token from a verified, allowlisted Google account. `/api/v1/health` and the
+generated `/docs`, `/redoc` and `/openapi.json` remain public at the application
+layer. Cloud Run's IAM check accepts only Google identity
 tokens for granted accounts and would reject every Firebase token before the API
 sees it, so with `authStack` the service also allows unauthenticated invocation
 (`allowUnauthenticated` defaults to `true`) and the API enforces sign-in. Without
@@ -68,7 +73,7 @@ accounts and project services.
 From this directory:
 
 ```powershell
-npm install
+npm ci
 pulumi stack init dev
 pulumi config set gcp:project <project-id>
 pulumi config set gcp:region us-central1
@@ -106,7 +111,9 @@ pulumi up   # rebuilds the image and rolls out a revision with AUTH_* set
 Get a Firebase ID token with `node token-helper.js` in `services/auth/pulumi`, then:
 
 ```powershell
-API_TOKEN=<token> node tester.js /api/v1/examples
+$env:API_TOKEN = '<Firebase ID token>'
+node tester.js /api/v1/examples
+Remove-Item Env:\API_TOKEN
 ```
 
 `/api/v1/health` stays open for Cloud Run's probes. To change who has access,
@@ -144,5 +151,6 @@ works only without `authStack`.
 | `requestTimeout` | `330s` | Above the API's 310-second response limit |
 | `logLevel` | `INFO` | Sets `LOG_LEVEL` |
 
-Stack files (`Pulumi.<stack>.yaml`) hold only encrypted secrets and may be committed.
+Stack files (`Pulumi.<stack>.yaml`) contain configuration and encrypted secret
+values. Commit secret values only in their Pulumi-encrypted form.
 `pulumi destroy` removes the service, secrets, service account and repository.

@@ -1,5 +1,15 @@
 # Jev argument integration — proposed implementation sequence
 
+**November 12 current-use note:** the later
+[ERE integration](evidence/ere-stage3-2026-11-06/README.md) adds contract 0.10.0
+and optional frozen statistical context. The
+[November 11 cloud record](evidence/cloud-deploy-2026-11-11/README.md) documents
+deployment/auth, a factual API request, logs and a succeeded ERE bundle pipeline.
+Cloud MiniLM is off; independent semantic acceptance, evaluated forecasting,
+generated explanation and tracked MiniLM cloud training remain open. The proposal
+and November 4 evidence below retain their dates; use the
+[current flow](../../architecture/argument-verification-flow.md) for runtime behavior.
+
 **Status: implemented integration slice, November 4, 2026.** Harel requested a real FRED/calculation
 handoff test before integration. The [handoff experiment](../../../experiments/harel/argument-fred-handoff-2026-11-04/README.md)
 records that test; the [extraction/schema experiment](../../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md)

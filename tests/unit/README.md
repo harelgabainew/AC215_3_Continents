@@ -7,6 +7,8 @@ The implemented suites cover:
 - Exact verification, observation acquisition, provenance and failure/abstention behavior.
 - Retrieval compatibility, metadata normalization/chunking, ingestion and reranker ordering/fallback.
 - API/RAG structured logging and sanitized provider failures.
+- Firebase token/verified-Google-email allowlist and CORS with local keys, plus mocked Cloud Run RAG/ERE identity-token clients and request-ID forwarding; not live cloud IAM checks.
+- Optional ERE exact-profile mapping, shared deadlines, report reuse and failure isolation after factual gates.
 - Grounding and golden-evaluation scoring, denominators and immutable dataset handling.
 
 Use the [root test guide](../README.md). API and RAG Docker test targets select

@@ -421,6 +421,35 @@
       "bytes": 16895
     },
     {
+      "path": "docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "72553fc71c547ed7a3b9500b171c52698e1445fda0c5401cc5bde3fec590554f",
+      "bytes": 5207
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/ere-pipeline-run.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "fb5510b93493618eff4192cb832db2df658f5a33948286aea4b00e9aad63fe32",
+      "bytes": 2706
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/ready-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0b485dc9163862f25db4af4fd7cb3b0f7ac39479c89b61e6744de5531e02835a",
+      "bytes": 114
+    },
+    {
+      "path": "docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/request-trace-logs.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "23eb809a338134575b0b3a022e7f8110294798ff3d143c53df32dce0b492924a",
+      "bytes": 7575,
+      "records": 11
+    },
+    {
       "path": "docs/milestones/ms3/evidence/ere-stage1-2026-11-06/notebook-parity.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",

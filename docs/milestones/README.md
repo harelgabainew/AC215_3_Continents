@@ -5,13 +5,17 @@ plan and a separate method decision record. Planned work is not completed capabi
 
 The current [ERE diagnostic integration](ms3/evidence/ere-stage3-2026-11-06/README.md)
 has local API/UI and real-provider evidence. [Martin's review handoff](ms3/ERE_MARTIN_REVIEW.md)
-separates this delivered slice from remaining forecasting, cloud and acceptance work.
+separates this delivered slice from forecasting and scientific acceptance work.
+The [November 11 cloud record](ms3/evidence/cloud-deploy-2026-11-11/README.md)
+adds deployed services, Firebase sign-in/Hosting, a real API verdict, correlated
+logs and the succeeded Vertex ERE bundle pipeline. The cloud reranker is off;
+tracked MiniLM training and complete operational acceptance remain open.
 
 | Milestone | Record and status |
 |---|---|
 | [MS1](ms1/README.md) | Historical proposal record; unknown submitted-artifact identity remains unknown |
 | [MS2](ms2/README.md) | Dated implementation, evaluation and evidence; current runtime guides link from the main documentation index |
-| [MS3](ms3/README.md) | Current plan draft based on Harel's completed sole audit; research and engineering gates remain open |
+| [MS3](ms3/README.md) | Argument/ERE diagnostic integration and cloud deployment evidence; forecasting, tracked MiniLM training and acceptance gates remain open; Harel's sole plan audit is finished |
 | [MS4](ms4/README.md) | Future candidate scope, not an implemented feature set or verified current rubric |
 | [MS5](ms5/README.md) | Future candidate scope with the same distinction |
 

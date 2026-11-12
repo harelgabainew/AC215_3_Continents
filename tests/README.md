@@ -64,7 +64,56 @@ the October 18 baseline/after counts, classifier retirement, checkpoint tests,
 279 real HTTP ranking checks and unchanged live factual results. Earlier
 [shadow validation](../docs/milestones/ms2/reranker-shadow.md) remains history.
 The [November 4 coverage review](../docs/engineering/test-coverage-review-2026-11-04.md)
-records the current rerun, fixed defects and remaining coverage limits.
+records that dated rerun, fixed defects and remaining coverage limits.
+
+## November 12 CI repair
+
+The main-branch run `43157085020` failed only `data-integrity` and
+`frontend-security`; its other four jobs passed. The registry omitted four
+already committed November 11 cloud-evidence JSON files. An intentional
+`scripts/check_data_integrity.py --refresh` registered those records without
+changing existing hashes, frozen labels or evidence. The shipped image needed
+patched `libxslt`, `musl`/`musl-utils` and `zlib`; see
+[image maintenance](../apps/web/README.md#dependency-and-image-maintenance).
+Neither gate was disabled or given a new exception.
+
+Local validation of the repair, separate from a new GitHub run:
+
+| Check | Result |
+|---|---|
+| `python -m unittest discover -s tests/unit -p test_data_integrity.py` | 10 passed |
+| `python scripts/check_data_integrity.py` | 174 versioned files passed |
+| `docker build --target runtime -f apps/web/Dockerfile -t antagonist-ci-web .` | Passed contract drift, formatting, lint, typecheck, 108 frontend tests and production build |
+| Pinned Playwright browser image, `npm run test:browser` | 20 passed, including visual comparisons |
+| Isolated Compose browser → Nginx → API → ERE, `npm run test:integration` | 6 passed; isolated stack removed afterward |
+| Build-stage `npm run audit:check` | Passed; five moderate/low advisories, zero unexcepted high/critical |
+| CI-pinned Trivy scan of the patched shipped image | Zero high/critical findings; runtime user remains UID 101 |
+
+These are offline/controlled-dependency checks, not new model-quality,
+live-provider or cloud deployment evidence.
+
+## Authentication, logging and cloud evidence
+
+`tests/unit/test_api_auth.py` exercises `AUTH_MODE=firebase` with locally signed
+RS256 tokens and mocked public-key lookup: protected ready/examples/analyze
+routes, public liveness, provider/verified-email allowlist checks, sanitized
+401/403/503 outcomes and CORS. `AUTH_ENABLED` is not a runtime setting.
+`tests/unit/test_rag_auth.py` and `tests/unit/test_ere_client.py` mock
+metadata-server service-identity tokens, expiry/refresh, rejection and forwarding
+of `X-Request-ID`. These are not live IAM or Firebase provider checks.
+`apps/web/tests/auth-session.test.mjs` covers runtime configuration and the
+browser API session/token behavior; it does not perform real Google sign-in.
+
+API/RAG request and stage logging tests, plus the ERE service suite, check JSON
+severity, correlation and secret/text exclusion. The
+[November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
+separately records signed-in Hosting readiness, authenticated FRED-backed
+analysis, API/RAG Cloud Logging correlation and a successful ERE bundle pipeline.
+Its RAG revision had `RERANKER_MODE=off`; this is not trained-reranker cloud
+inference or held-out ERE evaluation. The standalone
+[Vertex pipeline tests](../services/ere/vertexpipeline/README.md) use their own
+locked environment and mocked cloud/runner boundaries, outside the default
+application Docker suites.
 
 ## Offline ERE checks
 
@@ -151,9 +200,15 @@ uv run --project services/api --locked python -m pytest -q tests/e2e tests/integ
 Remove-Item Env:ANTAGONIST_LIVE_TESTS
 ```
 
+These helpers and `ANTAGONIST_BASE_URL` do not supply user/service authorization
+headers. Use an unauthenticated local stack; substituting the hosted URL does
+not make them Firebase/Cloud Run acceptance checks.
+
 For the complete frozen golden raw-text evaluation, use
 `uv run --project services/api --locked python -m scripts.evaluate_golden --reference-date 2026-10-18 --output artifacts\golden-evaluation.json`.
 It requires active RAG and full live API readiness and never rewrites the dataset.
+It sends no Firebase token and cannot run unchanged against the November 11
+authenticated cloud stack with reranking off.
 See [the golden dataset guide](../golden_dataset/README.md#evaluate-the-live-application-without-changing-labels)
 for mapping, denominators and limitations. Its scoring regression tests can run
 without Docker or FRED:
