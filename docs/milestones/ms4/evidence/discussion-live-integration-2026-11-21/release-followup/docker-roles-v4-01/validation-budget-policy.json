@@ -1,0 +1,29 @@
+{
+  "definition": {
+    "schema_version": "discussion-validation-budget-1",
+    "id": "release-followup-2026-11-21-five-jobs",
+    "day": "2026-11-21",
+    "reason": "User requested completion of release acceptance. Permit the five fixed release-followup cases within the existing shared US$5 Vertex ledger, retaining all prior counters and attempts.",
+    "additional_jobs": 5,
+    "before": {
+      "daily_jobs": 12,
+      "usage": {
+        "jev_calls": 439,
+        "fred_requests": 18,
+        "generation_calls": 30,
+        "input_tokens": 1197691,
+        "output_tokens": 184955
+      }
+    },
+    "max_daily_jobs": 17,
+    "daily_limits": {
+      "jev_calls": 2000,
+      "fred_requests": 5000,
+      "generation_calls": 45,
+      "input_tokens": 2447691,
+      "output_tokens": 348795
+    }
+  },
+  "sha256": "4bc1ec3c43fcf1940c38bf5609b6479038de68a8479c30705fc9d5db19aceaef",
+  "applied_at": "2026-11-21T11:51:11.096725Z"
+}

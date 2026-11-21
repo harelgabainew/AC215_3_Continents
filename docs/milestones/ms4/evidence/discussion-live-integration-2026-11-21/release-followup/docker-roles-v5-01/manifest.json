@@ -1,0 +1,601 @@
+{
+  "started_at": "2026-11-21T12:05:11.186064+00:00",
+  "evidence_class": "real-provider local Docker API/worker",
+  "configuration_revision": "443b41f496cdfa8947a88d52dc226029d27b52c07696bdfcc0473580d43755c4",
+  "runtime_manifest": {
+    "source_sha256": {
+      "api/__init__.py": "e89ae43ae877a66c273b16f65d143bdea6fb1775eb1e92e20158fde86f8798d7",
+      "api/auth.py": "abccd420a7ba80f0b8acf33ddd6811bf95f7a83e17e82bc07bea4f1071643ae3",
+      "api/bounded_http.py": "77d15d8a45470e637486d66938b9953e870cfbce6c22d108a3e7cea2688519fa",
+      "api/catalog.py": "d3551852b5ee3c637f7c8b38d464e73e732ec071f2040317c11d194ea29674ae",
+      "api/config.py": "04a2950e26f831d7690658724564d63849a0a08836e682e52322ab39abc1a545",
+      "api/dependencies.py": "a136ea5f84ac7dd2aeb2d4872b1b0e4811de92affe999ba0d43ca81aa1ea2955",
+      "api/discussion/__init__.py": "56e52e84f940ad2d5462bc6b1b7831bdff5923757ecc0b130ddde57a9774c5d6",
+      "api/discussion/claim_deduplication.py": "56878fc05b6eaba24591cf10513f7491e635383965bc909a34aa06d5f3e23133",
+      "api/discussion/claim_extraction.py": "590949b2278b729fb5e1d113ac79f0b2f76295ca90d294b58e7597b0fe85d1c2",
+      "api/discussion/claim_relationships.py": "8a4b13535ea2f28b161fc0f030d9d9e2f88b417e19391c92ce168349f99f3631",
+      "api/discussion/engine.py": "25687dc6eee59058fe22d0811f3b1fbdd03072cc4afd2a0b740c35f50fc97038",
+      "api/discussion/evidence_graph.py": "017029ab5ff2f561a405342728b7b9c52f490bd528216c472b421ee41f177342",
+      "api/discussion/generation.py": "67db5300b078f59782e1125e1fd090732d084c108c97645979236129d90247a0",
+      "api/discussion_worker.py": "ffcf9e4e5d71094ce9ee34d06d9610fedb099d860a53f24cc902b3f226061f87",
+      "api/ere_client.py": "54fa44c3242929efa145468e30730f443d69da153d80201ec835e9862da6459c",
+      "api/errors.py": "dccdcb1b237a38e6ba8ae7c3cf49120202e220a3d663a8b968c9630ababf8920",
+      "api/extraction/__init__.py": "a5e66fb02b656bcc9fa3448773533595e598a91695a7b184182ef4b9dd28a8c8",
+      "api/extraction/jev_client.py": "46db868774cef0a4869a6580238a9e5b998338aeec32c564dc8a24e46b8c350b",
+      "api/id_tokens.py": "6005e15b534a677a2428ada3e37748bd882b0f71f5898b3f8835cf8d266e5ccd",
+      "api/jobs/__init__.py": "68ca9a26ee2e7e1e5fbc07f12b3753ba17172c8bc55da4852fd76ecb3be8e058",
+      "api/jobs/dispatch.py": "8adf24eaf221b77bf8d34d11930f74d8e7954516e91ad7b6dafef7864a1f5f9f",
+      "api/jobs/repository.py": "485846de66aeb975aa28f9b2f66306cd670bb812f8885cffd7c2eb9c01b695e1",
+      "api/jobs/runtime.py": "c0d3ffe38d95c19960e346a022d2b06fd729ae229436a013ef0bb0bf04d1b935",
+      "api/jobs/settings.py": "f10c851899aa34024b12f1ccb4929aee44704e70f7659ab83ecc674e73b9730c",
+      "api/jobs/storage.py": "349dea62183ac01385b2f616a1dc0842666ca2656f426c4a66ed835fa4fd6ed2",
+      "api/jobs/validation_budget.py": "43b1218abaffa89399fb409858a2ad73be1e3aa951fad530c09146aab589e102",
+      "api/jobs/versioning.py": "3914217b814d3bb59ba14002436586a71d9e819b17369f3bdb36450ccd4660a2",
+      "api/logger.py": "1c095bafb3f9c155d6970c52bdc2be2d0a388a260d505a402468578e6f6e7a78",
+      "api/main.py": "6bafbc71c2d3ed730290d270ee100f73313e9ad1707432c6a95f1eb5b83d7bff",
+      "api/models/__init__.py": "a3f4776cd6fdbee2772a4df669258967c7ce4e37caaf7862f5c40044b57302f9",
+      "api/models/requests.py": "dccc1ab2a994051ff640fa4950b2fb0482e3c4b6c07d383d9f0c92a3e18bef9a",
+      "api/models/responses.py": "5edfc1671591f55121c75a5ccca7338885078ec67792ae00ff70080663067175",
+      "api/multimodal/__init__.py": "17585e9efc370e1e2cd9df2a176998d0ca5eb835fe3b8b70332858de11a2d2af",
+      "api/multimodal/screenshot_input.py": "75a38fdcb399ba59ed81381a8f9ddc42f197ac5b1ab47746be5a2eec30496b4b",
+      "api/multimodal/text_extraction.py": "3161f16105f33463b009a69934931f7b71d1862312e3f33747793c8720128ff2",
+      "api/observations.py": "9950dc5f9013a0ec761d69454b24ef86b37e2c4bb00ef6ed0351894352651e34",
+      "api/orchestration/__init__.py": "e4c162977fabbeff22cd0613425c92694340e603ddd322ac4aac26dd82f1d224",
+      "api/orchestration/argument_gate.py": "1fd982c8b353cf1fbf3aa49410b42a52b2f530ba79d9c1b958b56a1c4ce12511",
+      "api/orchestration/argument_pipeline.py": "1daf04d4237e12f5662b96c058e417dd82bbdcf25150b2b0bfb26f4475bc7b5f",
+      "api/orchestration/ere_adapter.py": "e29aed9454bf57a4188d8b22f68823b2ba62b103ae2b3521134414ed9142053f",
+      "api/orchestration/verification_context.py": "f77e5e92793757096b464efa33dbd381b489220e6764056fe7ff3087453fdb40",
+      "api/retrieval.py": "0464705a9705e00a47e0c45ec61bff82b0ed35ca73953898e2f627828c3a48e0",
+      "api/routes/__init__.py": "77672015aa970a635d29405cef690558a571de4d4074621a61fda7b07f3192f2",
+      "api/routes/analyze.py": "82abd472ac048a67276e3ccefcc5c4ffd04180b0b3d52f8a873eec37b8c8da0a",
+      "api/routes/discussions.py": "e890c489b3f266f0830a3dd91de68e58a38de9f0be8cc075d1268390a9afda23",
+      "api/routes/health.py": "7fd60eb7a8e0667e7b562fe02c75b48679ecf7b2631949fe269a43f6d9d540e3",
+      "api/verification/__init__.py": "2438d5fc041cc38e574c455642ce8820925fca19189c9eec4a740df24eafef09",
+      "api/verification/abstention.py": "35bf02247204c1fa899e9ccdb752c05c691e2f6d1bc9d6d87acb5b98cbc01715",
+      "api/verification/compositional_verifier.py": "b164949b4b4770907a9de9e835f0ff2d3fd63d5c5507442b89776a7b55abb543",
+      "api/verification/operators.py": "ec78b455cb861a926d1b65ba8388a3be6cc696657e9c585ec99cef8787c1136a",
+      "api/verification/quantitative_verifier.py": "799b3205c247fb0596edf6d9f12e6ab5ffd4031617b9dfe3de61cb682b2be52c",
+      "ml/__init__.py": "2849b7a857de308cc830bf226ae03d95470e07fd3468389065da69a433a9e711",
+      "ml/catalog.py": "dc013e04bb56a5a8744d53dd32188a3f31ad5d1799ac1224e7a64d60bc20395f",
+      "ml/ere/__init__.py": "746c6866f9df79299c8a3b180aec6f75e871b42e4863275fbd1816011c9d9425",
+      "ml/ere/artifacts.py": "cf01102e770962de438f9e635dfd60f6edbed6b328a63fbecfe2efdd62d7948f",
+      "ml/ere/errors.py": "0f015421ee1ff61b55f11015a86ed1918c3917a4afe3d8d32e734bba89eb5814",
+      "ml/ere/features.py": "6774d01dfdc9a2ea7907b231daa3a43090127d2c1bea238d52b3f672f805b09d",
+      "ml/ere/history.py": "7a3e410866a2ccb4a0858ec35894f124c04e1ca35cf43e1d7cc166aa99b13a94",
+      "ml/ere/runner.py": "cd184082e2fc3af9999cf93532c67a21ade5e16872e847f62fb3e64f637bb5aa",
+      "ml/ere/selection.py": "875d74947d76b99f4b037d4c899e3b1529d8447fae51bf12b408338b134ad21b",
+      "ml/examples.py": "ec382cf2c32a736f7bbf37dc91d0fda6962f4f5e32589c11b2a1045d89acaa1b",
+      "ml/inference/__init__.py": "a2180995a990ff723dc764810bb41bcf33962d42b4ef8badddd768775ba7fa18",
+      "ml/inference/argument_context.py": "f557f7f804262b12bf867be950519b57b960140964078bf257241a1b7849dff6",
+      "ml/inference/argument_extraction.py": "a8989388828edd508bb195d9902a20ce39167f2bb9865d0ba2b066c72baabe41",
+      "ml/inference/argument_prompts.py": "d10d45f322b40edc16b4cc6cf432c6c7e1d06c9ae393afc93fa531e296fa5320",
+      "ml/inference/check_construction.py": "d98dc28994bb444ad41bfa11cdb4891b5f3773dd0c3c24a12a829bf96a94a484",
+      "ml/inference/check_periods.py": "bc7d7b1ee106d9c35cbd79e079eb06a5a1218f6ebcd17a749906725b261d4f77",
+      "ml/inference/discussion_classification.py": "f37eeb713be76f0c7408b3249bf249f6fa2cda9a635fb2cc924e0a4116b395b4",
+      "ml/inference/explicit_ids.py": "14820bf95efadef9219567c03f9bcaf1e646852a34d21ee04801c5595a91f3d8",
+      "ml/inference/grounding_compiler.py": "38d01a3d92680d2cd95c2b48dd8bf61343f2134540396f59ff91c056f533466f",
+      "ml/inference/jev_grounding.py": "2fa3905ba4b7a06e236732d8b382bcdb027a2549d81c248bd5fe035238a45975",
+      "ml/inference/jev_questions.py": "09faa9ce9be5aa50d66a88a61d2f612db08877aae72eff313e652e92b507505d",
+      "ml/inference/literal_dates.py": "a2806b1fa4f85f40f3b6512b853a0717b73666ca9c6633ec170928e5deff7bf6",
+      "ml/inference/model_extraction.py": "2c42e8bdf64f1abbb79ee717b981983afb9899d9ac5ffaaa78da12abe10d2820",
+      "ml/inference/time_resolution.py": "bd15901c00705450ceb4629e9680db8705c1cc492e767257f0bd1853f1ca076c",
+      "ml/periods.py": "3b6ad570c0fdae02f24aa7850ebaa3cdc65d64eb862dbc2e72b26a2c7989f8e3",
+      "ml/training/__init__.py": "433a5ad1f4a31683bcdae5139705dd9b60d94a104e2098614822034a99e04154",
+      "ml/training/export_reranker.py": "97ae00cd82b1e5a2ab529a8e3118ea494644337cde2e62f888fa87a928014d67",
+      "contracts/__init__.py": "76f7205d63f7e693c12d041365915f00ab5d4ec60c866b4f9b56dbe40465960c",
+      "contracts/analysis_response.py": "b122cdf2914b3b3c12f181095859a2afc73a91cf65d911d80156c5204e540c12",
+      "contracts/analyze_request.py": "88a50eab239866fcc2116b52fb957351ea5ede60100c7ed16838696ee10cc5f6",
+      "contracts/argument.py": "334ce7c3511399809183e70e83f48056540083c7ad8f7b62c4b5607e6069c15d",
+      "contracts/claim_spec.py": "9bdda68076b042d7b907a893e8ee6147db7fc22f230786615a5ae52b48ed5967",
+      "contracts/discussion.py": "34bf45ad4ec2cab1bb21d6ac6427ea9532ec5c1beadfeb5608cdd0405b12df26",
+      "contracts/ere.py": "80c8caf2aa4d0fb6d34d05ade40c8e0edebef03a95417363ac335ec41db54d34",
+      "contracts/ere_mapping.py": "b8c5323963601da8f54d3f7dfa9d511163dff9a4cd6dcf613fca3fbff665a86e",
+      "contracts/models.py": "fedb67d64a16a31294a13b5120a2a27503282929f287887430a322b3061f4048",
+      "contracts/observation.py": "905893923d350f4429632385e8a7a71e8d071df614d1a08f8d2af1a452daabec",
+      "contracts/provenance.py": "76e7003df2c306aa66618569474c117df06544bce7a686fc69de2dba843328c1",
+      "contracts/series_candidate.py": "4285f22b7a39af0653c6b04515fe11cc313aa935c9cd3c9c5695ac3230f3b4c6",
+      "contracts/snapshot_manifest.py": "3938643271afbd77030b9feee1efcb40942b8259fd13d53e8fcc0d7b769912bd",
+      "contracts/verification_result.py": "c90ba1b27a1933efa28245ae721dce9f514526fcade156b897baa90dfcfad82f"
+    },
+    "configuration": {
+      "DISCUSSION_GENERATION_PROVIDER": "vertex",
+      "DISCUSSION_GENERATION_MODEL": "gemini-3.8-flash",
+      "DISCUSSION_GENERATION_BASE_URL": "",
+      "DISCUSSION_VERTEX_PROJECT": "the-antagonist-513806",
+      "DISCUSSION_VERTEX_LOCATION": "global",
+      "DISCUSSION_GENERATION_TIMEOUT": "240",
+      "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS": "4096",
+      "DISCUSSION_GENERATION_CONTEXT_TOKENS": "65536",
+      "RAG_API_URL": "http://host.docker.internal:8001",
+      "RAG_AUTH": "",
+      "ERE_API_URL": "http://the-antagonist-ere-1:8003",
+      "ERE_AUTH": "",
+      "DISCUSSION_RELEASE_ID": "",
+      "synthesis_enabled": true,
+      "max_daily_jobs": 19
+    },
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "verifier_policy": {
+      "version": "fred-calculations-5",
+      "operators": [
+        "higher",
+        "lower",
+        "unchanged"
+      ],
+      "arithmetic": "exact_rational_from_decimal_observations",
+      "require_chronological_periods": true,
+      "missing_observation": "abstain",
+      "quantity_claims": "explicit_units_for_reviewed_series",
+      "annual_aggregation": "calendar_year_mean_requires_12_months_reviewed_series_only",
+      "relative_percentage_change": "positive_baseline_only",
+      "percentage_rounding": "half_up_to_claim_decimal_places_max_6",
+      "display_decimal_places": 6,
+      "compositional_checks": "reviewed_metrics_exact_periods_all_readings_agree",
+      "unknown_metric": "request_clarification_not_proof_of_catalog_absence"
+    }
+  },
+  "evaluation_only": true,
+  "independent_acceptance": false,
+  "provider": "vertex",
+  "model": "gemini-3.8-flash",
+  "budget_ledger": "vertex-validation-budget.sqlite3",
+  "validation_budget_policy": {
+    "definition": {
+      "schema_version": "discussion-validation-budget-2",
+      "id": "release-followup-roles-v5-five-jobs",
+      "day": "2026-11-21",
+      "reason": "The user authorized completing remaining acceptance and release within the existing USD5 Vertex cap. Two prompt4 jobs exposed recorded citation/scope exceptions; a fixed prompt5 follow-up will rerun the example and descriptive regression and run the three remaining cases, with at most five new jobs and no automatic retries. Preserve the original database, accumulated usage, earlier attempts and USD ledger.",
+      "additional_jobs": 5,
+      "supersedes_sha256": "4bc1ec3c43fcf1940c38bf5609b6479038de68a8479c30705fc9d5db19aceaef",
+      "before": {
+        "daily_jobs": 14,
+        "usage": {
+          "jev_calls": 523,
+          "fred_requests": 26,
+          "generation_calls": 36,
+          "input_tokens": 1445690,
+          "output_tokens": 224069
+        }
+      },
+      "max_daily_jobs": 19,
+      "daily_limits": {
+        "jev_calls": 2000,
+        "fred_requests": 5000,
+        "generation_calls": 51,
+        "input_tokens": 2695690,
+        "output_tokens": 387909
+      }
+    },
+    "sha256": "2087141f8fb30c827ef3ee109f6966ad3db9f3e48ac1a6a6f07fcfc3881f5e0a",
+    "applied_at": "2026-11-21T12:05:11.179626Z"
+  },
+  "validation_budget_policy_history": [
+    {
+      "policy": {
+        "definition": {
+          "schema_version": "discussion-validation-budget-1",
+          "id": "release-followup-2026-11-21-five-jobs",
+          "day": "2026-11-21",
+          "reason": "User requested completion of release acceptance. Permit the five fixed release-followup cases within the existing shared US$5 Vertex ledger, retaining all prior counters and attempts.",
+          "additional_jobs": 5,
+          "before": {
+            "daily_jobs": 12,
+            "usage": {
+              "jev_calls": 439,
+              "fred_requests": 18,
+              "generation_calls": 30,
+              "input_tokens": 1197691,
+              "output_tokens": 184955
+            }
+          },
+          "max_daily_jobs": 17,
+          "daily_limits": {
+            "jev_calls": 2000,
+            "fred_requests": 5000,
+            "generation_calls": 45,
+            "input_tokens": 2447691,
+            "output_tokens": 348795
+          }
+        },
+        "sha256": "4bc1ec3c43fcf1940c38bf5609b6479038de68a8479c30705fc9d5db19aceaef",
+        "applied_at": "2026-11-21T11:51:11.096725Z"
+      },
+      "superseded_at": "2026-11-21T12:05:11.179626Z",
+      "superseded_by_sha256": "2087141f8fb30c827ef3ee109f6966ad3db9f3e48ac1a6a6f07fcfc3881f5e0a"
+    }
+  ],
+  "budget_at_start": {
+    "cap_usd": 5.0,
+    "accounted_usd": 0.54327,
+    "remaining_usd": 4.45673,
+    "calls": [
+      {
+        "id": "8edcb217048442ed92a30605221f8b7e",
+        "created": "2026-11-21T09:43:46.027533+00:00",
+        "reserved": 1159,
+        "charged": 1159,
+        "input_tokens": 1225,
+        "output_tokens": 64,
+        "status": "reserved_or_uncertain"
+      },
+      {
+        "id": "9457e105c7fa46f48cde413f08989413",
+        "created": "2026-11-21T09:44:37.883687+00:00",
+        "reserved": 4759,
+        "charged": 651,
+        "input_tokens": 57,
+        "output_tokens": 162,
+        "status": "measured"
+      },
+      {
+        "id": "15b52316a3154597b0c77c09bb51a1e1",
+        "created": "2026-11-21T10:01:10.119291+00:00",
+        "reserved": 26757,
+        "charged": 26757,
+        "input_tokens": 15196,
+        "output_tokens": 4096,
+        "status": "reserved_or_uncertain"
+      },
+      {
+        "id": "45e07cfc179941cca51aa846c2cdd2c4",
+        "created": "2026-11-21T10:01:13.734726+00:00",
+        "reserved": 26751,
+        "charged": 26751,
+        "input_tokens": 15187,
+        "output_tokens": 4096,
+        "status": "reserved_or_uncertain"
+      },
+      {
+        "id": "27b16bb685444fe28072efe24384f7b4",
+        "created": "2026-11-21T10:07:02.446765+00:00",
+        "reserved": 26757,
+        "charged": 26757,
+        "input_tokens": 15196,
+        "output_tokens": 4096,
+        "status": "reserved_or_uncertain"
+      },
+      {
+        "id": "b6e6d322108d477783645e3e42b8ea42",
+        "created": "2026-11-21T10:08:27.347060+00:00",
+        "reserved": 26757,
+        "charged": 7593,
+        "input_tokens": 4013,
+        "output_tokens": 1222,
+        "status": "measured"
+      },
+      {
+        "id": "0ee0974e607f4efaad8a55ec45a66bfb",
+        "created": "2026-11-21T10:11:39.881015+00:00",
+        "reserved": 27051,
+        "charged": 12634,
+        "input_tokens": 4080,
+        "output_tokens": 2553,
+        "status": "measured"
+      },
+      {
+        "id": "96a993a045e44f81b95533ab053d92aa",
+        "created": "2026-11-21T10:12:00.717827+00:00",
+        "reserved": 27044,
+        "charged": 11664,
+        "input_tokens": 4081,
+        "output_tokens": 2294,
+        "status": "measured"
+      },
+      {
+        "id": "14565869b89b4045ad05a4f1d8a5302f",
+        "created": "2026-11-21T10:12:15.525905+00:00",
+        "reserved": 33073,
+        "charged": 15388,
+        "input_tokens": 6002,
+        "output_tokens": 2903,
+        "status": "measured"
+      },
+      {
+        "id": "7cd9dc2cef8a404a8fa088c9a4a348f4",
+        "created": "2026-11-21T10:17:18.912802+00:00",
+        "reserved": 27021,
+        "charged": 12891,
+        "input_tokens": 4057,
+        "output_tokens": 2626,
+        "status": "measured"
+      },
+      {
+        "id": "3e9e403a94dc4770bd0e03a7c423f8c3",
+        "created": "2026-11-21T10:17:34.670233+00:00",
+        "reserved": 27014,
+        "charged": 8988,
+        "input_tokens": 4058,
+        "output_tokens": 1585,
+        "status": "measured"
+      },
+      {
+        "id": "0ab518b6c3bd42aba9cc12d22c33bac6",
+        "created": "2026-11-21T10:17:45.194007+00:00",
+        "reserved": 33065,
+        "charged": 12267,
+        "input_tokens": 6031,
+        "output_tokens": 2065,
+        "status": "measured"
+      },
+      {
+        "id": "0230611d5aa24d49a40d54df3ec4bc40",
+        "created": "2026-11-21T10:19:09.141737+00:00",
+        "reserved": 27476,
+        "charged": 12761,
+        "input_tokens": 4189,
+        "output_tokens": 2565,
+        "status": "measured"
+      },
+      {
+        "id": "6dc2a86929fe44f2b255259e9df3ec24",
+        "created": "2026-11-21T10:19:28.561214+00:00",
+        "reserved": 27469,
+        "charged": 8779,
+        "input_tokens": 4190,
+        "output_tokens": 1503,
+        "status": "measured"
+      },
+      {
+        "id": "991491d3b2074c8da697dcc904d9d63d",
+        "created": "2026-11-21T10:19:40.744156+00:00",
+        "reserved": 34419,
+        "charged": 34419,
+        "input_tokens": 25411,
+        "output_tokens": 4096,
+        "status": "reserved_or_uncertain"
+      },
+      {
+        "id": "2a19fad0b7a842689916d58fedb5db9c",
+        "created": "2026-11-21T10:22:34.076642+00:00",
+        "reserved": 27384,
+        "charged": 15423,
+        "input_tokens": 4153,
+        "output_tokens": 3282,
+        "status": "measured"
+      },
+      {
+        "id": "c3875d7d28d649428edd8fa179c365f4",
+        "created": "2026-11-21T10:22:53.507663+00:00",
+        "reserved": 27378,
+        "charged": 11411,
+        "input_tokens": 4154,
+        "output_tokens": 2212,
+        "status": "measured"
+      },
+      {
+        "id": "cb69b93f3290408494ab07c0b8146aba",
+        "created": "2026-11-21T10:23:53.968602+00:00",
+        "reserved": 27076,
+        "charged": 9087,
+        "input_tokens": 3865,
+        "output_tokens": 1650,
+        "status": "measured"
+      },
+      {
+        "id": "913937b2a68940e19a62fb75d549a850",
+        "created": "2026-11-21T10:24:03.809559+00:00",
+        "reserved": 27069,
+        "charged": 10891,
+        "input_tokens": 3866,
+        "output_tokens": 2131,
+        "status": "measured"
+      },
+      {
+        "id": "6f6b8ff111ff49e0aa65480b7c170f7e",
+        "created": "2026-11-21T10:25:01.958305+00:00",
+        "reserved": 29170,
+        "charged": 9591,
+        "input_tokens": 5223,
+        "output_tokens": 1513,
+        "status": "measured"
+      },
+      {
+        "id": "44c15858395f4b7d9b7b59b6be6bad8c",
+        "created": "2026-11-21T10:25:11.207330+00:00",
+        "reserved": 29163,
+        "charged": 10211,
+        "input_tokens": 5224,
+        "output_tokens": 1678,
+        "status": "measured"
+      },
+      {
+        "id": "94b67ad61e1946d08ae3210d34386790",
+        "created": "2026-11-21T10:26:27.102351+00:00",
+        "reserved": 28648,
+        "charged": 9156,
+        "input_tokens": 4307,
+        "output_tokens": 1580,
+        "status": "measured"
+      },
+      {
+        "id": "332240f2a64f47f7a62147dab1ae5142",
+        "created": "2026-11-21T10:31:08.042970+00:00",
+        "reserved": 28599,
+        "charged": 7497,
+        "input_tokens": 4511,
+        "output_tokens": 1097,
+        "status": "measured"
+      },
+      {
+        "id": "9ef5b37a7c17491fb58b0d2a7d66d246",
+        "created": "2026-11-21T10:31:16.029489+00:00",
+        "reserved": 28592,
+        "charged": 11664,
+        "input_tokens": 4512,
+        "output_tokens": 2208,
+        "status": "measured"
+      },
+      {
+        "id": "73330c3fc0ab4406812a8327a36ea24f",
+        "created": "2026-11-21T10:32:08.452723+00:00",
+        "reserved": 29397,
+        "charged": 13500,
+        "input_tokens": 4750,
+        "output_tokens": 2650,
+        "status": "measured"
+      },
+      {
+        "id": "30abb70edb9641979ead1c0874ae84f2",
+        "created": "2026-11-21T10:32:27.459529+00:00",
+        "reserved": 29391,
+        "charged": 10111,
+        "input_tokens": 4751,
+        "output_tokens": 1746,
+        "status": "measured"
+      },
+      {
+        "id": "5d5a8721164d4907b391dd2e8f95696a",
+        "created": "2026-11-21T10:32:39.711887+00:00",
+        "reserved": 36507,
+        "charged": 11915,
+        "input_tokens": 6931,
+        "output_tokens": 1791,
+        "status": "measured"
+      },
+      {
+        "id": "23f8c1a6dc254f058a020815edba0d17",
+        "created": "2026-11-21T10:33:32.884024+00:00",
+        "reserved": 28568,
+        "charged": 9270,
+        "input_tokens": 4285,
+        "output_tokens": 1615,
+        "status": "measured"
+      },
+      {
+        "id": "b04db8c8bcda44b9afb09fbe0f5d4d77",
+        "created": "2026-11-21T10:33:43.727672+00:00",
+        "reserved": 28561,
+        "charged": 11514,
+        "input_tokens": 4286,
+        "output_tokens": 2213,
+        "status": "measured"
+      },
+      {
+        "id": "6ea29c8724ba40b59ef16930b80f627e",
+        "created": "2026-11-21T10:34:03.921983+00:00",
+        "reserved": 35302,
+        "charged": 14415,
+        "input_tokens": 6215,
+        "output_tokens": 2601,
+        "status": "measured"
+      },
+      {
+        "id": "aeca355fcef443d09ef4d0a5177ec062",
+        "created": "2026-11-21T10:34:43.638706+00:00",
+        "reserved": 30415,
+        "charged": 9562,
+        "input_tokens": 5579,
+        "output_tokens": 1434,
+        "status": "measured"
+      },
+      {
+        "id": "c14cd140d8464aae89a9a81cec10a64c",
+        "created": "2026-11-21T10:34:55.812293+00:00",
+        "reserved": 30408,
+        "charged": 10572,
+        "input_tokens": 5580,
+        "output_tokens": 1703,
+        "status": "measured"
+      },
+      {
+        "id": "238b6e3d65b44a739db27dc4e41752d9",
+        "created": "2026-11-21T10:35:11.387552+00:00",
+        "reserved": 34059,
+        "charged": 10917,
+        "input_tokens": 6811,
+        "output_tokens": 1549,
+        "status": "measured"
+      },
+      {
+        "id": "7d4d373df3d44a908f6853f4f78a5690",
+        "created": "2026-11-21T10:37:22.396375+00:00",
+        "reserved": 28599,
+        "charged": 12123,
+        "input_tokens": 4509,
+        "output_tokens": 2331,
+        "status": "measured"
+      },
+      {
+        "id": "f56260fef3ed462ab314f5acc03bc447",
+        "created": "2026-11-21T10:37:43.808043+00:00",
+        "reserved": 28592,
+        "charged": 12027,
+        "input_tokens": 4510,
+        "output_tokens": 2305,
+        "status": "measured"
+      },
+      {
+        "id": "bc718e6ba1a043f7b1b5faa6de8ebdf5",
+        "created": "2026-11-21T10:37:58.421349+00:00",
+        "reserved": 34239,
+        "charged": 14100,
+        "input_tokens": 6319,
+        "output_tokens": 2496,
+        "status": "measured"
+      },
+      {
+        "id": "f91228db2adf419e90b422b7af97cea7",
+        "created": "2026-11-21T11:53:10.887439+00:00",
+        "reserved": 37505,
+        "charged": 19053,
+        "input_tokens": 7954,
+        "output_tokens": 3490,
+        "status": "measured"
+      },
+      {
+        "id": "9d61373216684c4ca241452649ddf42c",
+        "created": "2026-11-21T11:53:30.612520+00:00",
+        "reserved": 37498,
+        "charged": 12180,
+        "input_tokens": 7955,
+        "output_tokens": 1657,
+        "status": "measured"
+      },
+      {
+        "id": "7fb7024a36ed4fc292f687337af432d9",
+        "created": "2026-11-21T11:53:42.435458+00:00",
+        "reserved": 43773,
+        "charged": 13882,
+        "input_tokens": 9989,
+        "output_tokens": 1704,
+        "status": "measured"
+      },
+      {
+        "id": "3704d9b0addd4d1982000c437028bbcc",
+        "created": "2026-11-21T11:54:50.752436+00:00",
+        "reserved": 31216,
+        "charged": 14960,
+        "input_tokens": 5221,
+        "output_tokens": 2945,
+        "status": "measured"
+      },
+      {
+        "id": "25ee77ffd0ce4afabe25d5425d93b855",
+        "created": "2026-11-21T11:55:07.164492+00:00",
+        "reserved": 31209,
+        "charged": 14724,
+        "input_tokens": 5222,
+        "output_tokens": 2882,
+        "status": "measured"
+      },
+      {
+        "id": "8dbd90ff4cb44ff99799638388d05775",
+        "created": "2026-11-21T11:55:26.036129+00:00",
+        "reserved": 37052,
+        "charged": 14055,
+        "input_tokens": 7104,
+        "output_tokens": 2327,
+        "status": "measured"
+      }
+    ],
+    "pricing": {
+      "input_per_million_usd": "0.75",
+      "output_per_million_usd": "3.75",
+      "model": "gemini-3.8-flash",
+      "checked": "2026-11-21",
+      "valid_through": "2026-12-31",
+      "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+    },
+    "scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost."
+  }
+}

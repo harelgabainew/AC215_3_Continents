@@ -1,0 +1,14 @@
+{
+  "status": "rejected",
+  "role": "support",
+  "summary": [],
+  "contributions": [],
+  "conclusion": [],
+  "model": null,
+  "prompt_version": "discussion-grounded-roles-1",
+  "error_code": "generation_http_400",
+  "evidence_revision": "966b948d00147bd96446af90c93da00d9027d1412679ddd70312f1e79f8d0982",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "semantic_status": "not_evaluated"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "b8180979402945a39133f0fc7d08dc7b",
+    "provider": "vertex",
+    "reservation": {
+      "generation_calls": 1,
+      "input_tokens": 17717,
+      "output_tokens": 4096
+    },
+    "status": "measured",
+    "usage": {
+      "input_tokens": 4307,
+      "output_tokens": 1580
+    }
+  }
+]

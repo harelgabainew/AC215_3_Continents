@@ -1,0 +1,113 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "target_context": {
+      "type": "choice",
+      "choice": "not_applicable",
+      "confidence": 0.83,
+      "probabilities": {
+        "sufficient": 0.09,
+        "insufficient": 0.02,
+        "not_applicable": 0.89
+      }
+    },
+    "stance": {
+      "type": "choice",
+      "choice": "neutral",
+      "confidence": 0.94,
+      "probabilities": {
+        "supports": 0.04,
+        "refutes": 0.0,
+        "mixed": 0.0,
+        "neutral": 0.95,
+        "unclear": 0.01
+      }
+    },
+    "relevance": {
+      "type": "choice",
+      "choice": "relevant",
+      "confidence": 0.2,
+      "probabilities": {
+        "relevant": 0.47,
+        "irrelevant": 0.46,
+        "unclear": 0.07
+      }
+    },
+    "count": {
+      "type": "choice",
+      "choice": "0",
+      "confidence": 0.97,
+      "probabilities": {
+        "0": 0.97,
+        "1": 0.02,
+        "2": 0.01,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "overflow": 0.0
+      }
+    },
+    "inflammatory": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 1.0,
+      "probabilities": {
+        "none": 1.0,
+        "insult": 0.0,
+        "dismissive": 0.0,
+        "threat": 0.0,
+        "unclear": 0.0
+      }
+    },
+    "type_argument": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 1.0,
+      "probabilities": {
+        "yes": 0.0,
+        "no": 1.0
+      }
+    },
+    "type_factual_assertion": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.98,
+      "probabilities": {
+        "yes": 0.01,
+        "no": 0.99
+      }
+    },
+    "type_opinion": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.94,
+      "probabilities": {
+        "yes": 0.03,
+        "no": 0.97
+      }
+    },
+    "type_question": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 1.0,
+      "probabilities": {
+        "yes": 0.0,
+        "no": 1.0
+      }
+    },
+    "type_reaction": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.72,
+      "probabilities": {
+        "yes": 0.14,
+        "no": 0.86
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 2385,
+    "output_tokens": 425
+  }
+}

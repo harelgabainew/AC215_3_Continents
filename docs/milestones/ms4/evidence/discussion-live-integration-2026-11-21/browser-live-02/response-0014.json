@@ -1,0 +1,1154 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/1099a5143c45f83d2c1a1ef212fb61af",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "job_id": "1099a5143c45f83d2c1a1ef212fb61af",
+    "input_revision": "34c0f8f457994623e6889f078d39bda9f71f5cb0e2fa1a57ee5a7a2d92450386",
+    "revision": 141,
+    "status": "running",
+    "created_at": "2026-11-21T10:11:16.049925Z",
+    "updated_at": "2026-11-21T10:12:15.545500Z",
+    "expires_at": "2026-11-28T10:11:16.049925Z",
+    "deadline_at": "2026-11-21T12:11:16.049925Z",
+    "time_context": {
+      "analyzed_at": "2026-11-21T10:11:16.049925Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    },
+    "request": {
+      "schema_version": "discussion-1.0",
+      "main_post": {
+        "id": "post",
+        "author": "Post author",
+        "text": "U.S. unemployment increased from May to June 2020.",
+        "reply_to": null
+      },
+      "comments": [
+        {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "Exactly. Unemployment went up.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_2",
+          "author": "Participant B",
+          "text": "Everyone I know was struggling to find work.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_3",
+          "author": "Participant C",
+          "text": "Unemployment fell from 13.2% to 11%.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_4",
+          "author": "Participant D",
+          "text": "Absolutely right! 👍",
+          "reply_to": "post"
+        }
+      ],
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "stages": [
+      {
+        "id": "classify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_3",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_3",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_4",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_4",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "assemble",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "support",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "oppose",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "arbiter",
+        "status": "running",
+        "attempts": 1,
+        "error_code": null
+      }
+    ],
+    "result": {
+      "schema_version": "discussion-1.0",
+      "target": {
+        "source_id": "post",
+        "author": "Post author",
+        "text": "U.S. unemployment increased from May to June 2020.",
+        "kind": "descriptive"
+      },
+      "sources": [
+        {
+          "source": {
+            "id": "post",
+            "author": "Post author",
+            "text": "U.S. unemployment increased from May to June 2020.",
+            "reply_to": null
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "descriptive",
+            "uncertainties": [
+              "spans:start_1: low_selected_probability",
+              "spans:end_1: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "post:C1",
+              "source_id": "post",
+              "text": "U.S. unemployment increased from May to June 2020",
+              "start": 0,
+              "end": 49,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "4cadc189-7675-513d-9a18-15e840a8b872",
+            "execution_mode": "live",
+            "submitted_text": "U.S. unemployment increased from May to June 2020.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [
+              {
+                "claim": {
+                  "claim_id": "C1",
+                  "claim_text": "U.S. unemployment increased from May to June 2020",
+                  "metric": "Unemployment Rate",
+                  "series_id": "UNRATE",
+                  "geography": "United States",
+                  "period_a": "2020-05-01",
+                  "period_b": "2020-06-01",
+                  "aggregation": "Exact observation comparison",
+                  "transformation": "absolute_change",
+                  "comparison_basis": "point",
+                  "operator": "higher",
+                  "claimed_quantity": null,
+                  "claimed_quantity_unit": null,
+                  "unit": "Percent",
+                  "unresolved_fields": [],
+                  "parser_version": "jev-separated-layers-v2-last-month",
+                  "resolved_periods": [],
+                  "temporal_issue": null,
+                  "verification_check": {
+                    "kind": "compare",
+                    "left": {
+                      "series": [
+                        "UNRATE"
+                      ],
+                      "transform": "level",
+                      "magnitude": false,
+                      "daily": null
+                    },
+                    "right": null,
+                    "periods": [
+                      "2020-05",
+                      "2020-06"
+                    ],
+                    "operator": "higher",
+                    "quantity": null,
+                    "measure": "absolute",
+                    "scale": "1",
+                    "direction": 1
+                  }
+                },
+                "eligibility": "in_scope",
+                "verdict": "REFUTED",
+                "reasons": [],
+                "observations": [
+                  {
+                    "observation_id": "UNRATE:2020-05-01",
+                    "series_id": "UNRATE",
+                    "date": "2020-05-01",
+                    "value": "13.2",
+                    "units": "Percent",
+                    "source": "FRED series/observations API",
+                    "provider": "FRED / U.S. Bureau of Labor Statistics",
+                    "acquired_at": "2026-11-21T10:11:19.886539Z",
+                    "realtime_start": "2026-11-21",
+                    "realtime_end": "2026-11-21",
+                    "frequency": "Monthly",
+                    "seasonal_adjustment": "Seasonally Adjusted",
+                    "geography": "United States",
+                    "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                    "snapshot_id": null,
+                    "vintage_date": null
+                  },
+                  {
+                    "observation_id": "UNRATE:2020-06-01",
+                    "series_id": "UNRATE",
+                    "date": "2020-06-01",
+                    "value": "11.0",
+                    "units": "Percent",
+                    "source": "FRED series/observations API",
+                    "provider": "FRED / U.S. Bureau of Labor Statistics",
+                    "acquired_at": "2026-11-21T10:11:19.886539Z",
+                    "realtime_start": "2026-11-21",
+                    "realtime_end": "2026-11-21",
+                    "frequency": "Monthly",
+                    "seasonal_adjustment": "Seasonally Adjusted",
+                    "geography": "United States",
+                    "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                    "snapshot_id": null,
+                    "vintage_date": null
+                  }
+                ],
+                "calculation": {
+                  "operation": "UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+                  "expression": "UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+                  "result": "-2.2",
+                  "unit": "percentage points",
+                  "evidence_ids": [
+                    "UNRATE:2020-05-01",
+                    "UNRATE:2020-06-01"
+                  ],
+                  "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+                },
+                "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+                "selected_series": {
+                  "series_id": "UNRATE",
+                  "title": "Unemployment Rate",
+                  "units": "Percent",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "provider": "FRED / U.S. Bureau of Labor Statistics",
+                  "chunk_id": "UNRATE#0",
+                  "score": 0,
+                  "score_type": "exact series ID match",
+                  "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                  "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                  "reranking": {
+                    "status": "skipped",
+                    "model_version": "cross-encoder-16cd8f0835fdc919",
+                    "policy_version": "preserve-rules-dollar-basis-v2",
+                    "score": null,
+                    "original_rank": 1,
+                    "rank": 1
+                  },
+                  "snapshot_id": null
+                },
+                "grounding": {
+                  "model": "jev-1.14.0",
+                  "prompt_version": "argument-refined-time-2",
+                  "implementation": "jev",
+                  "version": "jev-separated-layers-v2-last-month"
+                }
+              }
+            ],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "U.S. unemployment increased from May to June 2020.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "U.S. unemployment increased from May to June 2020",
+                  "start": 0,
+                  "end": 49,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "self",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 49,
+                    "end": 50
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 7,
+                "input_tokens": 21083,
+                "output_tokens": 1979
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "verified",
+                "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+                "resolved_text": "U.S. unemployment increased from May to June 2020",
+                "source_context": {},
+                "result_id": "C1"
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:11:16.049925Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "Exactly. Unemployment went up.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "complete",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [
+            {
+              "id": "comment_1:C1",
+              "source_id": "comment_1",
+              "text": "Unemployment went up",
+              "start": 9,
+              "end": 29,
+              "attribution": "self",
+              "attributed_source_id": "comment_1",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "f8eaa930-1e77-5b17-a237-6ee1e3a30dec",
+            "execution_mode": "live",
+            "submitted_text": "Exactly. Unemployment went up.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Exactly. Unemployment went up.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Unemployment went up",
+                  "start": 9,
+                  "end": 29,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": "Exactly. ",
+                    "start": 0,
+                    "end": 9
+                  },
+                  {
+                    "text": ".",
+                    "start": 29,
+                    "end": 30
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 7,
+                "input_tokens": 19302,
+                "output_tokens": 1776
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "Unemployment went up",
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:11:16.049925Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "completed",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "Everyone I know was struggling to find work.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "attributes:stance_1: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_2:C1",
+              "source_id": "comment_2",
+              "text": "Everyone I know was struggling to find work",
+              "start": 0,
+              "end": 43,
+              "attribution": "self",
+              "attributed_source_id": "comment_2",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "a0b570ac-7638-5305-b057-a8df18c4b5a2",
+            "execution_mode": "live",
+            "submitted_text": "Everyone I know was struggling to find work.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Everyone I know was struggling to find work.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Everyone I know was struggling to find work",
+                  "start": 0,
+                  "end": 43,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 43,
+                    "end": 44
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 5,
+                "input_tokens": 5141,
+                "output_tokens": 651
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:11:16.049925Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Unemployment fell from 13.2% to 11%.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "complete",
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [
+            {
+              "id": "comment_3:C1",
+              "source_id": "comment_3",
+              "text": "Unemployment fell from 13.2% to 11%",
+              "start": 0,
+              "end": 35,
+              "attribution": "self",
+              "attributed_source_id": "comment_3",
+              "endorsement": "asserted",
+              "stance": "refutes",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "0e9229d4-7f4c-5f29-b3a1-68d325f0199f",
+            "execution_mode": "live",
+            "submitted_text": "Unemployment fell from 13.2% to 11%.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Unemployment fell from 13.2% to 11%.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Unemployment fell from 13.2% to 11%",
+                  "start": 0,
+                  "end": 35,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 35,
+                    "end": 36
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "spans:end_1"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 7,
+                "input_tokens": 20308,
+                "output_tokens": 1904
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "Unemployment fell from 13.2% to 11%",
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:11:16.049925Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "completed",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Absolutely right! 👍",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "complete",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "reaction"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "completed",
+          "error_code": null
+        }
+      ],
+      "citations": [
+        {
+          "id": "source:post",
+          "kind": "source",
+          "source_id": "post",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Post author: original contribution"
+        },
+        {
+          "id": "claim:post:C1",
+          "kind": "claim",
+          "source_id": "post",
+          "analysis_id": "4cadc189-7675-513d-9a18-15e840a8b872",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "post / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_1",
+          "kind": "source",
+          "source_id": "comment_1",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant A: original contribution"
+        },
+        {
+          "id": "claim:comment_1:C1",
+          "kind": "claim",
+          "source_id": "comment_1",
+          "analysis_id": "f8eaa930-1e77-5b17-a237-6ee1e3a30dec",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_1 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_2",
+          "kind": "source",
+          "source_id": "comment_2",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant B: original contribution"
+        },
+        {
+          "id": "claim:comment_2:C1",
+          "kind": "claim",
+          "source_id": "comment_2",
+          "analysis_id": "a0b570ac-7638-5305-b057-a8df18c4b5a2",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_2 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_3",
+          "kind": "source",
+          "source_id": "comment_3",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant C: original contribution"
+        },
+        {
+          "id": "claim:comment_3:C1",
+          "kind": "claim",
+          "source_id": "comment_3",
+          "analysis_id": "0e9229d4-7f4c-5f29-b3a1-68d325f0199f",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_3 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_4",
+          "kind": "source",
+          "source_id": "comment_4",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant D: original contribution"
+        }
+      ],
+      "roles": {
+        "support": {
+          "status": "completed",
+          "role": "support",
+          "summary": [
+            {
+              "text": "The discussion addresses the descriptive assertion that U.S. unemployment increased from May to June 2020, introduced by the post author and endorsed by Participant A and Participant D, with Participant B offering personal testimony regarding job search struggles.",
+              "citation_ids": [
+                "source:post",
+                "source:comment_1",
+                "source:comment_2",
+                "source:comment_4"
+              ]
+            },
+            {
+              "text": "While multiple participants express agreement or supportive sentiment, the central supporting premise asserted in the post is factually refuted by official data showing a decrease in unemployment, which corresponds with the counter-claim asserted by Participant C.",
+              "citation_ids": [
+                "claim:post:C1",
+                "source:comment_3",
+                "claim:comment_3:C1"
+              ]
+            }
+          ],
+          "contributions": [
+            {
+              "source_id": "post",
+              "summary": {
+                "text": "The post author asserts that U.S. unemployment increased from May to June 2020.",
+                "citation_ids": [
+                  "source:post",
+                  "claim:post:C1"
+                ]
+              },
+              "assessment": {
+                "text": "The post's claim is refuted by official FRED series UNRATE data, which shows the unemployment rate decreased from 13.2% in May 2020 to 11.0% in June 2020.",
+                "citation_ids": [
+                  "claim:post:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_1",
+              "summary": {
+                "text": "Participant A endorses the post and asserts that unemployment went up.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1"
+                ]
+              },
+              "assessment": {
+                "text": "The claim is unresolved and marked as needing clarification because it lacks specified dates, measures, or calculation schema.",
+                "citation_ids": [
+                  "claim:comment_1:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_2",
+              "summary": {
+                "text": "Participant B reports that everyone they knew was struggling to find work.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              },
+              "assessment": {
+                "text": "The statement represents an anecdotal report of personal circle observations and was skipped for factual verification rather than tested as a historical numerical claim.",
+                "citation_ids": [
+                  "claim:comment_2:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_3",
+              "summary": {
+                "text": "Participant C challenges the target by asserting that unemployment fell from 13.2% to 11%.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1"
+                ]
+              },
+              "assessment": {
+                "text": "The claim is recorded as needing clarification because it was not safely grounded to a verification schema, leaving its execution unresolved.",
+                "citation_ids": [
+                  "claim:comment_3:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_4",
+              "summary": {
+                "text": "Participant D expresses affirmative support for the post.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              },
+              "assessment": {
+                "text": "The contribution conveys supportive sentiment and reaction without introducing any verifiable numerical claims.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              }
+            }
+          ],
+          "conclusion": [
+            {
+              "text": "A supporting case rests primarily on the reported lived experiences of job-market difficulty and conversational endorsements from several participants.",
+              "citation_ids": [
+                "source:post",
+                "source:comment_1",
+                "source:comment_2",
+                "source:comment_4"
+              ]
+            },
+            {
+              "text": "However, the defensible strength of this support is critically undermined because the explicit supporting premise that U.S. unemployment rose over this interval is refuted by official monthly data, while opposing and alternative claims remain formally unresolved or grounded in individual anecdotes.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:comment_1:C1",
+                "claim:comment_2:C1",
+                "claim:comment_3:C1"
+              ]
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "prompt_version": "discussion-grounded-roles-2",
+          "error_code": null,
+          "evidence_revision": "668fa41114294fc9e1dab201a28fe0d0729b18b2dafd3673fd75c9627ea654f9",
+          "input_tokens": 4080,
+          "output_tokens": 2553,
+          "semantic_status": "not_evaluated"
+        },
+        "oppose": {
+          "status": "completed",
+          "role": "oppose",
+          "summary": [
+            {
+              "text": "The post asserts that U.S. unemployment increased from May to June 2020, a claim supported by Participants A, B, and D through agreement, personal anecdote, or endorsement.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "source:comment_1",
+                "source:comment_2",
+                "source:comment_4"
+              ]
+            },
+            {
+              "text": "In opposition, Participant C asserts that unemployment fell from 13.2% to 11%, while the factual check on the post's claim records that U.S. unemployment decreased between May and June 2020, resulting in a refuted verdict for the post.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:post:C1"
+              ]
+            }
+          ],
+          "contributions": [
+            {
+              "source_id": "post",
+              "summary": {
+                "text": "The Post author asserts that U.S. unemployment increased from May to June 2020.",
+                "citation_ids": [
+                  "source:post",
+                  "claim:post:C1"
+                ]
+              },
+              "assessment": {
+                "text": "The recorded verification check refutes this claim, reporting that the U.S. unemployment rate stood at 13.2% in May 2020 and 11.0% in June 2020, representing a decrease rather than an increase.",
+                "citation_ids": [
+                  "source:post",
+                  "claim:post:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_1",
+              "summary": {
+                "text": "Participant A agrees with the post, stating that unemployment went up.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1"
+                ]
+              },
+              "assessment": {
+                "text": "Participant A's assertion does not specify dates or metrics, and its verification status remains unresolved because it needs clarification.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_2",
+              "summary": {
+                "text": "Participant B reports that everyone they know was struggling to find work.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              },
+              "assessment": {
+                "text": "This contribution presents a personal anecdote limited to the speaker's social circle, which was skipped by the factual verifier and does not constitute a national historical numerical claim.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_3",
+              "summary": {
+                "text": "Participant C counters the post by asserting that unemployment fell from 13.2% to 11%.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1"
+                ]
+              },
+              "assessment": {
+                "text": "Although Participant C asserts that the rate decreased, the specific claim statement within this comment remains unresolved and marked as needing clarification due to lacking a grounded schema.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_4",
+              "summary": {
+                "text": "Participant D expresses enthusiastic agreement with the post using an affirming statement and a thumbs-up emoji.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              },
+              "assessment": {
+                "text": "Participant D provides an ungrounded reaction without independent factual or numerical assertions.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              }
+            }
+          ],
+          "conclusion": [
+            {
+              "text": "The strongest case opposing the post's descriptive target rests on the factual evaluation of the post itself, which directly refutes the claim of an unemployment increase between May and June 2020 using official series observations showing a decline from 13.2% to 11.0%.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1"
+              ]
+            },
+            {
+              "text": "While Participant C explicitly argues in opposition that unemployment fell from 13.2% to 11%, that specific comment statement was not independently validated by the system and remains unresolved; nevertheless, the supporting reactions and anecdotes offered by Participants A, B, and D fail to overturn the documented refutation of the post.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "source:comment_2",
+                "claim:comment_2:C1",
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "source:comment_4",
+                "claim:post:C1"
+              ]
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "prompt_version": "discussion-grounded-roles-2",
+          "error_code": null,
+          "evidence_revision": "668fa41114294fc9e1dab201a28fe0d0729b18b2dafd3673fd75c9627ea654f9",
+          "input_tokens": 4081,
+          "output_tokens": 2294,
+          "semantic_status": "not_evaluated"
+        },
+        "arbiter": {
+          "status": "pending",
+          "role": "arbiter",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        }
+      },
+      "evidence_revision": "668fa41114294fc9e1dab201a28fe0d0729b18b2dafd3673fd75c9627ea654f9",
+      "warnings": [
+        "Supplied author labels identify sources, not authenticated people.",
+        "Classification and expressed stance are model interpretations, not factual verdicts.",
+        "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+        "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+        "ERE is optional frozen in-sample statistical context; relationship validity and causation remain unassessed.",
+        "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+      ]
+    },
+    "error_code": null,
+    "warnings": [],
+    "status_url": "/api/v1/discussions/1099a5143c45f83d2c1a1ef212fb61af"
+  }
+}

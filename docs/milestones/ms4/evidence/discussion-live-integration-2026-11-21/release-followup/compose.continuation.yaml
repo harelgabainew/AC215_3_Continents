@@ -1,0 +1,18 @@
+# Explicit second development batch: keep the original evaluation-state volume
+# and shared $5 ledger. This override is not a production deployment profile.
+# Use after compose.discussion-evaluation.yaml from the repository root.
+services:
+  api:
+    image: antagonist-discussion-release-api:roles-v4
+    environment:
+      DISCUSSION_MAX_DAILY_JOBS: "17"
+  worker:
+    image: antagonist-discussion-release-api:roles-v4
+    environment:
+      DISCUSSION_MAX_DAILY_JOBS: "17"
+    command: [python, -u, /validation/evaluate_discussion_live.py, --worker, --allow-live,
+      --budget-ledger, /evidence/vertex-validation-budget.sqlite3,
+      --continuation-policy, /evidence/release-followup/budget-policy.json,
+      --output, "/evidence/${DISCUSSION_EVALUATION_RUN:?Choose a NEW evaluation run directory name}"]
+  web:
+    image: antagonist-discussion-release-web:ui-v2

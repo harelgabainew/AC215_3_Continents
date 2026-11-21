@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-11-21T10:07:01.833161+00:00",
+  "evidence_class": "real-provider generation component replay",
+  "independent_acceptance": false,
+  "full_pipeline": false,
+  "source_job_sha256": "62a07a7ade1501dccbe74e7aa02d3c69d9f174a9f9f0edb00ac6772df645ad78",
+  "source_job_id": "8d625921124d939450c2e787c63eef22",
+  "evidence_revision": "966b948d00147bd96446af90c93da00d9027d1412679ddd70312f1e79f8d0982",
+  "role": "support",
+  "provider": "vertex",
+  "model": "gemini-3.8-flash",
+  "budget_ledger": "vertex-validation-budget.sqlite3"
+}

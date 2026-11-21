@@ -1,0 +1,11 @@
+{
+  "scope": "first-party application files; third-party .venv excluded",
+  "file_count": 111,
+  "violations": [],
+  "passed": true,
+  "component": "api",
+  "expected_entrypoint_present": true,
+  "image_id": "sha256:edfc443cb3c1c3acaafbf87f10df97b196721b8763ff892136b38716ef42e156",
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:bb712cc7305657592f5eea930f211099cd22029cf6823ddd593a06df6140e947",
+  "captured_at": "2026-11-21T12:24:36.629074+00:00"
+}

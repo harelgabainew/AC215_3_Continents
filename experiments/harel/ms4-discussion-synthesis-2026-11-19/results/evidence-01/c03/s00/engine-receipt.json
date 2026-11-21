@@ -1,0 +1,152 @@
+{
+  "arm": "engine",
+  "source_id": "post",
+  "request_id": "dh-fc1320efe26f496ba6757ad032d0985e",
+  "started_at": "2026-11-19T21:55:03.086886+00:00",
+  "status": "ok",
+  "response": {
+    "schema_version": "0.10.0",
+    "analysis_id": "7d7b8ebd-3f22-4b43-88bd-f44832bbdd75",
+    "execution_mode": "live",
+    "submitted_text": "The government should prioritize reducing unemployment over controlling prices.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "The government should prioritize reducing unemployment over controlling prices.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "The government should prioritize reducing unemployment",
+          "start": 0,
+          "end": 54,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "non_quantitative",
+          "negated": false,
+          "date_context": "none",
+          "subject_context": "self"
+        },
+        {
+          "text": "controlling prices",
+          "start": 60,
+          "end": 78,
+          "id": "C2",
+          "assertion_mode": "alternative",
+          "statement_type": "non_quantitative",
+          "negated": false,
+          "date_context": "none",
+          "subject_context": "C1"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1"
+          ],
+          "conclusion_id": "C2",
+          "premise_combination": "all_of",
+          "relation": "contrast",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": null,
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "incomplete",
+        "outside_statement_spans": [
+          {
+            "text": " over ",
+            "start": 54,
+            "end": 60
+          },
+          {
+            "text": ".",
+            "start": 78,
+            "end": 79
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "C2:missing connective provenance",
+        "attributes_C2:C2_subject",
+        "count:count",
+        "joint_relation_C1:marker",
+        "model flagged incomplete/uncertain clause coverage",
+        "spans:end_1",
+        "spans:end_2",
+        "spans:start_2"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 7,
+        "input_tokens": 9938,
+        "output_tokens": 1361
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      },
+      {
+        "statement_id": "C2",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "unsupported",
+        "reason": "This relationship structure is not supported for factual gating.",
+        "assessment_status": "not_assessed",
+        "ere_status": "unsupported",
+        "ere_code": null,
+        "ere_message": null,
+        "ere_request": null,
+        "ere_response": null
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-19T21:55:03.105692Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "http_status": 200,
+  "echoed_request_id": "dh-fc1320efe26f496ba6757ad032d0985e",
+  "duration_seconds": 1.552
+}

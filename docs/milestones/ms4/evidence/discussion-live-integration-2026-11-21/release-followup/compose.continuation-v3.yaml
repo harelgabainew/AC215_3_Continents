@@ -1,0 +1,18 @@
+# Explicit second correction batch; preserve original named store and $5 ledger.
+services:
+  api:
+    image: antagonist-discussion-release-api:roles-v6
+    environment:
+      DISCUSSION_MAX_DAILY_JOBS: "20"
+      DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS: "8192"
+  worker:
+    image: antagonist-discussion-release-api:roles-v6
+    environment:
+      DISCUSSION_MAX_DAILY_JOBS: "20"
+      DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS: "8192"
+    command: [python, -u, /validation/evaluate_discussion_live.py, --worker, --allow-live,
+      --budget-ledger, /evidence/vertex-validation-budget.sqlite3,
+      --continuation-policy, /evidence/release-followup/budget-policy-v3.json,
+      --output, "/evidence/${DISCUSSION_EVALUATION_RUN:?Choose a NEW evaluation run directory name}"]
+  web:
+    image: antagonist-discussion-release-web:ui-v3

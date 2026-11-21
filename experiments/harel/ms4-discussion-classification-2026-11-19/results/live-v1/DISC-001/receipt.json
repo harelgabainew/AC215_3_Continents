@@ -1,0 +1,474 @@
+{
+  "case_id": "DISC-001",
+  "started_at": "2026-11-19T19:29:58.454414+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v1",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "Lower inflation always means prices are falling.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "Lower inflation always means prices are falling",
+            "start": 0,
+            "end": 47,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.97
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.96
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.98
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.9
+            },
+            "end_1": {
+              "choice": "T6",
+              "probability": 0.83
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.98
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.88
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "I agree. Lower inflation always means prices are falling.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "Lower inflation always means prices are falling",
+            "start": 9,
+            "end": 56,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:type_opinion",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          },
+          {
+            "field": "attributes:owner_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.97
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.55
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T9",
+              "probability": 0.56
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 0.62
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.95
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "I disagree because prices can keep rising when inflation slows.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "prices can keep rising when inflation slows",
+            "start": 19,
+            "end": 62,
+            "id": "c2:C1",
+            "source_id": "c2",
+            "attribution": "self",
+            "attributed_source_id": "c2",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.65
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.72
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.88
+            },
+            "end_1": {
+              "choice": "T10",
+              "probability": 0.72
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "refutes",
+              "probability": 0.99
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "That is nonsense, you idiot. Prices can rise while inflation slows.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "Prices can rise while inflation slows",
+            "start": 29,
+            "end": 66,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.89
+            },
+            "inflammatory": {
+              "choice": "insult",
+              "probability": 0.95
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T7",
+              "probability": 0.85
+            },
+            "end_1": {
+              "choice": "T13",
+              "probability": 0.71
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.96
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "refutes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion",
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": true,
+        "inflammatory_reason": {
+          "code": "insult",
+          "source_id": "c3",
+          "text": "That is nonsense, you idiot. Prices can rise while inflation slows.",
+          "start": 0,
+          "end": 67,
+          "scope": "whole_source_coarse"
+        }
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "I agree 👍",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.87
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.87
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.85
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 13,
+    "input_tokens": 20398,
+    "output_tokens": 3472,
+    "request_bytes": 54814
+  },
+  "duration_seconds": 3.261
+}

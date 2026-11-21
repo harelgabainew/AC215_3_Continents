@@ -1,0 +1,79 @@
+[
+  {
+    "sequence": 1,
+    "at": "2026-11-21T10:00:37.834Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/capabilities",
+    "status": 200
+  },
+  {
+    "sequence": 2,
+    "at": "2026-11-21T10:00:38.317Z",
+    "method": "POST",
+    "path": "/api/v1/discussions",
+    "status": 202
+  },
+  {
+    "sequence": 3,
+    "at": "2026-11-21T10:00:38.329Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 4,
+    "at": "2026-11-21T10:00:39.840Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 5,
+    "at": "2026-11-21T10:00:42.136Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 6,
+    "at": "2026-11-21T10:00:45.100Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 7,
+    "at": "2026-11-21T10:00:49.291Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 8,
+    "at": "2026-11-21T10:00:55.076Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 9,
+    "at": "2026-11-21T10:01:03.092Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 10,
+    "at": "2026-11-21T10:01:11.126Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  },
+  {
+    "sequence": 11,
+    "at": "2026-11-21T10:01:19.144Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/8d625921124d939450c2e787c63eef22",
+    "status": 200
+  }
+]

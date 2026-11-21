@@ -1,0 +1,70 @@
+{
+  "cap_usd": 5.0,
+  "accounted_usd": 0.089668,
+  "remaining_usd": 4.910332,
+  "calls": [
+    {
+      "id": "8edcb217048442ed92a30605221f8b7e",
+      "created": "2026-11-21T09:43:46.027533+00:00",
+      "reserved": 1159,
+      "charged": 1159,
+      "input_tokens": 1225,
+      "output_tokens": 64,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "9457e105c7fa46f48cde413f08989413",
+      "created": "2026-11-21T09:44:37.883687+00:00",
+      "reserved": 4759,
+      "charged": 651,
+      "input_tokens": 57,
+      "output_tokens": 162,
+      "status": "measured"
+    },
+    {
+      "id": "15b52316a3154597b0c77c09bb51a1e1",
+      "created": "2026-11-21T10:01:10.119291+00:00",
+      "reserved": 26757,
+      "charged": 26757,
+      "input_tokens": 15196,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "45e07cfc179941cca51aa846c2cdd2c4",
+      "created": "2026-11-21T10:01:13.734726+00:00",
+      "reserved": 26751,
+      "charged": 26751,
+      "input_tokens": 15187,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "27b16bb685444fe28072efe24384f7b4",
+      "created": "2026-11-21T10:07:02.446765+00:00",
+      "reserved": 26757,
+      "charged": 26757,
+      "input_tokens": 15196,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "b6e6d322108d477783645e3e42b8ea42",
+      "created": "2026-11-21T10:08:27.347060+00:00",
+      "reserved": 26757,
+      "charged": 7593,
+      "input_tokens": 4013,
+      "output_tokens": 1222,
+      "status": "measured"
+    }
+  ],
+  "pricing": {
+    "input_per_million_usd": "0.75",
+    "output_per_million_usd": "3.75",
+    "model": "gemini-3.8-flash",
+    "checked": "2026-11-21",
+    "valid_through": "2026-12-31",
+    "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+  },
+  "scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost."
+}

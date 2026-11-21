@@ -1,0 +1,35 @@
+{
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "PAYEMS increased from April 2020 to May 2020. UNRATE fell from April 2020 to May 2020."
+  },
+  "comments": [
+    {
+      "id": "c1",
+      "author": "Participant 1",
+      "text": "PAYEMS increased from April 2020 to May 2020. UNRATE did not fall from April 2020 to May 2020.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c2",
+      "author": "Participant 2",
+      "text": "PAYEMS did not increase from April 2020 to May 2020. UNRATE fell from April 2020 to May 2020.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c3",
+      "author": "Participant 3",
+      "text": "I agree with both statements.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c4",
+      "author": "Participant 4",
+      "text": "Were both changes measured over the same months?",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

@@ -1,0 +1,689 @@
+{
+  "case_id": "DISC-002",
+  "started_at": "2026-11-19T20:25:45.697716+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v3",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "UNRATE rose from March 2020 to March 2021.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "UNRATE rose from March 2020 to March 2021",
+            "start": 0,
+            "end": 41,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.85
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 0.98
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.99
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.95
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.88
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.84
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.98
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.82
+            },
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.94
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.54
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.67
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T0",
+              "end_token": "T8",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE rose from March 2020 to March 2021",
+                "start": 0,
+                "end": 41
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "UNRATE rose from March 2020 to March 2021.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE rose from March 2020 to March 2021",
+            "start": 0,
+            "end": 41,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          },
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.95
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.98
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.94
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.62
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.98
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.65
+            },
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.92
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.56
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.95
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.82
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T0",
+              "end_token": "T8",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE rose from March 2020 to March 2021",
+                "start": 0,
+                "end": 41
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "Wrong. UNRATE fell from March 2020 to March 2021.",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "review:slot_1",
+            "reason": "excluded_slot_boundary_inconsistency"
+          },
+          {
+            "field": "claims",
+            "reason": "initial_count_review_mismatch",
+            "initial_count": 1,
+            "retained_count": 0
+          },
+          {
+            "field": "review:kind_1",
+            "reason": "low_selected_probability",
+            "probability": 0.46
+          },
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 1.0
+            },
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T2",
+              "probability": 0.96
+            },
+            "end_1": {
+              "choice": "T10",
+              "probability": 0.78
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.84
+            },
+            "kind_1": {
+              "choice": "metadata",
+              "probability": 0.46
+            },
+            "start_1": {
+              "choice": "T2",
+              "probability": 0.92
+            },
+            "end_1": {
+              "choice": "T10",
+              "probability": 0.55
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "metadata",
+              "start_token": "T2",
+              "end_token": "T10",
+              "status": "excluded_metadata",
+              "span": null
+            }
+          ],
+          "retained_slots": []
+        },
+        "stance": "refutes",
+        "stance_policy": {
+          "selected_stance": "refutes",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "You idiots. UNRATE was higher in March 2021 than in March 2020.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE was higher in March 2021 than in March 2020",
+            "start": 12,
+            "end": 62,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 1.0
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.9
+            },
+            "inflammatory": {
+              "choice": "insult",
+              "probability": 0.75
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.95
+            },
+            "end_1": {
+              "choice": "T13",
+              "probability": 0.7
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.83
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.7
+            },
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.97
+            },
+            "end_1": {
+              "choice": "T13",
+              "probability": 0.62
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.97
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T3",
+              "end_token": "T13",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE was higher in March 2021 than in March 2020",
+                "start": 12,
+                "end": 62
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": true,
+        "inflammatory_reason": {
+          "code": "insult",
+          "source_id": "c3",
+          "text": "You idiots. UNRATE was higher in March 2021 than in March 2020.",
+          "start": 0,
+          "end": 63,
+          "scope": "whole_source_coarse"
+        }
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "What were the two recorded UNRATE values?",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "not_applicable",
+              "probability": 0.69
+            },
+            "stance": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.77
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.95
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.83
+            }
+          }
+        },
+        "status": "complete",
+        "span_review": null,
+        "stance": "neutral",
+        "stance_policy": {
+          "selected_stance": "neutral",
+          "target_context": "not_applicable",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "question"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 16,
+    "input_tokens": 36580,
+    "output_tokens": 5004,
+    "request_bytes": 111492
+  },
+  "duration_seconds": 3.722
+}

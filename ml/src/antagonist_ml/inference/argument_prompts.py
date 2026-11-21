@@ -156,7 +156,7 @@ def marker_candidates(text):
     }
 
 
-def attribute_request(text, statements):
+def attribute_request(text, statements, reference_date=None):
     q = {}
     ids = [s["id"] for s in statements]
     for s in statements:
@@ -174,7 +174,11 @@ def attribute_request(text, statements):
         )
         q[cid + "_type"] = choice(
             prefix
-            + "What kind of proposition is it? Future periods beyond reference date 2026-10-18 count as forecasts even when a conditional uses present tense.",
+            + (
+                f"What kind of proposition is it? Future periods beyond reference date {reference_date} count as forecasts even when a conditional uses present tense."
+                if reference_date is not None
+                else "What kind of proposition is it? No reference date was supplied. Explicit future predictions count as forecasts; do not invent a calendar reference date. Choose unknown when temporal classification depends on that missing context."
+            ),
             {
                 "historical_numeric": "Historical/present economic numerical or directional statement.",
                 "forecast": "Future economic prediction or scenario.",

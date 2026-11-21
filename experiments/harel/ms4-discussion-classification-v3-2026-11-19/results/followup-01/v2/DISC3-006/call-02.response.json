@@ -1,0 +1,43 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "start_1": {
+      "type": "choice",
+      "choice": "T0",
+      "confidence": 0.88,
+      "probabilities": {
+        "T0": 0.89,
+        "T1": 0.1,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.0,
+        "T5": 0.0,
+        "T6": 0.0,
+        "T7": 0.0,
+        "T8": 0.0,
+        "unresolved": 0.01
+      }
+    },
+    "end_1": {
+      "type": "choice",
+      "choice": "T7",
+      "confidence": 0.81,
+      "probabilities": {
+        "T0": 0.01,
+        "T1": 0.02,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.01,
+        "T5": 0.0,
+        "T6": 0.0,
+        "T7": 0.83,
+        "T8": 0.13,
+        "unresolved": 0.0
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 1830,
+    "output_tokens": 201
+  }
+}

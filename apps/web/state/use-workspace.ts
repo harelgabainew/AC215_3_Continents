@@ -1,5 +1,6 @@
 'use client';
 import type { LiveAnalysis } from '@/api/contracts';
+import { readSavedDiscussion } from '@/api/discussion-client';
 import {
   analyze,
   cases,
@@ -14,6 +15,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import {
   initialWorkflow,
   workflowReducer,
+  isDemoMode,
   type Stage,
   type InputMode,
 } from './workflow';
@@ -34,6 +36,20 @@ export function useWorkspace() {
     [question, setQuestion] = useState(demoQuestion),
     [sourceUrl, setSourceUrl] = useState('');
   const [workflow, dispatch] = useReducer(workflowReducer, initialWorkflow);
+  const [storageReady, setStorageReady] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    // Resolve browser persistence before mounting a costly Single claim readiness probe.
+    void Promise.resolve().then(() => {
+      if (!mounted) return;
+      if (readSavedDiscussion())
+        dispatch({ type: 'mode', mode: 'discussion_live' });
+      setStorageReady(true);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
   const {
     mode,
     step,
@@ -117,7 +133,7 @@ export function useWorkspace() {
     });
   }
   function run() {
-    if (mode === 'claim') return; // Live submission has its own component and state.
+    if (!isDemoMode(mode)) return; // Live submissions have their own components and state.
     setError('');
     if (mode === 'image' && !image) {
       setError('Choose a screenshot and enter its transcript.');
@@ -132,7 +148,11 @@ export function useWorkspace() {
         p++;
         if (p >= phaseLabels.length) {
           if (timer.current) clearInterval(timer.current);
-          dispatch({ type: 'demo-result', analysis: next, mode });
+          dispatch({
+            type: 'demo-result',
+            analysis: next,
+            mode: mode as 'discussion' | 'image',
+          });
           setEvidenceIds([]);
           setSynthesisOpen(false);
           setSelected('C1');
@@ -152,7 +172,12 @@ export function useWorkspace() {
     setPhase(0);
   }
   function changeMode(value: unknown) {
-    if (value !== 'claim' && value !== 'discussion' && value !== 'image')
+    if (
+      value !== 'claim' &&
+      value !== 'discussion' &&
+      value !== 'image' &&
+      value !== 'discussion_live'
+    )
       return;
     const m = value;
     cancel();
@@ -161,7 +186,7 @@ export function useWorkspace() {
     setEvidenceIds([]);
     setSynthesisOpen(false);
     if (m === 'image') setText('');
-    else if (m !== 'claim') {
+    else if (isDemoMode(m)) {
       setText(demoText);
       setQuestion(demoQuestion);
     }
@@ -265,6 +290,7 @@ export function useWorkspace() {
   }
 
   return {
+    storageReady,
     text,
     setText,
     question,

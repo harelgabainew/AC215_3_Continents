@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-11-21T10:26:42.025529+00:00",
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:58899d1683adc7beddfbfe6ea21068fb7f98f378999d8e817e157d14ab86b28a",
+  "network": "none for every test container",
+  "provider_credentials_mounted": false,
+  "attempts": [
+    {
+      "component": "api",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "3981 passed, 1 skipped; skipped because contract examples were omitted from tests target"
+    },
+    {
+      "component": "rag",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "87 passed, 2 opt-in skips"
+    },
+    {
+      "component": "ere",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "90 passed"
+    }
+  ],
+  "status": "intermediate offline candidate; generation.py changed after capture and omitted contract examples require restored test target rerun"
+}

@@ -1,0 +1,119 @@
+2026/11/21 14:24:02 http2: server: error reading preface from client //./pipe/dockerDesktopLinuxEngine: file has already been closed
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.87kB done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#3 DONE 0.9s
+
+#4 [internal] load metadata for docker.io/library/python:3.13-slim
+#4 DONE 1.2s
+
+#5 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#5 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 560B done
+#6 DONE 0.0s
+
+#7 [runtime  1/10] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#7 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.0s done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 3.82MB 0.1s done
+#8 DONE 0.2s
+
+#9 [runtime  2/10] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#9 CACHED
+
+#10 [runtime  3/10] WORKDIR /app
+#10 CACHED
+
+#11 [runtime  7/11] COPY ml/src ml/src
+#11 CACHED
+
+#12 [runtime  4/11] COPY packages/contracts/pyproject.toml packages/contracts/pyproject.toml
+#12 CACHED
+
+#13 [runtime  5/11] COPY packages/contracts/src packages/contracts/src
+#13 CACHED
+
+#14 [runtime  6/11] COPY ml/pyproject.toml ml/uv.lock ml/
+#14 CACHED
+
+#15 [runtime  8/11] COPY configs configs
+#15 CACHED
+
+#16 [runtime  9/11] COPY services/api/pyproject.toml services/api/uv.lock services/api/
+#16 CACHED
+
+#17 [runtime 10/11] COPY services/api/src services/api/src
+#17 CACHED
+
+#18 [runtime 11/11] RUN uv sync --project services/api --locked --no-dev
+#18 CACHED
+
+#19 [tests  1/11] RUN uv sync --project services/api --locked
+#19 0.607 Resolved 40 packages in 26ms
+#19 1.076 Downloading pygments (1.2MiB)
+#19 1.556  Downloaded pygments
+#19 1.557 Prepared 4 packages in 861ms
+#19 1.732 Installed 6 packages in 174ms
+#19 1.732  + coverage==7.13.1
+#19 1.732  + iniconfig==2.3.1
+#19 1.732  + packaging==26.3
+#19 1.732  + pluggy==1.7.0
+#19 1.732  + pygments==2.21.0
+#19 1.732  + pytest==8.4.2
+#19 DONE 1.8s
+
+#20 [tests  2/11] COPY packages/contracts/schemas packages/contracts/schemas
+#20 DONE 0.1s
+
+#21 [tests  3/11] COPY packages/contracts/examples packages/contracts/examples
+#21 DONE 0.1s
+
+#22 [tests  4/11] COPY ml/data/evaluation ml/data/evaluation
+#22 DONE 0.1s
+
+#23 [tests  5/11] COPY ml/data/examples ml/data/examples
+#23 DONE 0.1s
+
+#24 [tests  6/11] COPY tests tests
+#24 DONE 0.1s
+
+#25 [tests  7/11] COPY pytest.ini pytest.ini
+#25 DONE 0.0s
+
+#26 [tests  8/11] COPY scripts scripts
+#26 DONE 0.1s
+
+#27 [tests  9/11] COPY services/rag_api/fred.py services/rag_api/fred.py
+#27 DONE 0.0s
+
+#28 [tests 10/11] COPY services/rag_api/cleaning.py services/rag_api/cleaning.py
+#28 DONE 0.0s
+
+#29 [tests 11/11] COPY golden_dataset golden_dataset
+#29 DONE 0.1s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 0.8s done
+#30 exporting manifest sha256:fb8b5dfe34d0c9dfaba692bdcbdf7af57e852dad8379ac787cb3cfa71bdd590a 0.0s done
+#30 exporting config sha256:be45ec60a04ae09b4ce53c06bfccb54e2ac6f0872199b3702222aea9e182ee94 0.0s done
+#30 exporting attestation manifest sha256:45304587d71ab0fa85218be17014bef2cf45c91584ac817d3b30ea1a09d423ec 0.0s done
+#30 exporting manifest list sha256:a8d904c5f7568aa689d34fca8d15136adfbca86cc9fd1caa66eda6f8770837f2 0.0s done
+#30 naming to docker.io/library/antagonist-ms4-coverage-api:20261121t122400z done
+#30 unpacking to docker.io/library/antagonist-ms4-coverage-api:20261121t122400z
+#30 unpacking to docker.io/library/antagonist-ms4-coverage-api:20261121t122400z 0.6s done
+#30 DONE 1.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/bfnluan9vyuyfebo89knvekdc

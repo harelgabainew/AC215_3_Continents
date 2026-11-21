@@ -1,0 +1,29 @@
+[
+  {
+    "component": "api",
+    "name": "antagonist-discussion-api-tests",
+    "id": "sha256:7441ae77c1b911dbc5a05fabba0d2e8d2d8acf535bf303fe90a029dd99709766",
+    "repo_digests": [
+      "antagonist-discussion-api-tests@sha256:7441ae77c1b911dbc5a05fabba0d2e8d2d8acf535bf303fe90a029dd99709766"
+    ],
+    "created": "2026-11-21T10:00:18.404219288Z"
+  },
+  {
+    "component": "rag",
+    "name": "antagonist-discussion-rag-tests",
+    "id": "sha256:61fec0fae0cc4c9c497c708ba81213f741147edbc96420353ed5e4da2b22b061",
+    "repo_digests": [
+      "antagonist-discussion-rag-tests@sha256:61fec0fae0cc4c9c497c708ba81213f741147edbc96420353ed5e4da2b22b061"
+    ],
+    "created": "2026-11-21T10:01:02.152214008Z"
+  },
+  {
+    "component": "ere",
+    "name": "antagonist-discussion-ere-tests",
+    "id": "sha256:f2529666a8967579f9340dd74c12fbae3e95c1317cc1f6f6e64ab9bfd9c0131f",
+    "repo_digests": [
+      "antagonist-discussion-ere-tests@sha256:f2529666a8967579f9340dd74c12fbae3e95c1317cc1f6f6e64ab9bfd9c0131f"
+    ],
+    "created": "2026-11-21T10:00:15.988383037Z"
+  }
+]

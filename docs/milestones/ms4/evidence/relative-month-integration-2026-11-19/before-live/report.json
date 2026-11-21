@@ -1,0 +1,249 @@
+{
+  "scope": "Agent-authored development challenge, not human-reviewed holdout or model accuracy",
+  "started_at": "2026-11-19T18:52:07.113300+00:00",
+  "commit": "b27cbb49a3b0cabb8be92c571f35996213f4e20e",
+  "source_hashes": {
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\challenge_cases.json": "a4378dba2b9508b2bebea5e1a2efa23685a7f60f5b50942faf8b4e4716790bd0",
+    "configs\\fred_catalog.json": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "tests\\argument_arithmetic.py": "0c9ceb1169f2a6d56cb9f43c25b5e7b34d346dcbd88fc537faa70b6a83cc1fc9",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\arithmetic_audit.py": "28b4d72d628cdfff7909dc707230c858ebf544df767ad5ad4bca613bfb812532",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\baseline_evaluator.py": "544a0f67d47400362eb4fa3bc5dc8c35554b917046cd5dd89ce6f17e3c6998d2",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\collect_logs.py": "2823fc69658443639d001c9df1e1dd1492d081397a001f318398c5045e751d13",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\monitor.py": "c479dea4e356f035e43f1c805bc568989d83bea1cde74352b0a1ff12aaa2d08c",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\relative_date_candidate.py": "d7f5752bd3f3254ecd70c20d64a8857e6a5858bc20097c0154bc3b9fc4a0bd75",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\rescore.py": "774a1343ec6c478508e4e5fdf792f46d9d6d4d30b2124d8cd092c215e5384215",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\run_evaluation.py": "f6295df49b06b7cc99deb33934a087a35f1ab28fb977c80a74e03b1d541aae73",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_arithmetic_audit.py": "c1e7827c96c54ee2acf32b57f3142f11f04e47756a8398a936c4d850247a587a",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_evaluation.py": "1e227fcab095129606a03b2aaeca21515bac456561c09c88fa622937f66fc8d6",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_monitor.py": "77dfe0ef0f1477bc8ed66191b3ca0421dd369d8d672a64e20adf04eb940d542e",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_relative_date_candidate.py": "cdce9cbbaacdf717b2233dbbfd5fa1df114281cfb552785886d5828d42fe1fbb",
+    "services\\api\\uv.lock": "1b41c2f673702d16bc20ed2bd6d6041506c11d989763529693260d18e1bad735",
+    "services\\rag_api\\uv.lock": "077b1e3c49a75ea235e014d425062a061f8fbbed47a45ad87652834930cb6e5a",
+    "services\\ere\\uv.lock": "a425f7b28feaf64f16e17f6627b31a264b352c0274914b963a2adc7f34919d7d",
+    "packages\\contracts\\src\\antagonist_contracts\\models.py": "5e07143beaf7f407e264f9119fdd42564142ede8919c9c89713709af8e94907d"
+  },
+  "case_ids": [
+    "MS4-CH-018"
+  ],
+  "cases": [
+    {
+      "id": "MS4-CH-018",
+      "request": {
+        "text": "UNRATE fell from May 2020 to last month.",
+        "input_type": "single_claim",
+        "reference_date": "2020-07-15",
+        "time_zone": "UTC"
+      },
+      "http_status": 200,
+      "request_id": "5fd4f6c356f04540924308e7b705894e",
+      "response": {
+        "schema_version": "0.10.0",
+        "analysis_id": "dfebea4e-d873-4596-8c4d-4694d2005fc9",
+        "execution_mode": "live",
+        "submitted_text": "UNRATE fell from May 2020 to last month.",
+        "snapshot_id": null,
+        "model_version": null,
+        "verifier_version": "fred-calculations-5",
+        "catalog_version": "fred-calculations-5",
+        "claim_results": [],
+        "argument": {
+          "schema_version": "argument-1.0",
+          "submitted_text": "UNRATE fell from May 2020 to last month.",
+          "status": "partial",
+          "statements": [
+            {
+              "text": "UNRATE fell from May 2020 to last month",
+              "start": 0,
+              "end": 39,
+              "id": "C1",
+              "assertion_mode": "asserted",
+              "statement_type": "historical_numeric",
+              "negated": false,
+              "date_context": "self",
+              "subject_context": "self"
+            }
+          ],
+          "links": [],
+          "disjunction": [],
+          "coverage": {
+            "model_assessment": "complete",
+            "outside_statement_spans": [
+              {
+                "text": ".",
+                "start": 39,
+                "end": 40
+              }
+            ],
+            "completeness_certified": false,
+            "reason": "All source spans retained; semantic completeness requires evaluation/review."
+          },
+          "uncertainties": [
+            "spans:end_1"
+          ],
+          "provenance": {
+            "model": "jev-1.14.0",
+            "adapter": "argument-v2-refined",
+            "mode": "raw",
+            "prompt_version": "argument-refined-targeted-1",
+            "compiler_version": "jev-separated-layers-v1",
+            "model_calls": 7,
+            "input_tokens": 15522,
+            "output_tokens": 1729
+          }
+        },
+        "executions": [
+          {
+            "statement_id": "C1",
+            "status": "needs_clarification",
+            "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+            "resolved_text": "UNRATE fell from May 2020 to last month",
+            "source_context": {},
+            "result_id": null
+          }
+        ],
+        "relationships": [],
+        "warnings": [
+          "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+          "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+          "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+        ],
+        "time_context": {
+          "analyzed_at": "2026-11-19T18:52:12.863284Z",
+          "reference_date": "2020-07-15",
+          "time_zone": "UTC",
+          "reference_source": "user_supplied",
+          "week_starts_on": "Monday",
+          "observation_policy": "exact_periods"
+        }
+      },
+      "scores": {
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [
+            "C1",
+            "execution:C1"
+          ],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": false,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": null,
+              "transform": null,
+              "periods": null,
+              "kind": null,
+              "operator": null
+            }
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": false,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored.",
+        "evaluation_complete": true
+      },
+      "seconds": 1.644
+    }
+  ],
+  "base_url": "http://127.0.0.1:5175",
+  "summary": {
+    "attempted": 1,
+    "responses_scored": 1,
+    "request_or_scoring_errors": 0,
+    "graph_exact": 1,
+    "all_scored_checks_passed": 0,
+    "stage_failure_cases": {
+      "extraction": 0,
+      "interpretation": 1,
+      "verification": 0,
+      "routing": 0
+    },
+    "interpretation": {
+      "failed": 1
+    },
+    "arithmetic": {},
+    "dependency_error_cases": 0,
+    "evaluation_incomplete_cases": 0
+  },
+  "rag_before": [
+    200,
+    "d3060f4bde7c4a6e9e18b931fa239423",
+    {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "reranker": {
+        "mode": "active",
+        "available": true,
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "error_type": null,
+        "counts": {
+          "compared": 17,
+          "skipped": 60
+        }
+      }
+    }
+  ],
+  "api_readiness": [
+    200,
+    "556921734b6546f195275d467d62f017",
+    {
+      "ready": true,
+      "mode": "live",
+      "series_count": 1000,
+      "natural_language_series": [
+        "CPIAUCSL",
+        "UNRATE",
+        "DGS30",
+        "PAYEMS"
+      ]
+    }
+  ],
+  "rag_after": [
+    200,
+    "c40da1a5e60240afa4bfa1c457a9365c",
+    {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "reranker": {
+        "mode": "active",
+        "available": true,
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "error_type": null,
+        "counts": {
+          "compared": 18,
+          "skipped": 61
+        }
+      }
+    }
+  ],
+  "runtime_identity_stable": true,
+  "source_hashes_unchanged": true,
+  "finished_at": "2026-11-19T18:52:14.514551+00:00"
+}

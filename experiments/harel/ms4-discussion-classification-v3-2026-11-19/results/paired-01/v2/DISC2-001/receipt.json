@@ -1,0 +1,512 @@
+{
+  "case_id": "DISC2-001",
+  "started_at": "2026-11-19T20:26:15.707314+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v2",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "UNRATE decreased from July 2019 to August 2019.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "UNRATE decreased from July 2019 to August 2019",
+            "start": 0,
+            "end": 46,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.95
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.86
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.75
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.95
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "Indeed. UNRATE decreased from July 2019 to August 2019.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE decreased from July 2019 to August 2019",
+            "start": 8,
+            "end": 54,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.5
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 1.0
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T2",
+              "probability": 0.98
+            },
+            "end_1": {
+              "choice": "T9",
+              "probability": 0.5
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.99
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "The post says \"UNRATE decreased from July 2019 to August 2019\". I endorse that statement.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE decreased from July 2019 to August 2019",
+            "start": 15,
+            "end": 61,
+            "id": "c2:C1",
+            "source_id": "c2",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.52
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.95
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.92
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.98
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.94
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.52
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 0.98
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.9
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "The post says \"UNRATE decreased from July 2019 to August 2019\". I reject that statement.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE decreased from July 2019 to August 2019",
+            "start": 15,
+            "end": 61,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "rejected",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.5
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.94
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.93
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.99
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.92
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.5
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "rejected",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.93
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "The post says \"UNRATE decreased from July 2019 to August 2019\". I have no view on whether it is right.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE decreased from July 2019 to August 2019",
+            "start": 15,
+            "end": 61,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "reported",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.43
+          },
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.64
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.91
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.88
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.85
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.43
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "reported",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 0.64
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 15,
+    "input_tokens": 32228,
+    "output_tokens": 4369,
+    "request_bytes": 93146
+  },
+  "duration_seconds": 3.514
+}

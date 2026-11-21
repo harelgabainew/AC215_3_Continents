@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 
 def test_runtime_import_boundary():
-    forbidden=('tests','experiments','antagonist_ml.inference.grounding','antagonist_ml.inference.composition','antagonist_api.orchestration.analysis_pipeline')
+    forbidden=('tests','experiments','golden_dataset','antagonist_ml.inference.grounding','antagonist_ml.inference.composition','antagonist_api.orchestration.analysis_pipeline')
     for directory in ['ml/src','services/api/src','packages/contracts/src']:
         for path in (ROOT/directory).rglob('*.py'):
             tree=ast.parse(path.read_text(encoding='utf-8'))

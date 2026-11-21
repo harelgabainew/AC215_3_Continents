@@ -1,0 +1,1030 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/ba2a70abbbd8935f9b05354904f969ce",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "job_id": "ba2a70abbbd8935f9b05354904f969ce",
+    "input_revision": "d1b31d344471a2f403ebfb01456e63daabc125086f4eae01ef7aef7ad10fc1ce",
+    "revision": 85,
+    "status": "running",
+    "created_at": "2026-11-21T12:06:16.650524Z",
+    "updated_at": "2026-11-21T12:06:33.136603Z",
+    "expires_at": "2026-11-28T12:06:16.650524Z",
+    "deadline_at": "2026-11-21T14:06:16.650524Z",
+    "time_context": {
+      "analyzed_at": "2026-11-21T12:06:16.650524Z",
+      "reference_date": "2026-11-05",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    },
+    "request": {
+      "schema_version": "discussion-1.0",
+      "main_post": {
+        "id": "post",
+        "author": "Post author",
+        "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+        "reply_to": null
+      },
+      "comments": [
+        {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_2",
+          "author": "Participant B",
+          "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_3",
+          "author": "Participant C",
+          "text": "Helping people find work should come before controlling prices.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_4",
+          "author": "Participant D",
+          "text": "Does that establish a causal link?",
+          "reply_to": "post"
+        }
+      ],
+      "reference_date": "2026-11-05",
+      "time_zone": "UTC"
+    },
+    "stages": [
+      {
+        "id": "classify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_2",
+        "status": "running",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_3",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_3",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_4",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_4",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "assemble",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "support",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "oppose",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "arbiter",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      }
+    ],
+    "result": {
+      "schema_version": "discussion-1.0",
+      "target": {
+        "source_id": "post",
+        "author": "Post author",
+        "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+        "kind": "descriptive"
+      },
+      "sources": [
+        {
+          "source": {
+            "id": "post",
+            "author": "Post author",
+            "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+            "reply_to": null
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "descriptive",
+            "uncertainties": [
+              "spans:end_2: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "post:C1",
+              "source_id": "post",
+              "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+              "start": 0,
+              "end": 70,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            },
+            {
+              "id": "post:C2",
+              "source_id": "post",
+              "text": "UNRATE fell from May 2020 to June 2020",
+              "start": 83,
+              "end": 121,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C2"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "775207c6-4b7b-5503-ae74-4bbe15e566a2",
+            "execution_mode": "live",
+            "submitted_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [
+              {
+                "claim": {
+                  "claim_id": "C1",
+                  "claim_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+                  "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+                  "series_id": "CPIAUCSL",
+                  "geography": "United States",
+                  "period_a": "2020-05-01",
+                  "period_b": "2020-06-01",
+                  "aggregation": "Exact observation comparison",
+                  "transformation": "absolute_change",
+                  "comparison_basis": "point",
+                  "operator": "more",
+                  "claimed_quantity": "0.4",
+                  "claimed_quantity_unit": "percent",
+                  "unit": "Index 1982-1984=100",
+                  "unresolved_fields": [],
+                  "parser_version": "jev-separated-layers-v2-last-month",
+                  "resolved_periods": [],
+                  "temporal_issue": null,
+                  "verification_check": {
+                    "kind": "change",
+                    "left": {
+                      "series": [
+                        "CPIAUCSL"
+                      ],
+                      "transform": "level",
+                      "magnitude": false,
+                      "daily": null
+                    },
+                    "right": null,
+                    "periods": [
+                      "2020-05",
+                      "2020-06"
+                    ],
+                    "operator": "more",
+                    "quantity": "0.4",
+                    "measure": "percent",
+                    "scale": "1",
+                    "direction": 1
+                  }
+                },
+                "eligibility": "in_scope",
+                "verdict": "SUPPORTED",
+                "reasons": [],
+                "observations": [
+                  {
+                    "observation_id": "CPIAUCSL:2020-05-01",
+                    "series_id": "CPIAUCSL",
+                    "date": "2020-05-01",
+                    "value": "255.802",
+                    "units": "Index 1982-1984=100",
+                    "source": "FRED series/observations API",
+                    "provider": "FRED / U.S. Bureau of Labor Statistics",
+                    "acquired_at": "2026-11-21T12:06:21.293981Z",
+                    "realtime_start": "2026-11-21",
+                    "realtime_end": "2026-11-21",
+                    "frequency": "Monthly",
+                    "seasonal_adjustment": "Seasonally Adjusted",
+                    "geography": "United States",
+                    "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+                    "snapshot_id": null,
+                    "vintage_date": null
+                  },
+                  {
+                    "observation_id": "CPIAUCSL:2020-06-01",
+                    "series_id": "CPIAUCSL",
+                    "date": "2020-06-01",
+                    "value": "257.042",
+                    "units": "Index 1982-1984=100",
+                    "source": "FRED series/observations API",
+                    "provider": "FRED / U.S. Bureau of Labor Statistics",
+                    "acquired_at": "2026-11-21T12:06:21.293981Z",
+                    "realtime_start": "2026-11-21",
+                    "realtime_end": "2026-11-21",
+                    "frequency": "Monthly",
+                    "seasonal_adjustment": "Seasonally Adjusted",
+                    "geography": "United States",
+                    "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+                    "snapshot_id": null,
+                    "vintage_date": null
+                  }
+                ],
+                "calculation": {
+                  "operation": "CPIAUCSL 2020-05, 2020-06: directed change 0.48475 more 0.4 (percent); observations 255.802 to 257.042 — holds",
+                  "expression": "CPIAUCSL 2020-05, 2020-06: directed change 0.48475 more 0.4 (percent); observations 255.802 to 257.042 — holds",
+                  "result": "0.48475",
+                  "unit": "percent change",
+                  "evidence_ids": [
+                    "CPIAUCSL:2020-05-01",
+                    "CPIAUCSL:2020-06-01"
+                  ],
+                  "interpretation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2020-05, 2020-06: directed change 0.48475 more 0.4 (percent); observations 255.802 to 257.042 — holds The numeric result displays the first reading; all readings above determine the verdict."
+                },
+                "explanation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2020-05, 2020-06: directed change 0.48475 more 0.4 (percent); observations 255.802 to 257.042 — holds",
+                "selected_series": {
+                  "series_id": "CPIAUCSL",
+                  "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+                  "units": "Index 1982-1984=100",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "provider": "FRED / U.S. Bureau of Labor Statistics",
+                  "chunk_id": "CPIAUCSL#0",
+                  "score": 0,
+                  "score_type": "exact series ID match",
+                  "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                  "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+                  "reranking": {
+                    "status": "skipped",
+                    "model_version": "cross-encoder-16cd8f0835fdc919",
+                    "policy_version": "preserve-rules-dollar-basis-v2",
+                    "score": null,
+                    "original_rank": 1,
+                    "rank": 1
+                  },
+                  "snapshot_id": null
+                },
+                "grounding": {
+                  "model": "jev-1.14.0",
+                  "prompt_version": "argument-refined-time-2",
+                  "implementation": "jev",
+                  "version": "jev-separated-layers-v2-last-month"
+                }
+              },
+              {
+                "claim": {
+                  "claim_id": "C2",
+                  "claim_text": "UNRATE fell from May 2020 to June 2020",
+                  "metric": "Unemployment Rate",
+                  "series_id": "UNRATE",
+                  "geography": "United States",
+                  "period_a": "2020-05-01",
+                  "period_b": "2020-06-01",
+                  "aggregation": "Exact observation comparison",
+                  "transformation": "absolute_change",
+                  "comparison_basis": "point",
+                  "operator": "lower",
+                  "claimed_quantity": null,
+                  "claimed_quantity_unit": null,
+                  "unit": "Percent",
+                  "unresolved_fields": [],
+                  "parser_version": "jev-separated-layers-v2-last-month",
+                  "resolved_periods": [],
+                  "temporal_issue": null,
+                  "verification_check": {
+                    "kind": "compare",
+                    "left": {
+                      "series": [
+                        "UNRATE"
+                      ],
+                      "transform": "level",
+                      "magnitude": false,
+                      "daily": null
+                    },
+                    "right": null,
+                    "periods": [
+                      "2020-05",
+                      "2020-06"
+                    ],
+                    "operator": "lower",
+                    "quantity": null,
+                    "measure": "absolute",
+                    "scale": "1",
+                    "direction": -1
+                  }
+                },
+                "eligibility": "in_scope",
+                "verdict": "SUPPORTED",
+                "reasons": [],
+                "observations": [
+                  {
+                    "observation_id": "UNRATE:2020-05-01",
+                    "series_id": "UNRATE",
+                    "date": "2020-05-01",
+                    "value": "13.2",
+                    "units": "Percent",
+                    "source": "FRED series/observations API",
+                    "provider": "FRED / U.S. Bureau of Labor Statistics",
+                    "acquired_at": "2026-11-21T12:06:23.739102Z",
+                    "realtime_start": "2026-11-21",
+                    "realtime_end": "2026-11-21",
+                    "frequency": "Monthly",
+                    "seasonal_adjustment": "Seasonally Adjusted",
+                    "geography": "United States",
+                    "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                    "snapshot_id": null,
+                    "vintage_date": null
+                  },
+                  {
+                    "observation_id": "UNRATE:2020-06-01",
+                    "series_id": "UNRATE",
+                    "date": "2020-06-01",
+                    "value": "11.0",
+                    "units": "Percent",
+                    "source": "FRED series/observations API",
+                    "provider": "FRED / U.S. Bureau of Labor Statistics",
+                    "acquired_at": "2026-11-21T12:06:23.739102Z",
+                    "realtime_start": "2026-11-21",
+                    "realtime_end": "2026-11-21",
+                    "frequency": "Monthly",
+                    "seasonal_adjustment": "Seasonally Adjusted",
+                    "geography": "United States",
+                    "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                    "snapshot_id": null,
+                    "vintage_date": null
+                  }
+                ],
+                "calculation": {
+                  "operation": "UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+                  "expression": "UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+                  "result": "-2.2",
+                  "unit": "percentage points",
+                  "evidence_ids": [
+                    "UNRATE:2020-05-01",
+                    "UNRATE:2020-06-01"
+                  ],
+                  "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds The numeric result displays the first reading; all readings above determine the verdict."
+                },
+                "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+                "selected_series": {
+                  "series_id": "UNRATE",
+                  "title": "Unemployment Rate",
+                  "units": "Percent",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "provider": "FRED / U.S. Bureau of Labor Statistics",
+                  "chunk_id": "UNRATE#0",
+                  "score": 0,
+                  "score_type": "exact series ID match",
+                  "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                  "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                  "reranking": {
+                    "status": "skipped",
+                    "model_version": "cross-encoder-16cd8f0835fdc919",
+                    "policy_version": "preserve-rules-dollar-basis-v2",
+                    "score": null,
+                    "original_rank": 1,
+                    "rank": 1
+                  },
+                  "snapshot_id": null
+                },
+                "grounding": {
+                  "model": "jev-1.14.0",
+                  "prompt_version": "argument-refined-time-2",
+                  "implementation": "jev",
+                  "version": "jev-separated-layers-v2-last-month"
+                }
+              }
+            ],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+                  "start": 0,
+                  "end": 70,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "self",
+                  "subject_context": "self"
+                },
+                {
+                  "text": "UNRATE fell from May 2020 to June 2020",
+                  "start": 83,
+                  "end": 121,
+                  "id": "C2",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "self",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [
+                {
+                  "id": "L1",
+                  "premise_ids": [
+                    "C1"
+                  ],
+                  "conclusion_id": "C2",
+                  "premise_combination": "all_of",
+                  "relation": "asserted_inference",
+                  "inference_kind": "unspecified",
+                  "polarity": "positive",
+                  "connective": {
+                    "text": "therefore",
+                    "start": 72,
+                    "end": 81
+                  },
+                  "assessment_status": "not_assessed",
+                  "matched_rule_id": null
+                }
+              ],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": "; therefore, ",
+                    "start": 70,
+                    "end": 83
+                  },
+                  {
+                    "text": ".",
+                    "start": 121,
+                    "end": 122
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 11,
+                "input_tokens": 35434,
+                "output_tokens": 4222
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "verified",
+                "reason": "All reviewed readings agree: the claim is supported. CPIAUCSL 2020-05, 2020-06: directed change 0.48475 more 0.4 (percent); observations 255.802 to 257.042 — holds",
+                "resolved_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+                "source_context": {},
+                "result_id": "C1"
+              },
+              {
+                "statement_id": "C2",
+                "status": "verified",
+                "reason": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+                "resolved_text": "UNRATE fell from May 2020 to June 2020",
+                "source_context": {},
+                "result_id": "C2"
+              }
+            ],
+            "relationships": [
+              {
+                "link_id": "L1",
+                "required_statement_ids": [
+                  "C1",
+                  "C2"
+                ],
+                "gate": "passed",
+                "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+                "assessment_status": "not_assessed",
+                "ere_status": "completed",
+                "ere_code": "diagnostic_completed",
+                "ere_message": "Frozen in-sample statistical context; this does not establish causation or an effect in the submitted period.",
+                "ere_request": {
+                  "analysis_id": "775207c6-4b7b-5503-ae74-4bbe15e566a2",
+                  "link_id": "L1",
+                  "premise_statement_id": "C1",
+                  "conclusion_statement_id": "C2",
+                  "schema_version": "ere-service-1.0",
+                  "operation": "predictor_selection",
+                  "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+                  "target": {
+                    "series_id": "UNRATE",
+                    "transform": "level"
+                  },
+                  "predictor": {
+                    "series_id": "CPIAUCSL",
+                    "transform": "monthly_percentage_change"
+                  },
+                  "claim_window": {
+                    "start": "2020-05-01",
+                    "end": "2020-06-01"
+                  }
+                },
+                "ere_response": {
+                  "analysis_id": "775207c6-4b7b-5503-ae74-4bbe15e566a2",
+                  "link_id": "L1",
+                  "premise_statement_id": "C1",
+                  "conclusion_statement_id": "C2",
+                  "schema_version": "ere-service-1.0",
+                  "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+                  "status": "completed",
+                  "code": "diagnostic_completed",
+                  "message": "Frozen in-sample statistical context; this does not establish causation or an effect in the submitted period.",
+                  "result": {
+                    "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+                    "run_id": "337269060e00f6b9d79b3cd062d17d891c9c10a59d1d851e931ee99bbd5ae22e",
+                    "snapshot_id": "1622076668a96b251c7782c8c587f5716eff96125ef3396cb898fe0eea2525d9",
+                    "report_sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676",
+                    "data_vintage": "2026-11-05",
+                    "method_version": "monthly-adf-bic-1",
+                    "target": {
+                      "series_id": "UNRATE",
+                      "transform": "level"
+                    },
+                    "predictor": {
+                      "series_id": "CPIAUCSL",
+                      "transform": "monthly_percentage_change"
+                    },
+                    "target_variable": "unemployment",
+                    "predictor_variable": "cpi",
+                    "sample": {
+                      "start": "2000-08-01",
+                      "end": "2025-09-01",
+                      "nobs": 302
+                    },
+                    "selected_lags": 3,
+                    "predictor_retained": false,
+                    "controls": [
+                      {
+                        "variable": "industrial_production",
+                        "metric": {
+                          "series_id": "INDPRO",
+                          "transform": "monthly_percentage_change"
+                        }
+                      },
+                      {
+                        "variable": "policy_rate",
+                        "metric": {
+                          "series_id": "FEDFUNDS",
+                          "transform": "level"
+                        }
+                      },
+                      {
+                        "variable": "retail_sales",
+                        "metric": {
+                          "series_id": "RSAFS",
+                          "transform": "monthly_percentage_change"
+                        }
+                      },
+                      {
+                        "variable": "business_loans",
+                        "metric": {
+                          "series_id": "BUSLOANS",
+                          "transform": "monthly_percentage_change"
+                        }
+                      },
+                      {
+                        "variable": "oil_price",
+                        "metric": {
+                          "series_id": "MCOILWTICO",
+                          "transform": "level"
+                        }
+                      }
+                    ],
+                    "retained_predictors": [
+                      "industrial_production",
+                      "policy_rate",
+                      "business_loans"
+                    ],
+                    "selection_history": [
+                      {
+                        "removed": "start",
+                        "bic": "505.47714581931115",
+                        "nobs": 302
+                      },
+                      {
+                        "removed": "cpi",
+                        "bic": "489.25831184128856",
+                        "nobs": 302
+                      },
+                      {
+                        "removed": "oil_price",
+                        "bic": "473.0737320708672",
+                        "nobs": 302
+                      },
+                      {
+                        "removed": "retail_sales",
+                        "bic": "470.45021472689757",
+                        "nobs": 302
+                      }
+                    ],
+                    "bic": "470.45021472689757",
+                    "evaluation_mode": "in_sample",
+                    "causal_status": "not_established",
+                    "direction_status": "not_assessed",
+                    "uncertainty_status": "not_evaluated",
+                    "context_only": true,
+                    "limitations": [
+                      "In-sample predictor selection; no held-out forecast performance or calibrated intervals.",
+                      "Causation and the claimed effect direction are not established.",
+                      "CPI's selected transformation is explicit below; this is not the app's year-over-year inflation profile.",
+                      "Revised-data retrospective analysis; lags do not reconstruct historical release availability.",
+                      "Experimental seven-series profile, not a released application capability."
+                    ]
+                  }
+                }
+              }
+            ],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T12:06:16.650524Z",
+              "reference_date": "2026-11-05",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "classification:count: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_1:C1",
+              "source_id": "comment_1",
+              "text": "UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020",
+              "start": 22,
+              "end": 92,
+              "attribution": "self",
+              "attributed_source_id": "comment_1",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "196e676c-2b30-581d-a027-b8a95ef0fe2c",
+            "execution_mode": "live",
+            "submitted_text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020",
+                  "start": 22,
+                  "end": 92,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "self",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "incomplete",
+                "outside_statement_spans": [
+                  {
+                    "text": "In the United States, ",
+                    "start": 0,
+                    "end": 22
+                  },
+                  {
+                    "text": ".",
+                    "start": 92,
+                    "end": 93
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "model flagged incomplete/uncertain clause coverage",
+                "spans:start_1"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 7,
+                "input_tokens": 17994,
+                "output_tokens": 2077
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020",
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T12:06:16.650524Z",
+              "reference_date": "2026-11-05",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "spans:start_1: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_2:C1",
+              "source_id": "comment_2",
+              "text": "UNRATE increased from May 2020 to June 2020",
+              "start": 22,
+              "end": 65,
+              "attribution": "self",
+              "attributed_source_id": "comment_2",
+              "endorsement": "asserted",
+              "stance": "refutes",
+              "binding_status": "not_attempted",
+              "statement_id": null
+            }
+          ],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Helping people find work should come before controlling prices.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "unavailable",
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [],
+            "inflammatory_present": null,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Does that establish a causal link?",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "unavailable",
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [],
+            "inflammatory_present": null,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        }
+      ],
+      "citations": [
+        {
+          "id": "source:post",
+          "kind": "source",
+          "source_id": "post",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Post author"
+        },
+        {
+          "id": "source:comment_1",
+          "kind": "source",
+          "source_id": "comment_1",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant A"
+        },
+        {
+          "id": "source:comment_2",
+          "kind": "source",
+          "source_id": "comment_2",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant B"
+        },
+        {
+          "id": "source:comment_3",
+          "kind": "source",
+          "source_id": "comment_3",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant C"
+        },
+        {
+          "id": "source:comment_4",
+          "kind": "source",
+          "source_id": "comment_4",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant D"
+        }
+      ],
+      "roles": {
+        "support": {
+          "status": "pending",
+          "role": "support",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        },
+        "oppose": {
+          "status": "pending",
+          "role": "oppose",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        },
+        "arbiter": {
+          "status": "pending",
+          "role": "arbiter",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        }
+      },
+      "evidence_revision": "40b334cc810a4ef239067ba6428cc67dd0d98275d6e8a41fab81360ad9fde810",
+      "warnings": [
+        "Processing is incomplete. Source assertions are distinct from verified numerical results."
+      ]
+    },
+    "error_code": null,
+    "warnings": [],
+    "status_url": "/api/v1/discussions/ba2a70abbbd8935f9b05354904f969ce"
+  }
+}

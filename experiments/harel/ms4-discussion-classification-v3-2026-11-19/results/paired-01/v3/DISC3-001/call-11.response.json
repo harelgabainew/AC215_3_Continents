@@ -1,0 +1,117 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "coverage": {
+      "type": "choice",
+      "choice": "complete",
+      "confidence": 0.61,
+      "probabilities": {
+        "complete": 0.74,
+        "missing": 0.24,
+        "unclear": 0.02
+      }
+    },
+    "kind_1": {
+      "type": "choice",
+      "choice": "substantive",
+      "confidence": 0.63,
+      "probabilities": {
+        "substantive": 0.72,
+        "metadata": 0.04,
+        "unused": 0.21,
+        "unresolved": 0.03
+      }
+    },
+    "start_1": {
+      "type": "choice",
+      "choice": "T0",
+      "confidence": 0.84,
+      "probabilities": {
+        "T0": 0.85,
+        "T1": 0.07,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.0,
+        "T5": 0.0,
+        "T6": 0.01,
+        "T7": 0.0,
+        "T8": 0.0,
+        "T9": 0.0,
+        "unused": 0.06,
+        "unresolved": 0.01
+      }
+    },
+    "end_1": {
+      "type": "choice",
+      "choice": "T4",
+      "confidence": 0.74,
+      "probabilities": {
+        "T0": 0.01,
+        "T1": 0.02,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.76,
+        "T5": 0.01,
+        "T6": 0.0,
+        "T7": 0.0,
+        "T8": 0.05,
+        "T9": 0.02,
+        "unused": 0.11,
+        "unresolved": 0.02
+      }
+    },
+    "kind_2": {
+      "type": "choice",
+      "choice": "substantive",
+      "confidence": 0.73,
+      "probabilities": {
+        "substantive": 0.8,
+        "metadata": 0.05,
+        "unused": 0.14,
+        "unresolved": 0.01
+      }
+    },
+    "start_2": {
+      "type": "choice",
+      "choice": "T6",
+      "confidence": 0.78,
+      "probabilities": {
+        "T0": 0.05,
+        "T1": 0.01,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.0,
+        "T5": 0.03,
+        "T6": 0.8,
+        "T7": 0.0,
+        "T8": 0.0,
+        "T9": 0.0,
+        "unused": 0.1,
+        "unresolved": 0.01
+      }
+    },
+    "end_2": {
+      "type": "choice",
+      "choice": "T8",
+      "confidence": 0.65,
+      "probabilities": {
+        "T0": 0.0,
+        "T1": 0.0,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.03,
+        "T5": 0.01,
+        "T6": 0.02,
+        "T7": 0.01,
+        "T8": 0.68,
+        "T9": 0.06,
+        "unused": 0.17,
+        "unresolved": 0.02
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 3991,
+    "output_tokens": 597
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "environment": "model-bearing release image, existing local Chroma; not cloud deployment",
+  "ready": {
+    "ready": true,
+    "count": 1000,
+    "chunk_count": 1288,
+    "document_version": "sentence-notes120-overlap1-v2",
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "reranker": {
+      "mode": "active",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {}
+    }
+  },
+  "search_results": [
+    {
+      "id": "UEMPLT5",
+      "match_type": "semantic",
+      "reranking": {
+        "status": "applied",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": -11.628334999084473,
+        "original_rank": 1,
+        "rank": 1
+      }
+    },
+    {
+      "id": "UEMP15T26",
+      "match_type": "semantic",
+      "reranking": {
+        "status": "applied",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": -11.666239738464355,
+        "original_rank": 4,
+        "rank": 2
+      }
+    },
+    {
+      "id": "UEMP5TO14",
+      "match_type": "semantic",
+      "reranking": {
+        "status": "applied",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": -11.694366455078125,
+        "original_rank": 5,
+        "rank": 3
+      }
+    },
+    {
+      "id": "UEMP27OV",
+      "match_type": "semantic",
+      "reranking": {
+        "status": "applied",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": -11.761553764343262,
+        "original_rank": 2,
+        "rank": 4
+      }
+    },
+    {
+      "id": "UEMP15OV",
+      "match_type": "semantic",
+      "reranking": {
+        "status": "applied",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": -11.765070915222168,
+        "original_rank": 3,
+        "rank": 5
+      }
+    }
+  ],
+  "duration_seconds": 2.737,
+  "captured_at_utc": "2026-11-21T11:57:37.625039+00:00"
+}

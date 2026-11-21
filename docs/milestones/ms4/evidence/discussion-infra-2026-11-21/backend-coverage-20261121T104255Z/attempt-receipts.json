@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-11-21T10:45:40.249382+00:00",
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:b722da687486c908b01cc06b205604ad003b040a20ff67efe7b6fc86417d2a49",
+  "network": "none for every test and audit container",
+  "provider_credentials_mounted": false,
+  "attempts": [
+    {
+      "component": "api",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "3990 passed, zero skips"
+    },
+    {
+      "component": "rag",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "87 passed, 2 documented model-artifact opt-in skips"
+    },
+    {
+      "component": "ere",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "90 passed, zero skips"
+    }
+  ],
+  "combine_exit_code": 0,
+  "status": "final offline evidence after source-authority safeguard; no post-change paid provider validation, semantic release and cloud deployment remain open",
+  "warnings": "Test deprecations and a transient pipe-preface message during the successful RAG build remain in logs."
+}

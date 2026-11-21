@@ -1,0 +1,191 @@
+{
+  "evidence_class": "offline contract/identity checks over actual terminal browser captures; semantic judgment is separate",
+  "cases": [
+    {
+      "case": "LIVE-EXAMPLE-001",
+      "artifact": "browser-live-example-v6-01/result.json",
+      "sha256": "2863135eb3da5d85c969a6edc2e78d28c2c69c627bd006b5a9a97530b2902611",
+      "job_id": "a757a607f1aacebc67028678f91fac50",
+      "status": "partial",
+      "source_count": 5,
+      "completed_stages": 14,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "output_tokens": 2384,
+          "error_code": null
+        },
+        "oppose": {
+          "status": "completed",
+          "output_tokens": 2404,
+          "error_code": null
+        },
+        "arbiter": {
+          "status": "completed",
+          "output_tokens": 3737,
+          "error_code": null
+        }
+      },
+      "contract_valid": true,
+      "matches_fixed_case": true,
+      "source_identity_and_order_preserved": true,
+      "full_target_preserved": true,
+      "complete_source_coverage_in_roles": true
+    },
+    {
+      "case": "REGRESSION-DESCRIPTIVE",
+      "artifact": "browser-regression-descriptive-v6-01/result.json",
+      "sha256": "ac4e96c6091d4905aea99374804f8476012c047a8970aee4fb51a54abf2cc1c5",
+      "job_id": "087a1fe127c1a012683cddbfc42af353",
+      "status": "partial",
+      "source_count": 5,
+      "completed_stages": 14,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "output_tokens": 1813,
+          "error_code": null
+        },
+        "oppose": {
+          "status": "completed",
+          "output_tokens": 2312,
+          "error_code": null
+        },
+        "arbiter": {
+          "status": "completed",
+          "output_tokens": 1302,
+          "error_code": null
+        }
+      },
+      "contract_valid": true,
+      "matches_fixed_case": true,
+      "source_identity_and_order_preserved": true,
+      "full_target_preserved": true,
+      "complete_source_coverage_in_roles": true
+    },
+    {
+      "case": "REGRESSION-ERE",
+      "artifact": "browser-regression-ere-v6-01/result.json",
+      "sha256": "6615395401c42308c3f8a310d761131fc7f85a9530b964ef3fe3879eae726975",
+      "job_id": "7cc157b7a453c225f8c735764edfb35f",
+      "status": "partial",
+      "source_count": 2,
+      "completed_stages": 8,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "output_tokens": 768,
+          "error_code": null
+        },
+        "oppose": {
+          "status": "completed",
+          "output_tokens": 4436,
+          "error_code": null
+        },
+        "arbiter": {
+          "status": "completed",
+          "output_tokens": 2208,
+          "error_code": null
+        }
+      },
+      "contract_valid": true,
+      "matches_fixed_case": true,
+      "source_identity_and_order_preserved": true,
+      "full_target_preserved": true,
+      "complete_source_coverage_in_roles": true
+    },
+    {
+      "case": "REGRESSION-MIXED",
+      "artifact": "browser-regression-mixed-v6-01/result.json",
+      "sha256": "c187cbc90016ff78a3253677653a6af0e591eb6deb4be13f8e3c6b635ec91d48",
+      "job_id": "021b38bb35286276dcfcdc9e65d4c9b7",
+      "status": "partial",
+      "source_count": 5,
+      "completed_stages": 14,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "output_tokens": 2006,
+          "error_code": null
+        },
+        "oppose": {
+          "status": "completed",
+          "output_tokens": 3738,
+          "error_code": null
+        },
+        "arbiter": {
+          "status": "completed",
+          "output_tokens": 2375,
+          "error_code": null
+        }
+      },
+      "contract_valid": true,
+      "matches_fixed_case": true,
+      "source_identity_and_order_preserved": true,
+      "full_target_preserved": true,
+      "complete_source_coverage_in_roles": true
+    },
+    {
+      "case": "REGRESSION-NORMATIVE",
+      "artifact": "browser-regression-normative-v6-01/result.json",
+      "sha256": "7c8d61287aa07e9a20e53aafe15c3e15a7de286735260d328cccbb641c5ce0ea",
+      "job_id": "bd5af42a4f5842db0eb1457af962b36b",
+      "status": "partial",
+      "source_count": 5,
+      "completed_stages": 14,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "output_tokens": 1734,
+          "error_code": null
+        },
+        "oppose": {
+          "status": "completed",
+          "output_tokens": 3662,
+          "error_code": null
+        },
+        "arbiter": {
+          "status": "completed",
+          "output_tokens": 3472,
+          "error_code": null
+        }
+      },
+      "contract_valid": true,
+      "matches_fixed_case": true,
+      "source_identity_and_order_preserved": true,
+      "full_target_preserved": true,
+      "complete_source_coverage_in_roles": true
+    }
+  ],
+  "aggregate": {
+    "jobs": 5,
+    "sources": 22,
+    "stages": 64,
+    "contribution_entries": 66,
+    "narratives": 199,
+    "roles": {
+      "completed": 15
+    },
+    "source_status": {
+      "partial": 16,
+      "completed": 6
+    },
+    "argument_status": {
+      "partial": 17,
+      "no_claims": 1
+    },
+    "executions": {
+      "verified": 6,
+      "needs_clarification": 7,
+      "skipped": 11
+    },
+    "verdicts": {
+      "SUPPORTED": 4,
+      "REFUTED": 2
+    },
+    "ere_status": {
+      "completed": 2,
+      "unsupported": 5
+    }
+  }
+}

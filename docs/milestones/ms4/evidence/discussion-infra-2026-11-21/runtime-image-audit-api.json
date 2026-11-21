@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-11-21T10:13:57.713393+00:00",
+  "evidence": "Observed docker run --network none read-only filesystem audit in this session",
+  "image": "antagonist-discussion-eval-api",
+  "image_id": "sha256:0b5b907f7a95e68d1fd13dbec0f26ff061f2eea293f08dc38f78725b1bc091d0",
+  "script_sha256": "cbcdf251c3369def155818cc7125560e936e24e62663d2c685d68e4385acf783",
+  "result": {
+    "component": "api",
+    "scope": "first-party application files; third-party .venv excluded",
+    "file_count": 110,
+    "violations": [],
+    "passed": true,
+    "expected_entrypoint_present": true
+  }
+}

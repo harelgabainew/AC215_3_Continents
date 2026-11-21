@@ -3,15 +3,17 @@
 // Deploys services/rag_api (the RAG API) to Google Cloud Run as a private
 // service that scales to zero, connected to the data stack's Chroma server.
 //
-// The image is the data stack's `ragImage`, the same build its ingest job runs:
+// By default the image is the data stack's `ragImage`, the build its ingest job runs:
 // the Dockerfile's `cloudrun` target, with the embedding model baked in and
 // Hugging Face offline, so instances never download it.
 // The Chroma collection name is derived from the catalog, chunking policy and
 // embedding revision in that code, so the server and the index it reads must
-// come from one build; otherwise /ready reports 503.
+// have matching identities; otherwise /ready reports 503. A reviewed imageDigest
+// can promote the same catalog/encoder with a bundled reranker independently.
 
 const pulumi = require("@pulumi/pulumi");
 const gcp = require("@pulumi/gcp");
+const { readReleaseSettings } = require("./release-config");
 
 const gcpConfig = new pulumi.Config("gcp");
 const project = gcpConfig.require("project");
@@ -31,8 +33,10 @@ const memory = config.get("memory") || "8Gi";
 // Embedding is CPU-bound; keep per-instance load low and let Cloud Run add instances.
 const concurrency = config.getNumber("concurrency") ?? 10;
 const requestTimeout = config.get("requestTimeout") || "120s";
-// The trained reranker (artifacts/series-reranker-v1) is not in the image.
-const rerankerMode = config.get("rerankerMode") || "off";
+// A model-bearing serving image can be promoted without changing the existing
+// data/ingest stack or re-running ingestion. Its embedding/catalog must match.
+const release = readReleaseSettings(config, { project, region });
+const imageRef = release.imageDigest || data.requireOutput("ragImage");
 const logLevel = config.get("logLevel") || "INFO";
 
 // ---- Required Google APIs -------------------------------------------------
@@ -94,7 +98,7 @@ const service = new gcp.cloudrunv2.Service(
             },
             containers: [
                 {
-                    image: data.requireOutput("ragImage"),
+                    image: imageRef,
                     ports: { containerPort: 8001 },
                     resources: {
                         limits: { cpu, memory },
@@ -103,7 +107,8 @@ const service = new gcp.cloudrunv2.Service(
                     },
                     envs: [
                         { name: "CHROMA_URL", value: data.requireOutput("chromaUrl") },
-                        { name: "RERANKER_MODE", value: rerankerMode },
+                        { name: "RERANKER_MODE", value: release.mode },
+                        ...(release.mode !== "off" ? [{ name: "RERANKER_MODEL_PATH", value: release.modelPath }] : []),
                         // No HF_HOME: the image sets it to the baked model cache
                         // (/app/hf-cache); overriding it would break offline loading.
                         { name: "LOG_LEVEL", value: logLevel },
@@ -132,5 +137,8 @@ exports.serviceName = service.name;
 exports.region = region;
 exports.project = project;
 exports.serviceAccount = runtimeAccount.email;
-exports.image = data.requireOutput("ragImage");
+exports.image = imageRef;
+exports.rerankerMode = release.mode;
+exports.rerankerModelVersion = release.modelVersion || "unrecorded";
+exports.rerankerManifestSha256 = release.manifestSha256 || "unrecorded";
 exports.chromaUrl = data.requireOutput("chromaUrl");

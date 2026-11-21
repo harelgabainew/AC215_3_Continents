@@ -1,0 +1,15 @@
+Name                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------
+services/rag_api/api.py                 45      0      2      0   100%
+services/rag_api/catalog.py             12      0      0      0   100%
+services/rag_api/chroma_store.py        83      3     26      3    94%   78, 138, 153
+services/rag_api/chunking.py            22      0      4      0   100%
+services/rag_api/cleaning.py             8      0      0      0   100%
+services/rag_api/fred.py                23      0      2      0   100%
+services/rag_api/ingest.py              31      2     10      1    93%   58-59
+services/rag_api/logger.py              69      0     14      1    99%   43->45
+services/rag_api/prefetch_model.py      10     10      2      0     0%   7-22
+services/rag_api/ranking_policy.py      23      0     10      0   100%
+services/rag_api/reranker.py           132      5     42      2    96%   36, 60-66, 110
+--------------------------------------------------------------------------------
+TOTAL                                  458     20    112      7    95%

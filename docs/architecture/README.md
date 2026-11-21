@@ -10,10 +10,16 @@ pipeline have [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-202
 That cloud RAG revision disables MiniLM. Held-out ERE forecasting, W&B tracking
 and Vertex MiniLM training remain unfinished.
 
+The November 21 local implementation adds a separate opt-in Discussion Live
+workflow under `discussion-1.0`, with durable jobs and source-owned nested
+argument results. Generated reports, hosted execution and operational acceptance
+have separate [release gates](../milestones/ms4/DISCUSSION_LIVE_INTEGRATION_PLAN.md).
+
 | Guide | What it explains |
 |---|---|
 | [Current technical architecture](current-technical-architecture.md) | Active components and implementation boundaries |
 | [Argument verification](argument-verification-flow.md) | Request stages, context, individual results, factual gates, UI and failure behavior |
+| [Discussion verification](discussion-verification-flow.md) | Attributed input, checkpointed stages, frozen evidence, separate cases/arbiter and partial results |
 | [Claim-flow entrypoint](claim-verification-flow.md) | Current flow and preserved MS2 walkthrough |
 | [Local runtime](ms2-runtime.md) | Compose topology retained from MS2 and current operation |
 | [Cloud delivery](future/FUT-006-deployment-cicd.md) | Implemented stacks/workflow, recorded deployment and remaining operational gates |
@@ -41,6 +47,6 @@ staged offline-report, service and application work.
 
 The [guide](../PROJECT_GUIDE.md#architecture), [SRS](../SRS.md#scope) and
 [tracker](../PROJECT_TRACKER.md) record status. [Future records](future/) retain
-FUT-001–FUT-008 identities. Placeholders in `services/agents/`, API `discussion/`
-and `multimodal/` remain inert. The implemented multi-claim argument belongs to
-Single claim mode; discussion and screenshot inputs remain explicit demos.
+FUT-001–FUT-008 identities. Placeholders in `services/agents/` and API
+`multimodal/` remain inert. Single claim retains its multi-claim argument flow;
+Discussion Live is separate from preserved Discussion and Screenshot demos.

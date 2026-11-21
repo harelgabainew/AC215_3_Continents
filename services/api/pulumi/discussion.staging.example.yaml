@@ -1,0 +1,28 @@
+# Values for a NEW isolated staging stack, not an overlay for existing dev.
+# Changing serviceName/repositoryId on an existing stack can replace resources.
+# This file is not a deployed stack or a command to apply changes. Select an
+# isolated gcp:project and explicitly reviewed ragStack/authStack/ereStack refs;
+# configure required provider secrets through Pulumi as in README.md.
+config:
+  antagonist-api:serviceName: antagonist-api-staging
+  antagonist-api:repositoryId: antagonist-staging
+  antagonist-api:discussionInfrastructure: true
+  antagonist-api:discussionName: antagonist-discussion-staging
+  antagonist-api:discussionDatabase: antagonist-discussion-staging-jobs
+  antagonist-api:discussionEnabled: false
+  antagonist-api:discussionSynthesisEnabled: false
+  antagonist-api:discussionDispatchEnabled: false
+  antagonist-api:discussionReconcilerPaused: true
+  antagonist-api:discussionGenerationProvider: vertex
+  antagonist-api:discussionGenerationModel: gemini-3.8-flash
+  antagonist-api:discussionVertexLocation: global
+  antagonist-api:discussionGenerationSeconds: 240
+  antagonist-api:discussionMaxOutputTokens: 4096
+  antagonist-api:discussionContextTokens: 65536
+  # Vertex project defaults to the explicitly selected stack project.
+  antagonist-api:discussionMaxInstances: 2
+  antagonist-api:discussionMaxActiveJobs: 2
+  antagonist-api:discussionMaxDailyJobs: 20
+  antagonist-api:discussionMaxAttempts: 2
+  antagonist-api:discussionStageSeconds: 900
+  antagonist-api:discussionJobSeconds: 7200

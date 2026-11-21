@@ -1,0 +1,14 @@
+{
+  "method": "measured_prompt_v1",
+  "message_bytes": 12686,
+  "schema_bytes": 3897,
+  "max_output_tokens": 3200,
+  "template_reserve": 1024,
+  "probe_context": 32768,
+  "probe_max_output_tokens": 1,
+  "probe_token_upper_bound": 17608,
+  "prompt_tokens_measured": 3022,
+  "token_upper_bound": 7246,
+  "context": 8192,
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

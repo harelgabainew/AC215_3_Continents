@@ -1,0 +1,29 @@
+[
+  {
+    "component": "api",
+    "build_exit_code": 0,
+    "test_exit_code": 0,
+    "network": "none",
+    "provider_credentials": false,
+    "build_log": "api-build.log",
+    "test_log": "api-test.log"
+  },
+  {
+    "component": "rag",
+    "build_exit_code": 0,
+    "test_exit_code": 0,
+    "network": "none",
+    "provider_credentials": false,
+    "build_log": "rag-build.log",
+    "test_log": "rag-test.log"
+  },
+  {
+    "component": "ere",
+    "build_exit_code": 0,
+    "test_exit_code": 0,
+    "network": "none",
+    "provider_credentials": false,
+    "build_log": "ere-build.log",
+    "test_log": "ere-test.log"
+  }
+]

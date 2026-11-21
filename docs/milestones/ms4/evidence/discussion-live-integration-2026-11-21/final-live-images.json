@@ -1,0 +1,32 @@
+[
+  {
+    "name": "/antagonist-discussion-evaluation-api-1",
+    "image": "sha256:e42e099607c7ebb7f58501d76ab03f7cc1af8d77668199b2f4ed5419adb92b2a",
+    "created": "2026-11-21T10:36:07.016945592Z",
+    "status": "running"
+  },
+  {
+    "name": "/antagonist-discussion-evaluation-worker-1",
+    "image": "sha256:e42e099607c7ebb7f58501d76ab03f7cc1af8d77668199b2f4ed5419adb92b2a",
+    "created": "2026-11-21T10:36:07.278982272Z",
+    "status": "running"
+  },
+  {
+    "name": "/antagonist-discussion-evaluation-web-1",
+    "image": "sha256:2d719a603e1969951d285307182f6eaa7acf2914676065ebd1f1b147018dad52",
+    "created": "2026-11-21T10:29:39.967171465Z",
+    "status": "running"
+  },
+  {
+    "name": "/the-antagonist-rag_api-1",
+    "image": "sha256:ad8411c343457cf76271f632388e4ec59c3eda1c7994326846aa49775e955c16",
+    "created": "2026-11-19T16:03:43.578411539Z",
+    "status": "running"
+  },
+  {
+    "name": "/the-antagonist-ere-1",
+    "image": "sha256:adbf157f3b7c4246966bbebd11c309054330839d5fbfc5898df26f15674ff579",
+    "created": "2026-11-19T16:03:42.834647823Z",
+    "status": "running"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "UNRATE rose from March 2020 to March 2021."
+  },
+  "comments": [
+    {
+      "id": "c1",
+      "author": "Participant 1",
+      "text": "UNRATE rose from March 2020 to March 2021.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c2",
+      "author": "Participant 2",
+      "text": "Wrong. UNRATE fell from March 2020 to March 2021.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c3",
+      "author": "Participant 3",
+      "text": "You idiots. UNRATE was higher in March 2021 than in March 2020.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c4",
+      "author": "Participant 4",
+      "text": "What were the two recorded UNRATE values?",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

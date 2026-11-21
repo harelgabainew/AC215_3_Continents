@@ -51,9 +51,11 @@ class ObservationClient:
         deadline=None,
         max_requests=256,
         cancel_event=None,
+        before_request=None,
     ):
         self.vintage, self.deadline, self.max_requests = vintage, deadline, max_requests
         self.cancel_event = cancel_event
+        self.before_request = before_request
         self.request_count = 0
         self.api_key = api_key if api_key is not None else os.getenv("FRED_API_KEY", "")
 
@@ -68,6 +70,8 @@ class ObservationClient:
                 "The observation acquisition budget was exceeded."
             )
         self.request_count += 1
+        if self.before_request is not None:
+            self.before_request()
         return httpx.get(
             "https://api.stlouisfed.org/fred/series/observations",
             params=params,

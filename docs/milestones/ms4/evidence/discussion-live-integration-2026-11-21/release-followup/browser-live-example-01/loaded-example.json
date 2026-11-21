@@ -1,0 +1,37 @@
+{
+  "schema_version": "discussion-1.0",
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "In the United States, CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+    "reply_to": null
+  },
+  "comments": [
+    {
+      "id": "comment_1",
+      "author": "Participant A",
+      "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_2",
+      "author": "Participant B",
+      "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_3",
+      "author": "Participant C",
+      "text": "Helping people find work should come before controlling prices.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_4",
+      "author": "Participant D",
+      "text": "Does that establish a causal link?",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2020-07-15",
+  "time_zone": "UTC"
+}

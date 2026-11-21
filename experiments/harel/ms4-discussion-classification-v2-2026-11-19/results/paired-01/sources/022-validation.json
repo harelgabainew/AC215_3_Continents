@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-11-19T19:30:00Z",
+  "evidence_class": "Offline structural and evaluator tests using scripted provider choices; not model semantic quality or live provider availability",
+  "command_from_repository_root": "services/api/.venv/Scripts/python.exe -m unittest discover -s experiments/harel/ms4-discussion-classification-2026-11-19 -p test_experiment.py -v",
+  "python_version": "3.13.5",
+  "environment": "Existing services/api component virtual environment on Windows",
+  "tests": 27,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds_last_observed_run": 0.082,
+  "result": "OK",
+  "scope": [
+    "Input bounds, duplicate or invalid IDs, reply references, reference calendar and time zone",
+    "Output source identity, verbatim spans and offsets, attribution and claim reference integrity",
+    "Visible uncertainty and partial status, overflow and unresolved spans",
+    "Scripted quote rejection, zero-claim reactions/questions/instructions and inflammatory factual content",
+    "Missing/error denominator preservation, duplicate mentions, attribution scoring and punctuation-only matching",
+    "Immutable report files, frozen dataset hashes and request-label separation",
+    "Discussion-wide call, request-byte and reported-token caps; secret-safe failure receipts"
+  ],
+  "files_sha256": {
+    "adapter.py": "b52a9516cddc20e03e798d8b243bd44a15af11b3c8946e35cfdd6d0696e90e78",
+    "bootstrap.py": "6bb11c229b8f9bba84be70732eed7dd6ca29cbc1fab903f089fc1523520df11b",
+    "evaluate.py": "0baa7996cc23e48cb18db4afc9634e4a785c6ac4390d196599d4c097b996f8c4",
+    "run_experiment.py": "a51255c4cbbe3be50470912a185a94b2bab31305eb74161f5f650f7206b2d594",
+    "test_experiment.py": "48eff25e5c23d795714794aff933fc7686322bffaf835ed863556ad7a727514b"
+  }
+}

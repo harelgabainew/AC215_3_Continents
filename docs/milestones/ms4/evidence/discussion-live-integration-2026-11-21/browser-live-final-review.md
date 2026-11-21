@@ -1,0 +1,53 @@
+# Final frozen v3 browser validation batch
+
+This batch uses the local real-provider evaluation stack, generation prompt `discussion-grounded-roles-3`, and worker output directory `docker-live-05`. The orchestration owner authorized one run of each case, without retries and without modifying runtime behavior during the batch. These are authored development cases, not an independent evaluation set. Browser manifests record exact submissions, job IDs, input hashes, HTTP receipts and desktop/mobile captures. Partial status can represent retained classification uncertainty or rejected generation; it is not a missing result.
+
+## SYNTH-001
+
+`browser-live-final-synth001/`, job `104ecbb225578baf1b3278f56dca416c`, one submission at 2026-11-21 10:30:42 UTC, terminal `partial` revision 141. Support was rejected with `uncited_number_rejected`; oppose completed; arbiter was unavailable with `case_unavailable`. No rejected narrative was shown and no retry was issued.
+
+The original national unemployment increase was REFUTED by UNRATE observations 13.2 percent in May and 11.0 percent in June 2020. The two short numerical comments remained in need of clarification, the personal-circle anecdote was skipped by the factual verifier, and the affirming reaction remained visible without a factual verdict. The accepted oppose report correctly distinguishes these outcomes and cites the original post's factual result when comparing the decrease with the opposing comment. Its claim that unemployment fell by 2.2 percentage points matches the calculation. The numeric rejection is a generation-gate outcome, not evidence that the other role or the entire discussion was semantically certified.
+
+Both saved screenshots were visually reviewed. The desktop role columns align naturally despite differing lengths; mobile content fits its viewport with the contribution table scrolling internally. Explicit accepted/rejected/unavailable labels match the HTTP receipt, and completed factual evidence remains available. The full three-role generation objective was not achieved for this attempt.
+
+## SYNTH-002
+
+`browser-live-final-synth002/`, job `56da44e921e1bbe18b74781f8bd423d7`, one submission at 2026-11-21 10:31:44 UTC, terminal `partial` revision 149 after 73.963 seconds. All three roles completed, while source classification uncertainty remains explicit. No retry was issued.
+
+The reports preserve all five contributors, including the workplace anecdote and inflammatory reaction. No numerical claim acquired a factual verdict: the direction/figures and workplace claim required clarification; improvement, acceptability and "problem solved" statements were skipped by the numerical verifier. The detailed assessments correctly describe acceptability as a normative criterion, and unsupported relationship gating as an engine limitation with logical validity not assessed. The arbiter separates unresolved empirical premises from competing value criteria.
+
+Semantic follow-up remains: the oppose conclusion groups the broad "problem solved" evaluation with figures that have not been "conclusively verified," despite its detailed assessment correctly distinguishing them. That paragraph cites `claim:post:C1` (unemployment fell), but omits `claim:post:C2` (problem solved), which is needed for its specific reference to the broad conclusion. This is a same-source citation completeness issue that structural ownership validation does not catch. The target classifier also calls the overall post descriptive despite its evaluative conclusion; the saved uncertainty and full source wording remain visible. This authored result is successful three-role execution, not independent semantic acceptance.
+
+Both desktop and mobile screenshots were inspected. All accepted statuses, source records, unsupported relationship context, summaries, conclusions, citation controls and arbiter sections were visible without page-width overflow. Detailed contribution assessments are available in disclosure controls; their contents were reviewed in the actual result receipt.
+
+## SYNTH-003
+
+`browser-live-final-synth003/`, job `9a4580e2eb72a3f88ac8adfa3140311f`, one submission at 2026-11-21 10:33:08 UTC, terminal `partial` revision 147. All three roles completed. The target was classified normative, and classification/extraction uncertainties were retained. No retry was issued.
+
+The three reports preserve the employment-first, purchasing-power-first, numerical-price-premise and conditional-severity contributions. Normative preferences are described as policy/value judgments outside numerical factual verification, not as false or unverified numerical facts. The price assertion remains unresolved, rather than receiving a verdict inferred from its presence in the thread. The unsupported relationship status is scoped to factual engine gating. The arbiter correctly concludes that this is principally a normative disagreement, with an unresolved empirical premise and a conditional contributor.
+
+A remaining wording limitation appears in the support/oppose descriptions of the price claim's clarification needs: the generic request mentions dates even though May and June 2020 are present. The actual receipt provides `no_schema` and a broad clarification instruction, not a diagnosis that all listed fields are missing. The arbiter's more precise wording refers to measure/calculation details. This should be reviewed as explanation quality rather than a fabricated factual verdict. No independent semantic acceptance is claimed.
+
+Both saved desktop and mobile screenshots were inspected. They display all three accepted reports, source attribution and uncertainty, the main unbound engine detail explicitly withheld from attributed discussion evidence, and source-scoped clarification/unsupported outcomes. The mobile page remains within its viewport with an internally scrolling contribution table.
+
+## ERE-DISCUSSION-001
+
+`browser-live-final-ere/`, job `f118656446810a217b2c49e68745b62f`, one submission at 2026-11-21 10:34:29 UTC, terminal `partial` revision 73. All three roles completed. Both source classifications retain uncertainty. No retry was issued.
+
+Both factual checks were SUPPORTED: CPIAUCSL increased 0.48475 percent from 255.802 to 257.042; UNRATE fell from 13.2 to 11.0 percent. Both claims are bound to the original author's exact assertions. L1's factual prerequisite gate passed while relationship validity remained not assessed. ERE completed using its frozen monthly CPI/UNRATE profile, retained no CPI predictor, and reports an in-sample diagnostic rather than a causal result.
+
+The accepted narratives preserve both sources, accurately round the observed CPI change, and consistently distinguish supported individual facts from unestablished causation. The question is treated as a challenge, not a new empirical refutation. A semantic nuance remains: support describes the author's unspecified "therefore" inference as "caused or coincided," even though the typed graph has `inference_kind=unspecified`; this stronger causal attribution should be reviewed. None of the reports claims that ERE established or disproved causation. The prose does not summarize predictor-selection details, which remain visible in the separate cited statistical context.
+
+Both full-page screenshots were inspected. A further GET-only inspection in `browser-live-final-ere-details/` recorded two reads and zero submissions, opened the live factual evidence dialog, and expanded ERE on desktop/mobile. The displayed 302 observations, three lags, BIC 470.45021472689757, retained/removed controls, selection history, snapshot/report hashes and noncausal limitations match the response. Expanded mobile page width was exactly 390 pixels for a 390-pixel viewport. The screenshots show readable wrapped provenance hashes and complete statistical limitations.
+
+## Batch outcome
+
+The four runs each submitted exactly once and reached terminal partial receipts. SYNTH-002, SYNTH-003 and ERE completed all three generated roles. SYNTH-001 retained a support numeric-gate rejection and unavailable arbiter. No dollar/daily-budget stop occurred in this batch. Ten of twelve role positions contain structurally accepted reports; that count is execution evidence, not a semantic-quality score. All original attempts and rejected outcomes remain preserved, and the identified semantic follow-ups keep independent acceptance open.
+
+## Separately authorized numeric-guard correction check
+
+After the four-case batch, the orchestration owner corrected a numeric provenance false positive: a typed negative calculated change may be described by its exact unsigned magnitude without relying on whether the prose uses "by" or "drop of." This is a number-provenance check, not semantic validation of direction. The owner verified the remaining daily budget and explicitly authorized one final SYNTH-001 run on API/worker image 06 with output `docker-live-06`. It was not an automatic retry, and no more cases followed.
+
+`browser-live-final-synth001-corrected/`, job `5290d6a3135af48e1249952754033917`, one submission at 2026-11-21 10:36:57 UTC, terminal `partial` revision 144. All three roles completed. The original post remains REFUTED; short numerical comments remain unresolved, the personal anecdote remains outside numerical verification, and the reaction remains present. The support report correctly concedes that its national premise cannot be sustained instead of inventing supportive evidence. Oppose and arbiter report the observed 13.2-to-11.0 decrease and retain the distinction between the verified post and the independently unresolved opposing comment. Both desktop/mobile screenshots were visually inspected and matched the receipt.
+
+Semantic attribution still needs improvement. The support report's `comment_3` assessment says its figures are "consistent with official series data" while citing only that comment's source and unresolved check. Per-contribution citations are deliberately restricted to their own source, so this comparison belongs in a global summary/conclusion with `claim:post:C1`; ownership validation should not be relaxed to accommodate it. The arbiter's second conclusion says the comment's figures "mirror the observed change" without including that verified post citation in that paragraph, although the preceding conclusion does cite it. These are evidence-completeness issues despite correct figures and preserved unresolved status. All four selected case types now have an actual three-role completed attempt, but this does not close the independent semantic-quality gate or erase earlier failures.

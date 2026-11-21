@@ -1,0 +1,327 @@
+{
+  "schema_version": "discussion-record-v1",
+  "record_id": "5ee471134b97e345be0a0466ab752e6f1dcd8c3fa2fb1bbd94b72af18a322d95",
+  "case_id": "SYNTH-001",
+  "main_target": {
+    "source_id": "post",
+    "author": "Post author",
+    "text": "U.S. unemployment increased from May to June 2020."
+  },
+  "time_context": {
+    "reference_date": "2026-11-19",
+    "time_zone": "UTC"
+  },
+  "sources": [
+    {
+      "source_id": "post",
+      "author": "Post author",
+      "text": "U.S. unemployment increased from May to June 2020.",
+      "reply_to": null,
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          }
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "post:C1",
+          "text": "U.S. unemployment increased from May to June 2020",
+          "start": 0,
+          "end": 49,
+          "source_id": "post",
+          "attribution": "self",
+          "attributed_source_id": "post",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": "REFUTED",
+          "execution": {
+            "statement_id": "C1",
+            "status": "verified",
+            "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+            "resolved_text": "U.S. unemployment increased from May to June 2020",
+            "source_context": {},
+            "result_id": "C1"
+          },
+          "evidence": {
+            "claim": {
+              "claim_id": "C1",
+              "claim_text": "U.S. unemployment increased from May to June 2020",
+              "metric": "Unemployment Rate",
+              "series_id": "UNRATE",
+              "geography": "United States",
+              "period_a": "2020-05-01",
+              "period_b": "2020-06-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "higher",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Percent",
+              "unresolved_fields": [],
+              "parser_version": "jev-separated-layers-v2-last-month",
+              "resolved_periods": [],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "UNRATE"
+                  ],
+                  "transform": "level",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2020-05",
+                  "2020-06"
+                ],
+                "operator": "higher",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": 1
+              }
+            },
+            "eligibility": "in_scope",
+            "verdict": "REFUTED",
+            "reasons": [],
+            "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+            "observations": [
+              {
+                "series_id": "UNRATE",
+                "date": "2020-05-01",
+                "value": "13.2",
+                "units": "Percent",
+                "frequency": "Monthly",
+                "vintage_date": null
+              },
+              {
+                "series_id": "UNRATE",
+                "date": "2020-06-01",
+                "value": "11.0",
+                "units": "Percent",
+                "frequency": "Monthly",
+                "vintage_date": null
+              }
+            ],
+            "calculation": {
+              "operation": "UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+              "expression": "UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+              "result": "-2.2",
+              "unit": "percentage points",
+              "evidence_ids": [
+                "UNRATE:2020-05-01",
+                "UNRATE:2020-06-01"
+              ],
+              "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+            }
+          }
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "source_id": "c1",
+      "author": "Participant A",
+      "text": "Exactly. Unemployment went up.",
+      "reply_to": "post",
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "uncertainties": [],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "c1:C1",
+          "text": "Unemployment went up",
+          "start": 9,
+          "end": 29,
+          "source_id": "c1",
+          "attribution": "self",
+          "attributed_source_id": "c1",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "needs_clarification",
+            "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+            "resolved_text": "Unemployment went up",
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "source_id": "c2",
+      "author": "Participant B",
+      "text": "Everyone I know was struggling to find work.",
+      "reply_to": "post",
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          },
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.6
+          }
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "c2:C1",
+          "text": "Everyone I know was struggling to find work",
+          "start": 0,
+          "end": 43,
+          "source_id": "c2",
+          "attribution": "self",
+          "attributed_source_id": "c2",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "skipped",
+            "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+            "resolved_text": null,
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "source_id": "c3",
+      "author": "Participant C",
+      "text": "Unemployment fell from 13.2% to 11%.",
+      "reply_to": "post",
+      "classification": {
+        "status": "complete",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "uncertainties": [],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "c3:C1",
+          "text": "Unemployment fell from 13.2% to 11%",
+          "start": 0,
+          "end": 35,
+          "source_id": "c3",
+          "attribution": "self",
+          "attributed_source_id": "c3",
+          "endorsement": "asserted",
+          "stance": "refutes",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "needs_clarification",
+            "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+            "resolved_text": "Unemployment fell from 13.2% to 11%",
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "source_id": "c4",
+      "author": "Participant D",
+      "text": "Absolutely right! 👍",
+      "reply_to": "post",
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "uncertainties": [],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "not_attempted",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [],
+      "relationships": []
+    }
+  ],
+  "limitations": [
+    "Supplied source/author labels are not authenticated identities.",
+    "Every source is retained, including reactions, opinions, rejected and unresolved claims.",
+    "Stance and extraction choices are uncertain model interpretations, not truth probabilities.",
+    "Only exact-bound self-asserted mentions can receive speaker factual results.",
+    "Each source was submitted unchanged; cross-author referents and missing dates are not silently filled.",
+    "Reference date anchors explicit relative phrases; it does not establish an omitted observation period.",
+    "Original main-post text is the full target; verified subclaims do not replace a broader or normative conclusion.",
+    "Repeated assertions and quotations are not independent corroboration.",
+    "ERE, when present, is frozen in-sample statistical context, not causation or a policy verdict.",
+    "This is a local experimental record; structural validation does not certify extraction or reasoning accuracy."
+  ]
+}

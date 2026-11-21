@@ -1,0 +1,66 @@
+{
+  "frozen_at": "2026-11-19T21:21:35.163474+00:00",
+  "frozen_before_calls": true,
+  "reason": "Main run retained two FRED ConnectErrors; intended unsupported control was blocked by extraction uncertainty.",
+  "retry": {
+    "original_routing_plan": "results/live-01/c01/routing-plan.json",
+    "sha256": "122d503d1c4811273a018b7a7df702bd79b81a0c33e0789f4415ea4c79673135",
+    "plan": {
+      "source_id": "post",
+      "author": "Post author",
+      "reply_to": null,
+      "text": "UNRATE rose from May 2020 to June 2020.",
+      "source_sha256": "c79892e5be7c2e3f67f19de7b9ff999ef6134c4b02dab8e00c4c6be7673bcfa3",
+      "comment_stance": "supports",
+      "relevance": "relevant",
+      "content_types": [
+        "factual_assertion"
+      ],
+      "classifier_status": "complete",
+      "uncertainties": [],
+      "mentions": [
+        {
+          "text": "UNRATE rose from May 2020 to June 2020",
+          "start": 0,
+          "end": 38,
+          "id": "post:C1",
+          "source_id": "post",
+          "attribution": "self",
+          "attributed_source_id": "post",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine"
+        }
+      ],
+      "route": true,
+      "request": {
+        "text": "UNRATE rose from May 2020 to June 2020.",
+        "input_type": "single_claim",
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      }
+    },
+    "classification": "Reuse original frozen V3b classification; two NEW single-person API calls"
+  },
+  "new_control": {
+    "main_post": {
+      "id": "post",
+      "author": "Control author",
+      "text": "UNRATE fell from May 2020 to June 2020; therefore, UNRATE was below 12 percent in June 2020."
+    },
+    "comments": [],
+    "reference_date": "2026-11-19",
+    "time_zone": "UTC"
+  },
+  "hypothesis": "Removing only the agreement wrapper can expose a passed factual gate then unsupported ERE profile. Outcome is not guaranteed.",
+  "expected_boundary": {
+    "retry_verdict": "REFUTED",
+    "control_fact_verdicts": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "control_ere": "unsupported only if extraction gate passes"
+  },
+  "limits": "Two retry API calls plus two new-control API calls; up to three new classifier calls. No automatic retries.",
+  "interpretation": "Separate targeted follow-up; do not merge denominators or replace main-run failures. Not independent acceptance data."
+}

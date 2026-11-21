@@ -2,7 +2,10 @@
 
 import json
 from pathlib import Path
-from antagonist_contracts import AnalysisResponse, AnalyzeRequest, ERERequest, EREResponse
+from antagonist_contracts import (
+    AnalysisResponse, AnalyzeRequest, ERERequest, EREResponse,
+    DiscussionRequest, DiscussionJob, DiscussionCapabilities,
+)
 
 root = Path(__file__).resolve().parents[1] / "packages/contracts/schemas"
 for name, model in [
@@ -10,6 +13,9 @@ for name, model in [
     ("analyze_request", AnalyzeRequest),
     ("ere_request", ERERequest),
     ("ere_response", EREResponse),
+    ("discussion_request", DiscussionRequest),
+    ("discussion_job", DiscussionJob),
+    ("discussion_capabilities", DiscussionCapabilities),
 ]:
     (root / f"{name}.json").write_text(
         json.dumps(model.model_json_schema(), indent=2) + "\n", encoding="utf-8"

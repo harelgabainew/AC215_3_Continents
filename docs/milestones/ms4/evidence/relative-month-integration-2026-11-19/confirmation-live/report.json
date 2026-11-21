@@ -1,0 +1,1074 @@
+{
+  "scope": "Agent-authored development challenge, not human-reviewed holdout or model accuracy",
+  "started_at": "2026-11-19T19:00:21.996477+00:00",
+  "commit": "b27cbb49a3b0cabb8be92c571f35996213f4e20e",
+  "source_hashes": {
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\challenge_cases.json": "a4378dba2b9508b2bebea5e1a2efa23685a7f60f5b50942faf8b4e4716790bd0",
+    "configs\\fred_catalog.json": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "tests\\argument_arithmetic.py": "0c9ceb1169f2a6d56cb9f43c25b5e7b34d346dcbd88fc537faa70b6a83cc1fc9",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\arithmetic_audit.py": "28b4d72d628cdfff7909dc707230c858ebf544df767ad5ad4bca613bfb812532",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\baseline_evaluator.py": "544a0f67d47400362eb4fa3bc5dc8c35554b917046cd5dd89ce6f17e3c6998d2",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\collect_logs.py": "2823fc69658443639d001c9df1e1dd1492d081397a001f318398c5045e751d13",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\monitor.py": "c479dea4e356f035e43f1c805bc568989d83bea1cde74352b0a1ff12aaa2d08c",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\relative_date_candidate.py": "d7f5752bd3f3254ecd70c20d64a8857e6a5858bc20097c0154bc3b9fc4a0bd75",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\rescore.py": "774a1343ec6c478508e4e5fdf792f46d9d6d4d30b2124d8cd092c215e5384215",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\run_evaluation.py": "f6295df49b06b7cc99deb33934a087a35f1ab28fb977c80a74e03b1d541aae73",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_arithmetic_audit.py": "c1e7827c96c54ee2acf32b57f3142f11f04e47756a8398a936c4d850247a587a",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_evaluation.py": "1e227fcab095129606a03b2aaeca21515bac456561c09c88fa622937f66fc8d6",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_monitor.py": "77dfe0ef0f1477bc8ed66191b3ca0421dd369d8d672a64e20adf04eb940d542e",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\test_relative_date_candidate.py": "cdce9cbbaacdf717b2233dbbfd5fa1df114281cfb552785886d5828d42fe1fbb",
+    "services\\api\\uv.lock": "1b41c2f673702d16bc20ed2bd6d6041506c11d989763529693260d18e1bad735",
+    "services\\rag_api\\uv.lock": "077b1e3c49a75ea235e014d425062a061f8fbbed47a45ad87652834930cb6e5a",
+    "services\\ere\\uv.lock": "a425f7b28feaf64f16e17f6627b31a264b352c0274914b963a2adc7f34919d7d",
+    "packages\\contracts\\src\\antagonist_contracts\\models.py": "5e07143beaf7f407e264f9119fdd42564142ede8919c9c89713709af8e94907d"
+  },
+  "case_ids": [
+    "MS4-CH-017",
+    "MS4-CH-018"
+  ],
+  "cases": [
+    {
+      "id": "MS4-CH-017",
+      "request": {
+        "text": "Inflation fell from January 2020 to January 2021; therefore, UNRATE rose from March 2020 to March 2021.",
+        "input_type": "single_claim",
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "http_status": 200,
+      "request_id": "97f88f2a6a554c2a90ec97cfdeafe848",
+      "response": {
+        "schema_version": "0.10.0",
+        "analysis_id": "4a4a50f9-e4fe-4ee7-853b-6bb323518eee",
+        "execution_mode": "live",
+        "submitted_text": "Inflation fell from January 2020 to January 2021; therefore, UNRATE rose from March 2020 to March 2021.",
+        "snapshot_id": null,
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "verifier_version": "fred-calculations-5",
+        "catalog_version": "fred-calculations-5",
+        "claim_results": [
+          {
+            "claim": {
+              "claim_id": "C1",
+              "claim_text": "Inflation fell from January 2020 to January 2021",
+              "metric": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+              "series_id": "CPIAUCSL",
+              "geography": "United States",
+              "period_a": "2020-01-01",
+              "period_b": "2021-01-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "lower",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Index 1982-1984=100",
+              "unresolved_fields": [],
+              "parser_version": "jev-separated-layers-v2-last-month",
+              "resolved_periods": [],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "CPIAUCSL",
+                    "CPIAUCNS"
+                  ],
+                  "transform": "yoy",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2020-01",
+                  "2021-01"
+                ],
+                "operator": "lower",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": -1
+              }
+            },
+            "eligibility": "in_scope",
+            "verdict": "SUPPORTED",
+            "reasons": [],
+            "observations": [
+              {
+                "observation_id": "CPIAUCNS:2019-01-01",
+                "series_id": "CPIAUCNS",
+                "date": "2019-01-01",
+                "value": "251.712",
+                "units": "Index 1982-1984=100",
+                "source": "FRED series/observations API",
+                "provider": "FRED",
+                "acquired_at": "2026-11-19T19:00:32.070160Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Not Seasonally Adjusted",
+                "geography": "As defined by the FRED series",
+                "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "CPIAUCNS:2020-01-01",
+                "series_id": "CPIAUCNS",
+                "date": "2020-01-01",
+                "value": "257.971",
+                "units": "Index 1982-1984=100",
+                "source": "FRED series/observations API",
+                "provider": "FRED",
+                "acquired_at": "2026-11-19T19:00:32.070160Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Not Seasonally Adjusted",
+                "geography": "As defined by the FRED series",
+                "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "CPIAUCNS:2021-01-01",
+                "series_id": "CPIAUCNS",
+                "date": "2021-01-01",
+                "value": "261.582",
+                "units": "Index 1982-1984=100",
+                "source": "FRED series/observations API",
+                "provider": "FRED",
+                "acquired_at": "2026-11-19T19:00:32.070160Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Not Seasonally Adjusted",
+                "geography": "As defined by the FRED series",
+                "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "CPIAUCSL:2019-01-01",
+                "series_id": "CPIAUCSL",
+                "date": "2019-01-01",
+                "value": "252.561",
+                "units": "Index 1982-1984=100",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:32.070160Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "CPIAUCSL:2020-01-01",
+                "series_id": "CPIAUCSL",
+                "date": "2020-01-01",
+                "value": "259.127",
+                "units": "Index 1982-1984=100",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:32.070160Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "CPIAUCSL:2021-01-01",
+                "series_id": "CPIAUCSL",
+                "date": "2021-01-01",
+                "value": "262.687",
+                "units": "Index 1982-1984=100",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:32.070160Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+                "snapshot_id": null,
+                "vintage_date": null
+              }
+            ],
+            "calculation": {
+              "operation": "CPIAUCSL 2020-01, 2021-01: 1.373844 lower 2.599768 \u2014 holds; CPIAUCNS 2020-01, 2021-01: 1.39977 lower 2.486572 \u2014 holds",
+              "expression": "CPIAUCSL 2020-01, 2021-01: 1.373844 lower 2.599768 \u2014 holds; CPIAUCNS 2020-01, 2021-01: 1.39977 lower 2.486572 \u2014 holds",
+              "result": "-1.225924",
+              "unit": "percentage points",
+              "evidence_ids": [
+                "CPIAUCNS:2019-01-01",
+                "CPIAUCNS:2020-01-01",
+                "CPIAUCNS:2021-01-01",
+                "CPIAUCSL:2019-01-01",
+                "CPIAUCSL:2020-01-01",
+                "CPIAUCSL:2021-01-01"
+              ],
+              "interpretation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2020-01, 2021-01: 1.373844 lower 2.599768 \u2014 holds; CPIAUCNS 2020-01, 2021-01: 1.39977 lower 2.486572 \u2014 holds The numeric result displays the first reading; all readings above determine the verdict."
+            },
+            "explanation": "All reviewed readings agree: the claim is supported. CPIAUCSL 2020-01, 2021-01: 1.373844 lower 2.599768 \u2014 holds; CPIAUCNS 2020-01, 2021-01: 1.39977 lower 2.486572 \u2014 holds",
+            "selected_series": {
+              "series_id": "CPIAUCSL",
+              "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+              "units": "Index 1982-1984=100",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "chunk_id": "CPIAUCSL#2",
+              "score": 0.32564363,
+              "score_type": "cosine distance (lower is closer)",
+              "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+              "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+              "reranking": {
+                "status": "skipped",
+                "model_version": "cross-encoder-16cd8f0835fdc919",
+                "policy_version": "preserve-rules-dollar-basis-v2",
+                "score": null,
+                "original_rank": 6,
+                "rank": 6
+              },
+              "snapshot_id": null
+            },
+            "grounding": {
+              "model": "jev-1.14.0",
+              "prompt_version": "argument-refined-targeted-1",
+              "implementation": "jev",
+              "version": "jev-separated-layers-v2-last-month"
+            }
+          },
+          {
+            "claim": {
+              "claim_id": "C2",
+              "claim_text": "UNRATE rose from March 2020 to March 2021",
+              "metric": "Unemployment Rate",
+              "series_id": "UNRATE",
+              "geography": "United States",
+              "period_a": "2020-03-01",
+              "period_b": "2021-03-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "higher",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Percent",
+              "unresolved_fields": [],
+              "parser_version": "jev-separated-layers-v2-last-month",
+              "resolved_periods": [],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "UNRATE"
+                  ],
+                  "transform": "level",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2020-03",
+                  "2021-03"
+                ],
+                "operator": "higher",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": 1
+              }
+            },
+            "eligibility": "in_scope",
+            "verdict": "SUPPORTED",
+            "reasons": [],
+            "observations": [
+              {
+                "observation_id": "UNRATE:2020-03-01",
+                "series_id": "UNRATE",
+                "date": "2020-03-01",
+                "value": "4.4",
+                "units": "Percent",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:43.695400Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "UNRATE:2021-03-01",
+                "series_id": "UNRATE",
+                "date": "2021-03-01",
+                "value": "6.1",
+                "units": "Percent",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:43.695400Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                "snapshot_id": null,
+                "vintage_date": null
+              }
+            ],
+            "calculation": {
+              "operation": "UNRATE 2020-03, 2021-03: 6.1 higher 4.4 \u2014 holds",
+              "expression": "UNRATE 2020-03, 2021-03: 6.1 higher 4.4 \u2014 holds",
+              "result": "1.7",
+              "unit": "percentage points",
+              "evidence_ids": [
+                "UNRATE:2020-03-01",
+                "UNRATE:2021-03-01"
+              ],
+              "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 \u2014 holds The numeric result displays the first reading; all readings above determine the verdict."
+            },
+            "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 \u2014 holds",
+            "selected_series": {
+              "series_id": "UNRATE",
+              "title": "Unemployment Rate",
+              "units": "Percent",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "chunk_id": "UNRATE#0",
+              "score": 0.0,
+              "score_type": "exact series ID match",
+              "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "reranking": {
+                "status": "skipped",
+                "model_version": "cross-encoder-16cd8f0835fdc919",
+                "policy_version": "preserve-rules-dollar-basis-v2",
+                "score": null,
+                "original_rank": 1,
+                "rank": 1
+              },
+              "snapshot_id": null
+            },
+            "grounding": {
+              "model": "jev-1.14.0",
+              "prompt_version": "argument-refined-targeted-1",
+              "implementation": "jev",
+              "version": "jev-separated-layers-v2-last-month"
+            }
+          }
+        ],
+        "argument": {
+          "schema_version": "argument-1.0",
+          "submitted_text": "Inflation fell from January 2020 to January 2021; therefore, UNRATE rose from March 2020 to March 2021.",
+          "status": "partial",
+          "statements": [
+            {
+              "text": "Inflation fell from January 2020 to January 2021",
+              "start": 0,
+              "end": 48,
+              "id": "C1",
+              "assertion_mode": "asserted",
+              "statement_type": "historical_numeric",
+              "negated": false,
+              "date_context": "self",
+              "subject_context": "self"
+            },
+            {
+              "text": "UNRATE rose from March 2020 to March 2021",
+              "start": 61,
+              "end": 102,
+              "id": "C2",
+              "assertion_mode": "asserted",
+              "statement_type": "historical_numeric",
+              "negated": false,
+              "date_context": "self",
+              "subject_context": "self"
+            }
+          ],
+          "links": [
+            {
+              "id": "L1",
+              "premise_ids": [
+                "C1"
+              ],
+              "conclusion_id": "C2",
+              "premise_combination": "all_of",
+              "relation": "asserted_inference",
+              "inference_kind": "unspecified",
+              "polarity": "positive",
+              "connective": {
+                "text": "therefore",
+                "start": 50,
+                "end": 59
+              },
+              "assessment_status": "not_assessed",
+              "matched_rule_id": null
+            }
+          ],
+          "disjunction": [],
+          "coverage": {
+            "model_assessment": "complete",
+            "outside_statement_spans": [
+              {
+                "text": "; therefore, ",
+                "start": 48,
+                "end": 61
+              },
+              {
+                "text": ".",
+                "start": 102,
+                "end": 103
+              }
+            ],
+            "completeness_certified": false,
+            "reason": "All source spans retained; semantic completeness requires evaluation/review."
+          },
+          "uncertainties": [],
+          "provenance": {
+            "model": "jev-1.14.0",
+            "adapter": "argument-v2-refined",
+            "mode": "raw",
+            "prompt_version": "argument-refined-targeted-1",
+            "compiler_version": "jev-separated-layers-v2-last-month",
+            "model_calls": 11,
+            "input_tokens": 41106,
+            "output_tokens": 4251
+          }
+        },
+        "executions": [
+          {
+            "statement_id": "C1",
+            "status": "verified",
+            "reason": "All reviewed readings agree: the claim is supported. CPIAUCSL 2020-01, 2021-01: 1.373844 lower 2.599768 \u2014 holds; CPIAUCNS 2020-01, 2021-01: 1.39977 lower 2.486572 \u2014 holds",
+            "resolved_text": "Inflation fell from January 2020 to January 2021",
+            "source_context": {},
+            "result_id": "C1"
+          },
+          {
+            "statement_id": "C2",
+            "status": "verified",
+            "reason": "All reviewed readings agree: the claim is supported. UNRATE 2020-03, 2021-03: 6.1 higher 4.4 \u2014 holds",
+            "resolved_text": "UNRATE rose from March 2020 to March 2021",
+            "source_context": {},
+            "result_id": "C2"
+          }
+        ],
+        "relationships": [
+          {
+            "link_id": "L1",
+            "required_statement_ids": [
+              "C1",
+              "C2"
+            ],
+            "gate": "passed",
+            "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+            "assessment_status": "not_assessed",
+            "ere_status": "unsupported",
+            "ere_code": "ambiguous_metric",
+            "ere_message": "Alternative series do not identify the exact metric in this ERE profile.",
+            "ere_request": null,
+            "ere_response": null
+          }
+        ],
+        "warnings": [
+          "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+          "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+          "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+        ],
+        "time_context": {
+          "analyzed_at": "2026-11-19T19:00:29.545880Z",
+          "reference_date": "2026-11-19",
+          "time_zone": "UTC",
+          "reference_source": "user_supplied",
+          "week_starts_on": "Monday",
+          "observation_policy": "exact_periods"
+        }
+      },
+      "scores": {
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-03",
+                "2021-03"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-03",
+                "2021-03"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "656600/252561",
+                  "b": "356000/259127",
+                  "result_exact": "-80231072200/65445374247",
+                  "result_rounded": "-1.225924",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2019-01-01",
+                      "value": "252.561"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2021-01-01",
+                      "value": "262.687"
+                    }
+                  ]
+                },
+                {
+                  "left_series": "CPIAUCNS",
+                  "right_series": null,
+                  "a": "156475/62928",
+                  "b": "361100/257971",
+                  "result_exact": "-17642711425/16233599088",
+                  "result_rounded": "-1.086802",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2019-01-01",
+                      "value": "251.712"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2021-01-01",
+                      "value": "261.582"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-1.225924"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "22/5",
+                  "b": "61/10",
+                  "result_exact": "17/10",
+                  "result_rounded": "1.700000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-03-01",
+                      "value": "4.4"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2021-03-01",
+                      "value": "6.1"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "1.700000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "unsupported"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored.",
+        "evaluation_complete": true
+      },
+      "seconds": 16.711
+    },
+    {
+      "id": "MS4-CH-018",
+      "request": {
+        "text": "UNRATE fell from May 2020 to last month.",
+        "input_type": "single_claim",
+        "reference_date": "2020-07-15",
+        "time_zone": "UTC"
+      },
+      "http_status": 200,
+      "request_id": "aea03cea9eb34ea294537b4ec2802926",
+      "response": {
+        "schema_version": "0.10.0",
+        "analysis_id": "ed9c155b-2ac1-4748-bfd4-3c233edce6ce",
+        "execution_mode": "live",
+        "submitted_text": "UNRATE fell from May 2020 to last month.",
+        "snapshot_id": null,
+        "model_version": null,
+        "verifier_version": "fred-calculations-5",
+        "catalog_version": "fred-calculations-5",
+        "claim_results": [
+          {
+            "claim": {
+              "claim_id": "C1",
+              "claim_text": "UNRATE fell from May 2020 to last month",
+              "metric": "Unemployment Rate",
+              "series_id": "UNRATE",
+              "geography": "United States",
+              "period_a": "2020-05-01",
+              "period_b": "2020-06-01",
+              "aggregation": "Exact observation comparison",
+              "transformation": "absolute_change",
+              "comparison_basis": "point",
+              "operator": "lower",
+              "claimed_quantity": null,
+              "claimed_quantity_unit": null,
+              "unit": "Percent",
+              "unresolved_fields": [],
+              "parser_version": "jev-separated-layers-v2-last-month",
+              "resolved_periods": [
+                {
+                  "expression": "last month",
+                  "start": "2020-06-01",
+                  "end": "2020-06-30",
+                  "granularity": "month"
+                }
+              ],
+              "temporal_issue": null,
+              "verification_check": {
+                "kind": "compare",
+                "left": {
+                  "series": [
+                    "UNRATE"
+                  ],
+                  "transform": "level",
+                  "magnitude": false,
+                  "daily": null
+                },
+                "right": null,
+                "periods": [
+                  "2020-05",
+                  "2020-06"
+                ],
+                "operator": "lower",
+                "quantity": null,
+                "measure": "absolute",
+                "scale": "1",
+                "direction": -1
+              }
+            },
+            "eligibility": "in_scope",
+            "verdict": "SUPPORTED",
+            "reasons": [],
+            "observations": [
+              {
+                "observation_id": "UNRATE:2020-05-01",
+                "series_id": "UNRATE",
+                "date": "2020-05-01",
+                "value": "13.2",
+                "units": "Percent",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:47.913898Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                "snapshot_id": null,
+                "vintage_date": null
+              },
+              {
+                "observation_id": "UNRATE:2020-06-01",
+                "series_id": "UNRATE",
+                "date": "2020-06-01",
+                "value": "11.0",
+                "units": "Percent",
+                "source": "FRED series/observations API",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "acquired_at": "2026-11-19T19:00:47.913898Z",
+                "realtime_start": "2026-11-19",
+                "realtime_end": "2026-11-19",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "geography": "United States",
+                "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                "snapshot_id": null,
+                "vintage_date": null
+              }
+            ],
+            "calculation": {
+              "operation": "UNRATE 2020-05, 2020-06: 11 lower 13.2 \u2014 holds",
+              "expression": "UNRATE 2020-05, 2020-06: 11 lower 13.2 \u2014 holds",
+              "result": "-2.2",
+              "unit": "percentage points",
+              "evidence_ids": [
+                "UNRATE:2020-05-01",
+                "UNRATE:2020-06-01"
+              ],
+              "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 \u2014 holds The numeric result displays the first reading; all readings above determine the verdict."
+            },
+            "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 \u2014 holds",
+            "selected_series": {
+              "series_id": "UNRATE",
+              "title": "Unemployment Rate",
+              "units": "Percent",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "chunk_id": "UNRATE#0",
+              "score": 0.0,
+              "score_type": "exact series ID match",
+              "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "reranking": {
+                "status": "skipped",
+                "model_version": "cross-encoder-16cd8f0835fdc919",
+                "policy_version": "preserve-rules-dollar-basis-v2",
+                "score": null,
+                "original_rank": 1,
+                "rank": 1
+              },
+              "snapshot_id": null
+            },
+            "grounding": {
+              "model": "jev-1.14.0",
+              "prompt_version": "argument-refined-targeted-1",
+              "implementation": "jev",
+              "version": "jev-separated-layers-v2-last-month"
+            }
+          }
+        ],
+        "argument": {
+          "schema_version": "argument-1.0",
+          "submitted_text": "UNRATE fell from May 2020 to last month.",
+          "status": "partial",
+          "statements": [
+            {
+              "text": "UNRATE fell from May 2020 to last month",
+              "start": 0,
+              "end": 39,
+              "id": "C1",
+              "assertion_mode": "asserted",
+              "statement_type": "historical_numeric",
+              "negated": false,
+              "date_context": "self",
+              "subject_context": "self"
+            }
+          ],
+          "links": [],
+          "disjunction": [],
+          "coverage": {
+            "model_assessment": "complete",
+            "outside_statement_spans": [
+              {
+                "text": ".",
+                "start": 39,
+                "end": 40
+              }
+            ],
+            "completeness_certified": false,
+            "reason": "All source spans retained; semantic completeness requires evaluation/review."
+          },
+          "uncertainties": [
+            "spans:end_1"
+          ],
+          "provenance": {
+            "model": "jev-1.14.0",
+            "adapter": "argument-v2-refined",
+            "mode": "raw",
+            "prompt_version": "argument-refined-targeted-1",
+            "compiler_version": "jev-separated-layers-v2-last-month",
+            "model_calls": 7,
+            "input_tokens": 15945,
+            "output_tokens": 1743
+          }
+        },
+        "executions": [
+          {
+            "statement_id": "C1",
+            "status": "verified",
+            "reason": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 \u2014 holds",
+            "resolved_text": "UNRATE fell from May 2020 to last month",
+            "source_context": {},
+            "result_id": "C1"
+          }
+        ],
+        "relationships": [],
+        "warnings": [
+          "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+          "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+          "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+        ],
+        "time_context": {
+          "analyzed_at": "2026-11-19T19:00:46.269138Z",
+          "reference_date": "2020-07-15",
+          "time_zone": "UTC",
+          "reference_source": "user_supplied",
+          "week_starts_on": "Monday",
+          "observation_policy": "exact_periods"
+        }
+      },
+      "scores": {
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored.",
+        "evaluation_complete": true
+      },
+      "seconds": 3.303
+    }
+  ],
+  "base_url": "http://127.0.0.1:5175",
+  "summary": {
+    "attempted": 2,
+    "responses_scored": 2,
+    "request_or_scoring_errors": 0,
+    "graph_exact": 2,
+    "all_scored_checks_passed": 2,
+    "stage_failure_cases": {
+      "extraction": 0,
+      "interpretation": 0,
+      "verification": 0,
+      "routing": 0
+    },
+    "interpretation": {
+      "passed": 3
+    },
+    "arithmetic": {
+      "passed": 3
+    },
+    "dependency_error_cases": 0,
+    "evaluation_incomplete_cases": 0
+  },
+  "rag_before": [
+    200,
+    "ae39a4aca45d426a851954e18f72f24c",
+    {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "reranker": {
+        "mode": "active",
+        "available": true,
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "error_type": null,
+        "counts": {
+          "compared": 27,
+          "skipped": 101
+        }
+      }
+    }
+  ],
+  "api_readiness": [
+    200,
+    "0da632987ecc49fcbd98e1ae442e501b",
+    {
+      "ready": true,
+      "mode": "live",
+      "series_count": 1000,
+      "natural_language_series": [
+        "CPIAUCSL",
+        "UNRATE",
+        "DGS30",
+        "PAYEMS"
+      ]
+    }
+  ],
+  "rag_after": [
+    200,
+    "e4797d2d0d154379bcd434cff1b8893a",
+    {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v2",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+      "reranker": {
+        "mode": "active",
+        "available": true,
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "error_type": null,
+        "counts": {
+          "compared": 29,
+          "skipped": 104
+        }
+      }
+    }
+  ],
+  "runtime_identity_stable": true,
+  "source_hashes_unchanged": true,
+  "finished_at": "2026-11-19T19:00:49.570291+00:00"
+}

@@ -1,0 +1,239 @@
+{
+  "job_id": "5290d6a3135af48e1249952754033917",
+  "status": "partial",
+  "error_code": null,
+  "source_count": 5,
+  "target_kind": "descriptive",
+  "sources": [
+    {
+      "id": "post",
+      "status": "partial",
+      "error_code": null,
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "descriptive",
+        "uncertainties": [
+          "spans:start_1: low_selected_probability"
+        ]
+      },
+      "bindings": [
+        "bound"
+      ],
+      "verdicts": [
+        "REFUTED"
+      ],
+      "relationships": []
+    },
+    {
+      "id": "comment_1",
+      "status": "completed",
+      "error_code": null,
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": []
+      },
+      "bindings": [
+        "bound"
+      ],
+      "verdicts": [],
+      "relationships": []
+    },
+    {
+      "id": "comment_2",
+      "status": "partial",
+      "error_code": null,
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "spans:end_1: low_selected_probability",
+          "attributes:stance_1: low_selected_probability"
+        ]
+      },
+      "bindings": [
+        "bound"
+      ],
+      "verdicts": [],
+      "relationships": []
+    },
+    {
+      "id": "comment_3",
+      "status": "completed",
+      "error_code": null,
+      "classification": {
+        "status": "complete",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": []
+      },
+      "bindings": [
+        "bound"
+      ],
+      "verdicts": [],
+      "relationships": []
+    },
+    {
+      "id": "comment_4",
+      "status": "completed",
+      "error_code": null,
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": []
+      },
+      "bindings": [],
+      "verdicts": [],
+      "relationships": []
+    }
+  ],
+  "roles": {
+    "support": {
+      "status": "completed",
+      "error_code": null,
+      "model": "gemini-3.8-flash",
+      "input_tokens": 4509,
+      "output_tokens": 2331,
+      "semantic_status": "not_evaluated"
+    },
+    "oppose": {
+      "status": "completed",
+      "error_code": null,
+      "model": "gemini-3.8-flash",
+      "input_tokens": 4510,
+      "output_tokens": 2305,
+      "semantic_status": "not_evaluated"
+    },
+    "arbiter": {
+      "status": "completed",
+      "error_code": null,
+      "model": "gemini-3.8-flash",
+      "input_tokens": 6319,
+      "output_tokens": 2496,
+      "semantic_status": "not_evaluated"
+    }
+  },
+  "usage": {
+    "jev_calls": 39,
+    "input_tokens": 105639,
+    "output_tokens": 16790,
+    "fred_requests": 2,
+    "generation_calls": 3
+  },
+  "stages": [
+    {
+      "id": "classify:post",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:post",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_1",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:comment_1",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_2",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:comment_2",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_3",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:comment_3",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_4",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:comment_4",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "assemble",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "support",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "oppose",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "arbiter",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    }
+  ]
+}

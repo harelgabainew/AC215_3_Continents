@@ -1,0 +1,655 @@
+{
+  "status": "partial",
+  "protocol_version": "discussion-structured-v3b",
+  "items": [
+    {
+      "id": "post",
+      "author": "Post author",
+      "text": "Unemployment fell, so the employment problem was solved.",
+      "reply_to": null,
+      "claims": [
+        {
+          "text": "Unemployment fell",
+          "start": 0,
+          "end": 17,
+          "id": "post:C1",
+          "source_id": "post",
+          "attribution": "self",
+          "attributed_source_id": "post",
+          "endorsement": "asserted",
+          "stance": "supports"
+        },
+        {
+          "text": "the employment problem was solved",
+          "start": 22,
+          "end": 55,
+          "id": "post:C2",
+          "source_id": "post",
+          "attribution": "self",
+          "attributed_source_id": "post",
+          "endorsement": "asserted",
+          "stance": "supports"
+        }
+      ],
+      "uncertainties": [
+        {
+          "field": "spans:end_2",
+          "reason": "low_selected_probability",
+          "probability": 0.59
+        }
+      ],
+      "decisions": {
+        "classification": {
+          "stance": {
+            "choice": "supports",
+            "probability": 0.95
+          },
+          "relevance": {
+            "choice": "relevant",
+            "probability": 0.98
+          },
+          "count": {
+            "choice": "2",
+            "probability": 0.87
+          },
+          "inflammatory": {
+            "choice": "none",
+            "probability": 1.0
+          },
+          "type_argument": {
+            "choice": "yes",
+            "probability": 1.0
+          },
+          "type_factual_assertion": {
+            "choice": "yes",
+            "probability": 1.0
+          },
+          "type_opinion": {
+            "choice": "no",
+            "probability": 0.74
+          },
+          "type_question": {
+            "choice": "no",
+            "probability": 1.0
+          },
+          "type_reaction": {
+            "choice": "no",
+            "probability": 1.0
+          }
+        },
+        "spans": {
+          "start_1": {
+            "choice": "T0",
+            "probability": 0.97
+          },
+          "end_1": {
+            "choice": "T1",
+            "probability": 0.96
+          },
+          "start_2": {
+            "choice": "T4",
+            "probability": 0.95
+          },
+          "end_2": {
+            "choice": "T8",
+            "probability": 0.59
+          }
+        },
+        "attributes": {
+          "owner_1": {
+            "choice": "self",
+            "probability": 1.0
+          },
+          "endorsement_1": {
+            "choice": "asserted",
+            "probability": 0.99
+          },
+          "stance_1": {
+            "choice": "supports",
+            "probability": 0.98
+          },
+          "owner_2": {
+            "choice": "self",
+            "probability": 1.0
+          },
+          "endorsement_2": {
+            "choice": "asserted",
+            "probability": 0.99
+          },
+          "stance_2": {
+            "choice": "supports",
+            "probability": 1.0
+          }
+        }
+      },
+      "status": "partial",
+      "span_selection": {
+        "proposals": [
+          {
+            "slot": 1,
+            "start_token": "T0",
+            "end_token": "T1",
+            "status": "retained",
+            "span": {
+              "text": "Unemployment fell",
+              "start": 0,
+              "end": 17
+            }
+          },
+          {
+            "slot": 2,
+            "start_token": "T4",
+            "end_token": "T8",
+            "status": "retained",
+            "span": {
+              "text": "the employment problem was solved",
+              "start": 22,
+              "end": 55
+            }
+          }
+        ],
+        "retained_slots": [
+          1,
+          2
+        ]
+      },
+      "stance": "supports",
+      "relevance": "relevant",
+      "content_types": [
+        "argument",
+        "factual_assertion"
+      ],
+      "inflammatory_present": false,
+      "inflammatory_reason": null
+    },
+    {
+      "id": "c1",
+      "author": "Participant A",
+      "text": "It fell from 13.2% to 11%. That is an improvement.",
+      "reply_to": "post",
+      "claims": [
+        {
+          "text": "It fell from 13.2% to 11%",
+          "start": 0,
+          "end": 25,
+          "id": "c1:C1",
+          "source_id": "c1",
+          "attribution": "self",
+          "attributed_source_id": "c1",
+          "endorsement": "asserted",
+          "stance": "supports"
+        },
+        {
+          "text": "That is an improvement",
+          "start": 27,
+          "end": 49,
+          "id": "c1:C2",
+          "source_id": "c1",
+          "attribution": "self",
+          "attributed_source_id": "c1",
+          "endorsement": "asserted",
+          "stance": "mixed"
+        }
+      ],
+      "uncertainties": [
+        {
+          "field": "classification:stance",
+          "reason": "low_selected_probability",
+          "probability": 0.54
+        },
+        {
+          "field": "classification:count",
+          "reason": "low_selected_probability",
+          "probability": 0.47
+        },
+        {
+          "field": "classification:type_argument",
+          "reason": "low_selected_probability",
+          "probability": 0.56
+        },
+        {
+          "field": "spans:end_1",
+          "reason": "low_selected_probability",
+          "probability": 0.52
+        },
+        {
+          "field": "spans:end_2",
+          "reason": "low_selected_probability",
+          "probability": 0.63
+        },
+        {
+          "field": "attributes:stance_2",
+          "reason": "low_selected_probability",
+          "probability": 0.43
+        }
+      ],
+      "decisions": {
+        "classification": {
+          "stance": {
+            "choice": "supports",
+            "probability": 0.54
+          },
+          "relevance": {
+            "choice": "relevant",
+            "probability": 1.0
+          },
+          "count": {
+            "choice": "2",
+            "probability": 0.47
+          },
+          "inflammatory": {
+            "choice": "none",
+            "probability": 1.0
+          },
+          "type_argument": {
+            "choice": "yes",
+            "probability": 0.56
+          },
+          "type_factual_assertion": {
+            "choice": "yes",
+            "probability": 1.0
+          },
+          "type_opinion": {
+            "choice": "yes",
+            "probability": 0.72
+          },
+          "type_question": {
+            "choice": "no",
+            "probability": 1.0
+          },
+          "type_reaction": {
+            "choice": "no",
+            "probability": 0.68
+          }
+        },
+        "spans": {
+          "start_1": {
+            "choice": "T0",
+            "probability": 0.9
+          },
+          "end_1": {
+            "choice": "T8",
+            "probability": 0.52
+          },
+          "start_2": {
+            "choice": "T9",
+            "probability": 0.91
+          },
+          "end_2": {
+            "choice": "T13",
+            "probability": 0.63
+          }
+        },
+        "attributes": {
+          "owner_1": {
+            "choice": "self",
+            "probability": 1.0
+          },
+          "endorsement_1": {
+            "choice": "asserted",
+            "probability": 1.0
+          },
+          "stance_1": {
+            "choice": "supports",
+            "probability": 0.81
+          },
+          "owner_2": {
+            "choice": "self",
+            "probability": 1.0
+          },
+          "endorsement_2": {
+            "choice": "asserted",
+            "probability": 1.0
+          },
+          "stance_2": {
+            "choice": "mixed",
+            "probability": 0.43
+          }
+        }
+      },
+      "status": "partial",
+      "span_selection": {
+        "proposals": [
+          {
+            "slot": 1,
+            "start_token": "T0",
+            "end_token": "T8",
+            "status": "retained",
+            "span": {
+              "text": "It fell from 13.2% to 11%",
+              "start": 0,
+              "end": 25
+            }
+          },
+          {
+            "slot": 2,
+            "start_token": "T9",
+            "end_token": "T13",
+            "status": "retained",
+            "span": {
+              "text": "That is an improvement",
+              "start": 27,
+              "end": 49
+            }
+          }
+        ],
+        "retained_slots": [
+          1,
+          2
+        ]
+      },
+      "stance": "supports",
+      "relevance": "relevant",
+      "content_types": [
+        "argument",
+        "factual_assertion",
+        "opinion"
+      ],
+      "inflammatory_present": false,
+      "inflammatory_reason": null
+    },
+    {
+      "id": "c2",
+      "author": "Participant B",
+      "text": "An unemployment rate of 11% is still unacceptable.",
+      "reply_to": "post",
+      "claims": [
+        {
+          "text": "An unemployment rate of 11% is still unacceptable",
+          "start": 0,
+          "end": 49,
+          "id": "c2:C1",
+          "source_id": "c2",
+          "attribution": "self",
+          "attributed_source_id": "c2",
+          "endorsement": "asserted",
+          "stance": "refutes"
+        }
+      ],
+      "uncertainties": [
+        {
+          "field": "classification:count",
+          "reason": "low_selected_probability",
+          "probability": 0.51
+        },
+        {
+          "field": "spans:end_1",
+          "reason": "low_selected_probability",
+          "probability": 0.5
+        }
+      ],
+      "decisions": {
+        "classification": {
+          "stance": {
+            "choice": "refutes",
+            "probability": 0.95
+          },
+          "relevance": {
+            "choice": "relevant",
+            "probability": 1.0
+          },
+          "count": {
+            "choice": "1",
+            "probability": 0.51
+          },
+          "inflammatory": {
+            "choice": "none",
+            "probability": 1.0
+          },
+          "type_argument": {
+            "choice": "no",
+            "probability": 0.65
+          },
+          "type_factual_assertion": {
+            "choice": "yes",
+            "probability": 0.92
+          },
+          "type_opinion": {
+            "choice": "yes",
+            "probability": 1.0
+          },
+          "type_question": {
+            "choice": "no",
+            "probability": 1.0
+          },
+          "type_reaction": {
+            "choice": "no",
+            "probability": 0.79
+          }
+        },
+        "spans": {
+          "start_1": {
+            "choice": "T0",
+            "probability": 0.93
+          },
+          "end_1": {
+            "choice": "T8",
+            "probability": 0.5
+          }
+        },
+        "attributes": {
+          "owner_1": {
+            "choice": "self",
+            "probability": 1.0
+          },
+          "endorsement_1": {
+            "choice": "asserted",
+            "probability": 1.0
+          },
+          "stance_1": {
+            "choice": "refutes",
+            "probability": 0.89
+          }
+        }
+      },
+      "status": "partial",
+      "span_selection": {
+        "proposals": [
+          {
+            "slot": 1,
+            "start_token": "T0",
+            "end_token": "T8",
+            "status": "retained",
+            "span": {
+              "text": "An unemployment rate of 11% is still unacceptable",
+              "start": 0,
+              "end": 49
+            }
+          }
+        ],
+        "retained_slots": [
+          1
+        ]
+      },
+      "stance": "refutes",
+      "relevance": "relevant",
+      "content_types": [
+        "factual_assertion",
+        "opinion"
+      ],
+      "inflammatory_present": false,
+      "inflammatory_reason": null
+    },
+    {
+      "id": "c3",
+      "author": "Participant C",
+      "text": "My workplace was still laying people off.",
+      "reply_to": "post",
+      "claims": [
+        {
+          "text": "My workplace was still laying people off",
+          "start": 0,
+          "end": 40,
+          "id": "c3:C1",
+          "source_id": "c3",
+          "attribution": "self",
+          "attributed_source_id": "c3",
+          "endorsement": "asserted",
+          "stance": "refutes"
+        }
+      ],
+      "uncertainties": [
+        {
+          "field": "classification:count",
+          "reason": "low_selected_probability",
+          "probability": 0.49
+        }
+      ],
+      "decisions": {
+        "classification": {
+          "stance": {
+            "choice": "refutes",
+            "probability": 0.96
+          },
+          "relevance": {
+            "choice": "relevant",
+            "probability": 1.0
+          },
+          "count": {
+            "choice": "1",
+            "probability": 0.49
+          },
+          "inflammatory": {
+            "choice": "none",
+            "probability": 1.0
+          },
+          "type_argument": {
+            "choice": "no",
+            "probability": 0.67
+          },
+          "type_factual_assertion": {
+            "choice": "yes",
+            "probability": 1.0
+          },
+          "type_opinion": {
+            "choice": "no",
+            "probability": 0.83
+          },
+          "type_question": {
+            "choice": "no",
+            "probability": 1.0
+          },
+          "type_reaction": {
+            "choice": "no",
+            "probability": 0.97
+          }
+        },
+        "spans": {
+          "start_1": {
+            "choice": "T0",
+            "probability": 0.76
+          },
+          "end_1": {
+            "choice": "T7",
+            "probability": 0.77
+          }
+        },
+        "attributes": {
+          "owner_1": {
+            "choice": "self",
+            "probability": 1.0
+          },
+          "endorsement_1": {
+            "choice": "asserted",
+            "probability": 1.0
+          },
+          "stance_1": {
+            "choice": "refutes",
+            "probability": 0.93
+          }
+        }
+      },
+      "status": "partial",
+      "span_selection": {
+        "proposals": [
+          {
+            "slot": 1,
+            "start_token": "T0",
+            "end_token": "T7",
+            "status": "retained",
+            "span": {
+              "text": "My workplace was still laying people off",
+              "start": 0,
+              "end": 40
+            }
+          }
+        ],
+        "retained_slots": [
+          1
+        ]
+      },
+      "stance": "refutes",
+      "relevance": "relevant",
+      "content_types": [
+        "factual_assertion"
+      ],
+      "inflammatory_present": false,
+      "inflammatory_reason": null
+    },
+    {
+      "id": "c4",
+      "author": "Participant D",
+      "text": "Anyone disagreeing is an idiot.",
+      "reply_to": "post",
+      "claims": [],
+      "uncertainties": [],
+      "decisions": {
+        "classification": {
+          "stance": {
+            "choice": "supports",
+            "probability": 0.93
+          },
+          "relevance": {
+            "choice": "relevant",
+            "probability": 1.0
+          },
+          "count": {
+            "choice": "0",
+            "probability": 0.89
+          },
+          "inflammatory": {
+            "choice": "insult",
+            "probability": 0.88
+          },
+          "type_argument": {
+            "choice": "no",
+            "probability": 0.99
+          },
+          "type_factual_assertion": {
+            "choice": "no",
+            "probability": 0.97
+          },
+          "type_opinion": {
+            "choice": "no",
+            "probability": 1.0
+          },
+          "type_question": {
+            "choice": "no",
+            "probability": 1.0
+          },
+          "type_reaction": {
+            "choice": "yes",
+            "probability": 1.0
+          }
+        }
+      },
+      "status": "complete",
+      "span_selection": null,
+      "stance": "supports",
+      "relevance": "relevant",
+      "content_types": [
+        "reaction"
+      ],
+      "inflammatory_present": true,
+      "inflammatory_reason": {
+        "code": "insult",
+        "source_id": "c4",
+        "text": "Anyone disagreeing is an idiot.",
+        "start": 0,
+        "end": 31,
+        "scope": "whole_source_coarse"
+      }
+    }
+  ],
+  "uncertainties": []
+}

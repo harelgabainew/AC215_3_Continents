@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-11-21T10:34:04.833081+00:00",
+  "cli_version": "3.274.0",
+  "working_directory": "services/api/pulumi",
+  "command": "pulumi whoami --verbose --non-interactive",
+  "exit_code": 3,
+  "message": "this command requires logging in; try running pulumi login first",
+  "actions_performed": [
+    "local Pulumi authenticated-session check",
+    "read checked-in nonsecret staging example and allowlisted current project/stack references"
+  ],
+  "actions_not_performed": [
+    "login",
+    "stack list or state access",
+    "secret read or decryption",
+    "stack select or initialization",
+    "preview",
+    "refresh",
+    "cloud mutation",
+    "apply",
+    "provider inference"
+  ],
+  "result": "Pulumi backend remains unauthenticated; current state and authenticated staging preview are unavailable."
+}

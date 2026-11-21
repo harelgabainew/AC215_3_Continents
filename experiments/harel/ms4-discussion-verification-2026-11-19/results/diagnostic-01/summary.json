@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-11-19T21:21:35.163474+00:00",
+  "finished_at": "2026-11-19T21:21:53.364662+00:00",
+  "api_calls": 4,
+  "results": [
+    {
+      "label": "separate-failed-post-retry",
+      "handoff_status": "ok",
+      "standalone_status": "ok",
+      "facts_equal": true,
+      "relationships": []
+    },
+    {
+      "label": "new-unsupported-profile-control",
+      "handoff_status": "ok",
+      "standalone_status": "ok",
+      "facts_equal": true,
+      "relationships": [
+        {
+          "source_id": "post",
+          "analysis_id": "b26003de-ca56-49b3-9b6a-7fd110abe7f3",
+          "engine_link_id": "L1",
+          "binding_status": "bound",
+          "mention_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "factual_gate": "passed",
+          "ere_status": "unsupported",
+          "assessment": {
+            "link_id": "L1",
+            "required_statement_ids": [
+              "C1",
+              "C2"
+            ],
+            "gate": "passed",
+            "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+            "assessment_status": "not_assessed",
+            "ere_status": "unsupported",
+            "ere_code": "metric_mismatch",
+            "ere_message": "This profile needs an explicit adjacent-month CPIAUCSL percentage change as the premise and a UNRATE level comparison as the conclusion; year-over-year inflation and other transformations are different metrics.",
+            "ere_request": null,
+            "ere_response": null
+          }
+        }
+      ]
+    }
+  ]
+}

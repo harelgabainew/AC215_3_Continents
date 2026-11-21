@@ -1,0 +1,17 @@
+{
+  "experiments/harel/ms4-discussion-classification-2026-11-19/adapter.py": "b52a9516cddc20e03e798d8b243bd44a15af11b3c8946e35cfdd6d0696e90e78",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/ANNOTATION_GUIDE.md": "492904d3fd332b9436f06a3371f0cbccaf3fc7a7e0e814489bcf323701b067ca",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/bootstrap.py": "6bb11c229b8f9bba84be70732eed7dd6ca29cbc1fab903f089fc1523520df11b",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/cases.json": "3dc20a16708a0de7bb3ea3eb9bfdf07dfe8e08ce0be5d0beb400a1d97411bfb3",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/dataset-manifest.json": "ec5aa8158a0ea4b1f272a00f1a7f2e37ec0562edd1bc63a515283a10174b165e",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/evaluate.py": "0baa7996cc23e48cb18db4afc9634e4a785c6ac4390d196599d4c097b996f8c4",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/PROTOCOL.md": "5684ad180f284a4f2f98dc985c5e51503b64d211193162eef3676100fe456e3a",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/run_experiment.py": "a51255c4cbbe3be50470912a185a94b2bab31305eb74161f5f650f7206b2d594",
+  "experiments/harel/ms4-discussion-classification-2026-11-19/test_experiment.py": "48eff25e5c23d795714794aff933fc7686322bffaf835ed863556ad7a727514b",
+  "services/api/src/antagonist_api/extraction/jev_client.py": "c38fecb3e9b0987bddf7705f118de37f19964a830f2259bd83057ec056aff218",
+  "services/api/src/antagonist_api/errors.py": "840bbd36b1d02ddeff94160e104a9a024b6344b0d9a36ea20c18a49281e7dabb",
+  "ml/src/antagonist_ml/inference/argument_prompts.py": "399357c89c98737a8c49db95b9ec2e31b610141530b5ce46c1567c4337d488d6",
+  "packages/contracts/src/antagonist_contracts/argument.py": "334ce7c3511399809183e70e83f48056540083c7ad8f7b62c4b5607e6069c15d",
+  "services/api/uv.lock": "1b41c2f673702d16bc20ed2bd6d6041506c11d989763529693260d18e1bad735",
+  "services/api/pyproject.toml": "3d66617dc7953911f98b45020e7229b57763b7bd84bf29cd217f0a3befb567ef"
+}

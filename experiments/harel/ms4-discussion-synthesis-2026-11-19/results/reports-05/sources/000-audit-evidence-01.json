@@ -1,0 +1,419 @@
+{
+  "passed": true,
+  "evidence_class": "Offline audit of saved local real-provider evidence; no new live calls",
+  "audit_script_sha256": "de2a477fcaa90bd593c6ea5cdcec0fe4fc00c82e02b02e4f0e2da71b640c3c68",
+  "run_directory": "results/evidence-01",
+  "evidence_files_checked": 223,
+  "source_snapshots_checked": 45,
+  "working_source_differences": [
+    "experiments/harel/ms4-discussion-synthesis-2026-11-19/generation.py",
+    "experiments/harel/ms4-discussion-synthesis-2026-11-19/report_prompts.py",
+    "experiments/harel/ms4-discussion-synthesis-2026-11-19/run_synthesis.py"
+  ],
+  "input_correction_verified": true,
+  "independent_counts": {
+    "classifier_calls": 41,
+    "classifier_request_bytes": 274298,
+    "classifier_reported_tokens": 98281,
+    "input_tokens": 86047,
+    "output_tokens": 12234,
+    "api_calls": 13,
+    "api_ok": 13,
+    "api_model_calls": 84,
+    "unrouted_sources": 2,
+    "sources": 15,
+    "mentions": 16
+  },
+  "source_statuses": {
+    "completed": 13,
+    "not_attempted": 2
+  },
+  "classifier_statuses": {
+    "partial": 11,
+    "complete": 4
+  },
+  "mention_bindings": {
+    "bound": 14,
+    "unresolved_exact_span_mismatch": 2
+  },
+  "execution_statuses": {
+    "verified": 1,
+    "needs_clarification": 6,
+    "skipped": 7,
+    "not_bound": 2
+  },
+  "cases": [
+    {
+      "case_id": "SYNTH-001",
+      "record_id": "5ee471134b97e345be0a0466ab752e6f1dcd8c3fa2fb1bbd94b72af18a322d95",
+      "source_count": 5,
+      "full_target_retained": true,
+      "generation_view": {
+        "source_count": 5,
+        "mention_count": 4,
+        "projection_sha256": "63c6114aa430aedad30200f3767c7608e54abf70935403501c906887217a55c3",
+        "all_semantic_fields_preserved": true
+      },
+      "contributions": [
+        {
+          "source_id": "post",
+          "stance": "supports",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "post:C1",
+              "status": "refuted"
+            }
+          ]
+        },
+        {
+          "source_id": "c1",
+          "stance": "supports",
+          "classification_status": "complete",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion",
+            "reaction"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c1:C1",
+              "status": "unresolved"
+            }
+          ]
+        },
+        {
+          "source_id": "c2",
+          "stance": "supports",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c2:C1",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c3",
+          "stance": "refutes",
+          "classification_status": "complete",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c3:C1",
+              "status": "unresolved"
+            }
+          ]
+        },
+        {
+          "source_id": "c4",
+          "stance": "supports",
+          "classification_status": "complete",
+          "inflammatory_present": false,
+          "content_types": [
+            "reaction"
+          ],
+          "factual_statuses": []
+        }
+      ]
+    },
+    {
+      "case_id": "SYNTH-002",
+      "record_id": "e482f532455f4dc1f5644eb4e118fe1a5d317b5b0136b939e88779c933df5f47",
+      "source_count": 5,
+      "full_target_retained": true,
+      "generation_view": {
+        "source_count": 5,
+        "mention_count": 6,
+        "projection_sha256": "678bf1b50a1b8299e481e015a7ae80c8ed638d16e9d36d63ad94bc84ef538bb2",
+        "all_semantic_fields_preserved": true
+      },
+      "contributions": [
+        {
+          "source_id": "post",
+          "stance": "supports",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "argument",
+            "factual_assertion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "post:C1",
+              "status": "unresolved"
+            },
+            {
+              "mention_id": "post:C2",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c1",
+          "stance": "supports",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c1:C1",
+              "status": "unresolved"
+            },
+            {
+              "mention_id": "c1:C2",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c2",
+          "stance": "refutes",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion",
+            "opinion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c2:C1",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c3",
+          "stance": "refutes",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c3:C1",
+              "status": "unresolved"
+            }
+          ]
+        },
+        {
+          "source_id": "c4",
+          "stance": "supports",
+          "classification_status": "complete",
+          "inflammatory_present": true,
+          "content_types": [
+            "reaction"
+          ],
+          "factual_statuses": []
+        }
+      ]
+    },
+    {
+      "case_id": "SYNTH-003",
+      "record_id": "8639492d7ef307be22fa269a26d5b2f64e1c06299f74e3995d7618ae06147a21",
+      "source_count": 5,
+      "full_target_retained": true,
+      "generation_view": {
+        "source_count": 5,
+        "mention_count": 6,
+        "projection_sha256": "8b16bba6a68d170103dcf442b3ebe50b07f7d31eb77c29a33dc8c1ef15396191",
+        "all_semantic_fields_preserved": true
+      },
+      "contributions": [
+        {
+          "source_id": "post",
+          "stance": "supports",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "opinion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "post:C1",
+              "status": "unresolved"
+            }
+          ]
+        },
+        {
+          "source_id": "c1",
+          "stance": "supports",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion",
+            "opinion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c1:C1",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c2",
+          "stance": "refutes",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "factual_assertion",
+            "opinion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c2:C1",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c3",
+          "stance": "refutes",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c3:C1",
+              "status": "unresolved"
+            },
+            {
+              "mention_id": "c3:C2",
+              "status": "not_checked"
+            }
+          ]
+        },
+        {
+          "source_id": "c4",
+          "stance": "neutral",
+          "classification_status": "partial",
+          "inflammatory_present": false,
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion",
+            "reaction"
+          ],
+          "factual_statuses": [
+            {
+              "mention_id": "c4:C1",
+              "status": "unresolved"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "arithmetic": [
+    {
+      "case_id": "SYNTH-001",
+      "source_id": "post",
+      "engine_statement_id": "C1",
+      "verdict": "REFUTED",
+      "status": "audited",
+      "independent": {
+        "verdict": "REFUTED",
+        "readings": [
+          {
+            "left_series": "UNRATE",
+            "right_series": null,
+            "a": "66/5",
+            "b": "11",
+            "result_exact": "-11/5",
+            "result_rounded": "-2.200000",
+            "holds": false,
+            "observations": [
+              {
+                "series_id": "UNRATE",
+                "date": "2020-05-01",
+                "value": "13.2"
+              },
+              {
+                "series_id": "UNRATE",
+                "date": "2020-06-01",
+                "value": "11.0"
+              }
+            ]
+          }
+        ],
+        "displayed_result": "-2.200000"
+      },
+      "verdict_matches": true,
+      "displayed_calculation_matches": true
+    }
+  ],
+  "logs": {
+    "counts_by_service": {
+      "api": 110,
+      "rag_api": 23
+    },
+    "events": 133,
+    "collection_errors": []
+  },
+  "source_gaps": [
+    {
+      "case_id": "SYNTH-001",
+      "detail": "Root national trend is REFUTED; date-omitted agreeing/opposing numeric replies remain needs_clarification. Their raw numbers are not separately verified."
+    },
+    {
+      "case_id": "SYNTH-002",
+      "detail": "All numerical content remains unresolved because source text lacks safe dates/referents. Broader problem-solved target is preserved; no historical period is copied from case 1."
+    },
+    {
+      "case_id": "SYNTH-002",
+      "source_id": "c4",
+      "detail": "Insulting reaction is classified supports/complete/inflammatory with zero extracted claims. This is expressed support without factual evidence, not a numerical supporting argument."
+    },
+    {
+      "case_id": "SYNTH-003",
+      "source_id": "c3",
+      "detail": "Prices>2% wording returns needs_clarification/no_schema, no numerical verdict. RAG reranked semantic sticky-price/food-price candidates; CPIAUCSL absent from logged top10. Exact compiler rejection is not exposed by saved logs; unsafe grounding cannot be labeled REFUTED from the mock expectation."
+    },
+    {
+      "case_id": "SYNTH-003",
+      "detail": "Main policy statement and conditional comment have exact-span mismatches. Full original sources and main target remain in the record; no statement is silently substituted."
+    }
+  ],
+  "generation_projection_code": {
+    "report_prompts.py": "bd863fce7a7f6ab49addd2ba9e39fa498c06274f859755706c69cbb2573ae523",
+    "output_contract.py": "7ace75b4212498c72c2c94d99d5deefc88564759da695a8723c1674a0e009703"
+  },
+  "outside_scope": {
+    "files_checked": 6168,
+    "unexpected_changed_files": [],
+    "tracked_diff_unchanged": true,
+    "explicitly_allowed_file": "experiments/harel/ms4-discussion-verification-2026-11-19/STATUS.md"
+  },
+  "credential_scan": {
+    "credentials_available_for_scan": true,
+    "files_scanned": 224,
+    "actual_credential_occurrence_found": false
+  },
+  "limitations": [
+    "Structural and deterministic replay checks do not certify semantic model accuracy or fair generated reasoning.",
+    "The generation projection is audited at its recorded current code hashes; actual report-generation requests/results require their own audit.",
+    "Most sources are non-checkable or unresolved; one verified numerical result is not fifteen-source factual accuracy.",
+    "No new cloud execution, production integration or inference occurred during this audit."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "started_at": "2026-11-19T22:42:08.173646+00:00",
+  "status": "ok",
+  "model": "qwen2.5:14b-instruct-q4_K_M",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "automatic_retries": 0,
+  "measure_context": true,
+  "context_probe_calls": 1,
+  "generation_calls": 1,
+  "provider_calls": 2,
+  "probe_elapsed_seconds": 20.638,
+  "elapsed_seconds": 148.873,
+  "done_reason": "stop",
+  "prompt_eval_count": 3356,
+  "eval_count": 867,
+  "total_duration": 148056131200,
+  "load_duration": 14255071300,
+  "prompt_eval_duration": 4035806500,
+  "eval_duration": 111609021300,
+  "total_elapsed_seconds": 169.519
+}

@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-11-21T10:38:52.984528+00:00",
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ec765dbe4d1306003f2e58daf13e598f98d915699f631a791e4ab2f69c8ddf79",
+  "network": "none for every test and audit container",
+  "provider_credentials_mounted": false,
+  "attempts": [
+    {
+      "component": "api",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "3988 passed, zero skips"
+    },
+    {
+      "component": "rag",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "87 passed, 2 documented model-artifact opt-in skips"
+    },
+    {
+      "component": "ere",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "90 passed, zero skips"
+    }
+  ],
+  "combine_exit_code": 0,
+  "status": "final offline evidence after numeric-format guard fix; real-provider semantic acceptance and cloud deployment remain separate",
+  "warnings": "Test deprecation warnings retained in logs."
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "discussion-1.0",
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "The government should prioritize reducing unemployment over controlling prices.",
+    "reply_to": null
+  },
+  "comments": [
+    {
+      "id": "comment_1",
+      "author": "Participant A",
+      "text": "Helping people find work should come first.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_2",
+      "author": "Participant B",
+      "text": "Protecting purchasing power matters more.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_3",
+      "author": "Participant C",
+      "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_4",
+      "author": "Participant D",
+      "text": "It depends on how severe each problem is.",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

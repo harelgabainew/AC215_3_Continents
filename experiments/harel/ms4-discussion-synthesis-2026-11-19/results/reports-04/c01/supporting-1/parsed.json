@@ -1,0 +1,229 @@
+{
+  "schema_version": "discussion-report-v2",
+  "record_id": "5ee471134b97e345be0a0466ab752e6f1dcd8c3fa2fb1bbd94b72af18a322d95",
+  "role": "supporting",
+  "main_target": "U.S. unemployment increased from May to June 2020.",
+  "overview": {
+    "text": "The supporting side asserts that U.S. unemployment rose between May and June 2020, but this claim is refuted by verified data showing a decrease. Participant A agrees with the initial assertion without providing evidence. Participant B shares personal experiences of job struggles, which may reflect local conditions but do not substantiate the national trend.",
+    "source_refs": [
+      "post",
+      "c1",
+      "c2"
+    ],
+    "mention_refs": [
+      "post:C1",
+      "c1:C1",
+      "c2:C1"
+    ]
+  },
+  "contributions": [
+    {
+      "source_id": "post",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "U.S. unemployment increased from May to June 2020.",
+        "source_refs": [
+          "post"
+        ],
+        "mention_refs": [
+          "post:C1"
+        ]
+      },
+      "assessment": {
+        "text": "The claim is refuted by verified data showing a decrease in the unemployment rate.",
+        "source_refs": [
+          "post",
+          "c3"
+        ],
+        "mention_refs": [
+          "post:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "post:C1",
+          "status": "refuted"
+        }
+      ]
+    },
+    {
+      "source_id": "c1",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "Exactly. Unemployment went up.",
+        "source_refs": [
+          "c1"
+        ],
+        "mention_refs": [
+          "c1:C1"
+        ]
+      },
+      "assessment": {
+        "text": "Participant A agrees with the initial assertion without providing evidence.",
+        "source_refs": [
+          "c1"
+        ],
+        "mention_refs": [
+          "c1:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "c1:C1",
+          "status": "unresolved"
+        }
+      ]
+    },
+    {
+      "source_id": "c2",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "Everyone I know was struggling to find work.",
+        "source_refs": [
+          "c2"
+        ],
+        "mention_refs": [
+          "c2:C1"
+        ]
+      },
+      "assessment": {
+        "text": "Participant B shares personal experiences of job struggles, which may reflect local conditions but do not substantiate the national trend.",
+        "source_refs": [
+          "c2"
+        ],
+        "mention_refs": [
+          "c2:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "c2:C1",
+          "status": "not_checked"
+        }
+      ]
+    },
+    {
+      "source_id": "c3",
+      "expressed_position": "refutes",
+      "summary": {
+        "text": "Unemployment fell from 13.2% to 11%.",
+        "source_refs": [
+          "c3"
+        ],
+        "mention_refs": [
+          "c3:C1"
+        ]
+      },
+      "assessment": {
+        "text": "Participant C provides a factual correction showing unemployment decreased.",
+        "source_refs": [
+          "c3"
+        ],
+        "mention_refs": [
+          "c3:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "c3:C1",
+          "status": "unresolved"
+        }
+      ]
+    },
+    {
+      "source_id": "c4",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "Absolutely right! 👍",
+        "source_refs": [
+          "c4"
+        ],
+        "mention_refs": []
+      },
+      "assessment": {
+        "text": "Participant D expresses agreement without additional evidence.",
+        "source_refs": [
+          "c4"
+        ],
+        "mention_refs": []
+      },
+      "factual_statuses": []
+    }
+  ],
+  "case_points": [
+    {
+      "text": "The main claim is refuted by verified data showing a decrease in unemployment.",
+      "source_refs": [
+        "post",
+        "c3"
+      ],
+      "mention_refs": [
+        "post:C1"
+      ]
+    },
+    {
+      "text": "Participant A agrees with the initial assertion without providing evidence.",
+      "source_refs": [
+        "c1"
+      ],
+      "mention_refs": [
+        "c1:C1"
+      ]
+    },
+    {
+      "text": "Participant B shares personal experiences of job struggles, which may reflect local conditions but do not substantiate the national trend.",
+      "source_refs": [
+        "c2"
+      ],
+      "mention_refs": [
+        "c2:C1"
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "The claim is refuted by verified data showing a decrease in unemployment.",
+      "source_refs": [
+        "post",
+        "c3"
+      ],
+      "mention_refs": [
+        "post:C1"
+      ]
+    },
+    {
+      "text": "Participant A's agreement does not provide additional evidence.",
+      "source_refs": [
+        "c1"
+      ],
+      "mention_refs": [
+        "c1:C1"
+      ]
+    },
+    {
+      "text": "Participant B's anecdotal experiences do not confirm the national trend.",
+      "source_refs": [
+        "c2"
+      ],
+      "mention_refs": [
+        "c2:C1"
+      ]
+    }
+  ],
+  "assessment": {
+    "kind": "descriptive",
+    "conclusion": {
+      "text": "The claim that U.S. unemployment increased from May to June 2020 is refuted by verified data showing a decrease, while supporting reactions lack evidence.",
+      "source_refs": [
+        "post",
+        "c1",
+        "c2"
+      ],
+      "mention_refs": [
+        "post:C1",
+        "c1:C1",
+        "c2:C1"
+      ]
+    }
+  }
+}

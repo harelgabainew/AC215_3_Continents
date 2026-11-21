@@ -1,0 +1,74 @@
+{
+  "evidence_class": "Offline integrity and deterministic replay of saved local live-provider receipts; no new live execution",
+  "audit_script_sha256": "e58959f402d88ee1102fb5533fea6339f2b02991b36e6847766d68672d04aa85",
+  "run_directory": "results/live-01",
+  "passed": true,
+  "evidence_files_checked": 176,
+  "source_snapshots_checked": 39,
+  "working_source_differences": [
+    "experiments/harel/ms4-discussion-verification-2026-11-19/STATUS.md"
+  ],
+  "dataset_freeze_verified": true,
+  "cases": [
+    {
+      "case_id": "HANDOFF-001",
+      "raw_provider_replay_equal": true,
+      "routing_handoff_comparison_and_report_equal": true
+    },
+    {
+      "case_id": "HANDOFF-002",
+      "raw_provider_replay_equal": true,
+      "routing_handoff_comparison_and_report_equal": true
+    }
+  ],
+  "independent_counts": {
+    "provider_calls": 28,
+    "sources": 10,
+    "routed_sources": 8,
+    "api_calls": 16,
+    "api_errors": 2,
+    "unscored_pairs": 1,
+    "validated_api_responses": 14,
+    "api_ok": 14,
+    "scored_pairs": 7,
+    "equal_pairs": 7,
+    "decisive_pairs": 5,
+    "equal_decisive_pairs": 5,
+    "abstention_or_no_result_pairs": 2,
+    "unrouted_sources": 2,
+    "bound_decisive_mentions": 8
+  },
+  "binding_statuses": {
+    "engine_error": 1,
+    "bound": 10,
+    "held_attribution": 1
+  },
+  "relationship_statuses": {
+    "completed": 1,
+    "blocked": 2
+  },
+  "arithmetic": {
+    "statuses": {
+      "audited": 16
+    },
+    "verdict_mismatches": 0,
+    "displayed_calculation_mismatches": 0
+  },
+  "correlated_log_events": 209,
+  "log_collection_errors": [],
+  "outside_scope": {
+    "files_checked": 5896,
+    "changed_files": [],
+    "tracked_diff_unchanged": true
+  },
+  "credential_scan": {
+    "credentials_available_for_scan": true,
+    "files_scanned": 261,
+    "actual_credential_occurrence_found": false
+  },
+  "limitations": [
+    "Integrity/replay is not independent model accuracy or new provider execution.",
+    "Local live receipts do not prove cloud execution; ERE serves a frozen in-sample report.",
+    "Recorded dataset timestamps and manifests establish the saved protocol, not external attestation."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "recorded_at": "2026-11-21T12:08:51.249914+00:00",
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+  "network": "none for every test/audit container",
+  "provider_credentials_mounted": false,
+  "attempts": [
+    {
+      "component": "api",
+      "build_command": [
+        "docker",
+        "build",
+        "--target",
+        "tests",
+        "-f",
+        "services/api/Dockerfile",
+        "-t",
+        "antagonist-ms4-coverage-api:20261121t120755z",
+        "."
+      ],
+      "build_exit_code": 0,
+      "test_command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "-e",
+        "SOURCE_REVISION=b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+        "--mount",
+        "type=bind,src=C:\\Users\\gabai\\OneDrive\\Desktop\\school\\HARVARD FINAL\\Practical Data Science\\the-antagonist\\artifacts\\discussion-coverage-final-20261121T120755Z,dst=/app/artifacts/backend-coverage",
+        "sha256:a65ac563a1e5ef8f8c356632de62179c6f61a9bf19068fc2d05360c647d07dae",
+        "python",
+        "scripts/run_backend_coverage.py",
+        "api"
+      ],
+      "test_exit_code": 0,
+      "test_summary": "4025 passed, 1 warning in 29.05s"
+    },
+    {
+      "component": "rag",
+      "build_command": [
+        "docker",
+        "build",
+        "--target",
+        "tests",
+        "-f",
+        "services/rag_api/Dockerfile",
+        "-t",
+        "antagonist-ms4-coverage-rag:20261121t120755z",
+        "."
+      ],
+      "build_exit_code": 0,
+      "test_command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "-e",
+        "SOURCE_REVISION=b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+        "--mount",
+        "type=bind,src=C:\\Users\\gabai\\OneDrive\\Desktop\\school\\HARVARD FINAL\\Practical Data Science\\the-antagonist\\artifacts\\discussion-coverage-final-20261121T120755Z,dst=/app/artifacts/backend-coverage",
+        "sha256:865f2fdfc09c92f62607fd09e35b02e87ce9ac20f07615d5a427545ddcc7af62",
+        "python",
+        "scripts/run_backend_coverage.py",
+        "rag"
+      ],
+      "test_exit_code": 0,
+      "test_summary": "87 passed, 2 skipped, 2 warnings in 19.49s"
+    },
+    {
+      "component": "ere",
+      "build_command": [
+        "docker",
+        "build",
+        "--target",
+        "tests",
+        "-f",
+        "services/ere/Dockerfile",
+        "-t",
+        "antagonist-ms4-coverage-ere:20261121t120755z",
+        "."
+      ],
+      "build_exit_code": 0,
+      "test_command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "-e",
+        "SOURCE_REVISION=b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+        "--mount",
+        "type=bind,src=C:\\Users\\gabai\\OneDrive\\Desktop\\school\\HARVARD FINAL\\Practical Data Science\\the-antagonist\\artifacts\\discussion-coverage-final-20261121T120755Z,dst=/app/artifacts/backend-coverage",
+        "sha256:3a7775ceb89ff61d59ec2b3bef259f72e870e128579f836ebbc752e04a842e29",
+        "python",
+        "scripts/run_backend_coverage.py",
+        "ere"
+      ],
+      "test_exit_code": 0,
+      "test_summary": "90 passed, 1 warning in 3.02s"
+    }
+  ]
+}

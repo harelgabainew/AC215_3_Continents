@@ -1,0 +1,140 @@
+name: the-antagonist
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9  # keep in step with chromadb in services/rag_api/pyproject.toml
+    environment:
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes:
+      - chroma:/data
+    # No host port: the server has no authentication and only RAG needs it.
+    healthcheck:
+      # The image has bash but no curl/wget/python.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /api/v2/heartbeat HTTP/1.0\\r\\n\\r\\n' >&3 && head -1 <&3 | grep -q ' 200 '"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  ingest:
+    image: the-antagonist-rag
+    build:
+      context: .
+      dockerfile: services/rag_api/Dockerfile
+      target: runtime
+    depends_on:
+      chroma:
+        condition: service_healthy
+    environment:
+      CHROMA_URL: http://chroma:8000
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    command: ["python", "-m", "services.rag_api.ingest"]
+
+  rag_api:
+    image: the-antagonist-rag
+    build:
+      context: .
+      dockerfile: services/rag_api/Dockerfile
+      target: runtime
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+    environment:
+      CHROMA_URL: http://chroma:8000
+      RERANKER_MODE: ${RERANKER_MODE:-active}
+      RERANKER_MODEL_PATH: ${RERANKER_MODEL_PATH:-/app/artifacts/series-reranker-v1}
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+      - ./artifacts:/app/artifacts:ro
+    ports: ["127.0.0.1:8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8001/ready', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: runtime
+    environment:
+      FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY in the root .env}
+      JEV_API_KEY: ${JEV_API_KEY:?Set JEV_API_KEY in the root .env}
+      RAG_API_URL: http://rag_api:8001
+      ERE_API_URL: ${ERE_API_URL:-}
+    depends_on:
+      rag_api:
+        condition: service_healthy
+    ports: ["127.0.0.1:8002:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["127.0.0.1:5175:8080"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  api-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: tests
+
+  rag-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: services/rag_api/Dockerfile
+      target: tests
+
+  ml-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      target: tests
+
+  ere:
+    profiles: [ere]
+    build:
+      context: .
+      dockerfile: services/ere/Dockerfile
+      target: runtime
+    environment:
+      ERE_ARTIFACT_DIR: /app/ere-bundle
+    volumes:
+      - ${ERE_BUNDLE_PATH:-./artifacts/ere/martin-pilot-2026-11-06/selection}:/app/ere-bundle:ro
+    # Internal diagnostic service; no public/host port or provider credentials.
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8003/api/v1/ready', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ere-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: services/ere/Dockerfile
+      target: tests
+
+
+volumes:
+  chroma:
+  hf-cache:

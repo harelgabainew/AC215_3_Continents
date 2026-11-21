@@ -1,5 +1,24 @@
 # API Cloud Run deployment (Pulumi)
 
+Optional Discussion infrastructure is documented in the
+[Discussion operations runbook](../../../infra/runbooks/discussion.md). It is
+disabled by default and adds no resources to existing stacks until explicitly
+configured. Use `npm ci && npm test` here for configuration/resource-graph checks
+with mocks; these checks require no cloud credentials and do not deploy.
+The [existing-team cloud handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
+records actual backend access requirements, exact rollback identities and the
+sequence for the shared project; it does not claim that a preview or apply ran.
+
+The `imageDigest` setting accepts a full tested `registry/image@sha256:...`
+reference and bypasses rebuilding during promotion. Otherwise `releaseTag` and
+`sourceRevision` can record release metadata on a build. Existing deployments
+already consume image digests. `concurrency` optionally sets API concurrency;
+leaving it unset retains the previous Cloud Run configuration.
+On a stack with an older managed `api-image` resource, inspect the preview for
+resource removal before enabling the override; the handoff explains the required
+state-aware retention transition. A dirty-tree manifest remains necessary for
+an uncommitted build even when a Git revision label is set.
+
 Pulumi JavaScript program that deploys [services/api](../README.md) to Google Cloud Run.
 Deployment evidence: `dev` stack `/health`, `/ready` and `/analyze` checks were
 recorded November 11, 2026 in the [cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md),

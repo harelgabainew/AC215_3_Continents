@@ -1,0 +1,31 @@
+{
+  "component": "rag",
+  "test_exit_code": 0,
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:90df3c9520a300787980797062502fef5eb26b4f3eca48c91b9a013c73ee4585",
+  "coverage_version": "7.13.1",
+  "sources": [
+    "services/rag_api"
+  ],
+  "omit": [
+    "*/pulumi/*",
+    "*/.venv/*",
+    "*/ml/src/antagonist_ml/training/*",
+    "*/ml/src/antagonist_ml/ere/selection.py",
+    "*/ml/src/antagonist_ml/ere/runner.py",
+    "*/ml/src/antagonist_ml/ere/history.py",
+    "*/ml/src/antagonist_ml/ere/features.py"
+  ],
+  "source_sha256": {
+    "services/rag_api/api.py": "027870753b13bbcd7e5e577a28be9f1cccdd73614df96dbddc877226ebd554d0",
+    "services/rag_api/catalog.py": "5633c6ab35a92a10c0fa6c1324200e69391eb11258d07c40cb0fee9c84be38e8",
+    "services/rag_api/chroma_store.py": "bdc7bcd0689dd6eedb771449001f0dc94cf2ccf7153209400ba17526b48c5c0e",
+    "services/rag_api/chunking.py": "5f833414bc8a6221228e98958dc2d714dacdd32e5980c783d792a47367e8cea6",
+    "services/rag_api/cleaning.py": "acf31210b56c7225eb5b964c31388197060f1dc703140376e0456deadf5e730a",
+    "services/rag_api/fred.py": "d1de57e27ca87afac0489a3fb6ff8e1a9c05438dc84408355b9247da6d34c122",
+    "services/rag_api/ingest.py": "178cb7b83033933f130423364be4bd0f4c9c53f94a5dcc3f86e59a25627d1c4d",
+    "services/rag_api/logger.py": "67124fca90eaf858481efccd6d5dcdbc363d635577de538f928f55b0d2cfb94a",
+    "services/rag_api/prefetch_model.py": "596e06f9f1280e3f5cc8c742bc27337d871113c5bac8fb6bf2c751c6d0611818",
+    "services/rag_api/ranking_policy.py": "e9d9d22a940a89a4c60012596b3fe90faad5ad19c2c273c1620f00217859278a",
+    "services/rag_api/reranker.py": "c9328a2660a89135e2c8b24f96536f76d9554caea041bbf3fe7357e42f4458d4"
+  }
+}

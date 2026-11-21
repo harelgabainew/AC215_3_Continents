@@ -1,0 +1,42 @@
+Name                                                                 Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------------------------------
+ml/src/antagonist_ml/__init__.py                                         0      0      0      0   100%
+ml/src/antagonist_ml/catalog.py                                         21     21      6      0     0%   3-50
+ml/src/antagonist_ml/ere/__init__.py                                     0      0      0      0   100%
+ml/src/antagonist_ml/ere/artifacts.py                                  164      0     24      0   100%
+ml/src/antagonist_ml/ere/errors.py                                       4      4      0      0     0%   4-9
+ml/src/antagonist_ml/examples.py                                        12     12      6      0     0%   3-34
+ml/src/antagonist_ml/inference/__init__.py                               0      0      0      0   100%
+ml/src/antagonist_ml/inference/argument_context.py                      85     85     40      0     0%   3-185
+ml/src/antagonist_ml/inference/argument_extraction.py                   60     60     22      0     0%   3-122
+ml/src/antagonist_ml/inference/argument_prompts.py                     134    134     54      0     0%   7-380
+ml/src/antagonist_ml/inference/check_construction.py                    28     28     12      0     0%   3-56
+ml/src/antagonist_ml/inference/check_periods.py                         59     59     46      0     0%   3-72
+ml/src/antagonist_ml/inference/discussion_classification.py            269    269    128      0     0%   8-431
+ml/src/antagonist_ml/inference/explicit_ids.py                          32     32     14      0     0%   9-89
+ml/src/antagonist_ml/inference/grounding_compiler.py                   215    215    138      0     0%   8-471
+ml/src/antagonist_ml/inference/jev_grounding.py                         27     27      4      0     0%   3-71
+ml/src/antagonist_ml/inference/jev_questions.py                         60     60     24      0     0%   3-280
+ml/src/antagonist_ml/inference/literal_dates.py                         71     71     40      0     0%   8-126
+ml/src/antagonist_ml/inference/model_extraction.py                     348    348    150      0     0%   10-791
+ml/src/antagonist_ml/inference/time_resolution.py                       82     82     46      0     0%   3-148
+ml/src/antagonist_ml/periods.py                                          5      5      2      0     0%   3-12
+packages/contracts/src/antagonist_contracts/__init__.py                  5      0      0      0   100%
+packages/contracts/src/antagonist_contracts/analysis_response.py         2      2      0      0     0%   2-4
+packages/contracts/src/antagonist_contracts/analyze_request.py           2      2      0      0     0%   2-4
+packages/contracts/src/antagonist_contracts/argument.py                125     62     56      0    35%   20-22, 62-118, 149-193
+packages/contracts/src/antagonist_contracts/claim_spec.py                2      2      0      0     0%   2-4
+packages/contracts/src/antagonist_contracts/discussion.py              253    111     96      0    41%   25-29, 41-51, 55, 92-110, 157-162, 182-233, 263-285
+packages/contracts/src/antagonist_contracts/ere.py                     127      2     32      2    97%   128, 144
+packages/contracts/src/antagonist_contracts/ere_mapping.py              42     42     16      0     0%   8-117
+packages/contracts/src/antagonist_contracts/models.py                  212     62     50      0    57%   39-41, 46-52, 86-93, 223-306
+packages/contracts/src/antagonist_contracts/observation.py               2      2      0      0     0%   2-4
+packages/contracts/src/antagonist_contracts/provenance.py                0      0      0      0   100%
+packages/contracts/src/antagonist_contracts/series_candidate.py          2      2      0      0     0%   2-4
+packages/contracts/src/antagonist_contracts/snapshot_manifest.py         0      0      0      0   100%
+packages/contracts/src/antagonist_contracts/verification_result.py       2      2      0      0     0%   2-4
+services/ere/src/antagonist_ere/__init__.py                              0      0      0      0   100%
+services/ere/src/antagonist_ere/logger.py                               69      4     14      1    94%   43->45, 73, 99-111
+services/ere/src/antagonist_ere/main.py                                116      9     28      5    90%   39, 48->36, 50-55, 63, 72, 87, 132-133
+----------------------------------------------------------------------------------------------------------------
+TOTAL                                                                 2637   1816   1048      8    25%

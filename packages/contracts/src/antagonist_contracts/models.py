@@ -304,3 +304,8 @@ class AnalysisResponse(Contract):
                 if isinstance(expected, EREMappingUnsupported) or a.ere_request != expected:
                     raise ValueError("ERE request must match its factual claims and argument references")
         return self
+
+
+# Independent discussion envelopes keep the existing analysis schema unchanged.
+# Import only after its reused foundational models have been defined.
+from .discussion import DiscussionRequest, DiscussionJob, DiscussionCapabilities  # noqa: E402,F401

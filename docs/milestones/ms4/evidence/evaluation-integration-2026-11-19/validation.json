@@ -1,0 +1,14 @@
+{
+  "before_local": {
+    "command": "python -m unittest tests.unit.test_argument_evaluation -v",
+    "passed": 10
+  },
+  "after_local": {
+    "command": "python -m unittest tests.unit.test_argument_evaluation tests.unit.test_argument_evaluation_safeguards tests.unit.test_argument_arithmetic_changes -v",
+    "passed": 42
+  },
+  "docker_command": "docker compose --profile test run --build --rm api-tests",
+  "before_docker_passed": 3784,
+  "after_docker_passed": 3816,
+  "scope": "Offline tests and saved-response comparison. No fresh provider calls or cloud deployment."
+}

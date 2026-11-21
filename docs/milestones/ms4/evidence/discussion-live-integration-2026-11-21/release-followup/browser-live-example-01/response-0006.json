@@ -1,0 +1,393 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/cb6e5dd7f4681f7b3d2bac87a64be82a",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "job_id": "cb6e5dd7f4681f7b3d2bac87a64be82a",
+    "input_revision": "7f2dce5be9a0ef9a1268915685a7e8751d273cad5b396cf66d6909db123551b5",
+    "revision": 39,
+    "status": "running",
+    "created_at": "2026-11-21T11:52:43.240171Z",
+    "updated_at": "2026-11-21T11:52:49.479690Z",
+    "expires_at": "2026-11-28T11:52:43.240171Z",
+    "deadline_at": "2026-11-21T13:52:43.240171Z",
+    "time_context": {
+      "analyzed_at": "2026-11-21T11:52:43.240171Z",
+      "reference_date": "2020-07-15",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    },
+    "request": {
+      "schema_version": "discussion-1.0",
+      "main_post": {
+        "id": "post",
+        "author": "Post author",
+        "text": "In the United States, CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+        "reply_to": null
+      },
+      "comments": [
+        {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_2",
+          "author": "Participant B",
+          "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_3",
+          "author": "Participant C",
+          "text": "Helping people find work should come before controlling prices.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_4",
+          "author": "Participant D",
+          "text": "Does that establish a causal link?",
+          "reply_to": "post"
+        }
+      ],
+      "reference_date": "2020-07-15",
+      "time_zone": "UTC"
+    },
+    "stages": [
+      {
+        "id": "classify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:post",
+        "status": "running",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_1",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_1",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_2",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_2",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_3",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_3",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_4",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_4",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "assemble",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "support",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "oppose",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "arbiter",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      }
+    ],
+    "result": {
+      "schema_version": "discussion-1.0",
+      "target": {
+        "source_id": "post",
+        "author": "Post author",
+        "text": "In the United States, CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+        "kind": "descriptive"
+      },
+      "sources": [
+        {
+          "source": {
+            "id": "post",
+            "author": "Post author",
+            "text": "In the United States, CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+            "reply_to": null
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "descriptive",
+            "uncertainties": [
+              "spans:start_1: low_selected_probability",
+              "spans:end_2: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "post:C1",
+              "source_id": "post",
+              "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+              "start": 22,
+              "end": 92,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "not_attempted",
+              "statement_id": null
+            },
+            {
+              "id": "post:C2",
+              "source_id": "post",
+              "text": "UNRATE fell from May 2020 to June 2020",
+              "start": 105,
+              "end": 143,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "not_attempted",
+              "statement_id": null
+            }
+          ],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "unavailable",
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [],
+            "inflammatory_present": null,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "unavailable",
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [],
+            "inflammatory_present": null,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Helping people find work should come before controlling prices.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "unavailable",
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [],
+            "inflammatory_present": null,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Does that establish a causal link?",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "unavailable",
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [],
+            "inflammatory_present": null,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "pending",
+          "error_code": null
+        }
+      ],
+      "citations": [
+        {
+          "id": "source:post",
+          "kind": "source",
+          "source_id": "post",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Post author"
+        },
+        {
+          "id": "source:comment_1",
+          "kind": "source",
+          "source_id": "comment_1",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant A"
+        },
+        {
+          "id": "source:comment_2",
+          "kind": "source",
+          "source_id": "comment_2",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant B"
+        },
+        {
+          "id": "source:comment_3",
+          "kind": "source",
+          "source_id": "comment_3",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant C"
+        },
+        {
+          "id": "source:comment_4",
+          "kind": "source",
+          "source_id": "comment_4",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant D"
+        }
+      ],
+      "roles": {
+        "support": {
+          "status": "pending",
+          "role": "support",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        },
+        "oppose": {
+          "status": "pending",
+          "role": "oppose",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        },
+        "arbiter": {
+          "status": "pending",
+          "role": "arbiter",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        }
+      },
+      "evidence_revision": "9b40667d3b7236f711422edce035f699adb1206dc7e7161c427dbb90f6e61c55",
+      "warnings": [
+        "Processing is incomplete. Source assertions are distinct from verified numerical results."
+      ]
+    },
+    "error_code": null,
+    "warnings": [],
+    "status_url": "/api/v1/discussions/cb6e5dd7f4681f7b3d2bac87a64be82a"
+  }
+}

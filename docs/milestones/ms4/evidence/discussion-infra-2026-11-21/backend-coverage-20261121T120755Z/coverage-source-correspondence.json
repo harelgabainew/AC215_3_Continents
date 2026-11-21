@@ -1,0 +1,23 @@
+[
+  {
+    "component": "api",
+    "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+    "measured_source_files": 86,
+    "different_or_missing": [],
+    "matching": true
+  },
+  {
+    "component": "rag",
+    "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+    "measured_source_files": 11,
+    "different_or_missing": [],
+    "matching": true
+  },
+  {
+    "component": "ere",
+    "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:ab8348ee249133682e9554cf1a843f969746acf1e38d3faa8e3a37ebc80d777a",
+    "measured_source_files": 38,
+    "different_or_missing": [],
+    "matching": true
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "captured_at_utc": "2026-11-21T12:29:43.623304+00:00",
+  "operation": "unique content-addressed artifact publication only",
+  "project": "the-antagonist-513806",
+  "backend_candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:bb712cc7305657592f5eea930f211099cd22029cf6823ddd593a06df6140e947",
+  "web_source_manifest_sha256": "1aeaf984784febeb99e4641176791c7f195de870143ada0da9306981969da520",
+  "artifacts": [
+    {
+      "component": "api",
+      "local_image_id": "sha256:edfc443cb3c1c3acaafbf87f10df97b196721b8763ff892136b38716ef42e156",
+      "release_tag": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api:sha256-edfc443cb3c1c3acaafbf87f10df97b196721b8763ff892136b38716ef42e156",
+      "image_digest": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:edfc443cb3c1c3acaafbf87f10df97b196721b8763ff892136b38716ef42e156",
+      "source_identity": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:bb712cc7305657592f5eea930f211099cd22029cf6823ddd593a06df6140e947",
+      "published_at_utc": "2026-11-21T12:29:40.319705+00:00",
+      "registry_verified": true,
+      "registry_upload_time": "2026-11-21T12:29:38.193951Z"
+    },
+    {
+      "component": "web",
+      "local_image_id": "sha256:390a6ad5410b0c122690b21b53f10fb536b644be663741d559b3a29b3b10f932",
+      "release_tag": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/web:sha256-390a6ad5410b0c122690b21b53f10fb536b644be663741d559b3a29b3b10f932",
+      "image_digest": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/web@sha256:390a6ad5410b0c122690b21b53f10fb536b644be663741d559b3a29b3b10f932",
+      "source_identity": "1aeaf984784febeb99e4641176791c7f195de870143ada0da9306981969da520",
+      "published_at_utc": "2026-11-21T12:29:42.735816+00:00",
+      "registry_verified": true,
+      "registry_upload_time": "2026-11-21T12:29:40.570143Z"
+    }
+  ],
+  "latest_tags_changed": false,
+  "services_or_pulumi_state_changed": false,
+  "generation_calls": 0,
+  "secret_handling": "short-lived token passed only by stdin; temporary Docker auth directory removed"
+}

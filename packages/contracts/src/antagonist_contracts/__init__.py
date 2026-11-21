@@ -28,7 +28,20 @@ from .models import (
     VerificationMetric,
 )
 
+from .discussion import (
+    DISCUSSION_SCHEMA_VERSION, DiscussionSource, DiscussionRequest,
+    DiscussionClassification, DiscussionMention, DiscussionSourceRecord,
+    DiscussionTarget, DiscussionCitation, DiscussionNarrative,
+    DiscussionContribution, DiscussionRole, DiscussionRoles, DiscussionResult,
+    DiscussionStage, DiscussionJob, DiscussionLimits, DiscussionCapabilities,
+)
+
 __all__ = [
+    "DISCUSSION_SCHEMA_VERSION", "DiscussionSource", "DiscussionRequest",
+    "DiscussionClassification", "DiscussionMention", "DiscussionSourceRecord",
+    "DiscussionTarget", "DiscussionCitation", "DiscussionNarrative",
+    "DiscussionContribution", "DiscussionRole", "DiscussionRoles", "DiscussionResult",
+    "DiscussionStage", "DiscussionJob", "DiscussionLimits", "DiscussionCapabilities",
     "ERE_SCHEMA_VERSION",
     "EREMetric",
     "EREWindow",

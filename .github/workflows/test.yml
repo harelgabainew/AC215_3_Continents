@@ -14,7 +14,19 @@ jobs:
       - name: Build lightweight ERE report service tests
         run: docker build --target tests -f services/ere/Dockerfile -t antagonist-ere-service-tests .
       - name: Test report service and API client without network
-        run: docker run --rm --network none antagonist-ere-service-tests
+        run: |
+          mkdir -p artifacts/backend-coverage
+          docker run --rm --network none -e SOURCE_REVISION=${{ github.sha }} -v "$PWD/artifacts/backend-coverage:/app/artifacts/backend-coverage" antagonist-ere-service-tests python scripts/run_backend_coverage.py ere
+      - name: Audit ERE runtime image for accidental evaluation payloads
+        run: |
+          docker build --target runtime -f services/ere/Dockerfile -t antagonist-ere-runtime .
+          docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-ere-runtime python /runtime-audit.py --component ere > artifacts/backend-coverage/runtime-audit-ere.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-coverage-ere
+          path: artifacts/backend-coverage
+          if-no-files-found: error
 
   data-integrity:
     runs-on: ubuntu-latest
@@ -35,17 +47,71 @@ jobs:
       - name: API, contracts, grounding and verifier
         run: |
           docker build --target tests -f services/api/Dockerfile -t antagonist-api-tests .
-          docker run --rm antagonist-api-tests
+          mkdir -p artifacts/backend-coverage
+          docker run --rm --network none -e SOURCE_REVISION=${{ github.sha }} -v "$PWD/artifacts/backend-coverage:/app/artifacts/backend-coverage" antagonist-api-tests python scripts/run_backend_coverage.py api
       - name: Metadata retrieval and ingestion
         run: |
           docker build --target tests -f services/rag_api/Dockerfile -t antagonist-rag-tests .
-          docker run --rm antagonist-rag-tests
+          docker run --rm --network none -e SOURCE_REVISION=${{ github.sha }} -v "$PWD/artifacts/backend-coverage:/app/artifacts/backend-coverage" antagonist-rag-tests python scripts/run_backend_coverage.py rag
+      - name: Audit API and RAG runtime images for accidental evaluation payloads
+        run: |
+          docker build --target runtime -f services/api/Dockerfile -t antagonist-api-runtime .
+          docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-api-runtime python /runtime-audit.py --component api > artifacts/backend-coverage/runtime-audit-api.json
+          docker build --target runtime -f services/rag_api/Dockerfile -t antagonist-rag-runtime .
+          docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-rag-runtime python /runtime-audit.py --component rag > artifacts/backend-coverage/runtime-audit-rag.json
       - name: Frontend tests, typecheck and production build
         run: docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
       - name: Reranker checkpoint export validation
         run: |
           docker build --target tests -f ml/Dockerfile -t antagonist-ml-tests .
           docker run --rm antagonist-ml-tests
+          docker build --target runtime -f ml/Dockerfile -t antagonist-ml-runtime .
+          docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-ml-runtime python /runtime-audit.py --component ml > artifacts/backend-coverage/runtime-audit-ml.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-coverage-api-rag
+          path: artifacts/backend-coverage
+          if-no-files-found: error
+
+  backend-coverage:
+    needs: [offline, ere-offline]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: backend-coverage-*
+          path: artifacts/backend-coverage
+          merge-multiple: true
+      - name: Require complete reports and at least 50 percent backend coverage
+        run: python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 50
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-coverage-summary
+          path: artifacts/backend-coverage/summary.json
+          if-no-files-found: warn
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: services/api/pulumi/package-lock.json
+      - name: Test configuration and Pulumi resource graph without cloud credentials
+        run: |
+          npm --prefix services/api/pulumi ci --ignore-scripts --no-audit --no-fund
+          npm --prefix services/api/pulumi test
+          npm --prefix services/rag_api/pulumi ci --ignore-scripts --no-audit --no-fund
+          npm --prefix services/rag_api/pulumi test
 
   frontend-browser:
     runs-on: ubuntu-latest

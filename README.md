@@ -1,5 +1,22 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**November 21 publication QA:** [fresh release checks](docs/milestones/ms4/evidence/main-release-qa-2026-11-21/README.md)
+record the current API/frontend/integration tests, data-inventory additions and
+remaining cloud access blocker. GitHub publication and cloud deployment are separate.
+
+**November 21 Discussion Live follow-up:** the full bounded local preview runs at
+http://127.0.0.1:5175 with the existing UI layout, a real Load example action,
+Jev/per-source verification, optional ERE and all three Vertex report roles.
+Discussion · Demo remains. The final five real-provider development cases completed
+15/15 roles; partial interpretation and documented wording limits remain visible.
+See the [current release evidence](docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md),
+[workflow](docs/architecture/discussion-verification-flow.md) and
+[local runbook](infra/runbooks/discussion.md). The existing shared cloud project is
+unchanged: tested artifacts are published, but deployment requires the team's
+Pulumi state access and missing IAM/database permissions. Use the
+[cloud handoff](infra/runbooks/discussion-cloud-handoff.md). Defaults remain opt-in;
+local preview acceptance is not general model-quality or cloud acceptance.
+
 **November 12 documentation reconciliation:** the [November 11 cloud record](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 documents Firebase Hosting and Google sign-in, API/RAG/ERE Cloud Run services,
 Chroma on a VM, a completed ingestion job, a successful Vertex AI ERE
@@ -89,6 +106,10 @@ plain-language names the system can interpret automatically.
 Jev interpretation is followed by typed eligibility checks. Support for an operation does not
 mean every wording, measure or combination is supported. Relative dates such as
 "last month" use a reference date and time zone so the chosen periods are visible.
+The active source-candidate path supports the previous calendar month for explicit
+"last month"; other relative phrases may require explicit dates. The
+[November 19 integration record](docs/milestones/ms4/evidence/relative-month-integration-2026-11-19/README.md)
+documents its local tests and execution evidence; it is not a cloud deployment.
 
 ### What you can inspect
 
@@ -113,8 +134,12 @@ unavailable or error states; each claim retains its own factual result.
   not verify what was known at an original historical release date. Provider errors
   are reported separately from factual verdicts; see [Testing and evaluation](#testing-and-evaluation)
   for the latest live-data findings.
-- **Some screens are demonstrations.** Discussion and screenshot inputs remain
-  demos. Generated supporting/opposing cases and arbiter synthesis are not connected.
+- **Discussion has separate Demo and Live modes.** The opt-in Live job workflow
+  retains all participants, verifies eligible assertions and can generate two
+  evidence-grounded cases and an arbiter report. It defaults off; generation is
+  separately gated. See the [discussion flow](docs/architecture/discussion-verification-flow.md)
+  and [integration evidence](docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/README.md).
+  Discussion · Demo and Screenshot · Demo remain demonstrations.
   The backend's generated examples catalog is also not yet available as a browsable
   frontend feature.
 - **Statistical context has narrow coverage.** The current ERE profile requires
@@ -545,7 +570,8 @@ relative periods use the submission date and browser time zone.
 and evidence inspection are live. Relationship gates report prerequisite facts;
 optional ERE reports add separate statistical context while relationship validity
 remains unassessed. **Compare the cases** opens a perspectives view whose synthesis is not yet
-connected. Discussion and screenshot inputs remain demos.
+connected for Single claim. The separate **Discussion · Live** mode has its own
+durable job/report workflow; **Discussion · Demo** and Screenshot remain demos.
 
 ## Architecture
 

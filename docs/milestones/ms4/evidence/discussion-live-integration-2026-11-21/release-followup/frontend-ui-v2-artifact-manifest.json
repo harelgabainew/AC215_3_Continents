@@ -1,0 +1,47 @@
+﻿[
+    {
+        "path":  "artifacts/discussion-release-ui/v2/.last-run.json",
+        "bytes":  45,
+        "sha256":  "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-Load-example-fi-127b6--that-exact-discussion-once-desktop/discussion-input-example.png",
+        "bytes":  159322,
+        "sha256":  "74775f1d35f482415bdcd47ab05fed0880122cb845e78e58a22985c27a765208"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-Load-example-fi-127b6--that-exact-discussion-once-mobile/discussion-input-example.png",
+        "bytes":  143721,
+        "sha256":  "0b66d83fd6d643b739970d0f1eb15424117eb1cf513c15e5be9df22a7636e1db"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-completed.png",
+        "bytes":  128546,
+        "sha256":  "d874926b3c4cae6939bf11821dd075582bb84e4a1caee7261e1ec198b059e92e"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-evidence.png",
+        "bytes":  106195,
+        "sha256":  "e52318dc585e06bd701c62bdda982219094c6022c9b6fda417dc8edb301cab65"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-extraction-drawer.png",
+        "bytes":  196074,
+        "sha256":  "ccf3472a0bc26b15250030232747e3ebd84526b40b80b4a54e882184b24c1f22"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-completed.png",
+        "bytes":  154534,
+        "sha256":  "dc1d9c30be1d2e2828a8f55722688cc77ef98f3bc8b491b181ca51c4bb2bdab0"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-evidence.png",
+        "bytes":  110031,
+        "sha256":  "d8904bb8c2e25de68bdb83e8509e478b6ffa015ce05d4a01bc95d249de495ece"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/v2/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-extraction-drawer.png",
+        "bytes":  107453,
+        "sha256":  "302e886986c8603ee364466ed89c85da7ded54cd8b5f948882f6382209572691"
+    }
+]

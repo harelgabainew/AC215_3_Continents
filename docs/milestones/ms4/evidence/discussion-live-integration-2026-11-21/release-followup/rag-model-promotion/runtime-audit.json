@@ -1,0 +1,8 @@
+{
+  "scope": "first-party application files; third-party .venv excluded",
+  "file_count": 79,
+  "violations": [],
+  "passed": true,
+  "component": "rag",
+  "expected_entrypoint_present": true
+}

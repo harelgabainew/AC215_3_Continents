@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-19T21:24:50.817619+00:00",
+  "links_checked": 36,
+  "broken_links": [],
+  "offline_suite": {
+    "tests": 58,
+    "returncode": 0,
+    "source_receipt": "validation.json",
+    "note": "Tests passed. Two relative documentation links found by that check are corrected here; initial check retained."
+  },
+  "source_sha256": {
+    "audit_experiment.py": "59943fbaa1ce9619e6f0c238b116bb09a4b4b07f449d471e58a0642be5df0f27",
+    "bootstrap.py": "1da98550635e2e7bac670dab868a5db081875b8f9973767f00277f8934aec928",
+    "evaluate_run.py": "d4395f56bf8dd84bad05e054f445326511bb5d1ca23ec667bb8c7de17e77a350",
+    "handoff.py": "3cabdf04afa0ddbdd1544aba6c8d2ec90325bf028ee00504420d4bf8641c1c89",
+    "run_diagnostics.py": "f886f60d86d14e976e3e84f9d87736e2d27f031cb31855d889e64b624bb5bd1f",
+    "run_experiment.py": "c6ba2e4de876a542cc94ff8a2473085108c7cd3daa9498234a2e64d5cbee66dd",
+    "scope_guard.py": "f768a71c9bd384c687ed5036e8cdc45fe7b4c035f09ba8233034a0e46093c802",
+    "test_handoff.py": "3df89ce898d73b7bb54ab79237f96a61e904d8400efd5a0469bef0062bfbd25e",
+    "test_runner.py": "fcf40798e8cc15b1902ae10a0991183d94afcd794394d966b01b966c9e1c6ca7"
+  },
+  "audits": {
+    "audit-diagnostic-01.json": true,
+    "audit-live-01.json": true
+  }
+}

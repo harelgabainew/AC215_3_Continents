@@ -5,6 +5,7 @@ analysis; no mutable question state is shared between requests.
 """
 
 from contextlib import contextmanager
+import asyncio
 import json
 import logging
 import os
@@ -13,6 +14,7 @@ from time import monotonic
 import httpx
 from antagonist_ml.inference.argument_prompts import MODEL, picked
 from ..errors import DependencyUnavailable
+from ..bounded_http import exchange_async, HTTPInterrupted
 
 LOGGER = logging.getLogger(__name__)
 SLOTS = BoundedSemaphore(3)
@@ -36,26 +38,28 @@ class JevClient:
                 "Argument extraction is busy. Please retry shortly."
             )
         try:
-            with httpx.Client(
-                transport=self.transport, follow_redirects=False
-            ) as client:
-                yield JevSession(
-                    client, self.api_key, monotonic() + self.budget_seconds
-                )
+            with asyncio.Runner() as runner:
+                client = httpx.AsyncClient(transport=self.transport, follow_redirects=False, trust_env=False)
+                try:
+                    yield JevSession(client, self.api_key, monotonic() + self.budget_seconds, runner=runner)
+                finally:
+                    runner.run(client.aclose())
         finally:
             SLOTS.release()
 
 
 class JevSession:
-    def __init__(self, client, key, deadline):
+    def __init__(self, client, key, deadline, *, runner=None):
         self.client, self.key, self.deadline = client, key, deadline
+        self.runner = runner
         self.calls = 0
         self.input_tokens = 0
         self.output_tokens = 0
 
-    def __call__(self, request, stage):
+    def __call__(self, request, stage, *, deadline=None, cancel_event=None):
         started = monotonic()
-        remaining = self.deadline - started
+        call_deadline = min(self.deadline, deadline if deadline is not None else self.deadline, started + 30)
+        remaining = call_deadline - started
         if remaining <= 0 or self.calls >= 64:
             raise DependencyUnavailable(
                 "The argument extraction budget was exceeded. Try a shorter argument."
@@ -63,7 +67,7 @@ class JevSession:
         self.calls += 1
         try:
             # No retries: repeated inference can incur cost and change decisions.
-            with self.client.stream(
+            response = self.runner.run(exchange_async(
                 "POST",
                 "https://api.typesafe.ai/v1/systemone",
                 headers={
@@ -71,18 +75,10 @@ class JevSession:
                     "Accept": "application/json",
                 },
                 json={"model": MODEL, **request},
-                timeout=httpx.Timeout(min(30, remaining), connect=min(5, remaining)),
-            ) as response:
-                response.raise_for_status()
-                content = bytearray()
-                for chunk in response.iter_bytes():
-                    if (
-                        monotonic() > self.deadline
-                        or len(content) + len(chunk) > MAX_RESPONSE_BYTES
-                    ):
-                        raise ValueError("Response bound exceeded")
-                    content.extend(chunk)
-            body = json.loads(content)
+                client=self.client, deadline=call_deadline, max_bytes=MAX_RESPONSE_BYTES,
+                cancel_event=cancel_event,
+            ))
+            body = json.loads(response.data)
             if body.get("model") != MODEL:
                 raise ValueError("Model identity mismatch")
             picked(body, request)
@@ -106,7 +102,7 @@ class JevSession:
                 },
             )
             return body
-        except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+        except (httpx.HTTPError, HTTPInterrupted, ValueError, KeyError, TypeError, AttributeError):
             LOGGER.warning("jev_stage_failed", extra={"stage": stage, "model": MODEL})
             raise DependencyUnavailable(
                 "Structured argument extraction failed or returned an incompatible response. Please retry."

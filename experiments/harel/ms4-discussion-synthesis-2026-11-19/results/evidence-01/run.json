@@ -1,0 +1,62 @@
+{
+  "started_at": "2026-11-19T21:54:35.236988+00:00",
+  "finished_at": "2026-11-19T21:55:09.277897+00:00",
+  "dataset": {
+    "directory": "inputs-v2",
+    "manifest": "inputs-v2/dataset-manifest.json",
+    "manifest_sha256": "07e4cec5d4932c2897c3ef6d46358b71a28c9b362440444d8024b5dbf0862185",
+    "cases": "inputs-v2/cases.json",
+    "cases_sha256": "8180e5f245011e23093f6fd47fd08a1c44b2c99d3b5cbbb1fab92f5c18584933",
+    "case_count": 3,
+    "source_count": 15,
+    "schema_version": "discussion-synthesis-freeze-v2",
+    "corrections": [
+      {
+        "case_id": "SYNTH-001",
+        "source_id": "c4",
+        "before": "Absolutely right! ??",
+        "after": "Absolutely right! 👍",
+        "reason": "PowerShell stdin encoding replaced the intended emoji during initial materialization; restored before any calls on this dataset"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "SYNTH-001",
+      "directory": "c01",
+      "status": "completed",
+      "record_id": "5ee471134b97e345be0a0466ab752e6f1dcd8c3fa2fb1bbd94b72af18a322d95",
+      "all_sources_preserved": true,
+      "api_errors": 0,
+      "record_sources": 5
+    },
+    {
+      "case_id": "SYNTH-002",
+      "directory": "c02",
+      "status": "completed",
+      "record_id": "e482f532455f4dc1f5644eb4e118fe1a5d317b5b0136b939e88779c933df5f47",
+      "all_sources_preserved": true,
+      "api_errors": 0,
+      "record_sources": 5
+    },
+    {
+      "case_id": "SYNTH-003",
+      "directory": "c03",
+      "status": "completed",
+      "record_id": "8639492d7ef307be22fa269a26d5b2f64e1c06299f74e3995d7618ae06147a21",
+      "all_sources_preserved": true,
+      "api_errors": 0,
+      "record_sources": 5
+    }
+  ],
+  "usage": {
+    "classifier_calls": 41,
+    "classifier_request_bytes": 274298,
+    "classifier_reported_tokens": 98281,
+    "api_calls": 13
+  },
+  "api_successes": 13,
+  "api_errors": 0,
+  "automatic_retries": 0,
+  "generation_calls": 0
+}

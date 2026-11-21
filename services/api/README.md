@@ -10,6 +10,16 @@ frozen report. This context never changes a factual or causal verdict.
 See the [implemented argument flow](../../docs/architecture/argument-verification-flow.md)
 for exact stages, limits, UI behavior and source files.
 
+The separately gated [Discussion Live job API](../../docs/architecture/discussion-verification-flow.md)
+adds `GET /api/v1/discussions/capabilities`, `POST /api/v1/discussions`,
+`GET /api/v1/discussions/{job_id}` and `POST /api/v1/discussions/{job_id}/cancel`.
+Submission requires an `Idempotency-Key`; owner checks apply to every job read/write.
+Local operation uses an explicit development identity and shared SQLite volume;
+hosted configuration requires Firebase identity, Firestore and private task workers.
+`/analyze` retains its existing contract and still rejects discussion input.
+See [local/cloud operations](../../infra/runbooks/discussion.md) and the
+[dated validation record](../../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/README.md).
+
 - `GET /api/v1/health`: process liveness; no external calls.
 - `GET /api/v1/ready`: a small live Jev/RAG/FRED example; 503 until it works.
 - `POST /api/v1/analyze`: `input_type: single_claim`, one person's argument;

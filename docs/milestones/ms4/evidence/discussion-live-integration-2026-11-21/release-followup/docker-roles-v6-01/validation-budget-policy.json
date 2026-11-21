@@ -1,0 +1,30 @@
+{
+  "definition": {
+    "schema_version": "discussion-validation-budget-2",
+    "id": "release-followup-roles-v6-five-jobs",
+    "day": "2026-11-21",
+    "reason": "The user authorized completing remaining acceptance and release within the existing USD5 Vertex cap. The prompt5 example exposed a standard calculation-display rejection and bounded provider truncation. After a targeted numeric/typed-relation correction, a fixed five-job prompt6 batch reruns the example and descriptive regression and runs the three remaining cases, without automatic retries, counter resets, or a new dollar ledger.",
+    "additional_jobs": 5,
+    "supersedes_sha256": "2087141f8fb30c827ef3ee109f6966ad3db9f3e48ac1a6a6f07fcfc3881f5e0a",
+    "before": {
+      "daily_jobs": 15,
+      "usage": {
+        "jev_calls": 568,
+        "fred_requests": 32,
+        "generation_calls": 38,
+        "input_tokens": 1576136,
+        "output_tokens": 245913
+      }
+    },
+    "max_daily_jobs": 20,
+    "daily_limits": {
+      "jev_calls": 2000,
+      "fred_requests": 5000,
+      "generation_calls": 53,
+      "input_tokens": 2826136,
+      "output_tokens": 409753
+    }
+  },
+  "sha256": "fec757838b6c8e9f44d1abf08a2f692ae117a9b65459acb4f3eca53b62aa1168",
+  "applied_at": "2026-11-21T12:13:43.907202Z"
+}

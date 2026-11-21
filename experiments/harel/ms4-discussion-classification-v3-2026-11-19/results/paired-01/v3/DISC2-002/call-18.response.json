@@ -1,0 +1,60 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "coverage": {
+      "type": "choice",
+      "choice": "complete",
+      "confidence": 0.58,
+      "probabilities": {
+        "complete": 0.72,
+        "missing": 0.23,
+        "unclear": 0.05
+      }
+    },
+    "kind_1": {
+      "type": "choice",
+      "choice": "substantive",
+      "confidence": 0.84,
+      "probabilities": {
+        "substantive": 0.88,
+        "metadata": 0.01,
+        "unused": 0.08,
+        "unresolved": 0.03
+      }
+    },
+    "start_1": {
+      "type": "choice",
+      "choice": "T0",
+      "confidence": 0.87,
+      "probabilities": {
+        "T0": 0.89,
+        "T1": 0.04,
+        "T2": 0.01,
+        "T3": 0.02,
+        "T4": 0.0,
+        "T5": 0.0,
+        "unused": 0.03,
+        "unresolved": 0.01
+      }
+    },
+    "end_1": {
+      "type": "choice",
+      "choice": "T5",
+      "confidence": 0.7,
+      "probabilities": {
+        "T0": 0.05,
+        "T1": 0.0,
+        "T2": 0.0,
+        "T3": 0.05,
+        "T4": 0.08,
+        "T5": 0.74,
+        "unused": 0.04,
+        "unresolved": 0.04
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 2321,
+    "output_tokens": 254
+  }
+}

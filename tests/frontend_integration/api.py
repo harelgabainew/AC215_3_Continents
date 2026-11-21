@@ -49,7 +49,8 @@ class TestSources:
 
 
 sources = TestSources()
-app = create_app(AnalysisPipeline(retriever=sources, observations=sources))
+from tests.frontend_integration.discussion_fixture import settings as discussion_settings, repository as discussion_repository, attach_worker
+app = create_app(AnalysisPipeline(retriever=sources, observations=sources), discussion_settings=discussion_settings, discussion_repository=discussion_repository)
 
 # Argument cases exercise the NEW production pipeline with recorded external
 # model/RAG/FRED responses. Existing MS2 browser cases remain reference regressions.
@@ -77,3 +78,4 @@ class BrowserPipeline:
 
 
 app.state.pipeline = BrowserPipeline()
+attach_worker(app)

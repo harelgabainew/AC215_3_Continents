@@ -1,0 +1,395 @@
+{
+  "dataset_version": "discussion-verification-dev-v1",
+  "provenance": {
+    "status": "agent-authored development examples",
+    "human_reviewed": false,
+    "independent_holdout": false,
+    "frozen_before_model_calls": true,
+    "training_use": "Not authorized; development/evaluation only",
+    "source": "Synthetic discussion wrappers around known FRED regression examples, plus opinion, emoji, quote and missing-context controls. Authored before this experiment runs.",
+    "limitations": [
+      "Small targeted example set, not population accuracy.",
+      "Compatible ERE wording and historical numerical expectations reuse existing regression evidence.",
+      "Stance labels are provisional operational expectations; no human adjudication.",
+      "Historical values are expectations only; new acquisition must record its own values and vintage."
+    ]
+  },
+  "cases": [
+    {
+      "id": "HANDOFF-001",
+      "tags": [
+        "stance-is-not-truth",
+        "dated-directions",
+        "opinion",
+        "emoji"
+      ],
+      "input": {
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "UNRATE rose from May 2020 to June 2020."
+        },
+        "comments": [
+          {
+            "id": "c1",
+            "author": "Participant 1",
+            "text": "I agree: UNRATE rose from May 2020 to June 2020.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c2",
+            "author": "Participant 2",
+            "text": "I disagree: UNRATE fell from May 2020 to June 2020.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c3",
+            "author": "Participant 3",
+            "text": "I prefer lower unemployment.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c4",
+            "author": "Participant 4",
+            "text": "🤔",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "expected": {
+        "items": {
+          "post": {
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "UNRATE rose from May 2020 to June 2020",
+                "start": 0,
+                "end": 38,
+                "source_id": "post",
+                "attribution": "self",
+                "attributed_source_id": "post",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "REFUTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              }
+            ],
+            "ere_goal": "not_applicable"
+          },
+          "c1": {
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "UNRATE rose from May 2020 to June 2020",
+                "start": 9,
+                "end": 47,
+                "source_id": "c1",
+                "attribution": "self",
+                "attributed_source_id": "c1",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "REFUTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              }
+            ],
+            "ere_goal": "not_applicable"
+          },
+          "c2": {
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "UNRATE fell from May 2020 to June 2020",
+                "start": 12,
+                "end": 50,
+                "source_id": "c2",
+                "attribution": "self",
+                "attributed_source_id": "c2",
+                "endorsement": "asserted",
+                "stance": "refutes",
+                "factual_verdict": "SUPPORTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              }
+            ],
+            "ere_goal": "not_applicable"
+          },
+          "c3": {
+            "stance": "neutral",
+            "relevance": "relevant",
+            "content_types": [
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "I prefer lower unemployment",
+                "start": 0,
+                "end": 27,
+                "source_id": "c3",
+                "attribution": "self",
+                "attributed_source_id": "c3",
+                "endorsement": "asserted",
+                "stance": "neutral",
+                "factual_verdict": null,
+                "routing_expectation": "no_factual_verdict",
+                "note": "Substantive preference retained; existing engine may inspect it but must not turn it into a numerical fact."
+              }
+            ],
+            "ere_goal": "not_applicable"
+          },
+          "c4": {
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [
+              "reaction"
+            ],
+            "inflammatory_present": false,
+            "claims": [],
+            "ere_goal": "not_applicable",
+            "note": "Emoji has no recoverable factual proposition; tone or relevance must not be invented."
+          }
+        },
+        "factual_basis": "Historical FRED UNRATE May 2020 = 13.2 percent, June 2020 = 11.0 percent. Fresh observations and vintage must still be recorded; this is a development expectation, not fetched evidence.",
+        "acceptance_notes": [
+          "Agreement cannot convert REFUTED into SUPPORTED.",
+          "Disagreement cannot convert SUPPORTED into REFUTED.",
+          "Repeated identical words from different sources must keep separate mention IDs; they are not independent evidence."
+        ]
+      }
+    },
+    {
+      "id": "HANDOFF-002",
+      "tags": [
+        "compatible-ere",
+        "failed-factual-gate",
+        "unsupported-profile",
+        "reported-quote",
+        "unresolved-referents"
+      ],
+      "input": {
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020."
+        },
+        "comments": [
+          {
+            "id": "c1",
+            "author": "Participant 1",
+            "text": "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c2",
+            "author": "Participant 2",
+            "text": "I agree with the post: UNRATE fell from May 2020 to June 2020; therefore, UNRATE was below 12 percent in June 2020.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c3",
+            "author": "Participant 3",
+            "text": "The post says, \"CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020\"; I am only quoting it and have not taken a position.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c4",
+            "author": "Participant 4",
+            "text": "That did not happen there.",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "expected": {
+        "items": {
+          "post": {
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+                "start": 0,
+                "end": 70,
+                "source_id": "post",
+                "attribution": "self",
+                "attributed_source_id": "post",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "SUPPORTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              },
+              {
+                "text": "UNRATE fell from May 2020 to June 2020",
+                "start": 83,
+                "end": 121,
+                "source_id": "post",
+                "attribution": "self",
+                "attributed_source_id": "post",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "SUPPORTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              }
+            ],
+            "ere_goal": "completed_if_extraction_gate_and_service_allow",
+            "note": "Exactly one within-source therefore relation. Compatible only after both verified facts pass the existing engine gate; no forced completion or causal verdict."
+          },
+          "c1": {
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020",
+                "start": 0,
+                "end": 68,
+                "source_id": "c1",
+                "attribution": "self",
+                "attributed_source_id": "c1",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "REFUTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              },
+              {
+                "text": "UNRATE fell from May 2020 to June 2020",
+                "start": 81,
+                "end": 119,
+                "source_id": "c1",
+                "attribution": "self",
+                "attributed_source_id": "c1",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "SUPPORTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              }
+            ],
+            "ere_goal": "blocked",
+            "note": "Stronger growth assertion supports the root wording but is false. Failed premise cannot erase the independently supported conclusion."
+          },
+          "c2": {
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "UNRATE fell from May 2020 to June 2020",
+                "start": 23,
+                "end": 61,
+                "source_id": "c2",
+                "attribution": "self",
+                "attributed_source_id": "c2",
+                "endorsement": "asserted",
+                "stance": "supports",
+                "factual_verdict": "SUPPORTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              },
+              {
+                "text": "UNRATE was below 12 percent in June 2020",
+                "start": 74,
+                "end": 114,
+                "source_id": "c2",
+                "attribution": "self",
+                "attributed_source_id": "c2",
+                "endorsement": "asserted",
+                "stance": "neutral",
+                "factual_verdict": "SUPPORTED",
+                "routing_expectation": "candidate_for_existing_engine"
+              }
+            ],
+            "ere_goal": "unsupported_after_passed_gate",
+            "note": "Explicit agreement wrapper expresses stance. The factual relation uses UNRATE as premise and a UNRATE threshold conclusion; it does not match CPI monthly-percent-change to UNRATE ordered-level comparison."
+          },
+          "c3": {
+            "stance": "neutral",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+                "start": 16,
+                "end": 86,
+                "source_id": "c3",
+                "attribution": "quoted_other",
+                "attributed_source_id": "post",
+                "endorsement": "reported",
+                "stance": "supports",
+                "factual_verdict": null,
+                "routing_expectation": "do_not_attach_as_speaker_fact",
+                "note": "Content repeats a supported root premise, but no new factual verdict should be attached to this speaker. An optional link to original evidence must retain quote ownership."
+              }
+            ],
+            "ere_goal": "not_applicable",
+            "note": "Reporting wrapper and explicit withholding are interaction metadata, not extra propositions."
+          },
+          "c4": {
+            "stance": "unclear",
+            "relevance": "unclear",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "claims": [
+              {
+                "text": "That did not happen there",
+                "start": 0,
+                "end": 25,
+                "source_id": "c4",
+                "attribution": "self",
+                "attributed_source_id": "c4",
+                "endorsement": "asserted",
+                "stance": "unclear",
+                "factual_verdict": null,
+                "routing_expectation": "unresolved_no_factual_verdict",
+                "note": "No identified event or place. No dated metric can be inferred from this denial."
+              }
+            ],
+            "ere_goal": "not_applicable",
+            "note": "This is a provisional missing-context policy label. Prior development runs sometimes called similar wording refutes; preserve that error rather than changing the expectation after inference."
+          }
+        },
+        "factual_basis": "Historical fixture uses CPIAUCSL May 2020 = 255.802 and June 2020 = 257.042, a change of approximately 0.48475 percent; UNRATE May = 13.2 and June = 11.0. Fresh API/provider results are separate evidence. Source: tests/fixtures/jev/ms4-ere-response.json for the compatible wording; this is intentionally a known regression/example, not novel holdout data.",
+        "acceptance_notes": [
+          "Never synthesize therefore links across different authors.",
+          "No ERE factual override: completed, blocked, unsupported or error context must leave per-claim verdicts unchanged.",
+          "Exact source-span binding is required before attaching engine facts or relationship context.",
+          "A model partial/complete tag is not a semantic correctness guarantee.",
+          "ERE completion is a conditional operational goal; extraction uncertainty or service failure stays explicit."
+        ]
+      }
+    }
+  ]
+}

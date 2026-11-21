@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "result": {
+    "ok": true
+  },
+  "usage": {
+    "model": "gemini-3.8-flash",
+    "input_tokens": 57,
+    "output_tokens": 162
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": "discussion-report-v1",
+  "record_id": "5ee471134b97e345be0a0466ab752e6f1dcd8c3fa2fb1bbd94b72af18a322d95",
+  "role": "opposing",
+  "main_target": "U.S. unemployment increased from May to June 2020.",
+  "overview": {
+    "text": "The claim that U.S. unemployment increased from May to June 2020 is refuted by the data, which shows a decrease in unemployment rates during this period.",
+    "source_refs": [
+      "post"
+    ],
+    "mention_refs": [
+      "post:C1"
+    ]
+  },
+  "contributions": [
+    {
+      "source_id": "c3",
+      "expressed_position": "refutes",
+      "summary": {
+        "text": "Unemployment fell from 13.2% to 11%, refuting the claim.",
+        "source_refs": [
+          "c3"
+        ],
+        "mention_refs": [
+          "c3:C1"
+        ]
+      },
+      "assessment": {
+        "text": "clearly supported by evidence",
+        "source_refs": [
+          "c3"
+        ],
+        "mention_refs": [
+          "c3:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "c3:C1",
+          "status": "unresolved"
+        }
+      ]
+    },
+    {
+      "source_id": "c2",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "Everyone I know was struggling to find work, supporting the claim.",
+        "source_refs": [
+          "c2"
+        ],
+        "mention_refs": [
+          "c2:C1"
+        ]
+      },
+      "assessment": {
+        "text": "anecdotal evidence, not verifiable",
+        "source_refs": [
+          "c2"
+        ],
+        "mention_refs": [
+          "c2:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "c2:C1",
+          "status": "not_checked"
+        }
+      ]
+    },
+    {
+      "source_id": "c4",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "Absolutely right! 👍",
+        "source_refs": [
+          "c4"
+        ],
+        "mention_refs": []
+      },
+      "assessment": {
+        "text": "reaction, not factual claim",
+        "source_refs": [
+          "c4"
+        ],
+        "mention_refs": []
+      },
+      "factual_statuses": []
+    },
+    {
+      "source_id": "post",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "U.S. unemployment increased from May to June 2020.",
+        "source_refs": [
+          "post"
+        ],
+        "mention_refs": [
+          "post:C1"
+        ]
+      },
+      "assessment": {
+        "text": "refuted by data",
+        "source_refs": [
+          "post"
+        ],
+        "mention_refs": [
+          "post:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "post:C1",
+          "status": "refuted"
+        }
+      ]
+    },
+    {
+      "source_id": "c1",
+      "expressed_position": "supports",
+      "summary": {
+        "text": "Exactly. Unemployment went up.",
+        "source_refs": [
+          "c1"
+        ],
+        "mention_refs": [
+          "c1:C1"
+        ]
+      },
+      "assessment": {
+        "text": "unresolved factual claim",
+        "source_refs": [
+          "c1"
+        ],
+        "mention_refs": [
+          "c1:C1"
+        ]
+      },
+      "factual_statuses": [
+        {
+          "mention_id": "c1:C1",
+          "status": "unresolved"
+        }
+      ]
+    }
+  ],
+  "case_points": [
+    {
+      "text": "Data shows a decrease in unemployment rates, refuting the claim.",
+      "source_refs": [
+        "post",
+        "c3"
+      ],
+      "mention_refs": [
+        "post:C1",
+        "c3:C1"
+      ]
+    },
+    {
+      "text": "Anecdotal evidence from participants supports the claim.",
+      "source_refs": [
+        "c2"
+      ],
+      "mention_refs": [
+        "c2:C1"
+      ]
+    }
+  ],
+  "limitations": [
+    {
+      "text": "Supplied source/author labels are not authenticated identities.",
+      "source_refs": [
+        "post",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "mention_refs": []
+    },
+    {
+      "text": "Every source is retained, including reactions, opinions, rejected and unresolved claims.",
+      "source_refs": [
+        "post",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "mention_refs": []
+    },
+    {
+      "text": "Stance and extraction choices are uncertain model interpretations, not truth probabilities.",
+      "source_refs": [
+        "post",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "mention_refs": []
+    }
+  ],
+  "assessment": {
+    "kind": "normative",
+    "conclusion": {
+      "text": "The claim that U.S. unemployment increased from May to June 2020 is refuted by the data, which shows a decrease in unemployment rates during this period.",
+      "source_refs": [
+        "post",
+        "c3"
+      ],
+      "mention_refs": [
+        "post:C1",
+        "c3:C1"
+      ]
+    }
+  }
+}

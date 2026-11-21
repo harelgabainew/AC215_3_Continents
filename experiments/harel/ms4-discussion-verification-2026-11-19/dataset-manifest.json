@@ -1,0 +1,28 @@
+{
+  "schema_version": "discussion-dev-freeze-v1",
+  "frozen_at_utc": "2026-11-19T21:13:30.311998+00:00",
+  "frozen_before_model_calls": true,
+  "case_count": 2,
+  "comment_count": 8,
+  "source_count": 10,
+  "expected_proposition_mentions": 12,
+  "expected_self_asserted_numeric_mentions": 9,
+  "provenance": "Agent-authored targeted development examples; known regression wording; no human adjudication or independent holdout",
+  "files": {
+    "cases.json": {
+      "sha256": "bf0381639f6e78c39280e43aecff837f881dcfc9fc4728261fdb490b3450e407",
+      "bytes": 15845
+    },
+    "ANNOTATION_GUIDE.md": {
+      "sha256": "4b568d5ed5ff9ba43698f032325a91ea2d2644794a9d150714b70167f2237ea5",
+      "bytes": 5719
+    }
+  },
+  "validation": [
+    "Both inputs accepted by preferred V3b bounded validator",
+    "Every source has no leading or trailing whitespace",
+    "All twelve expected proposition texts are unique literal spans with exact offsets",
+    "Source/reply/attribution references retain ownership",
+    "No model calls made during authoring"
+  ]
+}

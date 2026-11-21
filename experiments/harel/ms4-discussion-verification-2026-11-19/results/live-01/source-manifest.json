@@ -1,0 +1,158 @@
+{
+  "experiments/harel/ms4-discussion-verification-2026-11-19/ANNOTATION_GUIDE.md": {
+    "sha256": "4b568d5ed5ff9ba43698f032325a91ea2d2644794a9d150714b70167f2237ea5",
+    "snapshot": "sources/000-ANNOTATION_GUIDE.md"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/bootstrap.py": {
+    "sha256": "1da98550635e2e7bac670dab868a5db081875b8f9973767f00277f8934aec928",
+    "snapshot": "sources/001-bootstrap.py"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/cases.json": {
+    "sha256": "bf0381639f6e78c39280e43aecff837f881dcfc9fc4728261fdb490b3450e407",
+    "snapshot": "sources/002-cases.json"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/dataset-manifest.json": {
+    "sha256": "15c3a394ad51165e14486dc0b0e30e5a7c48b301171791495a54a5d1135e42a5",
+    "snapshot": "sources/003-dataset-manifest.json"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/evaluate_run.py": {
+    "sha256": "d4395f56bf8dd84bad05e054f445326511bb5d1ca23ec667bb8c7de17e77a350",
+    "snapshot": "sources/004-evaluate_run.py"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/handoff.py": {
+    "sha256": "3cabdf04afa0ddbdd1544aba6c8d2ec90325bf028ee00504420d4bf8641c1c89",
+    "snapshot": "sources/005-handoff.py"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/PROTOCOL.md": {
+    "sha256": "1fb2c18363d40a08645ff88006ba2ad20b0419415068ae01e61183933862b370",
+    "snapshot": "sources/006-PROTOCOL.md"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/README.md": {
+    "sha256": "9cbd7be5ba9bc30f2c0d39bb1b46674819491e3611f445ed74c7e96bdf1934cd",
+    "snapshot": "sources/007-README.md"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/run_experiment.py": {
+    "sha256": "c6ba2e4de876a542cc94ff8a2473085108c7cd3daa9498234a2e64d5cbee66dd",
+    "snapshot": "sources/008-run_experiment.py"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/scope_guard.py": {
+    "sha256": "f768a71c9bd384c687ed5036e8cdc45fe7b4c035f09ba8233034a0e46093c802",
+    "snapshot": "sources/009-scope_guard.py"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/STATUS.md": {
+    "sha256": "72cf2e1d37791e3e459b98573250c06788fbb4cf195aba6b24ddf270076c3034",
+    "snapshot": "sources/010-STATUS.md"
+  },
+  "experiments/harel/ms4-discussion-verification-2026-11-19/test_handoff.py": {
+    "sha256": "3df89ce898d73b7bb54ab79237f96a61e904d8400efd5a0469bef0062bfbd25e",
+    "snapshot": "sources/011-test_handoff.py"
+  },
+  "experiments/harel/ms4-discussion-classification-v3-2026-11-19/adapter_v3b.py": {
+    "sha256": "892eb75cb7f4d98381e8a54b7a760c15a1107bc853d9eb8832251d6f6e2d7749",
+    "snapshot": "sources/012-adapter_v3b.py"
+  },
+  "experiments/harel/ms4-discussion-classification-v3-2026-11-19/bootstrap.py": {
+    "sha256": "6bb11c229b8f9bba84be70732eed7dd6ca29cbc1fab903f089fc1523520df11b",
+    "snapshot": "sources/013-bootstrap.py"
+  },
+  "services/api/src/antagonist_api/extraction/jev_client.py": {
+    "sha256": "c38fecb3e9b0987bddf7705f118de37f19964a830f2259bd83057ec056aff218",
+    "snapshot": "sources/014-jev_client.py"
+  },
+  "services/api/src/antagonist_api/orchestration/argument_pipeline.py": {
+    "sha256": "15169725e611b93cc1654e46281a93b62f69dfe08cef268c243cbe42210268ad",
+    "snapshot": "sources/015-argument_pipeline.py"
+  },
+  "services/api/src/antagonist_api/orchestration/argument_gate.py": {
+    "sha256": "1fd982c8b353cf1fbf3aa49410b42a52b2f530ba79d9c1b958b56a1c4ce12511",
+    "snapshot": "sources/016-argument_gate.py"
+  },
+  "services/api/src/antagonist_api/orchestration/ere_adapter.py": {
+    "sha256": "e29aed9454bf57a4188d8b22f68823b2ba62b103ae2b3521134414ed9142053f",
+    "snapshot": "sources/017-ere_adapter.py"
+  },
+  "ml/src/antagonist_ml/inference/argument_prompts.py": {
+    "sha256": "399357c89c98737a8c49db95b9ec2e31b610141530b5ce46c1567c4337d488d6",
+    "snapshot": "sources/018-argument_prompts.py"
+  },
+  "ml/src/antagonist_ml/inference/literal_dates.py": {
+    "sha256": "a2806b1fa4f85f40f3b6512b853a0717b73666ca9c6633ec170928e5deff7bf6",
+    "snapshot": "sources/019-literal_dates.py"
+  },
+  "ml/src/antagonist_ml/inference/model_extraction.py": {
+    "sha256": "2c42e8bdf64f1abbb79ee717b981983afb9899d9ac5ffaaa78da12abe10d2820",
+    "snapshot": "sources/020-model_extraction.py"
+  },
+  "ml/src/antagonist_ml/inference/grounding_compiler.py": {
+    "sha256": "38d01a3d92680d2cd95c2b48dd8bf61343f2134540396f59ff91c056f533466f",
+    "snapshot": "sources/021-grounding_compiler.py"
+  },
+  "tests/argument_arithmetic.py": {
+    "sha256": "0c9ceb1169f2a6d56cb9f43c25b5e7b34d346dcbd88fc537faa70b6a83cc1fc9",
+    "snapshot": "sources/022-argument_arithmetic.py"
+  },
+  "configs/fred_catalog.json": {
+    "sha256": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "snapshot": "sources/023-fred_catalog.json"
+  },
+  "services/api/uv.lock": {
+    "sha256": "1b41c2f673702d16bc20ed2bd6d6041506c11d989763529693260d18e1bad735",
+    "snapshot": "sources/024-uv.lock"
+  },
+  "compose.yaml": {
+    "sha256": "741e7f5cf23a3111c4f1d6671f866411b37af3df8801fbe01efb879a1d9aead9",
+    "snapshot": "sources/025-compose.yaml"
+  },
+  "packages/contracts/src/antagonist_contracts/__init__.py": {
+    "sha256": "864b201b242761068e86512c284206f94f84a08b4a281993e11f1511e328195c",
+    "snapshot": "sources/026-__init__.py"
+  },
+  "packages/contracts/src/antagonist_contracts/analysis_response.py": {
+    "sha256": "239a601824b823fb01e184dd9101266411ba15a30be7377807c0e90d6cf192fc",
+    "snapshot": "sources/027-analysis_response.py"
+  },
+  "packages/contracts/src/antagonist_contracts/analyze_request.py": {
+    "sha256": "943d85b738d6037d18a7931782aa4a795f914ec5086693437ad4f7660e00d1e1",
+    "snapshot": "sources/028-analyze_request.py"
+  },
+  "packages/contracts/src/antagonist_contracts/argument.py": {
+    "sha256": "334ce7c3511399809183e70e83f48056540083c7ad8f7b62c4b5607e6069c15d",
+    "snapshot": "sources/029-argument.py"
+  },
+  "packages/contracts/src/antagonist_contracts/claim_spec.py": {
+    "sha256": "3cac145f52354047bbaf637fc784194bb28edef24caef11696304fcb1df7889a",
+    "snapshot": "sources/030-claim_spec.py"
+  },
+  "packages/contracts/src/antagonist_contracts/ere.py": {
+    "sha256": "80c8caf2aa4d0fb6d34d05ade40c8e0edebef03a95417363ac335ec41db54d34",
+    "snapshot": "sources/031-ere.py"
+  },
+  "packages/contracts/src/antagonist_contracts/ere_mapping.py": {
+    "sha256": "b8c5323963601da8f54d3f7dfa9d511163dff9a4cd6dcf613fca3fbff665a86e",
+    "snapshot": "sources/032-ere_mapping.py"
+  },
+  "packages/contracts/src/antagonist_contracts/models.py": {
+    "sha256": "5e07143beaf7f407e264f9119fdd42564142ede8919c9c89713709af8e94907d",
+    "snapshot": "sources/033-models.py"
+  },
+  "packages/contracts/src/antagonist_contracts/observation.py": {
+    "sha256": "bbe2fb3932d2cfb634ef11dcdb2d67e738c86966348f9e3f7c8ebda3e333d6a9",
+    "snapshot": "sources/034-observation.py"
+  },
+  "packages/contracts/src/antagonist_contracts/provenance.py": {
+    "sha256": "76e7003df2c306aa66618569474c117df06544bce7a686fc69de2dba843328c1",
+    "snapshot": "sources/035-provenance.py"
+  },
+  "packages/contracts/src/antagonist_contracts/series_candidate.py": {
+    "sha256": "761e74eea780d5b7663c17f15b86125f4b11ee88a3e4bc4c52703ca9f42123bb",
+    "snapshot": "sources/036-series_candidate.py"
+  },
+  "packages/contracts/src/antagonist_contracts/snapshot_manifest.py": {
+    "sha256": "3938643271afbd77030b9feee1efcb40942b8259fd13d53e8fcc0d7b769912bd",
+    "snapshot": "sources/037-snapshot_manifest.py"
+  },
+  "packages/contracts/src/antagonist_contracts/verification_result.py": {
+    "sha256": "4554a06fb37a94418b3a70df0cba465eb081a6289fc03c0d6bc3a8341de6694a",
+    "snapshot": "sources/038-verification_result.py"
+  }
+}

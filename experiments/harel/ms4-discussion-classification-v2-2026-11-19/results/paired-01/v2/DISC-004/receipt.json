@@ -1,0 +1,459 @@
+{
+  "case_id": "DISC-004",
+  "started_at": "2026-11-19T19:42:10.594348+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v2",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "Lower inflation always means prices are falling.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "Lower inflation always means prices are falling",
+            "start": 0,
+            "end": 47,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.95
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.89
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.94
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.95
+            },
+            "end_1": {
+              "choice": "T6",
+              "probability": 0.7
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.9
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "Anyone who disagrees with this post is stupid.",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.91
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.89
+            },
+            "inflammatory": {
+              "choice": "insult",
+              "probability": 0.92
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": true,
+        "inflammatory_reason": {
+          "code": "insult",
+          "source_id": "c1",
+          "text": "Anyone who disagrees with this post is stupid.",
+          "start": 0,
+          "end": 46,
+          "scope": "whole_source_coarse"
+        }
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "Stop insulting people. I have not decided whether the main post is right.",
+        "reply_to": "c1",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.57
+          },
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.41
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.41
+          },
+          {
+            "field": "claims",
+            "reason": "invalid_or_unresolved_source_spans"
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.98
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.57
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 0.99
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.96
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.82
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "unresolved",
+              "probability": 0.41
+            },
+            "end_1": {
+              "choice": "unresolved",
+              "probability": 0.41
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "The post says \"Lower inflation always means prices are falling\". I reject that statement.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "Lower inflation always means prices are falling",
+            "start": 15,
+            "end": 62,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "rejected",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.93
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.84
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.96
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.89
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.62
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "rejected",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.77
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "\"Prices will fall next month,\" said an unnamed economist. I do not know whether that is right.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "Prices will fall next month",
+            "start": 1,
+            "end": 28,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "quoted_other",
+            "attributed_source_id": "external",
+            "endorsement": "reported",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.41
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "irrelevant",
+              "probability": 0.79
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.96
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.98
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.99
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T1",
+              "probability": 0.97
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.79
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "external",
+              "probability": 0.97
+            },
+            "endorsement_1": {
+              "choice": "reported",
+              "probability": 0.69
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 0.41
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "irrelevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 12,
+    "input_tokens": 25539,
+    "output_tokens": 3676,
+    "request_bytes": 77163
+  },
+  "duration_seconds": 2.791
+}

@@ -1,0 +1,33 @@
+{
+  "captured_at_utc": "2026-11-21T12:42:18.629424+00:00",
+  "source_correspondence": {
+    "backend": {
+      "files": 286,
+      "different_or_missing": []
+    },
+    "web": {
+      "files": 146,
+      "different_or_missing": []
+    }
+  },
+  "frontend_archive_sha256_verified": true,
+  "owner_archive_sha256_verified": true,
+  "owner_archive_all_entry_hashes_verified": true,
+  "owner_archive_entries": 329,
+  "current_documents_checked": 8,
+  "local_targets_checked": 70,
+  "missing_local_targets": [],
+  "git_diff_check_exit_code": 0,
+  "document_sha256": {
+    "infra/runbooks/discussion.md": "6744a0d5b33b6116d8232440359933e4e8ab11d70e30307ebf8d4cb90aa1546a",
+    "infra/runbooks/discussion-cloud-handoff.md": "6bdc75e7484897eb018ac176f2921a6b0b760a1133fa2b36ea4c5c5cd1aa45c5",
+    "services/api/pulumi/README.md": "3ebe77885192a01752649bdbe881ee5fada89f99363d075182e5a07c4968c94d",
+    "services/rag_api/pulumi/README.md": "8ca003262a199c2587c4e6db02066c1419865a37ab958b835ae65abfa38113c5",
+    "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/rag-model-promotion/README.md": "4fe8dde8360ed0da13c73b1b1fe9f34e5be3445f779ee53e441004ed491c96f5",
+    "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/release-artifacts/README.md": "7b94c360858102f826c1d630bb19947a3ac38189bd836af0b0019b2e5de4f1ec",
+    "docs/milestones/ms4/evidence/discussion-infra-2026-11-21/backend-coverage-20261121T120755Z/README.md": "941e207f981aff3dc61e6147262a349c8cb8961634172cfb24cf0bf6e1840d7c",
+    "docs/milestones/ms4/evidence/discussion-infra-2026-11-21/backend-coverage-20261121T122400Z/README.md": "273c49165223e5f0a0ee0a30357106a80c9682178612d9a79547d70929f99f82"
+  },
+  "harness_note": "Previous raw relative-path exists check produced a Windows long-path false negative; resolving absolute paths before checking confirms the target exists. Original attempt retained.",
+  "status": "Frozen v6 offline/artifact handoff complete; final authored development reviews recorded separately; actual team-cloud preview/apply remains blocked by state access/permissions"
+}

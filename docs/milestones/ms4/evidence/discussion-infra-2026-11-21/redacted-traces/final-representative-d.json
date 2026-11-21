@@ -1,0 +1,410 @@
+{
+  "trace_schema": "discussion-redacted-1",
+  "job_sha256": "2c815786da733ebc8a13f633e37ed7c265996c2831d88c5cfc201f14cdc20c50",
+  "status": "partial",
+  "revision": 144,
+  "reference_date": "2026-11-19",
+  "error": {
+    "value": null,
+    "sha256": null
+  },
+  "stages": [
+    {
+      "kind": "classify",
+      "source_id": "source_1",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "verify",
+      "source_id": "source_1",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "classify",
+      "source_id": "source_2",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "verify",
+      "source_id": "source_2",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "classify",
+      "source_id": "source_3",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "verify",
+      "source_id": "source_3",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "classify",
+      "source_id": "source_4",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "verify",
+      "source_id": "source_4",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "classify",
+      "source_id": "source_5",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "verify",
+      "source_id": "source_5",
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "assemble",
+      "source_id": null,
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "support",
+      "source_id": null,
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "oppose",
+      "source_id": null,
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    },
+    {
+      "kind": "arbiter",
+      "source_id": null,
+      "status": "completed",
+      "attempts": 1,
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source_1",
+      "reply_to": null,
+      "status": "partial",
+      "claims": [
+        {
+          "claim_id": "claim_1",
+          "statement_id": "statement_1",
+          "binding_status": "bound",
+          "series_ids": [
+            "UNRATE"
+          ],
+          "unknown_series_count": 0,
+          "period_a": "2020-05-01",
+          "period_b": "2020-06-01",
+          "observation_dates": [
+            "2020-05-01",
+            "2020-06-01"
+          ],
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "eligibility": "in_scope",
+          "verdict": "REFUTED"
+        }
+      ],
+      "relationships": [],
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "target_kind": "descriptive",
+        "content_types": [
+          "factual_assertion"
+        ]
+      },
+      "mentions": [
+        {
+          "binding_status": "bound",
+          "attribution": "self",
+          "attributed_source_id": "source_1",
+          "endorsement": "asserted"
+        }
+      ],
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "model": {
+        "known_model": null,
+        "sha256": "1c1c69b9c8142058f74ae6c9d47862210f9f940483e57f0dc7e37f0368be0179"
+      },
+      "executions": [
+        {
+          "statement_id": "statement_1",
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "source_id": "source_2",
+      "reply_to": "source_1",
+      "status": "completed",
+      "claims": [],
+      "relationships": [],
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "target_kind": "unclear",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ]
+      },
+      "mentions": [
+        {
+          "binding_status": "bound",
+          "attribution": "self",
+          "attributed_source_id": "source_2",
+          "endorsement": "asserted"
+        }
+      ],
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "model": {
+        "known_model": null,
+        "sha256": "1c1c69b9c8142058f74ae6c9d47862210f9f940483e57f0dc7e37f0368be0179"
+      },
+      "executions": [
+        {
+          "statement_id": "statement_1",
+          "status": "needs_clarification"
+        }
+      ]
+    },
+    {
+      "source_id": "source_3",
+      "reply_to": "source_1",
+      "status": "partial",
+      "claims": [],
+      "relationships": [],
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "target_kind": "unclear",
+        "content_types": [
+          "factual_assertion"
+        ]
+      },
+      "mentions": [
+        {
+          "binding_status": "bound",
+          "attribution": "self",
+          "attributed_source_id": "source_3",
+          "endorsement": "asserted"
+        }
+      ],
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "model": {
+        "known_model": null,
+        "sha256": null
+      },
+      "executions": [
+        {
+          "statement_id": "statement_1",
+          "status": "skipped"
+        }
+      ]
+    },
+    {
+      "source_id": "source_4",
+      "reply_to": "source_1",
+      "status": "completed",
+      "claims": [],
+      "relationships": [],
+      "classification": {
+        "status": "complete",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "target_kind": "unclear",
+        "content_types": [
+          "factual_assertion"
+        ]
+      },
+      "mentions": [
+        {
+          "binding_status": "bound",
+          "attribution": "self",
+          "attributed_source_id": "source_4",
+          "endorsement": "asserted"
+        }
+      ],
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "model": {
+        "known_model": null,
+        "sha256": "1c1c69b9c8142058f74ae6c9d47862210f9f940483e57f0dc7e37f0368be0179"
+      },
+      "executions": [
+        {
+          "statement_id": "statement_1",
+          "status": "needs_clarification"
+        }
+      ]
+    },
+    {
+      "source_id": "source_5",
+      "reply_to": "source_1",
+      "status": "completed",
+      "claims": [],
+      "relationships": [],
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "target_kind": "unclear",
+        "content_types": [
+          "reaction"
+        ]
+      },
+      "mentions": [],
+      "error": {
+        "value": null,
+        "sha256": null
+      }
+    }
+  ],
+  "roles": [
+    {
+      "role": "support",
+      "status": "completed",
+      "semantic_status": "not_evaluated",
+      "model": {
+        "known_model": "gemini-3.8-flash",
+        "sha256": "319034f3e25d0d9bd6b3a46b1def7a01b7689f0d51384c63da1f6e0b464af810"
+      },
+      "prompt_sha256": "c2369802bff7ba2ae6cb4e5b49b10031ae40c0eb7561452124c55b35b332f2b4",
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "input_tokens": 4509,
+      "output_tokens": 2331
+    },
+    {
+      "role": "oppose",
+      "status": "completed",
+      "semantic_status": "not_evaluated",
+      "model": {
+        "known_model": "gemini-3.8-flash",
+        "sha256": "319034f3e25d0d9bd6b3a46b1def7a01b7689f0d51384c63da1f6e0b464af810"
+      },
+      "prompt_sha256": "c2369802bff7ba2ae6cb4e5b49b10031ae40c0eb7561452124c55b35b332f2b4",
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "input_tokens": 4510,
+      "output_tokens": 2305
+    },
+    {
+      "role": "arbiter",
+      "status": "completed",
+      "semantic_status": "not_evaluated",
+      "model": {
+        "known_model": "gemini-3.8-flash",
+        "sha256": "319034f3e25d0d9bd6b3a46b1def7a01b7689f0d51384c63da1f6e0b464af810"
+      },
+      "prompt_sha256": "c2369802bff7ba2ae6cb4e5b49b10031ae40c0eb7561452124c55b35b332f2b4",
+      "error": {
+        "value": null,
+        "sha256": null
+      },
+      "input_tokens": 6319,
+      "output_tokens": 2496
+    }
+  ],
+  "usage": {
+    "scope": "reported_role_tokens_only",
+    "input_tokens": 15338,
+    "output_tokens": 7132
+  },
+  "redaction": {
+    "source_ids_aliased": true,
+    "free_text_omitted": true,
+    "unknown_codes_and_models_fingerprinted": true,
+    "not_an_anonymity_guarantee": true
+  }
+}

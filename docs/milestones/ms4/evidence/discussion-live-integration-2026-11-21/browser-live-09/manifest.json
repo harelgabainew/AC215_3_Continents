@@ -1,0 +1,21 @@
+{
+  "case_id": "ERE-DISCUSSION-001",
+  "started_at": "2026-11-21T10:24:48.131Z",
+  "evidence_class": "real-provider local browser/API/worker",
+  "independent_acceptance": false,
+  "input_path": "C:\\Users\\gabai\\OneDrive\\Desktop\\school\\HARVARD FINAL\\Practical Data Science\\the-antagonist\\docs\\milestones\\ms4\\evidence\\discussion-live-integration-2026-11-21\\ere-discussion-input.json",
+  "input_sha256": "d832c9e7b6c9cf679e4ee48eae7b96941705ac3fb131d6e00a1e8ae4cef814bf",
+  "base_url": "http://localhost:5176",
+  "deadline_seconds": 1200,
+  "source_id_mapping": {
+    "post": "post",
+    "c1": "comment_1"
+  },
+  "submitted_count": 1,
+  "run_mode": "single UI submission",
+  "job_id": "d54db853591b910f743d310f73164149",
+  "final_status": "partial",
+  "budget_enforcement": "External evaluation worker and shared ledger; not enforced by browser driver.",
+  "finished_at": "2026-11-21T10:25:30.376Z",
+  "elapsed_seconds": 42.245
+}

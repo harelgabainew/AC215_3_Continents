@@ -1,0 +1,3033 @@
+{
+  "mode": "offline_receipt_replay_no_provider_calls",
+  "receipt_sha256": "e15826e4f1b3988f3acc6560f09816a30b7677923fbe10626289907275a7ef02",
+  "challenge_sha256": "a4378dba2b9508b2bebea5e1a2efa23685a7f60f5b50942faf8b4e4716790bd0",
+  "summary": {
+    "attempted": 32,
+    "responses_scored": 32,
+    "request_or_scoring_errors": 0,
+    "evaluation_incomplete_cases": 0,
+    "graph_exact": 32,
+    "all_scored_checks_passed": 30,
+    "stage_failure_cases": {
+      "extraction": 0,
+      "interpretation": 1,
+      "verification": 0,
+      "routing": 1
+    },
+    "interpretation": {
+      "passed": 44,
+      "failed": 1
+    },
+    "arithmetic": {
+      "passed": 36
+    },
+    "dependency_error_cases": 0
+  },
+  "cases": [
+    {
+      "id": "EDGE-002",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-011",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "periods": [
+                "2019-01",
+                "2019-06"
+              ],
+              "kind": "compare",
+              "operator": "higher",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2019-01",
+                "2019-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "4",
+                  "b": "18/5",
+                  "result_exact": "-2/5",
+                  "result_rounded": "-0.400000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2019-01-01",
+                      "value": "4.0"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2019-06-01",
+                      "value": "3.6"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-0.400000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-021",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "periods": [
+                "2010-01",
+                "2010-02"
+              ],
+              "kind": "compare",
+              "operator": "higher",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2010-01",
+                "2010-02"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "PAYEMS"
+              ],
+              "periods": [
+                "2010-03",
+                "2010-04"
+              ],
+              "kind": "compare",
+              "operator": "lower",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "periods": [
+                "2010-03",
+                "2010-04"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "49/5",
+                  "b": "49/5",
+                  "result_exact": "0",
+                  "result_rounded": "0.000000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2010-01-01",
+                      "value": "9.8"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2010-02-01",
+                      "value": "9.8"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.000000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "PAYEMS",
+                  "right_series": null,
+                  "a": "129866",
+                  "b": "130120",
+                  "result_exact": "254",
+                  "result_rounded": "254.000000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2010-03-01",
+                      "value": "129866"
+                    },
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2010-04-01",
+                      "value": "130120"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "254.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-031",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "periods": [
+                "2000-01",
+                "2000-02"
+              ],
+              "kind": "compare",
+              "operator": "higher",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2000-01",
+                "2000-02"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "periods": [
+                "2000-03",
+                "2000-04"
+              ],
+              "kind": "compare",
+              "operator": "lower",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2000-03",
+                "2000-04"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          },
+          {
+            "statement": "C3",
+            "passed": true,
+            "expected": {
+              "series": [
+                "PAYEMS"
+              ],
+              "periods": [
+                "2000-05",
+                "2000-06"
+              ],
+              "kind": "compare",
+              "operator": "higher",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "periods": [
+                "2000-05",
+                "2000-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "1693/10",
+                  "b": "170",
+                  "result_exact": "7/10",
+                  "result_rounded": "0.700000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2000-01-01",
+                      "value": "169.3"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2000-02-01",
+                      "value": "170.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.700000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "4",
+                  "b": "19/5",
+                  "result_exact": "-1/5",
+                  "result_rounded": "-0.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2000-03-01",
+                      "value": "4.0"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2000-04-01",
+                      "value": "3.8"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-0.200000"
+            }
+          },
+          {
+            "statement": "C3",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "PAYEMS",
+                  "right_series": null,
+                  "a": "132105",
+                  "b": "132063",
+                  "result_exact": "-42",
+                  "result_rounded": "-42.000000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2000-05-01",
+                      "value": "132105"
+                    },
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2000-06-01",
+                      "value": "132063"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-42.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-042",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-043",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "periods": [
+                "2021-01",
+                "2021-02"
+              ],
+              "kind": "compare",
+              "operator": "higher",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2021-01",
+                "2021-02"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "PAYEMS"
+              ],
+              "periods": [
+                "2021-01",
+                "2021-02"
+              ],
+              "kind": "compare",
+              "operator": "lower",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "periods": [
+                "2021-01",
+                "2021-02"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "32/5",
+                  "b": "31/5",
+                  "result_exact": "-1/5",
+                  "result_rounded": "-0.200000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2021-01-01",
+                      "value": "6.4"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2021-02-01",
+                      "value": "6.2"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-0.200000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "PAYEMS",
+                  "right_series": null,
+                  "a": "142863",
+                  "b": "143380",
+                  "result_exact": "517",
+                  "result_rounded": "517.000000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2021-01-01",
+                      "value": "142863"
+                    },
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2021-02-01",
+                      "value": "143380"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "517.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-044",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "periods": [
+                "2018-01",
+                "2018-02"
+              ],
+              "kind": "compare",
+              "operator": "higher",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2018-01",
+                "2018-02"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "periods": [
+                "2018-03",
+                "2018-04"
+              ],
+              "kind": "compare",
+              "operator": "lower",
+              "transform": "level"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2018-03",
+                "2018-04"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "4",
+                  "b": "41/10",
+                  "result_exact": "1/10",
+                  "result_rounded": "0.100000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2018-01-01",
+                      "value": "4.0"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2018-02-01",
+                      "value": "4.1"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.100000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "4",
+                  "b": "4",
+                  "result_exact": "0",
+                  "result_rounded": "0.000000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2018-03-01",
+                      "value": "4.0"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2018-04-01",
+                      "value": "4.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "EDGE-046",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "skipped",
+            "observed": "skipped"
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": "skipped",
+            "observed": "skipped"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "NAT-001",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2017-02",
+                "2017-03"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2017-02",
+                "2017-03"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "2875/1023",
+                  "b": "7265/2976",
+                  "result_exact": "-12085/32736",
+                  "result_rounded": "-0.369165",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2016-02-01",
+                      "value": "237.336"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2017-02-01",
+                      "value": "244.006"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2016-03-01",
+                      "value": "238.080"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2017-03-01",
+                      "value": "243.892"
+                    }
+                  ]
+                },
+                {
+                  "left_series": "CPIAUCNS",
+                  "right_series": null,
+                  "a": "216400/79037",
+                  "b": "141725/59533",
+                  "result_exact": "-1681422375/4705309721",
+                  "result_rounded": "-0.357346",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2016-02-01",
+                      "value": "237.111"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2017-02-01",
+                      "value": "243.603"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2016-03-01",
+                      "value": "238.132"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2017-03-01",
+                      "value": "243.801"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-0.369165"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "NAT-011",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "ARG-006",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "656600/252561",
+                  "b": "356000/259127",
+                  "result_exact": "-80231072200/65445374247",
+                  "result_rounded": "-1.225924",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2019-01-01",
+                      "value": "252.561"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2021-01-01",
+                      "value": "262.687"
+                    }
+                  ]
+                },
+                {
+                  "left_series": "CPIAUCNS",
+                  "right_series": null,
+                  "a": "156475/62928",
+                  "b": "361100/257971",
+                  "result_exact": "-17642711425/16233599088",
+                  "result_rounded": "-1.086802",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2019-01-01",
+                      "value": "251.712"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2021-01-01",
+                      "value": "261.582"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-1.225924"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "22/5",
+                  "b": "61/10",
+                  "result_exact": "17/10",
+                  "result_rounded": "1.700000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-03-01",
+                      "value": "4.4"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2021-03-01",
+                      "value": "6.1"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "1.700000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "blocked"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "ERE-RECEIPT-001",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "measure": "percent",
+                  "a": "127901/500",
+                  "b": "128521/500",
+                  "result_exact": "62000/127901",
+                  "result_rounded": "0.484750",
+                  "directed_size_exact": "62000/127901",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.484750"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "completed"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-001",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-002",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-003",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "656600/252561",
+                  "b": "356000/259127",
+                  "result_exact": "-80231072200/65445374247",
+                  "result_rounded": "-1.225924",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2019-01-01",
+                      "value": "252.561"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2021-01-01",
+                      "value": "262.687"
+                    }
+                  ]
+                },
+                {
+                  "left_series": "CPIAUCNS",
+                  "right_series": null,
+                  "a": "156475/62928",
+                  "b": "361100/257971",
+                  "result_exact": "-17642711425/16233599088",
+                  "result_rounded": "-1.086802",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2019-01-01",
+                      "value": "251.712"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2021-01-01",
+                      "value": "261.582"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-1.225924"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-004",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "259127/1000",
+                  "b": "262687/1000",
+                  "result_exact": "89/25",
+                  "result_rounded": "3.560000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2021-01-01",
+                      "value": "262.687"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "3.560000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-005",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-006",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "skipped",
+            "observed": "skipped"
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": "skipped",
+            "observed": "skipped"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-007",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-04",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-04",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-04",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            },
+            "observed": {
+              "series": [
+                "PAYEMS"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-04",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          },
+          {
+            "statement": "C3",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-04",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-04",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "74/5",
+                  "b": "11",
+                  "result_exact": "-19/5",
+                  "result_rounded": "-3.800000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-04-01",
+                      "value": "14.8"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-3.800000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "PAYEMS",
+                  "right_series": null,
+                  "a": "130426",
+                  "b": "137671",
+                  "result_exact": "7245",
+                  "result_rounded": "7245.000000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2020-04-01",
+                      "value": "130426"
+                    },
+                    {
+                      "series_id": "PAYEMS",
+                      "date": "2020-06-01",
+                      "value": "137671"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "7245.000000"
+            }
+          },
+          {
+            "statement": "C3",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "32004/125",
+                  "b": "128521/500",
+                  "result_exact": "101/100",
+                  "result_rounded": "1.010000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-04-01",
+                      "value": "256.032"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "1.010000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-008",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "127901/500",
+                  "b": "128521/500",
+                  "result_exact": "31/25",
+                  "result_rounded": "1.240000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "1.240000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-009",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-010",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": "needs_clarification",
+            "observed": "needs_clarification"
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-011",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "0.3",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "0.3",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "measure": "percent",
+                  "a": "127901/500",
+                  "b": "128521/500",
+                  "result_exact": "62000/127901",
+                  "result_rounded": "0.484750",
+                  "directed_size_exact": "62000/127901",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.484750"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-012",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "2",
+              "measure": "pp",
+              "scale": "1",
+              "direction": -1
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "2",
+              "measure": "pp",
+              "scale": "1",
+              "direction": -1
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "measure": "pp",
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "directed_size_exact": "11/5",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-013",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "0.3",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "0.3",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "measure": "percent",
+                  "a": "127901/500",
+                  "b": "128521/500",
+                  "result_exact": "62000/127901",
+                  "result_rounded": "0.484750",
+                  "directed_size_exact": "62000/127901",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.484750"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "completed"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-014",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "10",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "10",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "measure": "percent",
+                  "a": "127901/500",
+                  "b": "128521/500",
+                  "result_exact": "62000/127901",
+                  "result_rounded": "0.484750",
+                  "directed_size_exact": "62000/127901",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.484750"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "blocked"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-015",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "127901/500",
+                  "b": "128521/500",
+                  "result_exact": "31/25",
+                  "result_rounded": "1.240000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-06-01",
+                      "value": "257.042"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "1.240000"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "11",
+                  "result_exact": "-11/5",
+                  "result_rounded": "-2.200000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-2.200000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "unsupported"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-016",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-07"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "0.3",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-07"
+              ],
+              "kind": "change",
+              "operator": "more",
+              "quantity": "0.3",
+              "measure": "percent",
+              "scale": "1",
+              "direction": 1
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-07"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-07"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "measure": "percent",
+                  "a": "127901/500",
+                  "b": "32294/125",
+                  "result_exact": "127500/127901",
+                  "result_rounded": "0.996865",
+                  "directed_size_exact": "127500/127901",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-05-01",
+                      "value": "255.802"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-07-01",
+                      "value": "258.352"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "0.996865"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "66/5",
+                  "b": "51/5",
+                  "result_exact": "-3",
+                  "result_rounded": "-3.000000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-05-01",
+                      "value": "13.2"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-07-01",
+                      "value": "10.2"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-3.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [
+          "unsupported"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-017",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": [
+            "annotated_relationship_outcome"
+          ]
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": [
+                "CPIAUCSL",
+                "CPIAUCNS"
+              ],
+              "transform": "yoy",
+              "periods": [
+                "2020-01",
+                "2021-01"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-03",
+                "2021-03"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-03",
+                "2021-03"
+              ],
+              "kind": "compare",
+              "operator": "higher"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "CPIAUCSL",
+                  "right_series": null,
+                  "a": "656600/252561",
+                  "b": "356000/259127",
+                  "result_exact": "-80231072200/65445374247",
+                  "result_rounded": "-1.225924",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2019-01-01",
+                      "value": "252.561"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2020-01-01",
+                      "value": "259.127"
+                    },
+                    {
+                      "series_id": "CPIAUCSL",
+                      "date": "2021-01-01",
+                      "value": "262.687"
+                    }
+                  ]
+                },
+                {
+                  "left_series": "CPIAUCNS",
+                  "right_series": null,
+                  "a": "156475/62928",
+                  "b": "361100/257971",
+                  "result_exact": "-17642711425/16233599088",
+                  "result_rounded": "-1.086802",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2019-01-01",
+                      "value": "251.712"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2020-01-01",
+                      "value": "257.971"
+                    },
+                    {
+                      "series_id": "CPIAUCNS",
+                      "date": "2021-01-01",
+                      "value": "261.582"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "-1.225924"
+            }
+          },
+          {
+            "statement": "C2",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": "22/5",
+                  "b": "61/10",
+                  "result_exact": "17/10",
+                  "result_rounded": "1.700000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-03-01",
+                      "value": "4.4"
+                    },
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2021-03-01",
+                      "value": "6.1"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "1.700000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": false,
+        "ere_statuses": [
+          "blocked"
+        ],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-018",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [
+            "C1",
+            "execution:C1"
+          ],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": false,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "kind": "compare",
+              "operator": "lower"
+            },
+            "observed": {
+              "series": null,
+              "transform": null,
+              "periods": null,
+              "kind": null,
+              "operator": null
+            }
+          }
+        ],
+        "arithmetic": [],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": false,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-019",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-06"
+              ],
+              "kind": "value",
+              "operator": "above",
+              "quantity": "10",
+              "measure": "absolute",
+              "scale": "1"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-06"
+              ],
+              "kind": "value",
+              "operator": "above",
+              "quantity": "10",
+              "measure": "absolute",
+              "scale": "1"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "SUPPORTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": null,
+                  "b": "11",
+                  "result_exact": "11",
+                  "result_rounded": "11.000000",
+                  "holds": true,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "11.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    },
+    {
+      "id": "MS4-CH-020",
+      "scores": {
+        "evaluation_complete": true,
+        "stage_failures": {
+          "extraction": [],
+          "interpretation": [],
+          "verification": [],
+          "routing": []
+        },
+        "interpretation": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "expected": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-06"
+              ],
+              "kind": "value",
+              "operator": "below",
+              "quantity": "10",
+              "measure": "absolute",
+              "scale": "1"
+            },
+            "observed": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "periods": [
+                "2020-06"
+              ],
+              "kind": "value",
+              "operator": "below",
+              "quantity": "10",
+              "measure": "absolute",
+              "scale": "1"
+            }
+          }
+        ],
+        "arithmetic": [
+          {
+            "statement": "C1",
+            "passed": true,
+            "independent": {
+              "verdict": "REFUTED",
+              "readings": [
+                {
+                  "left_series": "UNRATE",
+                  "right_series": null,
+                  "a": null,
+                  "b": "11",
+                  "result_exact": "11",
+                  "result_rounded": "11.000000",
+                  "holds": false,
+                  "observations": [
+                    {
+                      "series_id": "UNRATE",
+                      "date": "2020-06-01",
+                      "value": "11.0"
+                    }
+                  ]
+                }
+              ],
+              "displayed_result": "11.000000"
+            }
+          }
+        ],
+        "dependency_errors": [],
+        "graph_exact": true,
+        "all_scored_checks_passed": true,
+        "ere_statuses": [],
+        "limits": "Arithmetic audits emitted checks/returned observations, not provider authenticity. Unannotated meanings and unsupported arithmetic remain unscored."
+      }
+    }
+  ]
+}

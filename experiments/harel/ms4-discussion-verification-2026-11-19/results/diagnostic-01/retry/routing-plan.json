@@ -1,0 +1,35 @@
+{
+  "source_id": "post",
+  "author": "Post author",
+  "reply_to": null,
+  "text": "UNRATE rose from May 2020 to June 2020.",
+  "source_sha256": "c79892e5be7c2e3f67f19de7b9ff999ef6134c4b02dab8e00c4c6be7673bcfa3",
+  "comment_stance": "supports",
+  "relevance": "relevant",
+  "content_types": [
+    "factual_assertion"
+  ],
+  "classifier_status": "complete",
+  "uncertainties": [],
+  "mentions": [
+    {
+      "text": "UNRATE rose from May 2020 to June 2020",
+      "start": 0,
+      "end": 38,
+      "id": "post:C1",
+      "source_id": "post",
+      "attribution": "self",
+      "attributed_source_id": "post",
+      "endorsement": "asserted",
+      "stance": "supports",
+      "routing_status": "candidate_for_engine"
+    }
+  ],
+  "route": true,
+  "request": {
+    "text": "UNRATE rose from May 2020 to June 2020.",
+    "input_type": "single_claim",
+    "reference_date": "2026-11-19",
+    "time_zone": "UTC"
+  }
+}

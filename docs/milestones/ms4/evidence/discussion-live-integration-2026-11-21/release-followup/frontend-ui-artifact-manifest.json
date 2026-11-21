@@ -1,0 +1,207 @@
+﻿[
+    {
+        "path":  "artifacts/discussion-release-ui/final/.last-run.json",
+        "bytes":  45,
+        "sha256":  "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/discussion-Load-example-fi-127b6--that-exact-discussion-once-desktop/discussion-input-example.png",
+        "bytes":  157641,
+        "sha256":  "cba613569c8328b3e4b72ad32f4075439a65949e5bc7898f37488c9fa14e10a2"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/discussion-Load-example-fi-127b6--that-exact-discussion-once-mobile/discussion-input-example.png",
+        "bytes":  142178,
+        "sha256":  "93e9510ff5e6f3ad5662555622c91923b9b5f1e2485166b6c5e40af1181aa929"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-completed.png",
+        "bytes":  128546,
+        "sha256":  "d874926b3c4cae6939bf11821dd075582bb84e4a1caee7261e1ec198b059e92e"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-evidence.png",
+        "bytes":  104991,
+        "sha256":  "388dceff41833abe82fc17b988741d6e7e77bd1691a88bac6405adf7077eb125"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-completed.png",
+        "bytes":  154534,
+        "sha256":  "dc1d9c30be1d2e2828a8f55722688cc77ef98f3bc8b491b181ca51c4bb2bdab0"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-evidence.png",
+        "bytes":  108497,
+        "sha256":  "a4217a23dc5843d1b0d0cc1973d5d1904207f408425735dfa0c975c685e755e3"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/ere-contextual-model-evide-4dfd8-dicts-and-fits-the-viewport-desktop/statistical-context.png",
+        "bytes":  207248,
+        "sha256":  "70edceecbb904472fba04e9fec444e237dfde0068ed4699ec0eeac13c3ee1ee6"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/final/ere-contextual-model-evide-4dfd8-dicts-and-fits-the-viewport-mobile/statistical-context.png",
+        "bytes":  210268,
+        "sha256":  "0b0270838e0240344643389e686f901e415aa163080c5cc4ec7e446a93746cb7"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/http-final/.last-run.json",
+        "bytes":  45,
+        "sha256":  "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/http-final/argument-argument-review-a-72c80-e-usable-on-a-narrow-screen/argument-evidence-mobile.png",
+        "bytes":  157966,
+        "sha256":  "a226571a3289639f69f04d62be4a55a618dac324e5a15043c8fdaec94118256b"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/http-final/argument-argument-review-a-72c80-e-usable-on-a-narrow-screen/argument-mobile.png",
+        "bytes":  155757,
+        "sha256":  "cdbd0dd894eb7df4fee7411e019a27ac6b25714f309d600850b6e07805821197"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/http-final/discussion-production-disc-590d3-s-and-restore-the-owned-job/discussion-real-http-perspectives.png",
+        "bytes":  126524,
+        "sha256":  "9a34ffa8b146256a6b95f1c2e865b6dec05090e35fc165db1bd839913b704d0f"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/http-final/discussion-production-disc-590d3-s-and-restore-the-owned-job/discussion-real-http.png",
+        "bytes":  103038,
+        "sha256":  "ed1dc2b15c21cb1de9f1abf7b12e960ebac403ebc0b01c30fa220468ad70a0de"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/.last-run.json",
+        "bytes":  145,
+        "sha256":  "25061f738df67b7b38a22127399901a5cbecdc9210b4146252b4fb82c0d54206"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-Load-example-fi-127b6--that-exact-discussion-once-desktop/discussion-input-example.png",
+        "bytes":  157853,
+        "sha256":  "5543d1131b684429a35272e9ce5de90fc7550591343954509d1106267f6abf41"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-Load-example-fi-127b6--that-exact-discussion-once-mobile/discussion-input-example.png",
+        "bytes":  142348,
+        "sha256":  "27387ab29d6134fcdc125257b3385b19c02519b52bba041d7c33e912519d9d71"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-completed.png",
+        "bytes":  132640,
+        "sha256":  "fe90f54924045d53062cfcd26f9699876bd3632f8af1b17be200062070fddb76"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-desktop/discussion-evidence.png",
+        "bytes":  105143,
+        "sha256":  "0d64c8def249eb99eef05a5b4da0d75f350c1aaff85907ebf470896878da117c"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-completed.png",
+        "bytes":  156867,
+        "sha256":  "5a21cb1e14e1f03db3b780cef761ee39cdb9ece51370d75e730b07b5da239084"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile/discussion-evidence.png",
+        "bytes":  106868,
+        "sha256":  "48514576d768573f0db8fab0aff2b66627036e474563662e3d8255f379162179"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-desktop/error-context.md",
+        "bytes":  12200,
+        "sha256":  "e19c5dce5fa97a962f20db3ceb1178c26628a0e64977d6d011c7c57d9ec891f5"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-desktop/test-failed-1.png",
+        "bytes":  51688,
+        "sha256":  "93ec4a08c9465bf366d9ab5953cabe98bfea1c53c0a5004a685daff7c51376d8"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-desktop/trace.zip",
+        "bytes":  472658,
+        "sha256":  "367344402b2ed5e3272a7a6827f9a6e73be8ded364f75556581e379b6026f5e3"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-desktop-retry1/error-context.md",
+        "bytes":  12200,
+        "sha256":  "e19c5dce5fa97a962f20db3ceb1178c26628a0e64977d6d011c7c57d9ec891f5"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-desktop-retry1/test-failed-1.png",
+        "bytes":  51688,
+        "sha256":  "93ec4a08c9465bf366d9ab5953cabe98bfea1c53c0a5004a685daff7c51376d8"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-desktop-retry1/trace.zip",
+        "bytes":  496434,
+        "sha256":  "e008129072dfb751aaa2fed368431a7cd293510890b7eaff62ba155644d13913"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-mobile/error-context.md",
+        "bytes":  12200,
+        "sha256":  "e19c5dce5fa97a962f20db3ceb1178c26628a0e64977d6d011c7c57d9ec891f5"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-mobile/test-failed-1.png",
+        "bytes":  44768,
+        "sha256":  "0d1e358846c2f818a5552afad387edd1b8aa8fd62015c06e5ae2d51b12fec3af"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-mobile/trace.zip",
+        "bytes":  615473,
+        "sha256":  "e119c8193cf6bdb061c7e5dc138c797331eee297b2956e1126409c89812dcb59"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-mobile-retry1/error-context.md",
+        "bytes":  12200,
+        "sha256":  "e19c5dce5fa97a962f20db3ceb1178c26628a0e64977d6d011c7c57d9ec891f5"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-mobile-retry1/test-failed-1.png",
+        "bytes":  44768,
+        "sha256":  "0d1e358846c2f818a5552afad387edd1b8aa8fd62015c06e5ae2d51b12fec3af"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/discussion-submit-freezes--588d9--and-cancels-the-server-job-mobile-retry1/trace.zip",
+        "bytes":  615317,
+        "sha256":  "016c9852b18d88673056d9d0b8ebda5edbc4eb07fa3995462d7584c65de4b754"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/ere-contextual-model-evide-4dfd8-dicts-and-fits-the-viewport-desktop/statistical-context.png",
+        "bytes":  207248,
+        "sha256":  "70edceecbb904472fba04e9fec444e237dfde0068ed4699ec0eeac13c3ee1ee6"
+    },
+    {
+        "path":  "artifacts/discussion-release-ui/initial/ere-contextual-model-evide-4dfd8-dicts-and-fits-the-viewport-mobile/statistical-context.png",
+        "bytes":  210268,
+        "sha256":  "0b0270838e0240344643389e686f901e415aa163080c5cc4ec7e446a93746cb7"
+    },
+    {
+        "path":  "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/ui-shots/evidence-desktop.png",
+        "bytes":  104991,
+        "sha256":  "388dceff41833abe82fc17b988741d6e7e77bd1691a88bac6405adf7077eb125"
+    },
+    {
+        "path":  "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/ui-shots/evidence-mobile.png",
+        "bytes":  108497,
+        "sha256":  "a4217a23dc5843d1b0d0cc1973d5d1904207f408425735dfa0c975c685e755e3"
+    },
+    {
+        "path":  "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/ui-shots/input-desktop.png",
+        "bytes":  157641,
+        "sha256":  "cba613569c8328b3e4b72ad32f4075439a65949e5bc7898f37488c9fa14e10a2"
+    },
+    {
+        "path":  "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/ui-shots/input-mobile.png",
+        "bytes":  142178,
+        "sha256":  "93e9510ff5e6f3ad5662555622c91923b9b5f1e2485166b6c5e40af1181aa929"
+    },
+    {
+        "path":  "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/ui-shots/perspectives-desktop.png",
+        "bytes":  128546,
+        "sha256":  "d874926b3c4cae6939bf11821dd075582bb84e4a1caee7261e1ec198b059e92e"
+    },
+    {
+        "path":  "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/ui-shots/perspectives-mobile.png",
+        "bytes":  154534,
+        "sha256":  "dc1d9c30be1d2e2828a8f55722688cc77ef98f3bc8b491b181ca51c4bb2bdab0"
+    }
+]

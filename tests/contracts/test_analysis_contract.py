@@ -5,11 +5,13 @@ from pydantic import ValidationError
 from antagonist_contracts import AnalysisResponse, AnalyzeRequest, Observation
 
 ROOT = Path(__file__).resolve().parents[2]
+EXAMPLE_PATHS = sorted((ROOT / "packages/contracts/examples").glob("analysis_response.*.json"))
+assert EXAMPLE_PATHS, "Required analysis contract examples are missing; the fixture corpus must be copied into the test image."
 
 
 @pytest.mark.parametrize(
     "path",
-    list((ROOT / "packages/contracts/examples").glob("analysis_response.*.json")),
+    EXAMPLE_PATHS,
 )
 def test_existing_examples_still_validate(path):
     body = json.loads(path.read_text(encoding="utf-8"))

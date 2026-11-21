@@ -1,0 +1,13 @@
+# Explicit local Vertex ADC mount. Requires compose.yaml + compose.discussion.yaml.
+# Credentials stay outside the build context and are never copied into an image.
+services:
+  discussion_worker:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/credentials/google-adc.json
+    volumes:
+      - type: bind
+        source: ${DISCUSSION_ADC_PATH:?Set DISCUSSION_ADC_PATH to your local ADC JSON path}
+        target: /run/credentials/google-adc.json
+        read_only: true
+        bind:
+          create_host_path: false

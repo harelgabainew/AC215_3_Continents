@@ -21,3 +21,11 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+
+# Local job databases and workspace backups are not release artifacts.
+docs/milestones/ms4/evidence/**/*.sqlite3*
+docs/milestones/ms4/evidence/**/baseline-existing.patch
+docs/milestones/ms4/evidence/**/baseline-manifest.json
+experiments/harel/ms4-*/outside-scope-before.json
+# Preserved empty capture from a failed historical provider attempt.
+docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/docker-live-05/budget.json

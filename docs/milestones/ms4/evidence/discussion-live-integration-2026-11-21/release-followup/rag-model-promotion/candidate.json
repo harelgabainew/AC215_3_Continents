@@ -1,0 +1,38 @@
+{
+  "captured_at_utc": "2026-11-21T11:55:51.705997+00:00",
+  "local_image": "antagonist-rag-reranker-release:16cd8f0835fdc919",
+  "image_id": "sha256:c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f",
+  "repo_digests": [
+    "antagonist-rag-reranker-release@sha256:c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f"
+  ],
+  "size_bytes": 1387557415,
+  "source_manifest_sha256": "d76ff6dfd2dad18555765fd51a6e9dfe001d49f2ed5323996343c71dbfd3550f",
+  "packaging_and_validation_files": {
+    "services/rag_api/Dockerfile": "12d456a52312fa2771289a91d068dded21d2b98695e701f785923504448c346f",
+    "services/rag_api/pulumi/index.js": "319ed94d34e4691231c58a22be2d2ccbe378c1ff153e7390f1ff4f78ae5cfbf7",
+    "services/rag_api/pulumi/release-config.js": "9e58a49bce79c610e6dbfb57e854348914e3077e5869efeafc9bee0e7b4ee2d3",
+    "artifacts/series-reranker-v1/manifest.json": "a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1",
+    "tests/fixtures/reranker_parity.json": "ae3f138c18edd3641e8bc55944d15675573c3ce860db903c7e1e41bd4958ed9f"
+  },
+  "runtime_source_files": {
+    "services/rag_api/api.py": "027870753b13bbcd7e5e577a28be9f1cccdd73614df96dbddc877226ebd554d0",
+    "services/rag_api/catalog.py": "5633c6ab35a92a10c0fa6c1324200e69391eb11258d07c40cb0fee9c84be38e8",
+    "services/rag_api/chroma_store.py": "bdc7bcd0689dd6eedb771449001f0dc94cf2ccf7153209400ba17526b48c5c0e",
+    "services/rag_api/chunking.py": "5f833414bc8a6221228e98958dc2d714dacdd32e5980c783d792a47367e8cea6",
+    "services/rag_api/cleaning.py": "acf31210b56c7225eb5b964c31388197060f1dc703140376e0456deadf5e730a",
+    "services/rag_api/fred.py": "d1de57e27ca87afac0489a3fb6ff8e1a9c05438dc84408355b9247da6d34c122",
+    "services/rag_api/ingest.py": "178cb7b83033933f130423364be4bd0f4c9c53f94a5dcc3f86e59a25627d1c4d",
+    "services/rag_api/logger.py": "67124fca90eaf858481efccd6d5dcdbc363d635577de538f928f55b0d2cfb94a",
+    "services/rag_api/prefetch_model.py": "596e06f9f1280e3f5cc8c742bc27337d871113c5bac8fb6bf2c751c6d0611818",
+    "services/rag_api/pyproject.toml": "0184fceb71a19986eb0dd5d57c4465c21795b27ce257f911c88fec2527d3896a",
+    "services/rag_api/ranking_policy.py": "e9d9d22a940a89a4c60012596b3fe90faad5ad19c2c273c1620f00217859278a",
+    "services/rag_api/reranker.py": "c9328a2660a89135e2c8b24f96536f76d9554caea041bbf3fe7357e42f4458d4",
+    "services/rag_api/uv.lock": "64b1ba2d77b4dfebcac97349e4697f73047cb78a58f9e0a54ff38b3cc3ee5fce",
+    "configs/catalog.yaml": "1730e810fdffaa3c5b7ba3269a325d910a38b04d113c9619bec92781f3ab05cf",
+    "configs/chunking_policy.yaml": "61b68b71fca4eb58ca456a4f78cfb7cb5d59699f70266840de84223ad2d7dada",
+    "configs/fred_catalog.json": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d"
+  },
+  "source_matches": true,
+  "cloud_deployment": false,
+  "registry_upload": false
+}

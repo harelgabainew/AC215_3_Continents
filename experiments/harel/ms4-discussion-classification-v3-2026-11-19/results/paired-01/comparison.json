@@ -1,0 +1,1709 @@
+{
+  "evidence_class": "paired development comparison; same authored inputs/labels; not independent acceptance",
+  "groups": {
+    "contrast": {
+      "v2": {
+        "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+        "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+        "discussions": {
+          "total": 8,
+          "all_selected_correct": 3,
+          "complete_and_correct": 0
+        },
+        "sources": {
+          "total": 40,
+          "available": 40,
+          "partial_or_missing": 24,
+          "all_selected_correct": 32,
+          "complete_and_correct": 15
+        },
+        "comments": 32,
+        "dimensions": {
+          "stance": {
+            "correct_selected": 31,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "mixed",
+                "actual": "mixed",
+                "count": 2
+              },
+              {
+                "expected": "neutral",
+                "actual": "neutral",
+                "count": 9
+              },
+              {
+                "expected": "refutes",
+                "actual": "refutes",
+                "count": 8
+              },
+              {
+                "expected": "supports",
+                "actual": "supports",
+                "count": 10
+              },
+              {
+                "expected": "unclear",
+                "actual": "refutes",
+                "count": 1
+              },
+              {
+                "expected": "unclear",
+                "actual": "unclear",
+                "count": 2
+              }
+            ]
+          },
+          "relevance": {
+            "correct_selected": 32,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "irrelevant",
+                "actual": "irrelevant",
+                "count": 2
+              },
+              {
+                "expected": "relevant",
+                "actual": "relevant",
+                "count": 30
+              }
+            ]
+          },
+          "content_types": {
+            "correct_selected": 27,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "['argument', 'factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['argument', 'opinion']",
+                "actual": "['argument', 'factual_assertion', 'opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'opinion']",
+                "actual": "['factual_assertion', 'opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 7
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion']",
+                "count": 8
+              },
+              {
+                "expected": "['opinion']",
+                "actual": "['opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['reaction']",
+                "count": 8
+              },
+              {
+                "expected": "[]",
+                "actual": "[]",
+                "count": 2
+              }
+            ]
+          },
+          "inflammatory_present": {
+            "correct_selected": 32,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "False",
+                "actual": "False",
+                "count": 30
+              },
+              {
+                "expected": "True",
+                "actual": "True",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "content_micro": {
+          "tp": 41,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.8723404255319149,
+          "recall": 1.0
+        },
+        "claims": {
+          "expected": 32,
+          "predicted": 32,
+          "matched_spans": 30,
+          "missing": 2,
+          "extra": 2,
+          "fields": {
+            "attribution": {
+              "correct_expected": 30,
+              "expected_total": 32,
+              "aligned_total": 30
+            },
+            "attributed_source_id": {
+              "correct_expected": 30,
+              "expected_total": 32,
+              "aligned_total": 30
+            },
+            "endorsement": {
+              "correct_expected": 30,
+              "expected_total": 32,
+              "aligned_total": 30
+            },
+            "stance": {
+              "correct_expected": 28,
+              "expected_total": 32,
+              "aligned_total": 30
+            }
+          }
+        },
+        "operations": {
+          "receipt_errors": 0,
+          "structural_errors": 0,
+          "model_calls": 96,
+          "input_tokens": 208911,
+          "output_tokens": 30448,
+          "latency_seconds_median": 2.8715,
+          "latency_seconds_max": 3.514
+        }
+      },
+      "v3": {
+        "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+        "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+        "discussions": {
+          "total": 8,
+          "all_selected_correct": 2,
+          "complete_and_correct": 0
+        },
+        "sources": {
+          "total": 40,
+          "available": 40,
+          "partial_or_missing": 33,
+          "all_selected_correct": 28,
+          "complete_and_correct": 6
+        },
+        "comments": 32,
+        "dimensions": {
+          "stance": {
+            "correct_selected": 31,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "mixed",
+                "actual": "mixed",
+                "count": 2
+              },
+              {
+                "expected": "neutral",
+                "actual": "neutral",
+                "count": 9
+              },
+              {
+                "expected": "refutes",
+                "actual": "refutes",
+                "count": 8
+              },
+              {
+                "expected": "supports",
+                "actual": "supports",
+                "count": 10
+              },
+              {
+                "expected": "unclear",
+                "actual": "refutes",
+                "count": 1
+              },
+              {
+                "expected": "unclear",
+                "actual": "unclear",
+                "count": 2
+              }
+            ]
+          },
+          "relevance": {
+            "correct_selected": 31,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "irrelevant",
+                "actual": "irrelevant",
+                "count": 1
+              },
+              {
+                "expected": "irrelevant",
+                "actual": "relevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "relevant",
+                "count": 30
+              }
+            ]
+          },
+          "content_types": {
+            "correct_selected": 27,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "['argument', 'factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['argument', 'opinion']",
+                "actual": "['argument', 'factual_assertion', 'opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'opinion']",
+                "actual": "['factual_assertion', 'opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 7
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion']",
+                "count": 8
+              },
+              {
+                "expected": "['opinion']",
+                "actual": "['opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['reaction']",
+                "count": 8
+              },
+              {
+                "expected": "[]",
+                "actual": "[]",
+                "count": 2
+              }
+            ]
+          },
+          "inflammatory_present": {
+            "correct_selected": 32,
+            "total": 32,
+            "confusion": [
+              {
+                "expected": "False",
+                "actual": "False",
+                "count": 30
+              },
+              {
+                "expected": "True",
+                "actual": "True",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "content_micro": {
+          "tp": 41,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.8723404255319149,
+          "recall": 1.0
+        },
+        "claims": {
+          "expected": 32,
+          "predicted": 29,
+          "matched_spans": 27,
+          "missing": 5,
+          "extra": 2,
+          "fields": {
+            "attribution": {
+              "correct_expected": 27,
+              "expected_total": 32,
+              "aligned_total": 27
+            },
+            "attributed_source_id": {
+              "correct_expected": 27,
+              "expected_total": 32,
+              "aligned_total": 27
+            },
+            "endorsement": {
+              "correct_expected": 27,
+              "expected_total": 32,
+              "aligned_total": 27
+            },
+            "stance": {
+              "correct_expected": 26,
+              "expected_total": 32,
+              "aligned_total": 27
+            }
+          }
+        },
+        "operations": {
+          "receipt_errors": 0,
+          "structural_errors": 0,
+          "model_calls": 122,
+          "input_tokens": 318254,
+          "output_tokens": 46185,
+          "latency_seconds_median": 3.6465,
+          "latency_seconds_max": 4.537
+        }
+      }
+    },
+    "legacy": {
+      "v2": {
+        "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+        "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+        "discussions": {
+          "total": 6,
+          "all_selected_correct": 2,
+          "complete_and_correct": 0
+        },
+        "sources": {
+          "total": 30,
+          "available": 30,
+          "partial_or_missing": 14,
+          "all_selected_correct": 24,
+          "complete_and_correct": 15
+        },
+        "comments": 24,
+        "dimensions": {
+          "stance": {
+            "correct_selected": 22,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "mixed",
+                "actual": "mixed",
+                "count": 1
+              },
+              {
+                "expected": "neutral",
+                "actual": "neutral",
+                "count": 7
+              },
+              {
+                "expected": "refutes",
+                "actual": "refutes",
+                "count": 5
+              },
+              {
+                "expected": "supports",
+                "actual": "supports",
+                "count": 7
+              },
+              {
+                "expected": "unclear",
+                "actual": "neutral",
+                "count": 1
+              },
+              {
+                "expected": "unclear",
+                "actual": "refutes",
+                "count": 1
+              },
+              {
+                "expected": "unclear",
+                "actual": "unclear",
+                "count": 2
+              }
+            ]
+          },
+          "relevance": {
+            "correct_selected": 23,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "irrelevant",
+                "actual": "irrelevant",
+                "count": 3
+              },
+              {
+                "expected": "relevant",
+                "actual": "irrelevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "relevant",
+                "count": 20
+              }
+            ]
+          },
+          "content_types": {
+            "correct_selected": 20,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "['argument', 'factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['argument', 'opinion']",
+                "actual": "['argument', 'opinion']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 5
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 2
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion']",
+                "count": 3
+              },
+              {
+                "expected": "['opinion']",
+                "actual": "['opinion']",
+                "count": 1
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question']",
+                "count": 2
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['reaction']",
+                "count": 6
+              },
+              {
+                "expected": "[]",
+                "actual": "[]",
+                "count": 1
+              }
+            ]
+          },
+          "inflammatory_present": {
+            "correct_selected": 24,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "False",
+                "actual": "False",
+                "count": 21
+              },
+              {
+                "expected": "True",
+                "actual": "True",
+                "count": 3
+              }
+            ]
+          }
+        },
+        "content_micro": {
+          "tp": 32,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0
+        },
+        "claims": {
+          "expected": 23,
+          "predicted": 23,
+          "matched_spans": 22,
+          "missing": 1,
+          "extra": 1,
+          "fields": {
+            "attribution": {
+              "correct_expected": 22,
+              "expected_total": 23,
+              "aligned_total": 22
+            },
+            "attributed_source_id": {
+              "correct_expected": 22,
+              "expected_total": 23,
+              "aligned_total": 22
+            },
+            "endorsement": {
+              "correct_expected": 22,
+              "expected_total": 23,
+              "aligned_total": 22
+            },
+            "stance": {
+              "correct_expected": 20,
+              "expected_total": 23,
+              "aligned_total": 22
+            }
+          }
+        },
+        "operations": {
+          "receipt_errors": 0,
+          "structural_errors": 0,
+          "model_calls": 71,
+          "input_tokens": 147062,
+          "output_tokens": 21395,
+          "latency_seconds_median": 2.8495,
+          "latency_seconds_max": 3.042
+        }
+      },
+      "v3": {
+        "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+        "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+        "discussions": {
+          "total": 6,
+          "all_selected_correct": 0,
+          "complete_and_correct": 0
+        },
+        "sources": {
+          "total": 30,
+          "available": 30,
+          "partial_or_missing": 24,
+          "all_selected_correct": 20,
+          "complete_and_correct": 5
+        },
+        "comments": 24,
+        "dimensions": {
+          "stance": {
+            "correct_selected": 22,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "mixed",
+                "actual": "mixed",
+                "count": 1
+              },
+              {
+                "expected": "neutral",
+                "actual": "neutral",
+                "count": 6
+              },
+              {
+                "expected": "neutral",
+                "actual": "unclear",
+                "count": 1
+              },
+              {
+                "expected": "refutes",
+                "actual": "refutes",
+                "count": 5
+              },
+              {
+                "expected": "supports",
+                "actual": "supports",
+                "count": 7
+              },
+              {
+                "expected": "unclear",
+                "actual": "neutral",
+                "count": 1
+              },
+              {
+                "expected": "unclear",
+                "actual": "unclear",
+                "count": 3
+              }
+            ]
+          },
+          "relevance": {
+            "correct_selected": 23,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "irrelevant",
+                "actual": "irrelevant",
+                "count": 3
+              },
+              {
+                "expected": "relevant",
+                "actual": "irrelevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "relevant",
+                "count": 20
+              }
+            ]
+          },
+          "content_types": {
+            "correct_selected": 20,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "['argument', 'factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['argument', 'opinion']",
+                "actual": "['argument', 'opinion']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 5
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 2
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion']",
+                "count": 3
+              },
+              {
+                "expected": "['opinion']",
+                "actual": "['opinion']",
+                "count": 1
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question']",
+                "count": 2
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['reaction']",
+                "count": 6
+              },
+              {
+                "expected": "[]",
+                "actual": "[]",
+                "count": 1
+              }
+            ]
+          },
+          "inflammatory_present": {
+            "correct_selected": 24,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "False",
+                "actual": "False",
+                "count": 21
+              },
+              {
+                "expected": "True",
+                "actual": "True",
+                "count": 3
+              }
+            ]
+          }
+        },
+        "content_micro": {
+          "tp": 32,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.8888888888888888,
+          "recall": 1.0
+        },
+        "claims": {
+          "expected": 23,
+          "predicted": 18,
+          "matched_spans": 17,
+          "missing": 6,
+          "extra": 1,
+          "fields": {
+            "attribution": {
+              "correct_expected": 17,
+              "expected_total": 23,
+              "aligned_total": 17
+            },
+            "attributed_source_id": {
+              "correct_expected": 17,
+              "expected_total": 23,
+              "aligned_total": 17
+            },
+            "endorsement": {
+              "correct_expected": 17,
+              "expected_total": 23,
+              "aligned_total": 17
+            },
+            "stance": {
+              "correct_expected": 17,
+              "expected_total": 23,
+              "aligned_total": 17
+            }
+          }
+        },
+        "operations": {
+          "receipt_errors": 0,
+          "structural_errors": 0,
+          "model_calls": 87,
+          "input_tokens": 219359,
+          "output_tokens": 32072,
+          "latency_seconds_median": 3.3805,
+          "latency_seconds_max": 3.824
+        }
+      }
+    },
+    "targeted": {
+      "v2": {
+        "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+        "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+        "discussions": {
+          "total": 6,
+          "all_selected_correct": 0,
+          "complete_and_correct": 0
+        },
+        "sources": {
+          "total": 30,
+          "available": 30,
+          "partial_or_missing": 16,
+          "all_selected_correct": 21,
+          "complete_and_correct": 12
+        },
+        "comments": 24,
+        "dimensions": {
+          "stance": {
+            "correct_selected": 23,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "mixed",
+                "actual": "mixed",
+                "count": 1
+              },
+              {
+                "expected": "neutral",
+                "actual": "neutral",
+                "count": 10
+              },
+              {
+                "expected": "refutes",
+                "actual": "refutes",
+                "count": 7
+              },
+              {
+                "expected": "supports",
+                "actual": "supports",
+                "count": 5
+              },
+              {
+                "expected": "unclear",
+                "actual": "refutes",
+                "count": 1
+              }
+            ]
+          },
+          "relevance": {
+            "correct_selected": 22,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "irrelevant",
+                "actual": "relevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "irrelevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "relevant",
+                "count": 22
+              }
+            ]
+          },
+          "content_types": {
+            "correct_selected": 21,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "['argument', 'factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['argument', 'opinion']",
+                "actual": "['argument', 'opinion']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'opinion']",
+                "actual": "['factual_assertion', 'opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 5
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion']",
+                "count": 8
+              },
+              {
+                "expected": "['opinion']",
+                "actual": "['opinion']",
+                "count": 2
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['reaction']",
+                "count": 2
+              },
+              {
+                "expected": "[]",
+                "actual": "[]",
+                "count": 1
+              }
+            ]
+          },
+          "inflammatory_present": {
+            "correct_selected": 24,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "False",
+                "actual": "False",
+                "count": 23
+              },
+              {
+                "expected": "True",
+                "actual": "True",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "content_micro": {
+          "tp": 32,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9142857142857143,
+          "recall": 1.0
+        },
+        "claims": {
+          "expected": 28,
+          "predicted": 29,
+          "matched_spans": 27,
+          "missing": 1,
+          "extra": 2,
+          "fields": {
+            "attribution": {
+              "correct_expected": 27,
+              "expected_total": 28,
+              "aligned_total": 27
+            },
+            "attributed_source_id": {
+              "correct_expected": 27,
+              "expected_total": 28,
+              "aligned_total": 27
+            },
+            "endorsement": {
+              "correct_expected": 27,
+              "expected_total": 28,
+              "aligned_total": 27
+            },
+            "stance": {
+              "correct_expected": 25,
+              "expected_total": 28,
+              "aligned_total": 27
+            }
+          }
+        },
+        "operations": {
+          "receipt_errors": 0,
+          "structural_errors": 0,
+          "model_calls": 80,
+          "input_tokens": 166563,
+          "output_tokens": 23751,
+          "latency_seconds_median": 2.923,
+          "latency_seconds_max": 3.386
+        }
+      },
+      "v3": {
+        "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+        "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+        "discussions": {
+          "total": 6,
+          "all_selected_correct": 0,
+          "complete_and_correct": 0
+        },
+        "sources": {
+          "total": 30,
+          "available": 30,
+          "partial_or_missing": 27,
+          "all_selected_correct": 20,
+          "complete_and_correct": 2
+        },
+        "comments": 24,
+        "dimensions": {
+          "stance": {
+            "correct_selected": 21,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "mixed",
+                "actual": "mixed",
+                "count": 1
+              },
+              {
+                "expected": "neutral",
+                "actual": "neutral",
+                "count": 8
+              },
+              {
+                "expected": "neutral",
+                "actual": "unclear",
+                "count": 2
+              },
+              {
+                "expected": "refutes",
+                "actual": "refutes",
+                "count": 7
+              },
+              {
+                "expected": "supports",
+                "actual": "supports",
+                "count": 4
+              },
+              {
+                "expected": "supports",
+                "actual": "unclear",
+                "count": 1
+              },
+              {
+                "expected": "unclear",
+                "actual": "unclear",
+                "count": 1
+              }
+            ]
+          },
+          "relevance": {
+            "correct_selected": 22,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "irrelevant",
+                "actual": "relevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "irrelevant",
+                "count": 1
+              },
+              {
+                "expected": "relevant",
+                "actual": "relevant",
+                "count": 22
+              }
+            ]
+          },
+          "content_types": {
+            "correct_selected": 21,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "['argument', 'factual_assertion', 'reaction']",
+                "actual": "['argument', 'factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['argument', 'opinion']",
+                "actual": "['argument', 'opinion']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'opinion']",
+                "actual": "['factual_assertion', 'opinion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['factual_assertion', 'reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 5
+              },
+              {
+                "expected": "['factual_assertion']",
+                "actual": "['factual_assertion']",
+                "count": 8
+              },
+              {
+                "expected": "['opinion']",
+                "actual": "['opinion']",
+                "count": 2
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['question']",
+                "actual": "['question']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['factual_assertion', 'reaction']",
+                "count": 1
+              },
+              {
+                "expected": "['reaction']",
+                "actual": "['reaction']",
+                "count": 2
+              },
+              {
+                "expected": "[]",
+                "actual": "[]",
+                "count": 1
+              }
+            ]
+          },
+          "inflammatory_present": {
+            "correct_selected": 24,
+            "total": 24,
+            "confusion": [
+              {
+                "expected": "False",
+                "actual": "False",
+                "count": 23
+              },
+              {
+                "expected": "True",
+                "actual": "True",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "content_micro": {
+          "tp": 32,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.9142857142857143,
+          "recall": 1.0
+        },
+        "claims": {
+          "expected": 28,
+          "predicted": 27,
+          "matched_spans": 25,
+          "missing": 3,
+          "extra": 2,
+          "fields": {
+            "attribution": {
+              "correct_expected": 25,
+              "expected_total": 28,
+              "aligned_total": 25
+            },
+            "attributed_source_id": {
+              "correct_expected": 25,
+              "expected_total": 28,
+              "aligned_total": 25
+            },
+            "endorsement": {
+              "correct_expected": 25,
+              "expected_total": 28,
+              "aligned_total": 25
+            },
+            "stance": {
+              "correct_expected": 24,
+              "expected_total": 28,
+              "aligned_total": 25
+            }
+          }
+        },
+        "operations": {
+          "receipt_errors": 0,
+          "structural_errors": 0,
+          "model_calls": 103,
+          "input_tokens": 257309,
+          "output_tokens": 36741,
+          "latency_seconds_median": 3.77,
+          "latency_seconds_max": 4.496
+        }
+      }
+    }
+  },
+  "overall": {
+    "v2": {
+      "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+      "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+      "discussions": {
+        "total": 20,
+        "all_selected_correct": 5,
+        "complete_and_correct": 0
+      },
+      "sources": {
+        "total": 100,
+        "available": 100,
+        "partial_or_missing": 54,
+        "all_selected_correct": 77,
+        "complete_and_correct": 42
+      },
+      "comments": 80,
+      "dimensions": {
+        "stance": {
+          "correct_selected": 76,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "mixed",
+              "actual": "mixed",
+              "count": 4
+            },
+            {
+              "expected": "neutral",
+              "actual": "neutral",
+              "count": 26
+            },
+            {
+              "expected": "refutes",
+              "actual": "refutes",
+              "count": 20
+            },
+            {
+              "expected": "supports",
+              "actual": "supports",
+              "count": 22
+            },
+            {
+              "expected": "unclear",
+              "actual": "neutral",
+              "count": 1
+            },
+            {
+              "expected": "unclear",
+              "actual": "refutes",
+              "count": 3
+            },
+            {
+              "expected": "unclear",
+              "actual": "unclear",
+              "count": 4
+            }
+          ]
+        },
+        "relevance": {
+          "correct_selected": 77,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "irrelevant",
+              "actual": "irrelevant",
+              "count": 5
+            },
+            {
+              "expected": "irrelevant",
+              "actual": "relevant",
+              "count": 1
+            },
+            {
+              "expected": "relevant",
+              "actual": "irrelevant",
+              "count": 2
+            },
+            {
+              "expected": "relevant",
+              "actual": "relevant",
+              "count": 72
+            }
+          ]
+        },
+        "content_types": {
+          "correct_selected": 68,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "['argument', 'factual_assertion', 'reaction']",
+              "actual": "['argument', 'factual_assertion', 'reaction']",
+              "count": 3
+            },
+            {
+              "expected": "['argument', 'opinion']",
+              "actual": "['argument', 'factual_assertion', 'opinion', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['argument', 'opinion']",
+              "actual": "['argument', 'opinion']",
+              "count": 2
+            },
+            {
+              "expected": "['factual_assertion', 'opinion']",
+              "actual": "['factual_assertion', 'opinion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['factual_assertion', 'reaction']",
+              "actual": "['argument', 'factual_assertion', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['factual_assertion', 'reaction']",
+              "actual": "['factual_assertion', 'reaction']",
+              "count": 17
+            },
+            {
+              "expected": "['factual_assertion']",
+              "actual": "['factual_assertion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['factual_assertion']",
+              "actual": "['factual_assertion']",
+              "count": 19
+            },
+            {
+              "expected": "['opinion']",
+              "actual": "['opinion', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['opinion']",
+              "actual": "['opinion']",
+              "count": 3
+            },
+            {
+              "expected": "['question']",
+              "actual": "['question', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['question']",
+              "actual": "['question']",
+              "count": 4
+            },
+            {
+              "expected": "['reaction']",
+              "actual": "['factual_assertion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['reaction']",
+              "actual": "['opinion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['reaction']",
+              "actual": "['reaction']",
+              "count": 16
+            },
+            {
+              "expected": "[]",
+              "actual": "[]",
+              "count": 4
+            }
+          ]
+        },
+        "inflammatory_present": {
+          "correct_selected": 80,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "False",
+              "actual": "False",
+              "count": 74
+            },
+            {
+              "expected": "True",
+              "actual": "True",
+              "count": 6
+            }
+          ]
+        }
+      },
+      "content_micro": {
+        "tp": 105,
+        "fp": 13,
+        "fn": 0,
+        "precision": 0.8898305084745762,
+        "recall": 1.0
+      },
+      "claims": {
+        "expected": 83,
+        "predicted": 84,
+        "matched_spans": 79,
+        "missing": 4,
+        "extra": 5,
+        "fields": {
+          "attribution": {
+            "correct_expected": 79,
+            "expected_total": 83,
+            "aligned_total": 79
+          },
+          "attributed_source_id": {
+            "correct_expected": 79,
+            "expected_total": 83,
+            "aligned_total": 79
+          },
+          "endorsement": {
+            "correct_expected": 79,
+            "expected_total": 83,
+            "aligned_total": 79
+          },
+          "stance": {
+            "correct_expected": 73,
+            "expected_total": 83,
+            "aligned_total": 79
+          }
+        }
+      },
+      "operations": {
+        "receipt_errors": 0,
+        "structural_errors": 0,
+        "model_calls": 247,
+        "input_tokens": 522536,
+        "output_tokens": 75594,
+        "latency_seconds_median": 2.923,
+        "latency_seconds_max": 3.514
+      }
+    },
+    "v3": {
+      "evidence_class": "agent-authored development expectations; not an independent accuracy benchmark",
+      "scoring_note": "Selected-label scores include uncertain choices; complete_and_correct additionally requires no uncertainty. Errors and missing outputs stay in denominators.",
+      "discussions": {
+        "total": 20,
+        "all_selected_correct": 2,
+        "complete_and_correct": 0
+      },
+      "sources": {
+        "total": 100,
+        "available": 100,
+        "partial_or_missing": 84,
+        "all_selected_correct": 68,
+        "complete_and_correct": 13
+      },
+      "comments": 80,
+      "dimensions": {
+        "stance": {
+          "correct_selected": 74,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "mixed",
+              "actual": "mixed",
+              "count": 4
+            },
+            {
+              "expected": "neutral",
+              "actual": "neutral",
+              "count": 23
+            },
+            {
+              "expected": "neutral",
+              "actual": "unclear",
+              "count": 3
+            },
+            {
+              "expected": "refutes",
+              "actual": "refutes",
+              "count": 20
+            },
+            {
+              "expected": "supports",
+              "actual": "supports",
+              "count": 21
+            },
+            {
+              "expected": "supports",
+              "actual": "unclear",
+              "count": 1
+            },
+            {
+              "expected": "unclear",
+              "actual": "neutral",
+              "count": 1
+            },
+            {
+              "expected": "unclear",
+              "actual": "refutes",
+              "count": 1
+            },
+            {
+              "expected": "unclear",
+              "actual": "unclear",
+              "count": 6
+            }
+          ]
+        },
+        "relevance": {
+          "correct_selected": 76,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "irrelevant",
+              "actual": "irrelevant",
+              "count": 4
+            },
+            {
+              "expected": "irrelevant",
+              "actual": "relevant",
+              "count": 2
+            },
+            {
+              "expected": "relevant",
+              "actual": "irrelevant",
+              "count": 2
+            },
+            {
+              "expected": "relevant",
+              "actual": "relevant",
+              "count": 72
+            }
+          ]
+        },
+        "content_types": {
+          "correct_selected": 68,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "['argument', 'factual_assertion', 'reaction']",
+              "actual": "['argument', 'factual_assertion', 'reaction']",
+              "count": 3
+            },
+            {
+              "expected": "['argument', 'opinion']",
+              "actual": "['argument', 'factual_assertion', 'opinion', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['argument', 'opinion']",
+              "actual": "['argument', 'opinion']",
+              "count": 2
+            },
+            {
+              "expected": "['factual_assertion', 'opinion']",
+              "actual": "['factual_assertion', 'opinion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['factual_assertion', 'reaction']",
+              "actual": "['argument', 'factual_assertion', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['factual_assertion', 'reaction']",
+              "actual": "['factual_assertion', 'reaction']",
+              "count": 17
+            },
+            {
+              "expected": "['factual_assertion']",
+              "actual": "['factual_assertion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['factual_assertion']",
+              "actual": "['factual_assertion']",
+              "count": 19
+            },
+            {
+              "expected": "['opinion']",
+              "actual": "['opinion', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['opinion']",
+              "actual": "['opinion']",
+              "count": 3
+            },
+            {
+              "expected": "['question']",
+              "actual": "['question', 'reaction']",
+              "count": 1
+            },
+            {
+              "expected": "['question']",
+              "actual": "['question']",
+              "count": 4
+            },
+            {
+              "expected": "['reaction']",
+              "actual": "['factual_assertion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['reaction']",
+              "actual": "['opinion', 'reaction']",
+              "count": 2
+            },
+            {
+              "expected": "['reaction']",
+              "actual": "['reaction']",
+              "count": 16
+            },
+            {
+              "expected": "[]",
+              "actual": "[]",
+              "count": 4
+            }
+          ]
+        },
+        "inflammatory_present": {
+          "correct_selected": 80,
+          "total": 80,
+          "confusion": [
+            {
+              "expected": "False",
+              "actual": "False",
+              "count": 74
+            },
+            {
+              "expected": "True",
+              "actual": "True",
+              "count": 6
+            }
+          ]
+        }
+      },
+      "content_micro": {
+        "tp": 105,
+        "fp": 13,
+        "fn": 0,
+        "precision": 0.8898305084745762,
+        "recall": 1.0
+      },
+      "claims": {
+        "expected": 83,
+        "predicted": 74,
+        "matched_spans": 69,
+        "missing": 14,
+        "extra": 5,
+        "fields": {
+          "attribution": {
+            "correct_expected": 69,
+            "expected_total": 83,
+            "aligned_total": 69
+          },
+          "attributed_source_id": {
+            "correct_expected": 69,
+            "expected_total": 83,
+            "aligned_total": 69
+          },
+          "endorsement": {
+            "correct_expected": 69,
+            "expected_total": 83,
+            "aligned_total": 69
+          },
+          "stance": {
+            "correct_expected": 67,
+            "expected_total": 83,
+            "aligned_total": 69
+          }
+        }
+      },
+      "operations": {
+        "receipt_errors": 0,
+        "structural_errors": 0,
+        "model_calls": 312,
+        "input_tokens": 794922,
+        "output_tokens": 114998,
+        "latency_seconds_median": 3.6615,
+        "latency_seconds_max": 4.537
+      }
+    }
+  },
+  "comment_field_transitions": {
+    "stance": {
+      "both_correct": 72,
+      "v3_only_correct": 2,
+      "v2_only_correct": 4,
+      "neither_correct": 2
+    },
+    "relevance": {
+      "both_correct": 76,
+      "v3_only_correct": 0,
+      "v2_only_correct": 1,
+      "neither_correct": 3
+    },
+    "content_types": {
+      "both_correct": 68,
+      "v3_only_correct": 0,
+      "v2_only_correct": 0,
+      "neither_correct": 12
+    },
+    "inflammatory_present": {
+      "both_correct": 80,
+      "v3_only_correct": 0,
+      "v2_only_correct": 0,
+      "neither_correct": 0
+    }
+  },
+  "warning": "Correct-selected includes tentative choices. No holdout, significance or calibration claim. No human adjudication of labels."
+}

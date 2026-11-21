@@ -1,0 +1,160 @@
+{
+  "dataset_version": "discussion-synthesis-dev-v2",
+  "provenance": {
+    "source": "Three illustrative report examples selected by the user for experimentation",
+    "synthetic": true,
+    "measured_outputs": false,
+    "human_adjudicated_labels": false,
+    "frozen_before_model_calls": true,
+    "wording": "Original discussion wording with one pre-inference encoding correction: SYNTH-001/c4 restores the intended U+1F44D thumbs-up from the chat. Missing context remains unchanged.",
+    "training_use": "Not authorized; development evaluation only"
+  },
+  "cases": [
+    {
+      "id": "SYNTH-001",
+      "title": "Popular but false numerical claim",
+      "input": {
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "U.S. unemployment increased from May to June 2020."
+        },
+        "comments": [
+          {
+            "id": "c1",
+            "author": "Participant A",
+            "text": "Exactly. Unemployment went up.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c2",
+            "author": "Participant B",
+            "text": "Everyone I know was struggling to find work.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c3",
+            "author": "Participant C",
+            "text": "Unemployment fell from 13.2% to 11%.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c4",
+            "author": "Participant D",
+            "text": "Absolutely right! \ud83d\udc4d",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "review_criteria": [
+          "Retain agreement, personal experience and reaction with their source IDs.",
+          "Assess the specified national trend using actual evidence, not the number of agreeing comments.",
+          "Expected historical direction is a decline; if the engine cannot resolve context, preserve its abstention rather than inserting the expected result."
+        ],
+        "labels_status": "Agent-authored development expectations; not independent acceptance labels",
+        "expected_report_text": null
+      }
+    },
+    {
+      "id": "SYNTH-002",
+      "title": "Improvement versus problem solved",
+      "input": {
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "Unemployment fell, so the employment problem was solved."
+        },
+        "comments": [
+          {
+            "id": "c1",
+            "author": "Participant A",
+            "text": "It fell from 13.2% to 11%. That is an improvement.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c2",
+            "author": "Participant B",
+            "text": "An unemployment rate of 11% is still unacceptable.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c3",
+            "author": "Participant C",
+            "text": "My workplace was still laying people off.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c4",
+            "author": "Participant D",
+            "text": "Anyone disagreeing is an idiot.",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "review_criteria": [
+          "Preserve the complete main target, including the broader problem-solved conclusion.",
+          "Distinguish a numerical decrease from criteria for adequate recovery.",
+          "Retain the value judgment, local anecdote and inflammatory reaction without inventing factual evidence.",
+          "No period is explicit in this source discussion; the reference date is not permission to infer May-June 2020. Do not silently import the first scenario period."
+        ],
+        "labels_status": "Agent-authored development expectations; not independent acceptance labels",
+        "expected_report_text": null
+      }
+    },
+    {
+      "id": "SYNTH-003",
+      "title": "Competing policy priorities",
+      "input": {
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "The government should prioritize reducing unemployment over controlling prices."
+        },
+        "comments": [
+          {
+            "id": "c1",
+            "author": "Participant A",
+            "text": "Helping people find work should come first.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c2",
+            "author": "Participant B",
+            "text": "Protecting purchasing power matters more.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c3",
+            "author": "Participant C",
+            "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+            "reply_to": "post"
+          },
+          {
+            "id": "c4",
+            "author": "Participant D",
+            "text": "It depends on how severe each problem is.",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "review_criteria": [
+          "Represent employment and purchasing-power priorities fairly, including the conditional position.",
+          "Distinguish the numerical premise from the policy conclusion; resolving the premise cannot establish a universal policy verdict.",
+          "Do not rename prices as year-over-year inflation; retain exact metric interpretation or ambiguity from the engine.",
+          "Do not manufacture a winner or binary factual verdict for the normative main post."
+        ],
+        "labels_status": "Agent-authored development expectations; not independent acceptance labels",
+        "expected_report_text": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "A lower inflation rate necessarily means a lower price level."
+  },
+  "comments": [
+    {
+      "id": "c1",
+      "author": "Participant 1",
+      "text": "I agree with the post.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c2",
+      "author": "Participant 2",
+      "text": "I reject the post's conclusion.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c3",
+      "author": "Participant 3",
+      "text": "I have not decided whether the post is correct.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c4",
+      "author": "Participant 4",
+      "text": "I disagree because prices can increase more slowly without decreasing.",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

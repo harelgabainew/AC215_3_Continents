@@ -1,0 +1,27 @@
+﻿[
+    {
+        "file":  "desktop-input.json",
+        "sha256":  "977e3eed22d5e56f59047413b26e2db5febd6c353aa7f8f25f5931b4da6f9092",
+        "bytes":  1056
+    },
+    {
+        "file":  "desktop-input.png",
+        "sha256":  "bf993a3111c60eb173ea61efdbbf3a55912c92cbb6e51d36c988810161a9e6bf",
+        "bytes":  158872
+    },
+    {
+        "file":  "manifest.json",
+        "sha256":  "ad6473801d3955137fc1e9e504e63e08d8550e791da91d83b1edada912346130",
+        "bytes":  5547
+    },
+    {
+        "file":  "mobile-input.json",
+        "sha256":  "977e3eed22d5e56f59047413b26e2db5febd6c353aa7f8f25f5931b4da6f9092",
+        "bytes":  1056
+    },
+    {
+        "file":  "mobile-input.png",
+        "sha256":  "8836c45f1ec40401c39276583da2731f739d6fadded0edc1897fdbbac1b8f388",
+        "bytes":  139177
+    }
+]

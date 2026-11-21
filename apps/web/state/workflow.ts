@@ -3,7 +3,9 @@ import { LIVE_EXAMPLE } from '../api/client.ts';
 import type { Analysis } from '../demo/analysis.ts';
 import type { ReviewContext } from '../features/review/model.ts';
 
-export type InputMode = 'claim' | 'discussion' | 'image';
+export type InputMode = 'claim' | 'discussion' | 'image' | 'discussion_live';
+export const isDemoMode = (mode: InputMode) =>
+  mode === 'discussion' || mode === 'image';
 export type Stage = 0 | 1 | 2;
 
 export interface Workflow {
@@ -95,7 +97,7 @@ export function workflowReducer(
         liveAnalysis: null,
       };
     case 'demo-edit':
-      return state.mode === 'claim'
+      return !isDemoMode(state.mode)
         ? state
         : { ...state, analysis: action.analysis };
     case 'reset':

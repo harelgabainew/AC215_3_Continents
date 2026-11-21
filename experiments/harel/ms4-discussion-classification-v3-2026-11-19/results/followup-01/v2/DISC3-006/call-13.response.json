@@ -1,0 +1,103 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "stance": {
+      "type": "choice",
+      "choice": "neutral",
+      "confidence": 0.98,
+      "probabilities": {
+        "supports": 0.0,
+        "refutes": 0.01,
+        "mixed": 0.0,
+        "neutral": 0.98,
+        "unclear": 0.01
+      }
+    },
+    "relevance": {
+      "type": "choice",
+      "choice": "relevant",
+      "confidence": 0.43,
+      "probabilities": {
+        "relevant": 0.62,
+        "irrelevant": 0.32,
+        "unclear": 0.06
+      }
+    },
+    "count": {
+      "type": "choice",
+      "choice": "0",
+      "confidence": 0.94,
+      "probabilities": {
+        "0": 0.95,
+        "1": 0.04,
+        "2": 0.01,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "overflow": 0.0
+      }
+    },
+    "inflammatory": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.99,
+      "probabilities": {
+        "none": 0.99,
+        "insult": 0.01,
+        "dismissive": 0.0,
+        "threat": 0.0,
+        "unclear": 0.0
+      }
+    },
+    "type_argument": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 1.0,
+      "probabilities": {
+        "yes": 0.0,
+        "no": 1.0
+      }
+    },
+    "type_factual_assertion": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.84,
+      "probabilities": {
+        "yes": 0.08,
+        "no": 0.92
+      }
+    },
+    "type_opinion": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.98,
+      "probabilities": {
+        "yes": 0.01,
+        "no": 0.99
+      }
+    },
+    "type_question": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 1.0,
+      "probabilities": {
+        "yes": 0.0,
+        "no": 1.0
+      }
+    },
+    "type_reaction": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.92,
+      "probabilities": {
+        "yes": 0.04,
+        "no": 0.96
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 2276,
+    "output_tokens": 377
+  }
+}

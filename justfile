@@ -49,3 +49,41 @@ test: test-api test-rag test-ml check-web
 # Check the running application against real Jev/RAG/FRED argument analysis; requires uv.
 smoke:
     uv run --project services/api --locked python scripts/smoke_test.py
+
+# Opt-in durable local Discussion. Stores jobs in a named SQLite volume.
+discussion-up:
+    docker compose -f compose.yaml -f compose.discussion.yaml --profile discussion --profile ere up --build -d --wait --wait-timeout 600
+
+# Explicit opt-in Vertex credential mount. Set project/model and budget first.
+discussion-vertex-up:
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml --profile discussion --profile ere up --build -d --wait --wait-timeout 600
+
+# Stops Discussion and the local application while preserving every data volume.
+discussion-down:
+    docker compose -f compose.yaml -f compose.discussion.yaml --profile discussion --profile ere down
+
+discussion-status:
+    docker compose -f compose.yaml -f compose.discussion.yaml --profile discussion --profile ere ps -a
+
+discussion-logs:
+    docker compose -f compose.yaml -f compose.discussion.yaml --profile discussion --profile ere logs --tail 80 api discussion_worker
+
+# Configuration/resource-graph tests use Pulumi mocks and never contact GCP.
+test-infra:
+    npm --prefix services/api/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix services/api/pulumi test
+    npm --prefix services/rag_api/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix services/rag_api/pulumi test
+
+# Backend coverage is collected per locked component and combined by CI.
+coverage-api:
+    docker compose --profile test run --build --rm -e SOURCE_REVISION -v ./artifacts/backend-coverage:/app/artifacts/backend-coverage api-tests python scripts/run_backend_coverage.py api
+
+coverage-rag:
+    docker compose --profile test run --build --rm -e SOURCE_REVISION -v ./artifacts/backend-coverage:/app/artifacts/backend-coverage rag-tests python scripts/run_backend_coverage.py rag
+
+coverage-ere:
+    docker compose --profile test run --build --rm -e SOURCE_REVISION -v ./artifacts/backend-coverage:/app/artifacts/backend-coverage ere-tests python scripts/run_backend_coverage.py ere
+
+coverage: coverage-api coverage-rag coverage-ere
+    uv run --project services/api --locked python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 50

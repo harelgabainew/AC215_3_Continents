@@ -1,0 +1,729 @@
+{
+  "case_id": "DISC3-002",
+  "started_at": "2026-11-19T20:27:14.079497+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v3",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "Lower inflation means prices are falling.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "Lower inflation means prices are falling",
+            "start": 0,
+            "end": 40,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.42
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.72
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 0.98
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.92
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.93
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.9
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.87
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.73
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.94
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.66
+            },
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.95
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.42
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.95
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T0",
+              "end_token": "T5",
+              "status": "retained",
+              "span": {
+                "text": "Lower inflation means prices are falling",
+                "start": 0,
+                "end": 40
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "I disagree because prices can keep rising at a slower pace.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "prices",
+            "start": 19,
+            "end": 25,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "stance_policy": {
+              "selected_stance": "neutral",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "review:coverage",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          },
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.27
+          },
+          {
+            "field": "attributes:endorsement_1",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 1.0
+            },
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.85
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.93
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.66
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.58
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.74
+            },
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.94
+            },
+            "end_1": {
+              "choice": "T3",
+              "probability": 0.27
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.54
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.93
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 0.75
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T3",
+              "end_token": "T3",
+              "status": "retained",
+              "span": {
+                "text": "prices",
+                "start": 19,
+                "end": 25
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "refutes",
+        "stance_policy": {
+          "selected_stance": "refutes",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "I agree that lower inflation means prices are falling.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "lower inflation means prices are falling",
+            "start": 13,
+            "end": 53,
+            "id": "c2:C1",
+            "source_id": "c2",
+            "attribution": "self",
+            "attributed_source_id": "c2",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 1.0
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.96
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.85
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.62
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.96
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.75
+            },
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.85
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.65
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T3",
+              "end_token": "T8",
+              "status": "retained",
+              "span": {
+                "text": "lower inflation means prices are falling",
+                "start": 13,
+                "end": 53
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "I am uncertain whether the post is correct.",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.96
+            },
+            "stance": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.59
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": null,
+        "stance": "neutral",
+        "stance_policy": {
+          "selected_stance": "neutral",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "We prefer stable prices.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "We prefer stable prices",
+            "start": 0,
+            "end": 23,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "stance_policy": {
+              "selected_stance": "neutral",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "stance",
+            "reason": "insufficient_target_context"
+          },
+          {
+            "field": "classification:target_context",
+            "reason": "low_selected_probability",
+            "probability": 0.44
+          },
+          {
+            "field": "review:coverage",
+            "reason": "low_selected_probability",
+            "probability": 0.64
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "insufficient",
+              "probability": 0.44
+            },
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.98
+            },
+            "relevance": {
+              "choice": "irrelevant",
+              "probability": 0.71
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.95
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.94
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.85
+            },
+            "end_1": {
+              "choice": "T4",
+              "probability": 0.9
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.64
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.81
+            },
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.81
+            },
+            "end_1": {
+              "choice": "T4",
+              "probability": 0.73
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.68
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 0.99
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T0",
+              "end_token": "T4",
+              "status": "retained",
+              "span": {
+                "text": "We prefer stable prices",
+                "start": 0,
+                "end": 23
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "unclear",
+        "stance_policy": {
+          "selected_stance": "neutral",
+          "target_context": "insufficient",
+          "applied": "insufficient_context_to_unclear"
+        },
+        "relevance": "irrelevant",
+        "content_types": [
+          "opinion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 17,
+    "input_tokens": 35651,
+    "output_tokens": 4923,
+    "request_bytes": 115379
+  },
+  "duration_seconds": 3.781
+}

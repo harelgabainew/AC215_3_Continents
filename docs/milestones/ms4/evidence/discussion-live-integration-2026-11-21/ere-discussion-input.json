@@ -1,0 +1,14 @@
+{
+  "dataset_version": "discussion-ere-development-1",
+  "provenance": {"source": "Existing ERE-RECEIPT-001 regression wording with a new illustrative question", "independent_acceptance": false},
+  "cases": [{
+    "id": "ERE-DISCUSSION-001",
+    "title": "Eligible factual gate and limited statistical context",
+    "input": {
+      "main_post": {"id": "post", "author": "Post author", "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020."},
+      "comments": [{"id": "c1", "author": "Participant A", "text": "Does that establish a causal link?", "reply_to": "post"}],
+      "reference_date": "2026-11-05",
+      "time_zone": "UTC"
+    }
+  }]
+}

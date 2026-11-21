@@ -1,0 +1,28 @@
+{
+  "schema_version": "discussion-dev-freeze-v1",
+  "frozen_at_utc": "2026-11-19T19:39:53.361961+00:00",
+  "frozen_before_model_calls": true,
+  "authored_after_v1_results": true,
+  "case_count": 8,
+  "comment_count": 32,
+  "source_count": 40,
+  "expected_proposition_mentions": 32,
+  "provenance": "Agent-authored targeted development labels; automated consistency review before freeze; no human adjudication or independent holdout",
+  "files": {
+    "cases.json": {
+      "sha256": "ae1ceef7bb72ac8ca71dce5b0fdc423c685c5585ba1ec192fdf752119ab32c79",
+      "bytes": 33640
+    },
+    "ANNOTATION_GUIDE.md": {
+      "sha256": "3c899d3788e68b297a85d482fcfd16dfbfc4eb2a3d2a57217325560f085ac3f8",
+      "bytes": 10083
+    }
+  },
+  "validation": [
+    "All eight inputs accepted by the v1 bounded input validator; max total source token count82 of600",
+    "Every source has expected labels and every expected proposition is a unique literal substring of its owning source",
+    "All reply references point to supplied earlier sources; source and attribution IDs valid",
+    "Separate test/review agent found no concrete label correction; missing-referent probe added and prior-wording reuse documented before freeze",
+    "No new v1/v2 comparison model outputs inspected before freeze"
+  ]
+}

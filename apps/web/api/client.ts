@@ -20,11 +20,13 @@ export const LIVE_EXAMPLE =
 
 export class ApiError extends Error {
   status: number | null;
+  retryAfterMs: number | null;
 
   constructor(message: string, status: number | null = null) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.retryAfterMs = null;
   }
 }
 
@@ -52,7 +54,7 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
-function failure(response: Response): ApiError {
+function failure(response: Response, discussion = false): ApiError {
   if (response.status === 401) {
     notifySessionExpired();
     return new ApiError(SESSION_EXPIRED_MESSAGE, 401);
@@ -61,15 +63,27 @@ function failure(response: Response): ApiError {
     response.status === 403
       ? ACCOUNT_NOT_ALLOWED_MESSAGE
       : response.status === 400 || response.status === 422
-        ? 'The claim could not be submitted. Use 1–8,000 characters, a valid reference date and a named time zone.'
-        : response.status === 501
-          ? 'This input is not supported by the analysis service.'
-          : response.status === 503
-            ? 'The analysis service is not ready. Please retry shortly.'
-            : response.status === 502 || response.status === 504
-              ? 'The analysis service could not be reached. Please retry.'
-              : `The analysis service returned an error (HTTP ${response.status}).`;
-  return new ApiError(message, response.status);
+        ? discussion
+          ? 'The discussion could not be submitted. Check the source sizes, reply targets, reference date and named time zone.'
+          : 'The claim could not be submitted. Use 1–8,000 characters, a valid reference date and a named time zone.'
+        : response.status === 404 || response.status === 410
+          ? 'This discussion is unavailable or has expired.'
+          : response.status === 409
+            ? 'This submission conflicts with an existing request. Refresh its status before starting again.'
+            : response.status === 429
+              ? 'Discussion capacity is busy. Wait before retrying.'
+              : response.status === 501
+                ? 'This input is not supported by the analysis service.'
+                : response.status === 503
+                  ? 'The analysis service is not ready. Please retry shortly.'
+                  : response.status === 502 || response.status === 504
+                    ? 'The analysis service could not be reached. Please retry.'
+                    : `The analysis service returned an error (HTTP ${response.status}).`;
+  const error = new ApiError(message, response.status);
+  const retry = response.headers.get('Retry-After');
+  if (retry && /^\d+$/.test(retry))
+    error.retryAfterMs = Math.min(Number(retry) * 1000, 60_000);
+  return error;
 }
 
 type RequestOptions = Omit<RequestInit, 'headers'> & {
@@ -92,7 +106,7 @@ async function withToken(
   };
 }
 
-async function request(
+export async function request(
   path: string,
   options: RequestOptions,
   signal: AbortSignal,
@@ -115,7 +129,7 @@ async function request(
       ...init,
       signal: controller.signal,
     });
-    if (!response.ok) throw failure(response);
+    if (!response.ok) throw failure(response, path.startsWith('discussions'));
     const body = await readJson(response);
     controller.signal.throwIfAborted();
     return { response, body };

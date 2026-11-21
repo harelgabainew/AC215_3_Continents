@@ -1,0 +1,20 @@
+[
+  {
+    "component": "api",
+    "measured_files": 85,
+    "different_or_uncaptured": [],
+    "matching": true
+  },
+  {
+    "component": "rag",
+    "measured_files": 11,
+    "different_or_uncaptured": [],
+    "matching": true
+  },
+  {
+    "component": "ere",
+    "measured_files": 38,
+    "different_or_uncaptured": [],
+    "matching": true
+  }
+]

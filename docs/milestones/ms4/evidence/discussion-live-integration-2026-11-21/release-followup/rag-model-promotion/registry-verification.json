@@ -1,0 +1,15 @@
+{
+  "captured_at_utc": "2026-11-21T12:01:54.501727+00:00",
+  "registry_digest_matches_local_image": true,
+  "remote_artifact": {
+    "name": "projects/the-antagonist-513806/locations/us-central1/repositories/antagonist-data/dockerImages/rag@sha256:c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f",
+    "uri": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f",
+    "tags": [
+      "sha256-c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f"
+    ],
+    "uploadTime": "2026-11-21T12:00:54.818175Z",
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "updateTime": "2026-11-21T12:00:54.818175Z"
+  },
+  "verification_attempt_note": "Initial metadata matcher incorrectly expected full registry tag references; the DockerImage API returns short tags. Matcher corrected to exact immutable URI plus short tag; no artifact or runtime change."
+}

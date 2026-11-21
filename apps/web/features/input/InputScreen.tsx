@@ -4,6 +4,8 @@ import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { demoQuestion, demoText } from '@/demo/analysis';
 import SingleClaimInput from '@/features/input/SingleClaimInput';
+import type { ReactNode } from 'react';
+import { isDemoMode } from '@/state/workflow';
 import {
   ArrowRight,
   FileText,
@@ -17,10 +19,13 @@ import type { WorkspaceState } from '@/state/use-workspace';
 
 export default function InputScreen({
   workspace,
+  discussionContent,
 }: {
   workspace: WorkspaceState;
+  discussionContent?: ReactNode;
 }) {
   const {
+    storageReady,
     text,
     setText,
     question,
@@ -55,7 +60,9 @@ export default function InputScreen({
         <div>
           <p className="eyebrow">A new investigation</p>
           <h1 ref={headingRef} tabIndex={-1}>
-            What’s the claim?
+            {mode === 'discussion_live'
+              ? 'What’s the discussion?'
+              : 'What’s the claim?'}
           </h1>
           <p>One question. Every side of the evidence.</p>
         </div>
@@ -66,9 +73,11 @@ export default function InputScreen({
             <span className="small-label">
               {mode === 'claim'
                 ? 'Check one person’s argument against source evidence.'
-                : 'Illustrative demo · try a discussion or screenshot transcript.'}
+                : mode === 'discussion_live'
+                  ? 'One discussion. Every contribution, with its own evidence.'
+                  : 'Illustrative demo · try a discussion or screenshot transcript.'}
             </span>
-            {mode !== 'claim' && (
+            {isDemoMode(mode) && (
               <button
                 className="text-button"
                 disabled={busy}
@@ -92,6 +101,10 @@ export default function InputScreen({
                   <MessageSquare />
                   Discussion · Demo
                 </TabsTrigger>
+                <TabsTrigger value="discussion_live">
+                  <MessageSquare />
+                  Discussion · Live
+                </TabsTrigger>
                 <TabsTrigger value="claim">
                   <FileText />
                   Single claim
@@ -113,7 +126,7 @@ export default function InputScreen({
                 />
               </TabsContent>
               <TabsContent value="claim">
-                {mode === 'claim' && (
+                {mode === 'claim' && storageReady && (
                   <SingleClaimInput
                     text={liveText}
                     referenceDate={liveReferenceDate}
@@ -123,6 +136,9 @@ export default function InputScreen({
                     onResult={acceptLiveResult}
                   />
                 )}
+              </TabsContent>
+              <TabsContent value="discussion_live">
+                {mode === 'discussion_live' && discussionContent}
               </TabsContent>
               <TabsContent value="image">
                 <label className="upload-box" htmlFor="screenshot">
@@ -207,7 +223,7 @@ export default function InputScreen({
                 </details>
               </details>
             )}
-            {mode !== 'claim' && (
+            {isDemoMode(mode) && (
               <details className="context-options">
                 <summary>
                   Question & source <span>optional</span>
@@ -244,7 +260,7 @@ export default function InputScreen({
               </details>
             )}
           </fieldset>
-          {mode !== 'claim' &&
+          {isDemoMode(mode) &&
             (busy ? (
               <div className="processing" aria-live="polite">
                 <div className="row spread">

@@ -1,0 +1,457 @@
+{
+  "case_id": "DISC-003",
+  "started_at": "2026-11-19T19:42:06.132790+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v1",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "CPIAUCSL rose from January 2020 to January 2021, and UNRATE fell from March 2020 to March 2021.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "CPIAUCSL rose from January 2020 to January 2021",
+            "start": 0,
+            "end": 47,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          },
+          {
+            "text": "UNRATE fell from March 2020 to March 2021",
+            "start": 53,
+            "end": 94,
+            "id": "post:C2",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.91
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.92
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.97
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.95
+            },
+            "start_2": {
+              "choice": "T10",
+              "probability": 0.94
+            },
+            "end_2": {
+              "choice": "T17",
+              "probability": 0.66
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.99
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_2": {
+              "choice": "supports",
+              "probability": 0.98
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "CPIAUCSL rose from January 2020 to January 2021. However, UNRATE rose from March 2020 to March 2021.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "CPIAUCSL rose from January 2020 to January 2021",
+            "start": 0,
+            "end": 47,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "supports"
+          },
+          {
+            "text": "UNRATE rose from March 2020 to March 2021",
+            "start": 58,
+            "end": 99,
+            "id": "c1:C2",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "mixed",
+              "probability": 0.98
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 0.73
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.82
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.98
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.75
+            },
+            "start_2": {
+              "choice": "T11",
+              "probability": 0.95
+            },
+            "end_2": {
+              "choice": "T19",
+              "probability": 0.93
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.88
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.94
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 0.99
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "stance_2": {
+              "choice": "refutes",
+              "probability": 0.97
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "mixed",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "I agree with both statements.",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          },
+          {
+            "field": "classification:type_factual_assertion",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.59
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.54
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.66
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "I disagree with both statements.",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          },
+          {
+            "field": "classification:type_factual_assertion",
+            "reason": "low_selected_probability",
+            "probability": 0.5
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.55
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.5
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.71
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "Which FRED series measures prices?",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.82
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.95
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.8
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "question"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 9,
+    "input_tokens": 21104,
+    "output_tokens": 4031,
+    "request_bytes": 53649
+  },
+  "duration_seconds": 2.16
+}

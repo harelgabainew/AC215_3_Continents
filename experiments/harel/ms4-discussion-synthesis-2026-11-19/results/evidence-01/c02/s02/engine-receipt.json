@@ -1,0 +1,91 @@
+{
+  "arm": "engine",
+  "source_id": "c2",
+  "request_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3",
+  "started_at": "2026-11-19T21:54:56.898313+00:00",
+  "status": "ok",
+  "response": {
+    "schema_version": "0.10.0",
+    "analysis_id": "5f947318-0ff4-44e2-b2d2-10399af3a6ea",
+    "execution_mode": "live",
+    "submitted_text": "An unemployment rate of 11% is still unacceptable.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "An unemployment rate of 11% is still unacceptable.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "An unemployment rate of 11% is still unacceptable",
+          "start": 0,
+          "end": 49,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "non_quantitative",
+          "negated": false,
+          "date_context": "none",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 49,
+            "end": 50
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "attributes_C1:C1_type",
+        "count:count"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 5,
+        "input_tokens": 5304,
+        "output_tokens": 667
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-19T21:54:56.918375Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "http_status": 200,
+  "echoed_request_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3",
+  "duration_seconds": 1.029
+}

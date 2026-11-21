@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "network": "none",
+  "parity_cases": 3,
+  "model_version": "cross-encoder-16cd8f0835fdc919",
+  "embedding_shape": [
+    1,
+    768
+  ],
+  "index_metadata": {
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "document_version": "sentence-notes120-overlap1-v2",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "chunking_fingerprint": "59faa162841a25f5ed627c46ae6ce113bb433b90b3bc498ff55d2e55a2ef8053"
+  },
+  "collection": "fred_series_413ed9a86f179cef_499a4c397c9ae5b4",
+  "duration_seconds": 12.116,
+  "runtime_source_files": {
+    "services/rag_api/api.py": "027870753b13bbcd7e5e577a28be9f1cccdd73614df96dbddc877226ebd554d0",
+    "services/rag_api/catalog.py": "5633c6ab35a92a10c0fa6c1324200e69391eb11258d07c40cb0fee9c84be38e8",
+    "services/rag_api/chroma_store.py": "bdc7bcd0689dd6eedb771449001f0dc94cf2ccf7153209400ba17526b48c5c0e",
+    "services/rag_api/chunking.py": "5f833414bc8a6221228e98958dc2d714dacdd32e5980c783d792a47367e8cea6",
+    "services/rag_api/cleaning.py": "acf31210b56c7225eb5b964c31388197060f1dc703140376e0456deadf5e730a",
+    "services/rag_api/fred.py": "d1de57e27ca87afac0489a3fb6ff8e1a9c05438dc84408355b9247da6d34c122",
+    "services/rag_api/ingest.py": "178cb7b83033933f130423364be4bd0f4c9c53f94a5dcc3f86e59a25627d1c4d",
+    "services/rag_api/logger.py": "67124fca90eaf858481efccd6d5dcdbc363d635577de538f928f55b0d2cfb94a",
+    "services/rag_api/prefetch_model.py": "596e06f9f1280e3f5cc8c742bc27337d871113c5bac8fb6bf2c751c6d0611818",
+    "services/rag_api/pyproject.toml": "0184fceb71a19986eb0dd5d57c4465c21795b27ce257f911c88fec2527d3896a",
+    "services/rag_api/ranking_policy.py": "e9d9d22a940a89a4c60012596b3fe90faad5ad19c2c273c1620f00217859278a",
+    "services/rag_api/reranker.py": "c9328a2660a89135e2c8b24f96536f76d9554caea041bbf3fe7357e42f4458d4",
+    "services/rag_api/uv.lock": "64b1ba2d77b4dfebcac97349e4697f73047cb78a58f9e0a54ff38b3cc3ee5fce",
+    "configs/catalog.yaml": "1730e810fdffaa3c5b7ba3269a325d910a38b04d113c9619bec92781f3ab05cf",
+    "configs/chunking_policy.yaml": "61b68b71fca4eb58ca456a4f78cfb7cb5d59699f70266840de84223ad2d7dada",
+    "configs/fred_catalog.json": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d"
+  }
+}

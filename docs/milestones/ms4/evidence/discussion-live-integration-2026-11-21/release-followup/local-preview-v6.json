@@ -1,0 +1,77 @@
+﻿{
+    "checked_at":  "2026-11-21T12:30:37.9222964Z",
+    "evidence_class":  "Existing normal local stack upgrade; no new paid submission",
+    "url":  "http://127.0.0.1:5175",
+    "capabilities":  {
+                         "schema_version":  "discussion-1.0",
+                         "enabled":  true,
+                         "synthesis_enabled":  true,
+                         "limits":  {
+                                        "max_sources":  5,
+                                        "max_source_characters":  8000,
+                                        "max_total_characters":  16000,
+                                        "max_source_tokens":  240,
+                                        "max_total_tokens":  600
+                                    },
+                         "reason":  null
+                     },
+    "services":  [
+                     {
+                         "started_at":  "2026-11-21T12:29:41.63379245Z",
+                         "status":  "running",
+                         "name":  "the-antagonist-api-1",
+                         "health":  "healthy",
+                         "image":  "sha256:edfc443cb3c1c3acaafbf87f10df97b196721b8763ff892136b38716ef42e156"
+                     },
+                     {
+                         "started_at":  "2026-11-21T12:29:41.629900734Z",
+                         "status":  "running",
+                         "name":  "the-antagonist-discussion_worker-1",
+                         "health":  "healthy",
+                         "image":  "sha256:edfc443cb3c1c3acaafbf87f10df97b196721b8763ff892136b38716ef42e156"
+                     },
+                     {
+                         "started_at":  "2026-11-21T12:14:32.849948269Z",
+                         "status":  "running",
+                         "name":  "the-antagonist-web-1",
+                         "health":  "healthy",
+                         "image":  "sha256:390a6ad5410b0c122690b21b53f10fb536b644be663741d559b3a29b3b10f932"
+                     },
+                     {
+                         "started_at":  "2026-11-21T10:58:09.836227514Z",
+                         "status":  "running",
+                         "name":  "the-antagonist-rag_api-1",
+                         "health":  "healthy",
+                         "image":  "sha256:0441f2d32f5c0f9c4a16b0e274623c7737558dbd6a60c512df34878698f850f6"
+                     },
+                     {
+                         "started_at":  "2026-11-21T10:58:09.835089115Z",
+                         "status":  "running",
+                         "name":  "the-antagonist-ere-1",
+                         "health":  "healthy",
+                         "image":  "sha256:f0ce110fcb316a7ec30ee7e9ddcfca228fbd02a64c70dd9dfe239cc152afe016"
+                     },
+                     {
+                         "started_at":  "2026-11-19T16:03:46.235005647Z",
+                         "status":  "running",
+                         "name":  "the-antagonist-chroma-1",
+                         "health":  "healthy",
+                         "image":  "sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6"
+                     }
+                 ],
+    "preserved_cancelled_job":  {
+                                    "status":  "cancelled",
+                                    "id":  "22de25fee618db349263d0627531d154",
+                                    "input_revision":  "f4a075ca0a30da47d81c5267ca9a4dc2550a1ac69ef6e05ae0dfec829c427089"
+                                },
+    "worker_configuration":  {
+                                 "GOOGLE_APPLICATION_CREDENTIALS":  "/run/credentials/google-adc.json",
+                                 "DISCUSSION_VERTEX_LOCATION":  "global",
+                                 "DISCUSSION_GENERATION_PROVIDER":  "vertex",
+                                 "DISCUSSION_GENERATION_MODEL":  "gemini-3.8-flash",
+                                 "ERE_API_URL":  "http://ere:8003",
+                                 "DISCUSSION_VERTEX_PROJECT":  "the-antagonist-513806",
+                                 "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS":  "8192",
+                                 "DISCUSSION_SYNTHESIS_ENABLED":  "true"
+                             }
+}

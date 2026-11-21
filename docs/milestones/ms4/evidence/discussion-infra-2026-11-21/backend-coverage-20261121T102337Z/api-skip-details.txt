@@ -1,0 +1,1 @@
+SKIP_DETAIL tests/contracts/test_analysis_contract.py::test_existing_examples_still_validate[NOTSET] {'reason': 'got empty parameter set for (path)'}

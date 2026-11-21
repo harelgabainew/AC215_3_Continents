@@ -1,0 +1,331 @@
+[
+  {
+    "source_id": "post",
+    "facts_equal": null,
+    "status": "unscored_dependency_or_response_error"
+  },
+  {
+    "source_id": "c1",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "8b257adb-a11d-4103-b365-bad03d18ed22",
+    "standalone_analysis_id": "aa1a1c61-b220-4b6c-be6f-3c12d06f5473",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          9,
+          47,
+          "UNRATE rose from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE rose from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "higher",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          9,
+          47,
+          "UNRATE rose from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE rose from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "higher",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "numerical_result_count": 1,
+    "decisive_result_count": 1,
+    "comparison_kind": "decisive_facts",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [],
+    "standalone_relationships": []
+  },
+  {
+    "source_id": "c2",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "7cdea6e8-49c3-4aa7-b7c1-c873b89836f1",
+    "standalone_analysis_id": "88903311-d258-4370-b6b3-7903192c7f5d",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          12,
+          50,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          12,
+          50,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "numerical_result_count": 1,
+    "decisive_result_count": 1,
+    "comparison_kind": "decisive_facts",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [],
+    "standalone_relationships": []
+  },
+  {
+    "source_id": "c3",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "737fdf65-9c88-4e86-8bdd-c9aa095e22b4",
+    "standalone_analysis_id": "4ae295f0-8ac3-49a0-8507-74f278b1cb88",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          0,
+          27,
+          "I prefer lower unemployment"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "non_quantitative",
+        "negated": false,
+        "execution_status": "skipped",
+        "resolved_text": null,
+        "check": null,
+        "eligibility": null,
+        "verdict": null,
+        "observations": [],
+        "calculation": null
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          0,
+          27,
+          "I prefer lower unemployment"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "non_quantitative",
+        "negated": false,
+        "execution_status": "skipped",
+        "resolved_text": null,
+        "check": null,
+        "eligibility": null,
+        "verdict": null,
+        "observations": [],
+        "calculation": null
+      }
+    ],
+    "numerical_result_count": 0,
+    "decisive_result_count": 0,
+    "comparison_kind": "abstention_or_no_result",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [],
+    "standalone_relationships": []
+  }
+]

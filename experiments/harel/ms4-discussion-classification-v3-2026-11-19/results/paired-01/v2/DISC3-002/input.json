@@ -1,0 +1,35 @@
+{
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "Lower inflation means prices are falling."
+  },
+  "comments": [
+    {
+      "id": "c1",
+      "author": "Participant 1",
+      "text": "I disagree because prices can keep rising at a slower pace.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c2",
+      "author": "Participant 2",
+      "text": "I agree that lower inflation means prices are falling.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c3",
+      "author": "Participant 3",
+      "text": "I am uncertain whether the post is correct.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c4",
+      "author": "Participant 4",
+      "text": "We prefer stable prices.",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

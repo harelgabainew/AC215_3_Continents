@@ -1,0 +1,1042 @@
+[
+  {
+    "source_id": "post",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "f2fdf26b-7f26-4907-be80-04340a344982",
+    "standalone_analysis_id": "4e9c236e-08ad-4552-9fc4-1fceef934456",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          0,
+          70,
+          "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+        "check": {
+          "kind": "change",
+          "left": {
+            "series": [
+              "CPIAUCSL"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "more",
+          "quantity": "0.4",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "CPIAUCSL",
+            "2020-05-01",
+            "255.802",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "CPIAUCSL",
+            "2020-06-01",
+            "257.042",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "0.48475",
+          "unit": "percent change"
+        }
+      },
+      {
+        "span": [
+          83,
+          121,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          0,
+          70,
+          "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+        "check": {
+          "kind": "change",
+          "left": {
+            "series": [
+              "CPIAUCSL"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "more",
+          "quantity": "0.4",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "CPIAUCSL",
+            "2020-05-01",
+            "255.802",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "CPIAUCSL",
+            "2020-06-01",
+            "257.042",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "0.48475",
+          "unit": "percent change"
+        }
+      },
+      {
+        "span": [
+          83,
+          121,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "numerical_result_count": 2,
+    "decisive_result_count": 2,
+    "comparison_kind": "decisive_facts",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [
+      {
+        "premises": [
+          [
+            0,
+            70,
+            "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020"
+          ]
+        ],
+        "conclusion": [
+          83,
+          121,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "relation": "asserted_inference",
+        "combination": "all_of",
+        "polarity": "positive",
+        "inference_kind": "unspecified",
+        "connective": {
+          "text": "therefore",
+          "start": 72,
+          "end": 81
+        },
+        "gate": "passed",
+        "ere_status": "completed",
+        "ere_code": "diagnostic_completed",
+        "ere_mapping": {
+          "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+          "target": {
+            "series_id": "UNRATE",
+            "transform": "level"
+          },
+          "predictor": {
+            "series_id": "CPIAUCSL",
+            "transform": "monthly_percentage_change"
+          },
+          "claim_window": {
+            "start": "2020-05-01",
+            "end": "2020-06-01"
+          }
+        },
+        "report_identity": {
+          "run_id": "337269060e00f6b9d79b3cd062d17d891c9c10a59d1d851e931ee99bbd5ae22e",
+          "snapshot_id": "1622076668a96b251c7782c8c587f5716eff96125ef3396cb898fe0eea2525d9",
+          "report_sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676"
+        }
+      }
+    ],
+    "standalone_relationships": [
+      {
+        "premises": [
+          [
+            0,
+            70,
+            "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020"
+          ]
+        ],
+        "conclusion": [
+          83,
+          121,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "relation": "asserted_inference",
+        "combination": "all_of",
+        "polarity": "positive",
+        "inference_kind": "unspecified",
+        "connective": {
+          "text": "therefore",
+          "start": 72,
+          "end": 81
+        },
+        "gate": "passed",
+        "ere_status": "completed",
+        "ere_code": "diagnostic_completed",
+        "ere_mapping": {
+          "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+          "target": {
+            "series_id": "UNRATE",
+            "transform": "level"
+          },
+          "predictor": {
+            "series_id": "CPIAUCSL",
+            "transform": "monthly_percentage_change"
+          },
+          "claim_window": {
+            "start": "2020-05-01",
+            "end": "2020-06-01"
+          }
+        },
+        "report_identity": {
+          "run_id": "337269060e00f6b9d79b3cd062d17d891c9c10a59d1d851e931ee99bbd5ae22e",
+          "snapshot_id": "1622076668a96b251c7782c8c587f5716eff96125ef3396cb898fe0eea2525d9",
+          "report_sha256": "5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676"
+        }
+      }
+    ]
+  },
+  {
+    "source_id": "c1",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "29ebacbf-f918-4d4d-8e4d-a0832327e9a9",
+    "standalone_analysis_id": "c6917d33-2c78-461e-95dc-2c689e26c5ed",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          0,
+          68,
+          "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020",
+        "check": {
+          "kind": "change",
+          "left": {
+            "series": [
+              "CPIAUCSL"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "more",
+          "quantity": "2",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "observations": [
+          [
+            "CPIAUCSL",
+            "2020-05-01",
+            "255.802",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "CPIAUCSL",
+            "2020-06-01",
+            "257.042",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "0.48475",
+          "unit": "percent change"
+        }
+      },
+      {
+        "span": [
+          81,
+          119,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          0,
+          68,
+          "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020",
+        "check": {
+          "kind": "change",
+          "left": {
+            "series": [
+              "CPIAUCSL"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "more",
+          "quantity": "2",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "REFUTED",
+        "observations": [
+          [
+            "CPIAUCSL",
+            "2020-05-01",
+            "255.802",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "CPIAUCSL",
+            "2020-06-01",
+            "257.042",
+            "Index 1982-1984=100",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "0.48475",
+          "unit": "percent change"
+        }
+      },
+      {
+        "span": [
+          81,
+          119,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      }
+    ],
+    "numerical_result_count": 2,
+    "decisive_result_count": 2,
+    "comparison_kind": "decisive_facts",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [
+      {
+        "premises": [
+          [
+            0,
+            68,
+            "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020"
+          ]
+        ],
+        "conclusion": [
+          81,
+          119,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "relation": "asserted_inference",
+        "combination": "all_of",
+        "polarity": "positive",
+        "inference_kind": "unspecified",
+        "connective": {
+          "text": "therefore",
+          "start": 70,
+          "end": 79
+        },
+        "gate": "failed",
+        "ere_status": "blocked",
+        "ere_code": null,
+        "ere_mapping": {
+          "profile_id": null,
+          "target": null,
+          "predictor": null,
+          "claim_window": null
+        },
+        "report_identity": {
+          "run_id": null,
+          "snapshot_id": null,
+          "report_sha256": null
+        }
+      }
+    ],
+    "standalone_relationships": [
+      {
+        "premises": [
+          [
+            0,
+            68,
+            "CPIAUCSL increased by more than 2 percent from May 2020 to June 2020"
+          ]
+        ],
+        "conclusion": [
+          81,
+          119,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "relation": "asserted_inference",
+        "combination": "all_of",
+        "polarity": "positive",
+        "inference_kind": "unspecified",
+        "connective": {
+          "text": "therefore",
+          "start": 70,
+          "end": 79
+        },
+        "gate": "failed",
+        "ere_status": "blocked",
+        "ere_code": null,
+        "ere_mapping": {
+          "profile_id": null,
+          "target": null,
+          "predictor": null,
+          "claim_window": null
+        },
+        "report_identity": {
+          "run_id": null,
+          "snapshot_id": null,
+          "report_sha256": null
+        }
+      }
+    ]
+  },
+  {
+    "source_id": "c2",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "e370c40c-cbe5-4b1c-83c3-43c063cdf947",
+    "standalone_analysis_id": "adfed022-bb6d-4e71-9d18-702e0e06bb40",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          23,
+          61,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      },
+      {
+        "span": [
+          74,
+          114,
+          "UNRATE was below 12 percent in June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE was below 12 percent in June 2020",
+        "check": {
+          "kind": "value",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-06"
+          ],
+          "operator": "below",
+          "quantity": "12",
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "11",
+          "unit": "Percent"
+        }
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          23,
+          61,
+          "UNRATE fell from May 2020 to June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "check": {
+          "kind": "compare",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "operator": "lower",
+          "quantity": null,
+          "measure": "absolute",
+          "scale": "1",
+          "direction": -1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-05-01",
+            "13.2",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ],
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "-2.2",
+          "unit": "percentage points"
+        }
+      },
+      {
+        "span": [
+          74,
+          114,
+          "UNRATE was below 12 percent in June 2020"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "execution_status": "verified",
+        "resolved_text": "UNRATE was below 12 percent in June 2020",
+        "check": {
+          "kind": "value",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2020-06"
+          ],
+          "operator": "below",
+          "quantity": "12",
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "observations": [
+          [
+            "UNRATE",
+            "2020-06-01",
+            "11.0",
+            "Percent",
+            null,
+            "2026-11-19",
+            "2026-11-19"
+          ]
+        ],
+        "calculation": {
+          "result": "11",
+          "unit": "Percent"
+        }
+      }
+    ],
+    "numerical_result_count": 2,
+    "decisive_result_count": 2,
+    "comparison_kind": "decisive_facts",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [
+      {
+        "premises": [
+          [
+            23,
+            61,
+            "UNRATE fell from May 2020 to June 2020"
+          ]
+        ],
+        "conclusion": [
+          74,
+          114,
+          "UNRATE was below 12 percent in June 2020"
+        ],
+        "relation": "asserted_inference",
+        "combination": "all_of",
+        "polarity": "positive",
+        "inference_kind": "unspecified",
+        "connective": {
+          "text": "therefore",
+          "start": 63,
+          "end": 72
+        },
+        "gate": "unresolved",
+        "ere_status": "blocked",
+        "ere_code": null,
+        "ere_mapping": {
+          "profile_id": null,
+          "target": null,
+          "predictor": null,
+          "claim_window": null
+        },
+        "report_identity": {
+          "run_id": null,
+          "snapshot_id": null,
+          "report_sha256": null
+        }
+      }
+    ],
+    "standalone_relationships": [
+      {
+        "premises": [
+          [
+            23,
+            61,
+            "UNRATE fell from May 2020 to June 2020"
+          ]
+        ],
+        "conclusion": [
+          74,
+          114,
+          "UNRATE was below 12 percent in June 2020"
+        ],
+        "relation": "asserted_inference",
+        "combination": "all_of",
+        "polarity": "positive",
+        "inference_kind": "unspecified",
+        "connective": {
+          "text": "therefore",
+          "start": 63,
+          "end": 72
+        },
+        "gate": "unresolved",
+        "ere_status": "blocked",
+        "ere_code": null,
+        "ere_mapping": {
+          "profile_id": null,
+          "target": null,
+          "predictor": null,
+          "claim_window": null
+        },
+        "report_identity": {
+          "run_id": null,
+          "snapshot_id": null,
+          "report_sha256": null
+        }
+      }
+    ]
+  },
+  {
+    "source_id": "c4",
+    "distinct_analysis_ids": true,
+    "handoff_analysis_id": "f36e36c1-1f16-4af9-9fbf-a2fbed2aeea7",
+    "standalone_analysis_id": "7e65eb6f-b6c3-4e05-9ddf-08a81c7f5bd7",
+    "facts_equal": true,
+    "handoff_facts": [
+      {
+        "span": [
+          0,
+          25,
+          "That did not happen there"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "non_quantitative",
+        "negated": true,
+        "execution_status": "skipped",
+        "resolved_text": null,
+        "check": null,
+        "eligibility": null,
+        "verdict": null,
+        "observations": [],
+        "calculation": null
+      }
+    ],
+    "standalone_facts": [
+      {
+        "span": [
+          0,
+          25,
+          "That did not happen there"
+        ],
+        "assertion_mode": "asserted",
+        "statement_type": "non_quantitative",
+        "negated": true,
+        "execution_status": "skipped",
+        "resolved_text": null,
+        "check": null,
+        "eligibility": null,
+        "verdict": null,
+        "observations": [],
+        "calculation": null
+      }
+    ],
+    "numerical_result_count": 0,
+    "decisive_result_count": 0,
+    "comparison_kind": "abstention_or_no_result",
+    "extraction_equal": true,
+    "relationship_states_equal": true,
+    "handoff_relationships": [],
+    "standalone_relationships": []
+  }
+]

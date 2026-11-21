@@ -1,0 +1,1570 @@
+{
+  "generated_at": "2026-11-21T12:30:37.843728+00:00",
+  "evidence_class": "Local real-provider development runs; not held-out accuracy or cloud execution",
+  "final_batch": {
+    "jobs": [
+      {
+        "job_id": "a757a607f1aacebc67028678f91fac50",
+        "created_at": "2026-11-21T12:14:52.477832Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 9232,
+            "output_tokens": 2384
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 9233,
+            "output_tokens": 2404
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 11564,
+            "output_tokens": 3737
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2,
+          "REFUTED": 1
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 45,
+          "input_tokens": 142294,
+          "output_tokens": 22615,
+          "fred_requests": 6,
+          "generation_calls": 3
+        },
+        "case_id": "LIVE-EXAMPLE-001",
+        "evidence_directory": "browser-live-example-v6-01",
+        "elapsed_seconds": 98.935,
+        "submitted_count": 1,
+        "result_sha256": "2863135eb3da5d85c969a6edc2e78d28c2c69c627bd006b5a9a97530b2902611"
+      },
+      {
+        "job_id": "087a1fe127c1a012683cddbfc42af353",
+        "created_at": "2026-11-21T12:20:08.408477Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5569,
+            "output_tokens": 1813
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5570,
+            "output_tokens": 2312
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7629,
+            "output_tokens": 1302
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 109068,
+          "output_tokens": 15085,
+          "fred_requests": 2,
+          "generation_calls": 3
+        },
+        "case_id": "REGRESSION-DESCRIPTIVE",
+        "evidence_directory": "browser-regression-descriptive-v6-01",
+        "elapsed_seconds": 106.833,
+        "submitted_count": 1,
+        "result_sha256": "ac4e96c6091d4905aea99374804f8476012c047a8970aee4fb51a54abf2cc1c5"
+      },
+      {
+        "job_id": "021b38bb35286276dcfcdc9e65d4c9b7",
+        "created_at": "2026-11-21T12:22:35.759259Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5990,
+            "output_tokens": 2006
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5991,
+            "output_tokens": 3738
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 8345,
+            "output_tokens": 2375
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_1",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 43,
+          "input_tokens": 126244,
+          "output_tokens": 20412,
+          "generation_calls": 3
+        },
+        "case_id": "REGRESSION-MIXED",
+        "evidence_directory": "browser-regression-mixed-v6-01",
+        "elapsed_seconds": 90.813,
+        "submitted_count": 1,
+        "result_sha256": "c187cbc90016ff78a3253677653a6af0e591eb6deb4be13f8e3c6b635ec91d48"
+      },
+      {
+        "job_id": "bd5af42a4f5842db0eb1457af962b36b",
+        "created_at": "2026-11-21T12:24:41.624036Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5489,
+            "output_tokens": 1734
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5490,
+            "output_tokens": 3662
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7841,
+            "output_tokens": 3472
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 42,
+          "input_tokens": 101793,
+          "output_tokens": 19425,
+          "generation_calls": 3
+        },
+        "case_id": "REGRESSION-NORMATIVE",
+        "evidence_directory": "browser-regression-normative-v6-01",
+        "elapsed_seconds": 83.229,
+        "submitted_count": 1,
+        "result_sha256": "7c8d61287aa07e9a20e53aafe15c3e15a7de286735260d328cccbb641c5ce0ea"
+      },
+      {
+        "job_id": "7cc157b7a453c225f8c735764edfb35f",
+        "created_at": "2026-11-21T12:26:24.454164Z",
+        "status": "partial",
+        "source_count": 2,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6527,
+            "output_tokens": 768
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6528,
+            "output_tokens": 4436
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 8056,
+            "output_tokens": 2208
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          }
+        ],
+        "usage": {
+          "jev_calls": 15,
+          "input_tokens": 69098,
+          "output_tokens": 13700,
+          "fred_requests": 4,
+          "generation_calls": 3
+        },
+        "case_id": "REGRESSION-ERE",
+        "evidence_directory": "browser-regression-ere-v6-01",
+        "elapsed_seconds": 74.321,
+        "submitted_count": 1,
+        "result_sha256": "6615395401c42308c3f8a310d761131fc7f85a9530b964ef3fe3879eae726975"
+      }
+    ],
+    "job_count": 5,
+    "source_count": 22,
+    "job_statuses": {
+      "partial": 5
+    },
+    "role_statuses": {
+      "completed": 15
+    }
+  },
+  "all_attempts": {
+    "job_count": 20,
+    "source_count": 91,
+    "job_statuses": {
+      "partial": 20
+    },
+    "role_statuses": {
+      "rejected": 10,
+      "unavailable": 7,
+      "completed": 43
+    },
+    "jobs": [
+      {
+        "job_id": "8d625921124d939450c2e787c63eef22",
+        "created_at": "2026-11-21T10:00:38.310503Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "14722047577bf0da62221b4059f6a6d7ff0a3211ac9082b6128e7da13bd4c369",
+        "roles": {
+          "support": {
+            "status": "rejected",
+            "error_code": "generation_provider_error",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-1",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "oppose": {
+            "status": "rejected",
+            "error_code": "generation_provider_error",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-1",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "case_unavailable",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 120682,
+          "output_tokens": 17850,
+          "fred_requests": 2,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "1099a5143c45f83d2c1a1ef212fb61af",
+        "created_at": "2026-11-21T10:11:16.049925Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "6f072fbdb56d213ac6ba82757b7c31349550ee2032c88a4ce157e56c79ae5aed",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4080,
+            "output_tokens": 2553
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4081,
+            "output_tokens": 2294
+          },
+          "arbiter": {
+            "status": "rejected",
+            "error_code": "uncited_number_rejected",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 104463,
+          "output_tokens": 17408,
+          "fred_requests": 2,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "122ebed3e2796c05f1122ec92e1d803a",
+        "created_at": "2026-11-21T10:16:55.344892Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "680a338c5e84d35d04b213e81ee5d4a892619a6a29505fac4270d5bea87267c3",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4057,
+            "output_tokens": 2626
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4058,
+            "output_tokens": 1585
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6031,
+            "output_tokens": 2065
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 104448,
+          "output_tokens": 15934,
+          "fred_requests": 2,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "1e60147cd6a0dd2e8f6defa7188fe8da",
+        "created_at": "2026-11-21T10:18:45.384125Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "680a338c5e84d35d04b213e81ee5d4a892619a6a29505fac4270d5bea87267c3",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4189,
+            "output_tokens": 2565
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4190,
+            "output_tokens": 1503
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "BUDGET_EXHAUSTED",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_1",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 43,
+          "input_tokens": 113175,
+          "output_tokens": 16145,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "908c932b7b997d18afe57d568daef82e",
+        "created_at": "2026-11-21T10:22:10.377151Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "07d562ca231a0da84df20116c5a63bac1d78438d96df7d5ef5344bc98dba65a5",
+        "roles": {
+          "support": {
+            "status": "rejected",
+            "error_code": "uncited_number_rejected",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4154,
+            "output_tokens": 2212
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "case_unavailable",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_1",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 43,
+          "input_tokens": 113101,
+          "output_tokens": 17571,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "30b3d310b249f0f645023b0344b057d1",
+        "created_at": "2026-11-21T10:23:31.002891Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "07d562ca231a0da84df20116c5a63bac1d78438d96df7d5ef5344bc98dba65a5",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 3865,
+            "output_tokens": 1650
+          },
+          "oppose": {
+            "status": "rejected",
+            "error_code": "generation_validation_failed",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "case_unavailable",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 42,
+          "input_tokens": 90702,
+          "output_tokens": 14336,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "d54db853591b910f743d310f73164149",
+        "created_at": "2026-11-21T10:24:48.744534Z",
+        "status": "partial",
+        "source_count": 2,
+        "configuration_revision": "07d562ca231a0da84df20116c5a63bac1d78438d96df7d5ef5344bc98dba65a5",
+        "roles": {
+          "support": {
+            "status": "rejected",
+            "error_code": "uncited_number_rejected",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "oppose": {
+            "status": "rejected",
+            "error_code": "uncited_number_rejected",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-2",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "case_unavailable",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          }
+        ],
+        "usage": {
+          "jev_calls": 16,
+          "input_tokens": 60100,
+          "output_tokens": 9519,
+          "fred_requests": 4,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "104ecbb225578baf1b3278f56dca416c",
+        "created_at": "2026-11-21T10:30:43.707535Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+        "roles": {
+          "support": {
+            "status": "rejected",
+            "error_code": "uncited_number_rejected",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4512,
+            "output_tokens": 2208
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "case_unavailable",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 99323,
+          "output_tokens": 12961,
+          "fred_requests": 2,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "56da44e921e1bbe18b74781f8bd423d7",
+        "created_at": "2026-11-21T10:31:44.552723Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4750,
+            "output_tokens": 2650
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4751,
+            "output_tokens": 1746
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6931,
+            "output_tokens": 1791
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_1",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 43,
+          "input_tokens": 122345,
+          "output_tokens": 18482,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "9a4580e2eb72a3f88ac8adfa3140311f",
+        "created_at": "2026-11-21T10:33:09.181361Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4285,
+            "output_tokens": 1615
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4286,
+            "output_tokens": 2213
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6215,
+            "output_tokens": 2601
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 42,
+          "input_tokens": 97758,
+          "output_tokens": 16984,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "f118656446810a217b2c49e68745b62f",
+        "created_at": "2026-11-21T10:34:29.943370Z",
+        "status": "partial",
+        "source_count": 2,
+        "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5579,
+            "output_tokens": 1434
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5580,
+            "output_tokens": 1703
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6811,
+            "output_tokens": 1549
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          }
+        ],
+        "usage": {
+          "jev_calls": 15,
+          "input_tokens": 65955,
+          "output_tokens": 10975,
+          "fred_requests": 4,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "5290d6a3135af48e1249952754033917",
+        "created_at": "2026-11-21T10:36:58.154083Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "f1a5cb55a368431dbc3f00e289fcad7ac9e21d4789f3c0f40c9395fffee93b4e",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4509,
+            "output_tokens": 2331
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 4510,
+            "output_tokens": 2305
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-3",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6319,
+            "output_tokens": 2496
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 105639,
+          "output_tokens": 16790,
+          "fred_requests": 2,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "cb6e5dd7f4681f7b3d2bac87a64be82a",
+        "created_at": "2026-11-21T11:52:43.240171Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "5ebeab400508bc3d062f965f58f3497d31e2140b2ee014f9514fbfd3458871c0",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-4",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7954,
+            "output_tokens": 3490
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-4",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7955,
+            "output_tokens": 1657
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-4",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 9989,
+            "output_tokens": 1704
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2,
+          "REFUTED": 1
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unresolved",
+            "ere_status": "blocked",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 45,
+          "input_tokens": 140151,
+          "output_tokens": 21302,
+          "fred_requests": 6,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "76a9ae02c6f8bdbd047f5eaf42b7b9f0",
+        "created_at": "2026-11-21T11:54:26.577264Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "5ebeab400508bc3d062f965f58f3497d31e2140b2ee014f9514fbfd3458871c0",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-4",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5221,
+            "output_tokens": 2945
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-4",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5222,
+            "output_tokens": 2882
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-4",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7104,
+            "output_tokens": 2327
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 107848,
+          "output_tokens": 17812,
+          "fred_requests": 2,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "ba2a70abbbd8935f9b05354904f969ce",
+        "created_at": "2026-11-21T12:06:16.650524Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "443b41f496cdfa8947a88d52dc226029d27b52c07696bdfcc0473580d43755c4",
+        "roles": {
+          "support": {
+            "status": "rejected",
+            "error_code": "uncited_number_rejected",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-5",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "oppose": {
+            "status": "rejected",
+            "error_code": "generation_truncated",
+            "model": null,
+            "prompt_version": "discussion-grounded-roles-5",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          },
+          "arbiter": {
+            "status": "unavailable",
+            "error_code": "case_unavailable",
+            "model": null,
+            "prompt_version": null,
+            "semantic_status": "not_evaluated",
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2,
+          "REFUTED": 1
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 45,
+          "input_tokens": 130446,
+          "output_tokens": 21844,
+          "fred_requests": 6,
+          "generation_calls": 2
+        }
+      },
+      {
+        "job_id": "a757a607f1aacebc67028678f91fac50",
+        "created_at": "2026-11-21T12:14:52.477832Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 9232,
+            "output_tokens": 2384
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 9233,
+            "output_tokens": 2404
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 11564,
+            "output_tokens": 3737
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2,
+          "REFUTED": 1
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 45,
+          "input_tokens": 142294,
+          "output_tokens": 22615,
+          "fred_requests": 6,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "087a1fe127c1a012683cddbfc42af353",
+        "created_at": "2026-11-21T12:20:08.408477Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5569,
+            "output_tokens": 1813
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5570,
+            "output_tokens": 2312
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7629,
+            "output_tokens": 1302
+          }
+        },
+        "factual_verdicts": {
+          "REFUTED": 1
+        },
+        "relationships": [],
+        "usage": {
+          "jev_calls": 39,
+          "input_tokens": 109068,
+          "output_tokens": 15085,
+          "fred_requests": 2,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "021b38bb35286276dcfcdc9e65d4c9b7",
+        "created_at": "2026-11-21T12:22:35.759259Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5990,
+            "output_tokens": 2006
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5991,
+            "output_tokens": 3738
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 8345,
+            "output_tokens": 2375
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_1",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 43,
+          "input_tokens": 126244,
+          "output_tokens": 20412,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "bd5af42a4f5842db0eb1457af962b36b",
+        "created_at": "2026-11-21T12:24:41.624036Z",
+        "status": "partial",
+        "source_count": 5,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5489,
+            "output_tokens": 1734
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 5490,
+            "output_tokens": 3662
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 7841,
+            "output_tokens": 3472
+          }
+        },
+        "factual_verdicts": {},
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          },
+          {
+            "source_id": "comment_3",
+            "link_id": "L1",
+            "gate": "unsupported",
+            "ere_status": "unsupported",
+            "ere_code": null
+          }
+        ],
+        "usage": {
+          "jev_calls": 42,
+          "input_tokens": 101793,
+          "output_tokens": 19425,
+          "generation_calls": 3
+        }
+      },
+      {
+        "job_id": "7cc157b7a453c225f8c735764edfb35f",
+        "created_at": "2026-11-21T12:26:24.454164Z",
+        "status": "partial",
+        "source_count": 2,
+        "configuration_revision": "251ba93896e46d91c2913447852dfa9fa4c20dbb48adf8d8e17b7daeca2a3c6f",
+        "roles": {
+          "support": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6527,
+            "output_tokens": 768
+          },
+          "oppose": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 6528,
+            "output_tokens": 4436
+          },
+          "arbiter": {
+            "status": "completed",
+            "error_code": null,
+            "model": "gemini-3.8-flash",
+            "prompt_version": "discussion-grounded-roles-6",
+            "semantic_status": "not_evaluated",
+            "input_tokens": 8056,
+            "output_tokens": 2208
+          }
+        },
+        "factual_verdicts": {
+          "SUPPORTED": 2
+        },
+        "relationships": [
+          {
+            "source_id": "post",
+            "link_id": "L1",
+            "gate": "passed",
+            "ere_status": "completed",
+            "ere_code": "diagnostic_completed"
+          }
+        ],
+        "usage": {
+          "jev_calls": 15,
+          "input_tokens": 69098,
+          "output_tokens": 13700,
+          "fred_requests": 4,
+          "generation_calls": 3
+        }
+      }
+    ]
+  },
+  "admission_ledger": {
+    "active": {},
+    "day": "2026-11-21",
+    "daily_jobs": 20,
+    "usage": {
+      "jev_calls": 752,
+      "input_tokens": 2124633,
+      "output_tokens": 337150,
+      "fred_requests": 44,
+      "generation_calls": 53
+    },
+    "validation_budget_policy": {
+      "definition": {
+        "schema_version": "discussion-validation-budget-2",
+        "id": "release-followup-roles-v6-five-jobs",
+        "day": "2026-11-21",
+        "reason": "The user authorized completing remaining acceptance and release within the existing USD5 Vertex cap. The prompt5 example exposed a standard calculation-display rejection and bounded provider truncation. After a targeted numeric/typed-relation correction, a fixed five-job prompt6 batch reruns the example and descriptive regression and runs the three remaining cases, without automatic retries, counter resets, or a new dollar ledger.",
+        "additional_jobs": 5,
+        "supersedes_sha256": "2087141f8fb30c827ef3ee109f6966ad3db9f3e48ac1a6a6f07fcfc3881f5e0a",
+        "before": {
+          "daily_jobs": 15,
+          "usage": {
+            "jev_calls": 568,
+            "fred_requests": 32,
+            "generation_calls": 38,
+            "input_tokens": 1576136,
+            "output_tokens": 245913
+          }
+        },
+        "max_daily_jobs": 20,
+        "daily_limits": {
+          "jev_calls": 2000,
+          "fred_requests": 5000,
+          "generation_calls": 53,
+          "input_tokens": 2826136,
+          "output_tokens": 409753
+        }
+      },
+      "sha256": "fec757838b6c8e9f44d1abf08a2f692ae117a9b65459acb4f3eca53b62aa1168",
+      "applied_at": "2026-11-21T12:13:43.907202Z"
+    },
+    "validation_budget_policy_history": [
+      {
+        "policy": {
+          "definition": {
+            "schema_version": "discussion-validation-budget-1",
+            "id": "release-followup-2026-11-21-five-jobs",
+            "day": "2026-11-21",
+            "reason": "User requested completion of release acceptance. Permit the five fixed release-followup cases within the existing shared US$5 Vertex ledger, retaining all prior counters and attempts.",
+            "additional_jobs": 5,
+            "before": {
+              "daily_jobs": 12,
+              "usage": {
+                "jev_calls": 439,
+                "fred_requests": 18,
+                "generation_calls": 30,
+                "input_tokens": 1197691,
+                "output_tokens": 184955
+              }
+            },
+            "max_daily_jobs": 17,
+            "daily_limits": {
+              "jev_calls": 2000,
+              "fred_requests": 5000,
+              "generation_calls": 45,
+              "input_tokens": 2447691,
+              "output_tokens": 348795
+            }
+          },
+          "sha256": "4bc1ec3c43fcf1940c38bf5609b6479038de68a8479c30705fc9d5db19aceaef",
+          "applied_at": "2026-11-21T11:51:11.096725Z"
+        },
+        "superseded_at": "2026-11-21T12:05:11.179626Z",
+        "superseded_by_sha256": "2087141f8fb30c827ef3ee109f6966ad3db9f3e48ac1a6a6f07fcfc3881f5e0a"
+      },
+      {
+        "policy": {
+          "definition": {
+            "schema_version": "discussion-validation-budget-2",
+            "id": "release-followup-roles-v5-five-jobs",
+            "day": "2026-11-21",
+            "reason": "The user authorized completing remaining acceptance and release within the existing USD5 Vertex cap. Two prompt4 jobs exposed recorded citation/scope exceptions; a fixed prompt5 follow-up will rerun the example and descriptive regression and run the three remaining cases, with at most five new jobs and no automatic retries. Preserve the original database, accumulated usage, earlier attempts and USD ledger.",
+            "additional_jobs": 5,
+            "supersedes_sha256": "4bc1ec3c43fcf1940c38bf5609b6479038de68a8479c30705fc9d5db19aceaef",
+            "before": {
+              "daily_jobs": 14,
+              "usage": {
+                "jev_calls": 523,
+                "fred_requests": 26,
+                "generation_calls": 36,
+                "input_tokens": 1445690,
+                "output_tokens": 224069
+              }
+            },
+            "max_daily_jobs": 19,
+            "daily_limits": {
+              "jev_calls": 2000,
+              "fred_requests": 5000,
+              "generation_calls": 51,
+              "input_tokens": 2695690,
+              "output_tokens": 387909
+            }
+          },
+          "sha256": "2087141f8fb30c827ef3ee109f6966ad3db9f3e48ac1a6a6f07fcfc3881f5e0a",
+          "applied_at": "2026-11-21T12:05:11.179626Z"
+        },
+        "superseded_at": "2026-11-21T12:13:43.907202Z",
+        "superseded_by_sha256": "fec757838b6c8e9f44d1abf08a2f692ae117a9b65459acb4f3eca53b62aa1168"
+      }
+    ]
+  },
+  "vertex_budget": {
+    "cap_usd": 5.0,
+    "accounted_usd": 0.811574,
+    "remaining_usd": 4.188426,
+    "pricing": {
+      "input_per_million_usd": "0.75",
+      "output_per_million_usd": "3.75",
+      "model": "gemini-3.8-flash",
+      "checked": "2026-11-21",
+      "valid_through": "2026-12-31",
+      "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+    },
+    "scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost."
+  },
+  "budget_sqlite_sha256": "ed0a1c33fa28684100a52069cbdbff2d8a7071ec023d42722bc977dfc01635d4",
+  "job_backup_sha256": "7c58270375e142f14df74bd9245cf9ed95d660b6273ae04c0c4d45b003a9367b",
+  "semantic_review": [
+    "RELEASE_V6_SEMANTIC_REVIEW.md",
+    "LIVE_UI_REVIEW.md"
+  ],
+  "limits": [
+    "All historical rejected and withheld outputs retained.",
+    "Completed roles pass deterministic guards, not a universal semantic guarantee.",
+    "Partial source extraction and clarification remain visible."
+  ]
+}

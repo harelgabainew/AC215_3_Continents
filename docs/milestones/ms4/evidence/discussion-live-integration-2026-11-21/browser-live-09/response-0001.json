@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/capabilities",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "enabled": true,
+    "synthesis_enabled": true,
+    "limits": {
+      "max_sources": 5,
+      "max_source_characters": 8000,
+      "max_total_characters": 16000,
+      "max_source_tokens": 240,
+      "max_total_tokens": 600
+    },
+    "reason": null
+  }
+}

@@ -15,7 +15,7 @@ from antagonist_ml.inference.time_resolution import time_context
 from ..catalog import CATALOG, POLICY
 from ..errors import DependencyUnavailable
 from ..ere_client import EREClient
-from ..extraction.jev_client import JevClient
+from ..extraction.jev_client import JevClient, JevSession
 from ..observations import ObservationClient, fred_vintage
 from ..retrieval import SeriesRetriever
 from ..verification.quantitative_verifier import (
@@ -27,7 +27,7 @@ from .argument_gate import assess_relationships
 from .ere_adapter import enrich_relationships
 
 LOGGER = logging.getLogger(__name__)
-PROMPT_VERSION = "argument-refined-targeted-1"
+PROMPT_VERSION = "argument-refined-time-2"
 
 
 class ArgumentPipeline:
@@ -53,11 +53,16 @@ class ArgumentPipeline:
         self.ere_client = ere_client if ere_client is not None else EREClient(os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"))
 
     def analyze(
-        self, text, *, reference_date=None, time_zone="UTC", now=None, cancel_event=None
+        self, text, *, reference_date=None, time_zone="UTC", now=None, cancel_event=None,
+        execution_context=None,
     ):
         started = monotonic()
-        context = time_context(reference_date, time_zone, now)
-        analysis_id = str(uuid4())
+        context = (execution_context.time_context if execution_context is not None
+                   else time_context(reference_date, time_zone, now))
+        deadline = min(started + 300, execution_context.deadline) if execution_context else started + 300
+        if execution_context is not None:
+            cancel_event = execution_context.cancel_event
+        analysis_id = execution_context.analysis_id if execution_context else str(uuid4())
         results, executions = [], []
         reranker_models = set()
         reranking_unavailable = False
@@ -70,22 +75,25 @@ class ArgumentPipeline:
             if self.observations is not None
             else ObservationClient(
                 vintage=fred_vintage(context.analyzed_at),
-                deadline=started + 300,
+                deadline=deadline,
                 max_requests=256,
                 cancel_event=cancel_event,
+                before_request=execution_context.before_fred if execution_context else None,
             )
         )
 
         retriever = (
             self.retriever
             if self.retriever is not None
-            else SeriesRetriever(deadline=started + 300, cancel_event=cancel_event)
+            else SeriesRetriever(deadline=deadline, cancel_event=cancel_event)
         )
 
         def check_budget():
+            if execution_context is not None:
+                execution_context.check()
             if (
                 cancel_event is not None and cancel_event.is_set()
-            ) or monotonic() > started + 300:
+            ) or monotonic() > deadline:
                 raise DependencyUnavailable(
                     "Argument analysis was cancelled or exceeded its time budget."
                 )
@@ -95,10 +103,15 @@ class ArgumentPipeline:
 
             def call(request, stage):
                 check_budget()
+                if execution_context is not None:
+                    return execution_context.call_jev(provider_call, request, stage)
+                if isinstance(provider_call, JevSession):
+                    return provider_call(request, stage, deadline=deadline, cancel_event=cancel_event)
                 return provider_call(request, stage)
 
             try:
-                raw = self.extractor(text, call)
+                raw = (self.extractor(text, call, context=context)
+                       if self.extractor is extract else self.extractor(text, call))
                 graph = Argument.model_validate(raw)
             except (ValueError, KeyError, TypeError, IndexError):
                 raise DependencyUnavailable(
@@ -213,7 +226,7 @@ class ArgumentPipeline:
         relationships = enrich_relationships(
             analysis_id=analysis_id, graph=graph, results=results,
             assessments=assess_relationships(graph, results), client=self.ere_client,
-            deadline=started + 300, cancel_event=cancel_event,
+            deadline=deadline, cancel_event=cancel_event,
         )
         response = AnalysisResponse(
             analysis_id=analysis_id,

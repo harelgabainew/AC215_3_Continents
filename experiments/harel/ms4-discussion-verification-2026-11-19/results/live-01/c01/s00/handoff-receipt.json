@@ -1,0 +1,17 @@
+{
+  "arm": "handoff",
+  "source_id": "post",
+  "request_id": "dh-c25e9e00ab48411ca669d996329f2d09",
+  "started_at": "2026-11-19T21:18:42.440073+00:00",
+  "status": "error",
+  "response": null,
+  "http_status": 503,
+  "error_type": "HTTPError",
+  "error_body": {
+    "error": {
+      "code": "DEPENDENCY_UNAVAILABLE",
+      "message": "The dependencies needed to check this argument are unavailable. Please retry."
+    }
+  },
+  "duration_seconds": 6.212
+}

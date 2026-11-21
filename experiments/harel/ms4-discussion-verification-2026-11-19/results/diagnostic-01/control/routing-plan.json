@@ -1,0 +1,48 @@
+{
+  "source_id": "post",
+  "author": "Control author",
+  "reply_to": null,
+  "text": "UNRATE fell from May 2020 to June 2020; therefore, UNRATE was below 12 percent in June 2020.",
+  "source_sha256": "b5cf94869007dc7ba17676664c03b19c7907158ae9accf6337e1773b7d8b9166",
+  "comment_stance": "supports",
+  "relevance": "relevant",
+  "content_types": [
+    "argument",
+    "factual_assertion"
+  ],
+  "classifier_status": "complete",
+  "uncertainties": [],
+  "mentions": [
+    {
+      "text": "UNRATE fell from May 2020 to June 2020",
+      "start": 0,
+      "end": 38,
+      "id": "post:C1",
+      "source_id": "post",
+      "attribution": "self",
+      "attributed_source_id": "post",
+      "endorsement": "asserted",
+      "stance": "supports",
+      "routing_status": "candidate_for_engine"
+    },
+    {
+      "text": "UNRATE was below 12 percent in June 2020",
+      "start": 51,
+      "end": 91,
+      "id": "post:C2",
+      "source_id": "post",
+      "attribution": "self",
+      "attributed_source_id": "post",
+      "endorsement": "asserted",
+      "stance": "supports",
+      "routing_status": "candidate_for_engine"
+    }
+  ],
+  "route": true,
+  "request": {
+    "text": "UNRATE fell from May 2020 to June 2020; therefore, UNRATE was below 12 percent in June 2020.",
+    "input_type": "single_claim",
+    "reference_date": "2026-11-19",
+    "time_zone": "UTC"
+  }
+}

@@ -1,0 +1,91 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.60kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 0.6s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 560B done
+#4 DONE 0.0s
+
+#5 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#5 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s done
+#5 DONE 0.0s
+
+#6 [runtime  1/11] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#6 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 2.52MB 0.1s done
+#7 DONE 0.3s
+
+#8 [runtime  5/10] COPY packages/contracts/src packages/contracts/src
+#8 CACHED
+
+#9 [runtime  3/11] WORKDIR /app
+#9 CACHED
+
+#10 [runtime  6/10] COPY ml/pyproject.toml ml/uv.lock ml/
+#10 CACHED
+
+#11 [runtime  7/10] COPY ml/src ml/src
+#11 CACHED
+
+#12 [runtime  8/10] COPY services/ere/pyproject.toml services/ere/uv.lock services/ere/
+#12 CACHED
+
+#13 [runtime  2/11] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#13 CACHED
+
+#14 [tests 1/8] RUN uv sync --project services/ere --locked
+#14 CACHED
+
+#15 [runtime  4/10] COPY packages/contracts/pyproject.toml packages/contracts/pyproject.toml
+#15 CACHED
+
+#16 [runtime  9/10] COPY services/ere/src services/ere/src
+#16 CACHED
+
+#17 [runtime 10/10] RUN uv sync --project services/ere --locked --no-dev
+#17 CACHED
+
+#18 [tests 2/8] COPY packages/contracts/schemas packages/contracts/schemas
+#18 CACHED
+
+#19 [tests 3/8] COPY tests tests
+#19 DONE 0.1s
+
+#20 [tests 4/8] COPY configs configs
+#20 DONE 0.0s
+
+#21 [tests 5/8] COPY services/api/src services/api/src
+#21 DONE 0.1s
+
+#22 [tests 6/8] COPY pytest.ini pytest.ini
+#22 DONE 0.0s
+
+#23 [tests 7/8] COPY scripts/smoke_ere.py scripts/smoke_ere.py
+#23 DONE 0.1s
+
+#24 [tests 8/8] COPY scripts/run_backend_coverage.py scripts/run_backend_coverage.py
+#24 DONE 0.0s
+
+#25 exporting to image
+#25 exporting layers
+#25 exporting layers 0.2s done
+#25 exporting manifest sha256:01ee5673f868460773aec67d1abd3efd7838fab1e1e07d7f9eb18b984a0b03ae 0.0s done
+#25 exporting config sha256:c63995fa6a1e5d3ed96d0f793a179a96a4f1799d3a222f3eeb83b41acc349770 done
+#25 exporting attestation manifest sha256:0b3b36a09801b59826e369fdd0b9e175fc3abcf00f3b0c101409b93027b42689 0.0s done
+#25 exporting manifest list sha256:3a7775ceb89ff61d59ec2b3bef259f72e870e128579f836ebbc752e04a842e29 done
+#25 naming to docker.io/library/antagonist-ms4-coverage-ere:20261121t120755z done
+#25 unpacking to docker.io/library/antagonist-ms4-coverage-ere:20261121t120755z 0.1s done
+#25 DONE 0.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/m8q867o6am0q872iooeic769r

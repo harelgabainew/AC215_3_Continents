@@ -1,0 +1,1235 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/56da44e921e1bbe18b74781f8bd423d7",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "job_id": "56da44e921e1bbe18b74781f8bd423d7",
+    "input_revision": "ccd9d9c3f0d7a7ef33e16764b3adf8984ae8f891fd66975b0c143c21076eb3f1",
+    "revision": 147,
+    "status": "running",
+    "created_at": "2026-11-21T10:31:44.552723Z",
+    "updated_at": "2026-11-21T10:32:39.734331Z",
+    "expires_at": "2026-11-28T10:31:44.552723Z",
+    "deadline_at": "2026-11-21T12:31:44.552723Z",
+    "time_context": {
+      "analyzed_at": "2026-11-21T10:31:44.552723Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    },
+    "request": {
+      "schema_version": "discussion-1.0",
+      "main_post": {
+        "id": "post",
+        "author": "Post author",
+        "text": "Unemployment fell, so the employment problem was solved.",
+        "reply_to": null
+      },
+      "comments": [
+        {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "It fell from 13.2% to 11%. That is an improvement.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_2",
+          "author": "Participant B",
+          "text": "An unemployment rate of 11% is still unacceptable.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_3",
+          "author": "Participant C",
+          "text": "My workplace was still laying people off.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_4",
+          "author": "Participant D",
+          "text": "Anyone disagreeing is an idiot.",
+          "reply_to": "post"
+        }
+      ],
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "stages": [
+      {
+        "id": "classify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_3",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_3",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_4",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_4",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "assemble",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "support",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "oppose",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "arbiter",
+        "status": "running",
+        "attempts": 1,
+        "error_code": null
+      }
+    ],
+    "result": {
+      "schema_version": "discussion-1.0",
+      "target": {
+        "source_id": "post",
+        "author": "Post author",
+        "text": "Unemployment fell, so the employment problem was solved.",
+        "kind": "descriptive"
+      },
+      "sources": [
+        {
+          "source": {
+            "id": "post",
+            "author": "Post author",
+            "text": "Unemployment fell, so the employment problem was solved.",
+            "reply_to": null
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "descriptive",
+            "uncertainties": [
+              "spans:end_2: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "post:C1",
+              "source_id": "post",
+              "text": "Unemployment fell",
+              "start": 0,
+              "end": 17,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            },
+            {
+              "id": "post:C2",
+              "source_id": "post",
+              "text": "the employment problem was solved",
+              "start": 22,
+              "end": 55,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C2"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "5526f073-c582-5193-8db8-7fc3ab74d6e3",
+            "execution_mode": "live",
+            "submitted_text": "Unemployment fell, so the employment problem was solved.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Unemployment fell, so the employment problem was solved.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Unemployment fell",
+                  "start": 0,
+                  "end": 17,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                },
+                {
+                  "text": "the employment problem was solved",
+                  "start": 22,
+                  "end": 55,
+                  "id": "C2",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [
+                {
+                  "id": "L1",
+                  "premise_ids": [
+                    "C1"
+                  ],
+                  "conclusion_id": "C2",
+                  "premise_combination": "all_of",
+                  "relation": "asserted_inference",
+                  "inference_kind": "causal",
+                  "polarity": "positive",
+                  "connective": null,
+                  "assessment_status": "not_assessed",
+                  "matched_rule_id": null
+                }
+              ],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ", so ",
+                    "start": 17,
+                    "end": 22
+                  },
+                  {
+                    "text": ".",
+                    "start": 55,
+                    "end": 56
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "C2:missing connective provenance",
+                "joint_relation_C1:marker",
+                "joint_relation_C2:marker"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 9,
+                "input_tokens": 24471,
+                "output_tokens": 2508
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "Unemployment fell",
+                "source_context": {},
+                "result_id": null
+              },
+              {
+                "statement_id": "C2",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [
+              {
+                "link_id": "L1",
+                "required_statement_ids": [
+                  "C1",
+                  "C2"
+                ],
+                "gate": "unsupported",
+                "reason": "This relationship structure is not supported for factual gating.",
+                "assessment_status": "not_assessed",
+                "ere_status": "unsupported",
+                "ere_code": null,
+                "ere_message": null,
+                "ere_request": null,
+                "ere_response": null
+              }
+            ],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:31:44.552723Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "It fell from 13.2% to 11%. That is an improvement.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion",
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "classification:stance: low_selected_probability",
+              "classification:count: low_selected_probability",
+              "classification:type_argument: low_selected_probability",
+              "classification:type_reaction: low_selected_probability",
+              "spans:end_1: low_selected_probability",
+              "attributes:stance_2: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_1:C1",
+              "source_id": "comment_1",
+              "text": "It fell from 13.2% to 11%",
+              "start": 0,
+              "end": 25,
+              "attribution": "self",
+              "attributed_source_id": "comment_1",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            },
+            {
+              "id": "comment_1:C2",
+              "source_id": "comment_1",
+              "text": "That is an improvement",
+              "start": 27,
+              "end": 49,
+              "attribution": "self",
+              "attributed_source_id": "comment_1",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C2"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "ebe53bca-e46c-567a-8017-e7d353032d64",
+            "execution_mode": "live",
+            "submitted_text": "It fell from 13.2% to 11%. That is an improvement.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "It fell from 13.2% to 11%. That is an improvement.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "It fell from 13.2% to 11%",
+                  "start": 0,
+                  "end": 25,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "none"
+                },
+                {
+                  "text": "That is an improvement",
+                  "start": 27,
+                  "end": 49,
+                  "id": "C2",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "C1"
+                }
+              ],
+              "links": [
+                {
+                  "id": "L1",
+                  "premise_ids": [
+                    "C1"
+                  ],
+                  "conclusion_id": "C2",
+                  "premise_combination": "all_of",
+                  "relation": "asserted_inference",
+                  "inference_kind": "unspecified",
+                  "polarity": "positive",
+                  "connective": null,
+                  "assessment_status": "not_assessed",
+                  "matched_rule_id": null
+                }
+              ],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ". ",
+                    "start": 25,
+                    "end": 27
+                  },
+                  {
+                    "text": ".",
+                    "start": 49,
+                    "end": 50
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "C2:missing connective provenance",
+                "attributes_C2:C2_subject",
+                "joint_relation_C1:marker",
+                "joint_relation_C2:marker",
+                "spans:end_1"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 9,
+                "input_tokens": 27201,
+                "output_tokens": 2759
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "It fell from 13.2% to 11%",
+                "source_context": {},
+                "result_id": null
+              },
+              {
+                "statement_id": "C2",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [
+              {
+                "link_id": "L1",
+                "required_statement_ids": [
+                  "C1",
+                  "C2"
+                ],
+                "gate": "unsupported",
+                "reason": "This relationship structure is not supported for factual gating.",
+                "assessment_status": "not_assessed",
+                "ere_status": "unsupported",
+                "ere_code": null,
+                "ere_message": null,
+                "ere_request": null,
+                "ere_response": null
+              }
+            ],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:31:44.552723Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "An unemployment rate of 11% is still unacceptable.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion",
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "spans:slot_2: unresolved_source_span",
+              "claims: initial_count_retained_mismatch",
+              "classification:count: low_selected_probability",
+              "spans:end_1: low_selected_probability",
+              "spans:start_2: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_2:C1",
+              "source_id": "comment_2",
+              "text": "An unemployment rate of 11% is still unacceptable",
+              "start": 0,
+              "end": 49,
+              "attribution": "self",
+              "attributed_source_id": "comment_2",
+              "endorsement": "asserted",
+              "stance": "refutes",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "81176c7c-650d-546d-8643-2a591cdc5014",
+            "execution_mode": "live",
+            "submitted_text": "An unemployment rate of 11% is still unacceptable.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "An unemployment rate of 11% is still unacceptable.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "An unemployment rate of 11% is still unacceptable",
+                  "start": 0,
+                  "end": 49,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 49,
+                    "end": 50
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "attributes_C1:C1_type",
+                "count:count"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 5,
+                "input_tokens": 5303,
+                "output_tokens": 667
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:31:44.552723Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "My workplace was still laying people off.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "complete",
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [
+            {
+              "id": "comment_3:C1",
+              "source_id": "comment_3",
+              "text": "My workplace was still laying people off",
+              "start": 0,
+              "end": 40,
+              "attribution": "self",
+              "attributed_source_id": "comment_3",
+              "endorsement": "asserted",
+              "stance": "refutes",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "2e2376e1-1217-5eb1-99cf-6546d82aaadc",
+            "execution_mode": "live",
+            "submitted_text": "My workplace was still laying people off.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "My workplace was still laying people off.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "My workplace was still laying people off",
+                  "start": 0,
+                  "end": 40,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 40,
+                    "end": 41
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 7,
+                "input_tokens": 18648,
+                "output_tokens": 1863
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "My workplace was still laying people off",
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:31:44.552723Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "completed",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Anyone disagreeing is an idiot.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "complete",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "reaction"
+            ],
+            "inflammatory_present": true,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [],
+          "analysis": null,
+          "status": "completed",
+          "error_code": null
+        }
+      ],
+      "citations": [
+        {
+          "id": "source:post",
+          "kind": "source",
+          "source_id": "post",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Post author: original contribution"
+        },
+        {
+          "id": "claim:post:C1",
+          "kind": "claim",
+          "source_id": "post",
+          "analysis_id": "5526f073-c582-5193-8db8-7fc3ab74d6e3",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "post / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "claim:post:C2",
+          "kind": "claim",
+          "source_id": "post",
+          "analysis_id": "5526f073-c582-5193-8db8-7fc3ab74d6e3",
+          "statement_id": "C2",
+          "relationship_id": null,
+          "label": "post / C2: factual execution (may be unresolved)"
+        },
+        {
+          "id": "relationship:post:L1",
+          "kind": "relationship",
+          "source_id": "post",
+          "analysis_id": "5526f073-c582-5193-8db8-7fc3ab74d6e3",
+          "statement_id": null,
+          "relationship_id": "L1",
+          "label": "post / L1: factual gate and optional statistical context"
+        },
+        {
+          "id": "source:comment_1",
+          "kind": "source",
+          "source_id": "comment_1",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant A: original contribution"
+        },
+        {
+          "id": "claim:comment_1:C1",
+          "kind": "claim",
+          "source_id": "comment_1",
+          "analysis_id": "ebe53bca-e46c-567a-8017-e7d353032d64",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_1 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "claim:comment_1:C2",
+          "kind": "claim",
+          "source_id": "comment_1",
+          "analysis_id": "ebe53bca-e46c-567a-8017-e7d353032d64",
+          "statement_id": "C2",
+          "relationship_id": null,
+          "label": "comment_1 / C2: factual execution (may be unresolved)"
+        },
+        {
+          "id": "relationship:comment_1:L1",
+          "kind": "relationship",
+          "source_id": "comment_1",
+          "analysis_id": "ebe53bca-e46c-567a-8017-e7d353032d64",
+          "statement_id": null,
+          "relationship_id": "L1",
+          "label": "comment_1 / L1: factual gate and optional statistical context"
+        },
+        {
+          "id": "source:comment_2",
+          "kind": "source",
+          "source_id": "comment_2",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant B: original contribution"
+        },
+        {
+          "id": "claim:comment_2:C1",
+          "kind": "claim",
+          "source_id": "comment_2",
+          "analysis_id": "81176c7c-650d-546d-8643-2a591cdc5014",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_2 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_3",
+          "kind": "source",
+          "source_id": "comment_3",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant C: original contribution"
+        },
+        {
+          "id": "claim:comment_3:C1",
+          "kind": "claim",
+          "source_id": "comment_3",
+          "analysis_id": "2e2376e1-1217-5eb1-99cf-6546d82aaadc",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_3 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_4",
+          "kind": "source",
+          "source_id": "comment_4",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant D: original contribution"
+        }
+      ],
+      "roles": {
+        "support": {
+          "status": "completed",
+          "role": "support",
+          "summary": [
+            {
+              "text": "The discussion centers on whether a decrease in unemployment implies that the employment problem was solved, with the post author and Participant A asserting that falling unemployment constitutes an improvement.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "claim:comment_1:C2"
+              ]
+            },
+            {
+              "text": "In response, Participant B questions whether an 11% rate is acceptable, while Participant C reports ongoing layoffs at their specific workplace.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1",
+                "source:comment_3",
+                "claim:comment_3:C1"
+              ]
+            }
+          ],
+          "contributions": [
+            {
+              "source_id": "post",
+              "summary": {
+                "text": "The post author asserts that unemployment fell and concludes that the employment problem was solved.",
+                "citation_ids": [
+                  "source:post",
+                  "claim:post:C1",
+                  "claim:post:C2",
+                  "relationship:post:L1"
+                ]
+              },
+              "assessment": {
+                "text": "The claim that unemployment fell was not grounded and needs clarification regarding its measure, dates, or calculation, leaving it unresolved. The non-quantitative assertion that the problem was solved was skipped by the factual verifier, and the connecting structure is not supported by the engine for factual gating.",
+                "citation_ids": [
+                  "claim:post:C1",
+                  "claim:post:C2",
+                  "relationship:post:L1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_1",
+              "summary": {
+                "text": "Participant A supports the post by reporting that unemployment fell from 13.2% to 11% and characterizing this drop as an improvement.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1",
+                  "claim:comment_1:C2",
+                  "relationship:comment_1:L1"
+                ]
+              },
+              "assessment": {
+                "text": "The historical numerical claim of a decline from 13.2% to 11% needs clarification regarding dates and context, leaving it unresolved. The evaluation that this represents an improvement was skipped by the factual checker as a non-quantitative statement, and the relationship structure is unsupported for factual gating.",
+                "citation_ids": [
+                  "claim:comment_1:C1",
+                  "claim:comment_1:C2",
+                  "relationship:comment_1:L1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_2",
+              "summary": {
+                "text": "Participant B expresses a counter-position, asserting that an unemployment rate of 11% remains unacceptable.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              },
+              "assessment": {
+                "text": "This assertion articulates a normative value threshold regarding what rate is acceptable rather than a resolved factual finding, and it was skipped by the factual verifier as a non-quantitative statement.",
+                "citation_ids": [
+                  "claim:comment_2:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_3",
+              "summary": {
+                "text": "Participant C disputes the post's conclusion by reporting that their workplace was still laying people off.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1"
+                ]
+              },
+              "assessment": {
+                "text": "This report reflects an anecdote restricted to Participant C's specific workplace and cannot be extrapolated to national conditions. Additionally, the statement was not grounded and needs clarification on dates and measures, leaving it factually unresolved.",
+                "citation_ids": [
+                  "claim:comment_3:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_4",
+              "summary": {
+                "text": "Participant D reacts aggressively by calling anyone who disagrees an idiot.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              },
+              "assessment": {
+                "text": "This contribution is an inflammatory reaction that contains no factual claims, evidence, or substantive economic arguments.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              }
+            }
+          ],
+          "conclusion": [
+            {
+              "text": "A supporting case relies on the proposition that unemployment decreased, reinforced by Participant A's cited decline from 13.2% to 11%; however, both numerical claims remain factually unresolved due to missing dates and grounding.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:comment_1:C1"
+              ]
+            },
+            {
+              "text": "Even if the drop occurred, the conclusion that the employment problem was solved is directly challenged by Participant B's normative assessment that an 11% rate is unacceptable and Participant C's report of workplace layoffs.",
+              "citation_ids": [
+                "claim:post:C2",
+                "claim:comment_2:C1",
+                "claim:comment_3:C1"
+              ]
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "prompt_version": "discussion-grounded-roles-3",
+          "error_code": null,
+          "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+          "input_tokens": 4750,
+          "output_tokens": 2650,
+          "semantic_status": "not_evaluated"
+        },
+        "oppose": {
+          "status": "completed",
+          "role": "oppose",
+          "summary": [
+            {
+              "text": "The main post asserts that a drop in unemployment meant the employment problem was solved, a position supported by Participant A's report of a drop from 13.2% to 11% and Participant D's dismissive reaction.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1",
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "source:comment_4"
+              ]
+            },
+            {
+              "text": "Opposing arguments challenge the post's conclusion on normative and localized factual grounds: Participant B argues that an 11% unemployment rate remains unacceptable, while Participant C reports ongoing layoffs at their specific workplace.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1",
+                "source:comment_3",
+                "claim:comment_3:C1"
+              ]
+            }
+          ],
+          "contributions": [
+            {
+              "source_id": "post",
+              "summary": {
+                "text": "The Post author asserts that unemployment fell and infers that the employment problem was consequently solved.",
+                "citation_ids": [
+                  "source:post",
+                  "claim:post:C1",
+                  "claim:post:C2",
+                  "relationship:post:L1"
+                ]
+              },
+              "assessment": {
+                "text": "The factual claim that unemployment fell was not grounded because measures and dates were missing, leaving it unresolved, while the evaluative claim that the problem was solved was skipped by the factual verifier. The inferential link between the two statements is structurally unsupported for automated gating and was not logically assessed.",
+                "citation_ids": [
+                  "claim:post:C1",
+                  "claim:post:C2",
+                  "relationship:post:L1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_1",
+              "summary": {
+                "text": "Participant A reports that unemployment decreased from 13.2% to 11%, characterizing this change as an improvement.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1",
+                  "claim:comment_1:C2",
+                  "relationship:comment_1:L1"
+                ]
+              },
+              "assessment": {
+                "text": "The numerical assertion lacks grounding context such as timeframe or jurisdiction, leaving its factual status unresolved, while the characterization of the change as an improvement is an evaluative judgment skipped by the factual verifier. The relationship linking these statements was not evaluated by the engine.",
+                "citation_ids": [
+                  "claim:comment_1:C1",
+                  "claim:comment_1:C2",
+                  "relationship:comment_1:L1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_2",
+              "summary": {
+                "text": "Participant B asserts that an unemployment rate of 11% is still unacceptable, offering a normative standard that rejects the premise that the issue is resolved.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              },
+              "assessment": {
+                "text": "Participant B's statement represents a normative criterion regarding acceptable unemployment levels rather than a quantitative verification failure, and as a non-quantitative claim, it was skipped by the factual verifier.",
+                "citation_ids": [
+                  "claim:comment_2:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_3",
+              "summary": {
+                "text": "Participant C offers personal testimony indicating that layoffs were still occurring within their own workplace.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1"
+                ]
+              },
+              "assessment": {
+                "text": "Participant C's report constitutes an anecdote limited to their specific workplace, which cannot establish widespread or national conditions; furthermore, because it lacked grounding data such as dates or employer details, its factual status remains unresolved.",
+                "citation_ids": [
+                  "claim:comment_3:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_4",
+              "summary": {
+                "text": "Participant D expresses hostility toward anyone who disagrees with the post without providing substantive claims or evidence.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              },
+              "assessment": {
+                "text": "Participant D's contribution consists entirely of an inflammatory reaction and contains no factual assertions or arguments to evaluate.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              }
+            }
+          ],
+          "conclusion": [
+            {
+              "text": "The case against the post centers on the substantive normative objection that an 11% rate remains unacceptable, directly contesting whether a reduction in joblessness equates to solving the employment problem.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C2",
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            },
+            {
+              "text": "However, the opposing case does not achieve a complete factual refutation: Participant C's workplace experience is strictly local and factually ungrounded, while neither the post's broad conclusion nor Participant A's cited figures have been conclusively verified.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:comment_1:C1",
+                "claim:comment_3:C1"
+              ]
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "prompt_version": "discussion-grounded-roles-3",
+          "error_code": null,
+          "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+          "input_tokens": 4751,
+          "output_tokens": 1746,
+          "semantic_status": "not_evaluated"
+        },
+        "arbiter": {
+          "status": "pending",
+          "role": "arbiter",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        }
+      },
+      "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+      "warnings": [
+        "Supplied author labels identify sources, not authenticated people.",
+        "Classification and expressed stance are model interpretations, not factual verdicts.",
+        "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+        "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+        "ERE is optional frozen in-sample statistical context; relationship validity and causation remain unassessed.",
+        "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+      ]
+    },
+    "error_code": null,
+    "warnings": [],
+    "status_url": "/api/v1/discussions/56da44e921e1bbe18b74781f8bd423d7"
+  }
+}

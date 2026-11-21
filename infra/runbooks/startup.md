@@ -50,6 +50,11 @@ Use **Single claim** for backend analysis. **Discussion · Demo** and
 **Screenshot · Demo** are explicit browser demos; there is no fixture/live
 environment switch and failures do not activate demo data.
 
+The optional **Discussion · Live** path uses its own durable job API and worker.
+It is disabled in the normal stack. Follow the [Discussion runbook](discussion.md)
+for the separate Compose override, local owner identity, provider configuration
+and evidence requirements; the two existing demo modes remain separate.
+
 The trained MiniLM reranker runs inside RAG, in `active` mode by default.
 Follow [export/setup](../../services/rag_api/README.md#candidate-reranker), then
 check `/ready.reranker.mode`, `available` and `policy_version`. Missing weights

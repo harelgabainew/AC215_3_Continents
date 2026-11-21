@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-11-21T10:24:39.759675+00:00",
+  "image_name": "antagonist-discussion-ml-runtime",
+  "image_id": "sha256:33137db88309554ddfe5405143348f9bb7e9eb19650634cbde5269b7a843bfb4",
+  "image_created": "2026-11-21T10:15:46.466455058Z",
+  "exit_code": 0,
+  "audit": {
+    "scope": "first-party application files; third-party .venv excluded",
+    "file_count": 56,
+    "violations": [],
+    "passed": true,
+    "component": "ml",
+    "expected_entrypoint_present": true
+  }
+}

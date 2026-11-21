@@ -10,6 +10,21 @@ is not a runtime test run.
 
 ## Start here
 
+**November 21 Discussion Live follow-up:** the [current workflow](architecture/discussion-verification-flow.md)
+and [release evidence](milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
+record the enabled bounded local preview, matching UI, real Load example, five
+actual development jobs with all 15 report roles completed, and residual wording
+and interpretation limitations. Earlier failed attempts are preserved. See the
+[operations runbook](../infra/runbooks/discussion.md) and
+[existing-team cloud handoff](../infra/runbooks/discussion-cloud-handoff.md).
+Cloud state/IAM access, hosted execution and broader model-quality acceptance
+remain open. Existing demos are preserved.
+
+**MS4 planning, November 16:** the [implementation plan](milestones/ms4/PLAN_MS4.md)
+and [collected requirements](milestones/ms4/MS4_NOTES.md) now describe the requested
+next milestone. They are proposals and inputs, not changes to the implemented
+architecture or new validation evidence.
+
 1. [Root README](../README.md): what runs, setup, examples and dated validation.
 2. [Current architecture](architecture/current-technical-architecture.md) and
    [verification flow](architecture/claim-verification-flow.md): implemented boundaries.
@@ -37,11 +52,13 @@ notebook-to-application changes, evidence and remaining modeling decisions.
 |---|---|
 | [Technical architecture](architecture/current-technical-architecture.md) | Active services, modules, storage and interfaces |
 | [Verification flow](architecture/claim-verification-flow.md) | Jev extraction, typed grounding, observations, independent verdicts and relationship gates |
+| [Discussion flow](architecture/discussion-verification-flow.md) | Source attribution, durable stages, complete evidence, optional cases/arbiter, partial results and release limits |
 | [Contracts](../packages/contracts/README.md) | Executable schema authority, generated consumers and compatibility |
 | [Frontend](../apps/web/README.md), [API](../services/api/README.md), [RAG](../services/rag_api/README.md), [ML](../ml/README.md) | Component behavior, commands and implementation limits |
 | [Cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md), [web deployment](../apps/pulumi/README.md), [auth](../services/auth/pulumi/README.md), [Vertex pipeline](../services/ere/vertexpipeline/README.md) | Dated deployed resources, access, ERE workflow and remaining training/serving limits |
 | [Environment](engineering/environment-setup.md) | Per-project locks, toolchains and platform notes |
 | [Startup](../infra/runbooks/startup.md), [troubleshooting](../infra/runbooks/troubleshooting.md), [restore](../infra/runbooks/restore.md), [credentials](../infra/runbooks/credentials.md) | Implemented local procedures |
+| [Discussion operations](../infra/runbooks/discussion.md) | Optional worker/SQLite startup, Vertex credentials, redacted traces, cloud preparation and rollback |
 | [Test guide](../tests/README.md) and [script inventory](../scripts/README.md) | Actual checks, opt-ins and evidence limits |
 | [Research index](research/README.md) | Model/data cards, dated evaluation and reproducibility |
 | [Current data inventory](data-inventory.md) and [versioning guide](../data/README.md) | Exact observed datasets/artifacts, Git integrity checks, DVC recovery and publication status |

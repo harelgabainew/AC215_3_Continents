@@ -1,0 +1,68 @@
+# Opt-in local Discussion runtime. Use `just discussion-up` after configuring
+# backend credentials. Normal `docker compose up` preserves the existing flow.
+x-discussion-environment: &discussion-environment
+  # Discussion starts the ERE profile. A separate override avoids inheriting an
+  # intentionally blank Single claim ERE_API_URL; an explicit empty value disables it.
+  ERE_API_URL: ${DISCUSSION_ERE_API_URL-http://ere:8003}
+  DISCUSSION_ENABLED: "true"
+  DISCUSSION_STORE: sqlite
+  DISCUSSION_SQLITE_PATH: /app/state/discussions.sqlite3
+  # This explicit local principal is rejected by the backend in cloud runtimes.
+  DISCUSSION_DEVELOPMENT_UID: ${DISCUSSION_DEVELOPMENT_UID:-local-user}
+  DISCUSSION_SYNTHESIS_ENABLED: ${DISCUSSION_SYNTHESIS_ENABLED:-false}
+  DISCUSSION_DISPATCH_ENABLED: "true"
+  DISCUSSION_STAGE_TIMEOUT_SECONDS: ${DISCUSSION_STAGE_TIMEOUT_SECONDS:-900}
+  DISCUSSION_JOB_TIMEOUT_SECONDS: ${DISCUSSION_JOB_TIMEOUT_SECONDS:-7200}
+  DISCUSSION_LEASE_SECONDS: ${DISCUSSION_LEASE_SECONDS:-120}
+  DISCUSSION_RETENTION_SECONDS: ${DISCUSSION_RETENTION_SECONDS:-604800}
+  DISCUSSION_MAX_ACTIVE_JOBS: ${DISCUSSION_MAX_ACTIVE_JOBS:-2}
+  DISCUSSION_MAX_DAILY_JOBS: ${DISCUSSION_MAX_DAILY_JOBS:-20}
+  DISCUSSION_MAX_ATTEMPTS: ${DISCUSSION_MAX_ATTEMPTS:-2}
+  DISCUSSION_GENERATION_PROVIDER: ${DISCUSSION_GENERATION_PROVIDER:-disabled}
+  DISCUSSION_GENERATION_BASE_URL: ${DISCUSSION_GENERATION_BASE_URL:-}
+  DISCUSSION_GENERATION_MODEL: ${DISCUSSION_GENERATION_MODEL:-}
+  DISCUSSION_GENERATION_TIMEOUT: ${DISCUSSION_GENERATION_TIMEOUT:-240}
+  DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS: ${DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS:-4096}
+  DISCUSSION_GENERATION_CONTEXT_TOKENS: ${DISCUSSION_GENERATION_CONTEXT_TOKENS:-65536}
+  DISCUSSION_VERTEX_PROJECT: ${DISCUSSION_VERTEX_PROJECT:-}
+  DISCUSSION_VERTEX_LOCATION: ${DISCUSSION_VERTEX_LOCATION:-global}
+
+services:
+  api:
+    image: the-antagonist-api
+    environment:
+      <<: *discussion-environment
+    volumes:
+      - discussion-state:/app/state
+
+  discussion_worker:
+    image: the-antagonist-api
+    profiles: [discussion]
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: runtime
+    command: ["python", "-m", "antagonist_api.discussion_worker", "--local"]
+    restart: unless-stopped
+    depends_on:
+      rag_api:
+        condition: service_healthy
+    environment:
+      <<: *discussion-environment
+      FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY in the root .env}
+      JEV_API_KEY: ${JEV_API_KEY:?Set JEV_API_KEY in the root .env}
+      RAG_API_URL: http://rag_api:8001
+      DISCUSSION_GENERATION_API_KEY: ${DISCUSSION_GENERATION_API_KEY:-}
+    volumes:
+      - discussion-state:/app/state
+    # No public worker, database or generator port. Existing web/API ports remain
+    # loopback-only in compose.yaml; do not expose this development principal.
+    healthcheck:
+      test: ["CMD", "python", "-m", "antagonist_api.discussion_worker", "--healthcheck"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  discussion-state:

@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-11-19T21:58:07.234945+00:00",
+  "evidence": "results/evidence-01",
+  "evidence_manifest_sha256": "3ebc9b065a00e40352460613836fefdd365f3e120eb7284c0ca39f95927b98a9",
+  "model": "qwen2.5:14b-instruct-q4_K_M",
+  "prompt_version": "complete-discussion-cases-v1",
+  "repair_once": true,
+  "generation_attempt_limit": 18,
+  "provider_retries": 0
+}

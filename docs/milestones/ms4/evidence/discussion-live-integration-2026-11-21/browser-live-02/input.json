@@ -1,0 +1,36 @@
+{
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "U.S. unemployment increased from May to June 2020.",
+    "reply_to": null
+  },
+  "comments": [
+    {
+      "id": "c1",
+      "author": "Participant A",
+      "text": "Exactly. Unemployment went up.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c2",
+      "author": "Participant B",
+      "text": "Everyone I know was struggling to find work.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c3",
+      "author": "Participant C",
+      "text": "Unemployment fell from 13.2% to 11%.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c4",
+      "author": "Participant D",
+      "text": "Absolutely right! 👍",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

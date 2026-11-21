@@ -1,0 +1,90 @@
+{
+  "arm": "engine",
+  "source_id": "c3",
+  "request_id": "dh-0f973c58287c45538297a645063ad286",
+  "started_at": "2026-11-19T21:54:47.705499+00:00",
+  "status": "ok",
+  "response": {
+    "schema_version": "0.10.0",
+    "analysis_id": "223d91bf-6b9b-49aa-9304-5d5bc8aff54e",
+    "execution_mode": "live",
+    "submitted_text": "Unemployment fell from 13.2% to 11%.",
+    "snapshot_id": null,
+    "model_version": "cross-encoder-16cd8f0835fdc919",
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Unemployment fell from 13.2% to 11%.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Unemployment fell from 13.2% to 11%",
+          "start": 0,
+          "end": 35,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "none",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 35,
+            "end": 36
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "spans:end_1"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 7,
+        "input_tokens": 20309,
+        "output_tokens": 1904
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "needs_clarification",
+        "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+        "resolved_text": "Unemployment fell from 13.2% to 11%",
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-19T21:54:47.707550Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "http_status": 200,
+  "echoed_request_id": "dh-0f973c58287c45538297a645063ad286",
+  "duration_seconds": 1.648
+}

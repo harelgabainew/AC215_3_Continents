@@ -1,0 +1,49 @@
+{
+  "provenance": "Authored after live-v1 failure, explicit-date diagnostic control only; not held-out evidence",
+  "cases": [
+    {
+      "id": "MS4-CONTROL-018",
+      "family": "relative_date",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE fell from May 2020 to June 2020.",
+      "reference_date": "2020-07-15",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE fell from May 2020 to June 2020",
+            "start": 0,
+            "end": 38,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "With reference date July 15 2020 in UTC, last month resolves to June 2020; this is interpretation anchoring, not a historical vintage request.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    }
+  ]
+}

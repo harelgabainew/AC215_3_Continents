@@ -1,0 +1,292 @@
+﻿{
+    "checked_utc":  "2026-11-21T11:42:10.7713391Z",
+    "evidence_class":  "actual local HTTP and SQLite; not cloud",
+    "created":  {
+                    "schema_version":  "discussion-1.0",
+                    "job_id":  "22de25fee618db349263d0627531d154",
+                    "input_revision":  "f4a075ca0a30da47d81c5267ca9a4dc2550a1ac69ef6e05ae0dfec829c427089",
+                    "revision":  1,
+                    "status":  "queued",
+                    "created_at":  "2026-11-21T11:42:10.655083Z",
+                    "updated_at":  "2026-11-21T11:42:10.655083Z",
+                    "expires_at":  "2026-11-28T11:42:10.655083Z",
+                    "deadline_at":  "2026-11-21T13:42:10.655083Z",
+                    "time_context":  {
+                                         "analyzed_at":  "2026-11-21T11:42:10.655083Z",
+                                         "reference_date":  "2026-11-21",
+                                         "time_zone":  "UTC",
+                                         "reference_source":  "user_supplied",
+                                         "week_starts_on":  "Monday",
+                                         "observation_policy":  "exact_periods"
+                                     },
+                    "request":  {
+                                    "schema_version":  "discussion-1.0",
+                                    "main_post":  {
+                                                      "id":  "post",
+                                                      "author":  "Validation",
+                                                      "text":  "This is a cancellation check.",
+                                                      "reply_to":  null
+                                                  },
+                                    "comments":  [
+                                                     {
+                                                         "id":  "comment_1",
+                                                         "author":  "Validation reply",
+                                                         "text":  "Keep the original input available.",
+                                                         "reply_to":  "post"
+                                                     }
+                                                 ],
+                                    "reference_date":  "2026-11-21",
+                                    "time_zone":  "UTC"
+                                },
+                    "stages":  [
+                                   {
+                                       "id":  "classify:post",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "verify:post",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "classify:comment_1",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "verify:comment_1",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "assemble",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "support",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "oppose",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   },
+                                   {
+                                       "id":  "arbiter",
+                                       "status":  "pending",
+                                       "attempts":  0,
+                                       "error_code":  null
+                                   }
+                               ],
+                    "result":  null,
+                    "error_code":  null,
+                    "warnings":  [
+
+                                 ],
+                    "status_url":  "/api/v1/discussions/22de25fee618db349263d0627531d154"
+                },
+    "cancelled":  {
+                      "schema_version":  "discussion-1.0",
+                      "job_id":  "22de25fee618db349263d0627531d154",
+                      "input_revision":  "f4a075ca0a30da47d81c5267ca9a4dc2550a1ac69ef6e05ae0dfec829c427089",
+                      "revision":  2,
+                      "status":  "cancelled",
+                      "created_at":  "2026-11-21T11:42:10.655083Z",
+                      "updated_at":  "2026-11-21T11:42:10.721448Z",
+                      "expires_at":  "2026-11-28T11:42:10.655083Z",
+                      "deadline_at":  "2026-11-21T13:42:10.655083Z",
+                      "time_context":  {
+                                           "analyzed_at":  "2026-11-21T11:42:10.655083Z",
+                                           "reference_date":  "2026-11-21",
+                                           "time_zone":  "UTC",
+                                           "reference_source":  "user_supplied",
+                                           "week_starts_on":  "Monday",
+                                           "observation_policy":  "exact_periods"
+                                       },
+                      "request":  {
+                                      "schema_version":  "discussion-1.0",
+                                      "main_post":  {
+                                                        "id":  "post",
+                                                        "author":  "Validation",
+                                                        "text":  "This is a cancellation check.",
+                                                        "reply_to":  null
+                                                    },
+                                      "comments":  [
+                                                       {
+                                                           "id":  "comment_1",
+                                                           "author":  "Validation reply",
+                                                           "text":  "Keep the original input available.",
+                                                           "reply_to":  "post"
+                                                       }
+                                                   ],
+                                      "reference_date":  "2026-11-21",
+                                      "time_zone":  "UTC"
+                                  },
+                      "stages":  [
+                                     {
+                                         "id":  "classify:post",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "verify:post",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "classify:comment_1",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "verify:comment_1",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "assemble",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "support",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "oppose",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     },
+                                     {
+                                         "id":  "arbiter",
+                                         "status":  "pending",
+                                         "attempts":  0,
+                                         "error_code":  null
+                                     }
+                                 ],
+                      "result":  null,
+                      "error_code":  "CANCELLED",
+                      "warnings":  [
+
+                                   ],
+                      "status_url":  "/api/v1/discussions/22de25fee618db349263d0627531d154"
+                  },
+    "idempotent_repeat":  {
+                              "schema_version":  "discussion-1.0",
+                              "job_id":  "22de25fee618db349263d0627531d154",
+                              "input_revision":  "f4a075ca0a30da47d81c5267ca9a4dc2550a1ac69ef6e05ae0dfec829c427089",
+                              "revision":  2,
+                              "status":  "cancelled",
+                              "created_at":  "2026-11-21T11:42:10.655083Z",
+                              "updated_at":  "2026-11-21T11:42:10.721448Z",
+                              "expires_at":  "2026-11-28T11:42:10.655083Z",
+                              "deadline_at":  "2026-11-21T13:42:10.655083Z",
+                              "time_context":  {
+                                                   "analyzed_at":  "2026-11-21T11:42:10.655083Z",
+                                                   "reference_date":  "2026-11-21",
+                                                   "time_zone":  "UTC",
+                                                   "reference_source":  "user_supplied",
+                                                   "week_starts_on":  "Monday",
+                                                   "observation_policy":  "exact_periods"
+                                               },
+                              "request":  {
+                                              "schema_version":  "discussion-1.0",
+                                              "main_post":  {
+                                                                "id":  "post",
+                                                                "author":  "Validation",
+                                                                "text":  "This is a cancellation check.",
+                                                                "reply_to":  null
+                                                            },
+                                              "comments":  [
+                                                               {
+                                                                   "id":  "comment_1",
+                                                                   "author":  "Validation reply",
+                                                                   "text":  "Keep the original input available.",
+                                                                   "reply_to":  "post"
+                                                               }
+                                                           ],
+                                              "reference_date":  "2026-11-21",
+                                              "time_zone":  "UTC"
+                                          },
+                              "stages":  [
+                                             {
+                                                 "id":  "classify:post",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "verify:post",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "classify:comment_1",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "verify:comment_1",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "assemble",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "support",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "oppose",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             },
+                                             {
+                                                 "id":  "arbiter",
+                                                 "status":  "pending",
+                                                 "attempts":  0,
+                                                 "error_code":  null
+                                             }
+                                         ],
+                              "result":  null,
+                              "error_code":  "CANCELLED",
+                              "warnings":  [
+
+                                           ],
+                              "status_url":  "/api/v1/discussions/22de25fee618db349263d0627531d154"
+                          },
+    "assertions":  {
+                       "all_stages_unstarted":  true,
+                       "cancelled":  true,
+                       "queued_before_cancel":  true,
+                       "same_id":  true
+                   }
+}

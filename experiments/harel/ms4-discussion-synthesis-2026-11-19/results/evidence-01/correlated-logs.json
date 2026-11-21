@@ -1,0 +1,3024 @@
+{
+  "events": [
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:39,672",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 273,
+        "call_count": 1,
+        "input_tokens": 611,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:39,879",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 207,
+        "call_count": 2,
+        "input_tokens": 2389,
+        "output_tokens": 290,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:40,085",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 205,
+        "call_count": 3,
+        "input_tokens": 3705,
+        "output_tokens": 525,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:40,253",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 167,
+        "call_count": 4,
+        "input_tokens": 4315,
+        "output_tokens": 601,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:40,468",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 215,
+        "call_count": 5,
+        "input_tokens": 5345,
+        "output_tokens": 666,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:42,936",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 232,
+        "call_count": 6,
+        "input_tokens": 13760,
+        "output_tokens": 1461,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:43,169",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 233,
+        "call_count": 7,
+        "input_tokens": 21084,
+        "output_tokens": 1979,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:44,889",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "385dd8a5-593e-4ed8-b4ca-08b74168e364",
+        "statement_count": 1,
+        "result_count": 1,
+        "duration_ms": 5523,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:44,891",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 5550.9,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:45,152",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 227,
+        "call_count": 1,
+        "input_tokens": 605,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:45,358",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 207,
+        "call_count": 2,
+        "input_tokens": 1947,
+        "output_tokens": 226,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:45,565",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 205,
+        "call_count": 3,
+        "input_tokens": 3201,
+        "output_tokens": 461,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:45,756",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 191,
+        "call_count": 4,
+        "input_tokens": 3797,
+        "output_tokens": 537,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:45,965",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 209,
+        "call_count": 5,
+        "input_tokens": 4807,
+        "output_tokens": 602,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,375",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 215,
+        "call_count": 6,
+        "input_tokens": 12311,
+        "output_tokens": 1263,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,619",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 244,
+        "call_count": 7,
+        "input_tokens": 19302,
+        "output_tokens": 1776,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,623",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "bee957f5-e9c5-4159-9721-f6b783bd0902",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1704,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,624",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1706.3,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,836",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 200,
+        "call_count": 1,
+        "input_tokens": 605,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,043",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 207,
+        "call_count": 2,
+        "input_tokens": 2259,
+        "output_tokens": 274,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,223",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 180,
+        "call_count": 3,
+        "input_tokens": 3527,
+        "output_tokens": 510,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,470",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 247,
+        "call_count": 4,
+        "input_tokens": 4125,
+        "output_tokens": 586,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,700",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 230,
+        "call_count": 5,
+        "input_tokens": 5141,
+        "output_tokens": 651,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,701",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "50735e18-0b05-4956-80e5-33e07a873b22",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1069,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,702",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1070.5,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-32a34c704f874363b7aa47307f996c1b"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:47,961",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 250,
+        "call_count": 1,
+        "input_tokens": 613,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,171",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 210,
+        "call_count": 2,
+        "input_tokens": 2296,
+        "output_tokens": 274,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,348",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 177,
+        "call_count": 3,
+        "input_tokens": 3631,
+        "output_tokens": 509,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,528",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 179,
+        "call_count": 4,
+        "input_tokens": 4246,
+        "output_tokens": 585,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,707",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 179,
+        "call_count": 5,
+        "input_tokens": 5285,
+        "output_tokens": 650,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:49,118",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 257,
+        "call_count": 6,
+        "input_tokens": 13182,
+        "output_tokens": 1385,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:49,351",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 232,
+        "call_count": 7,
+        "input_tokens": 20309,
+        "output_tokens": 1904,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:49,352",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "223d91bf-6b9b-49aa-9304-5d5bc8aff54e",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1645,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:49,352",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1645.6,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:52,628",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 230,
+        "call_count": 1,
+        "input_tokens": 609,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:52,833",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 204,
+        "call_count": 2,
+        "input_tokens": 3478,
+        "output_tokens": 504,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:53,055",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 222,
+        "call_count": 3,
+        "input_tokens": 4822,
+        "output_tokens": 755,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:53,268",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 213,
+        "call_count": 4,
+        "input_tokens": 6167,
+        "output_tokens": 1007,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:53,453",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 185,
+        "call_count": 5,
+        "input_tokens": 6834,
+        "output_tokens": 1094,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:53,668",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 214,
+        "call_count": 6,
+        "input_tokens": 8356,
+        "output_tokens": 1220,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:53,871",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 203,
+        "call_count": 7,
+        "input_tokens": 9941,
+        "output_tokens": 1360,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,272",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 247,
+        "call_count": 8,
+        "input_tokens": 17357,
+        "output_tokens": 1991,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,503",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 231,
+        "call_count": 9,
+        "input_tokens": 24473,
+        "output_tokens": 2506,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,504",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "17034b35-da4e-41e8-94df-5e1aeb9ac43b",
+        "statement_count": 2,
+        "result_count": 0,
+        "duration_ms": 2110,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,505",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 2111.0,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,751",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 234,
+        "call_count": 1,
+        "input_tokens": 615,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,969",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 218,
+        "call_count": 2,
+        "input_tokens": 4192,
+        "output_tokens": 649,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:55,167",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 197,
+        "call_count": 3,
+        "input_tokens": 5598,
+        "output_tokens": 900,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:55,380",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 213,
+        "call_count": 4,
+        "input_tokens": 6969,
+        "output_tokens": 1153,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:55,568",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 188,
+        "call_count": 5,
+        "input_tokens": 7650,
+        "output_tokens": 1240,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:55,799",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 231,
+        "call_count": 6,
+        "input_tokens": 9199,
+        "output_tokens": 1366,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,013",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 213,
+        "call_count": 7,
+        "input_tokens": 10801,
+        "output_tokens": 1507,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,429",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 231,
+        "call_count": 8,
+        "input_tokens": 19329,
+        "output_tokens": 2238,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,654",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 225,
+        "call_count": 9,
+        "input_tokens": 27200,
+        "output_tokens": 2759,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,894",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "role_check",
+        "model": "jev-1.14.0",
+        "duration_ms": 240,
+        "call_count": 10,
+        "input_tokens": 31497,
+        "output_tokens": 2801,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,895",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "052af151-2b08-4b65-a509-3f220948ceab",
+        "statement_count": 2,
+        "result_count": 0,
+        "duration_ms": 2381,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,895",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 2382.2,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,142",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 221,
+        "call_count": 1,
+        "input_tokens": 608,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,329",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 187,
+        "call_count": 2,
+        "input_tokens": 2383,
+        "output_tokens": 290,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,527",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 197,
+        "call_count": 3,
+        "input_tokens": 3675,
+        "output_tokens": 526,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,733",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 207,
+        "call_count": 4,
+        "input_tokens": 4279,
+        "output_tokens": 602,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,924",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 191,
+        "call_count": 5,
+        "input_tokens": 5304,
+        "output_tokens": 667,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,926",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "5f947318-0ff4-44e2-b2d2-10399af3a6ea",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1008,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:57,926",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1009.2,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-b719f978995e4c7cbab6a7c4da9ea2b3"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:58,161",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 226,
+        "call_count": 1,
+        "input_tokens": 604,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:58,353",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 192,
+        "call_count": 2,
+        "input_tokens": 2157,
+        "output_tokens": 258,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:58,552",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 199,
+        "call_count": 3,
+        "input_tokens": 3417,
+        "output_tokens": 493,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:58,748",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 196,
+        "call_count": 4,
+        "input_tokens": 4013,
+        "output_tokens": 569,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:58,926",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 178,
+        "call_count": 5,
+        "input_tokens": 5025,
+        "output_tokens": 634,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,277",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 212,
+        "call_count": 6,
+        "input_tokens": 12097,
+        "output_tokens": 1347,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,518",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 241,
+        "call_count": 7,
+        "input_tokens": 18650,
+        "output_tokens": 1863,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,519",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "7096767a-abd0-49e3-8672-20d2e4c9e0b6",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1588,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,519",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1588.6,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:03,346",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 237,
+        "call_count": 1,
+        "input_tokens": 606,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:03,564",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 218,
+        "call_count": 2,
+        "input_tokens": 3482,
+        "output_tokens": 504,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:03,760",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 197,
+        "call_count": 3,
+        "input_tokens": 4823,
+        "output_tokens": 756,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:03,995",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 235,
+        "call_count": 4,
+        "input_tokens": 6161,
+        "output_tokens": 1007,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:04,237",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 242,
+        "call_count": 5,
+        "input_tokens": 6825,
+        "output_tokens": 1096,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:04,434",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 197,
+        "call_count": 6,
+        "input_tokens": 8351,
+        "output_tokens": 1222,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:04,636",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 201,
+        "call_count": 7,
+        "input_tokens": 9938,
+        "output_tokens": 1361,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:04,636",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "7d7b8ebd-3f22-4b43-88bd-f44832bbdd75",
+        "statement_count": 2,
+        "result_count": 0,
+        "duration_ms": 1531,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:04,636",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1531.9,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-fc1320efe26f496ba6757ad032d0985e"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:04,884",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 237,
+        "call_count": 1,
+        "input_tokens": 605,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:05,081",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 197,
+        "call_count": 2,
+        "input_tokens": 2153,
+        "output_tokens": 258,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:05,360",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 278,
+        "call_count": 3,
+        "input_tokens": 3421,
+        "output_tokens": 494,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:05,528",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 168,
+        "call_count": 4,
+        "input_tokens": 4019,
+        "output_tokens": 570,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:05,768",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 240,
+        "call_count": 5,
+        "input_tokens": 5034,
+        "output_tokens": 635,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:05,769",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "9445746e-f6ce-46ca-baa1-b3aadcd1a386",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1125,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:05,769",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1126.4,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-38a10445568e4ddbaa61965f1090af98"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,002",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 221,
+        "call_count": 1,
+        "input_tokens": 604,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,195",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 193,
+        "call_count": 2,
+        "input_tokens": 1963,
+        "output_tokens": 226,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,388",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 193,
+        "call_count": 3,
+        "input_tokens": 3223,
+        "output_tokens": 462,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,597",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 208,
+        "call_count": 4,
+        "input_tokens": 3819,
+        "output_tokens": 538,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,790",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 193,
+        "call_count": 5,
+        "input_tokens": 4832,
+        "output_tokens": 603,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,791",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "0cc8148d-8c79-4f7b-b96d-7ff77ed687c0",
+        "statement_count": 1,
+        "result_count": 0,
+        "duration_ms": 1014,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:06,792",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 1015.2,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-f70c6b6f173343f9a919ded6913e2fed"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:07,043",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 242,
+        "call_count": 1,
+        "input_tokens": 619,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:07,272",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "spans",
+        "model": "jev-1.14.0",
+        "duration_ms": 229,
+        "call_count": 2,
+        "input_tokens": 4912,
+        "output_tokens": 795,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:07,472",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 200,
+        "call_count": 3,
+        "input_tokens": 6341,
+        "output_tokens": 1046,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:07,683",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "attributes_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 210,
+        "call_count": 4,
+        "input_tokens": 7729,
+        "output_tokens": 1298,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:07,868",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "groups",
+        "model": "jev-1.14.0",
+        "duration_ms": 185,
+        "call_count": 5,
+        "input_tokens": 8417,
+        "output_tokens": 1385,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,112",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C1",
+        "model": "jev-1.14.0",
+        "duration_ms": 244,
+        "call_count": 6,
+        "input_tokens": 9973,
+        "output_tokens": 1511,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,322",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "joint_relation_C2",
+        "model": "jev-1.14.0",
+        "duration_ms": 210,
+        "call_count": 7,
+        "input_tokens": 11581,
+        "output_tokens": 1652,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,766",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "source",
+        "model": "jev-1.14.0",
+        "duration_ms": 235,
+        "call_count": 8,
+        "input_tokens": 21246,
+        "output_tokens": 2595,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,993",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "calculation",
+        "model": "jev-1.14.0",
+        "duration_ms": 226,
+        "call_count": 9,
+        "input_tokens": 29513,
+        "output_tokens": 3114,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,994",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "5d3bf852-17d6-4a97-97a4-cfbe32e1ae46",
+        "statement_count": 2,
+        "result_count": 0,
+        "duration_ms": 2196,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,994",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 2197.4,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:09,266",
+        "levelname": "INFO",
+        "name": "antagonist_api.extraction.jev_client",
+        "message": "jev_stage_completed",
+        "stage": "count",
+        "model": "jev-1.14.0",
+        "duration_ms": 240,
+        "call_count": 1,
+        "input_tokens": 605,
+        "output_tokens": 73,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-473e89748a0342898c29be5661a5ec8a"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:09,267",
+        "levelname": "INFO",
+        "name": "antagonist_api.orchestration.argument_pipeline",
+        "message": "argument_completed",
+        "analysis_id": "f048646a-26fa-494e-9900-a345ad802ae4",
+        "statement_count": 0,
+        "result_count": 0,
+        "duration_ms": 244,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-473e89748a0342898c29be5661a5ec8a"
+      }
+    },
+    {
+      "service": "api",
+      "event": {
+        "asctime": "2026-11-19 21:55:09,267",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/api/v1/analyze",
+        "status_code": 200,
+        "duration_ms": 245.0,
+        "severity": "INFO",
+        "service": "api",
+        "correlation_id": "dh-473e89748a0342898c29be5661a5ec8a"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:42,674",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "9e1f24fe24c124cd11b333b22fb59294ccdde9b904ecbd501fc0e2d52c534f4c",
+        "original_order": [
+          "UEMPLT5",
+          "UEMP27OV",
+          "UEMP5TO14",
+          "U6RATE",
+          "UEMP15T26",
+          "UEMP15OV",
+          "U4RATE",
+          "LNS14000024",
+          "UEMPMEAN",
+          "UNEMPLOY"
+        ],
+        "proposed_order": [
+          "U6RATE",
+          "UEMPLT5",
+          "UEMP15T26",
+          "UEMP5TO14",
+          "UEMP27OV",
+          "UEMP15OV",
+          "U4RATE",
+          "LNS14000024",
+          "UEMPMEAN",
+          "UNEMPLOY"
+        ],
+        "scores": [
+          {
+            "series_id": "UEMPLT5",
+            "score": -10.924616813659668
+          },
+          {
+            "series_id": "UEMP27OV",
+            "score": -11.159989356994629
+          },
+          {
+            "series_id": "UEMP5TO14",
+            "score": -11.13815975189209
+          },
+          {
+            "series_id": "U6RATE",
+            "score": -8.889906883239746
+          },
+          {
+            "series_id": "UEMP15T26",
+            "score": -11.008244514465332
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 437.529,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:42,675",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "9e1f24fe24c124cd11b333b22fb59294ccdde9b904ecbd501fc0e2d52c534f4c",
+        "query_chars": 49,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "U6RATE",
+            "match_type": "semantic",
+            "distance": 0.2752
+          },
+          {
+            "id": "UEMPLT5",
+            "match_type": "semantic",
+            "distance": 0.2672
+          },
+          {
+            "id": "UEMP15T26",
+            "match_type": "semantic",
+            "distance": 0.2761
+          },
+          {
+            "id": "UEMP5TO14",
+            "match_type": "semantic",
+            "distance": 0.2727
+          },
+          {
+            "id": "UEMP27OV",
+            "match_type": "semantic",
+            "distance": 0.268
+          },
+          {
+            "id": "UEMP15OV",
+            "match_type": "semantic",
+            "distance": 0.2769
+          },
+          {
+            "id": "U4RATE",
+            "match_type": "semantic",
+            "distance": 0.2839
+          },
+          {
+            "id": "LNS14000024",
+            "match_type": "semantic",
+            "distance": 0.2857
+          },
+          {
+            "id": "UEMPMEAN",
+            "match_type": "semantic",
+            "distance": 0.2878
+          },
+          {
+            "id": "UNEMPLOY",
+            "match_type": "semantic",
+            "distance": 0.2976
+          }
+        ],
+        "retrieval_ms": 1747.5,
+        "rerank_ms": 438.9,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:42,678",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 2197.4,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:42,697",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "2d4fcc4d0b8bf6dedf1f162f160bf1a3ed130050f1d64e5f54a3e0c84f20b7fb",
+        "query_chars": 6,
+        "top_k": 5,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "UNRATE",
+            "match_type": "exact_id",
+            "distance": 0.0
+          }
+        ],
+        "retrieval_ms": 2.6,
+        "rerank_ms": 0.0,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:42,697",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 4.3,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-5b5d4016ba584344ab64e02a13aa90ae"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,154",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "99d686647b6858d1beba5af28d25da54019f79e3cbd76ad0d63714274e75a111",
+        "original_order": [
+          "UNRATE",
+          "UEMP27OV",
+          "CGBD2534",
+          "UEMP15OV",
+          "LNS14027662",
+          "UEMPLT5",
+          "UEMP5TO14",
+          "UEMP15T26",
+          "U4RATE",
+          "U6RATE"
+        ],
+        "proposed_order": [
+          "UNRATE",
+          "CGBD2534",
+          "UEMP15OV",
+          "UEMP27OV",
+          "LNS14027662",
+          "UEMPLT5",
+          "UEMP5TO14",
+          "UEMP15T26",
+          "U4RATE",
+          "U6RATE"
+        ],
+        "scores": [
+          {
+            "series_id": "UNRATE",
+            "score": -6.112659931182861
+          },
+          {
+            "series_id": "UEMP27OV",
+            "score": -9.471028327941895
+          },
+          {
+            "series_id": "CGBD2534",
+            "score": -9.199505805969238
+          },
+          {
+            "series_id": "UEMP15OV",
+            "score": -9.460779190063477
+          },
+          {
+            "series_id": "LNS14027662",
+            "score": -9.576416969299316
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 79.322,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,154",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "99d686647b6858d1beba5af28d25da54019f79e3cbd76ad0d63714274e75a111",
+        "query_chars": 20,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "UNRATE",
+            "match_type": "reviewed_alias",
+            "distance": 0.0
+          },
+          {
+            "id": "CGBD2534",
+            "match_type": "semantic",
+            "distance": 0.2609
+          },
+          {
+            "id": "UEMP15OV",
+            "match_type": "semantic",
+            "distance": 0.2642
+          },
+          {
+            "id": "UEMP27OV",
+            "match_type": "semantic",
+            "distance": 0.2589
+          },
+          {
+            "id": "LNS14027662",
+            "match_type": "semantic",
+            "distance": 0.2658
+          },
+          {
+            "id": "UEMPLT5",
+            "match_type": "semantic",
+            "distance": 0.2663
+          },
+          {
+            "id": "UEMP5TO14",
+            "match_type": "semantic",
+            "distance": 0.2681
+          },
+          {
+            "id": "UEMP15T26",
+            "match_type": "semantic",
+            "distance": 0.2731
+          },
+          {
+            "id": "U4RATE",
+            "match_type": "semantic",
+            "distance": 0.2737
+          },
+          {
+            "id": "U6RATE",
+            "match_type": "semantic",
+            "distance": 0.2737
+          }
+        ],
+        "retrieval_ms": 103.7,
+        "rerank_ms": 79.7,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:46,155",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 184.7,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-99041c6649464413bf57b0e2f6afac73"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,855",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "6d7ad8b59657b9e0c378ff7071cf85d3b543e6421eec7eb29bba51badb2b969c",
+        "original_order": [
+          "UNRATE",
+          "U4RATE",
+          "CGBD2534",
+          "U6RATE",
+          "UEMP5TO14",
+          "UEMPLT5",
+          "UEMP15OV",
+          "LNS14000024",
+          "UEMP27OV",
+          "LNS14027662"
+        ],
+        "proposed_order": [
+          "UNRATE",
+          "U6RATE",
+          "CGBD2534",
+          "U4RATE",
+          "UEMP5TO14",
+          "UEMPLT5",
+          "UEMP15OV",
+          "LNS14000024",
+          "UEMP27OV",
+          "LNS14027662"
+        ],
+        "scores": [
+          {
+            "series_id": "UNRATE",
+            "score": -6.428703308105469
+          },
+          {
+            "series_id": "U4RATE",
+            "score": -10.95529842376709
+          },
+          {
+            "series_id": "CGBD2534",
+            "score": -10.821920394897461
+          },
+          {
+            "series_id": "U6RATE",
+            "score": -8.708163261413574
+          },
+          {
+            "series_id": "UEMP5TO14",
+            "score": -11.673970222473145
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 50.241,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,855",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "6d7ad8b59657b9e0c378ff7071cf85d3b543e6421eec7eb29bba51badb2b969c",
+        "query_chars": 35,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "UNRATE",
+            "match_type": "reviewed_alias",
+            "distance": 0.0
+          },
+          {
+            "id": "U6RATE",
+            "match_type": "semantic",
+            "distance": 0.3098
+          },
+          {
+            "id": "CGBD2534",
+            "match_type": "semantic",
+            "distance": 0.3017
+          },
+          {
+            "id": "U4RATE",
+            "match_type": "semantic",
+            "distance": 0.298
+          },
+          {
+            "id": "UEMP5TO14",
+            "match_type": "semantic",
+            "distance": 0.3099
+          },
+          {
+            "id": "UEMPLT5",
+            "match_type": "semantic",
+            "distance": 0.3186
+          },
+          {
+            "id": "UEMP15OV",
+            "match_type": "semantic",
+            "distance": 0.3192
+          },
+          {
+            "id": "LNS14000024",
+            "match_type": "semantic",
+            "distance": 0.3194
+          },
+          {
+            "id": "UEMP27OV",
+            "match_type": "semantic",
+            "distance": 0.3217
+          },
+          {
+            "id": "LNS14027662",
+            "match_type": "semantic",
+            "distance": 0.322
+          }
+        ],
+        "retrieval_ms": 89.1,
+        "rerank_ms": 50.5,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:48,856",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 140.9,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-0f973c58287c45538297a645063ad286"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,014",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "853b287f02e8811a5127112141fa934604b0671a9f1092bd24a6b58df1d2c5d6",
+        "original_order": [
+          "UNRATE",
+          "UEMP27OV",
+          "UEMPLT5",
+          "UEMP15OV",
+          "UEMP5TO14",
+          "UEMP15T26",
+          "CGBD2534",
+          "UNEMPLOY",
+          "U4RATE",
+          "NROU"
+        ],
+        "proposed_order": [
+          "UNRATE",
+          "UEMPLT5",
+          "UEMP27OV",
+          "UEMP5TO14",
+          "UEMP15OV",
+          "UEMP15T26",
+          "CGBD2534",
+          "UNEMPLOY",
+          "U4RATE",
+          "NROU"
+        ],
+        "scores": [
+          {
+            "series_id": "UNRATE",
+            "score": -5.399728298187256
+          },
+          {
+            "series_id": "UEMP27OV",
+            "score": -9.223271369934082
+          },
+          {
+            "series_id": "UEMPLT5",
+            "score": -9.006583213806152
+          },
+          {
+            "series_id": "UEMP15OV",
+            "score": -9.333144187927246
+          },
+          {
+            "series_id": "UEMP5TO14",
+            "score": -9.311593055725098
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 50.341,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,014",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "853b287f02e8811a5127112141fa934604b0671a9f1092bd24a6b58df1d2c5d6",
+        "query_chars": 17,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "UNRATE",
+            "match_type": "reviewed_alias",
+            "distance": 0.0
+          },
+          {
+            "id": "UEMPLT5",
+            "match_type": "semantic",
+            "distance": 0.2564
+          },
+          {
+            "id": "UEMP27OV",
+            "match_type": "semantic",
+            "distance": 0.2549
+          },
+          {
+            "id": "UEMP5TO14",
+            "match_type": "semantic",
+            "distance": 0.2589
+          },
+          {
+            "id": "UEMP15OV",
+            "match_type": "semantic",
+            "distance": 0.2582
+          },
+          {
+            "id": "UEMP15T26",
+            "match_type": "semantic",
+            "distance": 0.2661
+          },
+          {
+            "id": "CGBD2534",
+            "match_type": "semantic",
+            "distance": 0.2759
+          },
+          {
+            "id": "UNEMPLOY",
+            "match_type": "semantic",
+            "distance": 0.2768
+          },
+          {
+            "id": "U4RATE",
+            "match_type": "semantic",
+            "distance": 0.2797
+          },
+          {
+            "id": "NROU",
+            "match_type": "semantic",
+            "distance": 0.2811
+          }
+        ],
+        "retrieval_ms": 86.2,
+        "rerank_ms": 50.6,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:54,016",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 138.8,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-41ce05ceb43448b19f0335cadd18173c"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,187",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "6f6120e79759107df68e561db0f4b6ee7e20f2453f76aca3e6832d33bf289855",
+        "original_order": [
+          "IITTRHB",
+          "MORTGAGE15US",
+          "U4RATE",
+          "T10YIE",
+          "TEDRATE",
+          "MORTGAGE30US",
+          "T10YIEM",
+          "CGBD2534",
+          "GFDEGDQ188S",
+          "DRTSCILM"
+        ],
+        "proposed_order": [
+          "IITTRHB",
+          "MORTGAGE15US",
+          "T10YIE",
+          "TEDRATE",
+          "U4RATE",
+          "MORTGAGE30US",
+          "T10YIEM",
+          "CGBD2534",
+          "GFDEGDQ188S",
+          "DRTSCILM"
+        ],
+        "scores": [
+          {
+            "series_id": "IITTRHB",
+            "score": -11.128799438476562
+          },
+          {
+            "series_id": "MORTGAGE15US",
+            "score": -11.558043479919434
+          },
+          {
+            "series_id": "U4RATE",
+            "score": -11.85349178314209
+          },
+          {
+            "series_id": "T10YIE",
+            "score": -11.659218788146973
+          },
+          {
+            "series_id": "TEDRATE",
+            "score": -11.840409278869629
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 84.153,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,187",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "6f6120e79759107df68e561db0f4b6ee7e20f2453f76aca3e6832d33bf289855",
+        "query_chars": 25,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "IITTRHB",
+            "match_type": "semantic",
+            "distance": 0.3132
+          },
+          {
+            "id": "MORTGAGE15US",
+            "match_type": "semantic",
+            "distance": 0.3315
+          },
+          {
+            "id": "T10YIE",
+            "match_type": "semantic",
+            "distance": 0.3339
+          },
+          {
+            "id": "TEDRATE",
+            "match_type": "semantic",
+            "distance": 0.3361
+          },
+          {
+            "id": "U4RATE",
+            "match_type": "semantic",
+            "distance": 0.3321
+          },
+          {
+            "id": "MORTGAGE30US",
+            "match_type": "semantic",
+            "distance": 0.337
+          },
+          {
+            "id": "T10YIEM",
+            "match_type": "semantic",
+            "distance": 0.3384
+          },
+          {
+            "id": "CGBD2534",
+            "match_type": "semantic",
+            "distance": 0.3407
+          },
+          {
+            "id": "GFDEGDQ188S",
+            "match_type": "semantic",
+            "distance": 0.3428
+          },
+          {
+            "id": "DRTSCILM",
+            "match_type": "semantic",
+            "distance": 0.3431
+          }
+        ],
+        "retrieval_ms": 84.5,
+        "rerank_ms": 84.4,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:56,188",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 170.5,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-81001bb16a1840598e57b4ae86b3fc4e"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,056",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "7068beb0411760c52c6ac2434ee9b05e1f0aa72e1bbd2a4314c87ff15b0dea68",
+        "original_order": [
+          "JTU5100LDL",
+          "ICSA",
+          "ICNSA",
+          "JTSLDL",
+          "UEMP5TO14",
+          "IC4WSA",
+          "UEMP27OV",
+          "UEMP15OV",
+          "CCSA",
+          "LNS15000000"
+        ],
+        "proposed_order": [
+          "JTU5100LDL",
+          "JTSLDL",
+          "ICSA",
+          "ICNSA",
+          "UEMP5TO14",
+          "IC4WSA",
+          "UEMP27OV",
+          "UEMP15OV",
+          "CCSA",
+          "LNS15000000"
+        ],
+        "scores": [
+          {
+            "series_id": "JTU5100LDL",
+            "score": -12.0316743850708
+          },
+          {
+            "series_id": "ICSA",
+            "score": -12.074006080627441
+          },
+          {
+            "series_id": "ICNSA",
+            "score": -12.07751750946045
+          },
+          {
+            "series_id": "JTSLDL",
+            "score": -12.068068504333496
+          },
+          {
+            "series_id": "UEMP5TO14",
+            "score": -12.106160163879395
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 34.008,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,056",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "7068beb0411760c52c6ac2434ee9b05e1f0aa72e1bbd2a4314c87ff15b0dea68",
+        "query_chars": 40,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "JTU5100LDL",
+            "match_type": "semantic",
+            "distance": 0.3183
+          },
+          {
+            "id": "JTSLDL",
+            "match_type": "semantic",
+            "distance": 0.3363
+          },
+          {
+            "id": "ICSA",
+            "match_type": "semantic",
+            "distance": 0.3269
+          },
+          {
+            "id": "ICNSA",
+            "match_type": "semantic",
+            "distance": 0.3302
+          },
+          {
+            "id": "UEMP5TO14",
+            "match_type": "semantic",
+            "distance": 0.3528
+          },
+          {
+            "id": "IC4WSA",
+            "match_type": "semantic",
+            "distance": 0.3577
+          },
+          {
+            "id": "UEMP27OV",
+            "match_type": "semantic",
+            "distance": 0.3585
+          },
+          {
+            "id": "UEMP15OV",
+            "match_type": "semantic",
+            "distance": 0.3599
+          },
+          {
+            "id": "CCSA",
+            "match_type": "semantic",
+            "distance": 0.3599
+          },
+          {
+            "id": "LNS15000000",
+            "match_type": "semantic",
+            "distance": 0.3603
+          }
+        ],
+        "retrieval_ms": 88.6,
+        "rerank_ms": 34.2,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:54:59,057",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 124.2,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-53e93666c3e14aa79b1827fb39cb978d"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,523",
+        "levelname": "INFO",
+        "name": "uvicorn.error.reranker",
+        "message": "reranker_active",
+        "event": "reranker_active",
+        "model_version": "cross-encoder-16cd8f0835fdc919",
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "query_sha256": "7bb44888464efe992d67b8250de580d647b47aad41c94605e18c2918eac740d8",
+        "original_order": [
+          "CORESTICKM159SFRBATL",
+          "STICKCPIM157SFRBATL",
+          "APU0000701312",
+          "CRESTKCPIXSLTRM159SFRBATL",
+          "APU0000FC3101",
+          "APU0000704111",
+          "PFOODINDEXM",
+          "APU0000712311",
+          "APU0000711211",
+          "APU0000FS1101"
+        ],
+        "proposed_order": [
+          "STICKCPIM157SFRBATL",
+          "CRESTKCPIXSLTRM159SFRBATL",
+          "CORESTICKM159SFRBATL",
+          "APU0000701312",
+          "APU0000FC3101",
+          "APU0000704111",
+          "PFOODINDEXM",
+          "APU0000712311",
+          "APU0000711211",
+          "APU0000FS1101"
+        ],
+        "scores": [
+          {
+            "series_id": "CORESTICKM159SFRBATL",
+            "score": -11.604105949401855
+          },
+          {
+            "series_id": "STICKCPIM157SFRBATL",
+            "score": -11.446745872497559
+          },
+          {
+            "series_id": "APU0000701312",
+            "score": -11.744091987609863
+          },
+          {
+            "series_id": "CRESTKCPIXSLTRM159SFRBATL",
+            "score": -11.582443237304688
+          },
+          {
+            "series_id": "APU0000FC3101",
+            "score": -11.771374702453613
+          }
+        ],
+        "outcome": "compared",
+        "latency_ms": 96.201,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,523",
+        "levelname": "INFO",
+        "name": "services.rag_api.api",
+        "message": "search_completed",
+        "query_sha256": "7bb44888464efe992d67b8250de580d647b47aad41c94605e18c2918eac740d8",
+        "query_chars": 46,
+        "top_k": 10,
+        "semantic_only": false,
+        "results": [
+          {
+            "id": "STICKCPIM157SFRBATL",
+            "match_type": "semantic",
+            "distance": 0.3145
+          },
+          {
+            "id": "CRESTKCPIXSLTRM159SFRBATL",
+            "match_type": "semantic",
+            "distance": 0.3148
+          },
+          {
+            "id": "CORESTICKM159SFRBATL",
+            "match_type": "semantic",
+            "distance": 0.309
+          },
+          {
+            "id": "APU0000701312",
+            "match_type": "semantic",
+            "distance": 0.3146
+          },
+          {
+            "id": "APU0000FC3101",
+            "match_type": "semantic",
+            "distance": 0.3162
+          },
+          {
+            "id": "APU0000704111",
+            "match_type": "semantic",
+            "distance": 0.3174
+          },
+          {
+            "id": "PFOODINDEXM",
+            "match_type": "semantic",
+            "distance": 0.3178
+          },
+          {
+            "id": "APU0000712311",
+            "match_type": "semantic",
+            "distance": 0.3234
+          },
+          {
+            "id": "APU0000711211",
+            "match_type": "semantic",
+            "distance": 0.3246
+          },
+          {
+            "id": "APU0000FS1101",
+            "match_type": "semantic",
+            "distance": 0.3246
+          }
+        ],
+        "retrieval_ms": 96.6,
+        "rerank_ms": 96.5,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    },
+    {
+      "service": "rag_api",
+      "event": {
+        "asctime": "2026-11-19 21:55:08,524",
+        "levelname": "INFO",
+        "name": "request",
+        "message": "request_completed",
+        "method": "POST",
+        "path": "/search",
+        "status_code": 200,
+        "duration_ms": 194.4,
+        "severity": "INFO",
+        "service": "rag_api",
+        "correlation_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1"
+      }
+    }
+  ],
+  "errors": []
+}

@@ -32,6 +32,8 @@ def create_app(
     *,
     authenticator: Authenticator | None = None,
     allowed_origins: list[str] | None = None,
+    discussion_settings=None,
+    discussion_repository=None,
 ) -> FastAPI:
     app = FastAPI(title="The Antagonist", version="0.1.0")
     app.state.pipeline = pipeline if pipeline is not None else ArgumentPipeline()
@@ -48,7 +50,7 @@ def create_app(
             CORSMiddleware,
             allow_origins=origins,
             allow_methods=["GET", "POST"],
-            allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER],
+            allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER, "Idempotency-Key"],
             expose_headers=[REQUEST_ID_HEADER],
             max_age=600,
         )
@@ -179,6 +181,8 @@ def create_app(
                     )
                 )
 
+    from .routes.discussions import install_discussion_routes
+    install_discussion_routes(app, settings=discussion_settings, repository=discussion_repository)
     return app
 
 

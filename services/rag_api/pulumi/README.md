@@ -18,7 +18,7 @@ Config `dataStack` (required) is the fully qualified data stack name, for exampl
 this stack reads `chromaUrl`, `network`, `subnetwork`, `chromaClientTag`,
 `ragImage`, `project` and `region`.
 
-This stack builds no image. It deploys the data stack's `ragImage`
+This stack builds no image. By default it deploys the data stack's `ragImage`
 ([services/rag_api/Dockerfile](../Dockerfile), target `cloudrun`), which the data
 stack builds and pushes for the ingest job. That target is `runtime` with the
 pinned embedding model baked in (`HF_HOME=/app/hf-cache`) and Hugging Face offline
@@ -27,11 +27,20 @@ pinned embedding model baked in (`HF_HOME=/app/hf-cache`) and Hugging Face offli
 catalog, chunking policy and embedding revision baked into the code.
 `/ready` returns 503 if that policy-derived collection is absent or incomplete. Builds
 with unchanged catalog/embedding/document identities may reuse the index; image
-digest equality is not a readiness condition. After changing `services/rag_api` code:
+digest equality is not a readiness condition. If catalog, chunking or embedding
+identities change:
 
 1. `pulumi up` in `services/data/pulumi` (rebuilds the image, updates the job);
 2. rerun the ingest job (`eval "$(pulumi stack output ingestCommand)"` there);
 3. `pulumi up` here.
+
+For a model-only restoration with unchanged index identities, supply the tested
+`imageDigest` instead. The `cloudrun-reranker` Docker target adds only the eight
+approved export files through a named build context, checks the manifest hash
+and validates every file against the serving code. It retains the pinned,
+offline embedding cache. This path does not update the data stack or rerun
+ingestion. Follow the [existing-team release handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
+for the approved v1 model, build command, state access and rollback gates.
 
 ## What `pulumi up` creates
 
@@ -51,8 +60,10 @@ same model, ran out of memory at 4Gi when it still downloaded the files into tha
 filesystem, so 8Gi stays the default; it can likely be lowered now, but measure
 first.
 
-`RERANKER_MODE` defaults to `off` (compose defaults to `active`): the trained
-reranker under `artifacts/` is mounted in compose but is not in the image.
+`RERANKER_MODE` defaults to `off` (compose defaults to `active`). The normal
+`cloudrun` image has no trained reranker. The optional `cloudrun-reranker` image
+bundles it; enabling `shadow` or `active` requires a same-project immutable
+`imageDigest`, `rerankerManifestSha256` and `rerankerModelVersion` in this stack.
 
 ## Network
 
@@ -145,11 +156,14 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `cpu` / `memory` | `2` / `8Gi` | Container limits; see the memory note above |
 | `concurrency` | `10` | Requests per instance |
 | `requestTimeout` | `120s` | Above the API's 60 s per-search timeout |
-| `rerankerMode` | `off` | Sets `RERANKER_MODE`; the reranker model is not in the image |
+| `imageDigest` | unset | Tested `region-docker.pkg.dev/<same project>/...@sha256:...`; overrides the data image without changing ingestion |
+| `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance |
+| `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required for non-off |
+| `rerankerModelPath` | `/app/artifacts/series-reranker-v1` | Image-local export; traversal outside `/app` rejected |
 | `logLevel` | `INFO` | Sets `LOG_LEVEL` |
 
 Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` and
-`chromaUrl`.
+`chromaUrl`, `rerankerMode`, `rerankerModelVersion` and `rerankerManifestSha256`.
 
 ## Operations and cost
 

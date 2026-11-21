@@ -1,0 +1,34 @@
+{
+  "captured_at_utc": "2026-11-21T12:35:16.433598+00:00",
+  "source_correspondence": {
+    "backend": {
+      "files": 286,
+      "different_or_missing": []
+    },
+    "web": {
+      "files": 146,
+      "different_or_missing": []
+    }
+  },
+  "frontend_archive_sha256_verified": true,
+  "current_documents_checked": 8,
+  "local_targets_checked": 68,
+  "missing_local_targets": [
+    {
+      "file": "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/release-artifacts/README.md",
+      "target": "../../../discussion-infra-2026-11-21/backend-coverage-20261121T122400Z/README.md"
+    }
+  ],
+  "git_diff_check_exit_code": 0,
+  "document_sha256": {
+    "infra/runbooks/discussion.md": "5bea5c9a0dece3469a4455f04f04e493cf4d3fc405f63bd5c92e243ca78a73a2",
+    "infra/runbooks/discussion-cloud-handoff.md": "228440629fb54b18d3b8d9c922c1a47a6bda97670d95114b08db2616b376c6e1",
+    "services/api/pulumi/README.md": "3ebe77885192a01752649bdbe881ee5fada89f99363d075182e5a07c4968c94d",
+    "services/rag_api/pulumi/README.md": "8ca003262a199c2587c4e6db02066c1419865a37ab958b835ae65abfa38113c5",
+    "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/rag-model-promotion/README.md": "4fe8dde8360ed0da13c73b1b1fe9f34e5be3445f779ee53e441004ed491c96f5",
+    "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/release-artifacts/README.md": "9b90556f69cdac9cce2378b46c28282a3f10844f9c9dd657653d0df045358532",
+    "docs/milestones/ms4/evidence/discussion-infra-2026-11-21/backend-coverage-20261121T120755Z/README.md": "941e207f981aff3dc61e6147262a349c8cb8961634172cfb24cf0bf6e1840d7c",
+    "docs/milestones/ms4/evidence/discussion-infra-2026-11-21/backend-coverage-20261121T122400Z/README.md": "273c49165223e5f0a0ee0a30357106a80c9682178612d9a79547d70929f99f82"
+  },
+  "status": "artifact preparation complete; semantic review and existing-team state access are separate release gates"
+}

@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "DiscussionLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_sources": {
+          "default": 5,
+          "title": "Max Sources",
+          "type": "integer"
+        },
+        "max_source_characters": {
+          "default": 8000,
+          "title": "Max Source Characters",
+          "type": "integer"
+        },
+        "max_total_characters": {
+          "default": 16000,
+          "title": "Max Total Characters",
+          "type": "integer"
+        },
+        "max_source_tokens": {
+          "default": 240,
+          "title": "Max Source Tokens",
+          "type": "integer"
+        },
+        "max_total_tokens": {
+          "default": 600,
+          "title": "Max Total Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "DiscussionLimits",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "discussion-1.0",
+      "default": "discussion-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "synthesis_enabled": {
+      "title": "Synthesis Enabled",
+      "type": "boolean"
+    },
+    "limits": {
+      "$ref": "#/$defs/DiscussionLimits"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    }
+  },
+  "required": [
+    "enabled",
+    "synthesis_enabled"
+  ],
+  "title": "DiscussionCapabilities",
+  "type": "object"
+}

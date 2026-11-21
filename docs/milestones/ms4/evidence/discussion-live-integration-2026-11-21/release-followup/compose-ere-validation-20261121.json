@@ -1,0 +1,48 @@
+{
+  "captured_at_utc": "2026-11-21T12:23:11.479846+00:00",
+  "operation": "docker compose config only; no services started or changed",
+  "credential_inputs": "temporary empty env file and non-secret placeholders; full merged config not retained or printed",
+  "cases": [
+    {
+      "case": "ordinary",
+      "api_ere_url": "",
+      "merged_configuration_passed": true
+    },
+    {
+      "case": "discussion",
+      "api_ere_url": "http://ere:8003",
+      "merged_configuration_passed": true,
+      "worker_ere_url": "http://ere:8003",
+      "ere_service_enabled": true,
+      "api_worker_generation_parity": true
+    },
+    {
+      "case": "discussion-explicit-empty",
+      "api_ere_url": "",
+      "merged_configuration_passed": true,
+      "worker_ere_url": "",
+      "ere_service_enabled": true,
+      "api_worker_generation_parity": true
+    },
+    {
+      "case": "discussion-custom",
+      "api_ere_url": "http://operator-ere:8003",
+      "merged_configuration_passed": true,
+      "worker_ere_url": "http://operator-ere:8003",
+      "ere_service_enabled": true,
+      "api_worker_generation_parity": true
+    },
+    {
+      "case": "vertex",
+      "api_ere_url": "http://ere:8003",
+      "merged_configuration_passed": true,
+      "worker_ere_url": "http://ere:8003",
+      "ere_service_enabled": true,
+      "api_worker_generation_parity": true,
+      "adc_mount_read_only": true,
+      "explicit_evaluated_output_cap": "8192"
+    }
+  ],
+  "matching_lifecycle_profiles": true,
+  "harness_note": "Initial check expected create_host_path=false to appear in normalized JSON; Compose omits that false default. Corrected assertion checks the default and explicit source setting; no source change required."
+}

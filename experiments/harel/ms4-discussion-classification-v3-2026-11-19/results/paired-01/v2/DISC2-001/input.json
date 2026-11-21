@@ -1,0 +1,35 @@
+{
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "UNRATE decreased from July 2019 to August 2019."
+  },
+  "comments": [
+    {
+      "id": "c1",
+      "author": "Participant 1",
+      "text": "Indeed. UNRATE decreased from July 2019 to August 2019.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c2",
+      "author": "Participant 2",
+      "text": "The post says \"UNRATE decreased from July 2019 to August 2019\". I endorse that statement.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c3",
+      "author": "Participant 3",
+      "text": "The post says \"UNRATE decreased from July 2019 to August 2019\". I reject that statement.",
+      "reply_to": "post"
+    },
+    {
+      "id": "c4",
+      "author": "Participant 4",
+      "text": "The post says \"UNRATE decreased from July 2019 to August 2019\". I have no view on whether it is right.",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

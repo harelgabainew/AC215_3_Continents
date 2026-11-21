@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-11-19T22:23:36.597697+00:00",
+  "status": "ok",
+  "purpose": "prompt_token_measurement_only",
+  "not_a_report": true,
+  "model": "qwen2.5:14b-instruct-q4_K_M",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "automatic_retries": 0,
+  "timeout_seconds": 180,
+  "done_reason": "length",
+  "prompt_eval_count": 3022,
+  "eval_count": 1,
+  "total_duration": 19312138800,
+  "load_duration": 14018288900,
+  "prompt_eval_duration": 5144938300,
+  "eval_duration": null,
+  "elapsed_seconds": 20.102
+}

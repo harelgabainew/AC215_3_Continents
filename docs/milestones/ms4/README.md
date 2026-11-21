@@ -1,10 +1,80 @@
-# MS4 — future planning placeholder
+# MS4 — implementation and evidence
 
-No MS4 implementation or course-rubric mapping is recorded here. The [November 4
-MS3 draft](../ms3/PLAN_ms3_v2.md) proposes bounded argument representation, linked
-evidence and required explanation for MS3; Supporting, Challenging and Judge
-agents are optional after that required integration.
+**November 21 — Discussion Live follow-up:** the bounded local preview is enabled
+at http://127.0.0.1:5175, with the existing design, editable Load example and three
+Vertex report roles. [Current evidence](evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
+records five actual development jobs: 22 sources, 64 stages and 15 completed roles,
+including two completed ERE diagnostics. Partial interpretations and documented
+relation/stance wording limitations remain. No held-out or human acceptance is inferred.
+Final offline checks: 4,031 API, 87 RAG and 90 ERE tests passed; two RAG opt-in skips;
+90.0468% backend line coverage. All 20 development jobs and failed/withheld roles
+remain in the denominator. Vertex validation accounts for US$0.811574 of US$5;
+the isolated paid stack is stopped, while the normal local preview remains running.
+Start with the [workflow](../../architecture/discussion-verification-flow.md) and
+[updated status table](DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates).
+Tested artifacts are published to the existing registry. Cloud deployment remains
+blocked by team Pulumi state/IAM access; the [owner-run handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
+records exact remaining work. No new hosted release, Git commit or push occurred.
 
-Possible later work includes broader argument coverage and constrained debate.
-Confirm the actual MS3 outcome and check the official MS4 requirements before
-turning these ideas into a milestone commitment.
+**November 21 — integration plan:** start with the [full Discussion Live integration plan](DISCUSSION_LIVE_INTEGRATION_PLAN.md)
+for the proposed workflow, contracts/API, durable jobs, frontend, Docker, Pulumi,
+testing, evaluation, monitoring and release/rollback gates. It preserves
+**Discussion · Demo** and adds a separate **Discussion · Live**, superseding older
+replace-demo proposals. Its local implementation and remaining release gates are
+tracked in the status table; its original
+documentation step did not itself establish generated-report readiness.
+
+**November 19:** [The first Jev argument baseline](evidence/jev-baseline-2026-11-19/README.md)
+adds a repeatable graph-aware evaluator and records local integration evidence.
+This starts W6; it does not complete discussion evaluation or assign team ownership.
+
+**Next discussion milestone:** start with [participants, AI roles and architecture](DISCUSSION_DESIGN.md)
+and the [decision record](DECISIONS.md). Harel selected two separate case builders
+sharing the evidence package, followed by an arbiter. The first implementation
+checkpoint is a classification/attribution experiment. The design includes a short TA explanation and
+proposed role inputs, outputs, decision rules and evaluation checks.
+
+**November 19 discussion experiment:** [the isolated implementation and first live run](../../../experiments/harel/ms4-discussion-classification-2026-11-19/README.md)
+classify six synthetic discussions through real Jev, with frozen development
+labels, source attribution, bounded calls and 27 offline checks. Stance matched
+19/24 comments; all 23 expected proposition spans were recovered with four extra
+mentions and one attribution error. Content-taxonomy mismatches and uncertain
+stance need review. This is not independent acceptance evidence; no production
+discussion endpoint, case builder, arbiter or UI was added.
+
+**November 19 discussion v2 comparison:** [the follow-up experiment](../../../experiments/harel/ms4-discussion-classification-v2-2026-11-19/README.md)
+aligns classification definitions and improves attribution/metadata handling.
+Both versions were run on the same 14 discussions and 56 comments: stance matches
+improved from 47/56 to 53/56, and exact content-type sets from 22/56 to 46/56.
+The 38 offline checks passed. V2 remains experimental: source-boundary and
+missing-context failures persist, including a regression on an original span.
+The original cases and results are preserved; no production discussion capability
+or independent human-reviewed acceptance result is claimed.
+
+**November 19 evaluation integration:** the [before/after record](evidence/evaluation-integration-2026-11-19/README.md)
+documents promotion of independent change arithmetic and evaluator safeguards
+into maintained test tooling. Personal experiment evidence is preserved. Relative
+date handling, model behavior and production monitoring are unchanged.
+
+**November 19 relative-date follow-up:** [the narrow integration record](evidence/relative-month-integration-2026-11-19/README.md)
+documents adding `last month` to the active source choices, preserving source
+and reference-date provenance. This is a separate application change after the
+evaluation-only integration; broader Jev functionality remains planning work.
+
+**November 16, 2026:** Harel requested the [full MS4 plan](PLAN_MS4.md) after
+providing the three batches preserved in [MS4 notes](MS4_NOTES.md). The plan covers
+discussion classification and verification, supporting/refuting case organization,
+arbiter analysis, ERE improvement, evaluation/guardrails, monitoring, testing/CI,
+environment parity, delivery evidence and the course requirements.
+
+The plan contains proposed designs, work packages, dependencies, acceptance gates
+and a working schedule. Model choices, numerical limits and MS4 owner assignments
+remain explicit decisions; they are not inferred team agreement.
+
+Existing code and dated evidence are distinguished from proposed work and unverified
+acceptance. Creating the plan records no new application execution or completed
+MS4 submission. Start with its baseline and decision register before implementation.
+
+The earlier placeholder suggested broader argument coverage and constrained debate.
+The [November 4 MS3 draft](../ms3/PLAN_ms3_v2.md) remains historical planning
+context; its optional agent scope is not the authority for Harel's new MS4 input.

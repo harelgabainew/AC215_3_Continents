@@ -4,6 +4,9 @@ data/index-backup
 **/.env
 **/.env.*
 !**/.env.example
+**/application_default_credentials.json
+**/google-adc.json
+**/.credentials
 **/.venv
 **/node_modules
 **/dist

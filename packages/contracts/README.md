@@ -59,9 +59,24 @@ Contract tests check schema/model agreement and all legacy fixture examples.
 The recorded real response is `docs/milestones/ms2/evidence/unrate-live.json`.
 It is test/demo evidence only, never an application fallback.
 
-Future multi-speaker discussion remains separate from the implemented one-person
-argument contract. The internal ERE service has its own versioned interface;
+Discussion Live has an independent `discussion-1.0` schema family in
+`src/antagonist_contracts/discussion.py`, re-exported through the shared model
+authority and package. It preserves the one-person 0.10.0 contract and embeds
+validated live source analyses without flattening their identifiers. Its feature
+gates default off; local implementation and offline tests do not establish cloud
+availability or independent model acceptance. The internal ERE service has its own versioned interface;
 its request/response envelopes can now be attached to an assessed factual gate.
+
+Discussion exports are `discussion_request.json`, `discussion_job.json` and
+`discussion_capabilities.json`. The same schema command above exports all of them.
+Source IDs, reply order, exact Unicode code-point spans, bound statement ownership,
+complete original-source retention, citation ownership and generation revision
+consistency are validated. A job reports its immutable input hash and monotonic
+revision; private owner UID and internal attempt records are not public response
+fields. Provider credentials are never stored in job documents. `completed` requires all three accepted role
+records; their `semantic_status` remains `not_evaluated`, because structural
+validation is not independent semantic acceptance. See the
+[durable job boundary](../../services/api/src/antagonist_api/jobs/README.md).
 
 ## Argument contract 0.10.0
 

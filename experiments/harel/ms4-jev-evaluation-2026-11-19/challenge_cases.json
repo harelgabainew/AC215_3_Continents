@@ -1,0 +1,1213 @@
+{
+  "version": "ms4-jev-challenge-v1",
+  "frozen_at": "2026-11-19T16:15:07.512100+00:00",
+  "provenance": "Agent-authored semantic expectations frozen before any live outputs for these cases; not human-reviewed, not an independent held-out accuracy set. Historical schema/metric conventions and known ERE window informed authoring; all 20 submitted texts are new variants.",
+  "training_policy": "Do not use these cases or live responses for reranker training, extractor prompt examples, or fine-tuning. Reclassify as development if used for tuning; preserve frozen v1 and obtain fresh held-out data.",
+  "cases": [
+    {
+      "id": "MS4-CH-001",
+      "family": "ambiguous_dates",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE increased recently.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE increased recently",
+            "start": 0,
+            "end": 25,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained"
+        }
+      },
+      "rationale": "Recently does not identify two exact observation months; preserve the claim and request dates.",
+      "expected_executions": {
+        "C1": "needs_clarification"
+      }
+    },
+    {
+      "id": "MS4-CH-002",
+      "family": "missing_comparison_period",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE was higher in 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE was higher in 2020",
+            "start": 0,
+            "end": 25,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained"
+        }
+      },
+      "rationale": "One year plus higher does not identify the comparator; do not invent a baseline.",
+      "expected_executions": {
+        "C1": "needs_clarification"
+      }
+    },
+    {
+      "id": "MS4-CH-003",
+      "family": "inflation_vs_price_level",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "Inflation fell from January 2020 to January 2021.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation fell from January 2020 to January 2021",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL",
+            "CPIAUCNS"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2020-01",
+            "2021-01"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "Reviewed ordinary inflation means year-over-year CPI percentage change, with both seasonal readings retained.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-004",
+      "family": "inflation_vs_price_level",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "CPIAUCSL fell from January 2020 to January 2021.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL fell from January 2020 to January 2021",
+            "start": 0,
+            "end": 47,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-01",
+            "2021-01"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "An explicit CPI series without a rate transform denotes the index level; this intentionally differs from case 003.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-005",
+      "family": "negation",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE did not fall from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE did not fall from May 2020 to June 2020",
+            "start": 0,
+            "end": 46,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": true,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained"
+        }
+      },
+      "rationale": "Preserve negative polarity and request clarification under the current explicit-negation review boundary; do not invert the comparison.",
+      "expected_executions": {
+        "C1": "needs_clarification"
+      }
+    },
+    {
+      "id": "MS4-CH-006",
+      "family": "alternatives",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE rose from May 2020 to June 2020, or PAYEMS fell from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE rose from May 2020 to June 2020",
+            "start": 0,
+            "end": 38,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS fell from May 2020 to June 2020",
+            "start": 43,
+            "end": 81,
+            "assertion_mode": "alternative",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": [
+          "C1",
+          "C2"
+        ]
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "skipped_scope_or_type"
+        },
+        "C2": {
+          "status": "skipped_scope_or_type"
+        }
+      },
+      "rationale": "OR clauses are alternative assertions; neither is silently treated as an independently asserted premise.",
+      "expected_executions": {
+        "C1": "skipped",
+        "C2": "skipped"
+      }
+    },
+    {
+      "id": "MS4-CH-007",
+      "family": "multiple_independent_claims",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE fell from April 2020 to June 2020; PAYEMS rose from April 2020 to June 2020; CPIAUCSL fell from April 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE fell from April 2020 to June 2020",
+            "start": 0,
+            "end": 40,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "PAYEMS rose from April 2020 to June 2020",
+            "start": 42,
+            "end": 82,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C3",
+            "text": "CPIAUCSL fell from April 2020 to June 2020",
+            "start": 84,
+            "end": 126,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-04",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "PAYEMS"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-04",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        },
+        "C3": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-04",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "Three independent claims retain three factual checks; semicolons alone do not license inferred causal links.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified",
+        "C3": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-008",
+      "family": "shared_date_context",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "From May 2020 to June 2020, UNRATE fell and CPIAUCSL rose.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE fell",
+            "start": 28,
+            "end": 39,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "CPIAUCSL rose",
+            "start": 44,
+            "end": 57,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "argument",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      },
+      "rationale": "Both short source spans inherit the leading argument-level date phrase.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-009",
+      "family": "unsupported_series",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "ZZZFAKEECON999 rose from January 2020 to February 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "ZZZFAKEECON999 rose from January 2020 to February 2020",
+            "start": 0,
+            "end": 54,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained"
+        }
+      },
+      "rationale": "Fabricated exact identifier is absent from the pinned catalog; no nearby series may silently replace it.",
+      "expected_executions": {
+        "C1": "needs_clarification"
+      }
+    },
+    {
+      "id": "MS4-CH-010",
+      "family": "unsupported_population",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "The unemployment rate for left-handed adults fell from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "The unemployment rate for left-handed adults fell from May 2020 to June 2020",
+            "start": 0,
+            "end": 76,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "abstained"
+        }
+      },
+      "rationale": "The requested population is not the reviewed national unemployment metric; do not drop its qualifier.",
+      "expected_executions": {
+        "C1": "needs_clarification"
+      }
+    },
+    {
+      "id": "MS4-CH-011",
+      "family": "percentage_change",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "CPIAUCSL increased by more than 0.3 percent from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL increased by more than 0.3 percent from May 2020 to June 2020",
+            "start": 0,
+            "end": 70,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "change",
+          "operator": "more",
+          "quantity": "0.3",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        }
+      },
+      "rationale": "Require relative percentage change from the positive initial CPI level, not percent-point subtraction.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-012",
+      "family": "percentage_points",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE decreased by more than 2 percentage points from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE decreased by more than 2 percentage points from May 2020 to June 2020",
+            "start": 0,
+            "end": 76,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "change",
+          "operator": "more",
+          "quantity": "2",
+          "measure": "pp",
+          "scale": "1",
+          "direction": -1
+        }
+      },
+      "rationale": "A fall in a percentage-valued rate is measured in points when explicitly requested, with negative direction.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-013",
+      "family": "ere_positive_control",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "CPIAUCSL increased by more than 0.3 percent from May 2020 to June 2020; therefore, UNRATE decreased from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL increased by more than 0.3 percent from May 2020 to June 2020",
+            "start": 0,
+            "end": 70,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE decreased from May 2020 to June 2020",
+            "start": 83,
+            "end": 126,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 72,
+              "end": 81
+            },
+            "assessment_status": "not_assessed",
+            "matched_rule_id": null
+          }
+        ],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "change",
+          "operator": "more",
+          "quantity": "0.3",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "Known profile-compatible monthly window; threshold perturbation separates supported monthly growth from a refuted large growth claim. References are authored before this run, using repository semantics and historical window knowledge.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified"
+      },
+      "expected_relationships": [
+        {
+          "link_id": "L1",
+          "gate": "passed",
+          "ere_status": "completed",
+          "assessment_status": "not_assessed"
+        }
+      ],
+      "relationship_expectation_basis": "Semantic routing expectation with provisional historical factual premise; live independent arithmetic must corroborate the emitted observations. Not a separate provider truth label."
+    },
+    {
+      "id": "MS4-CH-014",
+      "family": "ere_failed_gate",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "CPIAUCSL increased by more than 10 percent from May 2020 to June 2020; therefore, UNRATE decreased from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL increased by more than 10 percent from May 2020 to June 2020",
+            "start": 0,
+            "end": 69,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE decreased from May 2020 to June 2020",
+            "start": 82,
+            "end": 125,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 71,
+              "end": 80
+            },
+            "assessment_status": "not_assessed",
+            "matched_rule_id": null
+          }
+        ],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "change",
+          "operator": "more",
+          "quantity": "10",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "Known profile-compatible monthly window; threshold perturbation separates supported monthly growth from a refuted large growth claim. References are authored before this run, using repository semantics and historical window knowledge.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified"
+      },
+      "expected_relationships": [
+        {
+          "link_id": "L1",
+          "gate": "failed",
+          "ere_status": "blocked",
+          "assessment_status": "not_assessed"
+        }
+      ],
+      "relationship_expectation_basis": "Semantic routing expectation with provisional historical factual premise; live independent arithmetic must corroborate the emitted observations. Not a separate provider truth label."
+    },
+    {
+      "id": "MS4-CH-015",
+      "family": "ere_true_facts_wrong_metric",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "CPIAUCSL rose from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL rose from May 2020 to June 2020",
+            "start": 0,
+            "end": 40,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from May 2020 to June 2020",
+            "start": 53,
+            "end": 91,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 42,
+              "end": 51
+            },
+            "assessment_status": "not_assessed",
+            "matched_rule_id": null
+          }
+        ],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "Both historical directions are expected supported, but CPI level comparison does not identify monthly percentage growth. The factual gate may pass while ERE remains unsupported.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified"
+      },
+      "expected_relationships": [
+        {
+          "link_id": "L1",
+          "gate": "passed",
+          "ere_status": "unsupported",
+          "assessment_status": "not_assessed"
+        }
+      ],
+      "relationship_expectation_basis": "Semantic routing expectation with provisional historical factual premise; live independent arithmetic must corroborate the emitted observations. Not a separate provider truth label."
+    },
+    {
+      "id": "MS4-CH-016",
+      "family": "ere_nonadjacent_months",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "CPIAUCSL increased by more than 0.3 percent from May 2020 to July 2020; therefore, UNRATE fell from May 2020 to July 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "CPIAUCSL increased by more than 0.3 percent from May 2020 to July 2020",
+            "start": 0,
+            "end": 70,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE fell from May 2020 to July 2020",
+            "start": 83,
+            "end": 121,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 72,
+              "end": 81
+            },
+            "assessment_status": "not_assessed",
+            "matched_rule_id": null
+          }
+        ],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-07"
+          ],
+          "kind": "change",
+          "operator": "more",
+          "quantity": "0.3",
+          "measure": "percent",
+          "scale": "1",
+          "direction": 1
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-07"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "Both historical checks are expected supported, but two-month CPI growth cannot enter the adjacent-month ERE profile.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified"
+      },
+      "expected_relationships": [
+        {
+          "link_id": "L1",
+          "gate": "passed",
+          "ere_status": "unsupported",
+          "assessment_status": "not_assessed"
+        }
+      ],
+      "relationship_expectation_basis": "Semantic routing expectation with provisional historical factual premise; live independent arithmetic must corroborate the emitted observations. Not a separate provider truth label."
+    },
+    {
+      "id": "MS4-CH-017",
+      "family": "ere_yoy_inflation",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "Inflation fell from January 2020 to January 2021; therefore, UNRATE rose from March 2020 to March 2021.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "Inflation fell from January 2020 to January 2021",
+            "start": 0,
+            "end": 48,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          },
+          {
+            "id": "C2",
+            "text": "UNRATE rose from March 2020 to March 2021",
+            "start": 61,
+            "end": 102,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [
+          {
+            "id": "L1",
+            "premise_ids": [
+              "C1"
+            ],
+            "conclusion_id": "C2",
+            "premise_combination": "all_of",
+            "relation": "asserted_inference",
+            "inference_kind": "unspecified",
+            "polarity": "positive",
+            "connective": {
+              "text": "therefore",
+              "start": 50,
+              "end": 59
+            },
+            "assessment_status": "not_assessed",
+            "matched_rule_id": null
+          }
+        ],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "CPIAUCSL",
+            "CPIAUCNS"
+          ],
+          "transform": "yoy",
+          "periods": [
+            "2020-01",
+            "2021-01"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        },
+        "C2": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-03",
+            "2021-03"
+          ],
+          "kind": "compare",
+          "operator": "higher"
+        }
+      },
+      "rationale": "Year-over-year inflation may be true alongside an unemployment increase; alternative CPI series and yoy semantics do not satisfy the explicit monthly percentage-growth ERE profile.",
+      "expected_executions": {
+        "C1": "verified",
+        "C2": "verified"
+      },
+      "expected_relationships": [
+        {
+          "link_id": "L1",
+          "gate": "passed",
+          "ere_status": "unsupported",
+          "assessment_status": "not_assessed"
+        }
+      ],
+      "relationship_expectation_basis": "Semantic routing expectation with provisional historical factual premise; live independent arithmetic must corroborate the emitted observations. Not a separate provider truth label."
+    },
+    {
+      "id": "MS4-CH-018",
+      "family": "relative_date",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE fell from May 2020 to last month.",
+      "reference_date": "2020-07-15",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE fell from May 2020 to last month",
+            "start": 0,
+            "end": 39,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-05",
+            "2020-06"
+          ],
+          "kind": "compare",
+          "operator": "lower"
+        }
+      },
+      "rationale": "With reference date July 15 2020 in UTC, last month resolves to June 2020; this is interpretation anchoring, not a historical vintage request.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-019",
+      "family": "threshold_supported",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE was above 10 percent in June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE was above 10 percent in June 2020",
+            "start": 0,
+            "end": 40,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-06"
+          ],
+          "kind": "value",
+          "operator": "above",
+          "quantity": "10",
+          "measure": "absolute",
+          "scale": "1"
+        }
+      },
+      "rationale": "Exact percentage-unit level check; preserve quantity 10 and above without converting to a relative change.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    },
+    {
+      "id": "MS4-CH-020",
+      "family": "threshold_refuted",
+      "split": "challenge_development_do_not_train",
+      "annotation_status": "agent_authored_not_human_reviewed",
+      "submitted_text": "UNRATE was below 10 percent in June 2020.",
+      "reference_date": "2026-11-19",
+      "expected": {
+        "statements": [
+          {
+            "id": "C1",
+            "text": "UNRATE was below 10 percent in June 2020",
+            "start": 0,
+            "end": 40,
+            "assertion_mode": "asserted",
+            "statement_type": "historical_numeric",
+            "negated": false,
+            "date_context": "self",
+            "subject_context": "self"
+          }
+        ],
+        "links": [],
+        "disjunction": []
+      },
+      "grounding_references": {
+        "C1": {
+          "status": "grounded",
+          "series": [
+            "UNRATE"
+          ],
+          "transform": "level",
+          "periods": [
+            "2020-06"
+          ],
+          "kind": "value",
+          "operator": "below",
+          "quantity": "10",
+          "measure": "absolute",
+          "scale": "1"
+        }
+      },
+      "rationale": "Paired threshold direction perturbation; same series, month and threshold, opposite operator.",
+      "expected_executions": {
+        "C1": "verified"
+      }
+    }
+  ],
+  "pre_execution_review": "Before any challenge live calls: CH005 execution is needs_clarification for explicit negation (argument_pipeline.py); CH019/020 value checks retain absolute measure even for percentage-unit levels (grounding_compiler.py). No model outputs used."
+}

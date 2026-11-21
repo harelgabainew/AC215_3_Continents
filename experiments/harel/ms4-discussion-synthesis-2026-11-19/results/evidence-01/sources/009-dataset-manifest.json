@@ -1,0 +1,32 @@
+{
+  "schema_version": "discussion-synthesis-freeze-v2",
+  "frozen_at": "2026-11-19T21:51:33.010358+00:00",
+  "frozen_before_model_calls": true,
+  "cases": 3,
+  "sources": 15,
+  "comments": 12,
+  "files": {
+    "cases.json": {
+      "sha256": "8180e5f245011e23093f6fd47fd08a1c44b2c99d3b5cbbb1fab92f5c18584933",
+      "bytes": 6081
+    }
+  },
+  "parent": {
+    "manifest": "../dataset-manifest.json",
+    "manifest_sha256": "df261c51caf318a730309ae8d6b0ffe19059e370118bc98b073ebe7525cbec29",
+    "cases_sha256": "d646c0aefe64f4feb514325bddec3d001e82b675e450c333c2335da61dd919be"
+  },
+  "corrections": [
+    {
+      "case_id": "SYNTH-001",
+      "source_id": "c4",
+      "before": "Absolutely right! ??",
+      "after": "Absolutely right! \ud83d\udc4d",
+      "reason": "PowerShell stdin encoding replaced the intended emoji during initial materialization; restored before any calls on this dataset"
+    }
+  ],
+  "validation": {
+    "provider_calls": 0,
+    "generated_reports": 0
+  }
+}

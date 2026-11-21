@@ -1,5 +1,68 @@
 # Tests
 
+## Backend coverage and Discussion infrastructure
+
+`scripts/run_backend_coverage.py api|rag|ere` runs the corresponding existing
+offline test selection with coverage in that component's locked test image. The
+API lane also collects production Discussion tests under `tests/unit`,
+`tests/contracts`, every `tests/integration/test_discussion_*.py` file, and
+`tests/discussion` when present. Reports include JSON, XML,
+readable missing-line output and a source-hash/test-result manifest. Dependencies
+remain in component locks; there is no root test environment.
+
+CI collects API/RAG/ERE reports and runs
+`python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 50`.
+The required denominator is executable API runtime + RAG runtime + ERE serving
+lines, including files not imported by tests. Shared contracts and ML runtime are
+reported separately and cannot compensate for a backend aggregate below 50%.
+Only training/offline scientific modules and infrastructure are omitted; the
+precise patterns are in the runner. Shared files are merged by executable-line
+union with matching source hashes, never by averaging service percentages.
+Missing/failed/inconsistent component receipts fail the gate. Branch information
+is retained in component reports, while the required aggregate is line coverage.
+
+`python -m unittest tests.unit.test_backend_coverage -v` exercises missing-report,
+failed-test, mismatched-source/revision and denominator failure cases. `just
+test-infra` runs locked Node configuration/Pulumi-resource tests with mocks. Neither
+command contacts a cloud service or establishes live model quality. The
+[Discussion runbook](../infra/runbooks/discussion.md) separates local durability,
+hosted IAM/queue acceptance and provider/semantic acceptance.
+
+Coverage numbers belong to the exact source manifests in each receipt. A local
+intermediate measurement is not a final CI run or hosted acceptance result.
+
+## Argument evaluator checks
+
+The maintained `scripts/evaluate_arguments.py` and test-only
+`tests/argument_arithmetic.py` audit graph annotations, interpreted checks,
+independent arithmetic and selected routing invariants. November 19 integration
+adds exact level-change arithmetic (percent, percentage points and absolute
+changes), preserves unresolved arithmetic in coverage counts, and checks result
+ownership and factual-gate prerequisites. They do not import personal experiments.
+
+```powershell
+python -m unittest tests.unit.test_argument_evaluation tests.unit.test_argument_evaluation_safeguards tests.unit.test_argument_arithmetic_changes -v
+```
+
+These standard-library tests need no provider credentials. They are also collected
+by the existing API Docker test target and offline CI suite. The separate live
+command remains `python -m scripts.evaluate_arguments --output artifacts/NEW-RUN`;
+it needs the configured local stack and providers. New output directories preserve
+previous results. Unsupported or non-decisive arithmetic remains unscored and
+prevents full acceptance; an abstention is not automatically an arithmetic error.
+
+See the [before/after integration record](../docs/milestones/ms4/evidence/evaluation-integration-2026-11-19/README.md).
+This is selected-field regression evaluation, not full response-schema validation
+or independent model accuracy. The relative-date and monitoring prototypes remain
+experimental; this integration changes no live application behavior.
+
+## Component checks
+
+The November 19 active `last month` path has 40 focused candidate/decoder/compiler
+tests in `tests/unit/test_jev_relative_month.py`, also collected by `api-tests`.
+See [relative-date integration evidence](../docs/milestones/ms4/evidence/relative-month-integration-2026-11-19/README.md)
+for the separate real-provider check and the preserved legacy recording boundary.
+
 Run from the repository root. Docker Desktop must be running for container
 commands; the isolated local ERE tests below do not require it. The root .env is
 needed by Compose interpolation; offline test containers receive no provider keys and

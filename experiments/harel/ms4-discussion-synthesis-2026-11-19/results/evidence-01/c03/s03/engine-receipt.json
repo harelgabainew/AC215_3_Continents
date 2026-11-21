@@ -1,0 +1,146 @@
+{
+  "arm": "engine",
+  "source_id": "c3",
+  "request_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1",
+  "started_at": "2026-11-19T21:55:06.794475+00:00",
+  "status": "ok",
+  "response": {
+    "schema_version": "0.10.0",
+    "analysis_id": "5d3bf852-17d6-4a97-97a4-cfbe32e1ae46",
+    "execution_mode": "live",
+    "submitted_text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+    "snapshot_id": null,
+    "model_version": "cross-encoder-16cd8f0835fdc919",
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Prices rose more than 2% from May to June 2020",
+          "start": 0,
+          "end": 46,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "inflation must come first",
+          "start": 51,
+          "end": 76,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "non_quantitative",
+          "negated": false,
+          "date_context": "none",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1"
+          ],
+          "conclusion_id": "C2",
+          "premise_combination": "all_of",
+          "relation": "asserted_inference",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": null,
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ", so ",
+            "start": 46,
+            "end": 51
+          },
+          {
+            "text": ".",
+            "start": 76,
+            "end": 77
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [
+        "C2:missing connective provenance",
+        "joint_relation_C1:marker"
+      ],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 9,
+        "input_tokens": 29513,
+        "output_tokens": 3114
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "needs_clarification",
+        "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+        "resolved_text": "Prices rose more than 2% from May to June 2020",
+        "source_context": {},
+        "result_id": null
+      },
+      {
+        "statement_id": "C2",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "unsupported",
+        "reason": "This relationship structure is not supported for factual gating.",
+        "assessment_status": "not_assessed",
+        "ere_status": "unsupported",
+        "ere_code": null,
+        "ere_message": null,
+        "ere_request": null,
+        "ere_response": null
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-19T21:55:06.797910Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "http_status": 200,
+  "echoed_request_id": "dh-ed7b88fcd52e48cdb19870e616faf9d1",
+  "duration_seconds": 2.201
+}

@@ -1,0 +1,553 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "discussion-report-v3"
+      ]
+    },
+    "record_id": {
+      "type": "string",
+      "enum": [
+        "5ee471134b97e345be0a0466ab752e6f1dcd8c3fa2fb1bbd94b72af18a322d95"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "opposing"
+      ]
+    },
+    "main_target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000,
+      "enum": [
+        "U.S. unemployment increased from May to June 2020."
+      ]
+    },
+    "overview": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2400
+        },
+        "citation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "source:post",
+              "mention:post:C1",
+              "source:c1",
+              "mention:c1:C1",
+              "source:c2",
+              "mention:c2:C1",
+              "source:c3",
+              "mention:c3:C1",
+              "source:c4"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 9,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "text",
+        "citation_ids"
+      ]
+    },
+    "contributions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "post": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:post",
+                      "mention:post:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            },
+            "assessment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:post",
+                      "mention:post:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "assessment"
+          ]
+        },
+        "c1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c1",
+                      "mention:c1:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            },
+            "assessment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c1",
+                      "mention:c1:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "assessment"
+          ]
+        },
+        "c2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c2",
+                      "mention:c2:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            },
+            "assessment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c2",
+                      "mention:c2:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "assessment"
+          ]
+        },
+        "c3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c3",
+                      "mention:c3:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            },
+            "assessment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c3",
+                      "mention:c3:C1"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "assessment"
+          ]
+        },
+        "c4": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c4"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            },
+            "assessment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2400
+                },
+                "citation_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "source:c4"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "text",
+                "citation_ids"
+              ]
+            }
+          },
+          "required": [
+            "summary",
+            "assessment"
+          ]
+        }
+      },
+      "required": [
+        "post",
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    },
+    "case_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2400
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "source:post",
+                "mention:post:C1",
+                "source:c1",
+                "mention:c1:C1",
+                "source:c2",
+                "mention:c2:C1",
+                "source:c3",
+                "mention:c3:C1",
+                "source:c4"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 9,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "citation_ids"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 12
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2400
+          },
+          "citation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "source:post",
+                "mention:post:C1",
+                "source:c1",
+                "mention:c1:C1",
+                "source:c2",
+                "mention:c2:C1",
+                "source:c3",
+                "mention:c3:C1",
+                "source:c4"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 9,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "citation_ids"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 12
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "descriptive",
+            "mixed",
+            "normative",
+            "unclear"
+          ]
+        },
+        "conclusion": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2400
+            },
+            "citation_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "source:post",
+                  "mention:post:C1",
+                  "source:c1",
+                  "mention:c1:C1",
+                  "source:c2",
+                  "mention:c2:C1",
+                  "source:c3",
+                  "mention:c3:C1",
+                  "source:c4"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 9,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "text",
+            "citation_ids"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "conclusion"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_id",
+    "role",
+    "main_target",
+    "overview",
+    "contributions",
+    "case_points",
+    "limitations",
+    "assessment"
+  ]
+}

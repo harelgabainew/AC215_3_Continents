@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-19T21:56:43.900468+00:00",
+  "status": "error",
+  "model": "qwen2.5:14b-instruct-q4_K_M",
+  "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+  "automatic_retries": 0,
+  "error_type": "HTTPStatusError",
+  "elapsed_seconds": 21.65
+}

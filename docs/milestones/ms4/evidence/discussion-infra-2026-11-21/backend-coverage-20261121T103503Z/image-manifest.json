@@ -1,0 +1,29 @@
+[
+  {
+    "component": "api",
+    "name": "antagonist-discussion-api-tests",
+    "id": "sha256:4361da93f820741b9537ccb551f97244d7114c0ac167e37156724ce0f3d8ba53",
+    "repo_digests": [
+      "antagonist-discussion-api-tests@sha256:4361da93f820741b9537ccb551f97244d7114c0ac167e37156724ce0f3d8ba53"
+    ],
+    "created": "2026-11-21T10:35:18.228758125Z"
+  },
+  {
+    "component": "rag",
+    "name": "antagonist-discussion-rag-tests",
+    "id": "sha256:fc08ea943755f066c611d71eb4721a83133452b178721566e609cc4565878ad0",
+    "repo_digests": [
+      "antagonist-discussion-rag-tests@sha256:fc08ea943755f066c611d71eb4721a83133452b178721566e609cc4565878ad0"
+    ],
+    "created": "2026-11-21T10:35:18.748642484Z"
+  },
+  {
+    "component": "ere",
+    "name": "antagonist-discussion-ere-tests",
+    "id": "sha256:d210f1632519af83ae490d4b7237826ce48de1a03fe657e98de6bb766b6d1d79",
+    "repo_digests": [
+      "antagonist-discussion-ere-tests@sha256:d210f1632519af83ae490d4b7237826ce48de1a03fe657e98de6bb766b6d1d79"
+    ],
+    "created": "2026-11-21T10:35:13.534598049Z"
+  }
+]

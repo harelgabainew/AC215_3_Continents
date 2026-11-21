@@ -1,0 +1,25 @@
+{
+  "captured_at_utc": "2026-11-21T11:56:42.669161+00:00",
+  "method": "GET",
+  "service": "existing antagonist-rag",
+  "path": "/ready",
+  "http_status": 200,
+  "duration_seconds": 48.226,
+  "cloud_mutations": false,
+  "readiness": {
+    "ready": true,
+    "count": 1000,
+    "chunk_count": 1288,
+    "document_version": "sentence-notes120-overlap1-v2",
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "reranker": {
+      "mode": "off",
+      "available": false,
+      "model_version": null,
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {}
+    }
+  }
+}

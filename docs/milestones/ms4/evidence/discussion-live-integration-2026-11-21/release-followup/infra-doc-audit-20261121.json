@@ -1,0 +1,15 @@
+{
+  "captured_at_utc": "2026-11-21T12:03:09.220371+00:00",
+  "scope": "owned current infrastructure/runbook documents at capture; other agents may still update application evidence",
+  "documents": 5,
+  "local_targets": 44,
+  "missing_targets": [],
+  "git_diff_check_exit": 0,
+  "document_hashes": {
+    "infra/runbooks/discussion-cloud-handoff.md": "bd860d2d8adaceb35015b5b3d2c48f41b127f8d1c8361bb465947fb27e105173",
+    "infra/runbooks/discussion.md": "65159a36b50e1a02abf60ea22a8f894954a56bb0a65034b9861d922ec34f1811",
+    "services/rag_api/pulumi/README.md": "8ca003262a199c2587c4e6db02066c1419865a37ab958b835ae65abfa38113c5",
+    "services/api/pulumi/README.md": "3ebe77885192a01752649bdbe881ee5fada89f99363d075182e5a07c4968c94d",
+    "docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/rag-model-promotion/README.md": "4fe8dde8360ed0da13c73b1b1fe9f34e5be3445f779ee53e441004ed491c96f5"
+  }
+}

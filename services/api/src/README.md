@@ -19,12 +19,17 @@ uses `package = false`; Docker and the local development command expose
 | `observations.py` | Bounded FRED requests, shared acquisition policy and observation validation |
 | `verification/quantitative_verifier.py`, `verification/compositional_verifier.py` | Deterministic calculations and evidence/eligibility checks |
 | `catalog.py`, `errors.py`, `logger.py` | Configuration, failures and structured logs |
+| `routes/discussions.py`, `jobs/`, `discussion_worker.py` | Owner-scoped durable discussion jobs, limits, checkpoints/outbox, private task delivery and recovery |
+| `discussion/engine.py`, `discussion/generation.py` | Source attribution/binding, all-source evidence, optional case/arbiter calls and validated reports |
+| `orchestration/verification_context.py`, `bounded_http.py` | Shared submission context, cumulative reservations, absolute deadlines and cancellable provider transport |
 
 The former single-result `analysis_pipeline.py` was retired; its historical test
 copy is under `tests/reference/`. Production imports neither that copy nor experiments.
-`routes/`, `models/`, `config.py`, `dependencies.py`, discussion and multimodal
-placeholders do not establish additional capabilities. See the [API guide](../README.md)
-and [argument flow](../../../docs/architecture/argument-verification-flow.md).
+Remaining empty models/config/dependencies and multimodal placeholders do not
+establish additional capabilities. Discussion is implemented through the specific
+modules above; see the [API guide](../README.md),
+[argument flow](../../../docs/architecture/argument-verification-flow.md) and
+[Discussion Live flow](../../../docs/architecture/discussion-verification-flow.md).
 Shared metric mapping lives in `antagonist_contracts.ere_mapping`; the optional
 report service lives in `services/ere`. The
 [November 11 cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)

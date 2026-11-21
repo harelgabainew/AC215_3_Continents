@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import './control-variants.css';
 @import './fonts.css';
+@import './discussion.css';
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

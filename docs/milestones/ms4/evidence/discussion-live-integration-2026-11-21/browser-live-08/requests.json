@@ -1,0 +1,86 @@
+[
+  {
+    "sequence": 1,
+    "at": "2026-11-21T10:23:30.582Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/capabilities",
+    "status": 200
+  },
+  {
+    "sequence": 2,
+    "at": "2026-11-21T10:23:31.014Z",
+    "method": "POST",
+    "path": "/api/v1/discussions",
+    "status": 202
+  },
+  {
+    "sequence": 3,
+    "at": "2026-11-21T10:23:31.022Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 4,
+    "at": "2026-11-21T10:23:32.534Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 5,
+    "at": "2026-11-21T10:23:34.644Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 6,
+    "at": "2026-11-21T10:23:37.604Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 7,
+    "at": "2026-11-21T10:23:41.746Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 8,
+    "at": "2026-11-21T10:23:47.538Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 9,
+    "at": "2026-11-21T10:23:55.543Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 10,
+    "at": "2026-11-21T10:24:03.562Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 11,
+    "at": "2026-11-21T10:24:11.580Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  },
+  {
+    "sequence": 12,
+    "at": "2026-11-21T10:24:19.599Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "job_id": "f118656446810a217b2c49e68745b62f",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/discussions/capabilities"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/discussions/f118656446810a217b2c49e68745b62f"
+    }
+  ],
+  "submissions": 0,
+  "bounds": {
+    "viewport": 390,
+    "page": 390
+  }
+}

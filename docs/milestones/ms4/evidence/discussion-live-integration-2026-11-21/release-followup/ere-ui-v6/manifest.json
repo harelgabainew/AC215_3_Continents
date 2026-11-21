@@ -1,0 +1,118 @@
+{
+  "job_id": "7cc157b7a453c225f8c735764edfb35f",
+  "mode": "Read-only existing job; no interception or submission",
+  "requests": [
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/css/layout.CWoGv7en.css"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/index-C3aSI_aj.js"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/rolldown-runtime-QTnfLwEv.js"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/framework-rtnueQ_9.js"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/layout-segment-context-IxP5hh0B.js"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/page-CWmM85aL.js"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/app-config.json"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/fonts/geist-98bbbccb.woff2"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/api/v1/discussions/capabilities"
+    },
+    {
+      "device": "desktop",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/api/v1/discussions/7cc157b7a453c225f8c735764edfb35f"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/css/layout.CWoGv7en.css"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/index-C3aSI_aj.js"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/rolldown-runtime-QTnfLwEv.js"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/framework-rtnueQ_9.js"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/layout-segment-context-IxP5hh0B.js"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/_next/static/chunks/page-CWmM85aL.js"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/app-config.json"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/fonts/geist-98bbbccb.woff2"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/api/v1/discussions/capabilities"
+    },
+    {
+      "device": "mobile",
+      "method": "GET",
+      "url": "http://host.docker.internal:5176/api/v1/discussions/7cc157b7a453c225f8c735764edfb35f"
+    }
+  ],
+  "non_get_requests": 0,
+  "captured_at": "2026-11-21T12:29:08.570Z"
+}

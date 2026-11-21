@@ -1,0 +1,2036 @@
+[
+  {
+    "case_id": "DISC-001",
+    "receipt_status": "ok",
+    "output_status": "partial",
+    "structural_error": null,
+    "items": [
+      {
+        "source_id": "post",
+        "is_comment": false,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {},
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "Lower inflation always means prices are falling",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c1",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:type_opinion",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          },
+          {
+            "field": "attributes:owner_1",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "factual_assertion",
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "Lower inflation always means prices are falling",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "quoted_other",
+                  "correct": false
+                },
+                "attributed_source_id": {
+                  "expected": "c1",
+                  "actual": "post",
+                  "correct": false
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c2",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "refutes",
+            "actual": "refutes",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "argument",
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "argument",
+              "factual_assertion",
+              "reaction"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "prices can keep rising when inflation slows",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c2",
+                  "actual": "c2",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "refutes",
+                  "actual": "refutes",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c3",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "refutes",
+            "actual": "refutes",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "argument",
+              "factual_assertion",
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "Prices can rise while inflation slows",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c3",
+                  "actual": "c3",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "refutes",
+                  "actual": "refutes",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c4",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      }
+    ],
+    "all_selected_correct": false,
+    "complete_and_correct": false
+  },
+  {
+    "case_id": "DISC-002",
+    "receipt_status": "ok",
+    "output_status": "partial",
+    "structural_error": null,
+    "items": [
+      {
+        "source_id": "post",
+        "is_comment": false,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {},
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "UNRATE rose from March 2020 to March 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c1",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion"
+            ],
+            "actual": [
+              "factual_assertion"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "UNRATE rose from March 2020 to March 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c1",
+                  "actual": "c1",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c2",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:type_argument",
+            "reason": "low_selected_probability",
+            "probability": 0.62
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "refutes",
+            "actual": "refutes",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "argument",
+              "factual_assertion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "UNRATE fell from March 2020 to March 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c2",
+                  "actual": "c2",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "refutes",
+                  "actual": "refutes",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c3",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "factual_assertion",
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "UNRATE was higher in March 2021 than in March 2020",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c3",
+                  "actual": "c3",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c4",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "neutral",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "question"
+            ],
+            "actual": [
+              "question"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      }
+    ],
+    "all_selected_correct": false,
+    "complete_and_correct": false
+  },
+  {
+    "case_id": "DISC-003",
+    "receipt_status": "ok",
+    "output_status": "partial",
+    "structural_error": null,
+    "items": [
+      {
+        "source_id": "post",
+        "is_comment": false,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.61
+          }
+        ],
+        "fields": {},
+        "claims": {
+          "expected_count": 2,
+          "predicted_count": 2,
+          "matched": [
+            {
+              "text": "CPIAUCSL rose from January 2020 to January 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            },
+            {
+              "text": "UNRATE fell from March 2020 to March 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c1",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "mixed",
+            "actual": "mixed",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion"
+            ],
+            "actual": [
+              "argument",
+              "factual_assertion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 2,
+          "predicted_count": 2,
+          "matched": [
+            {
+              "text": "CPIAUCSL rose from January 2020 to January 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c1",
+                  "actual": "c1",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            },
+            {
+              "text": "UNRATE rose from March 2020 to March 2021",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c1",
+                  "actual": "c1",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "refutes",
+                  "actual": "refutes",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c2",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.57
+          },
+          {
+            "field": "classification:type_factual_assertion",
+            "reason": "low_selected_probability",
+            "probability": 0.6
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "reaction"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c3",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.51
+          },
+          {
+            "field": "classification:type_factual_assertion",
+            "reason": "low_selected_probability",
+            "probability": 0.63
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "refutes",
+            "actual": "refutes",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c4",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "neutral",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "question"
+            ],
+            "actual": [
+              "question"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      }
+    ],
+    "all_selected_correct": false,
+    "complete_and_correct": false
+  },
+  {
+    "case_id": "DISC-004",
+    "receipt_status": "ok",
+    "output_status": "partial",
+    "structural_error": null,
+    "items": [
+      {
+        "source_id": "post",
+        "is_comment": false,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {},
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "Lower inflation always means prices are falling",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c1",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.63
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": true,
+            "actual": true,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c2",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.46
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "neutral",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 1,
+          "matched": [],
+          "missing": [],
+          "extra": [
+            "I have not decided whether the main post is right"
+          ],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c3",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.43
+          },
+          {
+            "field": "spans:start_2",
+            "reason": "low_selected_probability",
+            "probability": 0.61
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.27
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "refutes",
+            "actual": "refutes",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "factual_assertion",
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 2,
+          "matched": [
+            {
+              "text": "Lower inflation always means prices are falling",
+              "fields": {
+                "attribution": {
+                  "expected": "quoted_other",
+                  "actual": "quoted_other",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "rejected",
+                  "actual": "rejected",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [
+            "I reject that statement"
+          ],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c4",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:relevance",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          },
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.39
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "unclear",
+            "actual": "neutral",
+            "correct": false
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "irrelevant",
+            "correct": false
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion"
+            ],
+            "actual": [
+              "factual_assertion"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 2,
+          "matched": [
+            {
+              "text": "Prices will fall next month",
+              "fields": {
+                "attribution": {
+                  "expected": "quoted_other",
+                  "actual": "quoted_other",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "external",
+                  "actual": "external",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "reported",
+                  "actual": "reported",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "unclear",
+                  "actual": "supports",
+                  "correct": false
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [
+            "I do not know whether that is right"
+          ],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      }
+    ],
+    "all_selected_correct": false,
+    "complete_and_correct": false
+  },
+  {
+    "case_id": "DISC-005",
+    "receipt_status": "ok",
+    "output_status": "partial",
+    "structural_error": null,
+    "items": [
+      {
+        "source_id": "post",
+        "is_comment": false,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {},
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "Higher interest rates always reduce inflation",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c1",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:type_opinion",
+            "reason": "low_selected_probability",
+            "probability": 0.63
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "unclear",
+            "actual": "refutes",
+            "correct": false
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "opinion",
+              "reaction"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": true,
+            "correct": false
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c2",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:stance",
+            "reason": "low_selected_probability",
+            "probability": 0.64
+          },
+          {
+            "field": "classification:inflammatory",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "unclear",
+            "actual": "refutes",
+            "correct": false
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "reaction"
+            ],
+            "actual": [
+              "reaction"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": true,
+            "correct": false
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c3",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:type_argument",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          },
+          {
+            "field": "classification:type_reaction",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "unclear",
+            "actual": "refutes",
+            "correct": false
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion"
+            ],
+            "actual": [
+              "argument",
+              "factual_assertion"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "That did not happen there",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c3",
+                  "actual": "c3",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "unclear",
+                  "actual": "refutes",
+                  "correct": false
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c4",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:stance",
+            "reason": "low_selected_probability",
+            "probability": 0.46
+          },
+          {
+            "field": "classification:type_factual_assertion",
+            "reason": "low_selected_probability",
+            "probability": 0.51
+          },
+          {
+            "field": "classification:type_reaction",
+            "reason": "low_selected_probability",
+            "probability": 0.52
+          },
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.47
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          },
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.52
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "neutral",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "argument",
+              "opinion"
+            ],
+            "actual": [
+              "argument",
+              "opinion"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 2,
+          "predicted_count": 2,
+          "matched": [
+            {
+              "text": "I oppose higher interest rates",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c4",
+                  "actual": "c4",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "neutral",
+                  "actual": "refutes",
+                  "correct": false
+                }
+              }
+            },
+            {
+              "text": "borrowing should be affordable",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c4",
+                  "actual": "c4",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "neutral",
+                  "actual": "neutral",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      }
+    ],
+    "all_selected_correct": false,
+    "complete_and_correct": false
+  },
+  {
+    "case_id": "DISC-006",
+    "receipt_status": "ok",
+    "output_status": "partial",
+    "structural_error": null,
+    "items": [
+      {
+        "source_id": "post",
+        "is_comment": false,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {},
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "UNRATE fell from May 2020 to June 2020",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": true,
+        "complete_and_correct": true
+      },
+      {
+        "source_id": "c1",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "neutral",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "irrelevant",
+            "actual": "irrelevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "opinion"
+            ],
+            "actual": [
+              "factual_assertion",
+              "opinion"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "Pizza tastes better cold",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c1",
+                  "actual": "c1",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "neutral",
+                  "actual": "neutral",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c2",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:stance",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          },
+          {
+            "field": "classification:relevance",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          },
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.44
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "supports",
+            "correct": false
+          },
+          "relevance": {
+            "expected": "irrelevant",
+            "actual": "irrelevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [],
+            "actual": [],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 0,
+          "predicted_count": 0,
+          "matched": [],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c3",
+        "is_comment": true,
+        "available": true,
+        "status": "partial",
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.61
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.5
+          },
+          {
+            "field": "spans:start_2",
+            "reason": "low_selected_probability",
+            "probability": 0.33
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.27
+          }
+        ],
+        "fields": {
+          "stance": {
+            "expected": "supports",
+            "actual": "supports",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "relevant",
+            "actual": "relevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "actual": [
+              "factual_assertion",
+              "reaction"
+            ],
+            "correct": true
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 2,
+          "matched": [
+            {
+              "text": "UNRATE fell from May 2020 to June 2020",
+              "fields": {
+                "attribution": {
+                  "expected": "quoted_other",
+                  "actual": "quoted_other",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "post",
+                  "actual": "post",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "supports",
+                  "actual": "supports",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [
+            "I agree with that claim"
+          ],
+          "all_correct": false
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      },
+      {
+        "source_id": "c4",
+        "is_comment": true,
+        "available": true,
+        "status": "complete",
+        "uncertainties": [],
+        "fields": {
+          "stance": {
+            "expected": "neutral",
+            "actual": "neutral",
+            "correct": true
+          },
+          "relevance": {
+            "expected": "irrelevant",
+            "actual": "irrelevant",
+            "correct": true
+          },
+          "content_types": {
+            "expected": [
+              "factual_assertion"
+            ],
+            "actual": [
+              "factual_assertion",
+              "opinion"
+            ],
+            "correct": false
+          },
+          "inflammatory_present": {
+            "expected": false,
+            "actual": false,
+            "correct": true
+          }
+        },
+        "claims": {
+          "expected_count": 1,
+          "predicted_count": 1,
+          "matched": [
+            {
+              "text": "My cat likes boxes",
+              "fields": {
+                "attribution": {
+                  "expected": "self",
+                  "actual": "self",
+                  "correct": true
+                },
+                "attributed_source_id": {
+                  "expected": "c4",
+                  "actual": "c4",
+                  "correct": true
+                },
+                "endorsement": {
+                  "expected": "asserted",
+                  "actual": "asserted",
+                  "correct": true
+                },
+                "stance": {
+                  "expected": "neutral",
+                  "actual": "neutral",
+                  "correct": true
+                }
+              }
+            }
+          ],
+          "missing": [],
+          "extra": [],
+          "all_correct": true
+        },
+        "all_selected_correct": false,
+        "complete_and_correct": false
+      }
+    ],
+    "all_selected_correct": false,
+    "complete_and_correct": false
+  }
+]

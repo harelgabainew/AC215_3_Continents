@@ -1,0 +1,20 @@
+{
+  "after-challenges.json": "b127f907d340d1790624c05d7df8474e2d403e14b9ba92deb68696b9f8f1f31c",
+  "after-docker-tests.txt": "f02a8240f4b8588c760c723c69ae849671436932e94d27a4f5e1a5401b2de44c",
+  "after.json": "3daa611e453f17ca4ed44529179b5f49c779cd7116c0255a4e6a58578eb14424",
+  "before-docker-tests.txt": "ec28546bb76e18f5f9c67a1980a2fbc3dada94c934c4b6db764ce0a84f0b4517",
+  "before-local-tests.txt": "45a57b34b98f92f573c9ec43ffc6144c928d87c8fd6f5b57c2f3187f9e792b61",
+  "before.json": "f3a5c8e772184f5f3199288094a8e4d71dc3d10266ea0e58e37d22b080932775",
+  "boundary-check.json": "8c1e87a03cf5abd66c2a5b1de3c3434922e3c8fe0f050742c14ab63a6136b7e2",
+  "compare.py": "bdd461473185e7b14fb5ed264fb5d53c701161118bc05a5aeba27a373138d091",
+  "README.md": "9291f4bdc8f055d1bc58510dc5ed8f4e330efe74bc859a6a419b22fe7df25c8e",
+  "runtime-before.json": "efcc345f1d84e3f37c60ed3e9cb59364f763d3c7172cc3dc745aeb1ab60bb3df",
+  "validation.json": "e91c5e9d82a3e6e3850e1f568d2e5c9f73dcd18a10cf9d70c94f9ab6e97b6f20",
+  "after-source/argument_arithmetic.py": "0c9ceb1169f2a6d56cb9f43c25b5e7b34d346dcbd88fc537faa70b6a83cc1fc9",
+  "after-source/evaluate_arguments.py": "b13bb9ad7bd28c8e5d6810307d075c5016d6fc5f672a5682ea68d5a0638d8bef",
+  "after-source/test_argument_arithmetic_changes.py": "c84025bb9d62a34c7211eb952d1d3a97b89bfd6d30fb58bd16d5c135225aa6b9",
+  "after-source/test_argument_evaluation_safeguards.py": "573f5f75d7f828551b8798d8ccc0cbc857a36159532e29473da00eaf8cac3882",
+  "before-source/argument_arithmetic.py": "e17071a4c073349d5c517188686b717fe3348457c0a26fdee1bdaf0037bfcefd",
+  "before-source/evaluate_arguments.py": "544a0f67d47400362eb4fa3bc5dc8c35554b917046cd5dd89ce6f17e3c6998d2",
+  "before-source/test_argument_evaluation.py": "ce6a92081889126bbd9a5b88767729cacffec267c597a636f2fd9265d79457b5"
+}

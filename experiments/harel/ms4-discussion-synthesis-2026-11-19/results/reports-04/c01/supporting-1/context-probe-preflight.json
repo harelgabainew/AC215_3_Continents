@@ -1,0 +1,10 @@
+{
+  "method": "utf8_byte_upper_bound",
+  "message_bytes": 12669,
+  "schema_bytes": 3899,
+  "max_output_tokens": 1,
+  "template_reserve": 1024,
+  "token_upper_bound": 17593,
+  "context": 32768,
+  "model_digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+}

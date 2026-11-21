@@ -1,0 +1,163 @@
+{
+  "scope": "Experiment-only offline receipt/log aggregation; not deployed monitoring",
+  "evidence_scope": "Agent-authored development challenge, not human-reviewed holdout or model accuracy",
+  "operational": {
+    "attempted_requests": 2,
+    "http_failures": {
+      "numerator": 0,
+      "denominator": 2,
+      "rate": 0.0
+    },
+    "request_or_scoring_errors": {
+      "numerator": 0,
+      "denominator": 2,
+      "rate": 0.0
+    },
+    "execution_statuses": {
+      "verified": 2,
+      "needs_clarification": 1
+    },
+    "statements": 3,
+    "clarification_rate": {
+      "numerator": 1,
+      "denominator": 3,
+      "rate": 0.3333333333333333
+    },
+    "skipped_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "provider_error_rate": {
+      "numerator": 0,
+      "denominator": 3,
+      "rate": 0.0
+    },
+    "ere_statuses": {
+      "unsupported": 1
+    },
+    "relationships": 1,
+    "factual_gates": {
+      "passed": 1
+    },
+    "graph_statuses": {
+      "partial": 2
+    },
+    "request_latency_seconds": {
+      "count": 2,
+      "p50": 1.605,
+      "p95": 9.082,
+      "max": 9.082,
+      "method": "nearest-rank"
+    },
+    "reranker_counter_delta": {
+      "compared": 2,
+      "skipped": 3
+    },
+    "counter_scope": "Whole RAG process interval; concurrent non-evaluation traffic can contribute.",
+    "reranker_after": {
+      "mode": "active",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2"
+    }
+  },
+  "quality": {
+    "responses_scored": 2,
+    "cases_with_stage_failures": {
+      "extraction": 0,
+      "interpretation": 1,
+      "verification": 0,
+      "routing": 0
+    },
+    "all_scored_checks_passed": {
+      "numerator": 1,
+      "denominator": 2,
+      "rate": 0.5
+    },
+    "interpretation_checks": {
+      "passed": 2,
+      "failed": 1
+    },
+    "arithmetic_checks": {
+      "passed": 2
+    },
+    "retrieval": {
+      "status": "measured_on_labeled_events",
+      "k": 5,
+      "compared_events": 1,
+      "labeled_events": 1,
+      "unlabeled_events": 0,
+      "by_mode": {
+        "active": {
+          "events": 1,
+          "before": {
+            "recall_at_k": 0.0,
+            "reciprocal_rank_at_k": 0.0,
+            "top1": 0.0
+          },
+          "after": {
+            "recall_at_k": 0.0,
+            "reciprocal_rank_at_k": 0.0,
+            "top1": 0.0
+          }
+        }
+      },
+      "limits": "Query-event metrics; repeated queries count repeatedly. Proposed shadow order is not served order. Labels must be externally reviewed; scores are not truth probabilities."
+    },
+    "limits": "Authored regression checks, not generalization accuracy. Clarification, skipping, refutation and ERE blocking may be correct. Arithmetic audits returned observations, not provider authenticity."
+  },
+  "logs": {
+    "provided_events": 31,
+    "correlated_events": 31,
+    "excluded_events": 0,
+    "event_counts": {
+      "reranker_active": 1,
+      "search_completed": 4,
+      "request_completed": 6,
+      "jev_stage_completed": 18,
+      "argument_completed": 2
+    },
+    "stage_latency_ms": {
+      "jev_stage_completed.duration_ms": {
+        "count": 18,
+        "p50": 225,
+        "p95": 311,
+        "max": 311,
+        "method": "nearest-rank"
+      },
+      "search_completed.retrieval_ms": {
+        "count": 4,
+        "p50": 2.6,
+        "p95": 71.9,
+        "max": 71.9,
+        "method": "nearest-rank"
+      },
+      "search_completed.rerank_ms": {
+        "count": 4,
+        "p50": 0.0,
+        "p95": 49.0,
+        "max": 49.0,
+        "method": "nearest-rank"
+      }
+    },
+    "coverage": "Only events matching report request IDs; missing logs mean unknown, not zero incidents.",
+    "unparsed_lines": 0
+  },
+  "alert_policy": {
+    "status": "proposed_experiment_thresholds_not_production_SLOs",
+    "p95_seconds": 30,
+    "other_rules": "Any observed check failure, dependency failure, unavailable ERE, identity change or labeled rank regression."
+  },
+  "alerts": [
+    {
+      "code": "regression_check_failed",
+      "meaning": "Annotated evaluation checks failed; inspect stage failures."
+    }
+  ],
+  "input_sha256": {
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\results\\repeat-v2\\report.json": "6b760b1ed77ef1e1b666be9aaf6aed87fd802905376c8489c5320cb69be978cf",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\results\\repeat-v2\\logs.jsonl": "982d383e9228581e210340e8c8718d040e63ece5a2999e3665f29a92e8942111",
+    "experiments\\harel\\ms4-jev-evaluation-2026-11-19\\retrieval_gold.json": "b41b5609c6890b07a43e580b448701007943561e342feb4903c1f6fd96b8d99b"
+  }
+}

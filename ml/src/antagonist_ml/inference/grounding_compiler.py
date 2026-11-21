@@ -15,7 +15,7 @@ from antagonist_ml.inference.check_periods import required_observations, observa
 from antagonist_ml.inference.time_resolution import resolve_period, observation_date
 from antagonist_ml.periods import ANNUAL_MEAN
 
-VERSION = "jev-separated-layers-v1"
+VERSION = "jev-separated-layers-v2-last-month"
 
 
 def decode(payload, request):
@@ -167,6 +167,10 @@ def compile_frame(frame, request):
         geography=meta["geography"],
         aggregation=meta["aggregation"],
         unresolved_fields=[],
+        resolved_periods=[
+            dict(expression=p["source_span"]["text"], start=p["start"], end=p["end"], granularity="month")
+            for p in stated if p.get("relative_anchor")
+        ],
     )
     if pick("aggregation") == "annual_mean":
         if (

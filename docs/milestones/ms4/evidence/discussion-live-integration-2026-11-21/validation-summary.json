@@ -1,0 +1,442 @@
+{
+  "evidence_class": "all local real-provider jobs, across development revisions; not held-out accuracy",
+  "job_count": 12,
+  "source_count": 54,
+  "job_statuses": {
+    "partial": 12
+  },
+  "persisted_role_statuses": {
+    "rejected": 8,
+    "unavailable": 6,
+    "completed": 22
+  },
+  "vertex_accounted_usd": 0.454416,
+  "vertex_cap_usd": 5.0,
+  "jobs": [
+    {
+      "job_id": "8d625921124d939450c2e787c63eef22",
+      "created_at": "2026-11-21T10:00:38.310503Z",
+      "status": "partial",
+      "configuration_revision": "14722047577bf0da62221b4059f6a6d7ff0a3211ac9082b6128e7da13bd4c369",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "rejected",
+          "error_code": "generation_provider_error",
+          "prompt_version": "discussion-grounded-roles-1"
+        },
+        "oppose": {
+          "status": "rejected",
+          "error_code": "generation_provider_error",
+          "prompt_version": "discussion-grounded-roles-1"
+        },
+        "arbiter": {
+          "status": "unavailable",
+          "error_code": "case_unavailable",
+          "prompt_version": null
+        }
+      },
+      "usage": {
+        "jev_calls": 39,
+        "input_tokens": 120682,
+        "output_tokens": 17850,
+        "fred_requests": 2,
+        "generation_calls": 2
+      },
+      "factual_verdicts": {
+        "REFUTED": 1
+      },
+      "ere_statuses": []
+    },
+    {
+      "job_id": "1099a5143c45f83d2c1a1ef212fb61af",
+      "created_at": "2026-11-21T10:11:16.049925Z",
+      "status": "partial",
+      "configuration_revision": "6f072fbdb56d213ac6ba82757b7c31349550ee2032c88a4ce157e56c79ae5aed",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "arbiter": {
+          "status": "rejected",
+          "error_code": "uncited_number_rejected",
+          "prompt_version": "discussion-grounded-roles-2"
+        }
+      },
+      "usage": {
+        "jev_calls": 39,
+        "input_tokens": 104463,
+        "output_tokens": 17408,
+        "fred_requests": 2,
+        "generation_calls": 3
+      },
+      "factual_verdicts": {
+        "REFUTED": 1
+      },
+      "ere_statuses": []
+    },
+    {
+      "job_id": "122ebed3e2796c05f1122ec92e1d803a",
+      "created_at": "2026-11-21T10:16:55.344892Z",
+      "status": "partial",
+      "configuration_revision": "680a338c5e84d35d04b213e81ee5d4a892619a6a29505fac4270d5bea87267c3",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "arbiter": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        }
+      },
+      "usage": {
+        "jev_calls": 39,
+        "input_tokens": 104448,
+        "output_tokens": 15934,
+        "fred_requests": 2,
+        "generation_calls": 3
+      },
+      "factual_verdicts": {
+        "REFUTED": 1
+      },
+      "ere_statuses": []
+    },
+    {
+      "job_id": "1e60147cd6a0dd2e8f6defa7188fe8da",
+      "created_at": "2026-11-21T10:18:45.384125Z",
+      "status": "partial",
+      "configuration_revision": "680a338c5e84d35d04b213e81ee5d4a892619a6a29505fac4270d5bea87267c3",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "arbiter": {
+          "status": "unavailable",
+          "error_code": "BUDGET_EXHAUSTED",
+          "prompt_version": null
+        }
+      },
+      "usage": {
+        "jev_calls": 43,
+        "input_tokens": 113175,
+        "output_tokens": 16145,
+        "generation_calls": 2
+      },
+      "factual_verdicts": {},
+      "ere_statuses": [
+        "unsupported",
+        "unsupported"
+      ]
+    },
+    {
+      "job_id": "908c932b7b997d18afe57d568daef82e",
+      "created_at": "2026-11-21T10:22:10.377151Z",
+      "status": "partial",
+      "configuration_revision": "07d562ca231a0da84df20116c5a63bac1d78438d96df7d5ef5344bc98dba65a5",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "rejected",
+          "error_code": "uncited_number_rejected",
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "arbiter": {
+          "status": "unavailable",
+          "error_code": "case_unavailable",
+          "prompt_version": null
+        }
+      },
+      "usage": {
+        "jev_calls": 43,
+        "input_tokens": 113101,
+        "output_tokens": 17571,
+        "generation_calls": 2
+      },
+      "factual_verdicts": {},
+      "ere_statuses": [
+        "unsupported",
+        "unsupported"
+      ]
+    },
+    {
+      "job_id": "30b3d310b249f0f645023b0344b057d1",
+      "created_at": "2026-11-21T10:23:31.002891Z",
+      "status": "partial",
+      "configuration_revision": "07d562ca231a0da84df20116c5a63bac1d78438d96df7d5ef5344bc98dba65a5",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "oppose": {
+          "status": "rejected",
+          "error_code": "generation_validation_failed",
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "arbiter": {
+          "status": "unavailable",
+          "error_code": "case_unavailable",
+          "prompt_version": null
+        }
+      },
+      "usage": {
+        "jev_calls": 42,
+        "input_tokens": 90702,
+        "output_tokens": 14336,
+        "generation_calls": 2
+      },
+      "factual_verdicts": {},
+      "ere_statuses": [
+        "unsupported",
+        "unsupported"
+      ]
+    },
+    {
+      "job_id": "d54db853591b910f743d310f73164149",
+      "created_at": "2026-11-21T10:24:48.744534Z",
+      "status": "partial",
+      "configuration_revision": "07d562ca231a0da84df20116c5a63bac1d78438d96df7d5ef5344bc98dba65a5",
+      "sources": 2,
+      "roles": {
+        "support": {
+          "status": "rejected",
+          "error_code": "uncited_number_rejected",
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "oppose": {
+          "status": "rejected",
+          "error_code": "uncited_number_rejected",
+          "prompt_version": "discussion-grounded-roles-2"
+        },
+        "arbiter": {
+          "status": "unavailable",
+          "error_code": "case_unavailable",
+          "prompt_version": null
+        }
+      },
+      "usage": {
+        "jev_calls": 16,
+        "input_tokens": 60100,
+        "output_tokens": 9519,
+        "fred_requests": 4,
+        "generation_calls": 2
+      },
+      "factual_verdicts": {
+        "SUPPORTED": 2
+      },
+      "ere_statuses": [
+        "completed"
+      ]
+    },
+    {
+      "job_id": "104ecbb225578baf1b3278f56dca416c",
+      "created_at": "2026-11-21T10:30:43.707535Z",
+      "status": "partial",
+      "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "rejected",
+          "error_code": "uncited_number_rejected",
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "arbiter": {
+          "status": "unavailable",
+          "error_code": "case_unavailable",
+          "prompt_version": null
+        }
+      },
+      "usage": {
+        "jev_calls": 39,
+        "input_tokens": 99323,
+        "output_tokens": 12961,
+        "fred_requests": 2,
+        "generation_calls": 2
+      },
+      "factual_verdicts": {
+        "REFUTED": 1
+      },
+      "ere_statuses": []
+    },
+    {
+      "job_id": "56da44e921e1bbe18b74781f8bd423d7",
+      "created_at": "2026-11-21T10:31:44.552723Z",
+      "status": "partial",
+      "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "arbiter": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        }
+      },
+      "usage": {
+        "jev_calls": 43,
+        "input_tokens": 122345,
+        "output_tokens": 18482,
+        "generation_calls": 3
+      },
+      "factual_verdicts": {},
+      "ere_statuses": [
+        "unsupported",
+        "unsupported"
+      ]
+    },
+    {
+      "job_id": "9a4580e2eb72a3f88ac8adfa3140311f",
+      "created_at": "2026-11-21T10:33:09.181361Z",
+      "status": "partial",
+      "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "arbiter": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        }
+      },
+      "usage": {
+        "jev_calls": 42,
+        "input_tokens": 97758,
+        "output_tokens": 16984,
+        "generation_calls": 3
+      },
+      "factual_verdicts": {},
+      "ere_statuses": [
+        "unsupported",
+        "unsupported"
+      ]
+    },
+    {
+      "job_id": "f118656446810a217b2c49e68745b62f",
+      "created_at": "2026-11-21T10:34:29.943370Z",
+      "status": "partial",
+      "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+      "sources": 2,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "arbiter": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        }
+      },
+      "usage": {
+        "jev_calls": 15,
+        "input_tokens": 65955,
+        "output_tokens": 10975,
+        "fred_requests": 4,
+        "generation_calls": 3
+      },
+      "factual_verdicts": {
+        "SUPPORTED": 2
+      },
+      "ere_statuses": [
+        "completed"
+      ]
+    },
+    {
+      "job_id": "5290d6a3135af48e1249952754033917",
+      "created_at": "2026-11-21T10:36:58.154083Z",
+      "status": "partial",
+      "configuration_revision": "f1a5cb55a368431dbc3f00e289fcad7ac9e21d4789f3c0f40c9395fffee93b4e",
+      "sources": 5,
+      "roles": {
+        "support": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "oppose": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        },
+        "arbiter": {
+          "status": "completed",
+          "error_code": null,
+          "prompt_version": "discussion-grounded-roles-3"
+        }
+      },
+      "usage": {
+        "jev_calls": 39,
+        "input_tokens": 105639,
+        "output_tokens": 16790,
+        "fred_requests": 2,
+        "generation_calls": 3
+      },
+      "factual_verdicts": {
+        "REFUTED": 1
+      },
+      "ere_statuses": []
+    }
+  ],
+  "limits": "Completed roles mean structural acceptance at their recorded version, not semantic correctness. Historical jobs are not rewritten by later guards. All attempts retained; final authority guard evaluated offline only."
+}

@@ -1,0 +1,71 @@
+# Explicit local evaluation only: reuses the running local RAG/ERE services,
+# adds isolated API/web/state and records every Vertex call against the $5 ledger.
+# No production defaults, deployments, training data or existing volumes change.
+name: antagonist-discussion-evaluation
+x-evaluation-env: &evaluation-env
+  DISCUSSION_ENABLED: "true"
+  DISCUSSION_SYNTHESIS_ENABLED: "true"
+  DISCUSSION_STORE: sqlite
+  DISCUSSION_DEVELOPMENT_UID: evaluation-owner
+  DISCUSSION_SQLITE_PATH: /state/jobs.sqlite3
+  DISCUSSION_GENERATION_PROVIDER: vertex
+  DISCUSSION_GENERATION_MODEL: gemini-3.8-flash
+  DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS: "4096"
+  DISCUSSION_GENERATION_CONTEXT_TOKENS: "65536"
+  DISCUSSION_GENERATION_TIMEOUT: "240"
+  DISCUSSION_VERTEX_PROJECT: the-antagonist-513806
+  DISCUSSION_VERTEX_LOCATION: global
+  RAG_API_URL: http://host.docker.internal:8001
+  ERE_API_URL: http://the-antagonist-ere-1:8003
+  JEV_API_KEY: ${JEV_API_KEY:?Configure the existing root .env}
+  FRED_API_KEY: ${FRED_API_KEY:?Configure the existing root .env}
+
+services:
+  api:
+    image: antagonist-discussion-eval-api
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: runtime
+    environment: *evaluation-env
+    volumes: [evaluation-state:/state]
+    ports: ["127.0.0.1:8005:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  worker:
+    image: antagonist-discussion-eval-api
+    environment:
+      <<: *evaluation-env
+      GOOGLE_APPLICATION_CREDENTIALS: /run/credentials/google-adc.json
+    command: [python, -u, /validation/evaluate_discussion_live.py, --worker, --allow-live,
+      --budget-ledger, /evidence/vertex-validation-budget.sqlite3,
+      --output, "/evidence/${DISCUSSION_EVALUATION_RUN:?Choose a NEW evaluation run directory name}"]
+    volumes:
+      - evaluation-state:/state
+      - ./scripts:/validation:ro
+      - ./docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21:/evidence
+      - type: bind
+        source: ${DISCUSSION_ADC_PATH:?Set the local ADC JSON path}
+        target: /run/credentials/google-adc.json
+        read_only: true
+        bind: {create_host_path: false}
+    networks: [default, existing-data]
+  web:
+    image: antagonist-discussion-eval-web
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+    depends_on:
+      api: {condition: service_healthy}
+    ports: ["127.0.0.1:5176:8080"]
+
+volumes:
+  evaluation-state:
+networks:
+  existing-data:
+    external: true
+    name: the-antagonist_default

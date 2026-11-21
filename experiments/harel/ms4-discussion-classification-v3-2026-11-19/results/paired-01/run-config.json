@@ -1,0 +1,70 @@
+{
+  "started_at": "2026-11-19T20:25:38.824581+00:00",
+  "model": "jev-1.14.0",
+  "git_head": "b27cbb49a3b0cabb8be92c571f35996213f4e20e",
+  "python": "3.13.5",
+  "selected_cases": [
+    "DISC-001",
+    "DISC-002",
+    "DISC-003",
+    "DISC-004",
+    "DISC-005",
+    "DISC-006",
+    "DISC2-001",
+    "DISC2-002",
+    "DISC2-003",
+    "DISC2-004",
+    "DISC2-005",
+    "DISC2-006",
+    "DISC2-007",
+    "DISC2-008",
+    "DISC3-001",
+    "DISC3-002",
+    "DISC3-003",
+    "DISC3-004",
+    "DISC3-005",
+    "DISC3-006"
+  ],
+  "limits": {
+    "seconds_per_discussion": 180,
+    "calls_per_discussion": 20,
+    "request_bytes_per_discussion": 700000,
+    "reported_tokens_per_discussion": 150000
+  },
+  "dataset_sha256": {
+    "legacy": "3dc20a16708a0de7bb3ea3eb9bfdf07dfe8e08ce0be5d0beb400a1d97411bfb3",
+    "contrast": "ae1ceef7bb72ac8ca71dce5b0fdc423c685c5585ba1ec192fdf752119ab32c79",
+    "targeted": "003e508324d0659717e550d79ec3c3f14737b2e186d39ab35fe1415a11766a2d"
+  },
+  "case_groups": {
+    "DISC-001": "legacy",
+    "DISC-002": "legacy",
+    "DISC-003": "legacy",
+    "DISC-004": "legacy",
+    "DISC-005": "legacy",
+    "DISC-006": "legacy",
+    "DISC2-001": "contrast",
+    "DISC2-002": "contrast",
+    "DISC2-003": "contrast",
+    "DISC2-004": "contrast",
+    "DISC2-005": "contrast",
+    "DISC2-006": "contrast",
+    "DISC2-007": "contrast",
+    "DISC2-008": "contrast",
+    "DISC3-001": "targeted",
+    "DISC3-002": "targeted",
+    "DISC3-003": "targeted",
+    "DISC3-004": "targeted",
+    "DISC3-005": "targeted",
+    "DISC3-006": "targeted"
+  },
+  "versions": {
+    "v2": "discussion-structured-v2",
+    "v3": "discussion-structured-v3"
+  },
+  "execution_order": "Alternate variant order by case index; no automatic retries or outcome-based exclusions",
+  "budget_change": "Both variants share increased ceilings: 20 calls, 700000 request bytes and 150000 reported tokens; v3 adds one review call per positive-count source. Time ceiling remains 180 seconds.",
+  "provider": "external Jev through existing API client",
+  "execution": "local experimental runner; no production endpoint, FRED, ERE or case synthesis",
+  "token_budget_note": "Reported-token cap stops subsequent calls; one call may cross it. Per-request deadline/response-size caps are enforced by the shared client."
+}

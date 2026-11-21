@@ -1,0 +1,24 @@
+{
+  "case_id": "SYNTH-001",
+  "started_at": "2026-11-21T10:04:11.150Z",
+  "evidence_class": "real-provider local browser/API/worker",
+  "independent_acceptance": false,
+  "input_path": "C:\\Users\\gabai\\OneDrive\\Desktop\\school\\HARVARD FINAL\\Practical Data Science\\the-antagonist\\experiments\\harel\\ms4-discussion-synthesis-2026-11-19\\inputs-v2\\cases.json",
+  "input_sha256": "9e250f2534aabc5b97fcc9582b3b7f5759e8623247fdc6236ac626d45f5142e3",
+  "base_url": "http://localhost:5176",
+  "deadline_seconds": 1200,
+  "source_id_mapping": {
+    "post": "post",
+    "c1": "comment_1",
+    "c2": "comment_2",
+    "c3": "comment_3",
+    "c4": "comment_4"
+  },
+  "submitted_count": 0,
+  "run_mode": "read-only existing job",
+  "job_id": "8d625921124d939450c2e787c63eef22",
+  "final_status": "partial",
+  "budget_enforcement": "External evaluation worker and shared ledger; not enforced by browser driver.",
+  "finished_at": "2026-11-21T10:04:12.722Z",
+  "elapsed_seconds": 1.572
+}

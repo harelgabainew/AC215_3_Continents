@@ -5,6 +5,15 @@ below are from November 11, not a new deployment or health check. See the
 [argument verification flow](argument-verification-flow.md) for the complete request
 sequence, factual gates, errors, UI and provider limits.
 
+**November 21 local addition:** [Discussion Live](discussion-verification-flow.md)
+now implements source-preserving classification, durable jobs, per-source reuse
+of the argument executor, optional Vertex cases/arbiter and a separate frontend
+workspace. The [follow-up evidence](../milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
+records the matching UI, real example and enabled bounded local Vertex preview.
+Five development jobs complete all 15 roles, with documented remaining quality
+limits. Configuration defaults remain opt-in. Its Firestore/Cloud Tasks/private-worker Pulumi definitions are
+not a cloud deployment; the dated MS3 cloud observations below remain historical.
+
 | Component | Current responsibility |
 | --- | --- |
 | Web | Single-person argument input; parent/subclaim review; selected evidence; separate statistical context and provenance; local Nginx proxy or Firebase Hosting with runtime API configuration and Google sign-in |
@@ -14,6 +23,8 @@ sequence, factual gates, errors, UI and provider limits.
 | Chroma | Persistent index of 1,000 series descriptions, 1,288 chunks; no numerical histories |
 | FRED | Exact observations acquired on demand, with dates, vintage and source provenance |
 | ERE report service | Optional frozen predictor-selection report for monthly CPI growth → UNRATE level; in-sample context, with relationship assessments still unassessed |
+| Discussion job API/worker | Owner-scoped admission, immutable input/configuration, durable stages, per-source reuse of factual verification, polling and cancellation; optional generated roles |
+| Discussion storage/dispatch | SQLite plus local dispatcher in the optional Compose override; named Firestore, Cloud Tasks and private Cloud Run worker defined for future authenticated staging |
 
 Docker Compose still starts Chroma, one-off ingestion, RAG, API and web using
 healthchecks. The original index and model artifacts are unchanged by argument
@@ -65,6 +76,11 @@ Shared contract definitions live in `packages/contracts`, prompt/compiler logic
 in `ml`, orchestration/provider clients in `services/api`, and rendering in
 `apps/web`. Production never imports experiment runners, answer labels, or the
 retired grounder. The deterministic numerical verifier remains authoritative.
+Runtime Dockerfiles copy package metadata and source without `ml/data` answer
+files, test fixtures, golden datasets or experiments. Test targets copy their
+required development labels separately. CI's first-party runtime image audit is
+an additional artifact-boundary check; imported-code tests alone cannot establish
+which data files an image contains.
 
 ## Validation and history
 

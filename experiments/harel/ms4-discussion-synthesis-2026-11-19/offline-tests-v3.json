@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-11-19T22:46:59.586110+00:00",
+  "command": [
+    "C:\\Users\\gabai\\OneDrive\\Desktop\\school\\HARVARD FINAL\\Practical Data Science\\the-antagonist\\services\\api\\.venv\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "experiments\\harel\\ms4-discussion-synthesis-2026-11-19",
+    "-p",
+    "test_*.py",
+    "-q"
+  ],
+  "exit_code": 0,
+  "passed": true,
+  "test_count": 145,
+  "reported_seconds": 0.897,
+  "scope": "Offline experiment tests; no live provider calls",
+  "output_sha256": "be6e6b8babf13224fee093033f824273fa4c2eeeedc7ca887f997892b10171a8",
+  "python_files": {
+    "audit_evidence.py": "de2a477fcaa90bd593c6ea5cdcec0fe4fc00c82e02b02e4f0e2da71b640c3c68",
+    "evaluate_synthesis.py": "913d7f8a80bc9254bae0acc22a524c1bd15a9636ceedb9d3a043e4498a2a61e3",
+    "generation.py": "8dbb9223276ea735123d01c448f1937a4dbc231e101dfe6185b5fcafb01f6627",
+    "legacy_loader.py": "d5665f9740509d1280cb9e76be19438c33c6a6e47011ad67e264bb496e8d5583",
+    "output_contract.py": "d52aef955a0e66c78629cbc9870f19cc97876d01ac968ba9da9483459ef1a133",
+    "record_builder.py": "c1febbf0836e06af860596bcdd9626975f9025ca86d0811f535af6a6f45a97ca",
+    "report_prompts.py": "01f010a16562d83dee98dc7d9e35c5ddf0f30831b31879bc40e5dcd1f57a2278",
+    "run_evidence.py": "e75e105de6848b859221024475e234d398aa6b86fd33fce374b7898b233d5090",
+    "run_synthesis.py": "e9b13088c587868393513d4a58bf50ecf992f3664d510f763d7f291d8d4bef22",
+    "test_evaluate_synthesis.py": "d76e2ffead8d801e9218c6ac2eef212039f56820d6333c9ec484eb4db9c517c0",
+    "test_generation.py": "29ee32509dadfc0bab17791c504476236449c81dd9306696eb3726aa31a1a067",
+    "test_output_contract.py": "a99ef52ad775c3cf9d4c590ec075dc0eefec036752f261f07ce5134cf031b96c",
+    "test_record.py": "b8f34a8644a685f9329acfd82661c4c83f8e4a93d19440d0783c9a8aba37471c"
+  }
+}

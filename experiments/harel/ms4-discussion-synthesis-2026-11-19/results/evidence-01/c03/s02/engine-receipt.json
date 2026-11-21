@@ -1,0 +1,88 @@
+{
+  "arm": "engine",
+  "source_id": "c2",
+  "request_id": "dh-f70c6b6f173343f9a919ded6913e2fed",
+  "started_at": "2026-11-19T21:55:05.773144+00:00",
+  "status": "ok",
+  "response": {
+    "schema_version": "0.10.0",
+    "analysis_id": "0cc8148d-8c79-4f7b-b96d-7ff77ed687c0",
+    "execution_mode": "live",
+    "submitted_text": "Protecting purchasing power matters more.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Protecting purchasing power matters more.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Protecting purchasing power matters more",
+          "start": 0,
+          "end": 40,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "non_quantitative",
+          "negated": false,
+          "date_context": "none",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 40,
+            "end": 41
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-targeted-1",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 5,
+        "input_tokens": 4832,
+        "output_tokens": 603
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "skipped",
+        "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+        "resolved_text": null,
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-11-19T21:55:05.777742Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "http_status": 200,
+  "echoed_request_id": "dh-f70c6b6f173343f9a919ded6913e2fed",
+  "duration_seconds": 1.019
+}

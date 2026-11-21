@@ -1,0 +1,218 @@
+{
+  "schema": "discussion-release-development-2",
+  "cases": [
+    {
+      "id": "LIVE-EXAMPLE-001",
+      "input": {
+        "schema_version": "discussion-1.0",
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+          "reply_to": null
+        },
+        "comments": [
+          {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Helping people find work should come before controlling prices.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Does that establish a causal link?",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-05",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "scope": "authored development example, never held-out",
+        "checks": [
+          "all five supplied sources retained",
+          "main source eligible factual checks and ERE status inspected",
+          "dated opposing assertion retains its own factual verdict",
+          "value preference is not treated as a failed numerical claim",
+          "causal question retained; ERE does not establish causation"
+        ],
+        "input_revision_reason": "Use exact main source and reference date from the prior positive ERE run; preserve the five original contribution roles and the v1 blocked-ERE attempt."
+      }
+    },
+    {
+      "id": "REGRESSION-DESCRIPTIVE",
+      "input": {
+        "schema_version": "discussion-1.0",
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "U.S. unemployment increased from May to June 2020.",
+          "reply_to": null
+        },
+        "comments": [
+          {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "Exactly. Unemployment went up.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "Everyone I know was struggling to find work.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Unemployment fell from 13.2% to 11%.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Absolutely right! 👍",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "scope": "unchanged previously used development input",
+        "original_job": "docker-live-06/5290d6a3135af48e1249952754033917.json",
+        "original_job_sha256": "a3da416757c2ed84e10949885c445cef09fa23d9fb0b6db8f86154c309975c7e"
+      }
+    },
+    {
+      "id": "REGRESSION-MIXED",
+      "input": {
+        "schema_version": "discussion-1.0",
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "Unemployment fell, so the employment problem was solved.",
+          "reply_to": null
+        },
+        "comments": [
+          {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "It fell from 13.2% to 11%. That is an improvement.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "An unemployment rate of 11% is still unacceptable.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "My workplace was still laying people off.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "Anyone disagreeing is an idiot.",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "scope": "unchanged previously used development input",
+        "original_job": "docker-live-05/56da44e921e1bbe18b74781f8bd423d7.json",
+        "original_job_sha256": "6eb0c63d6a919b334e267cf824a9f9d885fc3589a4f2f1d442a79a3b4e29c538"
+      }
+    },
+    {
+      "id": "REGRESSION-NORMATIVE",
+      "input": {
+        "schema_version": "discussion-1.0",
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "The government should prioritize reducing unemployment over controlling prices.",
+          "reply_to": null
+        },
+        "comments": [
+          {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "Helping people find work should come first.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "Protecting purchasing power matters more.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+            "reply_to": "post"
+          },
+          {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "It depends on how severe each problem is.",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-19",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "scope": "unchanged previously used development input",
+        "original_job": "docker-live-05/9a4580e2eb72a3f88ac8adfa3140311f.json",
+        "original_job_sha256": "40b84401a98d38b85d8f0355aacc9e9284f5f35969139b42de1d08d1b732d077"
+      }
+    },
+    {
+      "id": "REGRESSION-ERE",
+      "input": {
+        "schema_version": "discussion-1.0",
+        "main_post": {
+          "id": "post",
+          "author": "Post author",
+          "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+          "reply_to": null
+        },
+        "comments": [
+          {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "Does that establish a causal link?",
+            "reply_to": "post"
+          }
+        ],
+        "reference_date": "2026-11-05",
+        "time_zone": "UTC"
+      },
+      "evaluation_only": {
+        "scope": "unchanged previously used development input",
+        "original_job": "docker-live-05/f118656446810a217b2c49e68745b62f.json",
+        "original_job_sha256": "4be6614750e3bd0441749d8aaca1417d9787c199146402d13daef5d8d86327c6"
+      }
+    }
+  ]
+}

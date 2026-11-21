@@ -1,0 +1,45 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "owner_1": {
+      "type": "choice",
+      "choice": "self",
+      "confidence": 1.0,
+      "probabilities": {
+        "self": 1.0,
+        "source_post": 0.0,
+        "source_c1": 0.0,
+        "source_c2": 0.0,
+        "external": 0.0,
+        "unknown": 0.0
+      }
+    },
+    "endorsement_1": {
+      "type": "choice",
+      "choice": "asserted",
+      "confidence": 0.96,
+      "probabilities": {
+        "asserted": 0.97,
+        "rejected": 0.0,
+        "reported": 0.01,
+        "unclear": 0.02
+      }
+    },
+    "stance_1": {
+      "type": "choice",
+      "choice": "supports",
+      "confidence": 0.96,
+      "probabilities": {
+        "supports": 0.97,
+        "refutes": 0.0,
+        "mixed": 0.0,
+        "neutral": 0.02,
+        "unclear": 0.01
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 1679,
+    "output_tokens": 172
+  }
+}

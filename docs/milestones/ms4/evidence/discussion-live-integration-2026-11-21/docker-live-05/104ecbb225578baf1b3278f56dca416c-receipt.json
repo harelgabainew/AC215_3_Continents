@@ -1,0 +1,798 @@
+{
+  "usage": {
+    "jev_calls": 39,
+    "input_tokens": 99323,
+    "output_tokens": 12961,
+    "fred_requests": 2,
+    "generation_calls": 2
+  },
+  "calls": {
+    "8463ba3309a649c7ac3aec6e0ca4b682": {
+      "provider": "jev",
+      "attempt_id": "9291ee5be6164cdab102b95a37e5bffd",
+      "stage": "classify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8837,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2223,
+        "output_tokens": 428
+      }
+    },
+    "61293640cd2d4f75854a2eb3d1ce8651": {
+      "provider": "jev",
+      "attempt_id": "9291ee5be6164cdab102b95a37e5bffd",
+      "stage": "classify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5660,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2051,
+        "output_tokens": 217
+      }
+    },
+    "81c4e2419ab648a8930f6cf609ffcfe1": {
+      "provider": "jev",
+      "attempt_id": "9291ee5be6164cdab102b95a37e5bffd",
+      "stage": "classify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4914,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1306,
+        "output_tokens": 146
+      }
+    },
+    "7d33a294d8764d15b92a0a4972dc9e1d": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1928,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 611,
+        "output_tokens": 73
+      }
+    },
+    "df85413d68624e29bebb39bd919538f1": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4546,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1778,
+        "output_tokens": 217
+      }
+    },
+    "3e611a593dbb46be9d78cf74bb162a1e": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4451,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1316,
+        "output_tokens": 235
+      }
+    },
+    "2b44bbfe86884a63a5e33ea3b41e6416": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1891,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 610,
+        "output_tokens": 76
+      }
+    },
+    "21af0a9ca5ef44258c84175eceb18f82": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 3387,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1030,
+        "output_tokens": 65
+      }
+    },
+    "70de8b1bd8944462820be68aa6d86c10": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 28849,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 8415,
+        "output_tokens": 795
+      }
+    },
+    "c0f081a26fbd40c48458bf9706b48db2": {
+      "provider": "jev",
+      "attempt_id": "873418add1f548e49f6b25a8c11e9d7b",
+      "stage": "verify:post",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 26176,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 7323,
+        "output_tokens": 516
+      }
+    },
+    "de4188d38290426ab174b97e5ff809b9": {
+      "provider": "jev",
+      "attempt_id": "61913ff6a46a4619b5ada27ea881d776",
+      "stage": "classify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8182,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2089,
+        "output_tokens": 377
+      }
+    },
+    "b0ed8a9ab44146c09e58b54d5f416e5a": {
+      "provider": "jev",
+      "attempt_id": "61913ff6a46a4619b5ada27ea881d776",
+      "stage": "classify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5162,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1684,
+        "output_tokens": 153
+      }
+    },
+    "4498e101712f4934bea9bf6a6250aa1a": {
+      "provider": "jev",
+      "attempt_id": "61913ff6a46a4619b5ada27ea881d776",
+      "stage": "classify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5076,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1363,
+        "output_tokens": 154
+      }
+    },
+    "e4c9da55a80d49978f76f1712c0ef6f8": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1908,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 605,
+        "output_tokens": 73
+      }
+    },
+    "2d4dae0d97f0455b92712469113bec40": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 3758,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1342,
+        "output_tokens": 153
+      }
+    },
+    "aa2d06d833cf479394c42d040f71f390": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4228,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1254,
+        "output_tokens": 235
+      }
+    },
+    "9e8f9569a9544375ab3ca8dc85eab563": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1842,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 596,
+        "output_tokens": 76
+      }
+    },
+    "8c4174959abf4bffb98a25d86559429e": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 3311,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1010,
+        "output_tokens": 65
+      }
+    },
+    "29482b29567741608f293694e99ed712": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 27020,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 7504,
+        "output_tokens": 661
+      }
+    },
+    "d72faba24b584e7b8f3b6c49839c8205": {
+      "provider": "jev",
+      "attempt_id": "f12f97a1a99349e89b5cedaafeca2251",
+      "stage": "verify:comment_1",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 25202,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 6991,
+        "output_tokens": 513
+      }
+    },
+    "f6b25dca10be436caaa5776f0bc88ce3": {
+      "provider": "jev",
+      "attempt_id": "42ae16b501974bb3bc5b65997b1bc4e5",
+      "stage": "classify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8306,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2135,
+        "output_tokens": 377
+      }
+    },
+    "d8a7d3186df340e08e7c33265812308a": {
+      "provider": "jev",
+      "attempt_id": "42ae16b501974bb3bc5b65997b1bc4e5",
+      "stage": "classify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5742,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2030,
+        "output_tokens": 201
+      }
+    },
+    "0d2512d116f840688d46527af8381c0e": {
+      "provider": "jev",
+      "attempt_id": "42ae16b501974bb3bc5b65997b1bc4e5",
+      "stage": "classify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5472,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1463,
+        "output_tokens": 164
+      }
+    },
+    "c7bca8f79f9e43bebcf1f201918c075b": {
+      "provider": "jev",
+      "attempt_id": "4cdd8d1f3b574a9d95cf4698fc7ee182",
+      "stage": "verify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1922,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 605,
+        "output_tokens": 73
+      }
+    },
+    "1403ff1fe9854a948dbab6f6c7be5606": {
+      "provider": "jev",
+      "attempt_id": "4cdd8d1f3b574a9d95cf4698fc7ee182",
+      "stage": "verify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4348,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1654,
+        "output_tokens": 201
+      }
+    },
+    "713cce4c091743f3a8268a93946dceaa": {
+      "provider": "jev",
+      "attempt_id": "4cdd8d1f3b574a9d95cf4698fc7ee182",
+      "stage": "verify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4403,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1268,
+        "output_tokens": 236
+      }
+    },
+    "db3b44aaf77140d79f43cc3d4632ffbd": {
+      "provider": "jev",
+      "attempt_id": "4cdd8d1f3b574a9d95cf4698fc7ee182",
+      "stage": "verify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1879,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 598,
+        "output_tokens": 76
+      }
+    },
+    "53dc4ef999904dc9a28c7d3bb907c9f6": {
+      "provider": "jev",
+      "attempt_id": "4cdd8d1f3b574a9d95cf4698fc7ee182",
+      "stage": "verify:comment_2",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 3370,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1016,
+        "output_tokens": 65
+      }
+    },
+    "90593bfcc2a34a0d94a8b7829d189c3f": {
+      "provider": "jev",
+      "attempt_id": "e9d4ec87d5b84a9a8ddd662d9c72259f",
+      "stage": "classify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8422,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2189,
+        "output_tokens": 378
+      }
+    },
+    "e22a0c5f73c749e3b2dba5a734bfc864": {
+      "provider": "jev",
+      "attempt_id": "e9d4ec87d5b84a9a8ddd662d9c72259f",
+      "stage": "classify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5846,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2105,
+        "output_tokens": 201
+      }
+    },
+    "a5a463e618874c4b97d53efcb29ff370": {
+      "provider": "jev",
+      "attempt_id": "e9d4ec87d5b84a9a8ddd662d9c72259f",
+      "stage": "classify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 5736,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1596,
+        "output_tokens": 175
+      }
+    },
+    "b03193f3728b4b0cb5b5d0c7cea9ccde": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1914,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 613,
+        "output_tokens": 73
+      }
+    },
+    "a905060d03b14999b03535eb694476e2": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4328,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1683,
+        "output_tokens": 201
+      }
+    },
+    "3f94ec8856984eb2bb66ad863b059ae6": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 4339,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1335,
+        "output_tokens": 235
+      }
+    },
+    "e46532ac96434ed0ae0d7a325c3a7ec3": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 1863,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 615,
+        "output_tokens": 76
+      }
+    },
+    "0229be00fbbb4c0e8b6b8054afa26c6a": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 3346,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 1039,
+        "output_tokens": 65
+      }
+    },
+    "d54df72e9aad46f0b60fef6ca5485b90": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 27563,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 7897,
+        "output_tokens": 735
+      }
+    },
+    "f869f91261d442679597a287d0b73ce1": {
+      "provider": "jev",
+      "attempt_id": "01e1e0fcaedc4469aefb49b6dc273b0b",
+      "stage": "verify:comment_3",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 25381,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 7126,
+        "output_tokens": 519
+      }
+    },
+    "e9cd9f0ae0c346bd8d1885dba32811f6": {
+      "provider": "jev",
+      "attempt_id": "7b8b16d9e42e46f7b3c42a369b6d05f6",
+      "stage": "classify:comment_4",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8524,
+        "output_tokens": 8192
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 2232,
+        "output_tokens": 377
+      }
+    },
+    "c3ec8b7ac84845ce93bedcdf8b1cbd76": {
+      "provider": "vertex",
+      "attempt_id": "ff2b20126e7e4747b4a8570fe8fff28b",
+      "stage": "support",
+      "reserved": {
+        "generation_calls": 1,
+        "input_tokens": 17651,
+        "output_tokens": 4096
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 4511,
+        "output_tokens": 1097
+      }
+    },
+    "fa5d3bcbe17a4fda969f1865f59ae6cc": {
+      "provider": "vertex",
+      "attempt_id": "28669e8043154211a5864f1041544532",
+      "stage": "oppose",
+      "reserved": {
+        "generation_calls": 1,
+        "input_tokens": 17642,
+        "output_tokens": 4096
+      },
+      "status": "finished",
+      "day": "2026-11-21",
+      "actual": {
+        "input_tokens": 4512,
+        "output_tokens": 2208
+      }
+    }
+  },
+  "configuration_revision": "f8fa3751de87d9660689a4611a6fb8ebc13dd7c126c8a2e77a5bb3f2217ac1cf",
+  "manifest": {
+    "source_sha256": {
+      "api/__init__.py": "e89ae43ae877a66c273b16f65d143bdea6fb1775eb1e92e20158fde86f8798d7",
+      "api/auth.py": "abccd420a7ba80f0b8acf33ddd6811bf95f7a83e17e82bc07bea4f1071643ae3",
+      "api/bounded_http.py": "77d15d8a45470e637486d66938b9953e870cfbce6c22d108a3e7cea2688519fa",
+      "api/catalog.py": "d3551852b5ee3c637f7c8b38d464e73e732ec071f2040317c11d194ea29674ae",
+      "api/config.py": "04a2950e26f831d7690658724564d63849a0a08836e682e52322ab39abc1a545",
+      "api/dependencies.py": "a136ea5f84ac7dd2aeb2d4872b1b0e4811de92affe999ba0d43ca81aa1ea2955",
+      "api/discussion/__init__.py": "56e52e84f940ad2d5462bc6b1b7831bdff5923757ecc0b130ddde57a9774c5d6",
+      "api/discussion/claim_deduplication.py": "56878fc05b6eaba24591cf10513f7491e635383965bc909a34aa06d5f3e23133",
+      "api/discussion/claim_extraction.py": "590949b2278b729fb5e1d113ac79f0b2f76295ca90d294b58e7597b0fe85d1c2",
+      "api/discussion/claim_relationships.py": "8a4b13535ea2f28b161fc0f030d9d9e2f88b417e19391c92ce168349f99f3631",
+      "api/discussion/engine.py": "25687dc6eee59058fe22d0811f3b1fbdd03072cc4afd2a0b740c35f50fc97038",
+      "api/discussion/evidence_graph.py": "017029ab5ff2f561a405342728b7b9c52f490bd528216c472b421ee41f177342",
+      "api/discussion/generation.py": "5f7abf32281986f8038935388bc3505eb6c46316fc08d25ac1b16884948b852b",
+      "api/discussion_worker.py": "ffcf9e4e5d71094ce9ee34d06d9610fedb099d860a53f24cc902b3f226061f87",
+      "api/ere_client.py": "54fa44c3242929efa145468e30730f443d69da153d80201ec835e9862da6459c",
+      "api/errors.py": "dccdcb1b237a38e6ba8ae7c3cf49120202e220a3d663a8b968c9630ababf8920",
+      "api/extraction/__init__.py": "a5e66fb02b656bcc9fa3448773533595e598a91695a7b184182ef4b9dd28a8c8",
+      "api/extraction/jev_client.py": "46db868774cef0a4869a6580238a9e5b998338aeec32c564dc8a24e46b8c350b",
+      "api/id_tokens.py": "6005e15b534a677a2428ada3e37748bd882b0f71f5898b3f8835cf8d266e5ccd",
+      "api/jobs/__init__.py": "68ca9a26ee2e7e1e5fbc07f12b3753ba17172c8bc55da4852fd76ecb3be8e058",
+      "api/jobs/dispatch.py": "8adf24eaf221b77bf8d34d11930f74d8e7954516e91ad7b6dafef7864a1f5f9f",
+      "api/jobs/repository.py": "6494a64e25398177f6127d2a85f700f5c8111cb6f318c6df8aac87043db5ab1b",
+      "api/jobs/runtime.py": "a896fb5b738129ac323597d76c881d161362d59fc442f4250cba0f26b052428a",
+      "api/jobs/settings.py": "f10c851899aa34024b12f1ccb4929aee44704e70f7659ab83ecc674e73b9730c",
+      "api/jobs/storage.py": "349dea62183ac01385b2f616a1dc0842666ca2656f426c4a66ed835fa4fd6ed2",
+      "api/jobs/versioning.py": "bc050a8f4eda38cd57f471aeddfa2ae287f8ff39d1eba1e78888c3f2ffda8a3e",
+      "api/logger.py": "1c095bafb3f9c155d6970c52bdc2be2d0a388a260d505a402468578e6f6e7a78",
+      "api/main.py": "6bafbc71c2d3ed730290d270ee100f73313e9ad1707432c6a95f1eb5b83d7bff",
+      "api/models/__init__.py": "a3f4776cd6fdbee2772a4df669258967c7ce4e37caaf7862f5c40044b57302f9",
+      "api/models/requests.py": "dccc1ab2a994051ff640fa4950b2fb0482e3c4b6c07d383d9f0c92a3e18bef9a",
+      "api/models/responses.py": "5edfc1671591f55121c75a5ccca7338885078ec67792ae00ff70080663067175",
+      "api/multimodal/__init__.py": "17585e9efc370e1e2cd9df2a176998d0ca5eb835fe3b8b70332858de11a2d2af",
+      "api/multimodal/screenshot_input.py": "75a38fdcb399ba59ed81381a8f9ddc42f197ac5b1ab47746be5a2eec30496b4b",
+      "api/multimodal/text_extraction.py": "3161f16105f33463b009a69934931f7b71d1862312e3f33747793c8720128ff2",
+      "api/observations.py": "9950dc5f9013a0ec761d69454b24ef86b37e2c4bb00ef6ed0351894352651e34",
+      "api/orchestration/__init__.py": "e4c162977fabbeff22cd0613425c92694340e603ddd322ac4aac26dd82f1d224",
+      "api/orchestration/argument_gate.py": "1fd982c8b353cf1fbf3aa49410b42a52b2f530ba79d9c1b958b56a1c4ce12511",
+      "api/orchestration/argument_pipeline.py": "1daf04d4237e12f5662b96c058e417dd82bbdcf25150b2b0bfb26f4475bc7b5f",
+      "api/orchestration/ere_adapter.py": "e29aed9454bf57a4188d8b22f68823b2ba62b103ae2b3521134414ed9142053f",
+      "api/orchestration/verification_context.py": "f77e5e92793757096b464efa33dbd381b489220e6764056fe7ff3087453fdb40",
+      "api/retrieval.py": "0464705a9705e00a47e0c45ec61bff82b0ed35ca73953898e2f627828c3a48e0",
+      "api/routes/__init__.py": "77672015aa970a635d29405cef690558a571de4d4074621a61fda7b07f3192f2",
+      "api/routes/analyze.py": "82abd472ac048a67276e3ccefcc5c4ffd04180b0b3d52f8a873eec37b8c8da0a",
+      "api/routes/discussions.py": "e890c489b3f266f0830a3dd91de68e58a38de9f0be8cc075d1268390a9afda23",
+      "api/routes/health.py": "7fd60eb7a8e0667e7b562fe02c75b48679ecf7b2631949fe269a43f6d9d540e3",
+      "api/verification/__init__.py": "2438d5fc041cc38e574c455642ce8820925fca19189c9eec4a740df24eafef09",
+      "api/verification/abstention.py": "35bf02247204c1fa899e9ccdb752c05c691e2f6d1bc9d6d87acb5b98cbc01715",
+      "api/verification/compositional_verifier.py": "b164949b4b4770907a9de9e835f0ff2d3fd63d5c5507442b89776a7b55abb543",
+      "api/verification/operators.py": "ec78b455cb861a926d1b65ba8388a3be6cc696657e9c585ec99cef8787c1136a",
+      "api/verification/quantitative_verifier.py": "799b3205c247fb0596edf6d9f12e6ab5ffd4031617b9dfe3de61cb682b2be52c",
+      "ml/__init__.py": "2849b7a857de308cc830bf226ae03d95470e07fd3468389065da69a433a9e711",
+      "ml/catalog.py": "dc013e04bb56a5a8744d53dd32188a3f31ad5d1799ac1224e7a64d60bc20395f",
+      "ml/ere/__init__.py": "746c6866f9df79299c8a3b180aec6f75e871b42e4863275fbd1816011c9d9425",
+      "ml/ere/artifacts.py": "cf01102e770962de438f9e635dfd60f6edbed6b328a63fbecfe2efdd62d7948f",
+      "ml/ere/errors.py": "0f015421ee1ff61b55f11015a86ed1918c3917a4afe3d8d32e734bba89eb5814",
+      "ml/ere/features.py": "6774d01dfdc9a2ea7907b231daa3a43090127d2c1bea238d52b3f672f805b09d",
+      "ml/ere/history.py": "7a3e410866a2ccb4a0858ec35894f124c04e1ca35cf43e1d7cc166aa99b13a94",
+      "ml/ere/runner.py": "cd184082e2fc3af9999cf93532c67a21ade5e16872e847f62fb3e64f637bb5aa",
+      "ml/ere/selection.py": "875d74947d76b99f4b037d4c899e3b1529d8447fae51bf12b408338b134ad21b",
+      "ml/examples.py": "ec382cf2c32a736f7bbf37dc91d0fda6962f4f5e32589c11b2a1045d89acaa1b",
+      "ml/inference/__init__.py": "a2180995a990ff723dc764810bb41bcf33962d42b4ef8badddd768775ba7fa18",
+      "ml/inference/argument_context.py": "f557f7f804262b12bf867be950519b57b960140964078bf257241a1b7849dff6",
+      "ml/inference/argument_extraction.py": "a8989388828edd508bb195d9902a20ce39167f2bb9865d0ba2b066c72baabe41",
+      "ml/inference/argument_prompts.py": "d10d45f322b40edc16b4cc6cf432c6c7e1d06c9ae393afc93fa531e296fa5320",
+      "ml/inference/check_construction.py": "d98dc28994bb444ad41bfa11cdb4891b5f3773dd0c3c24a12a829bf96a94a484",
+      "ml/inference/check_periods.py": "bc7d7b1ee106d9c35cbd79e079eb06a5a1218f6ebcd17a749906725b261d4f77",
+      "ml/inference/discussion_classification.py": "f37eeb713be76f0c7408b3249bf249f6fa2cda9a635fb2cc924e0a4116b395b4",
+      "ml/inference/explicit_ids.py": "14820bf95efadef9219567c03f9bcaf1e646852a34d21ee04801c5595a91f3d8",
+      "ml/inference/grounding_compiler.py": "38d01a3d92680d2cd95c2b48dd8bf61343f2134540396f59ff91c056f533466f",
+      "ml/inference/jev_grounding.py": "2fa3905ba4b7a06e236732d8b382bcdb027a2549d81c248bd5fe035238a45975",
+      "ml/inference/jev_questions.py": "09faa9ce9be5aa50d66a88a61d2f612db08877aae72eff313e652e92b507505d",
+      "ml/inference/literal_dates.py": "a2806b1fa4f85f40f3b6512b853a0717b73666ca9c6633ec170928e5deff7bf6",
+      "ml/inference/model_extraction.py": "2c42e8bdf64f1abbb79ee717b981983afb9899d9ac5ffaaa78da12abe10d2820",
+      "ml/inference/time_resolution.py": "bd15901c00705450ceb4629e9680db8705c1cc492e767257f0bd1853f1ca076c",
+      "ml/periods.py": "3b6ad570c0fdae02f24aa7850ebaa3cdc65d64eb862dbc2e72b26a2c7989f8e3",
+      "ml/training/__init__.py": "433a5ad1f4a31683bcdae5139705dd9b60d94a104e2098614822034a99e04154",
+      "ml/training/export_reranker.py": "97ae00cd82b1e5a2ab529a8e3118ea494644337cde2e62f888fa87a928014d67",
+      "contracts/__init__.py": "76f7205d63f7e693c12d041365915f00ab5d4ec60c866b4f9b56dbe40465960c",
+      "contracts/analysis_response.py": "b122cdf2914b3b3c12f181095859a2afc73a91cf65d911d80156c5204e540c12",
+      "contracts/analyze_request.py": "88a50eab239866fcc2116b52fb957351ea5ede60100c7ed16838696ee10cc5f6",
+      "contracts/argument.py": "334ce7c3511399809183e70e83f48056540083c7ad8f7b62c4b5607e6069c15d",
+      "contracts/claim_spec.py": "9bdda68076b042d7b907a893e8ee6147db7fc22f230786615a5ae52b48ed5967",
+      "contracts/discussion.py": "34bf45ad4ec2cab1bb21d6ac6427ea9532ec5c1beadfeb5608cdd0405b12df26",
+      "contracts/ere.py": "80c8caf2aa4d0fb6d34d05ade40c8e0edebef03a95417363ac335ec41db54d34",
+      "contracts/ere_mapping.py": "b8c5323963601da8f54d3f7dfa9d511163dff9a4cd6dcf613fca3fbff665a86e",
+      "contracts/models.py": "fedb67d64a16a31294a13b5120a2a27503282929f287887430a322b3061f4048",
+      "contracts/observation.py": "905893923d350f4429632385e8a7a71e8d071df614d1a08f8d2af1a452daabec",
+      "contracts/provenance.py": "76e7003df2c306aa66618569474c117df06544bce7a686fc69de2dba843328c1",
+      "contracts/series_candidate.py": "4285f22b7a39af0653c6b04515fe11cc313aa935c9cd3c9c5695ac3230f3b4c6",
+      "contracts/snapshot_manifest.py": "3938643271afbd77030b9feee1efcb40942b8259fd13d53e8fcc0d7b769912bd",
+      "contracts/verification_result.py": "c90ba1b27a1933efa28245ae721dce9f514526fcade156b897baa90dfcfad82f"
+    },
+    "configuration": {
+      "DISCUSSION_GENERATION_PROVIDER": "vertex",
+      "DISCUSSION_GENERATION_MODEL": "gemini-3.8-flash",
+      "DISCUSSION_GENERATION_BASE_URL": "",
+      "DISCUSSION_VERTEX_PROJECT": "the-antagonist-513806",
+      "DISCUSSION_VERTEX_LOCATION": "global",
+      "DISCUSSION_GENERATION_TIMEOUT": "240",
+      "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS": "4096",
+      "DISCUSSION_GENERATION_CONTEXT_TOKENS": "65536",
+      "RAG_API_URL": "http://host.docker.internal:8001",
+      "RAG_AUTH": "",
+      "ERE_API_URL": "http://the-antagonist-ere-1:8003",
+      "ERE_AUTH": "",
+      "DISCUSSION_RELEASE_ID": "",
+      "synthesis_enabled": true
+    },
+    "catalog_fingerprint": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
+    "verifier_policy": {
+      "version": "fred-calculations-5",
+      "operators": [
+        "higher",
+        "lower",
+        "unchanged"
+      ],
+      "arithmetic": "exact_rational_from_decimal_observations",
+      "require_chronological_periods": true,
+      "missing_observation": "abstain",
+      "quantity_claims": "explicit_units_for_reviewed_series",
+      "annual_aggregation": "calendar_year_mean_requires_12_months_reviewed_series_only",
+      "relative_percentage_change": "positive_baseline_only",
+      "percentage_rounding": "half_up_to_claim_decimal_places_max_6",
+      "display_decimal_places": 6,
+      "compositional_checks": "reviewed_metrics_exact_periods_all_readings_agree",
+      "unknown_metric": "request_clarification_not_proof_of_catalog_absence"
+    }
+  }
+}

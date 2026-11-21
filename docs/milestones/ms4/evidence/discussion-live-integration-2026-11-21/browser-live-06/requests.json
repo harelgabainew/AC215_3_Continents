@@ -1,0 +1,93 @@
+[
+  {
+    "sequence": 1,
+    "at": "2026-11-21T10:18:44.960Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/capabilities",
+    "status": 200
+  },
+  {
+    "sequence": 2,
+    "at": "2026-11-21T10:18:45.391Z",
+    "method": "POST",
+    "path": "/api/v1/discussions",
+    "status": 202
+  },
+  {
+    "sequence": 3,
+    "at": "2026-11-21T10:18:45.399Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 4,
+    "at": "2026-11-21T10:18:46.913Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 5,
+    "at": "2026-11-21T10:18:49.023Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 6,
+    "at": "2026-11-21T10:18:51.979Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 7,
+    "at": "2026-11-21T10:18:56.122Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 8,
+    "at": "2026-11-21T10:19:01.906Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 9,
+    "at": "2026-11-21T10:19:09.918Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 10,
+    "at": "2026-11-21T10:19:17.933Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 11,
+    "at": "2026-11-21T10:19:25.950Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 12,
+    "at": "2026-11-21T10:19:33.966Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  },
+  {
+    "sequence": 13,
+    "at": "2026-11-21T10:19:41.982Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/1e60147cd6a0dd2e8f6defa7188fe8da",
+    "status": 200
+  }
+]

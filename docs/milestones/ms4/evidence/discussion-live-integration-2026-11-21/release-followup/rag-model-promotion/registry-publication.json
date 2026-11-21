@@ -1,0 +1,11 @@
+{
+  "captured_at_utc": "2026-11-21T12:00:56.967924+00:00",
+  "action": "publish tested model-bearing artifact only; no service configuration or Pulumi state changed",
+  "image_id": "sha256:c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f",
+  "release_tag": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag:sha256-c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f",
+  "image_digest": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:c6b9d606e4f084fa2bb635751f091408ecb5c917209a90744c5b5d86dfc5200f",
+  "source_manifest_sha256": "d76ff6dfd2dad18555765fd51a6e9dfe001d49f2ed5323996343c71dbfd3550f",
+  "runtime_source_matches": true,
+  "secret_handling": "short-lived token passed only by stdin; temporary Docker auth directory removed",
+  "generation_calls": 0
+}

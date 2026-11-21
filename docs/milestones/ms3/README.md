@@ -1,5 +1,12 @@
 # Milestone 3
 
+**Presentation source, November 17:** [MS3 technical progress presentation](presentation/MS3_TECHNICAL_PROGRESS_PRESENTATION.md)
+summarizes the MS2-to-MS3 transition, architecture, data, experiments, Jev/ERE
+integration, cloud delivery, evaluation and monitoring. It includes slide content,
+speaker notes and recorded demo references, with a separate
+[Jev/ERE deep dive](presentation/JEV_ERE_MS3_SUMMARY.md). This is a documentation
+synthesis of dated evidence, not a new runtime or cloud validation.
+
 **November 11 cloud deployment:** the [cloud deployment evidence](evidence/cloud-deploy-2026-11-11/README.md)
 records the Google Cloud `dev` deployment (API, RAG, ERE, Chroma VM, ingest job,
 Firebase sign-in and Hosting), live `/ready` and `/analyze` calls, a request traced

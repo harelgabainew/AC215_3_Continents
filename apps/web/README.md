@@ -1,6 +1,6 @@
 # Antagonist frontend
 
-`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. Claim review, evidence map, filters, editing, inclusion, original input, evidence inspection and navigation are available for live results. Discussion and screenshot analysis retain their original demo behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
+`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. **Discussion · Live** is a separate structured discussion/job workflow, enabled by the backend's capability response. **Discussion · Demo** and **Screenshot · Demo** retain their original behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
@@ -114,9 +114,10 @@ request and lets the API stop subsequent work; an in-flight provider call can
 continue until its bounded timeout.
 
 The parent **Include** checkbox records the selection for future perspectives.
-The live Perspectives view explicitly says generation is unimplemented. Discussion
-and screenshot analysis, filters, case comparison, synthesis and related WebMCP
-tools remain their separate demos. Legacy non-argument receipts are rendered by
+The Single claim Perspectives view explicitly says generation is unimplemented.
+Discussion · Demo and Screenshot · Demo, including their case comparison and
+related WebMCP tools, remain separate demos. Discussion · Live has its own job
+and role-result interface described below. Legacy non-argument receipts are rendered by
 an explicit historical compatibility view for regression checks.
 
 The initial text and **Load example** now use:
@@ -139,15 +140,16 @@ describes the retired grammar, not a guarantee of current model coverage.
 
 ## Feature support and remaining backend gaps
 
-| Feature                         | Current behavior                                                | Remaining work                                          |
-| ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------- |
-| Multiple claims from one person | Live extraction, independent factual results and source tracing | Fresh independent extraction acceptance evaluation      |
-| Evidence and editing            | Selected claim's evidence; edit/recheck the parent              | No new endpoint needed                                  |
-| Relationship assessment         | Factual gates and optional contextual ERE selection diagnostic  | Held-out forecasting, uncertainty and causal assessment |
-| Perspectives                    | Parent inclusion recorded; generation unavailable               | Support/Refute/Arbiter agents                           |
-| Discussion and screenshots      | Existing demos                                                  | Multi-speaker extraction, OCR and live grouping         |
-| Source URLs                     | Local context and safe outgoing link                            | Fetching and source verification                        |
-| Generated explanations          | Deterministic explanations from verified calculations           | Evidence-grounded narrative generation                  |
+| Feature                         | Current behavior                                                               | Remaining work                                              |
+| ------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| Multiple claims from one person | Live extraction, independent factual results and source tracing                | Fresh independent extraction acceptance evaluation          |
+| Evidence and editing            | Selected claim's evidence; edit/recheck the parent                             | No new endpoint needed                                      |
+| Relationship assessment         | Factual gates and optional contextual ERE selection diagnostic                 | Held-out forecasting, uncertainty and causal assessment     |
+| Perspectives                    | Parent inclusion recorded; generation unavailable                              | Support/Refute/Arbiter agents                               |
+| Discussion · Live               | Attributed input, durable job polling/cancel, source evidence and role reports | Configured worker/provider and separate semantic acceptance |
+| Discussion/Screenshot · Demo    | Existing browser-only demos                                                    | Automated OCR remains unimplemented                         |
+| Source URLs                     | Local context and safe outgoing link                                           | Fetching and source verification                            |
+| Generated explanations          | Deterministic explanations from verified calculations                          | Evidence-grounded narrative generation                      |
 
 ## Run locally
 
@@ -243,7 +245,7 @@ deployment had `RERANKER_MODE=off`, so it is not trained-reranker serving eviden
 - Unknown claims abstain. Changing a recognized claim invalidates its previous evidence unless the edited wording matches another fixture. No percentage is presented as calibrated confidence.
 - Custom central questions intentionally receive no fabricated opposing cases or generated synthesis.
 - Discussion and screenshot demos do not call live data connectors, trained models, LLM agents or automated OCR. Their calculations and cases still use the bundled fixtures.
-- Demo text and images stay in the browser and are not retained across reloads. Only the **Single claim** tab sends text to the backend.
+- Demo text and images stay in the browser and are not retained across reloads. **Single claim** and **Discussion · Live** send their own input to the backend; demo actions do not create analysis requests or discussion jobs.
 
 ## Validation
 
@@ -324,8 +326,9 @@ the remaining model evaluation and an evidence-grounded explanation layer;
 supporting/refuting agents remain optional.
 The live `api/client.ts` checks the parent submitted text, and `api/contracts.ts`
 validates every graph-linked result, source span, execution and relationship gate.
-`state/use-workspace.ts` continues to route multi-person discussion input to the
-explicit demo. Argument extraction does not make that demo a live service.
+`state/use-workspace.ts` explicitly distinguishes `discussion_live` from the
+preserved `discussion` demo. The live job workflow has separate contracts,
+transport, request state and source ownership checks.
 
 The backend's searchable examples catalog is not connected to this interface;
 the old picker remains recoverable at `a9f62a7:apps/web-legacy/src/components/ExamplePicker.tsx`.
@@ -360,7 +363,7 @@ The Single claim tab now submits one person's argument, potentially with multipl
 subclaims. `ArgumentWorkspace.tsx` renders a parent submission, independent factual
 results, selectable evidence and separate relationship gates. Zero extracted claims,
 overflow, missing interpretation and provider failures stay explicit. The forum
-and screenshot modes remain demos. Editing the parent hides its old results and
+demo and screenshot modes remain demos. Editing the parent hides its old results and
 reruns extraction. Optional ERE diagnostics appear as separate statistical context;
 links are never labeled verified.
 
@@ -376,3 +379,99 @@ rendering a diagnostic. BIC validation compares decimal strings exactly. Synthet
 Node and browser tests cover these checks, separate factual verdicts, responsive
 statistical evidence, service failure and stale-result hiding during edits. These
 fixtures do not establish real-model accuracy or cloud deployment.
+
+## Discussion · Live
+
+This separately implemented workflow uses `discussion-1.0`; it does not replace
+the existing 0.10.0 Single claim contract or either demo. Availability and limits
+come from the cheap `GET /api/v1/discussions/capabilities` endpoint. Disabled
+discussion or synthesis is shown explicitly. A visible tab does not establish
+that a worker or generation provider is configured or deployed.
+
+1. Enter the main post, author labels and up to four ordered comments. Optional
+   reply targets refer to earlier sources; duplicate display names do not merge
+   source identities. Leading/trailing whitespace is removed before submission.
+   **Load example** fills an editable historical CPI/unemployment discussion,
+   using US FRED series, dated factual assertions, an opposing assertion, a value
+   preference and a causal question. Its default reference date is 2026-11-05 UTC;
+   the factual periods remain May–June 2020. It loads input only from
+   `features/input/discussion-example.json`; no request or result is created until
+   **Analyze live discussion** is clicked. Provider availability and extraction
+   still determine the actual result.
+2. Review the reference date/time zone and source/aggregate limits. Server token
+   limits are authoritative; the browser does not guess tokenization or truncate.
+3. Submit with an idempotency key. The browser polls the returned owned job with
+   bounded backoff and displays actual server stages. No simulated progress runs.
+4. Inspect every contribution, classification uncertainty, quote/endorsement
+   attribution, exact mention binding, independent facts and all source-qualified
+   relationships. Unbound engine output remains labelled and cannot become
+   attributed discussion evidence. Statistical context retains its existing limits.
+   The **Claims & evidence** step uses source review cards and the existing
+   evidence drawer. **Review contribution** exposes complete source details and
+   relationships, including the verification engine's separate extraction status
+   and uncertainties; factual links open the exact calculation. The classification
+   table and processing/provenance details are available in disclosures.
+5. Review supporting/opposing roles and arbiter separately. Rejected/unavailable
+   role prose is not displayed. Generated interpretation carries its semantic
+   review status; structural acceptance is not an accuracy measurement.
+   **Perspectives** uses the same case panels and arbiter layout as the existing
+   app. Its workflow navigation returns to evidence without creating a new job.
+6. Open citation buttons for the original source or the exact factual/relationship
+   evidence. Source assertions do not become verified observations. Downloading a
+   receipt is explicit and includes the user's original text.
+
+`api/discussion-client.ts` reuses the existing Firebase-aware HTTP transport.
+Each status/create/cancel request has a 30-second deadline; the server job has its
+own persisted budget. Closing/switching a tab stops browser requests, not server
+work. **Cancel server job** requests actual server cancellation and preserves
+completed evidence. **Refresh status** reconnects without starting paid work.
+Only an opaque job ID is kept in tab-scoped `sessionStorage`, scoped to the API
+URL. Reload resumes that job through authorization; no discussion text or token
+is written to browser storage by this workflow. Permission/expired-job failures
+clear the inaccessible saved identifier. Terminal jobs can be edited into a new
+submission; previous reports are removed from that editing view.
+
+`api/discussion-contracts.ts` validates exact source/mention ownership, Unicode
+code-point spans, bound self-assertions, nested `isLiveAnalysis` receipts, citation
+registry membership, every contribution in completed roles, frozen evidence
+revisions and monotonic polling revisions. Unknown/cross-source/malformed results
+are rejected while existing evidence remains visible. Types are generated from
+the exported Python schemas by the existing contract-generation/check commands.
+
+Tests live in `tests/discussion.test.mjs` and `tests/e2e/discussion.spec.mjs`.
+They cover ownership/unsafe-input rejection, partial results, source/claim
+citations, cancellation, refresh, revision invalidation, desktop/mobile layout
+and zero live submissions from demo run/edit/case actions. Browser interception
+is controlled test data, never an application fallback. See the
+[integration evidence](../../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/)
+for actual executed checks and their limitations.
+
+For an explicitly authorized local real-provider evaluation, the standalone
+`scripts/evaluate-discussion-live.mjs` driver uses Chromium through the real UI:
+
+```powershell
+node scripts/evaluate-discussion-live.mjs --allow-live --case SYNTH-001 --output ../../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/browser-live-001
+```
+
+Start the separate `compose.discussion-evaluation.yaml` stack and its shared
+provider-budget worker first. The driver itself does not enforce the dollar
+budget. It defaults to `http://localhost:5176` and the synthesis `inputs-v2`
+case file; `--base-url`, `--cases` and `--output` are configurable. Only local
+origins are accepted. `--case` selects exactly one case and only its `.input`
+fields reach the browser. The manifest records original-to-UI source ID mapping,
+the actual submitted body, job ID and all discussion responses. It saves final
+desktop/mobile screenshots and the result receipt. There is one submission,
+no response interception and no retry. The maximum wait is 20 minutes; stopping
+the driver does not cancel server work. Each run requires a fresh output folder.
+Use `--validate-only --case SYNTH-001` to inspect the input mapping without a
+browser or network request. This driver is outside default browser tests; its
+small offline tests check opt-in, local-target and answer-leakage boundaries.
+Use `--inspect-job JOB_ID` with the same explicit case and a new output directory
+to restore an existing job and capture its current UI with zero submissions.
+
+Use `--load-example` with a case whose input exactly matches the shipped example
+to test that affordance. The driver clicks **Load example**, reads every populated
+field and refuses submission if it differs from the selected case. It also checks
+the actual POST body. Evidence captures include both **Claims & evidence** and
+**Perspectives**, on desktop and mobile; `loaded-example.json` records the input
+read from the UI. This mode cannot be combined with `--inspect-job`.

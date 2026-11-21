@@ -8,6 +8,17 @@ from tests.argument_helpers import RECORDINGS, NOW, replay_pipeline
 
 @pytest.mark.parametrize("case", list(RECORDINGS["graphs"]))
 def test_recorded_end_to_end(case, monkeypatch):
+    if case == "EDGE-047":
+        # Archival November 4 replay, not a test of current relative-date choices.
+        # Its frozen source response predates the last-month candidate. Keep the
+        # original question/answer bytes strict; active-path regression coverage
+        # is in test_jev_relative_month.py and the November 19 live receipt.
+        from antagonist_ml.inference import literal_dates, model_extraction
+
+        monkeypatch.setattr(
+            model_extraction, "date_candidates",
+            lambda text, **context: literal_dates.candidates(text),
+        )
     pipeline, provider = replay_pipeline(case, monkeypatch)
     expected = RECORDINGS["graphs"][case]["prediction"]
     response = pipeline.analyze(

@@ -1,0 +1,92 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "coverage": {
+      "type": "choice",
+      "choice": "missing",
+      "confidence": 0.3,
+      "probabilities": {
+        "complete": 0.44,
+        "missing": 0.53,
+        "unclear": 0.03
+      }
+    },
+    "kind_1": {
+      "type": "choice",
+      "choice": "substantive",
+      "confidence": 0.59,
+      "probabilities": {
+        "substantive": 0.69,
+        "metadata": 0.12,
+        "unused": 0.16,
+        "unresolved": 0.03
+      }
+    },
+    "start_1": {
+      "type": "choice",
+      "choice": "T1",
+      "confidence": 0.41,
+      "probabilities": {
+        "T0": 0.01,
+        "T1": 0.43,
+        "T2": 0.0,
+        "T3": 0.0,
+        "T4": 0.0,
+        "T5": 0.0,
+        "T6": 0.0,
+        "T7": 0.0,
+        "T8": 0.0,
+        "T9": 0.0,
+        "T10": 0.0,
+        "T11": 0.0,
+        "T12": 0.0,
+        "T13": 0.15,
+        "T14": 0.0,
+        "T15": 0.0,
+        "T16": 0.0,
+        "T17": 0.0,
+        "T18": 0.01,
+        "T19": 0.0,
+        "T20": 0.0,
+        "T21": 0.0,
+        "unused": 0.38,
+        "unresolved": 0.02
+      }
+    },
+    "end_1": {
+      "type": "choice",
+      "choice": "unused",
+      "confidence": 0.39,
+      "probabilities": {
+        "T0": 0.01,
+        "T1": 0.11,
+        "T2": 0.0,
+        "T3": 0.01,
+        "T4": 0.0,
+        "T5": 0.24,
+        "T6": 0.0,
+        "T7": 0.01,
+        "T8": 0.0,
+        "T9": 0.0,
+        "T10": 0.0,
+        "T11": 0.01,
+        "T12": 0.01,
+        "T13": 0.04,
+        "T14": 0.0,
+        "T15": 0.0,
+        "T16": 0.01,
+        "T17": 0.0,
+        "T18": 0.01,
+        "T19": 0.0,
+        "T20": 0.06,
+        "T21": 0.04,
+        "unused": 0.42,
+        "unresolved": 0.02
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 3911,
+    "output_tokens": 533
+  }
+}

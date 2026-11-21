@@ -21,9 +21,10 @@ Hosting REST API. The Firebase CLI is not used.
 
 1. **Reads the other stacks.** The [auth stack](../../services/auth/pulumi/README.md)'s
    `firebaseConfig` and the [API stack](../../services/api/pulumi/README.md)'s `url`.
-2. **Builds the web app locally** (`build` command): `npm ci --no-audit --no-fund &&
-   npm run build` in `apps/web`, which writes the static export to
-   `apps/web/dist/client`. It runs only when the web sources change: a SHA-256 of
+2. **Checks and builds the web app locally** (`build` command): `npm ci --no-audit --no-fund &&
+   npm run check` in `apps/web`. Contracts, formatting, lint, types and unit tests
+   must pass before the production build writes the static export to
+   `apps/web/dist/client`. It runs when the check-gate version or web sources change: a SHA-256 of
    every file under `apps/web` (including `package-lock.json`), skipping installed
    packages, build output, caches, test results and screenshot baselines.
 3. **Deploys to Hosting** (`deploy` command): `node deploy-hosting.mjs` creates a
@@ -104,8 +105,9 @@ stack state and never printed.
 
 ## Deploy
 
-Check the web app first (contracts, formatting, lint, types, tests and build);
-`pulumi up` only builds it:
+Check the web app first (contracts, formatting, lint, types, tests and build).
+The Pulumi build repeats this gate before uploading a changed source build;
+browser, security and integration acceptance remain separate CI/release checks:
 
 ```sh
 cd apps/web && npm ci && npm run check

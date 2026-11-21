@@ -1,0 +1,567 @@
+{
+  "case_id": "DISC3-001",
+  "started_at": "2026-11-19T20:33:13.359752+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v2",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "Higher sales taxes reduce household spending.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "Higher sales taxes reduce household spending",
+            "start": 0,
+            "end": 44,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.99
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.98
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.96
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.65
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.95
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "We prefer lower sales taxes.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "We prefer lower sales taxes",
+            "start": 0,
+            "end": 27,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:relevance",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.88
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.58
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.98
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.85
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.78
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "opinion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "I favor lower sales taxes because affordable groceries matter.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "favor lower sales taxes",
+            "start": 2,
+            "end": 25,
+            "id": "c2:C1",
+            "source_id": "c2",
+            "attribution": "self",
+            "attributed_source_id": "c2",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          },
+          {
+            "text": "affordable groceries matter",
+            "start": 34,
+            "end": 61,
+            "id": "c2:C2",
+            "source_id": "c2",
+            "attribution": "self",
+            "attributed_source_id": "c2",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.82
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.7
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.8
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.75
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.96
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T1",
+              "probability": 0.54
+            },
+            "end_1": {
+              "choice": "T4",
+              "probability": 0.78
+            },
+            "start_2": {
+              "choice": "T6",
+              "probability": 0.91
+            },
+            "end_2": {
+              "choice": "T8",
+              "probability": 0.58
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 0.98
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_2": {
+              "choice": "neutral",
+              "probability": 0.96
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "opinion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "Higher sales taxes do not reduce household spending.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "Higher sales taxes do not reduce household spending",
+            "start": 0,
+            "end": 51,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.81
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.56
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "refutes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "We dislike higher sales taxes, but higher sales taxes reduce household spending.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "We dislike higher sales taxes",
+            "start": 0,
+            "end": 29,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          },
+          {
+            "text": "higher sales taxes reduce household spending",
+            "start": 35,
+            "end": 79,
+            "id": "c4:C2",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.83
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.98
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.95
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.92
+            },
+            "end_1": {
+              "choice": "T4",
+              "probability": 0.87
+            },
+            "start_2": {
+              "choice": "T7",
+              "probability": 0.98
+            },
+            "end_2": {
+              "choice": "T13",
+              "probability": 0.89
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_2": {
+              "choice": "supports",
+              "probability": 0.96
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 15,
+    "input_tokens": 31246,
+    "output_tokens": 4571,
+    "request_bytes": 98960
+  },
+  "duration_seconds": 3.54
+}

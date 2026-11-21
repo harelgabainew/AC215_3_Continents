@@ -1,0 +1,31 @@
+{
+  "recorded_at_utc": "2026-11-21T12:00:36.359451+00:00",
+  "evidence_class": "local SDK/configuration mocks, not a cloud preview or deployment",
+  "observed_commands": [
+    {
+      "command": "npm --prefix services/api/pulumi test",
+      "exit_code": 0,
+      "passed": 4,
+      "includes": "TypeScript SDK check and Node resource/configuration tests"
+    },
+    {
+      "command": "npm --prefix services/rag_api/pulumi test",
+      "exit_code": 0,
+      "passed": 4,
+      "includes": "JavaScript syntax, config validation and mocked RAG service graph"
+    }
+  ],
+  "source_files": {
+    "services/api/pulumi/discussion.js": "642a94d200ea09f8bf25a16b2d5f77bb796a8752705300bcd9b657473462b8b7",
+    "services/api/pulumi/discussion-config.js": "2f239c14e6464e63a3f5ed684bf7c72967f5924780035e09f2c6bc094290cd4b",
+    "services/api/pulumi/tests/discussion.test.js": "8f6b49a2ce098eac68715f694c38ed9c6b882aef689761d233ec3d9a29c7cd3f",
+    "services/api/pulumi/package-lock.json": "1a9946e9688d83c6baeb7e4fffb1538c8ad78ac3b2341248e898e351348732b3",
+    "services/rag_api/pulumi/index.js": "319ed94d34e4691231c58a22be2d2ccbe378c1ff153e7390f1ff4f78ae5cfbf7",
+    "services/rag_api/pulumi/release-config.js": "9e58a49bce79c610e6dbfb57e854348914e3077e5869efeafc9bee0e7b4ee2d3",
+    "services/rag_api/pulumi/tests/release-config.test.js": "296e1446f41abffbf89ccc88df559de1b88ed29639af7d05fb7fd61696934d8c",
+    "services/rag_api/pulumi/tests/resource-graph.test.js": "934b53a2a0b38a40c7ad84f2ddf422627b63e9d1be1ea1700a3fa4dd03b65a4a",
+    "services/rag_api/pulumi/package-lock.json": "02352c95d4d802a81ba7c86dfbecd856f8b359e2bd5ce6878ad3df565b7f8e37",
+    ".github/workflows/test.yml": "82a6b16211a4db03f8a6a9fe2dc1d4495219e3670778426fa45405e33b820cd8",
+    "justfile": "ecdfd0a87543070c4f65f707db1b4131222272833d7430bac69eee4a4b1e7fd9"
+  }
+}

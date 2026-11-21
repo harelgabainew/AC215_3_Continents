@@ -1,0 +1,10 @@
+{
+  "changes_since_capture": [
+    {
+      "file": "services/api/src/antagonist_api/jobs/README.md",
+      "captured_sha256": "54a96ba96202f9df6b51a509c9968a602a992d722bb887c16b1651ce82c7d33c",
+      "current_sha256": "559f1e9683a71b93c17105c9f5483a1a147cc5957f7ad4cc8ee78ab5ef4a7fc1",
+      "executable_or_test_change": false
+    }
+  ]
+}

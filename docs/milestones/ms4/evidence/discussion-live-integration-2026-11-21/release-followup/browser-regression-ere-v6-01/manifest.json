@@ -1,0 +1,21 @@
+{
+  "case_id": "REGRESSION-ERE",
+  "started_at": "2026-11-21T12:26:23.826Z",
+  "evidence_class": "real-provider local browser/API/worker",
+  "independent_acceptance": false,
+  "input_path": "/evidence/cases-v2.json",
+  "input_sha256": "5a64eabefdd479344b530f4d05b7181ca90d9b9446fe3a390e6812d67ce26aba",
+  "base_url": "http://host.docker.internal:5176",
+  "deadline_seconds": 1200,
+  "source_id_mapping": {
+    "post": "post",
+    "comment_1": "comment_1"
+  },
+  "submitted_count": 1,
+  "run_mode": "single UI submission",
+  "job_id": "7cc157b7a453c225f8c735764edfb35f",
+  "final_status": "partial",
+  "budget_enforcement": "External evaluation worker and shared ledger; not enforced by browser driver.",
+  "finished_at": "2026-11-21T12:27:38.147Z",
+  "elapsed_seconds": 74.321
+}

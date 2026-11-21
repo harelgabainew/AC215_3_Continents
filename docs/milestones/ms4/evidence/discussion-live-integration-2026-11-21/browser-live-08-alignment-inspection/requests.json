@@ -1,0 +1,16 @@
+[
+  {
+    "sequence": 1,
+    "at": "2026-11-21T10:29:51.350Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/capabilities",
+    "status": 200
+  },
+  {
+    "sequence": 2,
+    "at": "2026-11-21T10:29:51.478Z",
+    "method": "GET",
+    "path": "/api/v1/discussions/30b3d310b249f0f645023b0344b057d1",
+    "status": 200
+  }
+]

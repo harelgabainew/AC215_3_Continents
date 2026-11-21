@@ -1,0 +1,75 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.90kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 560B done
+#4 DONE 0.1s
+
+#5 [runtime 1/9] FROM docker.io/library/python:3.14-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170
+#5 resolve docker.io/library/python:3.14-slim@sha256:a2b82f3c48559aa0a8446d9af49826b6e2b2016f4cd2afabfe6013ec53729170 0.0s done
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#6 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 29.84kB 4.9s
+#7 transferring context: 1.43MB 5.0s done
+#7 DONE 5.0s
+
+#8 [runtime 2/9] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#8 CACHED
+
+#9 [runtime 6/9] COPY services/rag_api/*.py services/rag_api/
+#9 CACHED
+
+#10 [runtime 3/9] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 8/9] COPY configs/catalog.yaml configs/catalog.yaml
+#11 CACHED
+
+#12 [runtime 5/9] RUN uv sync --project services/rag_api --locked --no-dev
+#12 CACHED
+
+#13 [runtime 4/9] COPY services/rag_api/pyproject.toml services/rag_api/uv.lock services/rag_api/
+#13 CACHED
+
+#14 [runtime 7/9] COPY configs/fred_catalog.json configs/fred_catalog.json
+#14 CACHED
+
+#15 [runtime 9/9] COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
+#15 CACHED
+
+#16 [tests 1/3] RUN uv sync --project services/rag_api --locked
+#16 CACHED
+
+#17 [tests 2/3] COPY tests tests
+#17 DONE 0.1s
+
+#18 [tests 3/3] COPY scripts/run_backend_coverage.py scripts/run_backend_coverage.py
+#18 DONE 0.1s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 0.2s done
+#19 exporting manifest sha256:47dc047ddc27eb2050a4fb78333c81d680324bea5b8d43d8fcbb6f8d6882576c 0.0s done
+#19 exporting config sha256:717d8769c1d32063f37b0c93b716e05670ac8f91fb4c6ce34ff3ad6b3ccafc9b 0.0s done
+#19 exporting attestation manifest sha256:de181390d259ea6f029e29b1dcc4935701d271f27da7deea4a9df7c6cd34a7dd 0.0s done
+#19 exporting manifest list sha256:ebef1421121abc7e61bddba42dfd5a3cf58409d7a5ef3faf9801165c7e1a576c 0.0s done
+#19 naming to docker.io/library/antagonist-ms4-coverage-rag:20261121t122400z done
+#19 unpacking to docker.io/library/antagonist-ms4-coverage-rag:20261121t122400z
+#19 unpacking to docker.io/library/antagonist-ms4-coverage-rag:20261121t122400z 0.1s done
+#19 DONE 0.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/s8ichzdb9bkebw8ftn0mvuxr5

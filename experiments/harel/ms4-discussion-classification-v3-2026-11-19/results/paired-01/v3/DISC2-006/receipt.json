@@ -1,0 +1,817 @@
+{
+  "case_id": "DISC2-006",
+  "started_at": "2026-11-19T20:26:47.455685+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v3",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "UNRATE increased between February 2020 and April 2020.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "UNRATE increased between February 2020 and April 2020",
+            "start": 0,
+            "end": 53,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "review:kind_1",
+            "reason": "low_selected_probability",
+            "probability": 0.64
+          },
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.42
+          },
+          {
+            "field": "attributes:context_1",
+            "reason": "low_selected_probability",
+            "probability": 0.64
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.87
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.99
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.97
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.9
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.72
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.97
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.64
+            },
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.94
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.42
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.64
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T0",
+              "end_token": "T8",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE increased between February 2020 and April 2020",
+                "start": 0,
+                "end": 53
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "You fool. UNRATE increased between February 2020 and April 2020.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE increased between February 2020 and April 2020",
+            "start": 10,
+            "end": 63,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.64
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.99
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "insult",
+              "probability": 0.87
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.95
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.64
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.9
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.69
+            },
+            "start_1": {
+              "choice": "T3",
+              "probability": 0.94
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.68
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.92
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T3",
+              "end_token": "T11",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE increased between February 2020 and April 2020",
+                "start": 10,
+                "end": 63
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": true,
+        "inflammatory_reason": {
+          "code": "insult",
+          "source_id": "c1",
+          "text": "You fool. UNRATE increased between February 2020 and April 2020.",
+          "start": 0,
+          "end": 64,
+          "scope": "whole_source_coarse"
+        }
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "Please stop insulting people. I have no position on the main post.",
+        "reply_to": "c1",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "review:slot_1",
+            "reason": "excluded_slot_boundary_inconsistency"
+          },
+          {
+            "field": "review:coverage",
+            "reason": "reviewed_coverage_missing"
+          },
+          {
+            "field": "claims",
+            "reason": "initial_count_review_mismatch",
+            "initial_count": 1,
+            "retained_count": 0
+          },
+          {
+            "field": "classification:relevance",
+            "reason": "low_selected_probability",
+            "probability": 0.51
+          },
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.47
+          },
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.48
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          },
+          {
+            "field": "review:coverage",
+            "reason": "low_selected_probability",
+            "probability": 0.53
+          },
+          {
+            "field": "review:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          },
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.46
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "not_applicable",
+              "probability": 0.94
+            },
+            "stance": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.51
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.47
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 0.99
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.95
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.94
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.76
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T5",
+              "probability": 0.48
+            },
+            "end_1": {
+              "choice": "T13",
+              "probability": 0.59
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "missing",
+              "probability": 0.53
+            },
+            "kind_1": {
+              "choice": "metadata",
+              "probability": 0.68
+            },
+            "start_1": {
+              "choice": "T5",
+              "probability": 0.58
+            },
+            "end_1": {
+              "choice": "unused",
+              "probability": 0.46
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "missing",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "metadata",
+              "start_token": "T5",
+              "end_token": "unused",
+              "status": "excluded_metadata",
+              "span": null
+            }
+          ],
+          "retained_slots": []
+        },
+        "stance": "neutral",
+        "stance_policy": {
+          "selected_stance": "neutral",
+          "target_context": "not_applicable",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "I disagree with your insult, not with the post. UNRATE increased between February 2020 and April 2020.",
+        "reply_to": "c1",
+        "claims": [
+          {
+            "text": "UNRATE increased between February 2020 and April 2020",
+            "start": 48,
+            "end": 101,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "stance_policy": {
+              "selected_stance": "supports",
+              "target_context": "sufficient",
+              "applied": "selected_stance"
+            }
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.37
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 0.99
+            },
+            "stance": {
+              "choice": "supports",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.78
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 0.98
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.73
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.69
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T11",
+              "probability": 1.0
+            },
+            "end_1": {
+              "choice": "T19",
+              "probability": 0.96
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.69
+            },
+            "kind_1": {
+              "choice": "substantive",
+              "probability": 0.73
+            },
+            "start_1": {
+              "choice": "T11",
+              "probability": 0.74
+            },
+            "end_1": {
+              "choice": "T19",
+              "probability": 0.37
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "context_1": {
+              "choice": "sufficient",
+              "probability": 0.92
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "substantive",
+              "start_token": "T11",
+              "end_token": "T19",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE increased between February 2020 and April 2020",
+                "start": 48,
+                "end": 101
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "stance_policy": {
+          "selected_stance": "supports",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "I disagree with your neutrality. I reject the main post.",
+        "reply_to": "c2",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "review:slot_1",
+            "reason": "excluded_slot_boundary_inconsistency"
+          },
+          {
+            "field": "claims",
+            "reason": "initial_count_review_mismatch",
+            "initial_count": 1,
+            "retained_count": 0
+          },
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.48
+          },
+          {
+            "field": "classification:type_factual_assertion",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          },
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.51
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.44
+          },
+          {
+            "field": "review:coverage",
+            "reason": "low_selected_probability",
+            "probability": 0.6
+          },
+          {
+            "field": "review:kind_1",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          },
+          {
+            "field": "review:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.53
+          },
+          {
+            "field": "review:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.26
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "target_context": {
+              "choice": "sufficient",
+              "probability": 1.0
+            },
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.48
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.54
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.74
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.98
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "unresolved",
+              "probability": 0.51
+            },
+            "end_1": {
+              "choice": "unresolved",
+              "probability": 0.44
+            }
+          },
+          "review": {
+            "coverage": {
+              "choice": "complete",
+              "probability": 0.6
+            },
+            "kind_1": {
+              "choice": "metadata",
+              "probability": 0.54
+            },
+            "start_1": {
+              "choice": "T7",
+              "probability": 0.53
+            },
+            "end_1": {
+              "choice": "unused",
+              "probability": 0.26
+            }
+          }
+        },
+        "status": "partial",
+        "span_review": {
+          "coverage": "complete",
+          "proposals": [
+            {
+              "slot": 1,
+              "kind": "metadata",
+              "start_token": "T7",
+              "end_token": "unused",
+              "status": "excluded_metadata",
+              "span": null
+            }
+          ],
+          "retained_slots": []
+        },
+        "stance": "refutes",
+        "stance_policy": {
+          "selected_stance": "refutes",
+          "target_context": "sufficient",
+          "applied": "selected_stance"
+        },
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 18,
+    "input_tokens": 44360,
+    "output_tokens": 6042,
+    "request_bytes": 129646
+  },
+  "duration_seconds": 3.956
+}

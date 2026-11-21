@@ -1,0 +1,542 @@
+{
+  "case_id": "DISC2-002",
+  "started_at": "2026-11-19T19:42:37.837121+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v1",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "PAYEMS increased from April 2020 to May 2020.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "PAYEMS increased from April 2020 to May 2020",
+            "start": 0,
+            "end": 44,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.94
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.98
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.96
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.83
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.81
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.98
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.97
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "PAYEMS increased from April 2020 to May 2020.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "PAYEMS increased from April 2020 to May 2020",
+            "start": 0,
+            "end": 44,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.98
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.66
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.92
+            },
+            "end_1": {
+              "choice": "T7",
+              "probability": 0.81
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.88
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.91
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.98
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "Participant 1 wrote \"PAYEMS increased from April 2020 to May 2020\". I endorse that statement.",
+        "reply_to": "c1",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.53
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.49
+          },
+          {
+            "field": "spans:start_2",
+            "reason": "low_selected_probability",
+            "probability": 0.4
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.19
+          },
+          {
+            "field": "claims",
+            "reason": "invalid_or_unresolved_source_spans"
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.53
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 0.67
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.99
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.88
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.49
+            },
+            "start_2": {
+              "choice": "T4",
+              "probability": 0.4
+            },
+            "end_2": {
+              "choice": "T11",
+              "probability": 0.19
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "A newsletter states \"PAYEMS increased from April 2020 to May 2020\". I am only reporting the quote.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "PAYEMS increased from April 2020 to May 2020",
+            "start": 21,
+            "end": 65,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "quoted_other",
+            "attributed_source_id": "external",
+            "endorsement": "reported",
+            "stance": "supports"
+          },
+          {
+            "text": "I am only reporting the quote",
+            "start": 68,
+            "end": 97,
+            "id": "c3:C2",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.53
+          },
+          {
+            "field": "spans:start_2",
+            "reason": "low_selected_probability",
+            "probability": 0.5
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.39
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.85
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.98
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.65
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.92
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.98
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.88
+            },
+            "end_1": {
+              "choice": "T11",
+              "probability": 0.53
+            },
+            "start_2": {
+              "choice": "T14",
+              "probability": 0.5
+            },
+            "end_2": {
+              "choice": "T20",
+              "probability": 0.39
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "external",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "reported",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.97
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 0.96
+            },
+            "stance_2": {
+              "choice": "neutral",
+              "probability": 0.94
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "That did not happen there.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "That did not happen there",
+            "start": 0,
+            "end": 25,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 0.96
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.99
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.92
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 0.99
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.97
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.86
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.78
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.55
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "refutes",
+              "probability": 0.92
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 14,
+    "input_tokens": 28166,
+    "output_tokens": 4849,
+    "request_bytes": 69694
+  },
+  "duration_seconds": 3.224
+}

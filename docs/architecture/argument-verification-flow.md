@@ -2,7 +2,8 @@
 
 **Current implementation · reconciled November 12, 2026 · contract 0.10.0.** One person submits
 an argument through **Single claim**. It may contain zero to six extracted
-statements. Multi-person discussion and screenshots remain demo experiences.
+statements. The separate [Discussion Live workflow](discussion-verification-flow.md)
+reuses this executor for each eligible source. Discussion · Demo and Screenshot · Demo remain separate experiences.
 
 0. When authentication is enabled, the browser signs in with Google through
    Firebase and sends its ID token to the API. The API enforces token verification
@@ -22,6 +23,10 @@ statements. Multi-person discussion and screenshots remain demo experiences.
    The deterministic compiler builds the existing `ClaimSpec`; it validates
    dates, units, definitions, candidate membership and confidence before fetching.
    Ambiguity remains a clarification request. Negation is not silently reversed.
+   As of November 19, explicit `last month` is a bounded candidate anchored to
+   the captured local reference date. Its original phrase and resolved month
+   boundaries remain inspectable; unsupported relative phrases are not guessed.
+   See [integration evidence](../milestones/ms4/evidence/relative-month-integration-2026-11-19/README.md).
 5. The existing FRED observation client fetches only required points. Each
    production analysis requests a shared current vintage dated in FRED's time zone
    (America/Chicago; a UTC date can be ahead of FRED's "today" and is rejected),

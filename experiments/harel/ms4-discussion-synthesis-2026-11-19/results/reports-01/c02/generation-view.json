@@ -1,0 +1,401 @@
+{
+  "schema_version": "discussion-record-v1",
+  "record_id": "e482f532455f4dc1f5644eb4e118fe1a5d317b5b0136b939e88779c933df5f47",
+  "case_id": "SYNTH-002",
+  "main_target": {
+    "source_id": "post",
+    "author": "Post author",
+    "text": "Unemployment fell, so the employment problem was solved."
+  },
+  "time_context": {
+    "reference_date": "2026-11-19",
+    "time_zone": "UTC"
+  },
+  "sources": [
+    {
+      "source_id": "post",
+      "author": "Post author",
+      "text": "Unemployment fell, so the employment problem was solved.",
+      "reply_to": null,
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          }
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "post:C1",
+          "text": "Unemployment fell",
+          "start": 0,
+          "end": 17,
+          "source_id": "post",
+          "attribution": "self",
+          "attributed_source_id": "post",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "needs_clarification",
+            "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+            "resolved_text": "Unemployment fell",
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        },
+        {
+          "id": "post:C2",
+          "text": "the employment problem was solved",
+          "start": 22,
+          "end": 55,
+          "source_id": "post",
+          "attribution": "self",
+          "attributed_source_id": "post",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C2",
+            "status": "skipped",
+            "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+            "resolved_text": null,
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "post",
+          "analysis_id": "17034b35-da4e-41e8-94df-5e1aeb9ac43b",
+          "engine_link_id": "L1",
+          "binding_status": "bound",
+          "mention_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "factual_gate": "unsupported",
+          "ere_status": "unsupported",
+          "assessment": {
+            "link_id": "L1",
+            "required_statement_ids": [
+              "C1",
+              "C2"
+            ],
+            "gate": "unsupported",
+            "reason": "This relationship structure is not supported for factual gating.",
+            "assessment_status": "not_assessed",
+            "ere_status": "unsupported",
+            "ere_code": null,
+            "ere_message": null,
+            "ere_request": null,
+            "ere_response": null
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "c1",
+      "author": "Participant A",
+      "text": "It fell from 13.2% to 11%. That is an improvement.",
+      "reply_to": "post",
+      "classification": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion",
+          "opinion"
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:stance",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          },
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.47
+          },
+          {
+            "field": "classification:type_argument",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.52
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.63
+          },
+          {
+            "field": "attributes:stance_2",
+            "reason": "low_selected_probability",
+            "probability": 0.43
+          }
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "c1:C1",
+          "text": "It fell from 13.2% to 11%",
+          "start": 0,
+          "end": 25,
+          "source_id": "c1",
+          "attribution": "self",
+          "attributed_source_id": "c1",
+          "endorsement": "asserted",
+          "stance": "supports",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "needs_clarification",
+            "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+            "resolved_text": "It fell from 13.2% to 11%",
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        },
+        {
+          "id": "c1:C2",
+          "text": "That is an improvement",
+          "start": 27,
+          "end": 49,
+          "source_id": "c1",
+          "attribution": "self",
+          "attributed_source_id": "c1",
+          "endorsement": "asserted",
+          "stance": "mixed",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C2",
+            "status": "skipped",
+            "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+            "resolved_text": null,
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": [
+        {
+          "source_id": "c1",
+          "analysis_id": "052af151-2b08-4b65-a509-3f220948ceab",
+          "engine_link_id": "L1",
+          "binding_status": "bound",
+          "mention_ids": [
+            "c1:C1",
+            "c1:C2"
+          ],
+          "factual_gate": "unsupported",
+          "ere_status": "unsupported",
+          "assessment": {
+            "link_id": "L1",
+            "required_statement_ids": [
+              "C1",
+              "C2"
+            ],
+            "gate": "unsupported",
+            "reason": "This relationship structure is not supported for factual gating.",
+            "assessment_status": "not_assessed",
+            "ere_status": "unsupported",
+            "ere_code": null,
+            "ere_message": null,
+            "ere_request": null,
+            "ere_response": null
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "c2",
+      "author": "Participant B",
+      "text": "An unemployment rate of 11% is still unacceptable.",
+      "reply_to": "post",
+      "classification": {
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "opinion"
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.51
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.5
+          }
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "c2:C1",
+          "text": "An unemployment rate of 11% is still unacceptable",
+          "start": 0,
+          "end": 49,
+          "source_id": "c2",
+          "attribution": "self",
+          "attributed_source_id": "c2",
+          "endorsement": "asserted",
+          "stance": "refutes",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "skipped",
+            "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+            "resolved_text": null,
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "source_id": "c3",
+      "author": "Participant C",
+      "text": "My workplace was still laying people off.",
+      "reply_to": "post",
+      "classification": {
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:count",
+            "reason": "low_selected_probability",
+            "probability": 0.49
+          }
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      "verification_status": "completed",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [
+        {
+          "id": "c3:C1",
+          "text": "My workplace was still laying people off",
+          "start": 0,
+          "end": 40,
+          "source_id": "c3",
+          "attribution": "self",
+          "attributed_source_id": "c3",
+          "endorsement": "asserted",
+          "stance": "refutes",
+          "routing_status": "candidate_for_engine",
+          "binding_status": "bound",
+          "factual_verdict": null,
+          "execution": {
+            "statement_id": "C1",
+            "status": "needs_clarification",
+            "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+            "resolved_text": "My workplace was still laying people off",
+            "source_context": {},
+            "result_id": null
+          },
+          "evidence": null
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "source_id": "c4",
+      "author": "Participant D",
+      "text": "Anyone disagreeing is an idiot.",
+      "reply_to": "post",
+      "classification": {
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "uncertainties": [],
+        "inflammatory_present": true,
+        "inflammatory_reason": {
+          "code": "insult",
+          "source_id": "c4",
+          "text": "Anyone disagreeing is an idiot.",
+          "start": 0,
+          "end": 31,
+          "scope": "whole_source_coarse"
+        }
+      },
+      "verification_status": "not_attempted",
+      "error": null,
+      "engine_only_statements": [],
+      "mentions": [],
+      "relationships": []
+    }
+  ],
+  "limitations": [
+    "Supplied source/author labels are not authenticated identities.",
+    "Every source is retained, including reactions, opinions, rejected and unresolved claims.",
+    "Stance and extraction choices are uncertain model interpretations, not truth probabilities.",
+    "Only exact-bound self-asserted mentions can receive speaker factual results.",
+    "Each source was submitted unchanged; cross-author referents and missing dates are not silently filled.",
+    "Reference date anchors explicit relative phrases; it does not establish an omitted observation period.",
+    "Original main-post text is the full target; verified subclaims do not replace a broader or normative conclusion.",
+    "Repeated assertions and quotations are not independent corroboration.",
+    "ERE, when present, is frozen in-sample statistical context, not causation or a policy verdict.",
+    "This is a local experimental record; structural validation does not certify extraction or reasoning accuracy."
+  ]
+}

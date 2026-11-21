@@ -1,0 +1,342 @@
+{
+  "source_id": "post",
+  "author": "Control author",
+  "reply_to": null,
+  "text": "UNRATE fell from May 2020 to June 2020; therefore, UNRATE was below 12 percent in June 2020.",
+  "source_sha256": "b5cf94869007dc7ba17676664c03b19c7907158ae9accf6337e1773b7d8b9166",
+  "comment_stance": "supports",
+  "relevance": "relevant",
+  "content_types": [
+    "argument",
+    "factual_assertion"
+  ],
+  "classifier_status": "complete",
+  "uncertainties": [],
+  "mentions": [
+    {
+      "text": "UNRATE fell from May 2020 to June 2020",
+      "start": 0,
+      "end": 38,
+      "id": "post:C1",
+      "source_id": "post",
+      "attribution": "self",
+      "attributed_source_id": "post",
+      "endorsement": "asserted",
+      "stance": "supports",
+      "routing_status": "candidate_for_engine",
+      "binding_status": "bound",
+      "factual_verdict": "SUPPORTED",
+      "execution": {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+        "resolved_text": "UNRATE fell from May 2020 to June 2020",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      "evidence": {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "UNRATE fell from May 2020 to June 2020",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2020-05-01",
+          "period_b": "2020-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v2-last-month",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-05",
+              "2020-06"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": -1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2020-05-01",
+            "series_id": "UNRATE",
+            "date": "2020-05-01",
+            "value": "13.2",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-19T21:21:45.246893Z",
+            "realtime_start": "2026-11-19",
+            "realtime_end": "2026-11-19",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "UNRATE:2020-06-01",
+            "series_id": "UNRATE",
+            "date": "2020-06-01",
+            "value": "11.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-19T21:21:45.246893Z",
+            "realtime_start": "2026-11-19",
+            "realtime_end": "2026-11-19",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+          "expression": "UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+          "result": "-2.2",
+          "unit": "percentage points",
+          "evidence_ids": [
+            "UNRATE:2020-05-01",
+            "UNRATE:2020-06-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2020-05, 2020-06: 11 lower 13.2 — holds",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v2-last-month"
+        }
+      },
+      "engine_statement_id": "C1",
+      "evidence_ref": {
+        "source_id": "post",
+        "analysis_id": "b26003de-ca56-49b3-9b6a-7fd110abe7f3",
+        "statement_id": "C1",
+        "result_id": "C1"
+      }
+    },
+    {
+      "text": "UNRATE was below 12 percent in June 2020",
+      "start": 51,
+      "end": 91,
+      "id": "post:C2",
+      "source_id": "post",
+      "attribution": "self",
+      "attributed_source_id": "post",
+      "endorsement": "asserted",
+      "stance": "supports",
+      "routing_status": "candidate_for_engine",
+      "binding_status": "bound",
+      "factual_verdict": "SUPPORTED",
+      "execution": {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. UNRATE 2020-06: 11 below 12 — holds",
+        "resolved_text": "UNRATE was below 12 percent in June 2020",
+        "source_context": {},
+        "result_id": "C2"
+      },
+      "evidence": {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "UNRATE was below 12 percent in June 2020",
+          "metric": "Unemployment Rate",
+          "series_id": "UNRATE",
+          "geography": "United States",
+          "period_a": "2020-06-01",
+          "period_b": "2020-06-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "below",
+          "claimed_quantity": "12",
+          "claimed_quantity_unit": "absolute",
+          "unit": "Percent",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v2-last-month",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "value",
+            "left": {
+              "series": [
+                "UNRATE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-06"
+            ],
+            "operator": "below",
+            "quantity": "12",
+            "measure": "absolute",
+            "scale": "1",
+            "direction": 1
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "UNRATE:2020-06-01",
+            "series_id": "UNRATE",
+            "date": "2020-06-01",
+            "value": "11.0",
+            "units": "Percent",
+            "source": "FRED series/observations API",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "acquired_at": "2026-11-19T21:21:47.330145Z",
+            "realtime_start": "2026-11-19",
+            "realtime_end": "2026-11-19",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "United States",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "UNRATE 2020-06: 11 below 12 — holds",
+          "expression": "UNRATE 2020-06: 11 below 12 — holds",
+          "result": "11",
+          "unit": "Percent",
+          "evidence_ids": [
+            "UNRATE:2020-06-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2020-06: 11 below 12 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2020-06: 11 below 12 — holds",
+        "selected_series": {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "skipped",
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-targeted-1",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v2-last-month"
+        }
+      },
+      "engine_statement_id": "C2",
+      "evidence_ref": {
+        "source_id": "post",
+        "analysis_id": "b26003de-ca56-49b3-9b6a-7fd110abe7f3",
+        "statement_id": "C2",
+        "result_id": "C2"
+      }
+    }
+  ],
+  "route": true,
+  "request": {
+    "text": "UNRATE fell from May 2020 to June 2020; therefore, UNRATE was below 12 percent in June 2020.",
+    "input_type": "single_claim",
+    "reference_date": "2026-11-19",
+    "time_zone": "UTC"
+  },
+  "analysis_id": "b26003de-ca56-49b3-9b6a-7fd110abe7f3",
+  "relationships": [
+    {
+      "source_id": "post",
+      "analysis_id": "b26003de-ca56-49b3-9b6a-7fd110abe7f3",
+      "engine_link_id": "L1",
+      "binding_status": "bound",
+      "mention_ids": [
+        "post:C1",
+        "post:C2"
+      ],
+      "factual_gate": "passed",
+      "ere_status": "unsupported",
+      "assessment": {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "passed",
+        "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+        "assessment_status": "not_assessed",
+        "ere_status": "unsupported",
+        "ere_code": "metric_mismatch",
+        "ere_message": "This profile needs an explicit adjacent-month CPIAUCSL percentage change as the premise and a UNRATE level comparison as the conclusion; year-over-year inflation and other transformations are different metrics.",
+        "ere_request": null,
+        "ere_response": null
+      }
+    }
+  ],
+  "engine_only_statements": [],
+  "error": null
+}

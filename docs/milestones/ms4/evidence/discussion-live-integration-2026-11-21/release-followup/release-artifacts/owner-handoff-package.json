@@ -1,0 +1,16 @@
+{
+  "captured_at_utc": "2026-11-21T12:41:28.065789+00:00",
+  "archive_path": "artifacts/discussion-release-handoff-v6/owner-handoff-v6-20261121T124127Z.tar.gz",
+  "archive_sha256": "1d961863bc46891ec728fd2f7c073b1f4ed79a480794fbf260d827f1214587d4",
+  "archive_bytes": 3368574,
+  "archive_entries": 329,
+  "source_files": 310,
+  "backend_candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:bb712cc7305657592f5eea930f211099cd22029cf6823ddd593a06df6140e947",
+  "frontend_source_manifest_sha256": "1aeaf984784febeb99e4641176791c7f195de870143ada0da9306981969da520",
+  "base_commit": "b27cbb49a3b0cabb8be92c571f35996213f4e20e",
+  "uncommitted_unpushed_source_overlay": true,
+  "source_deletions": [],
+  "excluded": "stack config/state, secrets/env/ADC, installed dependencies, private jobs, backend evaluation corpora, weights and experiments",
+  "ordinary_frontend_mock_fixture_included": "tests/fixtures/jev/responses.json is required by the existing frontend check gate; no private live inputs/results included",
+  "note": "Existing team state/config and authorization are still required; archive is not a deployment or complete backend evaluation workspace"
+}

@@ -9,6 +9,8 @@ const path = require("path");
 const pulumi = require("@pulumi/pulumi");
 const gcp = require("@pulumi/gcp");
 const dockerBuild = require("@pulumi/docker-build");
+const { readDiscussionSettings, imageDigest } = require("./discussion-config");
+const { createDiscussion } = require("./discussion");
 
 const gcpConfig = new pulumi.Config("gcp");
 const project = gcpConfig.require("project");
@@ -68,6 +70,14 @@ const cpu = config.get("cpu") || "1";
 const memory = config.get("memory") || "1Gi";
 // Each analysis can run up to 300 s and the API responds within 310 s.
 const requestTimeout = config.get("requestTimeout") || "330s";
+const concurrency = config.getNumber("concurrency");
+if (concurrency !== undefined && (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 80)) throw new pulumi.RunError("concurrency must be an integer from 1 to 80.");
+const discussionSettings = readDiscussionSettings(config, { authStackName, serviceName });
+const promotedImage = imageDigest(config.get("imageDigest"));
+const releaseTag = config.get("releaseTag");
+const sourceRevision = config.get("sourceRevision");
+if (releaseTag && !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/.test(releaseTag)) throw new pulumi.RunError("releaseTag is not a valid image tag.");
+if (sourceRevision && !/^[a-f0-9]{40}$/.test(sourceRevision)) throw new pulumi.RunError("sourceRevision must be a full Git commit hash; record dirty-tree provenance separately.");
 
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 
@@ -96,26 +106,26 @@ const repository = new gcp.artifactregistry.Repository(
 
 const registryServer = `${region}-docker.pkg.dev`;
 const imageName = pulumi.interpolate`${registryServer}/${project}/${repository.repositoryId}/api`;
-const accessToken = gcp.organizations.getClientConfigOutput().accessToken;
 
 // Built with BuildKit (buildx); requires a running Docker daemon.
-const image = new dockerBuild.Image("api-image", {
+const image = promotedImage ? null : new dockerBuild.Image("api-image", {
     context: { location: repoRoot },
     dockerfile: { location: path.join(repoRoot, "services", "api", "Dockerfile") },
     target: "runtime",
     platforms: [dockerBuild.Platform.Linux_amd64],
     push: true,
-    tags: [pulumi.interpolate`${imageName}:latest`],
+    tags: [pulumi.interpolate`${imageName}:latest`, ...(releaseTag ? [pulumi.interpolate`${imageName}:${releaseTag}`] : [])],
+    labels: sourceRevision ? { "org.opencontainers.image.revision": sourceRevision } : {},
     registries: [
         {
             address: registryServer,
             username: "oauth2accesstoken",
-            password: pulumi.secret(accessToken),
+            password: pulumi.secret(gcp.organizations.getClientConfigOutput().accessToken),
         },
     ],
-});
+}, { retainOnDelete: true });
 // Deploy by digest so every new image rolls out a new Cloud Run revision.
-const imageRef = pulumi.interpolate`${imageName}@${image.digest}`;
+const imageRef = promotedImage || pulumi.interpolate`${imageName}@${image.digest}`;
 
 // ---- Secrets --------------------------------------------------------------
 const runtimeAccount = new gcp.serviceaccount.Account("api-runtime", {
@@ -146,6 +156,7 @@ function providerSecret(name, envName, value) {
     });
     return {
         access,
+        secretId: secret.secretId,
         env: {
             name: envName,
             valueSource: {
@@ -165,6 +176,7 @@ const jevSecret = providerSecret("jev-api-key", "JEV_API_KEY", jevApiKey);
 // token (audience = ERE URL) from the metadata server on each call.
 let ereEnvs = [];
 let ereInvoker = [];
+const discussionDownstream = [];
 if (ereStackName) {
     const ere = new pulumi.StackReference(ereStackName);
     const ereUrl = ere.requireOutput("url");
@@ -180,6 +192,7 @@ if (ereStackName) {
         { name: "ERE_AUTH", value: "google-id-token" },
     ];
     ereInvoker = [invoker];
+    discussionDownstream.push({ name: "ere", project: ere.requireOutput("project"), region: ere.requireOutput("region"), serviceName: ere.requireOutput("serviceName"), envs: ereEnvs });
 }
 
 // ---- RAG access -----------------------------------------------------------
@@ -187,6 +200,7 @@ if (ereStackName) {
 // the API does). This grant makes the API runtime account its only invoker, and
 // RAG_AUTH makes the API's RAG client attach a metadata-server ID token
 // (audience = RAG URL), as ERE_AUTH does for ERE.
+/** @type {import("@pulumi/pulumi").Input<string>} */
 let ragUrl = ragApiUrl;
 let ragAuthEnvs = [];
 let ragInvoker = [];
@@ -203,7 +217,9 @@ if (ragStackName) {
             member: pulumi.interpolate`serviceAccount:${runtimeAccount.email}`,
         }),
     ];
+    discussionDownstream.push({ name: "rag", project: rag.requireOutput("project"), region: rag.requireOutput("region"), serviceName: rag.requireOutput("serviceName"), envs: [{ name: "RAG_API_URL", value: ragUrl }, ...ragAuthEnvs] });
 }
+if (!ragStackName) discussionDownstream.push({ name: "rag", envs: [{ name: "RAG_API_URL", value: ragUrl }] });
 
 // ---- Chroma access ---------------------------------------------------------
 // Chroma has no authentication; the data stack's VPC firewall admits only
@@ -243,6 +259,12 @@ if (authStackName) {
     ];
 }
 const corsEnvs = corsOrigins.length ? [{ name: "CORS_ALLOWED_ORIGINS", value: corsOrigins.join(",") }] : [];
+const discussion = createDiscussion({
+    project, region, settings: discussionSettings, image: imageRef, apiAccount: runtimeAccount, apis,
+    providerSecrets: { fred: fredSecret, jev: jevSecret }, downstream: discussionDownstream,
+    generationKey: discussionSettings.synthesis && discussionSettings.provider === "openai_compatible" ? config.requireSecret("discussionGenerationApiKey") : undefined,
+    logLevel,
+});
 
 // ---- Cloud Run service ----------------------------------------------------
 const healthProbe = { httpGet: { path: "/api/v1/health", port: 8000 } };
@@ -258,6 +280,7 @@ const service = new gcp.cloudrunv2.Service(
         template: {
             serviceAccount: runtimeAccount.email,
             timeout: requestTimeout,
+            ...(concurrency === undefined ? {} : { maxInstanceRequestConcurrency: concurrency }),
             scaling: { minInstanceCount: minInstances, maxInstanceCount: maxInstances },
             vpcAccess,
             containers: [
@@ -275,6 +298,7 @@ const service = new gcp.cloudrunv2.Service(
                         ...chromaEnvs,
                         ...authEnvs,
                         ...corsEnvs,
+                        ...discussion.apiEnvs,
                     ],
                     startupProbe: {
                         ...healthProbe,
@@ -293,7 +317,7 @@ const service = new gcp.cloudrunv2.Service(
             ],
         },
     },
-    { dependsOn: [...apis, fredSecret.access, jevSecret.access, ...ereInvoker, ...ragInvoker] },
+    { dependsOn: [...apis, fredSecret.access, jevSecret.access, ...ereInvoker, ...ragInvoker, ...discussion.dependencies] },
 );
 
 if (allowUnauthenticated) {
@@ -314,3 +338,12 @@ exports.ereApiUrl = ereEnvs.length ? ereEnvs[0].value : "";
 exports.chromaUrl = chromaEnvs.length ? chromaEnvs[0].value : "";
 exports.authMode = authStackName ? "firebase" : "";
 exports.corsOrigins = corsOrigins;
+exports.sourceRevision = sourceRevision || "unrecorded";
+exports.discussionEnabled = discussionSettings.enabled;
+if (discussion.worker) {
+    exports.discussionWorkerUrl = discussion.worker.uri;
+    exports.discussionQueue = discussion.queue.name;
+    exports.discussionDatabase = discussion.database.name;
+    exports.discussionReconciler = discussion.scheduler.name;
+    exports.discussionDashboard = discussion.dashboard.id;
+}

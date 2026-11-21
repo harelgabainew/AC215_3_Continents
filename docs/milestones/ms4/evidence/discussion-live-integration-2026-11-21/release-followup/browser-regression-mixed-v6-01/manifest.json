@@ -1,0 +1,24 @@
+{
+  "case_id": "REGRESSION-MIXED",
+  "started_at": "2026-11-21T12:22:34.906Z",
+  "evidence_class": "real-provider local browser/API/worker",
+  "independent_acceptance": false,
+  "input_path": "/evidence/cases-v2.json",
+  "input_sha256": "de21794cf5cc1ff1ae9eac1fe1af2f17b5323cfda5637c4da1b11680041fcaf7",
+  "base_url": "http://host.docker.internal:5176",
+  "deadline_seconds": 1200,
+  "source_id_mapping": {
+    "post": "post",
+    "comment_1": "comment_1",
+    "comment_2": "comment_2",
+    "comment_3": "comment_3",
+    "comment_4": "comment_4"
+  },
+  "submitted_count": 1,
+  "run_mode": "single UI submission",
+  "job_id": "021b38bb35286276dcfcdc9e65d4c9b7",
+  "final_status": "partial",
+  "budget_enforcement": "External evaluation worker and shared ledger; not enforced by browser driver.",
+  "finished_at": "2026-11-21T12:24:05.719Z",
+  "elapsed_seconds": 90.813
+}

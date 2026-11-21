@@ -1,0 +1,600 @@
+{
+  "case_id": "DISC3-003",
+  "started_at": "2026-11-19T20:33:29.944609+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v3b",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "UNRATE was higher in February 2021 than in February 2020.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "UNRATE was higher in February 2021 than in February 2020",
+            "start": 0,
+            "end": 56,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.49
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.97
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.99
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.82
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.96
+            },
+            "end_1": {
+              "choice": "T10",
+              "probability": 0.49
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_selection": {
+          "proposals": [
+            {
+              "slot": 1,
+              "start_token": "T0",
+              "end_token": "T10",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE was higher in February 2021 than in February 2020",
+                "start": 0,
+                "end": 56
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "The post claims \"UNRATE was higher in February 2021 than in February 2020\". I am undecided.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE was higher in February 2021 than in February 2020",
+            "start": 17,
+            "end": 73,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "reported",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.43
+          },
+          {
+            "field": "attributes:endorsement_1",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.81
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.69
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.79
+            },
+            "end_1": {
+              "choice": "T14",
+              "probability": 0.43
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "reported",
+              "probability": 0.55
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_selection": {
+          "proposals": [
+            {
+              "slot": 1,
+              "start_token": "T4",
+              "end_token": "T14",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE was higher in February 2021 than in February 2020",
+                "start": 17,
+                "end": 73
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "The post claims \"UNRATE was higher in February 2021 than in February 2020\". I reject that claim.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE was higher in February 2021 than in February 2020",
+            "start": 17,
+            "end": 73,
+            "id": "c2:C1",
+            "source_id": "c2",
+            "attribution": "quoted_other",
+            "attributed_source_id": "post",
+            "endorsement": "rejected",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.96
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.85
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.99
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.69
+            },
+            "end_1": {
+              "choice": "T14",
+              "probability": 0.56
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "source_post",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "rejected",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.99
+            }
+          }
+        },
+        "status": "partial",
+        "span_selection": {
+          "proposals": [
+            {
+              "slot": 1,
+              "start_token": "T4",
+              "end_token": "T14",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE was higher in February 2021 than in February 2020",
+                "start": 17,
+                "end": 73
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "UNRATE was higher in February 2021 than in February 2020.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE was higher in February 2021 than in February 2020",
+            "start": 0,
+            "end": 56,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.95
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.98
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T10",
+              "probability": 0.93
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.98
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "complete",
+        "span_selection": {
+          "proposals": [
+            {
+              "slot": 1,
+              "start_token": "T0",
+              "end_token": "T10",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE was higher in February 2021 than in February 2020",
+                "start": 0,
+                "end": 56
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "An economist said \"UNRATE was higher in February 2021 than in February 2020\".",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "UNRATE was higher in February 2021 than in February 2020",
+            "start": 19,
+            "end": 75,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "quoted_other",
+            "attributed_source_id": "external",
+            "endorsement": "reported",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.53
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.98
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.98
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.73
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.77
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T4",
+              "probability": 0.97
+            },
+            "end_1": {
+              "choice": "T13",
+              "probability": 0.53
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "external",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "reported",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "span_selection": {
+          "proposals": [
+            {
+              "slot": 1,
+              "start_token": "T4",
+              "end_token": "T13",
+              "status": "retained",
+              "span": {
+                "text": "UNRATE was higher in February 2021 than in February 2020",
+                "start": 19,
+                "end": 75
+              }
+            }
+          ],
+          "retained_slots": [
+            1
+          ]
+        },
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 15,
+    "input_tokens": 32662,
+    "output_tokens": 4312,
+    "request_bytes": 96827
+  },
+  "duration_seconds": 3.294
+}

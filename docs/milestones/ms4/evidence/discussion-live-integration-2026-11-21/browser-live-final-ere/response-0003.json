@@ -1,0 +1,96 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/f118656446810a217b2c49e68745b62f",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "job_id": "f118656446810a217b2c49e68745b62f",
+    "input_revision": "9ce32f38dfb2e5366909667e69cb612764556c4c29c57572cd17e29038eecc49",
+    "revision": 1,
+    "status": "queued",
+    "created_at": "2026-11-21T10:34:29.943370Z",
+    "updated_at": "2026-11-21T10:34:29.943370Z",
+    "expires_at": "2026-11-28T10:34:29.943370Z",
+    "deadline_at": "2026-11-21T12:34:29.943370Z",
+    "time_context": {
+      "analyzed_at": "2026-11-21T10:34:29.943370Z",
+      "reference_date": "2026-11-05",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    },
+    "request": {
+      "schema_version": "discussion-1.0",
+      "main_post": {
+        "id": "post",
+        "author": "Post author",
+        "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+        "reply_to": null
+      },
+      "comments": [
+        {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "Does that establish a causal link?",
+          "reply_to": "post"
+        }
+      ],
+      "reference_date": "2026-11-05",
+      "time_zone": "UTC"
+    },
+    "stages": [
+      {
+        "id": "classify:post",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:post",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_1",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_1",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "assemble",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "support",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "oppose",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      },
+      {
+        "id": "arbiter",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      }
+    ],
+    "result": null,
+    "error_code": null,
+    "warnings": [],
+    "status_url": "/api/v1/discussions/f118656446810a217b2c49e68745b62f"
+  }
+}

@@ -1,7 +1,8 @@
 """Model-selected temporal components and verbatim numeric spans for Jev v2.
 
-No provider calls, credentials, production imports or regex date extraction.
-Whitespace token boundaries are selection coordinates, not linguistic labels.
+No provider calls, credentials or numerical evidence. Bounded source-date syntax
+provides choices; the model selects operands. Whitespace token boundaries are
+selection coordinates, not linguistic labels.
 The model reads source operands in mention order; callers own operation semantics,
 series eligibility and any chronological comparison canonicalization.
 """
@@ -14,7 +15,7 @@ import re
 from .literal_dates import candidates as date_candidates
 
 
-VERSION = "jev-source-candidates-v1"
+VERSION = "jev-source-candidates-v2-last-month"
 PREFIX = "extract_"
 NONE = "none"
 MAX_TOKENS = 254
@@ -663,14 +664,20 @@ def build_extraction_questions(text, reference_date, time_zone):
         if not k.startswith(("extract_p0_", "extract_p1_"))
     }
     options = {
-        **date_candidates(text),
+        **date_candidates(text, reference_date=reference_date, time_zone=time_zone),
         "none": "No such observation date is stated.",
         "unresolved": "The temporal expression cannot be represented by these complete source candidates.",
     }
+    relative_hint = (
+        "A last-month candidate is the previous calendar month of the supplied reference date, with its original source span retained. "
+        if any(isinstance(option, dict) and option.get("relative_anchor") for option in options.values())
+        else ""
+    )
     for i in (0, 1):
         questions[f"extract_p{i}_date"] = _choice(
             f"Select the {'FIRST' if i == 0 else 'SECOND'} distinct observation date mentioned in the claim, in source order. "
-            "Use the whole candidate with its explicit/shared year. Numeric ISO YYYY-MM-DD is a complete date. "
+            "Use the whole candidate with its explicit/shared year. "
+            f"{relative_hint}Numeric ISO YYYY-MM-DD is a complete date. "
             "Exclude forecasts' horizons, maturities, index-base years and numeric amounts. A week-ending dated observation "
             "uses its stated day; do not invent an average over a week. 'In the year to June 2023' targets June 2023. "
             "A year-earlier baseline not literally dated is computed later; do not invent a second source date. "
@@ -738,9 +745,10 @@ def decode_extraction(answers, text, reference_date, time_zone, active_periods=2
                 status="resolved",
                 kind=option["kind"],
                 period=option["period"],
-                start=None,
-                end=None,
+                start=option.get("calendar_start"),
+                end=option.get("calendar_end"),
                 source_span={k: option[k] for k in ("text", "start", "end")},
+                **({"relative_anchor": dict(option["relative_anchor"])} if "relative_anchor" in option else {}),
                 used_components=[key],
                 issues=[],
             )

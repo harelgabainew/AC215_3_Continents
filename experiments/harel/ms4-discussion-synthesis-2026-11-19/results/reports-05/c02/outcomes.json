@@ -1,0 +1,35 @@
+{
+  "supporting": {
+    "status": "accepted_structurally",
+    "attempts": [
+      {
+        "attempt": 1,
+        "transport": "ok",
+        "validation": "passed"
+      }
+    ],
+    "role": "supporting"
+  },
+  "opposing": {
+    "status": "accepted_structurally",
+    "attempts": [
+      {
+        "attempt": 1,
+        "transport": "ok",
+        "validation": "passed"
+      }
+    ],
+    "role": "opposing"
+  },
+  "arbiter": {
+    "status": "accepted_structurally",
+    "attempts": [
+      {
+        "attempt": 1,
+        "transport": "ok",
+        "validation": "passed"
+      }
+    ],
+    "role": "arbiter"
+  }
+}

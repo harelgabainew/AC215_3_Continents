@@ -1,0 +1,4 @@
+﻿/the-antagonist-rag_api-1 sha256:ad8411c343457cf76271f632388e4ec59c3eda1c7994326846aa49775e955c16
+/the-antagonist-ere-1 sha256:adbf157f3b7c4246966bbebd11c309054330839d5fbfc5898df26f15674ff579
+/antagonist-discussion-evaluation-api-1 sha256:2f16940d94a62241798c56d7df1c5ac760003fc56a94d488f45c81a95870f874
+/antagonist-discussion-evaluation-web-1 sha256:64e62c594cb1056bc22e72074cfa2a637232b55aa59daab6a396796f6b13df97

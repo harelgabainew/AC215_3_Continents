@@ -1,0 +1,129 @@
+{
+  "status": "completed",
+  "role": "support",
+  "summary": [
+    {
+      "text": "The post author and several commenters argue that U.S. unemployment rose between May and June 2020, pointing to broader economic distress and personal observations of job-seeking struggles.",
+      "citation_ids": [
+        "source:post",
+        "source:comment_1",
+        "source:comment_2",
+        "source:comment_4"
+      ]
+    },
+    {
+      "text": "However, official checks show the core supporting claim is refuted because the U.S. unemployment rate declined from 13.2% to 11.0% over that period, aligning with counter-evidence raised in the discussion.",
+      "citation_ids": [
+        "claim:post:C1",
+        "source:comment_3"
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "source_id": "post",
+      "summary": {
+        "text": "The post author asserts that U.S. unemployment increased from May to June 2020.",
+        "citation_ids": [
+          "source:post",
+          "claim:post:C1"
+        ]
+      },
+      "assessment": {
+        "text": "Factual verification refutes this assertion, recording that the official U.S. unemployment rate declined from 13.2% in May 2020 to 11.0% in June 2020.",
+        "citation_ids": [
+          "claim:post:C1"
+        ]
+      }
+    },
+    {
+      "source_id": "comment_1",
+      "summary": {
+        "text": "Participant A agrees with the post, stating that unemployment went up.",
+        "citation_ids": [
+          "source:comment_1",
+          "claim:comment_1:C1"
+        ]
+      },
+      "assessment": {
+        "text": "This assertion is unresolved and marked as needing clarification due to the absence of specified grounding data, dates, or metrics.",
+        "citation_ids": [
+          "claim:comment_1:C1"
+        ]
+      }
+    },
+    {
+      "source_id": "comment_2",
+      "summary": {
+        "text": "Participant B offers anecdotal support, reporting that everyone they knew was struggling to find work.",
+        "citation_ids": [
+          "source:comment_2",
+          "claim:comment_2:C1"
+        ]
+      },
+      "assessment": {
+        "text": "The personal observation describes only the speaker's reported social circle and was skipped by factual verification as a non-numerical historical claim.",
+        "citation_ids": [
+          "claim:comment_2:C1"
+        ]
+      }
+    },
+    {
+      "source_id": "comment_3",
+      "summary": {
+        "text": "Participant C disputes the claim, asserting that unemployment fell from 13.2% to 11%.",
+        "citation_ids": [
+          "source:comment_3",
+          "claim:comment_3:C1"
+        ]
+      },
+      "assessment": {
+        "text": "While the numerical premise matches the recorded data in the post verification, the specific claim statement was not grounded directly and remains formally marked as needing clarification.",
+        "citation_ids": [
+          "claim:comment_3:C1"
+        ]
+      }
+    },
+    {
+      "source_id": "comment_4",
+      "summary": {
+        "text": "Participant D expresses enthusiastic agreement with the original post.",
+        "citation_ids": [
+          "source:comment_4"
+        ]
+      },
+      "assessment": {
+        "text": "This contribution represents an unelaborated reaction and does not provide factual or numerical evidence.",
+        "citation_ids": [
+          "source:comment_4"
+        ]
+      }
+    }
+  ],
+  "conclusion": [
+    {
+      "text": "The supportive case relies on personal perceptions of labor market distress and agreement among several participants, but its factual premise that national unemployment increased from May to June 2020 is refuted by the verified data.",
+      "citation_ids": [
+        "source:post",
+        "claim:post:C1",
+        "source:comment_1",
+        "source:comment_2",
+        "source:comment_4"
+      ]
+    },
+    {
+      "text": "The opposing contention that unemployment decreased from 13.2% to 11% reflects the verified trajectory, leaving the affirmative thesis unsupported by the economic indicators examined.",
+      "citation_ids": [
+        "claim:post:C1",
+        "source:comment_3"
+      ]
+    }
+  ],
+  "model": "gemini-3.8-flash",
+  "prompt_version": "discussion-grounded-roles-1",
+  "error_code": null,
+  "evidence_revision": "966b948d00147bd96446af90c93da00d9027d1412679ddd70312f1e79f8d0982",
+  "input_tokens": 4013,
+  "output_tokens": 1222,
+  "semantic_status": "not_evaluated"
+}

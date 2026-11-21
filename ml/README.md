@@ -23,6 +23,13 @@ Runtime scoring and ordering live in `services/rag_api/reranker.py` and
 the [experiment](../experiments/harel/semantic-grounding-2026-10/README.md).
 Production code never imports experiments.
 
+**November 19 relative-date integration:** the active source-candidate path now
+offers explicit `last month` as the previous calendar month of the request's
+local reference date. Jev still selects the operand; the decoder retains its
+original span and anchor, and the compiler emits the existing `resolved_periods`
+provenance. Other relative expressions such as `the month before` remain outside
+this narrow addition. See the [tests and live record](../docs/milestones/ms4/evidence/relative-month-integration-2026-11-19/README.md).
+
 The selected model now has a separate [reranker-only CPU training image and uv
 project](../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
 Dockerfile here keeps a lightweight exporter/test environment and adds separate

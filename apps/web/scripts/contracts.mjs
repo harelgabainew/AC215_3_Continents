@@ -3,7 +3,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { compile } from 'json-schema-to-typescript';
 
 // Backend contract tests verify these schemas against the Pydantic models.
-for (const name of ['analyze_request', 'analysis_response']) {
+for (const name of [
+  'analyze_request',
+  'analysis_response',
+  'discussion_request',
+  'discussion_capabilities',
+  'discussion_job',
+]) {
   const source = await readFile(
     new URL(
       `../../../packages/contracts/schemas/${name}.json`,

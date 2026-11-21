@@ -1,0 +1,29 @@
+{
+  "recorded_at": "2026-11-21T10:32:33.191908+00:00",
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:90df3c9520a300787980797062502fef5eb26b4f3eca48c91b9a013c73ee4585",
+  "network": "none for every test and audit container",
+  "provider_credentials_mounted": false,
+  "attempts": [
+    {
+      "component": "api",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "3988 passed, zero skips"
+    },
+    {
+      "component": "rag",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "87 passed, 2 documented model-artifact opt-in skips"
+    },
+    {
+      "component": "ere",
+      "build_exit_code": 0,
+      "test_exit_code": 0,
+      "result": "90 passed, zero skips"
+    }
+  ],
+  "combine_exit_code": 0,
+  "status": "final offline evidence for frozen captured source; real-provider semantic acceptance and cloud deployment remain separate",
+  "warnings": "Successful API Docker build emitted a transient Docker Desktop pipe-preface warning. Test deprecation warnings retained in logs."
+}

@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:14b-instruct-q4_K_M",
+  "created_at": "2026-11-19T22:27:01.1536213Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n"
+  },
+  "done": true,
+  "done_reason": "length",
+  "total_duration": 16817639600,
+  "load_duration": 11547258900,
+  "prompt_eval_count": 3056,
+  "prompt_eval_duration": 5176079300,
+  "eval_count": 1
+}

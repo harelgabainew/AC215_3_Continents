@@ -1,0 +1,1552 @@
+{
+  "evidence_class": "offline recorded-provider role validation replay",
+  "provider_calls": 0,
+  "network_disabled": true,
+  "historical_inputs_unchanged": true,
+  "whole_job_reexecuted": false,
+  "other_roles": "original recorded roles retained, including for arbiter input",
+  "prompt_version": "discussion-grounded-roles-3",
+  "production_source_sha256": {
+    "services/api/src/antagonist_api/discussion/generation.py": "0b9c379f4ec265fbcdb74209b65b0ab5280e9e1b9f4dcda75b2d7b422a734a01",
+    "packages/contracts/src/antagonist_contracts/discussion.py": "34bf45ad4ec2cab1bb21d6ac6427ea9532ec5c1beadfeb5608cdd0405b12df26",
+    "packages/contracts/src/antagonist_contracts/models.py": "fedb67d64a16a31294a13b5120a2a27503282929f287887430a322b3061f4048"
+  },
+  "replay_script_sha256": "26d68b5cc0701283fb7298d518af446549a85bd1bf5aca47daa28f48c73495ed",
+  "reviewed_jobs": 4,
+  "reviewed_role_outputs": 12,
+  "completed": 10,
+  "rejected": 2,
+  "changed": 2,
+  "entries": [
+    {
+      "case": "descriptive_followup",
+      "job_id": "5290d6a3135af48e1249952754033917",
+      "role": "support",
+      "source_job": "docker-live-06\\5290d6a3135af48e1249952754033917.json",
+      "source_job_sha256": "a3da416757c2ed84e10949885c445cef09fa23d9fb0b6db8f86154c309975c7e",
+      "source_capture": "docker-live-06\\generation-a9f9bfd1a31f41f293f6a25ed00ee55c.json",
+      "source_capture_sha256": "868adae2de80e089303f6934335ab969f6d1cc014e4cb2256dca4a36b2a2cc1a",
+      "evidence_revision": "abd1713e9c84e50f9dfe083b7416750e70ed2e289d512c3f0c0d4ffc97540af9",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "rejected",
+      "replay_error_code": "uncited_observation_authority_rejected",
+      "status_changed": true,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 4509,
+        "output_tokens": 2331
+      },
+      "replay_role": {
+        "status": "rejected",
+        "role": "support",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": "uncited_observation_authority_rejected",
+        "evidence_revision": "abd1713e9c84e50f9dfe083b7416750e70ed2e289d512c3f0c0d4ffc97540af9",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      },
+      "authority_proof": {
+        "json_pointer": "/result/roles/support/contributions/3/assessment",
+        "text": "While presenting figures consistent with official series data, the specific mention was marked as needing clarification because it lacked explicit date and measure context to be formally grounded.",
+        "citations": [
+          {
+            "id": "source:comment_3",
+            "kind": "source",
+            "source_id": "comment_3",
+            "has_cited_checked_observations": false
+          },
+          {
+            "id": "claim:comment_3:C1",
+            "kind": "claim",
+            "source_id": "comment_3",
+            "has_cited_checked_observations": false
+          }
+        ],
+        "missing_checked_reference": "claim:post:C1"
+      }
+    },
+    {
+      "case": "descriptive_followup",
+      "job_id": "5290d6a3135af48e1249952754033917",
+      "role": "oppose",
+      "source_job": "docker-live-06\\5290d6a3135af48e1249952754033917.json",
+      "source_job_sha256": "a3da416757c2ed84e10949885c445cef09fa23d9fb0b6db8f86154c309975c7e",
+      "source_capture": "docker-live-06\\generation-39ed62fd192c49f4940bf769b24e7399.json",
+      "source_capture_sha256": "de55a09ffe5d6c0ac6b425b9411125b845c313c4e0f7c5d916bb73c2e854a1a1",
+      "evidence_revision": "abd1713e9c84e50f9dfe083b7416750e70ed2e289d512c3f0c0d4ffc97540af9",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 4510,
+        "output_tokens": 2305
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "oppose",
+        "summary": [
+          {
+            "text": "The discussion centers on whether U.S. unemployment increased from May to June 2020, an assertion made by the Post author and affirmed by Participant A and Participant D.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "source:comment_4"
+            ]
+          },
+          {
+            "text": "The opposing case rests on factual evidence showing unemployment declined during that period, alongside an objection from Participant C.",
+            "citation_ids": [
+              "claim:post:C1",
+              "source:comment_3"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The Post author asserts that U.S. unemployment increased from May to June 2020.",
+              "citation_ids": [
+                "source:post"
+              ]
+            },
+            "assessment": {
+              "text": "The assertion was checked against official monthly series data and was refuted, as the unemployment rate moved from 13.2% in May 2020 to 11.0% in June 2020.",
+              "citation_ids": [
+                "claim:post:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A agrees with the post, asserting that unemployment went up without specifying dates or metrics.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant A's assertion could not be grounded by the engine due to lack of schema context, leaving its factual validity unresolved.",
+              "citation_ids": [
+                "claim:comment_1:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B shares personal anecdotal experience, stating that everyone they know was struggling to find work.",
+              "citation_ids": [
+                "source:comment_2"
+              ]
+            },
+            "assessment": {
+              "text": "Participant B's statement describes only their immediate acquaintance group and was skipped by the factual verifier because non-quantitative statements are not evaluated.",
+              "citation_ids": [
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C objects to the post, asserting that unemployment fell from 13.2% to 11%.",
+              "citation_ids": [
+                "source:comment_3"
+              ]
+            },
+            "assessment": {
+              "text": "Participant C's assertion was not safely grounded by the verifier due to missing schema details, leaving it formally unresolved rather than verified.",
+              "citation_ids": [
+                "claim:comment_3:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D reacts positively in agreement with the post.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "Participant D's reaction conveys an endorsement without stating any factual or quantitative propositions.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The strongest defensible opposing case is established by the factual refutation of the post's claim, as official figures show U.S. unemployment dropped from 13.2% in May 2020 to 11.0% in June 2020.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C1"
+            ]
+          },
+          {
+            "text": "Although Participant C aligns with the opposing direction by stating rates fell from 13.2% to 11%, their objection remains formally ungrounded by the verifier, while Participant B's supporting anecdote is limited to their personal circle.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "abd1713e9c84e50f9dfe083b7416750e70ed2e289d512c3f0c0d4ffc97540af9",
+        "input_tokens": 4510,
+        "output_tokens": 2305,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "descriptive_followup",
+      "job_id": "5290d6a3135af48e1249952754033917",
+      "role": "arbiter",
+      "source_job": "docker-live-06\\5290d6a3135af48e1249952754033917.json",
+      "source_job_sha256": "a3da416757c2ed84e10949885c445cef09fa23d9fb0b6db8f86154c309975c7e",
+      "source_capture": "docker-live-06\\generation-0a73f68b03294f24bf54057fce732be9.json",
+      "source_capture_sha256": "201d45a4f4e2f05cd54c49276f67a985715733d1a53deca77d8be06d42a038cf",
+      "evidence_revision": "abd1713e9c84e50f9dfe083b7416750e70ed2e289d512c3f0c0d4ffc97540af9",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "rejected",
+      "replay_error_code": "uncited_observation_authority_rejected",
+      "status_changed": true,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 6319,
+        "output_tokens": 2496
+      },
+      "replay_role": {
+        "status": "rejected",
+        "role": "arbiter",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": "uncited_observation_authority_rejected",
+        "evidence_revision": "abd1713e9c84e50f9dfe083b7416750e70ed2e289d512c3f0c0d4ffc97540af9",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      },
+      "authority_proof": {
+        "json_pointer": "/result/roles/arbiter/conclusion/1",
+        "text": "While Participant C's reported figures mirror the observed change, the statement remains formally ungrounded, and the supporting comments offer only an unresolved claim, localized personal job-search difficulties, and a reaction.",
+        "citations": [
+          {
+            "id": "claim:comment_1:C1",
+            "kind": "claim",
+            "source_id": "comment_1",
+            "has_cited_checked_observations": false
+          },
+          {
+            "id": "source:comment_2",
+            "kind": "source",
+            "source_id": "comment_2",
+            "has_cited_checked_observations": false
+          },
+          {
+            "id": "claim:comment_2:C1",
+            "kind": "claim",
+            "source_id": "comment_2",
+            "has_cited_checked_observations": false
+          },
+          {
+            "id": "source:comment_3",
+            "kind": "source",
+            "source_id": "comment_3",
+            "has_cited_checked_observations": false
+          },
+          {
+            "id": "claim:comment_3:C1",
+            "kind": "claim",
+            "source_id": "comment_3",
+            "has_cited_checked_observations": false
+          },
+          {
+            "id": "source:comment_4",
+            "kind": "source",
+            "source_id": "comment_4",
+            "has_cited_checked_observations": false
+          }
+        ],
+        "missing_checked_reference": "claim:post:C1"
+      }
+    },
+    {
+      "case": "broader_conclusion",
+      "job_id": "56da44e921e1bbe18b74781f8bd423d7",
+      "role": "support",
+      "source_job": "docker-live-05\\56da44e921e1bbe18b74781f8bd423d7.json",
+      "source_job_sha256": "6eb0c63d6a919b334e267cf824a9f9d885fc3589a4f2f1d442a79a3b4e29c538",
+      "source_capture": "docker-live-05\\generation-cfe71911d11b4441b2c18e5dd8a108af.json",
+      "source_capture_sha256": "c3273349fe9d13e3f69aae79227e8a00b03b6519b9cb82202d1f6c6e408d8166",
+      "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 4750,
+        "output_tokens": 2650
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "support",
+        "summary": [
+          {
+            "text": "The discussion centers on whether a decrease in unemployment implies that the employment problem was solved, with the post author and Participant A asserting that falling unemployment constitutes an improvement.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C1",
+              "claim:post:C2",
+              "source:comment_1",
+              "claim:comment_1:C1",
+              "claim:comment_1:C2"
+            ]
+          },
+          {
+            "text": "In response, Participant B questions whether an 11% rate is acceptable, while Participant C reports ongoing layoffs at their specific workplace.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author asserts that unemployment fell and concludes that the employment problem was solved.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The claim that unemployment fell was not grounded and needs clarification regarding its measure, dates, or calculation, leaving it unresolved. The non-quantitative assertion that the problem was solved was skipped by the factual verifier, and the connecting structure is not supported by the engine for factual gating.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A supports the post by reporting that unemployment fell from 13.2% to 11% and characterizing this drop as an improvement.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "relationship:comment_1:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The historical numerical claim of a decline from 13.2% to 11% needs clarification regarding dates and context, leaving it unresolved. The evaluation that this represents an improvement was skipped by the factual checker as a non-quantitative statement, and the relationship structure is unsupported for factual gating.",
+              "citation_ids": [
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "relationship:comment_1:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B expresses a counter-position, asserting that an unemployment rate of 11% remains unacceptable.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            },
+            "assessment": {
+              "text": "This assertion articulates a normative value threshold regarding what rate is acceptable rather than a resolved factual finding, and it was skipped by the factual verifier as a non-quantitative statement.",
+              "citation_ids": [
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C disputes the post's conclusion by reporting that their workplace was still laying people off.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1"
+              ]
+            },
+            "assessment": {
+              "text": "This report reflects an anecdote restricted to Participant C's specific workplace and cannot be extrapolated to national conditions. Additionally, the statement was not grounded and needs clarification on dates and measures, leaving it factually unresolved.",
+              "citation_ids": [
+                "claim:comment_3:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D reacts aggressively by calling anyone who disagrees an idiot.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "This contribution is an inflammatory reaction that contains no factual claims, evidence, or substantive economic arguments.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "A supporting case relies on the proposition that unemployment decreased, reinforced by Participant A's cited decline from 13.2% to 11%; however, both numerical claims remain factually unresolved due to missing dates and grounding.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:comment_1:C1"
+            ]
+          },
+          {
+            "text": "Even if the drop occurred, the conclusion that the employment problem was solved is directly challenged by Participant B's normative assessment that an 11% rate is unacceptable and Participant C's report of workplace layoffs.",
+            "citation_ids": [
+              "claim:post:C2",
+              "claim:comment_2:C1",
+              "claim:comment_3:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+        "input_tokens": 4750,
+        "output_tokens": 2650,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "broader_conclusion",
+      "job_id": "56da44e921e1bbe18b74781f8bd423d7",
+      "role": "oppose",
+      "source_job": "docker-live-05\\56da44e921e1bbe18b74781f8bd423d7.json",
+      "source_job_sha256": "6eb0c63d6a919b334e267cf824a9f9d885fc3589a4f2f1d442a79a3b4e29c538",
+      "source_capture": "docker-live-05\\generation-aa34a35aaf2742a194a0e8809e74e2cb.json",
+      "source_capture_sha256": "528275b6fba0dbdd47d913540d51d687b589f35f5f91f5ff4469d8739c02aa4a",
+      "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 4751,
+        "output_tokens": 1746
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "oppose",
+        "summary": [
+          {
+            "text": "The main post asserts that a drop in unemployment meant the employment problem was solved, a position supported by Participant A's report of a drop from 13.2% to 11% and Participant D's dismissive reaction.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1",
+              "source:comment_1",
+              "claim:comment_1:C1",
+              "claim:comment_1:C2",
+              "source:comment_4"
+            ]
+          },
+          {
+            "text": "Opposing arguments challenge the post's conclusion on normative and localized factual grounds: Participant B argues that an 11% unemployment rate remains unacceptable, while Participant C reports ongoing layoffs at their specific workplace.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The Post author asserts that unemployment fell and infers that the employment problem was consequently solved.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The factual claim that unemployment fell was not grounded because measures and dates were missing, leaving it unresolved, while the evaluative claim that the problem was solved was skipped by the factual verifier. The inferential link between the two statements is structurally unsupported for automated gating and was not logically assessed.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A reports that unemployment decreased from 13.2% to 11%, characterizing this change as an improvement.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "relationship:comment_1:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The numerical assertion lacks grounding context such as timeframe or jurisdiction, leaving its factual status unresolved, while the characterization of the change as an improvement is an evaluative judgment skipped by the factual verifier. The relationship linking these statements was not evaluated by the engine.",
+              "citation_ids": [
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "relationship:comment_1:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B asserts that an unemployment rate of 11% is still unacceptable, offering a normative standard that rejects the premise that the issue is resolved.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant B's statement represents a normative criterion regarding acceptable unemployment levels rather than a quantitative verification failure, and as a non-quantitative claim, it was skipped by the factual verifier.",
+              "citation_ids": [
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C offers personal testimony indicating that layoffs were still occurring within their own workplace.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant C's report constitutes an anecdote limited to their specific workplace, which cannot establish widespread or national conditions; furthermore, because it lacked grounding data such as dates or employer details, its factual status remains unresolved.",
+              "citation_ids": [
+                "claim:comment_3:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D expresses hostility toward anyone who disagrees with the post without providing substantive claims or evidence.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "Participant D's contribution consists entirely of an inflammatory reaction and contains no factual assertions or arguments to evaluate.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The case against the post centers on the substantive normative objection that an 11% rate remains unacceptable, directly contesting whether a reduction in joblessness equates to solving the employment problem.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C2",
+              "source:comment_1",
+              "claim:comment_1:C1",
+              "source:comment_2",
+              "claim:comment_2:C1"
+            ]
+          },
+          {
+            "text": "However, the opposing case does not achieve a complete factual refutation: Participant C's workplace experience is strictly local and factually ungrounded, while neither the post's broad conclusion nor Participant A's cited figures have been conclusively verified.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:comment_1:C1",
+              "claim:comment_3:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+        "input_tokens": 4751,
+        "output_tokens": 1746,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "broader_conclusion",
+      "job_id": "56da44e921e1bbe18b74781f8bd423d7",
+      "role": "arbiter",
+      "source_job": "docker-live-05\\56da44e921e1bbe18b74781f8bd423d7.json",
+      "source_job_sha256": "6eb0c63d6a919b334e267cf824a9f9d885fc3589a4f2f1d442a79a3b4e29c538",
+      "source_capture": "docker-live-05\\generation-981ed3d7f5a64511be684632a52abbac.json",
+      "source_capture_sha256": "9472659f98d46a644d804d291787b9f36c1f00278cbc8e7f278b49ae36cf1e58",
+      "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 6931,
+        "output_tokens": 1791
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "arbiter",
+        "summary": [
+          {
+            "text": "The discussion addresses whether a reported decline in unemployment justifies concluding that the broader employment problem was resolved, with the post author and Participant A arguing that falling unemployment represents a resolution or improvement.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C1",
+              "claim:post:C2",
+              "source:comment_1",
+              "claim:comment_1:C1",
+              "claim:comment_1:C2"
+            ]
+          },
+          {
+            "text": "In response, Participant B introduces a normative standard rejecting an 11% unemployment rate as acceptable, Participant C reports localized layoffs at their own workplace, and Participant D reacts dismissively toward dissenting views.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author asserts that unemployment fell and infers that the employment problem was solved.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The factual claim that unemployment fell could not be grounded because it lacked measures, dates, and calculation context, leaving it unresolved. The non-quantitative assertion that the problem was solved was skipped by the factual verifier, and the inferential relationship between them was unsupported for engine gating, meaning its validity was not assessed.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A reports that unemployment fell from 13.2% to 11% and characterizes that reduction as an improvement.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "relationship:comment_1:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The historical numerical claim of a decline from 13.2% to 11% needs clarification regarding jurisdiction and time period, leaving it unresolved. The judgment that this constitutes an improvement was skipped by the factual checker as a non-quantitative statement, and the relationship between the two claims was unsupported for factual gating by the engine.",
+              "citation_ids": [
+                "claim:comment_1:C1",
+                "claim:comment_1:C2",
+                "relationship:comment_1:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B asserts that an unemployment rate of 11% remains unacceptable.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant B expresses a substantive normative value judgment regarding what level of unemployment is acceptable rather than a quantitative factual claim, and the statement was skipped by the factual verifier.",
+              "citation_ids": [
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C reports that their workplace was still laying people off.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1"
+              ]
+            },
+            "assessment": {
+              "text": "This assertion is an anecdote strictly confined to Participant C's individual workplace that cannot be generalized to broader economic conditions; additionally, it lacks grounding dates or measures and remains factually unresolved.",
+              "citation_ids": [
+                "claim:comment_3:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D responds with an insult aimed at anyone who disagrees.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "This contribution is an inflammatory reaction containing no factual assertions, verifiable premises, or substantive economic reasoning.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The empirical premises of the discussion remain unresolved: the general drop asserted in the post, the specific decrease from 13.2% to 11% cited by Participant A, and the workplace layoffs reported by Participant C all lack grounding data such as dates, geographies, or baseline measures.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:comment_1:C1",
+              "claim:comment_3:C1"
+            ]
+          },
+          {
+            "text": "Beyond the factual uncertainty, the core dispute rests on competing value criteria: while Participant A views a decline as an improvement, Participant B sets a normative threshold under which an 11% unemployment rate remains unacceptable, preventing consensus on whether the underlying employment problem was solved.",
+            "citation_ids": [
+              "claim:post:C2",
+              "claim:comment_1:C1",
+              "claim:comment_1:C2",
+              "claim:comment_2:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "5cce0d25df103c3d95bf7268def5054abfb15c770dda88ab9c90acdb40149015",
+        "input_tokens": 6931,
+        "output_tokens": 1791,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "normative_priority",
+      "job_id": "9a4580e2eb72a3f88ac8adfa3140311f",
+      "role": "support",
+      "source_job": "docker-live-05\\9a4580e2eb72a3f88ac8adfa3140311f.json",
+      "source_job_sha256": "40b84401a98d38b85d8f0355aacc9e9284f5f35969139b42de1d08d1b732d077",
+      "source_capture": "docker-live-05\\generation-9322f96216cc477d8042574357ee4f17.json",
+      "source_capture_sha256": "11b96666091cf6265f4c18fc156670c57d3ce5d34bb06f22c90a73842fd095cf",
+      "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 4285,
+        "output_tokens": 1615
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "support",
+        "summary": [
+          {
+            "text": "The discussion addresses the normative question of whether the government should prioritize reducing unemployment over controlling prices, supported by the post author and Participant A, who emphasize the value of helping people find work.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "claim:comment_1:C1"
+            ]
+          },
+          {
+            "text": "In opposition, Participant B and Participant C argue that safeguarding purchasing power and curbing inflation should take precedence, while Participant D suggests that priority depends on the relative severity of each condition.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "claim:comment_3:C2",
+              "relationship:comment_3:L1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author states a normative stance that the government ought to prioritize lowering unemployment rather than controlling prices.",
+              "citation_ids": [
+                "source:post"
+              ]
+            },
+            "assessment": {
+              "text": "This contribution presents a policy preference. Its statements were not evaluated for historical numerical accuracy by the factual engine.",
+              "citation_ids": [
+                "source:post"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A supports prioritizing employment, asserting that helping people find work should come first.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            },
+            "assessment": {
+              "text": "The statement represents a normative value judgment; factual execution was skipped because the verification engine only assesses asserted historical numerical claims.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B opposes the target, arguing that protecting purchasing power is more important than prioritizing unemployment.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            },
+            "assessment": {
+              "text": "This assertion expresses a policy preference. Factual execution was skipped because non-quantitative normative statements fall outside the engine's numerical verification scope.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C contends that inflation must come first, claiming that prices rose by more than 2% between May and June 2020.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The numerical claim regarding price increases resulted in needs_clarification because it could not be safely grounded without specification of the measure, dates, or calculation. The policy recommendation was skipped by the factual engine, and the inference relationship was unsupported for factual gating.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D adopts a conditional stance, asserting that the policy choice depends on how severe each economic problem is.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "This remark expresses an unresolved conditional criterion rather than an absolute prioritization, and it was not bound to a quantitative verification check.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The supporting case rests on the normative principle that job creation should take precedence in governmental policy, directly echoed by Participant A's focus on employment.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "claim:comment_1:C1"
+            ]
+          },
+          {
+            "text": "This priority faces explicit counter-arguments favoring price stability from Participant B and Participant C, though Participant C's factual premise regarding 2020 price rises remains ungrounded and Participant D indicates that priority should remain contingent on economic severity.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "claim:comment_3:C2",
+              "relationship:comment_3:L1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+        "input_tokens": 4285,
+        "output_tokens": 1615,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "normative_priority",
+      "job_id": "9a4580e2eb72a3f88ac8adfa3140311f",
+      "role": "oppose",
+      "source_job": "docker-live-05\\9a4580e2eb72a3f88ac8adfa3140311f.json",
+      "source_job_sha256": "40b84401a98d38b85d8f0355aacc9e9284f5f35969139b42de1d08d1b732d077",
+      "source_capture": "docker-live-05\\generation-6a82b6b2ed4e46a5a23bb5c69e11979a.json",
+      "source_capture_sha256": "ab71556b785f6bfcd8d46aa50befd89e45b941291b1736540892cd37af834450",
+      "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 4286,
+        "output_tokens": 2213
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "oppose",
+        "summary": [
+          {
+            "text": "The discussion centers on whether government policy should prioritize reducing unemployment or managing price levels, with opposing contributors arguing that safeguarding purchasing power and curbing inflation must take precedence.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_2",
+              "source:comment_3"
+            ]
+          },
+          {
+            "text": "While the opposition presents both a direct value preference for price stability and an empirical claim regarding a 2020 price increase, the numerical premise remains unresolved and other contributors present supporting or conditional viewpoints.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "source:comment_2",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author asserts as a policy objective that the government should prioritize lowering unemployment over controlling prices.",
+              "citation_ids": [
+                "source:post"
+              ]
+            },
+            "assessment": {
+              "text": "This target establishes a normative preference rather than an empirical proposition, and its individual elements remained unmatched to a factual verification check.",
+              "citation_ids": [
+                "source:post"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A supports the post by asserting that helping individuals secure employment should be the primary concern.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            },
+            "assessment": {
+              "text": "This assertion conveys a normative value preference, and factual verification was skipped because non-quantitative statements are outside the scope of the factual verifier.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B refutes the initial target by asserting that preserving purchasing power is more important than prioritizing employment.",
+              "citation_ids": [
+                "source:comment_2"
+              ]
+            },
+            "assessment": {
+              "text": "The response articulates a substantive opposing policy preference; factual checking was skipped due to its non-quantitative nature, meaning it functions as a normative stance rather than an empirical rebuttal.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C asserts that prices rose more than 2% between May and June 2020 and argues that inflation must therefore be tackled first.",
+              "citation_ids": [
+                "source:comment_3"
+              ]
+            },
+            "assessment": {
+              "text": "The historical numerical claim about price growth remains unverified and marked as needing clarification regarding its measures and dates, the policy conclusion was skipped as non-quantitative, and the inferential link between them has an unsupported status for factual gating.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D takes a neutral, conditional stance, stating that policy priority depends on the comparative severity of each economic problem.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "The comment defines a conditional criterion for evaluating competing priorities without asserting a concrete empirical threshold or endorsing either side.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The primary case against the post combines Participant B's normative defense of purchasing power with Participant C's argument that rapid price rises make inflation the urgent priority.",
+            "citation_ids": [
+              "source:comment_2",
+              "source:comment_3"
+            ]
+          },
+          {
+            "text": "This opposing case is not an established factual refutation: Participant C's specific inflationary premise is unresolved, while the dispute between employment and price stability remains an unsettled conflict of normative priorities and conditional thresholds.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "source:comment_2",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+        "input_tokens": 4286,
+        "output_tokens": 2213,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "normative_priority",
+      "job_id": "9a4580e2eb72a3f88ac8adfa3140311f",
+      "role": "arbiter",
+      "source_job": "docker-live-05\\9a4580e2eb72a3f88ac8adfa3140311f.json",
+      "source_job_sha256": "40b84401a98d38b85d8f0355aacc9e9284f5f35969139b42de1d08d1b732d077",
+      "source_capture": "docker-live-05\\generation-32ff9df304de4bddaa5395521b380064.json",
+      "source_capture_sha256": "ec093d1ee9628450d473cd089bcbfa973271cdbe9ac5369cfe4ddaeeec9f4aa0",
+      "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 6215,
+        "output_tokens": 2601
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "arbiter",
+        "summary": [
+          {
+            "text": "The discussion revolves around a normative policy question: whether the government should prioritize lowering unemployment over managing prices, a stance advocated by the post author and Participant A.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "claim:comment_1:C1"
+            ]
+          },
+          {
+            "text": "In response, Participant B and Participant C argue that safeguarding purchasing power and controlling inflation must take precedence, while Participant D suggests that priority depends conditionally on the severity of each issue.",
+            "citation_ids": [
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "claim:comment_3:C2",
+              "relationship:comment_3:L1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author asserts a normative priority, stating that the government should prioritize reducing unemployment over controlling prices.",
+              "citation_ids": [
+                "source:post"
+              ]
+            },
+            "assessment": {
+              "text": "This contribution expresses a policy preference. Its mention remained unmatched to an attributed factual check, and no quantitative historical claim was evaluated.",
+              "citation_ids": [
+                "source:post"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A supports the target by asserting that helping people find work should come first.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            },
+            "assessment": {
+              "text": "This statement is a normative value preference. Factual execution was skipped because non-quantitative statements fall outside the verification engine's historical numerical scope.",
+              "citation_ids": [
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_2",
+            "summary": {
+              "text": "Participant B opposes the target, arguing that protecting purchasing power matters more than prioritizing employment.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            },
+            "assessment": {
+              "text": "This response articulates an opposing policy preference. Factual execution was skipped by the engine because the statement is non-quantitative.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_3",
+            "summary": {
+              "text": "Participant C asserts that prices rose more than 2% from May to June 2020 and concludes that inflation must come first.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1"
+              ]
+            },
+            "assessment": {
+              "text": "The historical numerical claim regarding price increases resulted in needs_clarification because it could not be safely grounded without specified measures or calculation details. The normative policy recommendation was skipped as non-quantitative, and the inferential relationship structure was unsupported for factual gating by the engine.",
+              "citation_ids": [
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_4",
+            "summary": {
+              "text": "Participant D introduces a conditional stance, asserting that priority depends on how severe each economic problem is.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            },
+            "assessment": {
+              "text": "This remark defines an unresolved conditional criterion rather than an unconditional preference or verified empirical claim, and it was not bound to an engine check.",
+              "citation_ids": [
+                "source:comment_4"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The discussion primarily reflects a clash of normative values regarding whether government policy should focus on job availability or price stability, rather than a resolved factual dispute.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "source:comment_2"
+            ]
+          },
+          {
+            "text": "The only empirical assertion offered—a 2020 price increase by Participant C—remains ungrounded and unverified, while Participant D leaves prioritization contingent on the relative severity of both economic conditions.",
+            "citation_ids": [
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+        "input_tokens": 6215,
+        "output_tokens": 2601,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "ere_causal_question",
+      "job_id": "f118656446810a217b2c49e68745b62f",
+      "role": "support",
+      "source_job": "docker-live-05\\f118656446810a217b2c49e68745b62f.json",
+      "source_job_sha256": "4be6614750e3bd0441749d8aaca1417d9787c199146402d13daef5d8d86327c6",
+      "source_capture": "docker-live-05\\generation-51170efeee9342aa9875c4d239b55288.json",
+      "source_capture_sha256": "cf2bdc98ecaf87c51940a1d160a3acd9b1a61ebde7ab907bdf6889eb2c5f7e9d",
+      "evidence_revision": "9272aab89a280e29be2998bf40ee524aef954c67b384121b41805e4c064dc991",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 5579,
+        "output_tokens": 1434
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "support",
+        "summary": [
+          {
+            "text": "The post argues that because CPIAUCSL rose by more than 0.4 percent from May 2020 to June 2020, UNRATE fell over the same span, while Participant A questions whether that observation establishes a causal relationship.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1",
+              "source:comment_1"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The author asserts that CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020 and infers that this caused or coincided with a drop in UNRATE.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            },
+            "assessment": {
+              "text": "Both factual claims are verified by historical observations showing CPIAUCSL increased by approximately 0.485 percent and UNRATE decreased from 13.2 to 11.0 percent; however, the asserted causal link between them remains unestablished by the engine's diagnostic evaluation.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A inquires whether the demonstrated relationship demonstrates a causal link.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant A's response is an interrogative reaction challenging the inferential leap without asserting new numerical or empirical claims.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The empirical premises underlying the post are supported by official data, but the inferred causal link remains unproven and is appropriately challenged by Participant A.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1",
+              "source:comment_1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "9272aab89a280e29be2998bf40ee524aef954c67b384121b41805e4c064dc991",
+        "input_tokens": 5579,
+        "output_tokens": 1434,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "ere_causal_question",
+      "job_id": "f118656446810a217b2c49e68745b62f",
+      "role": "oppose",
+      "source_job": "docker-live-05\\f118656446810a217b2c49e68745b62f.json",
+      "source_job_sha256": "4be6614750e3bd0441749d8aaca1417d9787c199146402d13daef5d8d86327c6",
+      "source_capture": "docker-live-05\\generation-3fcf6b58db9b42c18b71fd490f4fb549.json",
+      "source_capture_sha256": "b0dd4930f280cb5b998aac4e7b048c29b39c5fe65946254699c5d7d32484d22e",
+      "evidence_revision": "9272aab89a280e29be2998bf40ee524aef954c67b384121b41805e4c064dc991",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 5580,
+        "output_tokens": 1703
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "oppose",
+        "summary": [
+          {
+            "text": "The post asserts that because CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020, UNRATE fell over the same period, while Participant A questions whether a causal link is established.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1"
+            ]
+          },
+          {
+            "text": "Factual checks confirm that both economic indicators moved as described between May and June 2020, but the asserted inferential connection between them remains unsubstantiated by the factual verification.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author argues that an increase in CPIAUCSL of more than 0.4 percent from May 2020 to June 2020 accounts for a drop in UNRATE over that identical period.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            },
+            "assessment": {
+              "text": "Factual checks verify both that CPIAUCSL grew by approximately 0.48 percent and that UNRATE fell from 13.2 percent to 11.0 percent, but verifying these co-occurring changes does not establish that the first caused or entailed the second.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A responds by questioning whether the presented evidence establishes a causal link between the two series.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant A offers a critical reaction rather than an empirical refutation, highlighting an inferential vulnerability without introducing new factual claims or data checks.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "While the post author correctly reports the directional changes in CPIAUCSL and UNRATE for May to June 2020, the data points alone do not demonstrate that the inflation movement caused the unemployment decline.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1"
+            ]
+          },
+          {
+            "text": "Participant A identifies a valid inferential gap by questioning causality, although the question itself functions as a skeptical challenge rather than an affirmative refutation of any underlying mechanism.",
+            "citation_ids": [
+              "source:comment_1",
+              "relationship:post:L1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "9272aab89a280e29be2998bf40ee524aef954c67b384121b41805e4c064dc991",
+        "input_tokens": 5580,
+        "output_tokens": 1703,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    {
+      "case": "ere_causal_question",
+      "job_id": "f118656446810a217b2c49e68745b62f",
+      "role": "arbiter",
+      "source_job": "docker-live-05\\f118656446810a217b2c49e68745b62f.json",
+      "source_job_sha256": "4be6614750e3bd0441749d8aaca1417d9787c199146402d13daef5d8d86327c6",
+      "source_capture": "docker-live-05\\generation-114499260f1a4705a0398e4bcf82a750.json",
+      "source_capture_sha256": "73bb3e3c8ca344fb3f023010434ec6169608f2506f971690923aefd776dbd956",
+      "evidence_revision": "9272aab89a280e29be2998bf40ee524aef954c67b384121b41805e4c064dc991",
+      "original_status": "completed",
+      "original_error_code": null,
+      "replay_status": "completed",
+      "replay_error_code": null,
+      "status_changed": false,
+      "recorded_provider_receipt": {
+        "model": "gemini-3.8-flash",
+        "input_tokens": 6811,
+        "output_tokens": 1549
+      },
+      "replay_role": {
+        "status": "completed",
+        "role": "arbiter",
+        "summary": [
+          {
+            "text": "The post author asserts that because CPIAUCSL rose by more than 0.4 percent from May 2020 to June 2020, UNRATE fell over that interval, prompting Participant A to question whether that establishes a causal link.",
+            "citation_ids": [
+              "source:post",
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1",
+              "source:comment_1"
+            ]
+          },
+          {
+            "text": "Factual checks confirm both individual historical metrics moved as described, but the inferential connection between them remains unestablished by the verified data.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1"
+            ]
+          }
+        ],
+        "contributions": [
+          {
+            "source_id": "post",
+            "summary": {
+              "text": "The post author reports that CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020 and infers that UNRATE consequently fell across that same timeframe.",
+              "citation_ids": [
+                "source:post",
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            },
+            "assessment": {
+              "text": "Both descriptive premises are verified by historical observations showing CPIAUCSL increased by about 0.485 percent and UNRATE declined from 13.2 percent to 11.0 percent, but verifying these contemporaneous movements does not establish a causal relationship.",
+              "citation_ids": [
+                "claim:post:C1",
+                "claim:post:C2",
+                "relationship:post:L1"
+              ]
+            }
+          },
+          {
+            "source_id": "comment_1",
+            "summary": {
+              "text": "Participant A queries whether the reported indicators establish a causal relationship.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            },
+            "assessment": {
+              "text": "Participant A poses an interrogative challenge to the post's inferential leap without asserting new factual claims or empirical evidence.",
+              "citation_ids": [
+                "source:comment_1"
+              ]
+            }
+          }
+        ],
+        "conclusion": [
+          {
+            "text": "The underlying data points for both CPIAUCSL and UNRATE from May 2020 to June 2020 are empirically supported by the record.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2"
+            ]
+          },
+          {
+            "text": "While the directional movements occurred simultaneously, establishing their individual occurrence does not prove causation, leaving the causal inference questioned by Participant A unresolved.",
+            "citation_ids": [
+              "relationship:post:L1",
+              "source:comment_1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-grounded-roles-3",
+        "error_code": null,
+        "evidence_revision": "9272aab89a280e29be2998bf40ee524aef954c67b384121b41805e4c064dc991",
+        "input_tokens": 6811,
+        "output_tokens": 1549,
+        "semantic_status": "not_evaluated"
+      }
+    }
+  ]
+}

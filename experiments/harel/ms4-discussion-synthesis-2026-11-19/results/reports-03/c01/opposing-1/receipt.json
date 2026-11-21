@@ -1,0 +1,15 @@
+{
+  "started_at": "2026-11-19T22:07:49.352437+00:00",
+  "status": "ok",
+  "model": "qwen2.5-coder:7b-instruct",
+  "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "automatic_retries": 0,
+  "done_reason": "stop",
+  "prompt_eval_count": 2717,
+  "eval_count": 1224,
+  "total_duration": 88535562300,
+  "load_duration": 61783100,
+  "prompt_eval_duration": 1156444400,
+  "eval_duration": 65211130000,
+  "elapsed_seconds": 88.75
+}

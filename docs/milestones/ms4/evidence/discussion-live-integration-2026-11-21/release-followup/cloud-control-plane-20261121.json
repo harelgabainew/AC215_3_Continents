@@ -1,0 +1,111 @@
+{
+  "captured_at_utc": "2026-11-21T11:49:31.692186+00:00",
+  "project": "the-antagonist-513806",
+  "region": "us-central1",
+  "active_cli_account": "hag046@g.harvard.edu",
+  "evidence_class": "read-only control-plane snapshot; not service health or provider acceptance",
+  "pulumi_access": "User confirmed no membership in existing team organization; no preview/apply performed",
+  "permissions": {
+    "http_status": 200,
+    "granted": [
+      "artifactregistry.repositories.uploadArtifacts",
+      "firebasehosting.sites.update",
+      "iam.serviceAccounts.actAs",
+      "logging.logMetrics.create",
+      "monitoring.alertPolicies.create",
+      "run.services.update"
+    ],
+    "not_granted_or_not_applicable_at_project": [
+      "resourcemanager.projects.setIamPolicy",
+      "iam.serviceAccounts.setIamPolicy",
+      "run.services.setIamPolicy",
+      "cloudtasks.queues.setIamPolicy",
+      "datastore.databases.create",
+      "secretmanager.secrets.setIamPolicy"
+    ]
+  },
+  "services": [
+    {
+      "name": "antagonist-api",
+      "uri": "https://antagonist-api-dha4u3j3ja-uc.a.run.app",
+      "latest_ready_revision": "projects/the-antagonist-513806/locations/us-central1/services/antagonist-api/revisions/antagonist-api-00009-4l7",
+      "traffic": [
+        {
+          "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+          "revision": "antagonist-api-00009-4l7",
+          "percent": 100
+        }
+      ],
+      "configured_image": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:f91adcc17d274f3bfd2eda3c7db40ec1d68bd8b76ce44a3282dd1cc93113eeaf",
+      "revision_containers": [
+        {
+          "image": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:f91adcc17d274f3bfd2eda3c7db40ec1d68bd8b76ce44a3282dd1cc93113eeaf"
+        }
+      ],
+      "public_flags": {
+        "AUTH_MODE": "firebase"
+      }
+    },
+    {
+      "name": "antagonist-rag",
+      "uri": "https://antagonist-rag-dha4u3j3ja-uc.a.run.app",
+      "latest_ready_revision": "projects/the-antagonist-513806/locations/us-central1/services/antagonist-rag/revisions/antagonist-rag-00002-z5s",
+      "traffic": [
+        {
+          "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+          "revision": "antagonist-rag-00002-z5s",
+          "percent": 100
+        }
+      ],
+      "configured_image": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:52032d2b926dd2a18e43fbc1a90bb1f34a7a4286bd38dba61f81c8e54fa93032",
+      "revision_containers": [
+        {
+          "image": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:52032d2b926dd2a18e43fbc1a90bb1f34a7a4286bd38dba61f81c8e54fa93032"
+        }
+      ],
+      "public_flags": {
+        "RERANKER_MODE": "off"
+      }
+    },
+    {
+      "name": "antagonist-ere",
+      "uri": "https://antagonist-ere-dha4u3j3ja-uc.a.run.app",
+      "latest_ready_revision": "projects/the-antagonist-513806/locations/us-central1/services/antagonist-ere/revisions/antagonist-ere-00001-62x",
+      "traffic": [
+        {
+          "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+          "revision": "antagonist-ere-00001-62x",
+          "percent": 100
+        }
+      ],
+      "configured_image": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-ere/ere@sha256:30ffb905640cd59f182ee4f063de03d4ec8d98c9fd5a3dec894dcf5ac85a4cf6",
+      "revision_containers": [
+        {
+          "image": "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-ere/ere@sha256:30ffb905640cd59f182ee4f063de03d4ec8d98c9fd5a3dec894dcf5ac85a4cf6"
+        }
+      ],
+      "public_flags": {}
+    }
+  ],
+  "notification_channels": [
+    {
+      "type": "email",
+      "displayName": "Pam",
+      "name": "projects/the-antagonist-513806/notificationChannels/12312799718804857950",
+      "enabled": true
+    }
+  ],
+  "hosting_releases": [
+    {
+      "name": "sites/the-antagonist-513806/releases/1794355406481000",
+      "releaseTime": "2026-11-11T00:03:26.481Z",
+      "type": "DEPLOY",
+      "version": {
+        "name": "sites/the-antagonist-513806/versions/5500574d8153b940",
+        "status": "FINALIZED",
+        "createTime": "2026-11-11T00:03:21.674320Z",
+        "finalizeTime": "2026-11-11T00:03:26.761540Z"
+      }
+    }
+  ]
+}

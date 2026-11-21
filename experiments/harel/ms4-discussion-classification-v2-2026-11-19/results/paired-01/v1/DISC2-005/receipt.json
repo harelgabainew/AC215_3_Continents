@@ -1,0 +1,592 @@
+{
+  "case_id": "DISC2-005",
+  "started_at": "2026-11-19T19:42:49.199053+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v1",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "A higher policy interest rate reduces inflation.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "A higher policy interest rate reduces inflation",
+            "start": 0,
+            "end": 47,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.96
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.95
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.99
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.86
+            },
+            "end_1": {
+              "choice": "T6",
+              "probability": 0.8
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.98
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.96
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "I dislike higher interest rates.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "I dislike higher interest rates",
+            "start": 0,
+            "end": 31,
+            "id": "c1:C1",
+            "source_id": "c1",
+            "attribution": "self",
+            "attributed_source_id": "c1",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:stance",
+            "reason": "low_selected_probability",
+            "probability": 0.58
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.58
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.95
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.99
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.69
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.59
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 0.68
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "I oppose higher interest rates because affordable loans are desirable.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "oppose higher interest rates",
+            "start": 2,
+            "end": 30,
+            "id": "c2:C1",
+            "source_id": "c2",
+            "attribution": "self",
+            "attributed_source_id": "c2",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          },
+          {
+            "text": "affordable loans are desirable",
+            "start": 39,
+            "end": 69,
+            "id": "c2:C2",
+            "source_id": "c2",
+            "attribution": "self",
+            "attributed_source_id": "c2",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.46
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.57
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.53
+          },
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.55
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 0.66
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.78
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.74
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.88
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T1",
+              "probability": 0.46
+            },
+            "end_1": {
+              "choice": "T4",
+              "probability": 0.57
+            },
+            "start_2": {
+              "choice": "T6",
+              "probability": 0.92
+            },
+            "end_2": {
+              "choice": "T9",
+              "probability": 0.53
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "refutes",
+              "probability": 0.55
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_2": {
+              "choice": "neutral",
+              "probability": 0.73
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion",
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "A higher policy interest rate does not reduce inflation.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "A higher policy interest rate does not reduce inflation",
+            "start": 0,
+            "end": 55,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "refutes"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:type_reaction",
+            "reason": "low_selected_probability",
+            "probability": 0.54
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 1.0
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.99
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.54
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.97
+            },
+            "end_1": {
+              "choice": "T8",
+              "probability": 0.67
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "refutes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "A higher policy interest rate reduces inflation, but I dislike higher interest rates.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "A higher policy interest rate reduces inflation",
+            "start": 0,
+            "end": 47,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "supports"
+          },
+          {
+            "text": "I dislike higher interest rates",
+            "start": 53,
+            "end": 84,
+            "id": "c4:C2",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "classification:type_argument",
+            "reason": "low_selected_probability",
+            "probability": 0.56
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.95
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 1.0
+            },
+            "count": {
+              "choice": "2",
+              "probability": 1.0
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.56
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T6",
+              "probability": 0.97
+            },
+            "start_2": {
+              "choice": "T9",
+              "probability": 0.96
+            },
+            "end_2": {
+              "choice": "T13",
+              "probability": 0.66
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.97
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.98
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_2": {
+              "choice": "neutral",
+              "probability": 0.87
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion",
+          "opinion",
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 15,
+    "input_tokens": 26685,
+    "output_tokens": 4677,
+    "request_bytes": 72016
+  },
+  "duration_seconds": 3.495
+}

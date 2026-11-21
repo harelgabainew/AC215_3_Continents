@@ -1,0 +1,47 @@
+﻿[
+    {
+        "file":  "desktop-drawer.txt",
+        "sha256":  "4c11bf9af8b43950f39e772d2254c9334bbbe7b3d9dfeb7b36cf0eef9f870504",
+        "bytes":  3598
+    },
+    {
+        "file":  "desktop-limits.png",
+        "sha256":  "bd19040019d2b85af5025665142431f0ae1aaa780aa262e1bdac1f46bf0d2f5a",
+        "bytes":  189397
+    },
+    {
+        "file":  "desktop-selection.png",
+        "sha256":  "1006f943b185a21662f0344d675908894347e1d9bcf1fadd2cfb94efac9dc81d",
+        "bytes":  187195
+    },
+    {
+        "file":  "desktop-summary.png",
+        "sha256":  "cbf63b69b469f64cc1cd6e3ec5ae7ea0b08917425b7c6b04dbf270e70f3aa4b1",
+        "bytes":  158457
+    },
+    {
+        "file":  "manifest.json",
+        "sha256":  "a33d99ed8006394b4e74bf0fb89356877e580f419f5d9239f43f064dc32dca27",
+        "bytes":  3410
+    },
+    {
+        "file":  "mobile-drawer.txt",
+        "sha256":  "4c11bf9af8b43950f39e772d2254c9334bbbe7b3d9dfeb7b36cf0eef9f870504",
+        "bytes":  3598
+    },
+    {
+        "file":  "mobile-limits.png",
+        "sha256":  "49e3b129f9d3960eab10fb8bb7e1d232cef97d1d03a5b0b9d7a0e3b48deed63d",
+        "bytes":  54049
+    },
+    {
+        "file":  "mobile-selection.png",
+        "sha256":  "d86a60fb79165eb417ae25d82d0ff5c87796d0ff7cd9ffad129555bd54cdecb1",
+        "bytes":  51304
+    },
+    {
+        "file":  "mobile-summary.png",
+        "sha256":  "d8dbb999ae210649f0db79e5bbaad404b07b8f6f4fbdd1b47064121dda2f2db6",
+        "bytes":  49581
+    }
+]

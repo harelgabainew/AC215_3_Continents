@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-11-21T10:24:38.644697+00:00",
+  "image_name": "antagonist-discussion-rag-runtime",
+  "image_id": "sha256:7b22a51d470920821460a4f0593fe2589e812402a0ef080f3292362f13cb5122",
+  "image_created": "2026-11-21T10:15:49.456820127Z",
+  "exit_code": 0,
+  "audit": {
+    "scope": "first-party application files; third-party .venv excluded",
+    "file_count": 16,
+    "violations": [],
+    "passed": true,
+    "component": "rag",
+    "expected_entrypoint_present": true
+  }
+}

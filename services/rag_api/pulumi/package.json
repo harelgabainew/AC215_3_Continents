@@ -3,6 +3,9 @@
   "private": true,
   "description": "Pulumi program that deploys the RAG API to Cloud Run.",
   "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --test tests/*.test.js"
+  },
   "engines": {
     "node": ">=20"
   },

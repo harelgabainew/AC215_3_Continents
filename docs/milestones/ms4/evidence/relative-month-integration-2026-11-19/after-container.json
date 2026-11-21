@@ -1,0 +1,11 @@
+{
+  "id": "49b9afb6e1e2e69697321cf0bbc8adbe341eee5045787e2cce78865313f4e76d",
+  "image": "sha256:32923b741ea5a632aec7df660c6219c593fb553ebdda387dea65c4c1b98c8964",
+  "created": "2026-11-19T18:57:04.224221441Z",
+  "changed_source_hashes": {
+    "ml/src/antagonist_ml/inference/literal_dates.py": "a2806b1fa4f85f40f3b6512b853a0717b73666ca9c6633ec170928e5deff7bf6",
+    "ml/src/antagonist_ml/inference/model_extraction.py": "2c42e8bdf64f1abbb79ee717b981983afb9899d9ac5ffaaa78da12abe10d2820",
+    "ml/src/antagonist_ml/inference/grounding_compiler.py": "38d01a3d92680d2cd95c2b48dd8bf61343f2134540396f59ff91c056f533466f"
+  },
+  "match_checkout": true
+}

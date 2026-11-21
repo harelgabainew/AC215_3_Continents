@@ -7,6 +7,12 @@ provides shortcuts for common local runtime and validation commands.
 
 | Script | Purpose | External access |
 |---|---|---|
+| `evaluate_discussion_live.py` | Explicit development case lane or instrumented local worker, immutable inputs, all-attempt evidence and shared Vertex budget ledger; use `--allow-live` only with configured local identity and provider | Real Jev/RAG/FRED/optional ERE and Vertex; [protocol](../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/EVALUATION_PROTOCOL.md) |
+| `replay_discussion_generation.py` | One explicit role call against a saved evidence record, no job mutation or re-verification; reuse original budget ledger | Vertex only; component replay, not end-to-end acceptance |
+| `discussion_validation_budget.py` | Transactional US$5 evaluation reservation ledger; uncertain calls retain reserves, includes reasoning tokens | No calls itself; imported by evaluation tooling only |
+| `export_discussion_trace.py` | Convert an owner-exported public DiscussionJob JSON to allowlisted metadata with aliased source IDs; excludes text, authors, narratives, quotes and URLs | None; uses the locked contracts environment and local catalog |
+| `audit_runtime_artifacts.py` | Inspect first-party files inside built runtime images for test/evaluation/golden/experiment data and credentials | None; mount read-only and run with Docker `--network none`; third-party dependencies are outside its scope |
+| `evaluate_arguments.py` | MS4 graph-aware 12-case development regression: extraction, annotated interpretation, independent compare/value/cross/change arithmetic, explicit coverage gaps and gate/result-reference checks; run as `python -m scripts.evaluate_arguments --output artifacts/NEW-RUN` | Running local proxy/API/RAG/ERE, active reranker and backend Jev/FRED credentials; [protocol](../docs/milestones/ms4/evidence/jev-baseline-2026-11-19/README.md), [evaluator integration](../docs/milestones/ms4/evidence/evaluation-integration-2026-11-19/README.md) |
 | `check_data_integrity.py` | Check Git-versioned data/evidence and DVC pointer bytes against the reviewed registry; `--refresh` explicitly records intentional changes | None; Python standard library and Git. Does not verify cloud objects. See [data versioning](../data/README.md). |
 | `smoke_test.py` | Live one/two/three-claim arguments through the web proxy | Running API/RAG, Jev and FRED |
 | `smoke_ere.py` | Real HTTP readiness/capabilities, matching diagnostic and YoY refusal against the standalone frozen-report service | Reachable ERE service only; no FRED or Jev calls |
@@ -78,3 +84,32 @@ for exact commands, required local files and before/after ordering.
 MS2 parser-specific `smoke_grounding_time.py` and `smoke_calculations.py` are
 retired with actionable replacement messages; originals are in `archive/ms2/`.
 `evaluate_baseline.py` explicitly evaluates the test-only MS2 reference grounder.
+
+## Discussion trace export and runtime artifact boundary
+
+The browser's owner export contains the original discussion. To prepare a
+separate metadata-only trace without running providers:
+
+```powershell
+uv run --project services/api --locked python scripts/export_discussion_trace.py path/to/job.json --output artifacts/NEW-trace.json
+```
+
+The exporter validates the public `DiscussionJob`, replaces user-defined source
+and statement IDs with local aliases, and omits text, author labels, narratives,
+citations, quotes, URLs, explanations and arbitrary metadata. It retains allowed
+statuses, known catalog series, valid dates, factual/ERE statuses and role token
+counts. Known model/code names are allowlisted; other values become SHA-256
+fingerprints. Usage covers reported role tokens only; it is not the private
+cumulative job ledger or an invoice. Existing output files and the input are
+never overwritten. Invalid-input errors do not print payloads. Dates, series and
+fingerprints can still be identifying metadata: review before sharing; this is
+not an anonymity guarantee or independent semantic review.
+
+Runtime Dockerfiles copy package metadata/source, and test targets explicitly
+copy development examples/labels. `audit_runtime_artifacts.py` is mounted
+read-only outside `/app` and run inside the built runtime image with network
+disabled. It checks first-party file paths for accidental test, evaluation,
+golden, experiment or credential payloads, and verifies the selected component's
+entrypoint exists. Installed third-party `.venv` files are excluded. CI runs it
+for API, RAG, ERE and ML runtime images. This complements source import-boundary
+tests; neither check certifies model independence or model quality.

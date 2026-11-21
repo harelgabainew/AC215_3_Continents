@@ -1,0 +1,24 @@
+{
+  "case_id": "LIVE-EXAMPLE-001",
+  "started_at": "2026-11-21T12:06:16.042Z",
+  "evidence_class": "real-provider local browser/API/worker",
+  "independent_acceptance": false,
+  "input_path": "/evidence/cases-v2.json",
+  "input_sha256": "24fbf09b3b8ff3849a0783477570f75645bee99821eb020a6f956ed251ad2f6f",
+  "base_url": "http://host.docker.internal:5176",
+  "deadline_seconds": 1200,
+  "source_id_mapping": {
+    "post": "post",
+    "comment_1": "comment_1",
+    "comment_2": "comment_2",
+    "comment_3": "comment_3",
+    "comment_4": "comment_4"
+  },
+  "submitted_count": 1,
+  "run_mode": "Load example then single UI submission",
+  "job_id": "ba2a70abbbd8935f9b05354904f969ce",
+  "final_status": "partial",
+  "budget_enforcement": "External evaluation worker and shared ledger; not enforced by browser driver.",
+  "finished_at": "2026-11-21T12:07:46.329Z",
+  "elapsed_seconds": 90.287
+}

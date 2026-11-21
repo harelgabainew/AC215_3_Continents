@@ -1,0 +1,11 @@
+﻿{
+    "stopped_at":  "2026-11-21T12:32:28.4819267Z",
+    "remaining_containers":  [
+
+                             ],
+    "preserved_volume":  "antagonist-discussion-evaluation_evaluation-state",
+    "deleted_volumes":  false,
+    "active_jobs_before_stop":  0,
+    "vertex_accounted_usd":  0.811574,
+    "normal_preview_left_running":  "http://127.0.0.1:5175"
+}

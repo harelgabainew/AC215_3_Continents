@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-11-21T10:16:15.543090+00:00",
+  "image": "antagonist-discussion-ere-runtime",
+  "image_id": "sha256:6f841f1a6bf0a63f0eca552d82a4c243e417369b98354cb6bcdcdc289724aa49",
+  "script_sha256": "cbcdf251c3369def155818cc7125560e936e24e62663d2c685d68e4385acf783",
+  "exit_code": 0,
+  "result": {
+    "scope": "first-party application files; third-party .venv excluded",
+    "file_count": 51,
+    "violations": [],
+    "passed": true,
+    "component": "ere",
+    "expected_entrypoint_present": true
+  }
+}

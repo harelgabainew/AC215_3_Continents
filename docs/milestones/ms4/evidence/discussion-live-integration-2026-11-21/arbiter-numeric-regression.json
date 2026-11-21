@@ -1,0 +1,8 @@
+{
+  "evidence_class": "offline replay of actual rejected provider output; no new provider calls",
+  "old_status": "rejected",
+  "old_error": "uncited_number_rejected",
+  "new_status": "completed",
+  "source_output_sha256": "b26d4224daad138aac9bc4173653909572b570ef87e4a865abad11260cf8e9ee",
+  "semantic_status": "not_evaluated"
+}

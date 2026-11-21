@@ -1,0 +1,56 @@
+{
+  "id": "ERE-RECEIPT-001",
+  "submitted_text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+  "reference_date": "2026-11-05",
+  "expected": {
+    "statements": [
+      {
+        "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+        "start": 0,
+        "end": 70,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      {
+        "text": "UNRATE fell from May 2020 to June 2020",
+        "start": 83,
+        "end": 121,
+        "id": "C2",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      }
+    ],
+    "links": [
+      {
+        "id": "L1",
+        "premise_ids": [
+          "C1"
+        ],
+        "conclusion_id": "C2",
+        "premise_combination": "all_of",
+        "relation": "asserted_inference",
+        "inference_kind": "unspecified",
+        "polarity": "positive",
+        "connective": {
+          "text": "therefore",
+          "start": 72,
+          "end": 81
+        },
+        "assessment_status": "not_assessed",
+        "matched_rule_id": null
+      }
+    ],
+    "disjunction": []
+  },
+  "expected_ere": "completed",
+  "grounding_references": {},
+  "provenance": "Historical November 6 live receipt regression, not independent labels",
+  "source_receipt": "docs/milestones/ms3/evidence/ere-stage3-2026-11-06/live-argument-http.json"
+}

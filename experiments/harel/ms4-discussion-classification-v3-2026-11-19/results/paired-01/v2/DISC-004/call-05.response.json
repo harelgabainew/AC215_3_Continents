@@ -1,0 +1,103 @@
+{
+  "model": "jev-1.14.0",
+  "answers": {
+    "stance": {
+      "type": "choice",
+      "choice": "neutral",
+      "confidence": 1.0,
+      "probabilities": {
+        "supports": 0.0,
+        "refutes": 0.0,
+        "mixed": 0.0,
+        "neutral": 1.0,
+        "unclear": 0.0
+      }
+    },
+    "relevance": {
+      "type": "choice",
+      "choice": "relevant",
+      "confidence": 0.97,
+      "probabilities": {
+        "relevant": 0.98,
+        "irrelevant": 0.02,
+        "unclear": 0.0
+      }
+    },
+    "count": {
+      "type": "choice",
+      "choice": "1",
+      "confidence": 0.42,
+      "probabilities": {
+        "0": 0.45,
+        "1": 0.49,
+        "2": 0.06,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "overflow": 0.0
+      }
+    },
+    "inflammatory": {
+      "type": "choice",
+      "choice": "none",
+      "confidence": 0.96,
+      "probabilities": {
+        "none": 0.97,
+        "insult": 0.02,
+        "dismissive": 0.01,
+        "threat": 0.0,
+        "unclear": 0.0
+      }
+    },
+    "type_argument": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.98,
+      "probabilities": {
+        "yes": 0.01,
+        "no": 0.99
+      }
+    },
+    "type_factual_assertion": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 0.94,
+      "probabilities": {
+        "yes": 0.03,
+        "no": 0.97
+      }
+    },
+    "type_opinion": {
+      "type": "choice",
+      "choice": "yes",
+      "confidence": 0.48,
+      "probabilities": {
+        "yes": 0.74,
+        "no": 0.26
+      }
+    },
+    "type_question": {
+      "type": "choice",
+      "choice": "no",
+      "confidence": 1.0,
+      "probabilities": {
+        "yes": 0.0,
+        "no": 1.0
+      }
+    },
+    "type_reaction": {
+      "type": "choice",
+      "choice": "yes",
+      "confidence": 1.0,
+      "probabilities": {
+        "yes": 1.0,
+        "no": 0.0
+      }
+    }
+  },
+  "usage": {
+    "input_tokens": 2131,
+    "output_tokens": 377
+  }
+}

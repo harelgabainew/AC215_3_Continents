@@ -1,0 +1,29 @@
+[
+  {
+    "component": "api",
+    "name": "antagonist-ms4-coverage-api:20261121t122400z",
+    "id": "sha256:a8d904c5f7568aa689d34fca8d15136adfbca86cc9fd1caa66eda6f8770837f2",
+    "created": "2026-11-21T12:24:06.681492492Z",
+    "repo_digests": [
+      "antagonist-ms4-coverage-api@sha256:a8d904c5f7568aa689d34fca8d15136adfbca86cc9fd1caa66eda6f8770837f2"
+    ]
+  },
+  {
+    "component": "rag",
+    "name": "antagonist-ms4-coverage-rag:20261121t122400z",
+    "id": "sha256:ebef1421121abc7e61bddba42dfd5a3cf58409d7a5ef3faf9801165c7e1a576c",
+    "created": "2026-11-21T12:24:08.964249572Z",
+    "repo_digests": [
+      "antagonist-ms4-coverage-rag@sha256:ebef1421121abc7e61bddba42dfd5a3cf58409d7a5ef3faf9801165c7e1a576c"
+    ]
+  },
+  {
+    "component": "ere",
+    "name": "antagonist-ms4-coverage-ere:20261121t122400z",
+    "id": "sha256:8b2325696cd48432f8822c70f6b91146814b975829986c18b50585fa041fedef",
+    "created": "2026-11-21T12:24:04.653959434Z",
+    "repo_digests": [
+      "antagonist-ms4-coverage-ere@sha256:8b2325696cd48432f8822c70f6b91146814b975829986c18b50585fa041fedef"
+    ]
+  }
+]

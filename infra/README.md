@@ -16,6 +16,7 @@ the default runtime stack. Use `train-reranker`/`test-training`; the retired
 selector/verdict Makefile targets have been removed.
 
 - [Startup](runbooks/startup.md): prerequisites, ports and readiness.
+- [Discussion jobs](runbooks/discussion.md): optional SQLite/worker startup, Vertex credentials, cloud preparation and release gates.
 - [Troubleshooting](runbooks/troubleshooting.md): observable failures and recovery.
 - [Environment setup](../docs/engineering/environment-setup.md): tested runtimes and lock workflows.
 - [Runtime architecture](../docs/architecture/ms2-runtime.md): service relationships, volumes and jobs.

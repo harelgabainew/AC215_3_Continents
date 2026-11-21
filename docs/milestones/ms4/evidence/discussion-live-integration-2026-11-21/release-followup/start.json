@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-11-21T11:38:37.168640+00:00",
+  "git_head": "b27cbb49a3b0cabb8be92c571f35996213f4e20e",
+  "authorization": "User requested matching existing UI, runnable example, bounded report validation and deployment/validation/release within existing shared cloud project.",
+  "preserve": [
+    "Discussion Demo",
+    "Single claim",
+    "historical attempts",
+    "existing cloud resource ownership",
+    "original provider ledgers and usage"
+  ],
+  "vertex_budget": {
+    "cap_usd": 5,
+    "accounted_at_start_usd": 0.454416,
+    "same_ledger": "../vertex-validation-budget.sqlite3"
+  },
+  "independent_held_out_acceptance": false,
+  "submissions_planned": 5
+}

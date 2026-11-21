@@ -20,7 +20,7 @@ def clean(text, nodes):
     return nodes
 
 
-def extract(text, call):
+def extract(text, call, *, context=None):
     arm = "refined"
     text = text.strip()
     uncertainties = []
@@ -67,7 +67,9 @@ def extract(text, call):
     decisions = ask(request, "spans")
     nodes = v1.statements_from_spans(text, count, decisions)
     clean(text, nodes)
-    original = v1.attribute_request(text, nodes)
+    original = v1.attribute_request(
+        text, nodes, reference_date=context.reference_date.isoformat() if context else None
+    )
     attrs = {}
     for s in nodes:
         cid = s["id"]

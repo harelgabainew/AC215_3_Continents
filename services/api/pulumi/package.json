@@ -3,6 +3,10 @@
   "private": true,
   "description": "Pulumi program that deploys services/api to Google Cloud Run.",
   "main": "index.js",
+  "scripts": {
+    "check": "tsc --allowJs --checkJs --noEmit --skipLibCheck --target es2022 --module commonjs index.js discussion.js discussion-config.js",
+    "test": "npm run check && node --test tests/*.test.js"
+  },
   "engines": {
     "node": ">=20"
   },
@@ -10,5 +14,8 @@
     "@pulumi/docker-build": "^0.0.23",
     "@pulumi/gcp": "^8.30.0",
     "@pulumi/pulumi": "^3.170.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
   }
 }

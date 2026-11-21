@@ -1,0 +1,245 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 556B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.26kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#5 DONE 1.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 1.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 482B 0.0s done
+#6 DONE 0.0s
+
+#7 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#7 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime 1/8] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#8 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 113.36kB 0.3s done
+#9 DONE 0.3s
+
+#10 [runtime 2/8] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#10 CACHED
+
+#11 [runtime 3/8] WORKDIR /app
+#11 CACHED
+
+#12 [runtime 4/8] COPY packages/contracts packages/contracts
+#12 CACHED
+
+#13 [runtime 5/8] COPY ml ml
+#13 DONE 0.0s
+
+#14 [runtime 6/8] COPY configs configs
+#14 DONE 0.0s
+
+#15 [runtime 7/8] COPY services/api services/api
+#15 DONE 0.1s
+
+#16 [runtime 8/8] RUN uv sync --project services/api --locked --no-dev
+#16 0.459 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#16 0.461 Creating virtual environment at: .venv
+#16 0.482 Resolved 33 packages in 11ms
+#16 0.494    Building antagonist-contracts @ file:///app/packages/contracts
+#16 0.497    Building antagonist-ml @ file:///app/ml
+#16 0.877 Downloading pydantic-core (1.9MiB)
+#16 0.879 Downloading cryptography (4.5MiB)
+#16 1.596  Downloaded pydantic-core
+#16 2.183  Downloaded cryptography
+#16 2.417       Built antagonist-ml @ file:///app/ml
+#16 2.417       Built antagonist-contracts @ file:///app/packages/contracts
+#16 2.419 Prepared 26 packages in 1.93s
+#16 2.479 Installed 26 packages in 59ms
+#16 2.479  + annotated-doc==0.0.5
+#16 2.479  + annotated-types==0.8.0
+#16 2.479  + antagonist-contracts==0.6.0 (from file:///app/packages/contracts)
+#16 2.479  + antagonist-ml==0.1.0 (from file:///app/ml)
+#16 2.479  + anyio==4.15.1
+#16 2.479  + certifi==2026.7.22
+#16 2.479  + cffi==2.1.1
+#16 2.479  + click==8.5.0
+#16 2.479  + cryptography==50.0.2
+#16 2.479  + fastapi==0.142.2
+#16 2.479  + h11==0.16.0
+#16 2.479  + httpcore==1.0.9
+#16 2.479  + httpx==0.28.1
+#16 2.479  + idna==3.20
+#16 2.479  + opentelemetry-api==1.45.1
+#16 2.479  + pycparser==3.12
+#16 2.479  + pydantic==2.11.7
+#16 2.479  + pydantic-core==2.33.2
+#16 2.479  + pyjwt==2.10.1
+#16 2.479  + python-json-logger==4.1.0
+#16 2.479  + pyyaml==6.0.2
+#16 2.479  + starlette==1.8.0
+#16 2.479  + typing-extensions==4.16.0
+#16 2.479  + typing-inspection==0.4.4
+#16 2.479  + tzdata==2026.5
+#16 2.479  + uvicorn==0.54.0
+#16 DONE 2.6s
+
+#17 [tests 1/7] RUN uv sync --project services/api --locked
+#17 0.276 Resolved 33 packages in 1ms
+#17 0.496 Downloading pygments (1.2MiB)
+#17 0.966  Downloaded pygments
+#17 0.966 Prepared 3 packages in 689ms
+#17 1.038 Installed 5 packages in 71ms
+#17 1.038  + iniconfig==2.3.1
+#17 1.038  + packaging==26.3
+#17 1.038  + pluggy==1.7.0
+#17 1.038  + pygments==2.21.0
+#17 1.038  + pytest==8.4.2
+#17 DONE 1.1s
+
+#18 [tests 2/7] COPY tests tests
+#18 DONE 0.0s
+
+#19 [tests 3/7] COPY pytest.ini pytest.ini
+#19 DONE 0.0s
+
+#20 [tests 4/7] COPY scripts scripts
+#20 DONE 0.0s
+
+#21 [tests 5/7] COPY services/rag_api/fred.py services/rag_api/fred.py
+#21 DONE 0.0s
+
+#22 [tests 6/7] COPY services/rag_api/cleaning.py services/rag_api/cleaning.py
+#22 DONE 0.1s
+
+#23 [tests 7/7] COPY golden_dataset golden_dataset
+#23 DONE 0.0s
+
+#24 exporting to image
+#24 exporting layers
+#24 exporting layers 1.1s done
+#24 exporting manifest sha256:e25c20848458d4a1a3db0ea48cffd9426b609fea82b0b3d5a54b7f11ab8fe7f1 done
+#24 exporting config sha256:4b324c8a5d9cbc240587662d96f458bdbfa31a8fcdc0bc177b39eea959d87ee9 done
+#24 exporting attestation manifest sha256:84c4d02d91e6388c172f7f69bac306d72cfbe2e38bbaa7e676d222c9fa08faf4 0.0s done
+#24 exporting manifest list sha256:bd5a527eb60f3b9f4dad0f150156f263c147382041e4ac8f257bc312cb2a44ad done
+#24 naming to docker.io/library/the-antagonist-api-tests:latest done
+#24 unpacking to docker.io/library/the-antagonist-api-tests:latest
+#24 unpacking to docker.io/library/the-antagonist-api-tests:latest 0.7s done
+#24 DONE 1.9s
+
+#25 resolving provenance for metadata file
+#25 DONE 0.0s
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+................................................F....................... [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+______________________ test_recorded_end_to_end[EDGE-047] ______________________
+
+case = 'EDGE-047'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x77062e96bbd0>
+
+    @pytest.mark.parametrize("case", list(RECORDINGS["graphs"]))
+    def test_recorded_end_to_end(case, monkeypatch):
+        pipeline, provider = replay_pipeline(case, monkeypatch)
+        expected = RECORDINGS["graphs"][case]["prediction"]
+>       response = pipeline.analyze(
+            expected["submitted_text"], reference_date="2026-10-18", now=NOW
+        )
+
+tests/integration/test_argument_pipeline.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+services/api/src/antagonist_api/orchestration/argument_pipeline.py:149: in analyze
+    compiled, policy = self.grounder(
+ml/src/antagonist_ml/inference/jev_grounding.py:35: in ground
+    a = call(first, "source")
+        ^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/orchestration/argument_pipeline.py:98: in call
+    return provider_call(request, stage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.argument_helpers.RecordedProvider object at 0x77062d39bf20>
+request = {'questions': {'extract_p0_date': {'criteria': {'d0': {'calendar_end': '2026-09-30', 'calendar_start': '2026-09-01', '...oes not match available definitions, is absent, or cannot be disambiguated among these options.', 'series': []}}, ...}}
+stage = 'source'
+
+    def __call__(self, request, stage):
+        assert self.stages, stage
+        recorded = self.stages.pop(0)
+        assert recorded["stage"].removeprefix("targeted_") == stage
+        # Every semantic choice and its prompt must match the frozen selected protocol.
+>       assert request["questions"] == recorded["request"]["questions"], stage
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: source
+
+tests/argument_helpers.py:39: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /app/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_argument_pipeline.py::test_recorded_end_to_end[EDGE-047]
+1 failed, 3850 passed, 1 warning in 7.36s
+

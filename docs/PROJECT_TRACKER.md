@@ -1,5 +1,23 @@
 # The Antagonist — living project tracker
 
+**November 21 MS4 local release follow-up:** [Discussion Live](architecture/discussion-verification-flow.md)
+now matches the existing UI and has a real editable example. Its bounded local
+preview enables Jev/per-source verification, ERE and three Vertex report roles.
+[Current evidence](milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
+records five actual jobs with 15/15 completed roles, separate review, residual
+wording/extraction limits and 90.0468% backend coverage. All historical attempts are
+preserved; no general or held-out quality claim is made. The
+[integration checklist](milestones/ms4/DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates)
+and [cloud handoff](../infra/runbooks/discussion-cloud-handoff.md) distinguish
+published artifacts from the hosted deployment blocked by team-state/IAM access.
+Discussion · Demo remains. No new hosted release or teammate acceptance is recorded.
+
+**November 16 MS4 planning:** Harel requested the [full implementation plan](milestones/ms4/PLAN_MS4.md)
+after the [three requirement batches](milestones/ms4/MS4_NOTES.md). Its work-package
+table is the proposed MS4 work map; execution status remains PLANNED until actual
+work and evidence are recorded. The dated MS3 board and acceptance gaps below are
+preserved. This entry does not record new implementation, team sign-off or submission.
+
 **November 12 documentation reconciliation:** the
 [November 11 cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 records deployed API/RAG/ERE, Chroma VM/ingestion, Firebase sign-in/Hosting, a live

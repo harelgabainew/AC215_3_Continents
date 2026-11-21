@@ -1,0 +1,397 @@
+[
+  {
+    "source_id": "post",
+    "author": "Post author",
+    "reply_to": null,
+    "text": "U.S. unemployment increased from May to June 2020.",
+    "source_sha256": "f0605b48a6a220a510fdd7be44c7f0f6ee9bee8c950c689261622a3c4e1f4dd9",
+    "comment_stance": "supports",
+    "relevance": "relevant",
+    "content_types": [
+      "factual_assertion"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "spans:end_1",
+        "reason": "low_selected_probability",
+        "probability": 0.58
+      }
+    ],
+    "mentions": [
+      {
+        "text": "U.S. unemployment increased from May to June 2020",
+        "start": 0,
+        "end": 49,
+        "id": "post:C1",
+        "source_id": "post",
+        "attribution": "self",
+        "attributed_source_id": "post",
+        "endorsement": "asserted",
+        "stance": "supports",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": "REFUTED",
+        "execution": {
+          "statement_id": "C1",
+          "status": "verified",
+          "reason": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+          "resolved_text": "U.S. unemployment increased from May to June 2020",
+          "source_context": {},
+          "result_id": "C1"
+        },
+        "evidence": {
+          "claim": {
+            "claim_id": "C1",
+            "claim_text": "U.S. unemployment increased from May to June 2020",
+            "metric": "Unemployment Rate",
+            "series_id": "UNRATE",
+            "geography": "United States",
+            "period_a": "2020-05-01",
+            "period_b": "2020-06-01",
+            "aggregation": "Exact observation comparison",
+            "transformation": "absolute_change",
+            "comparison_basis": "point",
+            "operator": "higher",
+            "claimed_quantity": null,
+            "claimed_quantity_unit": null,
+            "unit": "Percent",
+            "unresolved_fields": [],
+            "parser_version": "jev-separated-layers-v2-last-month",
+            "resolved_periods": [],
+            "temporal_issue": null,
+            "verification_check": {
+              "kind": "compare",
+              "left": {
+                "series": [
+                  "UNRATE"
+                ],
+                "transform": "level",
+                "magnitude": false,
+                "daily": null
+              },
+              "right": null,
+              "periods": [
+                "2020-05",
+                "2020-06"
+              ],
+              "operator": "higher",
+              "quantity": null,
+              "measure": "absolute",
+              "scale": "1",
+              "direction": 1
+            }
+          },
+          "eligibility": "in_scope",
+          "verdict": "REFUTED",
+          "reasons": [],
+          "observations": [
+            {
+              "observation_id": "UNRATE:2020-05-01",
+              "series_id": "UNRATE",
+              "date": "2020-05-01",
+              "value": "13.2",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-11-19T21:54:43.174553Z",
+              "realtime_start": "2026-11-19",
+              "realtime_end": "2026-11-19",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            },
+            {
+              "observation_id": "UNRATE:2020-06-01",
+              "series_id": "UNRATE",
+              "date": "2020-06-01",
+              "value": "11.0",
+              "units": "Percent",
+              "source": "FRED series/observations API",
+              "provider": "FRED / U.S. Bureau of Labor Statistics",
+              "acquired_at": "2026-11-19T21:54:43.174553Z",
+              "realtime_start": "2026-11-19",
+              "realtime_end": "2026-11-19",
+              "frequency": "Monthly",
+              "seasonal_adjustment": "Seasonally Adjusted",
+              "geography": "United States",
+              "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+              "snapshot_id": null,
+              "vintage_date": null
+            }
+          ],
+          "calculation": {
+            "operation": "UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+            "expression": "UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+            "result": "-2.2",
+            "unit": "percentage points",
+            "evidence_ids": [
+              "UNRATE:2020-05-01",
+              "UNRATE:2020-06-01"
+            ],
+            "interpretation": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+          },
+          "explanation": "All reviewed readings agree: the claim is refuted. UNRATE 2020-05, 2020-06: 11 higher 13.2 — does not hold",
+          "selected_series": {
+            "series_id": "UNRATE",
+            "title": "Unemployment Rate",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "chunk_id": "UNRATE#0",
+            "score": 0.0,
+            "score_type": "exact series ID match",
+            "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "reranking": {
+              "status": "skipped",
+              "model_version": "cross-encoder-16cd8f0835fdc919",
+              "policy_version": "preserve-rules-dollar-basis-v2",
+              "score": null,
+              "original_rank": 1,
+              "rank": 1
+            },
+            "snapshot_id": null
+          },
+          "grounding": {
+            "model": "jev-1.14.0",
+            "prompt_version": "argument-refined-targeted-1",
+            "implementation": "jev",
+            "version": "jev-separated-layers-v2-last-month"
+          }
+        },
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "post",
+          "analysis_id": "385dd8a5-593e-4ed8-b4ca-08b74168e364",
+          "statement_id": "C1",
+          "result_id": "C1"
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "U.S. unemployment increased from May to June 2020.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "385dd8a5-593e-4ed8-b4ca-08b74168e364",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c1",
+    "author": "Participant A",
+    "reply_to": "post",
+    "text": "Exactly. Unemployment went up.",
+    "source_sha256": "bf5df881a81a50fb639a6b39dddf2f32659bb223b04d5d02a318ad8f00103e48",
+    "comment_stance": "supports",
+    "relevance": "relevant",
+    "content_types": [
+      "factual_assertion",
+      "reaction"
+    ],
+    "classifier_status": "complete",
+    "uncertainties": [],
+    "mentions": [
+      {
+        "text": "Unemployment went up",
+        "start": 9,
+        "end": 29,
+        "id": "c1:C1",
+        "source_id": "c1",
+        "attribution": "self",
+        "attributed_source_id": "c1",
+        "endorsement": "asserted",
+        "stance": "supports",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C1",
+          "status": "needs_clarification",
+          "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+          "resolved_text": "Unemployment went up",
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "c1",
+          "analysis_id": "bee957f5-e9c5-4159-9721-f6b783bd0902",
+          "statement_id": "C1",
+          "result_id": null
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "Exactly. Unemployment went up.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "bee957f5-e9c5-4159-9721-f6b783bd0902",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c2",
+    "author": "Participant B",
+    "reply_to": "post",
+    "text": "Everyone I know was struggling to find work.",
+    "source_sha256": "921615dcf133678d1ea65dc1c69767fbdf7398ffa93b01cebbfc30350a5e4168",
+    "comment_stance": "supports",
+    "relevance": "relevant",
+    "content_types": [
+      "factual_assertion"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "spans:end_1",
+        "reason": "low_selected_probability",
+        "probability": 0.62
+      },
+      {
+        "field": "attributes:stance_1",
+        "reason": "low_selected_probability",
+        "probability": 0.6
+      }
+    ],
+    "mentions": [
+      {
+        "text": "Everyone I know was struggling to find work",
+        "start": 0,
+        "end": 43,
+        "id": "c2:C1",
+        "source_id": "c2",
+        "attribution": "self",
+        "attributed_source_id": "c2",
+        "endorsement": "asserted",
+        "stance": "supports",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C1",
+          "status": "skipped",
+          "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+          "resolved_text": null,
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "c2",
+          "analysis_id": "50735e18-0b05-4956-80e5-33e07a873b22",
+          "statement_id": "C1",
+          "result_id": null
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "Everyone I know was struggling to find work.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "50735e18-0b05-4956-80e5-33e07a873b22",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c3",
+    "author": "Participant C",
+    "reply_to": "post",
+    "text": "Unemployment fell from 13.2% to 11%.",
+    "source_sha256": "b9021733529add3cccbcc4f3d4876fbd05fdc6457c6d3c5a72c50eee7771b276",
+    "comment_stance": "refutes",
+    "relevance": "relevant",
+    "content_types": [
+      "factual_assertion"
+    ],
+    "classifier_status": "complete",
+    "uncertainties": [],
+    "mentions": [
+      {
+        "text": "Unemployment fell from 13.2% to 11%",
+        "start": 0,
+        "end": 35,
+        "id": "c3:C1",
+        "source_id": "c3",
+        "attribution": "self",
+        "attributed_source_id": "c3",
+        "endorsement": "asserted",
+        "stance": "refutes",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C1",
+          "status": "needs_clarification",
+          "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+          "resolved_text": "Unemployment fell from 13.2% to 11%",
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "c3",
+          "analysis_id": "223d91bf-6b9b-49aa-9304-5d5bc8aff54e",
+          "statement_id": "C1",
+          "result_id": null
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "Unemployment fell from 13.2% to 11%.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "223d91bf-6b9b-49aa-9304-5d5bc8aff54e",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c4",
+    "author": "Participant D",
+    "reply_to": "post",
+    "text": "Absolutely right! 👍",
+    "source_sha256": "ff68e98354973df3173b44d5981f5c511ec4f4fb9763135dfafdcb57f5901215",
+    "comment_stance": "supports",
+    "relevance": "relevant",
+    "content_types": [
+      "reaction"
+    ],
+    "classifier_status": "complete",
+    "uncertainties": [],
+    "mentions": [],
+    "route": false,
+    "request": {
+      "text": "Absolutely right! 👍",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": null,
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  }
+]

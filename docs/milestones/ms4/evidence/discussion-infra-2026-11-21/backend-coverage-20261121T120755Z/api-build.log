@@ -1,0 +1,118 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.87kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.6s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#2 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 560B done
+#4 DONE 0.0s
+
+#5 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#5 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s done
+#5 DONE 0.0s
+
+#6 [runtime  1/11] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+#6 resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 4.08MB 0.2s done
+#7 DONE 0.3s
+
+#8 [runtime  7/11] COPY ml/src ml/src
+#8 CACHED
+
+#9 [runtime  3/11] WORKDIR /app
+#9 CACHED
+
+#10 [runtime  4/11] COPY packages/contracts/pyproject.toml packages/contracts/pyproject.toml
+#10 CACHED
+
+#11 [runtime  6/11] COPY ml/pyproject.toml ml/uv.lock ml/
+#11 CACHED
+
+#12 [runtime 10/11] COPY services/api/src services/api/src
+#12 CACHED
+
+#13 [runtime  5/11] COPY packages/contracts/src packages/contracts/src
+#13 CACHED
+
+#14 [runtime  8/11] COPY configs configs
+#14 CACHED
+
+#15 [runtime  9/11] COPY services/api/pyproject.toml services/api/uv.lock services/api/
+#15 CACHED
+
+#16 [runtime  2/11] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#16 CACHED
+
+#17 [runtime 11/11] RUN uv sync --project services/api --locked --no-dev
+#17 CACHED
+
+#18 [tests  1/11] RUN uv sync --project services/api --locked
+#18 0.330 Resolved 40 packages in 2ms
+#18 0.681 Downloading pygments (1.2MiB)
+#18 1.953  Downloaded pygments
+#18 1.953 Prepared 4 packages in 1.61s
+#18 2.026 Installed 6 packages in 73ms
+#18 2.026  + coverage==7.13.1
+#18 2.026  + iniconfig==2.3.1
+#18 2.026  + packaging==26.3
+#18 2.026  + pluggy==1.7.0
+#18 2.026  + pygments==2.21.0
+#18 2.026  + pytest==8.4.2
+#18 DONE 2.0s
+
+#19 [tests  2/11] COPY packages/contracts/schemas packages/contracts/schemas
+#19 DONE 0.0s
+
+#20 [tests  3/11] COPY packages/contracts/examples packages/contracts/examples
+#20 DONE 0.1s
+
+#21 [tests  4/11] COPY ml/data/evaluation ml/data/evaluation
+#21 DONE 0.0s
+
+#22 [tests  5/11] COPY ml/data/examples ml/data/examples
+#22 DONE 0.0s
+
+#23 [tests  6/11] COPY tests tests
+#23 DONE 0.1s
+
+#24 [tests  7/11] COPY pytest.ini pytest.ini
+#24 DONE 0.0s
+
+#25 [tests  8/11] COPY scripts scripts
+#25 DONE 0.0s
+
+#26 [tests  9/11] COPY services/rag_api/fred.py services/rag_api/fred.py
+#26 DONE 0.0s
+
+#27 [tests 10/11] COPY services/rag_api/cleaning.py services/rag_api/cleaning.py
+#27 DONE 0.0s
+
+#28 [tests 11/11] COPY golden_dataset golden_dataset
+#28 DONE 0.0s
+
+#29 exporting to image
+#29 exporting layers
+#29 exporting layers 0.5s done
+#29 exporting manifest sha256:5bf7dd9fc890220ef98880b1d78ad073896e2d00de4b28a54d0eef0ae1af2c52 0.0s done
+#29 exporting config sha256:d91a5af1b6459ef0d79bf123813a5abe244ef150ffdafd96c1e94e15d9436f99 done
+#29 exporting attestation manifest sha256:8d6ff1179302f6cb83ad5ac9727dca0beb5a2c1c17264dec787df52405b8fb56 0.0s done
+#29 exporting manifest list sha256:a65ac563a1e5ef8f8c356632de62179c6f61a9bf19068fc2d05360c647d07dae 0.0s done
+#29 naming to docker.io/library/antagonist-ms4-coverage-api:20261121t120755z done
+#29 unpacking to docker.io/library/antagonist-ms4-coverage-api:20261121t120755z
+#29 unpacking to docker.io/library/antagonist-ms4-coverage-api:20261121t120755z 0.3s done
+#29 DONE 1.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/jv6e4rhg2rqvnaot65t7fp62f

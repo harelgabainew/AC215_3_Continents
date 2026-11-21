@@ -1,0 +1,11 @@
+# SYNTH-002 browser run 06 — development review
+
+Job `1e60147cd6a0dd2e8f6defa7188fe8da` was submitted once through the actual browser UI and stopped `partial`, revision 147. Support and oppose completed; arbiter is unavailable with `BUDGET_EXHAUSTED`. Source evidence and both accepted cases remain intact. Actual requests/responses, final receipt and desktop/mobile screenshots are in `browser-live-06/`.
+
+Both screenshots were reviewed. The stage list now makes the distinction explicit: supporting/opposing reports accepted, arbiter stage failed and report unavailable with its budget code. The same outcome is repeated in the report section. Source text, classification uncertainty, missing-grounding reasons and unsupported ERE status remain visible. The mobile page fits its viewport with a scrolling contribution table.
+
+The accepted cases retain every source and the original target. They distinguish the claimed decline from the broader conclusion that the employment problem was solved. Neither numerical assertion is presented as verified: the underlying claims lack grounded periods/context. The judgment that 11% is unacceptable is described as normative; the workplace layoff report remains an unverified local anecdote; the insult is identified as inflammatory without factual evidence. The opposing conclusion explicitly says its reasoning is not a factual refutation of the unverified figures.
+
+Two semantic cautions remain for further evaluation. The target is classified `descriptive`, although “the employment problem was solved” contains a broad evaluative threshold. Also, generated wording that an inferential link is “unsupported” could blur the engine's unsupported relationship structure with a substantive logical judgment. The UI separately states relationship validity is not assessed. These are review observations, not changes to the returned labels or prose.
+
+The arbiter has no generated report to score. Root diagnosed the stop as the per-job output reservation boundary: 16,145 measured output tokens plus a 4,096-token arbiter reservation exceeded the 20,000-token cap. It was not the shared US$5 evaluation-ledger limit. No further browser job was started while that diagnosis/configuration change was pending. This record remains an immutable-attempt diagnostic; a later rerun must use a new job and evidence directory.

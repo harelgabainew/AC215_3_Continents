@@ -1,0 +1,37 @@
+{
+  "schema_version": "discussion-1.0",
+  "main_post": {
+    "id": "post",
+    "author": "Post author",
+    "text": "Unemployment fell, so the employment problem was solved.",
+    "reply_to": null
+  },
+  "comments": [
+    {
+      "id": "comment_1",
+      "author": "Participant A",
+      "text": "It fell from 13.2% to 11%. That is an improvement.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_2",
+      "author": "Participant B",
+      "text": "An unemployment rate of 11% is still unacceptable.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_3",
+      "author": "Participant C",
+      "text": "My workplace was still laying people off.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_4",
+      "author": "Participant D",
+      "text": "Anyone disagreeing is an idiot.",
+      "reply_to": "post"
+    }
+  ],
+  "reference_date": "2026-11-19",
+  "time_zone": "UTC"
+}

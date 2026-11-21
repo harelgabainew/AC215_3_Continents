@@ -119,12 +119,12 @@ const appConfig = pulumi.all([firebaseConfig, apiUrl]).apply(([firebase, apiBase
 const appConfigJson = appConfig.apply((value) => JSON.stringify(value));
 
 // ---- Build -----------------------------------------------------------------------
-// Runs on the machine running `pulumi up`. `npm run check` (contracts, format,
-// lint, types, tests) is not run here; run it before deploying (see README.md).
+// Runs on the machine running `pulumi up`. The same contract, formatting, lint,
+// type, unit-test and production-build gate as CI must pass before uploading.
 const build = new command.local.Command("build", {
     dir: webDir,
-    create: "npm ci --no-audit --no-fund && npm run build",
-    triggers: [sourceHash],
+    create: "npm ci --no-audit --no-fund && npm run check",
+    triggers: [sourceHash, "frontend-check-gate-1"],
 });
 
 // ---- Deploy ------------------------------------------------------------------------

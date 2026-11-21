@@ -1,0 +1,11 @@
+{
+  "git_head": "b27cbb49a3b0cabb8be92c571f35996213f4e20e",
+  "tracked_diff_sha256": "4dff3935f75db8dc6adc5a4f8d969c8368033844f6acc351627cc173394984d1",
+  "evidence_class": "Local runner; hosted Jev classification; local Compose API/RAG/ERE; live FRED when eligible",
+  "not_claimed": [
+    "cloud execution",
+    "production discussion endpoint",
+    "new model training",
+    "independent acceptance accuracy"
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "case_id": "DISC-005",
+  "started_at": "2026-11-19T20:32:17.632609+00:00",
+  "status": "ok",
+  "output": {
+    "status": "partial",
+    "protocol_version": "discussion-structured-v2",
+    "items": [
+      {
+        "id": "post",
+        "author": "Post author",
+        "text": "Higher interest rates always reduce inflation.",
+        "reply_to": null,
+        "claims": [
+          {
+            "text": "Higher interest rates always reduce inflation",
+            "start": 0,
+            "end": 45,
+            "id": "post:C1",
+            "source_id": "post",
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports"
+          }
+        ],
+        "uncertainties": [],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "supports",
+              "probability": 0.99
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.98
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.95
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.92
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 1.0
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.99
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.81
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.99
+            },
+            "stance_1": {
+              "choice": "supports",
+              "probability": 0.96
+            }
+          }
+        },
+        "status": "complete",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c1",
+        "author": "Participant 1",
+        "text": "🙄",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "stance",
+            "reason": "model_selected_unclear"
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "unclear",
+              "probability": 0.94
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.87
+            },
+            "count": {
+              "choice": "0",
+              "probability": 1.0
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "unclear",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c2",
+        "author": "Participant 2",
+        "text": "Yeah, sure.",
+        "reply_to": "post",
+        "claims": [],
+        "uncertainties": [
+          {
+            "field": "stance",
+            "reason": "model_selected_unclear"
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "unclear",
+              "probability": 0.93
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.9
+            },
+            "count": {
+              "choice": "0",
+              "probability": 0.96
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.98
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "yes",
+              "probability": 0.95
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "unclear",
+        "relevance": "relevant",
+        "content_types": [
+          "reaction"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c3",
+        "author": "Participant 3",
+        "text": "That did not happen there.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "That did not happen there",
+            "start": 0,
+            "end": 25,
+            "id": "c3:C1",
+            "source_id": "c3",
+            "attribution": "self",
+            "attributed_source_id": "c3",
+            "endorsement": "asserted",
+            "stance": "unclear"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.51
+          },
+          {
+            "field": "attributes:stance_1",
+            "reason": "low_selected_probability",
+            "probability": 0.59
+          },
+          {
+            "field": "c3:C1:stance",
+            "reason": "model_selected_unclear"
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "refutes",
+              "probability": 0.71
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.96
+            },
+            "count": {
+              "choice": "1",
+              "probability": 0.77
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "no",
+              "probability": 0.82
+            },
+            "type_factual_assertion": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_opinion": {
+              "choice": "no",
+              "probability": 0.93
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.95
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T0",
+              "probability": 0.73
+            },
+            "end_1": {
+              "choice": "T5",
+              "probability": 0.51
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 0.99
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 0.98
+            },
+            "stance_1": {
+              "choice": "unclear",
+              "probability": 0.59
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "refutes",
+        "relevance": "relevant",
+        "content_types": [
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      },
+      {
+        "id": "c4",
+        "author": "Participant 4",
+        "text": "I oppose higher interest rates because borrowing should be affordable.",
+        "reply_to": "post",
+        "claims": [
+          {
+            "text": "oppose higher interest rates",
+            "start": 2,
+            "end": 30,
+            "id": "c4:C1",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          },
+          {
+            "text": "borrowing should be affordable",
+            "start": 39,
+            "end": 69,
+            "id": "c4:C2",
+            "source_id": "c4",
+            "attribution": "self",
+            "attributed_source_id": "c4",
+            "endorsement": "asserted",
+            "stance": "neutral"
+          }
+        ],
+        "uncertainties": [
+          {
+            "field": "spans:start_1",
+            "reason": "low_selected_probability",
+            "probability": 0.46
+          },
+          {
+            "field": "spans:end_1",
+            "reason": "low_selected_probability",
+            "probability": 0.63
+          },
+          {
+            "field": "spans:end_2",
+            "reason": "low_selected_probability",
+            "probability": 0.57
+          }
+        ],
+        "decisions": {
+          "classification": {
+            "stance": {
+              "choice": "neutral",
+              "probability": 0.92
+            },
+            "relevance": {
+              "choice": "relevant",
+              "probability": 0.75
+            },
+            "count": {
+              "choice": "2",
+              "probability": 0.76
+            },
+            "inflammatory": {
+              "choice": "none",
+              "probability": 1.0
+            },
+            "type_argument": {
+              "choice": "yes",
+              "probability": 0.99
+            },
+            "type_factual_assertion": {
+              "choice": "no",
+              "probability": 0.86
+            },
+            "type_opinion": {
+              "choice": "yes",
+              "probability": 1.0
+            },
+            "type_question": {
+              "choice": "no",
+              "probability": 1.0
+            },
+            "type_reaction": {
+              "choice": "no",
+              "probability": 0.92
+            }
+          },
+          "spans": {
+            "start_1": {
+              "choice": "T1",
+              "probability": 0.46
+            },
+            "end_1": {
+              "choice": "T4",
+              "probability": 0.63
+            },
+            "start_2": {
+              "choice": "T6",
+              "probability": 0.79
+            },
+            "end_2": {
+              "choice": "T9",
+              "probability": 0.57
+            }
+          },
+          "attributes": {
+            "owner_1": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_1": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_1": {
+              "choice": "neutral",
+              "probability": 1.0
+            },
+            "owner_2": {
+              "choice": "self",
+              "probability": 1.0
+            },
+            "endorsement_2": {
+              "choice": "asserted",
+              "probability": 1.0
+            },
+            "stance_2": {
+              "choice": "neutral",
+              "probability": 1.0
+            }
+          }
+        },
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "opinion"
+        ],
+        "inflammatory_present": false,
+        "inflammatory_reason": null
+      }
+    ],
+    "uncertainties": []
+  },
+  "usage": {
+    "calls": 11,
+    "input_tokens": 22223,
+    "output_tokens": 3355,
+    "request_bytes": 72933
+  },
+  "duration_seconds": 2.532
+}

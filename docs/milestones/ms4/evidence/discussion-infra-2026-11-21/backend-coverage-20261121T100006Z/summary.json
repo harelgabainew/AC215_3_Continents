@@ -1,0 +1,37 @@
+{
+  "candidate_revision": "b27cbb49a3b0cabb8be92c571f35996213f4e20e:working-tree:c6556bd91514c4eed2cea9af25ce3d5c8f1cabb24f9398a986661f949417c890",
+  "required_floor": 50.0,
+  "backend": {
+    "covered_lines": 2858,
+    "executable_lines": 3188,
+    "percent": 89.6486825595985
+  },
+  "components": {
+    "api": {
+      "covered_lines": 2248,
+      "executable_lines": 2545,
+      "percent": 88.33005893909626
+    },
+    "rag": {
+      "covered_lines": 438,
+      "executable_lines": 458,
+      "percent": 95.63318777292577
+    },
+    "ere": {
+      "covered_lines": 172,
+      "executable_lines": 185,
+      "percent": 92.97297297297297
+    }
+  },
+  "shared": {
+    "covered_lines": 1950,
+    "executable_lines": 2441,
+    "percent": 79.88529291274068
+  },
+  "extended_runtime": {
+    "covered_lines": 4808,
+    "executable_lines": 5629,
+    "percent": 85.41481613075146
+  },
+  "passed": true
+}

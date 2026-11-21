@@ -1,0 +1,394 @@
+{
+  "cap_usd": 5.0,
+  "accounted_usd": 0.54327,
+  "remaining_usd": 4.45673,
+  "calls": [
+    {
+      "id": "8edcb217048442ed92a30605221f8b7e",
+      "created": "2026-11-21T09:43:46.027533+00:00",
+      "reserved": 1159,
+      "charged": 1159,
+      "input_tokens": 1225,
+      "output_tokens": 64,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "9457e105c7fa46f48cde413f08989413",
+      "created": "2026-11-21T09:44:37.883687+00:00",
+      "reserved": 4759,
+      "charged": 651,
+      "input_tokens": 57,
+      "output_tokens": 162,
+      "status": "measured"
+    },
+    {
+      "id": "15b52316a3154597b0c77c09bb51a1e1",
+      "created": "2026-11-21T10:01:10.119291+00:00",
+      "reserved": 26757,
+      "charged": 26757,
+      "input_tokens": 15196,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "45e07cfc179941cca51aa846c2cdd2c4",
+      "created": "2026-11-21T10:01:13.734726+00:00",
+      "reserved": 26751,
+      "charged": 26751,
+      "input_tokens": 15187,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "27b16bb685444fe28072efe24384f7b4",
+      "created": "2026-11-21T10:07:02.446765+00:00",
+      "reserved": 26757,
+      "charged": 26757,
+      "input_tokens": 15196,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "b6e6d322108d477783645e3e42b8ea42",
+      "created": "2026-11-21T10:08:27.347060+00:00",
+      "reserved": 26757,
+      "charged": 7593,
+      "input_tokens": 4013,
+      "output_tokens": 1222,
+      "status": "measured"
+    },
+    {
+      "id": "0ee0974e607f4efaad8a55ec45a66bfb",
+      "created": "2026-11-21T10:11:39.881015+00:00",
+      "reserved": 27051,
+      "charged": 12634,
+      "input_tokens": 4080,
+      "output_tokens": 2553,
+      "status": "measured"
+    },
+    {
+      "id": "96a993a045e44f81b95533ab053d92aa",
+      "created": "2026-11-21T10:12:00.717827+00:00",
+      "reserved": 27044,
+      "charged": 11664,
+      "input_tokens": 4081,
+      "output_tokens": 2294,
+      "status": "measured"
+    },
+    {
+      "id": "14565869b89b4045ad05a4f1d8a5302f",
+      "created": "2026-11-21T10:12:15.525905+00:00",
+      "reserved": 33073,
+      "charged": 15388,
+      "input_tokens": 6002,
+      "output_tokens": 2903,
+      "status": "measured"
+    },
+    {
+      "id": "7cd9dc2cef8a404a8fa088c9a4a348f4",
+      "created": "2026-11-21T10:17:18.912802+00:00",
+      "reserved": 27021,
+      "charged": 12891,
+      "input_tokens": 4057,
+      "output_tokens": 2626,
+      "status": "measured"
+    },
+    {
+      "id": "3e9e403a94dc4770bd0e03a7c423f8c3",
+      "created": "2026-11-21T10:17:34.670233+00:00",
+      "reserved": 27014,
+      "charged": 8988,
+      "input_tokens": 4058,
+      "output_tokens": 1585,
+      "status": "measured"
+    },
+    {
+      "id": "0ab518b6c3bd42aba9cc12d22c33bac6",
+      "created": "2026-11-21T10:17:45.194007+00:00",
+      "reserved": 33065,
+      "charged": 12267,
+      "input_tokens": 6031,
+      "output_tokens": 2065,
+      "status": "measured"
+    },
+    {
+      "id": "0230611d5aa24d49a40d54df3ec4bc40",
+      "created": "2026-11-21T10:19:09.141737+00:00",
+      "reserved": 27476,
+      "charged": 12761,
+      "input_tokens": 4189,
+      "output_tokens": 2565,
+      "status": "measured"
+    },
+    {
+      "id": "6dc2a86929fe44f2b255259e9df3ec24",
+      "created": "2026-11-21T10:19:28.561214+00:00",
+      "reserved": 27469,
+      "charged": 8779,
+      "input_tokens": 4190,
+      "output_tokens": 1503,
+      "status": "measured"
+    },
+    {
+      "id": "991491d3b2074c8da697dcc904d9d63d",
+      "created": "2026-11-21T10:19:40.744156+00:00",
+      "reserved": 34419,
+      "charged": 34419,
+      "input_tokens": 25411,
+      "output_tokens": 4096,
+      "status": "reserved_or_uncertain"
+    },
+    {
+      "id": "2a19fad0b7a842689916d58fedb5db9c",
+      "created": "2026-11-21T10:22:34.076642+00:00",
+      "reserved": 27384,
+      "charged": 15423,
+      "input_tokens": 4153,
+      "output_tokens": 3282,
+      "status": "measured"
+    },
+    {
+      "id": "c3875d7d28d649428edd8fa179c365f4",
+      "created": "2026-11-21T10:22:53.507663+00:00",
+      "reserved": 27378,
+      "charged": 11411,
+      "input_tokens": 4154,
+      "output_tokens": 2212,
+      "status": "measured"
+    },
+    {
+      "id": "cb69b93f3290408494ab07c0b8146aba",
+      "created": "2026-11-21T10:23:53.968602+00:00",
+      "reserved": 27076,
+      "charged": 9087,
+      "input_tokens": 3865,
+      "output_tokens": 1650,
+      "status": "measured"
+    },
+    {
+      "id": "913937b2a68940e19a62fb75d549a850",
+      "created": "2026-11-21T10:24:03.809559+00:00",
+      "reserved": 27069,
+      "charged": 10891,
+      "input_tokens": 3866,
+      "output_tokens": 2131,
+      "status": "measured"
+    },
+    {
+      "id": "6f6b8ff111ff49e0aa65480b7c170f7e",
+      "created": "2026-11-21T10:25:01.958305+00:00",
+      "reserved": 29170,
+      "charged": 9591,
+      "input_tokens": 5223,
+      "output_tokens": 1513,
+      "status": "measured"
+    },
+    {
+      "id": "44c15858395f4b7d9b7b59b6be6bad8c",
+      "created": "2026-11-21T10:25:11.207330+00:00",
+      "reserved": 29163,
+      "charged": 10211,
+      "input_tokens": 5224,
+      "output_tokens": 1678,
+      "status": "measured"
+    },
+    {
+      "id": "94b67ad61e1946d08ae3210d34386790",
+      "created": "2026-11-21T10:26:27.102351+00:00",
+      "reserved": 28648,
+      "charged": 9156,
+      "input_tokens": 4307,
+      "output_tokens": 1580,
+      "status": "measured"
+    },
+    {
+      "id": "332240f2a64f47f7a62147dab1ae5142",
+      "created": "2026-11-21T10:31:08.042970+00:00",
+      "reserved": 28599,
+      "charged": 7497,
+      "input_tokens": 4511,
+      "output_tokens": 1097,
+      "status": "measured"
+    },
+    {
+      "id": "9ef5b37a7c17491fb58b0d2a7d66d246",
+      "created": "2026-11-21T10:31:16.029489+00:00",
+      "reserved": 28592,
+      "charged": 11664,
+      "input_tokens": 4512,
+      "output_tokens": 2208,
+      "status": "measured"
+    },
+    {
+      "id": "73330c3fc0ab4406812a8327a36ea24f",
+      "created": "2026-11-21T10:32:08.452723+00:00",
+      "reserved": 29397,
+      "charged": 13500,
+      "input_tokens": 4750,
+      "output_tokens": 2650,
+      "status": "measured"
+    },
+    {
+      "id": "30abb70edb9641979ead1c0874ae84f2",
+      "created": "2026-11-21T10:32:27.459529+00:00",
+      "reserved": 29391,
+      "charged": 10111,
+      "input_tokens": 4751,
+      "output_tokens": 1746,
+      "status": "measured"
+    },
+    {
+      "id": "5d5a8721164d4907b391dd2e8f95696a",
+      "created": "2026-11-21T10:32:39.711887+00:00",
+      "reserved": 36507,
+      "charged": 11915,
+      "input_tokens": 6931,
+      "output_tokens": 1791,
+      "status": "measured"
+    },
+    {
+      "id": "23f8c1a6dc254f058a020815edba0d17",
+      "created": "2026-11-21T10:33:32.884024+00:00",
+      "reserved": 28568,
+      "charged": 9270,
+      "input_tokens": 4285,
+      "output_tokens": 1615,
+      "status": "measured"
+    },
+    {
+      "id": "b04db8c8bcda44b9afb09fbe0f5d4d77",
+      "created": "2026-11-21T10:33:43.727672+00:00",
+      "reserved": 28561,
+      "charged": 11514,
+      "input_tokens": 4286,
+      "output_tokens": 2213,
+      "status": "measured"
+    },
+    {
+      "id": "6ea29c8724ba40b59ef16930b80f627e",
+      "created": "2026-11-21T10:34:03.921983+00:00",
+      "reserved": 35302,
+      "charged": 14415,
+      "input_tokens": 6215,
+      "output_tokens": 2601,
+      "status": "measured"
+    },
+    {
+      "id": "aeca355fcef443d09ef4d0a5177ec062",
+      "created": "2026-11-21T10:34:43.638706+00:00",
+      "reserved": 30415,
+      "charged": 9562,
+      "input_tokens": 5579,
+      "output_tokens": 1434,
+      "status": "measured"
+    },
+    {
+      "id": "c14cd140d8464aae89a9a81cec10a64c",
+      "created": "2026-11-21T10:34:55.812293+00:00",
+      "reserved": 30408,
+      "charged": 10572,
+      "input_tokens": 5580,
+      "output_tokens": 1703,
+      "status": "measured"
+    },
+    {
+      "id": "238b6e3d65b44a739db27dc4e41752d9",
+      "created": "2026-11-21T10:35:11.387552+00:00",
+      "reserved": 34059,
+      "charged": 10917,
+      "input_tokens": 6811,
+      "output_tokens": 1549,
+      "status": "measured"
+    },
+    {
+      "id": "7d4d373df3d44a908f6853f4f78a5690",
+      "created": "2026-11-21T10:37:22.396375+00:00",
+      "reserved": 28599,
+      "charged": 12123,
+      "input_tokens": 4509,
+      "output_tokens": 2331,
+      "status": "measured"
+    },
+    {
+      "id": "f56260fef3ed462ab314f5acc03bc447",
+      "created": "2026-11-21T10:37:43.808043+00:00",
+      "reserved": 28592,
+      "charged": 12027,
+      "input_tokens": 4510,
+      "output_tokens": 2305,
+      "status": "measured"
+    },
+    {
+      "id": "bc718e6ba1a043f7b1b5faa6de8ebdf5",
+      "created": "2026-11-21T10:37:58.421349+00:00",
+      "reserved": 34239,
+      "charged": 14100,
+      "input_tokens": 6319,
+      "output_tokens": 2496,
+      "status": "measured"
+    },
+    {
+      "id": "f91228db2adf419e90b422b7af97cea7",
+      "created": "2026-11-21T11:53:10.887439+00:00",
+      "reserved": 37505,
+      "charged": 19053,
+      "input_tokens": 7954,
+      "output_tokens": 3490,
+      "status": "measured"
+    },
+    {
+      "id": "9d61373216684c4ca241452649ddf42c",
+      "created": "2026-11-21T11:53:30.612520+00:00",
+      "reserved": 37498,
+      "charged": 12180,
+      "input_tokens": 7955,
+      "output_tokens": 1657,
+      "status": "measured"
+    },
+    {
+      "id": "7fb7024a36ed4fc292f687337af432d9",
+      "created": "2026-11-21T11:53:42.435458+00:00",
+      "reserved": 43773,
+      "charged": 13882,
+      "input_tokens": 9989,
+      "output_tokens": 1704,
+      "status": "measured"
+    },
+    {
+      "id": "3704d9b0addd4d1982000c437028bbcc",
+      "created": "2026-11-21T11:54:50.752436+00:00",
+      "reserved": 31216,
+      "charged": 14960,
+      "input_tokens": 5221,
+      "output_tokens": 2945,
+      "status": "measured"
+    },
+    {
+      "id": "25ee77ffd0ce4afabe25d5425d93b855",
+      "created": "2026-11-21T11:55:07.164492+00:00",
+      "reserved": 31209,
+      "charged": 14724,
+      "input_tokens": 5222,
+      "output_tokens": 2882,
+      "status": "measured"
+    },
+    {
+      "id": "8dbd90ff4cb44ff99799638388d05775",
+      "created": "2026-11-21T11:55:26.036129+00:00",
+      "reserved": 37052,
+      "charged": 14055,
+      "input_tokens": 7104,
+      "output_tokens": 2327,
+      "status": "measured"
+    }
+  ],
+  "pricing": {
+    "input_per_million_usd": "0.75",
+    "output_per_million_usd": "3.75",
+    "model": "gemini-3.8-flash",
+    "checked": "2026-11-21",
+    "valid_through": "2026-12-31",
+    "source": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+  },
+  "scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost."
+}

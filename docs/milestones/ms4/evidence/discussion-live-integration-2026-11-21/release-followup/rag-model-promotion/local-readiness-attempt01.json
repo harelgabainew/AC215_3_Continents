@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "class": "validation harness error",
+  "reason": "Harness checked reranker response key, but actual search contract key is reranking; readiness and HTTP200 search completed before assertion. No runtime changes."
+}

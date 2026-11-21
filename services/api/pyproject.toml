@@ -3,13 +3,22 @@ name = "antagonist-api"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "antagonist-contracts", "antagonist-ml", "fastapi==0.142.2",
-  "uvicorn==0.54.0", "httpx==0.28.1", "pyyaml==6.0.2",
-  "python-json-logger==4.1.0", "pyjwt[crypto]==2.10.1",
+  "antagonist-contracts",
+  "antagonist-ml",
+  "fastapi==0.142.2",
+  "uvicorn==0.54.0",
+  "httpx==0.28.1",
+  "pyyaml==6.0.2",
+  "python-json-logger==4.1.0",
+  "pyjwt[crypto]==2.10.1",
+  "google-auth[requests]==2.63.0",
 ]
 
 [dependency-groups]
-dev = ["pytest==8.4.2"]
+dev = [
+    "coverage==7.13.1",
+    "pytest==8.4.2",
+]
 
 [tool.uv]
 package = false

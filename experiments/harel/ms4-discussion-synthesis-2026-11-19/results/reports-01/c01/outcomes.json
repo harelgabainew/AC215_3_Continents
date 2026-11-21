@@ -1,0 +1,35 @@
+{
+  "supporting": {
+    "status": "generation_failed",
+    "attempts": [
+      {
+        "attempt": 1,
+        "transport": "error",
+        "error_type": "HTTPStatusError"
+      }
+    ],
+    "role": "supporting"
+  },
+  "opposing": {
+    "status": "generation_failed",
+    "attempts": [
+      {
+        "attempt": 1,
+        "transport": "error",
+        "error_type": "HTTPStatusError"
+      }
+    ],
+    "role": "opposing"
+  },
+  "arbiter": {
+    "status": "generation_failed",
+    "attempts": [
+      {
+        "attempt": 1,
+        "transport": "error",
+        "error_type": "HTTPStatusError"
+      }
+    ],
+    "role": "arbiter"
+  }
+}

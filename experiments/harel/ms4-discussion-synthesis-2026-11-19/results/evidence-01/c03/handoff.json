@@ -1,0 +1,427 @@
+[
+  {
+    "source_id": "post",
+    "author": "Post author",
+    "reply_to": null,
+    "text": "The government should prioritize reducing unemployment over controlling prices.",
+    "source_sha256": "53362f7c9c53131f50db6d92265bd4205efa4d1a13ccda795d79e729b520eee5",
+    "comment_stance": "supports",
+    "relevance": "relevant",
+    "content_types": [
+      "opinion"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "spans:start_1",
+        "reason": "low_selected_probability",
+        "probability": 0.58
+      },
+      {
+        "field": "spans:end_1",
+        "reason": "low_selected_probability",
+        "probability": 0.59
+      }
+    ],
+    "mentions": [
+      {
+        "text": "The government should prioritize reducing unemployment over controlling prices",
+        "start": 0,
+        "end": 78,
+        "id": "post:C1",
+        "source_id": "post",
+        "attribution": "self",
+        "attributed_source_id": "post",
+        "endorsement": "asserted",
+        "stance": "supports",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "unresolved_exact_span_mismatch",
+        "factual_verdict": null,
+        "execution": null,
+        "evidence": null,
+        "engine_statement_id": null,
+        "evidence_ref": null
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "The government should prioritize reducing unemployment over controlling prices.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "7d7b8ebd-3f22-4b43-88bd-f44832bbdd75",
+    "relationships": [
+      {
+        "source_id": "post",
+        "analysis_id": "7d7b8ebd-3f22-4b43-88bd-f44832bbdd75",
+        "engine_link_id": "L1",
+        "binding_status": "held_unbound_required_statement",
+        "mention_ids": [],
+        "factual_gate": null,
+        "ere_status": "withheld",
+        "assessment": null
+      }
+    ],
+    "engine_only_statements": [
+      {
+        "text": "The government should prioritize reducing unemployment",
+        "start": 0,
+        "end": 54,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "non_quantitative",
+        "negated": false,
+        "date_context": "none",
+        "subject_context": "self"
+      },
+      {
+        "text": "controlling prices",
+        "start": 60,
+        "end": 78,
+        "id": "C2",
+        "assertion_mode": "alternative",
+        "statement_type": "non_quantitative",
+        "negated": false,
+        "date_context": "none",
+        "subject_context": "C1"
+      }
+    ],
+    "error": null
+  },
+  {
+    "source_id": "c1",
+    "author": "Participant A",
+    "reply_to": "post",
+    "text": "Helping people find work should come first.",
+    "source_sha256": "06b17cff936c0e119cf00ef7e137cde61ccd5cefe8ad489d3c54bc563877599d",
+    "comment_stance": "supports",
+    "relevance": "relevant",
+    "content_types": [
+      "factual_assertion",
+      "opinion"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "classification:type_factual_assertion",
+        "reason": "low_selected_probability",
+        "probability": 0.54
+      },
+      {
+        "field": "spans:end_1",
+        "reason": "low_selected_probability",
+        "probability": 0.58
+      }
+    ],
+    "mentions": [
+      {
+        "text": "Helping people find work should come first",
+        "start": 0,
+        "end": 42,
+        "id": "c1:C1",
+        "source_id": "c1",
+        "attribution": "self",
+        "attributed_source_id": "c1",
+        "endorsement": "asserted",
+        "stance": "supports",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C1",
+          "status": "skipped",
+          "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+          "resolved_text": null,
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "c1",
+          "analysis_id": "9445746e-f6ce-46ca-baa1-b3aadcd1a386",
+          "statement_id": "C1",
+          "result_id": null
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "Helping people find work should come first.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "9445746e-f6ce-46ca-baa1-b3aadcd1a386",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c2",
+    "author": "Participant B",
+    "reply_to": "post",
+    "text": "Protecting purchasing power matters more.",
+    "source_sha256": "22b11a4a2041697e7e7972e2e5e97b2a77814567277151eb3c744064580608b0",
+    "comment_stance": "refutes",
+    "relevance": "relevant",
+    "content_types": [
+      "factual_assertion",
+      "opinion"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "classification:type_factual_assertion",
+        "reason": "low_selected_probability",
+        "probability": 0.56
+      }
+    ],
+    "mentions": [
+      {
+        "text": "Protecting purchasing power matters more",
+        "start": 0,
+        "end": 40,
+        "id": "c2:C1",
+        "source_id": "c2",
+        "attribution": "self",
+        "attributed_source_id": "c2",
+        "endorsement": "asserted",
+        "stance": "refutes",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C1",
+          "status": "skipped",
+          "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+          "resolved_text": null,
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "c2",
+          "analysis_id": "0cc8148d-8c79-4f7b-b96d-7ff77ed687c0",
+          "statement_id": "C1",
+          "result_id": null
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "Protecting purchasing power matters more.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "0cc8148d-8c79-4f7b-b96d-7ff77ed687c0",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c3",
+    "author": "Participant C",
+    "reply_to": "post",
+    "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+    "source_sha256": "2df6d34bda86f59361fa15b01cceadbd37fd1e0a8507aab485784304a4325644",
+    "comment_stance": "refutes",
+    "relevance": "relevant",
+    "content_types": [
+      "argument",
+      "factual_assertion",
+      "opinion"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "spans:slot_3",
+        "reason": "duplicate_source_span"
+      },
+      {
+        "field": "claims",
+        "reason": "initial_count_retained_mismatch",
+        "initial_count": 3,
+        "retained_count": 2
+      },
+      {
+        "field": "classification:count",
+        "reason": "low_selected_probability",
+        "probability": 0.64
+      },
+      {
+        "field": "spans:end_3",
+        "reason": "low_selected_probability",
+        "probability": 0.56
+      }
+    ],
+    "mentions": [
+      {
+        "text": "Prices rose more than 2% from May to June 2020",
+        "start": 0,
+        "end": 46,
+        "id": "c3:C1",
+        "source_id": "c3",
+        "attribution": "self",
+        "attributed_source_id": "c3",
+        "endorsement": "asserted",
+        "stance": "neutral",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C1",
+          "status": "needs_clarification",
+          "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+          "resolved_text": "Prices rose more than 2% from May to June 2020",
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C1",
+        "evidence_ref": {
+          "source_id": "c3",
+          "analysis_id": "5d3bf852-17d6-4a97-97a4-cfbe32e1ae46",
+          "statement_id": "C1",
+          "result_id": null
+        }
+      },
+      {
+        "text": "inflation must come first",
+        "start": 51,
+        "end": 76,
+        "id": "c3:C2",
+        "source_id": "c3",
+        "attribution": "self",
+        "attributed_source_id": "c3",
+        "endorsement": "asserted",
+        "stance": "refutes",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "bound",
+        "factual_verdict": null,
+        "execution": {
+          "statement_id": "C2",
+          "status": "skipped",
+          "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+          "resolved_text": null,
+          "source_context": {},
+          "result_id": null
+        },
+        "evidence": null,
+        "engine_statement_id": "C2",
+        "evidence_ref": {
+          "source_id": "c3",
+          "analysis_id": "5d3bf852-17d6-4a97-97a4-cfbe32e1ae46",
+          "statement_id": "C2",
+          "result_id": null
+        }
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "5d3bf852-17d6-4a97-97a4-cfbe32e1ae46",
+    "relationships": [
+      {
+        "source_id": "c3",
+        "analysis_id": "5d3bf852-17d6-4a97-97a4-cfbe32e1ae46",
+        "engine_link_id": "L1",
+        "binding_status": "bound",
+        "mention_ids": [
+          "c3:C1",
+          "c3:C2"
+        ],
+        "factual_gate": "unsupported",
+        "ere_status": "unsupported",
+        "assessment": {
+          "link_id": "L1",
+          "required_statement_ids": [
+            "C1",
+            "C2"
+          ],
+          "gate": "unsupported",
+          "reason": "This relationship structure is not supported for factual gating.",
+          "assessment_status": "not_assessed",
+          "ere_status": "unsupported",
+          "ere_code": null,
+          "ere_message": null,
+          "ere_request": null,
+          "ere_response": null
+        }
+      }
+    ],
+    "engine_only_statements": [],
+    "error": null
+  },
+  {
+    "source_id": "c4",
+    "author": "Participant D",
+    "reply_to": "post",
+    "text": "It depends on how severe each problem is.",
+    "source_sha256": "e0df558c3b86686da5e8f1221a8cbbead11ef9d7db161e54c3b6b527aec9bbed",
+    "comment_stance": "neutral",
+    "relevance": "relevant",
+    "content_types": [
+      "argument",
+      "factual_assertion",
+      "opinion",
+      "reaction"
+    ],
+    "classifier_status": "partial",
+    "uncertainties": [
+      {
+        "field": "classification:type_argument",
+        "reason": "low_selected_probability",
+        "probability": 0.59
+      },
+      {
+        "field": "classification:type_factual_assertion",
+        "reason": "low_selected_probability",
+        "probability": 0.52
+      },
+      {
+        "field": "classification:type_opinion",
+        "reason": "low_selected_probability",
+        "probability": 0.52
+      }
+    ],
+    "mentions": [
+      {
+        "text": "It depends on how severe each problem is",
+        "start": 0,
+        "end": 40,
+        "id": "c4:C1",
+        "source_id": "c4",
+        "attribution": "self",
+        "attributed_source_id": "c4",
+        "endorsement": "asserted",
+        "stance": "neutral",
+        "routing_status": "candidate_for_engine",
+        "binding_status": "unresolved_exact_span_mismatch",
+        "factual_verdict": null,
+        "execution": null,
+        "evidence": null,
+        "engine_statement_id": null,
+        "evidence_ref": null
+      }
+    ],
+    "route": true,
+    "request": {
+      "text": "It depends on how severe each problem is.",
+      "input_type": "single_claim",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "analysis_id": "f048646a-26fa-494e-9900-a345ad802ae4",
+    "relationships": [],
+    "engine_only_statements": [],
+    "error": null
+  }
+]

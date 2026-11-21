@@ -1,0 +1,15 @@
+{
+  "captured_at": "2026-11-21T10:24:38.050667+00:00",
+  "image_name": "antagonist-discussion-eval-api",
+  "image_id": "sha256:181845b621f2aa4f3777dc57cd23f3a41202b8f28cd3b6f1b308aaa43ba7fdc1",
+  "image_created": "2026-11-21T10:21:33.739838002Z",
+  "exit_code": 0,
+  "audit": {
+    "scope": "first-party application files; third-party .venv excluded",
+    "file_count": 110,
+    "violations": [],
+    "passed": true,
+    "component": "api",
+    "expected_entrypoint_present": true
+  }
+}

@@ -1,0 +1,1132 @@
+{
+  "status": 200,
+  "path": "/api/v1/discussions/9a4580e2eb72a3f88ac8adfa3140311f",
+  "body": {
+    "schema_version": "discussion-1.0",
+    "job_id": "9a4580e2eb72a3f88ac8adfa3140311f",
+    "input_revision": "ceed541f6226ee28dd8ff340cc6dcdd254ef47dd2a90b22b80e8781830c9eb5d",
+    "revision": 139,
+    "status": "running",
+    "created_at": "2026-11-21T10:33:09.181361Z",
+    "updated_at": "2026-11-21T10:33:43.759325Z",
+    "expires_at": "2026-11-28T10:33:09.181361Z",
+    "deadline_at": "2026-11-21T12:33:09.181361Z",
+    "time_context": {
+      "analyzed_at": "2026-11-21T10:33:09.181361Z",
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    },
+    "request": {
+      "schema_version": "discussion-1.0",
+      "main_post": {
+        "id": "post",
+        "author": "Post author",
+        "text": "The government should prioritize reducing unemployment over controlling prices.",
+        "reply_to": null
+      },
+      "comments": [
+        {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "Helping people find work should come first.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_2",
+          "author": "Participant B",
+          "text": "Protecting purchasing power matters more.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_3",
+          "author": "Participant C",
+          "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+          "reply_to": "post"
+        },
+        {
+          "id": "comment_4",
+          "author": "Participant D",
+          "text": "It depends on how severe each problem is.",
+          "reply_to": "post"
+        }
+      ],
+      "reference_date": "2026-11-19",
+      "time_zone": "UTC"
+    },
+    "stages": [
+      {
+        "id": "classify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:post",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_1",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_2",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_3",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_3",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "classify:comment_4",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "verify:comment_4",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "assemble",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "support",
+        "status": "completed",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "oppose",
+        "status": "running",
+        "attempts": 1,
+        "error_code": null
+      },
+      {
+        "id": "arbiter",
+        "status": "pending",
+        "attempts": 0,
+        "error_code": null
+      }
+    ],
+    "result": {
+      "schema_version": "discussion-1.0",
+      "target": {
+        "source_id": "post",
+        "author": "Post author",
+        "text": "The government should prioritize reducing unemployment over controlling prices.",
+        "kind": "normative"
+      },
+      "sources": [
+        {
+          "source": {
+            "id": "post",
+            "author": "Post author",
+            "text": "The government should prioritize reducing unemployment over controlling prices.",
+            "reply_to": null
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "normative",
+            "uncertainties": [
+              "spans:start_1: low_selected_probability",
+              "spans:end_1: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "post:C1",
+              "source_id": "post",
+              "text": "The government should prioritize reducing unemployment over controlling prices",
+              "start": 0,
+              "end": 78,
+              "attribution": "self",
+              "attributed_source_id": "post",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "unmatched",
+              "statement_id": null
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "14e3e477-90fe-58d1-8c21-107da24a238e",
+            "execution_mode": "live",
+            "submitted_text": "The government should prioritize reducing unemployment over controlling prices.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "The government should prioritize reducing unemployment over controlling prices.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "The government should prioritize reducing unemployment",
+                  "start": 0,
+                  "end": 54,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                },
+                {
+                  "text": "controlling prices",
+                  "start": 60,
+                  "end": 78,
+                  "id": "C2",
+                  "assertion_mode": "alternative",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "C1"
+                }
+              ],
+              "links": [
+                {
+                  "id": "L1",
+                  "premise_ids": [
+                    "C1"
+                  ],
+                  "conclusion_id": "C2",
+                  "premise_combination": "all_of",
+                  "relation": "contrast",
+                  "inference_kind": "unspecified",
+                  "polarity": "positive",
+                  "connective": null,
+                  "assessment_status": "not_assessed",
+                  "matched_rule_id": null
+                }
+              ],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "incomplete",
+                "outside_statement_spans": [
+                  {
+                    "text": " over ",
+                    "start": 54,
+                    "end": 60
+                  },
+                  {
+                    "text": ".",
+                    "start": 78,
+                    "end": 79
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "C2:missing connective provenance",
+                "attributes_C2:C2_subject",
+                "count:count",
+                "joint_relation_C1:marker",
+                "model flagged incomplete/uncertain clause coverage",
+                "spans:end_1",
+                "spans:end_2",
+                "spans:start_2"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 7,
+                "input_tokens": 9936,
+                "output_tokens": 1361
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              },
+              {
+                "statement_id": "C2",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [
+              {
+                "link_id": "L1",
+                "required_statement_ids": [
+                  "C1",
+                  "C2"
+                ],
+                "gate": "unsupported",
+                "reason": "This relationship structure is not supported for factual gating.",
+                "assessment_status": "not_assessed",
+                "ere_status": "unsupported",
+                "ere_code": null,
+                "ere_message": null,
+                "ere_request": null,
+                "ere_response": null
+              }
+            ],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:33:09.181361Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_1",
+            "author": "Participant A",
+            "text": "Helping people find work should come first.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "complete",
+            "stance": "supports",
+            "relevance": "relevant",
+            "content_types": [
+              "factual_assertion",
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": []
+          },
+          "mentions": [
+            {
+              "id": "comment_1:C1",
+              "source_id": "comment_1",
+              "text": "Helping people find work should come first",
+              "start": 0,
+              "end": 42,
+              "attribution": "self",
+              "attributed_source_id": "comment_1",
+              "endorsement": "asserted",
+              "stance": "supports",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "5e0bb31d-c16d-5c23-aa36-dffeb110b9f6",
+            "execution_mode": "live",
+            "submitted_text": "Helping people find work should come first.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Helping people find work should come first.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Helping people find work should come first",
+                  "start": 0,
+                  "end": 42,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "none"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 42,
+                    "end": 43
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "attributes_C1:C1_subject"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 5,
+                "input_tokens": 5033,
+                "output_tokens": 635
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:33:09.181361Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "completed",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_2",
+            "author": "Participant B",
+            "text": "Protecting purchasing power matters more.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "classification:type_factual_assertion: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_2:C1",
+              "source_id": "comment_2",
+              "text": "Protecting purchasing power matters more",
+              "start": 0,
+              "end": 40,
+              "attribution": "self",
+              "attributed_source_id": "comment_2",
+              "endorsement": "asserted",
+              "stance": "refutes",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "1b27bda8-4716-51ed-83c1-7a1631636cf8",
+            "execution_mode": "live",
+            "submitted_text": "Protecting purchasing power matters more.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Protecting purchasing power matters more.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Protecting purchasing power matters more",
+                  "start": 0,
+                  "end": 40,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ".",
+                    "start": 40,
+                    "end": 41
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 5,
+                "input_tokens": 4831,
+                "output_tokens": 603
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:33:09.181361Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_3",
+            "author": "Participant C",
+            "text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "refutes",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "factual_assertion",
+              "opinion"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "spans:slot_3: duplicate_source_span",
+              "claims: initial_count_retained_mismatch",
+              "classification:count: low_selected_probability",
+              "spans:end_3: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_3:C1",
+              "source_id": "comment_3",
+              "text": "Prices rose more than 2% from May to June 2020",
+              "start": 0,
+              "end": 46,
+              "attribution": "self",
+              "attributed_source_id": "comment_3",
+              "endorsement": "asserted",
+              "stance": "neutral",
+              "binding_status": "bound",
+              "statement_id": "C1"
+            },
+            {
+              "id": "comment_3:C2",
+              "source_id": "comment_3",
+              "text": "inflation must come first",
+              "start": 51,
+              "end": 76,
+              "attribution": "self",
+              "attributed_source_id": "comment_3",
+              "endorsement": "asserted",
+              "stance": "refutes",
+              "binding_status": "bound",
+              "statement_id": "C2"
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "cec0d501-8b19-5492-8307-9be1c2f35b91",
+            "execution_mode": "live",
+            "submitted_text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+            "snapshot_id": null,
+            "model_version": "cross-encoder-16cd8f0835fdc919",
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "Prices rose more than 2% from May to June 2020, so inflation must come first.",
+              "status": "partial",
+              "statements": [
+                {
+                  "text": "Prices rose more than 2% from May to June 2020",
+                  "start": 0,
+                  "end": 46,
+                  "id": "C1",
+                  "assertion_mode": "asserted",
+                  "statement_type": "historical_numeric",
+                  "negated": false,
+                  "date_context": "self",
+                  "subject_context": "self"
+                },
+                {
+                  "text": "inflation must come first",
+                  "start": 51,
+                  "end": 76,
+                  "id": "C2",
+                  "assertion_mode": "asserted",
+                  "statement_type": "non_quantitative",
+                  "negated": false,
+                  "date_context": "none",
+                  "subject_context": "self"
+                }
+              ],
+              "links": [
+                {
+                  "id": "L1",
+                  "premise_ids": [
+                    "C1"
+                  ],
+                  "conclusion_id": "C2",
+                  "premise_combination": "all_of",
+                  "relation": "asserted_inference",
+                  "inference_kind": "unspecified",
+                  "polarity": "positive",
+                  "connective": null,
+                  "assessment_status": "not_assessed",
+                  "matched_rule_id": null
+                }
+              ],
+              "disjunction": [],
+              "coverage": {
+                "model_assessment": "complete",
+                "outside_statement_spans": [
+                  {
+                    "text": ", so ",
+                    "start": 46,
+                    "end": 51
+                  },
+                  {
+                    "text": ".",
+                    "start": 76,
+                    "end": 77
+                  }
+                ],
+                "completeness_certified": false,
+                "reason": "All source spans retained; semantic completeness requires evaluation/review."
+              },
+              "uncertainties": [
+                "C2:missing connective provenance",
+                "groups:coverage",
+                "joint_relation_C1:marker"
+              ],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "argument-v2-refined",
+                "mode": "raw",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 9,
+                "input_tokens": 29511,
+                "output_tokens": 3114
+              }
+            },
+            "executions": [
+              {
+                "statement_id": "C1",
+                "status": "needs_clarification",
+                "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+                "resolved_text": "Prices rose more than 2% from May to June 2020",
+                "source_context": {},
+                "result_id": null
+              },
+              {
+                "statement_id": "C2",
+                "status": "skipped",
+                "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+                "resolved_text": null,
+                "source_context": {},
+                "result_id": null
+              }
+            ],
+            "relationships": [
+              {
+                "link_id": "L1",
+                "required_statement_ids": [
+                  "C1",
+                  "C2"
+                ],
+                "gate": "unsupported",
+                "reason": "This relationship structure is not supported for factual gating.",
+                "assessment_status": "not_assessed",
+                "ere_status": "unsupported",
+                "ere_code": null,
+                "ere_message": null,
+                "ere_request": null,
+                "ere_response": null
+              }
+            ],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:33:09.181361Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        },
+        {
+          "source": {
+            "id": "comment_4",
+            "author": "Participant D",
+            "text": "It depends on how severe each problem is.",
+            "reply_to": "post"
+          },
+          "classification": {
+            "status": "partial",
+            "stance": "neutral",
+            "relevance": "relevant",
+            "content_types": [
+              "argument",
+              "opinion",
+              "reaction"
+            ],
+            "inflammatory_present": false,
+            "target_kind": "unclear",
+            "uncertainties": [
+              "classification:count: low_selected_probability",
+              "classification:type_argument: low_selected_probability",
+              "classification:type_factual_assertion: low_selected_probability",
+              "classification:type_opinion: low_selected_probability"
+            ]
+          },
+          "mentions": [
+            {
+              "id": "comment_4:C1",
+              "source_id": "comment_4",
+              "text": "It depends on how severe each problem is",
+              "start": 0,
+              "end": 40,
+              "attribution": "self",
+              "attributed_source_id": "comment_4",
+              "endorsement": "asserted",
+              "stance": "neutral",
+              "binding_status": "unmatched",
+              "statement_id": null
+            }
+          ],
+          "analysis": {
+            "schema_version": "0.10.0",
+            "analysis_id": "b66a8459-c324-5857-8d51-3f6747c86e88",
+            "execution_mode": "live",
+            "submitted_text": "It depends on how severe each problem is.",
+            "snapshot_id": null,
+            "model_version": null,
+            "verifier_version": "fred-calculations-5",
+            "catalog_version": "fred-calculations-5",
+            "claim_results": [],
+            "argument": {
+              "schema_version": "argument-1.0",
+              "submitted_text": "It depends on how severe each problem is.",
+              "status": "no_claims",
+              "statements": [],
+              "links": [],
+              "disjunction": [],
+              "coverage": {
+                "completeness_certified": false,
+                "reason": "No asserted or hypothetical economic proposition selected",
+                "unhandled_text": "It depends on how severe each problem is."
+              },
+              "uncertainties": [],
+              "provenance": {
+                "model": "jev-1.14.0",
+                "adapter": "refined",
+                "prompt_version": "argument-refined-time-2",
+                "compiler_version": "jev-separated-layers-v2-last-month",
+                "model_calls": 1,
+                "input_tokens": 605,
+                "output_tokens": 73
+              }
+            },
+            "executions": [],
+            "relationships": [],
+            "warnings": [
+              "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+              "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+              "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+            ],
+            "time_context": {
+              "analyzed_at": "2026-11-21T10:33:09.181361Z",
+              "reference_date": "2026-11-19",
+              "time_zone": "UTC",
+              "reference_source": "user_supplied",
+              "week_starts_on": "Monday",
+              "observation_policy": "exact_periods"
+            }
+          },
+          "status": "partial",
+          "error_code": null
+        }
+      ],
+      "citations": [
+        {
+          "id": "source:post",
+          "kind": "source",
+          "source_id": "post",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Post author: original contribution"
+        },
+        {
+          "id": "source:comment_1",
+          "kind": "source",
+          "source_id": "comment_1",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant A: original contribution"
+        },
+        {
+          "id": "claim:comment_1:C1",
+          "kind": "claim",
+          "source_id": "comment_1",
+          "analysis_id": "5e0bb31d-c16d-5c23-aa36-dffeb110b9f6",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_1 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_2",
+          "kind": "source",
+          "source_id": "comment_2",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant B: original contribution"
+        },
+        {
+          "id": "claim:comment_2:C1",
+          "kind": "claim",
+          "source_id": "comment_2",
+          "analysis_id": "1b27bda8-4716-51ed-83c1-7a1631636cf8",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_2 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "source:comment_3",
+          "kind": "source",
+          "source_id": "comment_3",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant C: original contribution"
+        },
+        {
+          "id": "claim:comment_3:C1",
+          "kind": "claim",
+          "source_id": "comment_3",
+          "analysis_id": "cec0d501-8b19-5492-8307-9be1c2f35b91",
+          "statement_id": "C1",
+          "relationship_id": null,
+          "label": "comment_3 / C1: factual execution (may be unresolved)"
+        },
+        {
+          "id": "claim:comment_3:C2",
+          "kind": "claim",
+          "source_id": "comment_3",
+          "analysis_id": "cec0d501-8b19-5492-8307-9be1c2f35b91",
+          "statement_id": "C2",
+          "relationship_id": null,
+          "label": "comment_3 / C2: factual execution (may be unresolved)"
+        },
+        {
+          "id": "relationship:comment_3:L1",
+          "kind": "relationship",
+          "source_id": "comment_3",
+          "analysis_id": "cec0d501-8b19-5492-8307-9be1c2f35b91",
+          "statement_id": null,
+          "relationship_id": "L1",
+          "label": "comment_3 / L1: factual gate and optional statistical context"
+        },
+        {
+          "id": "source:comment_4",
+          "kind": "source",
+          "source_id": "comment_4",
+          "analysis_id": null,
+          "statement_id": null,
+          "relationship_id": null,
+          "label": "Participant D: original contribution"
+        }
+      ],
+      "roles": {
+        "support": {
+          "status": "completed",
+          "role": "support",
+          "summary": [
+            {
+              "text": "The discussion addresses the normative question of whether the government should prioritize reducing unemployment over controlling prices, supported by the post author and Participant A, who emphasize the value of helping people find work.",
+              "citation_ids": [
+                "source:post",
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            },
+            {
+              "text": "In opposition, Participant B and Participant C argue that safeguarding purchasing power and curbing inflation should take precedence, while Participant D suggests that priority depends on the relative severity of each condition.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1",
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1",
+                "source:comment_4"
+              ]
+            }
+          ],
+          "contributions": [
+            {
+              "source_id": "post",
+              "summary": {
+                "text": "The post author states a normative stance that the government ought to prioritize lowering unemployment rather than controlling prices.",
+                "citation_ids": [
+                  "source:post"
+                ]
+              },
+              "assessment": {
+                "text": "This contribution presents a policy preference. Its statements were not evaluated for historical numerical accuracy by the factual engine.",
+                "citation_ids": [
+                  "source:post"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_1",
+              "summary": {
+                "text": "Participant A supports prioritizing employment, asserting that helping people find work should come first.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1"
+                ]
+              },
+              "assessment": {
+                "text": "The statement represents a normative value judgment; factual execution was skipped because the verification engine only assesses asserted historical numerical claims.",
+                "citation_ids": [
+                  "source:comment_1",
+                  "claim:comment_1:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_2",
+              "summary": {
+                "text": "Participant B opposes the target, arguing that protecting purchasing power is more important than prioritizing unemployment.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              },
+              "assessment": {
+                "text": "This assertion expresses a policy preference. Factual execution was skipped because non-quantitative normative statements fall outside the engine's numerical verification scope.",
+                "citation_ids": [
+                  "source:comment_2",
+                  "claim:comment_2:C1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_3",
+              "summary": {
+                "text": "Participant C contends that inflation must come first, claiming that prices rose by more than 2% between May and June 2020.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1",
+                  "claim:comment_3:C2",
+                  "relationship:comment_3:L1"
+                ]
+              },
+              "assessment": {
+                "text": "The numerical claim regarding price increases resulted in needs_clarification because it could not be safely grounded without specification of the measure, dates, or calculation. The policy recommendation was skipped by the factual engine, and the inference relationship was unsupported for factual gating.",
+                "citation_ids": [
+                  "source:comment_3",
+                  "claim:comment_3:C1",
+                  "claim:comment_3:C2",
+                  "relationship:comment_3:L1"
+                ]
+              }
+            },
+            {
+              "source_id": "comment_4",
+              "summary": {
+                "text": "Participant D adopts a conditional stance, asserting that the policy choice depends on how severe each economic problem is.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              },
+              "assessment": {
+                "text": "This remark expresses an unresolved conditional criterion rather than an absolute prioritization, and it was not bound to a quantitative verification check.",
+                "citation_ids": [
+                  "source:comment_4"
+                ]
+              }
+            }
+          ],
+          "conclusion": [
+            {
+              "text": "The supporting case rests on the normative principle that job creation should take precedence in governmental policy, directly echoed by Participant A's focus on employment.",
+              "citation_ids": [
+                "source:post",
+                "source:comment_1",
+                "claim:comment_1:C1"
+              ]
+            },
+            {
+              "text": "This priority faces explicit counter-arguments favoring price stability from Participant B and Participant C, though Participant C's factual premise regarding 2020 price rises remains ungrounded and Participant D indicates that priority should remain contingent on economic severity.",
+              "citation_ids": [
+                "source:comment_2",
+                "claim:comment_2:C1",
+                "source:comment_3",
+                "claim:comment_3:C1",
+                "claim:comment_3:C2",
+                "relationship:comment_3:L1",
+                "source:comment_4"
+              ]
+            }
+          ],
+          "model": "gemini-3.8-flash",
+          "prompt_version": "discussion-grounded-roles-3",
+          "error_code": null,
+          "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+          "input_tokens": 4285,
+          "output_tokens": 1615,
+          "semantic_status": "not_evaluated"
+        },
+        "oppose": {
+          "status": "pending",
+          "role": "oppose",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        },
+        "arbiter": {
+          "status": "pending",
+          "role": "arbiter",
+          "summary": [],
+          "contributions": [],
+          "conclusion": [],
+          "model": null,
+          "prompt_version": null,
+          "error_code": null,
+          "evidence_revision": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "semantic_status": "not_evaluated"
+        }
+      },
+      "evidence_revision": "70e3bad42ab6c79d805cb0ccd67800aaf9bb8a58d34866fa78b9a18afa8d5bff",
+      "warnings": [
+        "Supplied author labels identify sources, not authenticated people.",
+        "Classification and expressed stance are model interpretations, not factual verdicts.",
+        "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+        "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+        "ERE is optional frozen in-sample statistical context; relationship validity and causation remain unassessed.",
+        "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+      ]
+    },
+    "error_code": null,
+    "warnings": [],
+    "status_url": "/api/v1/discussions/9a4580e2eb72a3f88ac8adfa3140311f"
+  }
+}
