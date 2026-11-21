@@ -1,5 +1,10 @@
 # Harel — workstream
 
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](../milestones/ms4/STATUS_MS4.md).
+Discussion Live is published with passing CI; ERE research, independent evaluation,
+production monitoring, cloud validation and submission work remain partial/open.
+This does not change existing team assignments or the finished MS3 audit.
+
 **Current workstream · reconciled November 12, 2026.** See the [team allocation](README.md)
 and [MS3 task board](../PROJECT_TRACKER.md#task-board).
 

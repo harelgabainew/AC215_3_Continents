@@ -1,5 +1,10 @@
 # Analysis API
 
+**MS4 publication:** Implemented behavior and remaining original-plan work are
+tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+passed all GitHub Tests jobs; cloud deployment and independent model acceptance
+remain separate. The detailed component commands below remain authoritative.
+
 The API accepts one person's argument, extracts its statements with Jev, retrieves
 metadata for each eligible factual claim, compiles native checks, fetches bounded
 FRED observations and runs the existing deterministic verifiers. Relationship

@@ -1,5 +1,10 @@
 # Antagonist frontend
 
+**MS4 publication:** Implemented behavior and remaining original-plan work are
+tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+passed all GitHub Tests jobs; cloud deployment and independent model acceptance
+remain separate. The detailed component commands below remain authoritative.
+
 `apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. **Discussion · Live** is a separate structured discussion/job workflow, enabled by the backend's capability response. **Discussion · Demo** and **Screenshot · Demo** retain their original behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
@@ -313,7 +318,7 @@ There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8c
 
 CI also scans the shipped Nginx image with digest-pinned Trivy and fails on high/critical findings, including those without fixes. That scan runs even if the dependency audit fails, unless the job is cancelled, so one failure does not hide the other check. Node, Playwright and Nginx base images are pinned by digest. Review updates monthly and when advisories appear: resolve the desired tag with `docker buildx imagetools inspect`, update its digest, rebuild, run both browser suites, and rerun the container scan before committing. Keep the Playwright image version aligned with its npm package; review screenshot changes explicitly.
 
-The checks are named `data-integrity`, `offline`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's current plan does not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The work was developed on `refactor/canonical-frontend`; the [October 17 release record](../../docs/milestones/ms2/frontend-integration-2026-10-17.md) describes the publication scope and validation.
+The current checks are `data-integrity`, `offline`, `ere-offline`, `infrastructure`, `backend-coverage`, `frontend-browser`, `frontend-integration` and `frontend-security`. On 2026-10-17, GitHub returned HTTP 403 for branch protection because the private repository's plan at that time did not support it. Workflows run on push/PR, but required-check merge enforcement cannot be claimed until repository settings support and enable those checks. The original frontend work was developed on `refactor/canonical-frontend`; the [October 17 release record](../../docs/milestones/ms2/frontend-integration-2026-10-17.md) preserves that publication scope and validation.
 
 ## Next integration boundary
 

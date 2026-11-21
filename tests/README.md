@@ -1,5 +1,10 @@
 # Tests
 
+**MS4 publication:** Implemented behavior and remaining original-plan work are
+tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+passed all GitHub Tests jobs; cloud deployment and independent model acceptance
+remain separate. The detailed component commands below remain authoritative.
+
 ## Backend coverage and Discussion infrastructure
 
 `scripts/run_backend_coverage.py api|rag|ere` runs the corresponding existing

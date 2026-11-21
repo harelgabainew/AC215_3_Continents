@@ -6,9 +6,9 @@ implemented behavior from demos, historical results and planned capabilities.
 
 ## Validation before publication
 
-Run the relevant checks in the [test guide](tests/README.md). The four application
-CI jobs are `offline`, `frontend-browser`, `frontend-integration` and
-`frontend-security`. The independent `data-integrity` job checks the versioned
+Run the relevant checks in the [test guide](tests/README.md). The current Tests workflow has eight jobs: `offline`, `ere-offline`,
+`data-integrity`, `infrastructure`, `frontend-browser`, `frontend-integration`,
+`frontend-security` and `backend-coverage`. The independent `data-integrity` job checks the versioned
 source-data inventory and DVC pointer bytes without credentials; it does not prove
 cloud availability. Run `python scripts/check_data_integrity.py` locally and see
 the [data guide](data/README.md) before intentionally refreshing its manifest.

@@ -1,5 +1,9 @@
 # Frozen API v6 and web v3 handoff artifacts
 
+**Superseded web runtime:** The later [publication QA](../../../main-release-qa-2026-11-21/README.md)
+replaces the web image with the patched `206e190c…` digest. Use current main and the
+[operator handoff](../../../../../../../infra/runbooks/discussion-cloud-handoff.md); the earlier source archive below is historical. API/model artifacts are unchanged.
+
 The changes are uncommitted and unpushed. The recorded Git HEAD alone does not
 contain this integration. The source-only owner archive and per-file manifest
 are identified by [the packaging receipt](owner-handoff-package.json). Transfer

@@ -1,5 +1,10 @@
 # MS4 — implementation and evidence
 
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](STATUS_MS4.md).
+Discussion Live is published with passing CI; ERE research, independent evaluation,
+production monitoring, cloud validation and submission work remain partial/open.
+This does not change existing team assignments or the finished MS3 audit.
+
 **November 21 — Discussion Live follow-up:** the bounded local preview is enabled
 at http://127.0.0.1:5175, with the existing design, editable Load example and three
 Vertex report roles. [Current evidence](evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
@@ -14,7 +19,7 @@ Start with the [workflow](../../architecture/discussion-verification-flow.md) an
 [updated status table](DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates).
 Tested artifacts are published to the existing registry. Cloud deployment remains
 blocked by team Pulumi state/IAM access; the [owner-run handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
-records exact remaining work. No new hosted release, Git commit or push occurred.
+records exact remaining work. Main publication and the later web security fix are complete at `56a0c2d`; all GitHub Tests jobs passed. No new hosted release occurred.
 
 **November 21 — integration plan:** start with the [full Discussion Live integration plan](DISCUSSION_LIVE_INTEGRATION_PLAN.md)
 for the proposed workflow, contracts/API, durable jobs, frontend, Docker, Pulumi,

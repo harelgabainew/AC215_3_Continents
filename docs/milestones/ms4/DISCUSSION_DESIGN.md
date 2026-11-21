@@ -1,6 +1,10 @@
 # Discussion participants, AI roles and first implementation slice
 
-**Design direction recorded November 19, 2026. Discussion functionality remains planned.**
+**November 21 implementation:** The original design below is preserved. Discussion
+Live now runs through durable jobs and three Vertex roles; see the [implemented flow](../../architecture/discussion-verification-flow.md)
+and [original-plan gaps](STATUS_MS4.md). This is not a new participant/persona generator.
+
+**Original design direction recorded November 19, 2026; historical proposal details follow.**
 This document makes the user-approved direction concrete and answers the TA's
 question about who the "people" are, who creates them and what makes them different.
 The detailed fields, bounds and acceptance protocol below are implementation

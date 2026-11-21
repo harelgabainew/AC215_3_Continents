@@ -1,5 +1,11 @@
 # Metadata retrieval
 
+**MS4 release status, November 21:** Discussion Live reuses this retrieval service.
+The approved reranker image is published, but the recorded cloud deployment still
+has reranking off. Restoration needs the existing-stack owner and live search
+validation; follow the [cloud handoff](../../infra/runbooks/discussion-cloud-handoff.md).
+Local/CI checks do not establish cloud activation or new held-out retrieval quality.
+
 The pinned `configs/fred_catalog.json` contains metadata for 1,000 popular FRED
 series. Explicit `scripts/refresh_fred_catalog.py` refreshes it using a FRED key;
 startup does not call FRED or fetch numerical observations.

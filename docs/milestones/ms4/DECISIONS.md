@@ -1,8 +1,8 @@
 # MS4 discussion decisions
 
-**Recorded November 19, 2026.** This records Harel's direction in the conversation
-and separates it from engineering proposals. It does not record teammate approval,
-working discussion functionality or a completed MS4 acceptance gate.
+**Original direction recorded November 19; current dispositions reconciled November 21.**
+User choices and executed implementation are distinguished from teammate approval
+and broad milestone acceptance. See [current status](STATUS_MS4.md).
 
 ## Confirmed product direction
 
@@ -19,14 +19,14 @@ proposal. That original requirement remains preserved in
 | ID | Decision or current disposition | Authority and remaining work |
 |---|---|---|
 | D1 | One explicit main post/argument plus supplied, attributed comments. The first version does not generate fictional discussion participants. | Harel's requested flow and approved role clarification. Structured manual input first is the implementation recommendation; parsing/import UX is not implemented. |
-| D2 | Stance, relevance, content properties and factual outcomes remain separate. Preserve mixed comments, attribution and uncertainty. | Approved design direction; exact field enums, label guide and numerical quality thresholds remain proposals to validate. |
-| D3 | Recommend a separate discussion request/response and endpoint, preserving the single-person route. | Engineering proposal from the plan; executable contracts and UI migration are still pending. |
+| D2 | Stance, relevance, content properties and factual outcomes remain separate. Preserve mixed comments, attribution and uncertainty. | Approved design direction; field enums/contracts are implemented; independently reviewed label definitions and general quality thresholds remain evaluation work. |
+| D3 | Separate discussion request/result/job API implemented, preserving the single-person route. | Implemented as discussion-1.0 job routes, exported schemas/types, runtime guards and a separate Live workspace. Existing /analyze and Demo are preserved. |
 | D4 | **Two separate roles/calls:** supporting case builder and opposing case builder, each receiving the same versioned evidence package. An arbiter receives both cases and their underlying evidence. | Harel's explicit November 19 change. Replaces the one-organizer proposal. A role can report insufficient evidence; no forced balanced case or winner. |
-| D5 | Case-generation and arbiter provider/model remain unselected. Different roles may use separate calls to the same model. | No generation capability, provider choice, training or independently trained model count is established by this design. Run a bounded feasibility check before integration. |
+| D5 | User selected Vertex Gemini 3.8 Flash for separate support, oppose and arbiter calls; Jev remains classification/extraction. | User approved up to US$5 validation. Actual bounded runs completed; US$0.811574 accounted. No independently trained role models or held-out quality acceptance claimed. |
 | D6 | Reuse current ERE only after factual gates and profile eligibility. Broader ERE improvement remains a separate scientific decision. | Existing runtime boundary; no new ERE method or expanded coverage selected here. |
 | D7 | Product arbiter and evaluation judge remain distinct responsibilities. | Preserve the plan's distinction; judge validation and any refusal-training model remain open. |
-| D8 | Begin with a labeled discussion-classification experiment; freeze expected outputs before model trials. | Approved next planning direction. Dataset size, acceptance thresholds, budgets and production monitoring choices still require evidence. |
-| D9–D11 | Course-source mapping, teammate ownership and release authority remain as recorded/open in the plan. | No new teammate assignment, meeting date, deployment approval or scope waiver inferred. |
+| D8 | Begin with a labeled discussion-classification experiment; freeze expected outputs before model trials. | Approved next planning direction. Development experiments and bounded runtime protocol executed; production quotas implemented. Independent acceptance data/thresholds and tested quality monitoring remain open. |
+| D9–D11 | Course-source mapping, teammate ownership and release authority remain as recorded/open in the plan. | User authorized main publication and deployment in the existing team project/state. Main publication/CI completed; cloud access remains blocked. No teammate assignment, lecture/mockup identification or scope waiver inferred. |
 
 ## TA feedback and design response
 
@@ -46,7 +46,7 @@ Our response is the [discussion design](DISCUSSION_DESIGN.md):
 - UI labels distinguish **Discussion participants**, **Supporting case**,
   **Opposing case** and **Assessment**.
 
-## First implementation checkpoint
+## Original November 19 implementation checkpoint (historical)
 
 Build the classification/attribution experiment first, using the design's proposed
 input/output shapes and a representative labeled set. Demonstrate one main post

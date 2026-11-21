@@ -1,14 +1,15 @@
 # MS4 implementation plan — The Antagonist
 
-**November 21 integration companion:** the [Discussion Live integration plan](DISCUSSION_LIVE_INTEGRATION_PLAN.md)
-details the current implementation sequence and acceptance gates. The latest user
-direction is to preserve **Discussion · Demo** and add **Discussion · Live**;
-that supersedes earlier replace-demo wording below. This broader plan remains the
-record of milestone requirements and other workstreams. The companion is a saved
-proposal, not completed production integration or model acceptance.
+**Current reconciliation — November 21:** Discussion Live is implemented,
+containerized and published on main at `56a0c2d`; all eight candidate GitHub Tests
+jobs passed. The original plan is **not complete**. See [the W0–W11 status and
+remaining-work review](STATUS_MS4.md) and [integration detail](DISCUSSION_LIVE_INTEGRATION_PLAN.md).
+Keep Discussion · Demo and add Discussion · Live; earlier replace-demo proposals
+are superseded. Original design goals and the November 16 baseline remain below
+as historical scope; current statuses are explicit in sections 11 and 13.
 
 **Prepared:** November 16, 2026, at Harel's request.  
-**Status:** Discussion implementation remains proposed; selected baseline/evaluation and relative-date work has dated evidence in the [MS4 index](README.md).  
+**Status:** Core local discussion delivered; scientific/evaluation/monitoring/submission work remains partial or open; hosted release is blocked by shared Pulumi/IAM access.
 **Source baseline:** main at `b27cbb49a3b0cabb8be92c571f35996213f4e20e`.  
 **Requirements:** [collected MS4 notes](MS4_NOTES.md), including all three input batches.  
 **Course authority:** [AC215 Milestone 4](https://harvard-iacs.github.io/2026-AC215/milestone4/), checked November 16. Submission is due **December 1, 2026, 10:00 PM ET**, using the **milestone4** branch and its full commit hash on Canvas.
@@ -73,7 +74,7 @@ R1–R7 are the local identifiers defined in [Batch 2](MS4_NOTES.md#official-req
 The earlier Support/Refute/Arbiter scaffolds do not make the new product optional: discussion organization and arbiter analysis are now Harel's requested MS4 work. Automatic debate rounds, OCR, additional ingestion channels and persistent discussion history are outside this proposed release unless explicitly added.
 
 <a id="baseline"></a>
-## 2. Existing baseline
+## 2. November 16 baseline (historical)
 
 The following is source-backed implementation or dated evidence, not a new runtime verification.
 
@@ -110,7 +111,7 @@ The sole MS3 plan audit by Harel remains Finished and pinned to its original rev
 
 ### 3.2 Proposed data flow
 
-This diagram describes the target design, not current implemented discussion functionality.
+This original diagram describes logical dependencies. The implemented asynchronous API/store/worker sequence is documented in the [current flow](../../architecture/discussion-verification-flow.md); it supersedes any synchronous execution implied below.
 
 ~~~mermaid
 flowchart TD
@@ -189,7 +190,7 @@ Discussion participants are the authors supplied with the input, not generated
 personas. Their display labels do not authenticate identities. The supporting,
 opposing and arbiter roles are AI processing roles; different instructions and
 output responsibilities can be implemented using separate calls to one model.
-Provider selection remains open. Use UI labels **Discussion participants**,
+The November 21 implementation uses Vertex Gemini 3.8 Flash for the three report roles; Jev remains the classifier/extractor. Use UI labels **Discussion participants**,
 **Supporting case**, **Opposing case** and **Assessment**; explicitly label any
 synthetic demonstration data. See [role definitions](DISCUSSION_DESIGN.md).
 
@@ -219,8 +220,8 @@ Record outcomes in [DECISIONS.md](DECISIONS.md), including date, decision-maker,
 | D1 | Explicit user-selected main argument; structured comments with reviewable transcript parsing | Classification fixtures and UI contract |
 | D2 | Independent stance/content fields above; defined treatment of irrelevant/mixed/quoted claims | Labeling protocol and routing |
 | D3 | Separate discussion endpoint/schema; preserve single-person behavior | API and frontend integration |
-| D4 | **Direction selected by Harel, November 19:** separate supporting/opposing case-building roles share evidence; arbiter sees both and defaults to analysis. See [decision record](DECISIONS.md). | Detailed prompts/contracts, provider feasibility and evaluation remain pending |
-| D5 | Confirm actual provider support for case synthesis; Jev's current adapter is structured selection, not an established freeform generator | Provider integration or training |
+| D4 | **Direction selected by Harel, November 19:** separate supporting/opposing case-building roles share evidence; arbiter sees both and defaults to analysis. See [decision record](DECISIONS.md). | Prompts/contracts and bounded real-provider local review completed; independent acceptance remains open |
+| D5 | Selected and exercised: Vertex Gemini 3.8 Flash for three report roles; Jev for structured classification/extraction | Independent evaluation and hosted release; no role-model training claimed |
 | D6 | Start ERE improvement with the existing monthly cohort and reproducible temporal evaluation; any forecasting output is a distinct versioned extension | Research runs and service changes |
 | D7 | Clarify evaluation judge versus product arbiter; identify trainable model for requested refusal training | Judge/guardrail evaluation |
 | D8 | Freeze evaluation labels/splits, metric definitions, quality targets, budgets, monitoring thresholds, dashboard/alert backend and notification routing using development evidence | Locked acceptance runs and monitoring rollout |
@@ -462,7 +463,7 @@ Maintain separate checks for transport/contract invariants, scientific computati
 
 ### 9.2 Numerical coverage and code quality
 
-The course requires CI reports demonstrating **at least 50% API/backend coverage**. The inspected baseline has no configured measurement/report pipeline.
+The course requires CI reports demonstrating **at least 50% API/backend coverage**. The November 16 baseline lacked measurement; current CI now collects and enforces the backend aggregate. See [current evidence](STATUS_MS4.md).
 
 Add coverage tooling to the correct locked development environments, instrument component test containers, and upload machine-readable plus human-readable reports with the candidate SHA. Freeze the source denominator before release measurement:
 
@@ -535,28 +536,28 @@ Document deployment authority and the actual manual/automated gates. This plan d
 
 Use the current [team allocation](../../team/README.md) as a starting point: **App/Model = Harel and Martin, shared; Ops = Pam; All = coordinated delivery and shared understanding**. That allocation is recorded for MS3. The following MS4 mapping is proposed, not a statement of teammate availability or acceptance. Select a named lead and a different reviewer where feasible at D10. Do not infer individual ownership from historical TODO comments.
 
-Packages started **PLANNED** on November 16. The November 19 evaluation and relative-date records document limited progress; W6 as a whole and the discussion packages remain incomplete. Update status only with dated evidence. The existence of this plan completes neither a package nor its acceptance.
+Packages started **PLANNED** on November 16. The added status column records November 21 evidence; original deliverables and proposed ownership are retained. Detailed gaps and references are in [STATUS_MS4.md](STATUS_MS4.md). Local implementation is not completion of every original acceptance clause.
 
-| Package | Deliverable and main work | Proposed group | Dependencies | Acceptance evidence |
-|---|---|---|---|---|
-| W0 — Decisions and baseline | D1–D11 records, source/routing/config inventory, lecture/mockup identification, frozen acceptance protocol | All; App/Model coordinates | None | Decisions identify actual participants; gaps and immutable baseline recorded |
-| W1 — Discussion contracts/extraction | Separate endpoint schemas, source/author/claim IDs, comment classification and Jev adapters | App/Model | W0 semantic/API decisions | Schema/export parity, attribution/overflow tests, real-provider feasibility result |
-| W2 — Shared factual processing | Reusable verification unit, common time/vintage/budgets, exact-spec reuse and preserved facts | App/Model | W1 | Single-person regression parity, collision/cancellation/partial-error tests |
-| W3 — Live discussion UI | Real input/API state, classification and source review, selected evidence and edit invalidation | App/Model | W1; integrate W2 | Desktop browser workflows with real API; no implicit demo fallback |
-| W4 — Cases and arbiter | Two case-building roles, shared evidence registry/guards, arbiter analysis and degraded states | App/Model | W1–W2; D4–D5 | Groundedness/reference checks, failures preserve facts, both-side handling |
-| W5 — ERE improvement | Method decision, snapshot/replay, temporal evaluator, candidate/artifact integration and parity | App/Model; Ops for cloud execution | W0 method/data gates | Predeclared improvement evaluation, scientific tests, recoverable bundle and truthful capabilities |
-| W6 — Jev/golden audit | Routing inventory, graph-aware evaluator, independently reviewed discussion data and denominators | App/Model | W0; W1 schema | Test-lane separation, no label leakage, versioned per-stage evaluation |
-| W7 — GenAI evaluation and defenses | Rubric, refusal-training feasibility/implementation, judge validation, adversarial tests and permission checks | App/Model; Ops for IAM | W0, W4 interfaces; W6 data | Before/after training evidence or explicit unmet scope; validated judge and independent guards |
-| W8 — Observability | Three-layer signals, correlated versions, measured baselines, dashboards/alerts and response runbook | Ops + App/Model instrumentation | W0; follows W1–W7 | Injected breaches/recovery visible; quality claims use labels and applicable metrics |
-| W9 — Tests and CI | Lecture/test matrix, coverage collection/floors, lint, reports, real candidate/failure runs | App/Model + Ops workflow support | Early baseline in parallel; integrate all packages | Candidate-SHA checks and artifacts, honest denominator, failure/release policy demonstrated |
-| W10 — Environments/release operation | Config/secret/data parity, single-command profile, clean-environment reproduction, promotion/rollback | Ops; App/Model supplies artifacts/interfaces | W0 inventory; final W4–W5/W9 identities | Sanitized parity manifest, reproducible startup and isolated rollback receipts |
-| W11 — Design/demo/submission | Updated design package, mockups/diagrams/API map, evidence index, slides and submission identity | All | Integrated candidate and acceptance gates | Consistent documents, real demonstration, rehearsal, recorded submission outcome |
+| Package | Deliverable and main work | Proposed group | Dependencies | Acceptance evidence | Current status |
+|---|---|---|---|---|---|
+| W0 — Decisions and baseline | D1–D11 records, source/routing/config inventory, lecture/mockup identification, frozen acceptance protocol | All; App/Model coordinates | None | Decisions identify actual participants; gaps and immutable baseline recorded | Partial: decisions/baseline captured; sources/owners/thresholds open |
+| W1 — Discussion contracts/extraction | Separate endpoint schemas, source/author/claim IDs, comment classification and Jev adapters | App/Model | W0 semantic/API decisions | Schema/export parity, attribution/overflow tests, real-provider feasibility result | Implemented locally; independent extraction quality open |
+| W2 — Shared factual processing | Reusable verification unit, common time/vintage/budgets, exact-spec reuse and preserved facts | App/Model | W1 | Single-person regression parity, collision/cancellation/partial-error tests | Implemented locally; hosted operations pending |
+| W3 — Live discussion UI | Real input/API state, classification and source review, selected evidence and edit invalidation | App/Model | W1; integrate W2 | Desktop browser workflows with real API; no implicit demo fallback | Implemented locally; real example and browser evidence |
+| W4 — Cases and arbiter | Two case-building roles, shared evidence registry/guards, arbiter analysis and degraded states | App/Model | W1–W2; D4–D5 | Groundedness/reference checks, failures preserve facts, both-side handling | Implemented and bounded review; independent quality open |
+| W5 — ERE improvement | Method decision, snapshot/replay, temporal evaluator, candidate/artifact integration and parity | App/Model; Ops for cloud execution | W0 method/data gates | Predeclared improvement evaluation, scientific tests, recoverable bundle and truthful capabilities | Open: no new temporal/predictive ERE improvement |
+| W6 — Jev/golden audit | Routing inventory, graph-aware evaluator, independently reviewed discussion data and denominators | App/Model | W0; W1 schema | Test-lane separation, no label leakage, versioned per-stage evaluation | Partial: evaluator/experiments; independent discussion set open |
+| W7 — GenAI evaluation and defenses | Rubric, refusal-training feasibility/implementation, judge validation, adversarial tests and permission checks | App/Model; Ops for IAM | W0, W4 interfaces; W6 data | Before/after training evidence or explicit unmet scope; validated judge and independent guards | Partial: guards/review; refusal training/judge validation open |
+| W8 — Observability | Three-layer signals, correlated versions, measured baselines, dashboards/alerts and response runbook | Ops + App/Model instrumentation | W0; follows W1–W7 | Injected breaches/recovery visible; quality claims use labels and applicable metrics | Partial: instrumentation/definitions; measured quality alerts open |
+| W9 — Tests and CI | Lecture/test matrix, coverage collection/floors, lint, reports, real candidate/failure runs | App/Model + Ops workflow support | Early baseline in parallel; integrate all packages | Candidate-SHA checks and artifacts, honest denominator, failure/release policy demonstrated | Core CI/coverage delivered; lecture/lint/enforcement audits open |
+| W10 — Environments/release operation | Config/secret/data parity, single-command profile, clean-environment reproduction, promotion/rollback | Ops; App/Model supplies artifacts/interfaces | W0 inventory; final W4–W5/W9 identities | Sanitized parity manifest, reproducible startup and isolated rollback receipts | Partial: local startup/artifacts; clean-machine/cloud rollback open |
+| W11 — Design/demo/submission | Updated design package, mockups/diagrams/API map, evidence index, slides and submission identity | All | Integrated candidate and acceptance gates | Consistent documents, real demonstration, rehearsal, recorded submission outcome | Partial: docs/demo; final design/deck/rehearsal/submission open |
 
 Handoff from App/Model to Ops: locked code, resource budgets, contract/schema hashes, model/data manifests, immutable artifacts, test/example inputs, expected failure behavior and smoke commands. Handoff back: actual image/run identities, auth/invocation instructions, sanitized config, logs/metrics, recovery procedure and executed results.
 
 Critical path: **W0 → W1 → W2 → W3/W4 → integrated W6/W7 evaluation → W9/W10 release checks → W11**. W5 research, W8 instrumentation and W9 baseline work run in parallel. Do not block all engineering on an unresolved forecasting method; do not ship claims about that method before its scientific gate passes.
 
-### 11.2 Proposed calendar
+### 11.2 Original proposed calendar (not an execution record)
 
 Dates below are working targets in Asia/Jerusalem; the official submission cutoff above remains ET. No task is marked complete because its target date arrives. Confirm the TF meeting date rather than assuming it coincides with submission.
 
@@ -577,7 +578,7 @@ Confirm refusal-training access by Nov 18 and bounded ERE method/data decisions 
 
 ### 12.1 Proposed artifact register
 
-This register specifies future outputs. Only this plan and the existing collection/navigation files are produced by the current documentation task.
+This is the original planned artifact register. Implemented content may live under different filenames; [the current artifact mapping](STATUS_MS4.md#where-the-planned-documents-are-covered) distinguishes existing coverage from actual remaining deliverables. Do not create empty files to imply completion.
 
 | Proposed artifact | Required content or purpose |
 |---|---|
@@ -625,19 +626,22 @@ At delivery, freeze the candidate, verify relevant checks against its exact SHA,
 <a id="acceptance"></a>
 ## 13. Acceptance gates and evidence
 
-| Gate | Pass condition | Evidence owner |
-|---|---|---|
-| G0 — Scope and feasibility | D1–D7 have actionable choices; lecture/mockup/runtime gaps have named owners; no unverified provider capability is assumed | App/Model + Ops |
-| G1 — Contracts and protocol | Compatible schemas/IDs/budgets fixed; acceptance data, thresholds and coverage denominator frozen before final evaluation | App/Model; independent reviewer recorded |
-| G2 — Factual discussion slice | Real discussion route/UI works; source attribution and existing single-person regression preserved; shared budgets and failure semantics tested | App/Model |
-| G3 — Generated cases and arbiter | Two separate case-building roles use the same evidence; independent evidence/permission checks pass; semantic/judge/refusal results and limitations recorded | App/Model + Ops auth review |
-| G4 — ERE | Declared improvement measured; leakage checks/parity/artifacts validated; unsupported or failed candidates are not promoted | App/Model; Ops recovery handoff |
-| G5 — Operational and CI | Current candidate reports, three-layer injections/recovery, environment parity, clean startup and rollback recorded | Ops + App/Model |
-| G6 — Release package | Design/demo/evidence reflect the same candidate; required deliverables reconciled; team rehearsal and actual submission identity recorded | All |
+| Gate | Pass condition | Evidence owner | Current status |
+|---|---|---|---|
+| G0 — Scope and feasibility | D1–D7 have actionable choices; lecture/mockup/runtime gaps have named owners; no unverified provider capability is assumed | App/Model + Ops | Partial |
+| G1 — Contracts and protocol | Compatible schemas/IDs/budgets fixed; acceptance data, thresholds and coverage denominator frozen before final evaluation | App/Model; independent reviewer recorded | Partial: independent acceptance protocol open |
+| G2 — Factual discussion slice | Real discussion route/UI works; source attribution and existing single-person regression preserved; shared budgets and failure semantics tested | App/Model | Passed for tested local scope |
+| G3 — Generated cases and arbiter | Two separate case-building roles use the same evidence; independent evidence/permission checks pass; semantic/judge/refusal results and limitations recorded | App/Model + Ops auth review | Partial: local preview, not independent/judge/refusal acceptance |
+| G4 — ERE | Declared improvement measured; leakage checks/parity/artifacts validated; unsupported or failed candidates are not promoted | App/Model; Ops recovery handoff | Open: new ERE improvement unmeasured |
+| G5 — Operational and CI | Current candidate reports, three-layer injections/recovery, environment parity, clean startup and rollback recorded | Ops + App/Model | Partial: CI passed; operations/parity/rollback gaps |
+| G6 — Release package | Design/demo/evidence reflect the same candidate; required deliverables reconciled; team rehearsal and actual submission identity recorded | All | Open: submission/rehearsal incomplete |
 
 Each gate records pass/fail/pending, exact code/data/runtime identity, timestamp, executed command, result, reviewer where relevant, and remaining limitations. Do not mark a gate passed from a template, fixture alone or this plan.
 
-### Evidence checklist
+### Original full-acceptance checklist
+
+Unchecked items below retain the original broad acceptance scope; use the current
+W/G status columns and [gap review](STATUS_MS4.md), not checkbox count, to assess progress.
 
 - [ ] All collected requirements map to an implemented artifact, a measured validation, or an explicit unresolved/scope-change record.
 - [ ] Current single-person and new discussion flows pass their applicable regression/semantic tests.

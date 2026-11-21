@@ -1,5 +1,10 @@
 # Discussion Live: end-to-end integration plan
 
+**Publication reconciliation:** Main `56a0c2d` passed all eight GitHub Tests jobs.
+The web runtime security correction supersedes the earlier web image/source-archive
+recommendation; API/model images are unchanged. See [overall W0–W11 status](STATUS_MS4.md)
+and [publication QA](evidence/main-release-qa-2026-11-21/README.md). Cloud apply remains blocked.
+
 **Prepared:** November 21, 2026.  
 **Status:** Bounded local preview enabled after five final real-provider jobs, all 15 roles completed and separate review. Residual relationship/stance wording and interpretation limits remain documented. Tested images are published; hosted deployment is blocked by team Pulumi state/IAM access. See the [current release evidence](evidence/discussion-live-integration-2026-11-21/release-followup/README.md) and updated I0–I9 table.  
 **Authority:** After saving this plan, the user authorized full integration, selected hosted Vertex generation and approved up to US$5 of Vertex validation spend. These instructions do not establish independent semantic readiness or teammate approval.  
@@ -365,13 +370,13 @@ Update this table as implementation proceeds, linking actual evidence. Use statu
 
 | ID | Work package | Depends on | Exit evidence | Status, November 21 follow-up |
 |---|---|---|---|---|
-| I0 | Baseline and preserved experiments | Saved plan | Recorded scope/source evidence | Original baseline preserved; no reset, commit or push. |
+| I0 | Baseline and preserved experiments | Saved plan | Recorded scope/source evidence | Original baseline preserved; integration and security follow-up published on main at `56a0c2d`. |
 | I1 | Temporal/source/status contracts | I0 | Contract/guard/date checks | Implemented and tested; all five final actual job contracts and exact source identities/targets checked. |
 | I2 | Classification, verification, complete record and budgets | I1 | Ownership, facts, uncertainty and parity | Implemented; all 20 development jobs retain 91 sources. Partial interpretation remains explicit. No runtime experiment/golden imports. |
 | I3 | Durable job API, worker, authorization and recovery | I1/I2 | Lifecycle, isolation, restart/cancel | Offline adapters and actual local cancellation/idempotency/restart passed; normal volume/jobs preserved in v6 upgrade. Hosted execution still unverified. |
 | I4 | Generation and report evaluation | I1/I2 | Complete reports plus separate semantic review | Final fixed batch: 15/15 roles, 22 sources, 199 narratives reviewed. Bounded local preview enabled; residual stronger relation paraphrase and minor calibration errors documented. US$0.811574 accounted of US$5 across all attempts. No general/held-out/human acceptance claim. |
 | I5 | Separate Live frontend | I1/I3/I4 | Real submission, evidence/partial/citations, Demo isolation | Matches existing three-step UI; real editable Load example; 124 unit/build checks and 10 final focused desktop/mobile tests passed, with actual-provider screenshots reviewed. Demo preserved. |
-| I6 | Docker, CI and coverage | I2-I5 | Source-matched images/checks/full local path | API 4,031, RAG 87 (+2 opt-in skips), ERE 90 passed; backend 3,076/3,416 = 90.0468%. Runtime/source/artifact audits passed. Both Discussion and ERE profiles included in startup. |
+| I6 | Docker, CI and coverage | I2-I5 | Source-matched images/checks/full local path | API 4,031, RAG 87 (+2 opt-in skips), ERE 90 passed; recorded backend 3,076/3,416 = 90.0468%. All eight published-candidate CI jobs passed, including coverage and patched web security. Runtime/source/artifact audits passed. Both Discussion and ERE profiles included in startup. |
 | I7 | Existing cloud infrastructure/IAM | I3/I6 | Actual preview and scoped provisioning | Definitions/mock checks passed. Existing project/state identified; user lacks team Pulumi access and required IAM/database permissions. No actual preview/apply. Exact owner handoff prepared. |
 | I8 | Hosted same-job, recovery and rollback | I4/I7 | Authenticated cloud receipts | Not executed; team-state/IAM access and provisioning required. Local evidence does not substitute. |
 | I9 | Release and operating handoff | Local/cloud gates | Exact flags/versions/limits | Normal local preview enabled at 5175; original evaluation stack stopped with volume/ledger preserved. Tested images published to existing registry; no hosted release. Owner commands/rollback documented. |

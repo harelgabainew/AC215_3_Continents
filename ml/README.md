@@ -1,5 +1,10 @@
 # Jev interpretation, reranker export and offline ERE
 
+**MS4 publication:** Implemented behavior and remaining original-plan work are
+tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+passed all GitHub Tests jobs; cloud deployment and independent model acceptance
+remain separate. The detailed component commands below remain authoritative.
+
 Harel and Martin share MS3 implementation; the existing experiment and its
 recorded authorship remain unchanged. The project's fine-tuned neural model is
 the MiniLM cross-encoder in RAG. The ERE pilot separately fits a monthly lagged

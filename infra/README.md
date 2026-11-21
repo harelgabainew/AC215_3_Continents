@@ -1,5 +1,10 @@
 # Runtime, containers and runbooks
 
+**MS4 publication:** Implemented behavior and remaining original-plan work are
+tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+passed all GitHub Tests jobs; cloud deployment and independent model acceptance
+remain separate. The detailed component commands below remain authoritative.
+
 Component Dockerfiles live beside `apps/web`, `services/api`, `services/rag_api`,
 `services/ere` and `ml`; root `compose.yaml` and `Makefile` provide the local runtime/test entry
 points. The optional [justfile](../justfile) wraps existing Docker/uv commands,

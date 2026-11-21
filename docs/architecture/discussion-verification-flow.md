@@ -74,6 +74,49 @@ errors remain documented. General, held-out and independent human acceptance rem
 
 ## Contracts and bounds
 
+The asynchronous request sequence below separates the implemented local path
+from the cloud adapters awaiting deployment. The POST acknowledges a persisted
+job; it does not hold a browser connection open for all model calls.
+
+```mermaid
+sequenceDiagram
+  participant UI as Discussion Live UI
+  participant API as Job API
+  participant Store as SQLite / configured Firestore
+  participant Dispatch as Local dispatcher / configured Cloud Tasks
+  participant Worker as Stage worker
+  participant Engine as Jev + factual pipeline + optional ERE
+  participant Vertex as Vertex report roles
+  UI->>API: Submit attributed post/comments and idempotency key
+  API->>API: Authenticate owner and check admission/budgets
+  API->>Store: Persist immutable input and dispatch intent
+  API-->>UI: Job identity and initial status
+  Dispatch->>Store: Claim pending dispatch
+  Dispatch->>Worker: Schedule work (cloud path uses private OIDC)
+  Worker->>Store: Acquire lease and reserve stage budget
+  loop Each supplied source
+    Worker->>Engine: Classify and verify eligible text
+    Engine-->>Worker: Facts, uncertainty and eligible ERE context
+    Worker->>Store: Checkpoint source results
+  end
+  Worker->>Worker: Assemble all-source evidence registry
+  loop Support, oppose, then arbiter
+    Worker->>Vertex: Role instructions and source-qualified evidence
+    Vertex-->>Worker: Structured candidate report
+    Worker->>Worker: Validate schema, coverage and citations
+    Worker->>Store: Persist accepted output or explicit failure
+  end
+  UI->>API: Poll job / request cancellation
+  API->>Store: Owner-scoped read or cancellation update
+  Store-->>API: Stages, results and terminal/partial status
+  API-->>UI: Render facts and available reports with limitations
+```
+
+Polling occurs throughout the run. Cancellation is cooperative; completed facts
+remain and stale stage completions cannot overwrite cancellation. The diagram
+shows successful progress; failures and uncertain reserved calls retain the
+explicit lifecycle states described above.
+
 `discussion-1.0` is independent of nested argument contract `0.10.0`.
 Python contracts are exported to JSON Schema, generated TypeScript and strict
 frontend guards. Input permits one main post plus four ordered comments, six

@@ -54,16 +54,14 @@ user's privileges.
 
 ## State and source review
 
-These integration changes are uncommitted and have not been pushed. A teammate
-cannot obtain them by pulling the recorded Git HEAD. Transfer the source-only
-owner archive and checksum described in the
+The integration is published on GitHub main; application commit
+`56a0c2dc1eb31ebee19cc6f97c5f9619598394e1` passed all eight Tests jobs.
+Fetch the repository and use that tested application source or a reviewed later
+documentation-only descendant. The older source-only archive in the
 [artifact handoff](../../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/release-artifacts/README.md)
-or explicitly transfer the same hashed files from this workspace. The archive
-overlays the recorded base commit and includes current Pulumi programs/locks,
-audited runtime source and frontend build inputs. It excludes team stack
-configuration/state, secrets, private jobs and evaluation corpora; retain the
-operator's existing `Pulumi.dev.yaml` files and authorized state. The owner still
-needs those existing stack configurations, referenced state and permissions.
+is historical and predates the web security fix. Retain the operator's existing
+`Pulumi.dev.yaml` files and authorized state; these are not replaced by Git.
+The owner still needs those stack configurations, referenced state and permissions.
 
 Use `stack select`, never `stack init`, for the existing stacks. From the
 corresponding directory, an authorized operator first runs:
@@ -87,11 +85,13 @@ directory outside the repository. Check current resource ownership, reference
 outputs, service names, repository names, secret versions and rollback identities
 before editing config. No state refresh/import is needed merely to inspect.
 
-Run `just test-infra` and the final application/browser release gates against the
-same working-tree source manifest. The checkout is uncommitted and contains
-pre-existing changes, so HEAD alone is not the release identity. Record the
-manifest hash, component locks, Docker image IDs and registry digests. Do not set
-`sourceRevision` to imply that a dirty build equals the commit. The API and worker
+Run `just test-infra` and any required cloud release gates against the selected
+source. The published application has a green CI receipt; any additional runtime
+change requires its applicable checks. Record the commit, build-source manifest,
+component locks, Docker image IDs and registry digests. Previously built API/RAG
+artifacts retain their original source-manifest provenance; publication does not
+retroactively change their build metadata. Do not set `sourceRevision` to imply
+that a dirty build equals the commit. The API and worker
 must use one identical immutable image; `DISCUSSION_RELEASE_ID` is that image
 reference, and runtime configuration/prompt fingerprints must match.
 

@@ -1,5 +1,10 @@
 # Shared contracts
 
+**MS4 publication:** Implemented behavior and remaining original-plan work are
+tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+passed all GitHub Tests jobs; cloud deployment and independent model acceptance
+remain separate. The detailed component commands below remain authoritative.
+
 `antagonist_contracts` is a Python dependency, not a service. Executable definitions
 are in `src/antagonist_contracts/models.py`, `argument.py` and `ere.py`.
 The live analysis API uses v0.10.0. Frontend transport

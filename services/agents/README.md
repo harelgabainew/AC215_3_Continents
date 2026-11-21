@@ -1,5 +1,11 @@
 # services/agents — Support / Refute / Arbiter
 
+**November 21 clarification:** This directory remains retired MS3 scaffolding.
+The actual MS4 support/oppose/arbiter implementation is in
+`services/api/src/antagonist_api/discussion/` and the durable worker, using Vertex
+Gemini 3.8 Flash. See [implemented flow](../../docs/architecture/discussion-verification-flow.md).
+The unimplemented designation below applies to these old placeholders only.
+
 > **Unimplemented; optional MS3 stretch work.**
 
 These placeholders preserve the longer-term Support/Refute/Arbiter design. The

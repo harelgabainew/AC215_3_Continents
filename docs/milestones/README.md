@@ -1,5 +1,10 @@
 # Milestone records
 
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](ms4/STATUS_MS4.md).
+Discussion Live is published with passing CI; ERE research, independent evaluation,
+production monitoring, cloud validation and submission work remain partial/open.
+This does not change existing team assignments or the finished MS3 audit.
+
 **Active planning:** [Milestone 4](ms4/PLAN_MS4.md), requested November 16, 2026.
 The [Milestone 3 records](ms3/README.md), November 4 plan and open method decisions
 remain the historical baseline. Planned work is not completed capability.

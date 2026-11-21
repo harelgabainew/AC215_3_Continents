@@ -1,5 +1,10 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](docs/milestones/ms4/STATUS_MS4.md).
+Discussion Live is published with passing CI; ERE research, independent evaluation,
+production monitoring, cloud validation and submission work remain partial/open.
+This does not change existing team assignments or the finished MS3 audit.
+
 **November 21 publication QA:** [fresh release checks](docs/milestones/ms4/evidence/main-release-qa-2026-11-21/README.md)
 record the current API/frontend/integration tests, data-inventory additions and
 remaining cloud access blocker. GitHub publication and cloud deployment are separate.

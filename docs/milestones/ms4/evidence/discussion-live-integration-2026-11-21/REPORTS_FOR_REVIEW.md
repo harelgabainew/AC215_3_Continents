@@ -1,5 +1,9 @@
 # Discussion Live: saved report review
 
+**Later review available:** These twelve-attempt outputs remain historical. The
+[final five-case review](release-followup/RELEASE_V6_SEMANTIC_REVIEW.md) records the
+later local-preview disposition and residual wording errors. See [overall MS4 status](../../STATUS_MS4.md).
+
 **Historical model outputs for review, not approved final answers.** These are selected latest per-case runs from twelve attempts, not an all-attempt success rate. Original job status remains partial. The final source-authority guard was added after these runs and rejects the known cross-source comparison defect in the first report. See [semantic review](SEMANTIC_REVIEW.md) and [all-attempt summary](validation-summary.json).
 
 ## Example 1

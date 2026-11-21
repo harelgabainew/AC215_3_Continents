@@ -1,5 +1,9 @@
 # MS4 — collected details
 
+**November 21 status:** These dated requirement batches remain historical inputs.
+Implementation and remaining original-plan work are reconciled in [STATUS_MS4.md](STATUS_MS4.md).
+Core Discussion Live is now published; MS4 as a whole remains incomplete.
+
 **Status:** Initial collection complete for planning; [MS4 implementation plan](PLAN_MS4.md) created at Harel's request on November 16, 2026.
 **Started:** November 16, 2026.
 **Source:** Harel's instructions in this conversation, with additional sources identified as they are supplied.

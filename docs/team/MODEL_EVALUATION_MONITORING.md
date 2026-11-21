@@ -1,5 +1,10 @@
 # Jev, reranker and ERE: evaluation and monitoring map
 
+**November 21 MS4 addition:** [Current progress and gaps](../milestones/ms4/STATUS_MS4.md)
+adds actual Discussion Live/Vertex development evaluation, durable stage logging,
+CI coverage and prepared dashboard/alert definitions. This does not add a new
+ERE forecast, refusal-trained model, validated independent judge or deployed quality monitor.
+
 Source inspection: November 19, 2026. Historical measurements below retain their
 original dates and scope. No training, provider evaluation or cloud deployment
 was rerun to prepare this guide. Use Ctrl+P in VS Code to open the paths below.

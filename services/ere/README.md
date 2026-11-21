@@ -1,5 +1,10 @@
 # ERE frozen diagnostic service
 
+**MS4 status, November 21:** Discussion Live reuses this frozen diagnostic after
+eligible factual gates; two real-provider local discussion cases reached it.
+No new MS4 temporal/predictive improvement has been trained, evaluated or promoted.
+See [W5 and its remaining scientific work](../../docs/milestones/ms4/STATUS_MS4.md).
+
 This service loads one hash-verified report produced by the
 [offline ERE runner](../../ml/README.md#offline-ere-pilot), either locally or in
 the Vertex AI bundle pipeline. It returns **in-sample

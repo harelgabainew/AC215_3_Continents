@@ -1,5 +1,10 @@
 # Discussion Live: local release follow-up
 
+**Later publication:** Application main `56a0c2d` passed all GitHub Tests jobs.
+The [publication QA](../../main-release-qa-2026-11-21/README.md) records the subsequent
+Nginx/libxml2 security fix. Earlier no-push statements and image identities below
+describe the original follow-up checkpoint; they are not current publication status.
+
 November 21, 2026. **The full bounded local preview is enabled at
 http://127.0.0.1:5175. Cloud deployment is still blocked by team-state and IAM
 access.** This record supersedes the earlier local handoff's disabled-generation

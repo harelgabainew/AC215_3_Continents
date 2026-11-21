@@ -1,5 +1,10 @@
 # Architecture guides
 
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](../milestones/ms4/STATUS_MS4.md).
+Discussion Live is published with passing CI; ERE research, independent evaluation,
+production monitoring, cloud validation and submission work remain partial/open.
+This does not change existing team assignments or the finished MS3 audit.
+
 The current local application uses Jev argument extraction, typed per-claim
 compilation, independent FRED calculations and relationship factual gates, under
 contract **0.10.0**. Passed gates can receive optional ERE in-sample statistical
