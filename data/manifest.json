@@ -5882,6 +5882,20 @@
       "bytes": 183803
     },
     {
+      "path": "docs/milestones/ms4/evidence/main-release-qa-2026-11-21/fixed-container-scan.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8fd9ad739f7c2e4a9f2ed2eb5f843beaaeb00e4cb25fd90d6db0cf9ca83d29f0",
+      "bytes": 105825
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/main-release-qa-2026-11-21/initial-container-scan.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bc6143810467a598a687d8782434563673f6e92bbaffd3020733b64a60778c83",
+      "bytes": 190860
+    },
+    {
       "path": "docs/milestones/ms4/evidence/relative-month-integration-2026-11-19/after-container.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",

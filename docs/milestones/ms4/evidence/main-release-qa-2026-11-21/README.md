@@ -55,3 +55,24 @@ values (including decompressed contents of the source ZIP); no matches found.
 This is a scoped byte scan, not universal secret detection. Maintained code's
 whitespace check passed. Historical Markdown hard breaks and raw log whitespace
 are preserved, so the unrestricted all-artifact whitespace check reports them.
+
+## CI security correction
+
+The first published commit 7d293fb passed every GitHub Tests job except
+frontend-security. Its fresh vulnerability database identified vulnerable Nginx
+1.30.6-r1 and libxml2 2.13.9-r2 in the pinned runtime base. The base's latest stable
+tag still resolved to the same digest. APK repository metadata supplied patched
+nginx 1.30.7-r0 and libxml2 2.13.9-r3, but the vendor's unused geoip/image-filter/njs/
+xslt modules pinned the old nginx version. None is loaded or used by this app.
+The Dockerfile removes those four unused modules and explicitly installs the
+patched packages while preserving the unprivileged configuration and user.
+
+The rebuilt web image is sha256:206e190c4f07fa834dfd229d20c3478ffb721956939562a94227f78c569afc23.
+The same pinned Trivy scanner reports zero HIGH/CRITICAL findings in fixed-container-scan.json.
+The original scan is retained in initial-container-scan.json. Older web image and
+source-handoff archive receipts remain historical; use the corrected main Dockerfile
+and new image for subsequent deployment. API/worker/model artifacts are unchanged.
+The corrected image passed all seven isolated real HTTP integration cases and
+was published under its immutable digest in the existing project registry.
+No Cloud Run or Firebase release was performed. The local web container was
+upgraded separately; API/worker configuration and existing jobs are preserved.

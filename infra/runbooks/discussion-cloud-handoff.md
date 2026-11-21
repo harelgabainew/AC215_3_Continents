@@ -1,5 +1,13 @@
 # Discussion release in the existing team project
 
+**Main publication security follow-up, November 21:** use the current GitHub
+`main` source and the patched web runtime
+`us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/web@sha256:206e190c4f07fa834dfd229d20c3478ffb721956939562a94227f78c569afc23`.
+The older web digest and source archive below are historical and superseded for
+Docker deployment. Static frontend contents and API/model images are unchanged.
+See [the scan and release QA](../../docs/milestones/ms4/evidence/main-release-qa-2026-11-21/README.md).
+Use the current Dockerfile when rebuilding; no cloud apply is implied.
+
 This is an operator handoff, not a deployment receipt. The authorized target is
 the shared GCP project `the-antagonist-513806`, region `us-central1`, and its
 existing Pulumi Cloud organization `pamelafahimhlaing-gmail-com-org`. On November

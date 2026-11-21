@@ -18,14 +18,19 @@ FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28
 # The current stable digest predates these security fixes. Remove the pins when
 # a newer reviewed stable image includes them; retain the unprivileged runtime.
 USER root
-RUN apk add --no-cache \
+# These unused vendor modules pin the vulnerable nginx version; this app uses
+# only static serving and the built-in HTTP proxy. Keep its unprivileged config.
+RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
+    && apk add --no-cache \
     brotli-libs=1.2.1-r0 \
     curl=8.23.0-r0 \
     libcurl=8.23.0-r0 \
     libexpat=2.10.0-r0 \
     libxslt=1.1.43-r4 \
+    libxml2=2.13.9-r3 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
+    nginx=1.30.7-r0 \
     zlib=1.4-r0
 USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
