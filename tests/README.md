@@ -38,6 +38,15 @@ intermediate measurement is not a final CI run or hosted acceptance result.
 
 ## Argument evaluator checks
 
+The separate MS4 [discussion acceptance candidate](../golden_dataset/discussions/acceptance-v1/README.md)
+has 40 frozen synthetic inputs and proposed labels. Run
+`python -m unittest tests.unit.test_discussion_acceptance -v` and
+`python scripts/discussion_acceptance.py validate`; the data-integrity CI job also
+runs its declared-corpus overlap screen. Run the same commands in the locked API
+environment with `validate --contract-check` for actual request-schema validation.
+These tests check evaluator safeguards, not model behavior. Human review, factual
+evidence and a future held-out model run remain outstanding.
+
 The maintained `scripts/evaluate_arguments.py` and test-only
 `tests/argument_arithmetic.py` audit graph annotations, interpreted checks,
 independent arithmetic and selected routing invariants. November 19 integration

@@ -30,6 +30,12 @@ evidence and candidate identities are recorded in the inventory.
 
 ## Check Git-versioned data
 
+The [MS4 discussion acceptance candidate](../golden_dataset/discussions/acceptance-v1/README.md)
+has a separate frozen manifest, input-only requests, proposed annotations and empty
+review records. Its integrity/overlap checks run in CI without inference. Forty
+synthetic cases do not establish independently reviewed labels or model accuracy;
+no historical single-claim/development dataset is relabeled as held out.
+
 From the repository root, with Python 3.10+ and Git available:
 
 ```sh

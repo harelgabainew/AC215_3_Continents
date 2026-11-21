@@ -7,6 +7,7 @@ provides shortcuts for common local runtime and validation commands.
 
 | Script | Purpose | External access |
 |---|---|---|
+| `discussion_acceptance.py` | Frozen 40-case candidate integrity, declared-corpus lexical overlap, label-free export and provisional selected-field scoring; [protocol and commands](../golden_dataset/discussions/acceptance-v1/README.md) | None; human review, factual oracles and model acceptance remain separate |
 | `evaluate_discussion_live.py` | Explicit development case lane or instrumented local worker, immutable inputs, all-attempt evidence and shared Vertex budget ledger; use `--allow-live` only with configured local identity and provider | Real Jev/RAG/FRED/optional ERE and Vertex; [protocol](../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/EVALUATION_PROTOCOL.md) |
 | `replay_discussion_generation.py` | One explicit role call against a saved evidence record, no job mutation or re-verification; reuse original budget ledger | Vertex only; component replay, not end-to-end acceptance |
 | `discussion_validation_budget.py` | Transactional US$5 evaluation reservation ledger; uncertain calls retain reserves, includes reasoning tokens | No calls itself; imported by evaluation tooling only |

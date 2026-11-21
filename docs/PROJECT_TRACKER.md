@@ -1,5 +1,11 @@
 # The Antagonist — living project tracker
 
+**November 21 evaluation-set follow-up:** a [40-case synthetic acceptance candidate](../golden_dataset/discussions/acceptance-v1/README.md)
+is frozen with separate proposed annotations, two-reviewer/adjudication records,
+lexical overlap screening and offline scoring safeguards. No provider call was
+made; independent human labels, numerical evidence and acceptance execution remain
+open. See [the creation checks](milestones/ms4/evidence/discussion-acceptance-set-2026-11-21/README.md).
+
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.

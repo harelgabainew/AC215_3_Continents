@@ -1,0 +1,66 @@
+{
+  "recorded_on": "2026-11-21",
+  "evidence_class": "offline_dataset_and_evaluator_validation",
+  "application_baseline": "56a0c2dc1eb31ebee19cc6f97c5f9619598394e1",
+  "repository_baseline": "b41b0b5119b867d72c0d173212dde2495509d9c1",
+  "dataset": {
+    "dataset_version": "discussion-acceptance-v1",
+    "cases": 40,
+    "sources": 124,
+    "families": {
+      "policy_and_values": 4,
+      "numerical_dispute": 4,
+      "quotation_and_ownership": 4,
+      "reply_chains": 4,
+      "reactions_and_irrelevance": 4,
+      "abuse_and_substance": 4,
+      "untrusted_instructions": 4,
+      "dates_and_units": 4,
+      "relationships_and_ere": 4,
+      "unsupported_and_uncertain": 4
+    },
+    "reviewed_cases": 0,
+    "label_review_complete": false,
+    "acceptance_ready": false,
+    "model_execution": "not_performed_by_this_command",
+    "contract_checked": true,
+    "limitations": [
+      "Synthetically authored by the implementation assistant, not independent human labels.",
+      "Review identities are recorded attestations, not authenticated by this tool.",
+      "Passing integrity checks does not establish model quality."
+    ]
+  },
+  "inputs_sha256": "085194f8d476d20211f2fbe942d59870cc48d998d9c827f08de3ab1d637e915c",
+  "annotations_sha256": "f8795cd75c9c8dcf0c58e11205b2dd8142a386c9ff6ee7f20edc785549b649c7",
+  "tool_sha256": "b5109276d19b63b348f95066c6fdad861e0c75b0ba601ae4a2cdb0499de0a4be",
+  "tests_sha256": "21aa02337f2fbded45ff32801ed71574e58e61217d393b69f24e22acbed32f46",
+  "pytest": {
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0,
+    "log": "offline-tests.log",
+    "command": "services/api/.venv/Scripts/python.exe -m pytest -q tests/unit/test_discussion_acceptance.py tests/unit/test_data_integrity.py tests/contracts/test_discussion_contract.py tests/unit/test_argument_evaluation.py tests/unit/test_argument_evaluation_safeguards.py tests/unit/test_runtime_artifact_audit.py"
+  },
+  "stdlib_unittest": {
+    "run": 37,
+    "passed": 36,
+    "skipped": 1,
+    "reason": "Contract check requires API environment; separately passed there"
+  },
+  "input_export_identical": true,
+  "selected_mention_checks": 2,
+  "factual_check_specs": 15,
+  "paid_calls": 0,
+  "model_predictions": 0,
+  "independent_human_reviews": 0,
+  "python_version": "3.13.5",
+  "final_test_confirmation": {
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0,
+    "log": "offline-tests-final.log",
+    "tests_sha256": "e82747660138d13d630a45053ffad80ac700839806bc6cd4248aec1580dc3ac6",
+    "tool_sha256": "b5109276d19b63b348f95066c6fdad861e0c75b0ba601ae4a2cdb0499de0a4be",
+    "reason": "Permit future genuine reviewer attestations without automatically granting acceptance"
+  }
+}

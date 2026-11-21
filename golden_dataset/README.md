@@ -1,5 +1,11 @@
 # Golden claim dataset
 
+**MS4 discussion data is separate:** [acceptance candidate v1](discussions/acceptance-v1/README.md)
+contains 40 new synthetic discussions and proposed labels, frozen before model
+execution. Independent human review and empirical factual labeling remain pending.
+Do not use those inputs/annotations for training, prompts or UI examples. The
+single-claim development regressions documented below retain their original scope.
+
 This is reused, team-authored **single-claim development regression data**. It
 is not independent argument-extraction evaluation or an ERE training dataset.
 The [MS3 draft](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes separate datasets

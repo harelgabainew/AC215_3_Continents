@@ -1,5 +1,10 @@
 # MS4 — implementation and evidence
 
+**November 21 acceptance-set preparation:** [40-case discussion candidate](../../../golden_dataset/discussions/acceptance-v1/README.md)
+now has 124 sources, a frozen protocol/label guide, separate inputs/annotations,
+review records, overlap checks and provisional scoring. See [creation evidence](evidence/discussion-acceptance-set-2026-11-21/README.md).
+No model run or independent human approval is implied; W6/G1 remain partial.
+
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.

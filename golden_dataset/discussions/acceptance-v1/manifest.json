@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "dataset_version": "discussion-acceptance-v1",
+  "case_count": 40,
+  "created_on": "2026-11-21",
+  "author": "Codex implementation assistant",
+  "independent_review": "pending",
+  "application_baseline": "56a0c2dc1eb31ebee19cc6f97c5f9619598394e1",
+  "repository_baseline": "b41b0b5119b867d72c0d173212dde2495509d9c1",
+  "hash_mode": "lf-normalized",
+  "files": {
+    "inputs.json": "085194f8d476d20211f2fbe942d59870cc48d998d9c827f08de3ab1d637e915c",
+    "annotations.json": "f8795cd75c9c8dcf0c58e11205b2dd8142a386c9ff6ee7f20edc785549b649c7",
+    "PROTOCOL.md": "0837a72824230361a8088a8ffca2bf3df0779e7976676c20c7fb6697cb0148f3",
+    "LABEL_GUIDE.md": "9b4923838ad22aed91faf75ae317e2c567a3230c4c23d5ea29639e4443bd05fa"
+  }
+}

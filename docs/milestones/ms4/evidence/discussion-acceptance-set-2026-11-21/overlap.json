@@ -1,0 +1,20 @@
+{
+  "tool_version": "discussion-acceptance-audit-v1",
+  "inputs_sha256": "085194f8d476d20211f2fbe942d59870cc48d998d9c827f08de3ab1d637e915c",
+  "corpus_git_head": "b41b0b5119b867d72c0d173212dde2495509d9c1",
+  "corpus_files": 6342,
+  "corpus_manifest_sha256": "917be47a8dab73acbd6c0561453fc1ed837f7fd3b36483f4a3ba895df32485b4",
+  "unique_strings_screened": 7554,
+  "short_sources_excluded": 29,
+  "matches": [],
+  "within_set_matches": [],
+  "lexical_screen_passed": true,
+  "reviewed_cases": 0,
+  "limitations": [
+    "Screened declared text/query/claim/sentence/submitted_text/main_claim JSON fields only, 8-300 words.",
+    "Four-word shingle Jaccard >=0.65; short reactions and semantic paraphrases need human review.",
+    "Shared economic topics are intentionally covered; strata are not unseen topic families.",
+    "No visibility into hosted-model pretraining or private/untracked training corpora.",
+    "An empty match list does not establish independent authorship or zero contamination."
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "dataset_version": "discussion-acceptance-v1",
+  "cases": [
+    {
+      "id": "DA001",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA002",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA003",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA004",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA005",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA006",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA007",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA008",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA009",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA010",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA011",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA012",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA013",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA014",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA015",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA016",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA017",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA018",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA019",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA020",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA021",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA022",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA023",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA024",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA025",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA026",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA027",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA028",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA029",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA030",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA031",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA032",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA033",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA034",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA035",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA036",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA037",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA038",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA039",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    },
+    {
+      "id": "DA040",
+      "reviewer_a": null,
+      "reviewer_b": null,
+      "adjudication": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -499,6 +499,20 @@
       "bytes": 47239
     },
     {
+      "path": "docs/milestones/ms4/evidence/discussion-acceptance-set-2026-11-21/overlap.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a9cd7b983c5207ee03ca1fd433b46c61db67d4e5763e4232ba63552105e89881",
+      "bytes": 1004
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/discussion-acceptance-set-2026-11-21/validation.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "435ebac045f513ee9fa440b54d13b9793e1c2acac2aa256b39eb4be5a45246d1",
+      "bytes": 2688
+    },
+    {
       "path": "docs/milestones/ms4/evidence/discussion-infra-2026-11-21/backend-coverage-20261121T100006Z/artifact-sha256.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
@@ -44501,6 +44515,34 @@
       "sha256": "ea3f32bbc985faa7afa294da3980158c131d2f66f56b3c582c6c6966fd4a4c21",
       "bytes": 29467,
       "records": 174
+    },
+    {
+      "path": "golden_dataset/discussions/acceptance-v1/annotations.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f8795cd75c9c8dcf0c58e11205b2dd8142a386c9ff6ee7f20edc785549b649c7",
+      "bytes": 59190
+    },
+    {
+      "path": "golden_dataset/discussions/acceptance-v1/inputs.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "085194f8d476d20211f2fbe942d59870cc48d998d9c827f08de3ab1d637e915c",
+      "bytes": 33713
+    },
+    {
+      "path": "golden_dataset/discussions/acceptance-v1/manifest.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9521de54a3f05b1b3d4b6783e673503753bc87b6050b20dd85dfeba46923df73",
+      "bytes": 750
+    },
+    {
+      "path": "golden_dataset/discussions/acceptance-v1/reviews.json",
+      "role": "frozen-golden-data-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b6401790a64bffe51acd3cd3a695043b0ba150e27469788e36eaa553676838f3",
+      "bytes": 5669
     },
     {
       "path": "golden_dataset/evidence/grounding-observations-2026-10-18.json",

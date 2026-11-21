@@ -37,6 +37,11 @@ jobs:
           python-version: '3.12'
       - name: Test data integrity validation
         run: python -m unittest discover -s tests/unit -p test_data_integrity.py
+      - name: Validate frozen discussion acceptance candidate without inference
+        run: |
+          python -m unittest tests.unit.test_discussion_acceptance
+          python scripts/discussion_acceptance.py validate
+          python scripts/discussion_acceptance.py audit-overlap
       - name: Validate versioned data and DVC pointer metadata
         run: python scripts/check_data_integrity.py
 

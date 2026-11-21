@@ -28,6 +28,13 @@ The running hosted application has not been upgraded to this integration.
 
 ## Original W0–W11 work packages
 
+**Evaluation-set follow-up:** [40 fresh synthetic discussions](../../../golden_dataset/discussions/acceptance-v1/README.md)
+and 124 source annotations are now prepared with frozen hashes, a protocol, empty
+independent-review records, a lexical overlap screen and provisional scorer.
+These are author-proposed labels, not independent human acceptance. No paid model
+run was performed; factual observations and exhaustive extraction labels still
+need review/preparation. See [creation evidence](evidence/discussion-acceptance-set-2026-11-21/README.md).
+
 “Implemented locally” means the bounded implemented scope has evidence. It does
 not imply independent model accuracy or completion of every original acceptance clause.
 
@@ -39,7 +46,7 @@ not imply independent model accuracy or completion of every original acceptance 
 | W3 Live UI | Implemented locally | Separate Live input/API flow, all-source review, citations, edit/refresh behavior, desktop/mobile checks, runnable example | Independent usability/clean-machine acceptance; no social-media import or transcript parser |
 | W4 Cases/arbiter | Implemented; bounded review only | Three Vertex calls, complete evidence registry, deterministic guards, rejected-output handling; final five cases completed 15/15 roles | Independent held-out semantic acceptance; fix/evaluate residual relation and stance wording. Completion is not correctness |
 | W5 ERE improvement | Not implemented as new MS4 research | Reused existing in-sample service, integration/parity tests and two legitimate ERE runs | Scientific decision, temporal evaluator, leakage-safe transforms, matched baselines, MAE/RMSE, uncertainty evaluation, candidate promotion/rollback |
-| W6 Jev/golden audit | Partial | Graph-aware evaluator, independent arithmetic, relative-date regression, classification/verification/synthesis experiments, preserved attempt denominators | Complete routing audit, independently reviewed discussion set, frozen splits/metrics and discussion evaluator. Original 60 development / 40 independent acceptance target is not established |
+| W6 Jev/golden audit | Partial | Graph-aware evaluator, arithmetic, relative-date regression, development experiments; now 40 frozen synthetic acceptance candidates, 124 source annotations, protocol, overlap audit and provisional scorer | Independent human review, empirical factual/exhaustive extraction labels, routing audit and actual acceptance run. The original 60 development / 40 independently reviewed acceptance target is not yet established |
 | W7 GenAI evaluation/defenses | Partial | Trusted/untrusted separation, input/output/citation/ownership checks, adversarial unit cases, separate agent review | Actual refusal training with before/after and over-refusal results; independent evaluation judge calibration/validation, bias/stability tests, human references. Product arbiter is not that judge |
 | W8 Observability | Partial | Structured job/stage/version/usage logs, quotas, trace export, dashboard and two optional alert definitions | Data/model/system baselines, labeled quality monitoring, tested alert delivery and breach/recovery, complete parity audit and response ownership |
 | W9 Tests/CI | Core delivered; audit gaps remain | Eight successful GitHub jobs, backend coverage above 50%, source/image audits, browser/HTTP/security checks, real failing scan followed by fix | Lecture-to-test matrix, scoped Python lint lane, intentional coverage-floor failure in isolated CI, verified branch protection/required-check enforcement |
@@ -98,7 +105,7 @@ does not satisfy an acceptance gate.
 | APPLICATION_DESIGN | [Implemented discussion flow](../../architecture/discussion-verification-flow.md), integration plan, component guides; final submission consolidation and mockup provenance remain |
 | DECISIONS | [Updated dated decisions](DECISIONS.md); remaining D6–D11 choices explicit |
 | ERE_DECISION | No new MS4 scientific method/promotion decision recorded |
-| EVALUATION_PROTOCOL | Three bounded development protocols under release-followup; independent acceptance protocol still needed |
+| EVALUATION_PROTOCOL | Three bounded development protocols plus a frozen prospective [acceptance protocol](../../../golden_dataset/discussions/acceptance-v1/PROTOCOL.md); human ratification, complete oracles and actual acceptance execution remain |
 | JEV_EVALUATION_AUDIT | Evaluator and baseline findings exist; consolidated complete routing/golden audit still needed |
 | JUDGE_VALIDATION | Not delivered; no validated independent automated judge |
 | MONITORING_SPEC | Runtime instrumentation and [Discussion operations](../../../infra/runbooks/discussion.md); complete measured three-layer specification remains |
@@ -108,8 +115,9 @@ does not satisfy an acceptance gate.
 
 ## What to do next
 
-1. Agree MS4 leads/reviewers and preserve an independent acceptance set before
-   further prompt tuning. Address the observed wording/attribution weaknesses and
+1. Agree MS4 leads/reviewers; independently label/adjudicate the frozen 40-case
+   candidate and complete its factual evidence before inference or further tuning.
+   Address the observed wording/attribution weaknesses using development data and
    score extraction, facts and report faithfulness separately (W0/W6/W7).
 2. Start the separate ERE research decision and leakage-safe temporal comparison;
    keep the existing diagnostic until a new candidate meets declared criteria (W5).
