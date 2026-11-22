@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Lock
 from time import perf_counter
 
-from services.rag_api.catalog import FINGERPRINT
+from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT
 from services.rag_api.chunking import DOCUMENT_VERSION
 from services.rag_api.ranking_policy import POLICY_VERSION, dollar_mismatch_penalties
 
@@ -22,7 +22,7 @@ def validate_artifact(path: Path, embedding_revision: str):
     manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
     expected = {
         "artifact_schema": 1, "task": "series_reranker",
-        "catalog_fingerprint": FINGERPRINT,
+        "catalog_fingerprint": RERANKER_CATALOG_FINGERPRINT,
         "document_version": DOCUMENT_VERSION,
         "embedding_revision": embedding_revision,
         "max_length": 256, "max_candidates": 5,

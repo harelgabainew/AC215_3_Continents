@@ -13,6 +13,7 @@ from retrieval import (
     encode_predictions, metric_rows, mine_pairs, read_rows, relevant, rerank,
     train_crossencoder, write_json, write_jsonl,
 )
+from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT
 
 HERE = Path(__file__).resolve().parent
 REVISIONS = {
@@ -36,7 +37,9 @@ def prepare_rows(path, corpus, smoke=False):
     data_manifest = path.parent / "manifest.json"
     if data_manifest.exists():
         manifest = json.loads(data_manifest.read_text(encoding="utf-8"))
-        if manifest.get("catalog_sha256", FINGERPRINT) != FINGERPRINT:
+        if manifest.get("catalog_sha256", FINGERPRINT) not in (
+            FINGERPRINT, RERANKER_CATALOG_FINGERPRINT,
+        ):
             raise ValueError("Dataset catalog does not match the pinned catalog")
         expected = manifest.get("development_sha256")
         if expected and hashlib.sha256(path.read_bytes()).hexdigest() != expected:

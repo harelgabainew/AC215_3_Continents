@@ -10,7 +10,8 @@ from unittest.mock import Mock, patch
 import numpy as np
 import pytest
 
-from services.rag_api.catalog import FINGERPRINT
+from configs.fred_catalog_schema import reranker_catalog_fingerprint
+from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT, SNAPSHOT
 from services.rag_api.chunking import DOCUMENT_VERSION
 from services.rag_api.reranker import SeriesReranker, CandidateReranker, validate_artifact
 from services.rag_api.ranking_policy import dollar_basis, dollar_mismatch_penalties, POLICY_VERSION
@@ -36,7 +37,7 @@ def artifact(tmp_path):
     manifest = {
         "artifact_schema": 1, "task": "series_reranker", "files": files,
         "model_version": f"cross-encoder-{files['model.safetensors'][:16]}",
-        "catalog_fingerprint": FINGERPRINT, "embedding_revision": "encoder",
+        "catalog_fingerprint": RERANKER_CATALOG_FINGERPRINT, "embedding_revision": "encoder",
         "document_version": DOCUMENT_VERSION, "max_length": 256, "max_candidates": 5,
         "ranking_policy": "preserve-rule-matches-v1",
     }
@@ -49,6 +50,24 @@ def test_complete_artifact_hashes_are_checked(artifact):
     assert validate_artifact(path, "encoder") == manifest
     (path / "tokenizer.json").write_bytes(b"changed")
     with pytest.raises(ValueError, match="hash mismatch"):
+        validate_artifact(path, "encoder")
+
+
+def test_stock_flow_edit_does_not_invalidate_reranker_but_title_edit_does(artifact):
+    path, manifest = artifact
+    snapshot = deepcopy(SNAPSHOT)
+    row = snapshot["series"][0]
+    row["stock_flow"] = "flow" if row["stock_flow"] == "stock" else "stock"
+    with patch(
+        "services.rag_api.reranker.RERANKER_CATALOG_FINGERPRINT",
+        reranker_catalog_fingerprint(snapshot),
+    ):
+        assert validate_artifact(path, "encoder") == manifest
+    row["title"] += " (revised)"
+    with patch(
+        "services.rag_api.reranker.RERANKER_CATALOG_FINGERPRINT",
+        reranker_catalog_fingerprint(snapshot),
+    ), pytest.raises(ValueError, match="Incompatible"):
         validate_artifact(path, "encoder")
 
 

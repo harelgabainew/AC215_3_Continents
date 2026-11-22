@@ -20,8 +20,8 @@
       "path": "configs/fred_catalog.json",
       "role": "runtime-metadata-or-policy",
       "hash_mode": "raw",
-      "sha256": "413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d",
-      "bytes": 1046188,
+      "sha256": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+      "bytes": 1076006,
       "records": 1000
     },
     {

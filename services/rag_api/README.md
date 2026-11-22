@@ -9,6 +9,9 @@ Local/CI checks do not establish cloud activation or new held-out retrieval qual
 The pinned `configs/fred_catalog.json` contains metadata for 1,000 popular FRED
 series. Explicit `scripts/refresh_fred_catalog.py` refreshes it using a FRED key;
 startup does not call FRED or fetch numerical observations.
+The catalog's `stock_flow` labels are for ERE, not for search. They are not
+embedded or copied into Chroma metadata. A catalog file change still creates a
+new versioned Chroma collection under the existing full-file hash policy.
 
 Compose starts a `chroma` server, runs `python -m services.rag_api.ingest`, then
 starts this API. Ingestion and the API both connect to the server at `CHROMA_URL`
@@ -81,6 +84,9 @@ results skip inference. `semantic_only` bypasses it entirely. `shadow` records
 proposed rankings while returning original responses; `off` does not load weights.
 
 The immutable checkpoint's manifest records its original v1 evaluation policy.
+Reranker compatibility hashes the provider snapshot without the ERE-only
+`stock_flow` field. The original v1 bundle still validates against the same
+provider metadata; changes to provider data still require a compatible bundle.
 The runtime policy is separately versioned as `preserve-rules-dollar-basis-v2`;
 the weights and manifest are unchanged. Never rewrite an old checkpoint manifest
 to imply retraining.

@@ -6,6 +6,7 @@ COPY services/rag_api/pyproject.toml services/rag_api/uv.lock services/rag_api/
 RUN uv sync --project services/rag_api --locked --no-dev
 COPY services/rag_api/*.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
+COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app"

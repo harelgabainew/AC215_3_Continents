@@ -35,6 +35,13 @@ class DataIntegrityTests(unittest.TestCase):
         self.assertNotEqual(before["sha256"], describe_file(self.root, path)["sha256"])
         self.assertEqual(before["hash_mode"], "raw")
 
+    def test_runtime_catalog_rejects_missing_or_invalid_stock_flow(self):
+        for data in (b'{"series": [{"id":"S"}]}', b'{"series": [{"id":"S","stock_flow":"unknown"}]}'):
+            with self.subTest(data=data):
+                path = self.write("configs/fred_catalog.json", data)
+                with self.assertRaisesRegex(ValueError, "stock_flow for: S"):
+                    describe_file(self.root, path)
+
     def test_label_change_is_detected_without_rewriting_source(self):
         path = self.write("golden_dataset/golden_claims.jsonl", b'{"label":"SUPPORTED"}\n')
         expected = inventory(self.root, [path])

@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import shutil
 
-from antagonist_ml.catalog import CATALOG, ROOT
+from antagonist_ml.catalog import CATALOG, ROOT, SNAPSHOT
+from configs.fred_catalog_schema import reranker_catalog_fingerprint
 
 MODEL_FILES = (
     "config.json", "config_sentence_transformers.json", "model.safetensors",
@@ -24,8 +25,9 @@ def export(run: Path, output: Path):
     training = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
     signature = training["signature"]
     compatibility = training.get("retrieval_compatibility", training.get("current_rag_service", {}))
+    reranker_fingerprint = reranker_catalog_fingerprint(SNAPSHOT)
     if (
-        signature["catalog_sha256"] != CATALOG["fingerprint"]
+        signature["catalog_sha256"] not in (CATALOG["fingerprint"], reranker_fingerprint)
         or signature["document_version"] != CATALOG["document_version"]
         or compatibility.get("embedding_revision") != CATALOG["embedding_revision"]
         or signature["max_length"] != 256
@@ -42,7 +44,7 @@ def export(run: Path, output: Path):
         "task": "series_reranker",
         "model_version": f"cross-encoder-{weight_hash[:16]}",
         "files": hashes,
-        "catalog_fingerprint": CATALOG["fingerprint"],
+        "catalog_fingerprint": reranker_fingerprint,
         "embedding_revision": CATALOG["embedding_revision"],
         "document_version": CATALOG["document_version"],
         "max_length": 256,

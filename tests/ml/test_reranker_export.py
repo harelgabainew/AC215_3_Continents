@@ -5,8 +5,9 @@ import json
 
 import pytest
 
-from antagonist_ml.catalog import CATALOG
+from antagonist_ml.catalog import CATALOG, SNAPSHOT
 from antagonist_ml.training.export_reranker import MODEL_FILES, export
+from configs.fred_catalog_schema import reranker_catalog_fingerprint
 
 
 @pytest.fixture
@@ -55,6 +56,17 @@ def test_export_rejects_incompatible_training_catalog(experiment, tmp_path):
     file.write_text(json.dumps(manifest))
     with pytest.raises(ValueError, match="incompatible"):
         export(experiment, tmp_path / "export")
+
+
+def test_export_accepts_training_on_provider_snapshot_without_stock_flow(experiment, tmp_path):
+    file = experiment / "manifest.json"
+    training = json.loads(file.read_text())
+    provider_digest = reranker_catalog_fingerprint(SNAPSHOT)
+    training["signature"]["catalog_sha256"] = provider_digest
+    file.write_text(json.dumps(training))
+    exported = export(experiment, tmp_path / "export")
+    assert exported["catalog_fingerprint"] == provider_digest
+    assert exported["training"]["manifest_sha256"] == hashlib.sha256(file.read_bytes()).hexdigest()
 
 
 @pytest.mark.parametrize("issue", [None, "embedding", "incomplete"])

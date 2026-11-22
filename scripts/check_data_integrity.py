@@ -16,6 +16,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from configs.fred_catalog_schema import validate_stock_flow
+
 MANIFEST = Path("data/manifest.json")
 CONFIGS = {
     "configs/fred_catalog.json", "configs/metric_phrases.json",
@@ -89,6 +92,7 @@ def describe_file(root: Path, path: str) -> dict:
         if isinstance(value, list):
             entry["records"] = len(value)
         elif path == "configs/fred_catalog.json":
+            validate_stock_flow(value["series"])
             entry["records"] = len(value["series"])
     return entry
 

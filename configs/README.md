@@ -5,7 +5,7 @@ paths out of them.
 
 | Active file | Responsibility | Consumer |
 |---|---|---|
-| `fred_catalog.json` | Pinned metadata for 1,000 FRED series; no numerical histories | Shared ML catalog and RAG catalog |
+| `fred_catalog.json` | Pinned metadata for 1,000 FRED series, with a `stock_flow` label; no numerical histories | Shared ML catalog and RAG catalog |
 | `catalog.yaml` | Catalog/embedding identity and reviewed metric semantics, aliases, units and calendars | `ml/src/antagonist_ml/catalog.py` and `services/rag_api/catalog.py` |
 | `metric_phrases.json` | Reviewed compositional metric vocabulary; no claim IDs, dates, quantities or verdicts | `ml/src/antagonist_ml/inference/argument_context.py` and API retrieval |
 | `verifier_policy.yaml` | Versioned deterministic calculation and abstention policy | `services/api/src/antagonist_api/catalog.py` and verifier |
@@ -18,6 +18,20 @@ or resource limits. Embedding/index constants live in
 `services/rag_api/chroma_store.py`; executable contracts and individual clients
 currently define their own bounds. Runtime environment inputs are documented in
 [credentials and configuration](../infra/runbooks/credentials.md).
+
+`stock_flow` labels are project metadata for ERE. `flow` means activity
+measured over a period, such as sales, output, receipts, or transactions.
+`stock` includes balances and population levels, as well as stock-like measures
+such as prices, inflation, and other non-additive rates. An annualized GDP level
+or production volume index still describes a flow; the label alone does not
+permit summing values across periods. The frozen ERE pilot does not use these
+labels to change its model.
+
+The [catalog refresh script](../scripts/refresh_fred_catalog.py) retains labels
+for unchanged definitions. For new or redefined series, pass `--labels PATH`
+with a JSON object mapping each affected FRED ID to `"stock"` or `"flow"`. The
+script lists missing IDs and leaves the existing catalog unchanged until all
+labels are valid.
 
 Harel and Martin share non-cloud implementation; Pam owns cloud deployment.
 The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes
