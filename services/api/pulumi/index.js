@@ -33,6 +33,10 @@ if (!ragStackName === !ragApiUrl) {
 // private Cloud Run service. Set to that stack's fully qualified name, e.g.
 // `organization/antagonist-ere/dev`. Leave unset to deploy without ERE.
 const ereStackName = config.get("ereStack");
+const ereOnDemand = config.getBoolean("ereOnDemand") ?? false;
+if (ereOnDemand && !ereStackName) {
+    throw new pulumi.RunError("ereOnDemand requires ereStack.");
+}
 // Optional private Chroma server, deployed by services/data/pulumi. Set to that
 // stack's fully qualified name, e.g. `organization/antagonist-data/dev`. Leave
 // unset to deploy without VPC access or CHROMA_URL.
@@ -191,6 +195,17 @@ if (ereStackName) {
         { name: "ERE_API_URL", value: ereUrl },
         { name: "ERE_AUTH", value: "google-id-token" },
     ];
+    if (ereOnDemand) {
+        ereEnvs.push({
+            name: "ERE_ON_DEMAND",
+            value: ere.requireOutput("onDemandEnabled").apply((enabled) => {
+                if (enabled !== true) {
+                    throw new pulumi.RunError("Enable onDemand on the ERE stack before enabling ereOnDemand.");
+                }
+                return "true";
+            }),
+        });
+    }
     ereInvoker = [invoker];
     discussionDownstream.push({ name: "ere", project: ere.requireOutput("project"), region: ere.requireOutput("region"), serviceName: ere.requireOutput("serviceName"), envs: ereEnvs });
 }

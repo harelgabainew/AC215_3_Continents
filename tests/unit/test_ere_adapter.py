@@ -69,6 +69,26 @@ def test_equivalent_metric_windows_share_one_call_with_independent_ids():
     assert all(item.ere_request is None for item in assessments)
 
 
+def test_on_demand_equivalent_pairs_never_share_a_response():
+    graph, results, assessments = context(extra=1)
+
+    def reply(request):
+        if request.link_id == "L2":
+            return {
+                "status": "unavailable", "code": "busy",
+                "message": "On-demand ERE is at capacity.",
+            }
+        return completed_response(request)  # A v1 response must not pass as v2.
+
+    client = Client(reply)
+    client.on_demand = True
+    actual = run(graph, results, assessments, client)
+    assert [request.link_id for request, _ in client.calls] == ["L1", "L2"]
+    assert [item.ere_code for item in actual] == ["invalid_response", "busy"]
+    assert all(item.ere_live is not None and item.gate == "passed" for item in actual)
+    assert all(result.verdict == "SUPPORTED" for result in results)
+
+
 def test_links_share_one_ten_second_budget_and_expired_links_make_no_call():
     graph, results, assessments = context(extra=2, distinct=True)
     current = [0.0]

@@ -1285,6 +1285,295 @@
       "title": "DiscussionTarget",
       "type": "object"
     },
+    "EREHistoricalAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/EREHistoricalRequest"
+        },
+        "response": {
+          "$ref": "#/$defs/EREHistoricalResponse"
+        }
+      },
+      "required": [
+        "request",
+        "response"
+      ],
+      "title": "EREHistoricalAssessment",
+      "type": "object"
+    },
+    "EREHistoricalFit": {
+      "properties": {
+        "method_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "sample": {
+          "$ref": "#/$defs/EREHistoricalSample"
+        },
+        "frequency": {
+          "enum": [
+            "MS",
+            "QS",
+            "YS"
+          ],
+          "title": "Frequency",
+          "type": "string"
+        },
+        "data_vintage": {
+          "format": "date",
+          "title": "Data Vintage",
+          "type": "string"
+        },
+        "selected_lags": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Selected Lags",
+          "type": "integer"
+        },
+        "claim_predictor_retained": {
+          "title": "Claim Predictor Retained",
+          "type": "boolean"
+        },
+        "retained_predictors": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Retained Predictors",
+          "type": "array"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/EREHistoricalVariable"
+          },
+          "maxItems": 7,
+          "minItems": 2,
+          "title": "Variables",
+          "type": "array"
+        },
+        "adf": {
+          "items": {
+            "$ref": "#/$defs/EREHistoricalTransform"
+          },
+          "maxItems": 7,
+          "minItems": 2,
+          "title": "Adf",
+          "type": "array"
+        },
+        "evaluation_mode": {
+          "const": "in_sample",
+          "title": "Evaluation Mode",
+          "type": "string"
+        },
+        "causal_status": {
+          "const": "not_established",
+          "title": "Causal Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method_version",
+        "sample",
+        "frequency",
+        "data_vintage",
+        "selected_lags",
+        "claim_predictor_retained",
+        "retained_predictors",
+        "variables",
+        "adf",
+        "evaluation_mode",
+        "causal_status"
+      ],
+      "title": "EREHistoricalFit",
+      "type": "object"
+    },
+    "EREHistoricalRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "link_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "premise_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Premise Statement Id",
+          "type": "string"
+        },
+        "conclusion_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Conclusion Statement Id",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "predictor": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Predictor",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "link_id",
+        "premise_statement_id",
+        "conclusion_statement_id",
+        "target",
+        "predictor"
+      ],
+      "title": "EREHistoricalRequest",
+      "type": "object"
+    },
+    "EREHistoricalResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "unsupported",
+            "unavailable",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EREHistoricalFit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "code",
+        "message"
+      ],
+      "title": "EREHistoricalResponse",
+      "type": "object"
+    },
+    "EREHistoricalSample": {
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "nobs": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Nobs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "nobs"
+      ],
+      "title": "EREHistoricalSample",
+      "type": "object"
+    },
+    "EREHistoricalTransform": {
+      "properties": {
+        "variable": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Variable",
+          "type": "string"
+        },
+        "transformation": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transformation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variable",
+        "transformation"
+      ],
+      "title": "EREHistoricalTransform",
+      "type": "object"
+    },
+    "EREHistoricalVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "variable": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Variable",
+          "type": "string"
+        },
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "native_frequency": {
+          "enum": [
+            "D",
+            "W",
+            "BW",
+            "M",
+            "Q",
+            "SA",
+            "A"
+          ],
+          "title": "Native Frequency",
+          "type": "string"
+        },
+        "stock_flow": {
+          "enum": [
+            "stock",
+            "flow"
+          ],
+          "title": "Stock Flow",
+          "type": "string"
+        }
+      },
+      "required": [
+        "variable",
+        "series_id",
+        "native_frequency",
+        "stock_flow"
+      ],
+      "title": "EREHistoricalVariable",
+      "type": "object"
+    },
     "EREMetric": {
       "additionalProperties": false,
       "properties": {
@@ -2104,6 +2393,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/EREResponse"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ere_live": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EREHistoricalAssessment"
             },
             {
               "type": "null"

@@ -1,4 +1,5 @@
 import type {
+  EREHistoricalFit,
   RelationshipAssessment,
   EREMetric,
 } from '@/api/generated/analysis_response';
@@ -12,6 +13,76 @@ function metricLabel(metric: EREMetric) {
   return `${metric.series_id} — ${transformation}`;
 }
 
+function HistoricalEvidence({ fit }: { fit: EREHistoricalFit }) {
+  const { observation, lagUnit } = {
+    MS: { observation: 'monthly', lagUnit: 'month' },
+    QS: { observation: 'quarterly', lagUnit: 'quarter' },
+    YS: { observation: 'annual', lagUnit: 'year' },
+  }[fit.frequency];
+  const [target, predictor, ...controls] = fit.variables;
+  const retained = new Set<string>(fit.retained_predictors);
+  const describe = (series: (typeof fit.variables)[number]) => {
+    const transform = fit.adf.find(
+      (row) => row.variable === series.variable,
+    )?.transformation;
+    return `${series.series_id} (${transform === 'level' ? 'level' : 'change from previous period (%)'})`;
+  };
+  return (
+    <>
+      <p className="ere-conclusion">
+        <strong>
+          Predictor {fit.claim_predictor_retained ? 'retained' : 'not retained'}{' '}
+          in this model.
+        </strong>
+      </p>
+      <p>
+        Fitted on demand: {fit.sample.start} to {fit.sample.end} ·{' '}
+        {fit.sample.nobs} {observation} observations.
+      </p>
+      <p className="small-label">
+        This is in-sample model selection across the fitted history. It does not
+        establish causation, effect direction, or what happened during the dates
+        cited in the claim.
+      </p>
+      <details className="live-disclosure ere-details">
+        <summary>Inspect statistical evidence and limitations</summary>
+        <dl>
+          <dt>Predictor</dt>
+          <dd>{describe(predictor)}</dd>
+          <dt>Target</dt>
+          <dd>{describe(target)}</dd>
+          <dt>Selected lags</dt>
+          <dd>
+            {fit.selected_lags} {lagUnit}
+            {fit.selected_lags === 1 ? '' : 's'}
+          </dd>
+          <dt>Data vintage</dt>
+          <dd>{fit.data_vintage}</dd>
+          <dt>Method version</dt>
+          <dd>{fit.method_version}</dd>
+        </dl>
+        {controls.length > 0 && (
+          <>
+            <h5>Control variables considered</h5>
+            <ul>
+              {controls.map((control) => (
+                <li key={control.variable}>
+                  {describe(control)} ·{' '}
+                  {retained.has(control.variable) ? 'retained' : 'removed'}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p className="small-label">
+          The model preferred lower BIC when comparing candidate models on the
+          same observations. Retention is not a significance test.
+        </p>
+      </details>
+    </>
+  );
+}
+
 /** The diagnostic is statistical context, separate from each claim's factual result. */
 export default function ERERelationshipEvidence({
   assessment,
@@ -19,6 +90,7 @@ export default function ERERelationshipEvidence({
   assessment: RelationshipAssessment;
 }) {
   const result = assessment.ere_response?.result;
+  const fit = assessment.ere_live?.response.result;
   const status = assessment.ere_status;
   const fallback = {
     blocked: 'Required factual or extraction checks prevent this assessment.',
@@ -35,7 +107,9 @@ export default function ERERelationshipEvidence({
       aria-label={`Statistical context for ${assessment.link_id}`}
     >
       <h4>Statistical context</h4>
-      {status === 'completed' && result ? (
+      {status === 'completed' && fit ? (
+        <HistoricalEvidence fit={fit} />
+      ) : status === 'completed' && result ? (
         <>
           <p className="ere-conclusion">
             <strong>

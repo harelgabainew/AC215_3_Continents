@@ -159,6 +159,7 @@ works only without `authStack`.
 | `ragApiUrl` | unset | Sets `RAG_API_URL` directly. Set this or `ragStack` |
 | `fredApiKey`, `jevApiKey` | required (secret) | Stored in Secret Manager |
 | `ereStack` | unset | Fully qualified ERE stack name; sets `ERE_API_URL`/`ERE_AUTH` and grants the API `run.invoker` on ERE |
+| `ereOnDemand` | `false` | Use v2 for eligible historical relationships. Requires `ereStack` with `onDemandEnabled=true` and a compatible frontend. See the [ERE rollout](../../ere/pulumi/README.md#optional-on-demand-web-rollout-not-deployed). |
 | `dataStack` | unset | Fully qualified data stack name; adds Direct VPC egress with the Chroma client tag and sets `CHROMA_URL`. Subnet must be in `gcp:region` |
 | `serviceName` | `antagonist-api` | Cloud Run service and secret name prefix |
 | `repositoryId` | `antagonist` | Artifact Registry repository |

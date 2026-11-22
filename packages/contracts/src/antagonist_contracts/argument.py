@@ -3,7 +3,7 @@
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .ere import ERERequest, EREResponse
+from .ere import EREHistoricalAssessment, ERERequest, EREResponse
 
 
 class Record(BaseModel):
@@ -142,6 +142,7 @@ class RelationshipAssessment(Record):
     ere_message: str | None = None
     ere_request: ERERequest | None = None
     ere_response: EREResponse | None = None
+    ere_live: EREHistoricalAssessment | None = None
 
     @model_validator(mode="after")
     def diagnostic_consistency(self):
@@ -157,6 +158,16 @@ class RelationshipAssessment(Record):
             raise ValueError("Gate and ERE status disagree")
         if (self.ere_code is None) != (self.ere_message is None):
             raise ValueError("ERE code and message must be provided together")
+        if self.ere_live is not None:
+            request, response = self.ere_live.request, self.ere_live.response
+            if (
+                self.gate != "passed" or self.ere_request is not None or self.ere_response is not None
+                or request.link_id != self.link_id or len(self.required_statement_ids) != 2
+                or set(self.required_statement_ids) != {request.premise_statement_id, request.conclusion_statement_id}
+                or (self.ere_status, self.ere_code, self.ere_message) != (response.status, response.code, response.message)
+            ):
+                raise ValueError("Historical ERE must match the assessed relationship and its factual gate")
+            return self
         if (self.ere_request is None) != (self.ere_response is None):
             raise ValueError("ERE request and response must be provided together")
         if self.ere_status in {"completed", "error"} and self.ere_response is None:

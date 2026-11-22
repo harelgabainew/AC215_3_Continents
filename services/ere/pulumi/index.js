@@ -41,9 +41,10 @@ const serviceSettings = {
     maxInstances: config.getNumber("maxInstances") ?? 2,
     cpu: config.get("cpu") || "1",
     memory: config.get("memory") || "512Mi",
-    // The API's ERE stage budget is ten seconds; reports are served from memory.
+    // The API's ERE stage budget is ten seconds, including on-demand requests.
     requestTimeout: config.get("requestTimeout") || "30s",
     logLevel: config.get("logLevel") || "INFO",
+    onDemand: config.getBoolean("onDemand") ?? false,
 };
 
 // ---- Which bundle the service serves ----------------------------------------
@@ -120,7 +121,7 @@ if (bundleRun) {
     bundle = { kind: "local", path: path.resolve(repoRoot, bundlePath) };
 }
 const ere = bundle
-    ? createService({ project, region, repoRoot, apis, registry, bundle, settings: serviceSettings })
+    ? createService({ project, region, repoRoot, apis, registry, bundle, settings: serviceSettings, fredSecret: pipeline.fredSecret })
     : null;
 
 // ---- Outputs -------------------------------------------------------------------
@@ -146,5 +147,6 @@ if (ere) {
     exports.serviceName = ere.service.name;
     exports.image = ere.imageRef;
     exports.serviceAccount = ere.account.email;
+    exports.onDemandEnabled = serviceSettings.onDemand;
     exports.bundleSource = bundleRun ? pulumi.interpolate`gs://${pipeline.bucket.name}/${bundle.prefix}` : bundle.path;
 }

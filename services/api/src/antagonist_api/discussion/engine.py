@@ -26,7 +26,7 @@ WARNINGS = [
     "Classification and expressed stance are model interpretations, not factual verdicts.",
     "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
     "Opinions, reactions, false and unresolved claims remain part of the discussion.",
-    "ERE is optional frozen in-sample statistical context; relationship validity and causation remain unassessed.",
+    "ERE is optional in-sample statistical context; relationship validity and causation remain unassessed.",
     "Generated interpretations are fallible. Structural acceptance is not independent semantic validation.",
 ]
 

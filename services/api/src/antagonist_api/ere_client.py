@@ -9,6 +9,7 @@ import httpx
 from pydantic import ValidationError
 
 from antagonist_contracts import ERERequest, EREResponse
+from antagonist_contracts.ere import EREHistoricalAssessment, EREHistoricalRequest, EREHistoricalResponse
 
 from .id_tokens import (
     AUTH_MODES,
@@ -24,12 +25,14 @@ REFERENCE_FIELDS = ("analysis_id", "link_id", "premise_statement_id", "conclusio
 
 
 def _outcome(request, status, code, message):
+    if isinstance(request, EREHistoricalRequest):
+        return EREHistoricalResponse(status=status, code=code, message=message)
     return EREResponse(**{field: getattr(request, field) for field in REFERENCE_FIELDS},
                        status=status, code=code, message=message)
 
 
 class EREClient:
-    def __init__(self, base_url=None, *, transport=None, timeout=10, clock=monotonic, auth=None):
+    def __init__(self, base_url=None, *, transport=None, timeout=10, clock=monotonic, auth=None, on_demand=False):
         if not 0 < timeout <= 10:
             raise ValueError("ERE timeout must be greater than zero and at most ten seconds")
         if auth and auth not in AUTH_MODES:
@@ -45,6 +48,7 @@ class EREClient:
         self.base_url = base_url.rstrip("/") if base_url else None
         self.transport, self.timeout, self.clock = transport, timeout, clock
         self.auth = auth or None
+        self.on_demand = on_demand
         # (token, monotonic refresh time). Replaced as one tuple, so concurrent
         # callers at worst refresh twice; no lock is bound to a single event loop.
         self._token_cache = None
@@ -69,7 +73,7 @@ class EREClient:
         self._token_cache = (token, self.clock() + cache_seconds(token))
         return token
 
-    def analyze(self, request: ERERequest, *, deadline=None, cancel_event=None):
+    def analyze(self, request: ERERequest | EREHistoricalRequest, *, deadline=None, cancel_event=None):
         """Synchronous pipeline boundary; async callers must use analyze_async."""
         try:
             asyncio.get_running_loop()
@@ -77,10 +81,13 @@ class EREClient:
             return asyncio.run(self.analyze_async(request, deadline=deadline, cancel_event=cancel_event))
         raise RuntimeError("An event loop is running; await EREClient.analyze_async instead")
 
-    async def analyze_async(self, request: ERERequest, *, deadline=None, cancel_event=None):
+    async def analyze_async(self, request: ERERequest | EREHistoricalRequest, *, deadline=None, cancel_event=None):
         """Apply one wall-clock deadline and interrupt pending reads on cancellation."""
         started = self.clock()
         deadline = min(deadline, started + self.timeout) if deadline is not None else started + self.timeout
+        live = isinstance(request, EREHistoricalRequest)
+        payload = request.model_dump(mode="json", include={"target", "predictor"} if live else None)
+        path = f"/api/{'v2' if live else 'v1'}/relationships/analyze"
 
         def check_budget():
             if cancel_event is not None and cancel_event.is_set():
@@ -109,15 +116,15 @@ class EREClient:
                     if failure is not None:
                         return failure
                 async with client.stream(
-                    "POST", self.base_url + "/api/v1/relationships/analyze",
-                    json=request.model_dump(mode="json"),
+                    "POST", self.base_url + path,
+                    json=payload,
                     headers=headers,
                     timeout=remaining(),
                 ) as response:
                     http_status = response.status_code
                     if response.status_code in (401, 403) and self.auth:
                         self._token_cache = None
-                    if response.status_code not in (200, 503):
+                    if response.status_code not in ((200, 502, 503, 504) if live else (200, 503)):
                         return _outcome(request, "error", "service_failure", "The statistical context service returned an unexpected response.")
                     raw = bytearray()
                     async for chunk in response.aiter_bytes():
@@ -130,6 +137,11 @@ class EREClient:
                     failure = check_budget()
                     if failure is not None:
                         return failure
+                    if isinstance(request, EREHistoricalRequest):
+                        historical = EREHistoricalResponse.model_validate_json(raw)
+                        if response.status_code != 200 and historical.status not in ("error", "unavailable"):
+                            raise ValueError("Invalid historical ERE failure response")
+                        return EREHistoricalAssessment(request=request, response=historical).response
                     response_body = EREResponse.model_validate_json(raw)
                     if any(getattr(response_body, field) != getattr(request, field) for field in REFERENCE_FIELDS):
                         raise ValueError("Response identity mismatch")

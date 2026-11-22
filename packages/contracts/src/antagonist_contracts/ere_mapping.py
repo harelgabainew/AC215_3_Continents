@@ -11,7 +11,7 @@ from decimal import Decimal
 import re
 from typing import TYPE_CHECKING, Mapping
 
-from .ere import EREMetric, ERERequest, EREWindow
+from .ere import EREHistoricalRequest, EREMetric, ERERequest, EREWindow
 
 if TYPE_CHECKING:
     from .argument import Link
@@ -25,6 +25,40 @@ ERE_PROFILE_ID = "martin-monthly-cpi-unrate-diagnostic-v1"
 class EREMappingUnsupported:
     code: str
     message: str
+
+
+def map_historical_request(*, analysis_id, link, claims):
+    if (
+        len(link.premise_ids) != 1 or link.premise_combination != "all_of"
+        or link.relation != "asserted_inference" or link.polarity != "positive"
+        or link.inference_kind == "predictive"
+    ):
+        return EREMappingUnsupported(
+            "unsupported_structure", "Historical ERE requires one premise and one historical conclusion.",
+        )
+    premise_id, target_id = link.premise_ids[0], link.conclusion_id
+    ids = []
+    for sid in (premise_id, target_id):
+        claim = claims.get(sid)
+        if claim is None or claim.claim_id != sid or claim.temporal_issue or claim.unresolved_fields:
+            break
+        check = claim.verification_check
+        if (
+            check is None or check.right is not None or len(check.left.series) != 1
+            or claim.series_id not in (None, check.left.series[0])
+        ):
+            break
+        ids.append(check.left.series[0])
+    if len(ids) != 2 or ids[0] == ids[1]:
+        return EREMappingUnsupported(
+            "ambiguous_series", "Historical ERE requires two distinct, resolved FRED series.",
+        )
+    # Factual observation dates are not a model-estimation window.
+    return EREHistoricalRequest(
+        analysis_id=analysis_id, link_id=link.id,
+        premise_statement_id=premise_id, conclusion_statement_id=target_id,
+        predictor=ids[0], target=ids[1],
+    )
 
 
 def _months(check: "VerificationCheck") -> tuple[date, date] | None:

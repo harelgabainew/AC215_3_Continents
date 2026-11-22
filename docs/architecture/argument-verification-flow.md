@@ -65,8 +65,8 @@ flowchart TD
     B --> J[Unclear or unsupported statements stay visible]
     E --> J
     J --> I
-    H -->|All required facts supported| K[Check exact ERE metric and period eligibility]
-    K -->|Compatible and configured| L[Fetch frozen in-sample selection report]
+    H -->|All required facts supported| K[Check eligibility for the configured ERE mode]
+    K -->|Eligible and configured| L[Get in-sample context: frozen report or on-demand fit]
     K -->|Unsupported or unavailable| M[Explicit context status]
     L --> N[Separate statistical context and limitations]
     L -->|Error or timeout| M
@@ -78,6 +78,12 @@ A failed factual prerequisite does not change another subclaim's own verdict.
 Passing the gate does not establish that an asserted causal explanation is true.
 
 ## ERE eligibility and interpretation
+
+With `ERE_ON_DEMAND=true`, an asserted historical premise and conclusion with
+passed factual checks and two distinct grounded FRED series can request a
+fresh fit. The service uses its default window (January 2000 through the latest
+complete period, subject to common coverage) rather than the dates in those
+checks. It returns `ere_live` instead of the frozen report envelope.
 
 The initial profile supports one asserted premise and one conclusion. The premise
 must verify an explicit percentage change of `CPIAUCSL` between adjacent months;
@@ -117,7 +123,9 @@ IDs to `claim_results`. No-result inputs have empty results, never dummy claims.
 Python validators and frontend guards check IDs, source spans, result ownership
 and factual-gate consistency. Optional `ere_request`/`ere_response` envelopes must
 match the actual claims, graph references, metrics and claim window. Completed
-reports must cover that window. Schema exports and generated frontend types move
+frozen reports must cover that window. On-demand context is validated against
+the directed pair and its own fitted sample, not against the claim dates.
+Schema exports and generated frontend types move
 together. Historical one-result and 0.9.0 fixtures remain readable by Python;
 the current browser expects a coordinated 0.10.0 API.
 
@@ -143,7 +151,8 @@ produce an explicit dependency failure. There is **no regex-grounding fallback**
 Harel requested its removal after the initial plan proposed a flag-off fallback.
 
 ERE is optional. Set `ERE_API_URL=http://ere:8003` and start the Compose `ere`
-profile with a valid `ERE_BUNDLE_PATH` to attach matching report context. Leaving
+profile with a valid `ERE_BUNDLE_PATH` for frozen reports, or set
+`ERE_ON_DEMAND=true` with `FRED_API_KEY` for fresh fits. Leaving
 the URL blank preserves factual verification and reports ERE as unavailable for
 compatible requests. The service is internal, uses a read-only report bundle and
 does not fetch FRED or call Jev. See [service setup](../../services/ere/README.md).

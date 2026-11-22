@@ -251,6 +251,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
         imageRef,
         account,
         fredSecretVersion,
+        fredSecret,
         schedulerJob,
     };
 }

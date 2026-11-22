@@ -293,15 +293,17 @@ class AnalysisResponse(Contract):
                 for sid in required
             ):
                 raise ValueError("Passing gate requires supported factual results")
-            if a.ere_request is not None:
-                from .ere_mapping import EREMappingUnsupported, map_ere_request
+            request = a.ere_live.request if a.ere_live is not None else a.ere_request
+            if request is not None:
+                from .ere_mapping import EREMappingUnsupported, map_ere_request, map_historical_request
 
-                expected = map_ere_request(
+                mapper = map_historical_request if a.ere_live is not None else map_ere_request
+                expected = mapper(
                     analysis_id=self.analysis_id,
                     link=link,
                     claims={sid: result.claim for sid, result in results.items()},
                 )
-                if isinstance(expected, EREMappingUnsupported) or a.ere_request != expected:
+                if isinstance(expected, EREMappingUnsupported) or request != expected:
                     raise ValueError("ERE request must match its factual claims and argument references")
         return self
 

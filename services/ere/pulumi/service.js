@@ -41,7 +41,7 @@ function checkLocalBundle(bundlePath) {
     return hash.digest("hex");
 }
 
-function createService({ project, region, repoRoot, apis, registry, bundle, settings }) {
+function createService({ project, region, repoRoot, apis, registry, bundle, settings, fredSecret }) {
     const gcsBundle = bundle.kind === "gcs";
     const bundleSha256 = gcsBundle ? null : checkLocalBundle(bundle.path);
 
@@ -66,7 +66,6 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
     const imageRef = pulumi.interpolate`${imageName}@${image.digest}`;
 
     // ---- Runtime identity --------------------------------------------------------
-    // The service calls no Google APIs; it only reads the mounted bundle.
     const account = new gcp.serviceaccount.Account("ere-runtime", {
         project,
         accountId: `${settings.serviceName}-run`.slice(0, 30),
@@ -82,6 +81,14 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
                   member: pulumi.interpolate`serviceAccount:${account.email}`,
               }),
           ]
+        : [];
+    const fredReaders = settings.onDemand
+        ? [new gcp.secretmanager.SecretIamMember("ere-runtime-fred-key-access", {
+            project,
+            secretId: fredSecret.secretId,
+            role: "roles/secretmanager.secretAccessor",
+            member: pulumi.interpolate`serviceAccount:${account.email}`,
+        }, { dependsOn: fredSecret.dependsOn })]
         : [];
 
     // ---- Cloud Run service -------------------------------------------------------
@@ -126,6 +133,10 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
                         envs: [
                             { name: "ERE_ARTIFACT_DIR", value: BUNDLE_DIR },
                             { name: "LOG_LEVEL", value: settings.logLevel },
+                            ...(settings.onDemand ? [{
+                                name: "FRED_API_KEY",
+                                valueSource: { secretKeyRef: { secret: fredSecret.secretId, version: "latest" } },
+                            }] : []),
                         ],
                         ...(gcsBundle ? { volumeMounts: [{ name: "ere-bundle", mountPath: BUNDLE_DIR }] } : {}),
                         startupProbe: {
@@ -145,7 +156,7 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
                 ],
             },
         },
-        { dependsOn: [...apis, ...bundleReaders] },
+        { dependsOn: [...apis, ...bundleReaders, ...fredReaders] },
     );
 
     // Invocation access: the API stack adds a non-authoritative

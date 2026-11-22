@@ -68,6 +68,13 @@ class BrowserPipeline:
         ere, ere_text = ere_pipeline(ere_client=EREClient("http://ere:8003"))
         if text == ere_text:
             return ere.analyze(text, **kwargs)
+        for predictor in ("RSAFS", "PCE"):
+            live, live_text = ere_pipeline(
+                ere_client=EREClient("http://ere:8003", on_demand=True),
+                predictor_id=predictor, inference_kind="unspecified",
+            )
+            if text == live_text:
+                return live.analyze(text, **kwargs)
         case = next((key for key,row in RECORDINGS['graphs'].items()
                      if row['prediction']['submitted_text']==text), None)
         if case is None:

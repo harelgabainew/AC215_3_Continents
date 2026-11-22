@@ -33,21 +33,22 @@ class ControlledProvider:
 
 def ere_pipeline(
     *, ere_client, predictor_transform="level", failed=False, missing=False,
-    single=False, multi_premise=False, target_decrease=False,
+    single=False, multi_premise=False, target_decrease=False, predictor_id="CPIAUCSL",
+    target_id="UNRATE", inference_kind="causal",
 ):
     """Build a fully supported profile-shaped argument using synthetic evidence."""
     texts = [
-        "CPIAUCSL rose by more than 0.1% from May 2024 to June 2024",
-        "UNRATE rose from May 2024 to June 2024",
+        f"{predictor_id} rose by more than 0.1% from May 2024 to June 2024",
+        f"{target_id} rose from May 2024 to June 2024",
     ]
     if predictor_transform == "yoy":
-        texts[0] = "CPIAUCSL year-over-year inflation rose from May 2024 to June 2024"
+        texts[0] = f"{predictor_id} year-over-year inflation rose from May 2024 to June 2024"
     if target_decrease:
-        texts[1] = "UNRATE fell from May 2024 to June 2024"
+        texts[1] = f"{target_id} fell from May 2024 to June 2024"
     if single:
         texts = texts[:1]
     elif multi_premise:
-        texts.append("CPIAUCSL increased by more than 0.1% from May 2024 to June 2024")
+        texts.append(f"{predictor_id} increased by more than 0.1% from May 2024 to June 2024")
     text = ", therefore ".join(texts) + "."
     statements = []
     for index, statement in enumerate(texts, 1):
@@ -63,7 +64,7 @@ def ere_pipeline(
         "links": [] if single else [{
             "id": "L1", "premise_ids": ["C1", "C3"] if multi_premise else ["C1"],
             "conclusion_id": "C2", "premise_combination": "all_of",
-            "relation": "asserted_inference", "inference_kind": "causal",
+            "relation": "asserted_inference", "inference_kind": inference_kind,
             "polarity": "positive", "connective": None,
         }],
         "disjunction": [], "coverage": {"model_assessment": "complete"},
@@ -72,7 +73,7 @@ def ere_pipeline(
 
     class Retrieval:
         def retrieve(self, query, top_k=10):
-            sid = "CPIAUCSL" if query.startswith("CPIAUCSL") else "UNRATE"
+            sid = predictor_id if query.startswith(predictor_id) else target_id
             meta = CATALOG["series"][sid]
             return [SeriesCandidate(
                 series_id=sid, title=meta["title"], chunk_id=sid, score=0.1,
@@ -83,18 +84,18 @@ def ere_pipeline(
 
     def ground(query, candidates, context, raw, node, resolved, call):
         sid = candidates[0].series_id
-        cpi = sid == "CPIAUCSL"
-        change = cpi and predictor_transform == "level"
+        premise = sid == predictor_id
+        change = premise and predictor_transform == "level"
         check = {
             "kind": "change" if change else "compare",
-            "left": {"series": [sid], "transform": predictor_transform if cpi else "level"},
+            "left": {"series": [sid], "transform": predictor_transform if premise else "level"},
             "periods": ["2024-05", "2024-06"],
-            "operator": "more" if change else "lower" if not cpi and target_decrease else "higher",
+            "operator": "more" if change else "lower" if not premise and target_decrease else "higher",
             "quantity": "0.1" if change else None,
             "measure": "percent" if change else "absolute",
             # The actual compiler records -1 for a falling level comparison,
             # although compare/lower itself determines the factual predicate.
-            "direction": -1 if not cpi and target_decrease else 1,
+            "direction": -1 if not premise and target_decrease else 1,
         }
         meta = CATALOG["series"][sid]
         claim = ClaimSpec(
@@ -110,7 +111,7 @@ def ere_pipeline(
             rows = []
             for sid, day in required_observations(claim.verification_check, CATALOG["series"]):
                 meta = CATALOG["series"][sid]
-                if sid == "UNRATE":
+                if sid == target_id:
                     value = "3.9" if day == "2024-05-01" else "4.1"
                     if target_decrease:
                         value = "4.1" if day == "2024-05-01" else "3.9"
@@ -178,6 +179,20 @@ def test_full_api_attaches_http_context_without_replacing_facts():
     assert relation["ere_request"]["predictor"]["transform"] == "monthly_percentage_change"
     assert len(seen) == 1 and seen[0].analysis_id == body["analysis_id"]
     assert [result["calculation"]["result"] for result in body["claim_results"]] == ["0.333333", "0.2"]
+
+
+def test_live_forecast_link_does_not_route_even_when_facts_pass():
+    def forbidden(_):
+        pytest.fail("Predictive links must not invoke a historical fit")
+
+    pipeline, text = ere_pipeline(
+        ere_client=EREClient("http://ere", transport=httpx.MockTransport(forbidden), on_demand=True),
+        predictor_id="RSAFS", inference_kind="predictive",
+    )
+    response = pipeline.analyze(text, now=NOW)
+    assert [row.verdict for row in response.claim_results] == ["SUPPORTED", "SUPPORTED"]
+    relationship = response.relationships[0]
+    assert (relationship.gate, relationship.ere_status, relationship.ere_live) == ("passed", "unsupported", None)
 
 
 def test_falling_unemployment_maps_the_compilers_negative_direction_to_level_context():

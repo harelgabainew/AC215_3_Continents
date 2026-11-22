@@ -22,7 +22,7 @@ not a cloud deployment; the dated MS3 cloud observations below remain historical
 | RAG API | Metadata search and frozen embeddings; optional project-trained cross-encoder reranking (active locally with restored weights, off in the recorded cloud deployment) |
 | Chroma | Persistent index of 1,000 series descriptions, 1,288 chunks; no numerical histories |
 | FRED | Exact observations acquired on demand, with dates, vintage and source provenance |
-| ERE report service | Optional frozen predictor-selection report for monthly CPI growth → UNRATE level; in-sample context, with relationship assessments still unassessed |
+| ERE service | Optional frozen CPI-to-unemployment report by default; opt-in on-demand historical fits for eligible pairs. Neither mode assesses relationship validity. |
 | Discussion job API/worker | Owner-scoped admission, immutable input/configuration, durable stages, per-source reuse of factual verification, polling and cancellation; optional generated roles |
 | Discussion storage/dispatch | SQLite plus local dispatcher in the optional Compose override; named Firestore, Cloud Tasks and private Cloud Run worker defined for future authenticated staging |
 
@@ -32,13 +32,13 @@ integration. Only Chroma mounts the index volume. API needs both backend secrets
 `JEV_API_KEY` and `FRED_API_KEY`; no browser credentials or trained model mounts.
 The optional `ere` Compose profile mounts a hash-validated report bundle read-only
 and publishes no host port. `ERE_API_URL=http://ere:8003` enables API calls; leave
-it blank to run factual verification without the service. ERE uses no provider
-keys, downloads or fitting during requests. A failed or unsupported diagnostic
-never replaces the factual results.
+it blank to run factual verification without the service. The frozen mode uses
+no provider key or request-time fitting. The opt-in mode (`ERE_ON_DEMAND=true`)
+uses `FRED_API_KEY`, fetches fresh histories and refits without a bundle. A failed
+or unsupported diagnostic never replaces the factual results.
 
-The cross-encoder in RAG performs learned inference at request time; ERE serves
-the result of an offline fitted model-selection experiment. It does not refit or
-forecast during analysis. Jev is an external extraction model. Its use does not
+The cross-encoder in RAG performs learned inference at request time; ERE reports
+historical model selection and does not forecast. Jev is an external extraction model. Its use does not
 fulfill MS3's own training requirements. Pam owns cloud delivery;
 Harel and Martin share the remaining implementation. Held-out ERE evaluation,
 forecast uncertainty, broader model coverage and generated explanation remain

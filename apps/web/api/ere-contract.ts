@@ -8,6 +8,7 @@ const match = (v: unknown, pattern: RegExp): v is string =>
 const identifier = (v: unknown) =>
   match(v, /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/);
 const variable = (v: unknown) => match(v, /^[a-z][a-z0-9_]{0,63}$/);
+const seriesId = (v: unknown) => match(v, /^[A-Za-z0-9_]{1,80}$/);
 const digest = (v: unknown) => match(v, /^[0-9a-f]{64}$/);
 const estimate = (v: unknown): v is string =>
   match(v, /^-?\d+(\.\d+)?$/) && v.length <= 128;
@@ -20,7 +21,7 @@ const keys = (v: RecordValue, names: string[]) =>
 const metric = (v: unknown): v is RecordValue =>
   record(v) &&
   keys(v, ['series_id', 'transform']) &&
-  match(v.series_id, /^[A-Za-z0-9_]{1,80}$/) &&
+  seriesId(v.series_id) &&
   ['level', 'monthly_percentage_change', 'yoy'].includes(String(v.transform));
 const sameMetric = (a: RecordValue, b: RecordValue) =>
   a.series_id === b.series_id && a.transform === b.transform;
@@ -258,6 +259,177 @@ function mappedWindow(
   return { start: `${months[0]}-01`, end: `${months.at(-1)}-01` };
 }
 
+function mappedHistoricalSeries(result: unknown, id: unknown) {
+  if (!record(result) || !record(result.claim)) return null;
+  const claim = result.claim;
+  const check = claim.verification_check;
+  if (
+    claim.claim_id !== id ||
+    claim.temporal_issue != null ||
+    !Array.isArray(claim.unresolved_fields) ||
+    claim.unresolved_fields.length ||
+    !record(check) ||
+    check.right != null ||
+    !record(check.left) ||
+    !Array.isArray(check.left.series) ||
+    check.left.series.length !== 1
+  )
+    return null;
+  const [series] = check.left.series;
+  return seriesId(series) &&
+    (claim.series_id == null || claim.series_id === series)
+    ? series
+    : null;
+}
+
+function validHistoricalFit(fit: unknown, request: RecordValue) {
+  if (
+    !record(fit) ||
+    !keys(fit, [
+      'method_version',
+      'sample',
+      'frequency',
+      'data_vintage',
+      'selected_lags',
+      'claim_predictor_retained',
+      'retained_predictors',
+      'variables',
+      'adf',
+      'evaluation_mode',
+      'causal_status',
+    ]) ||
+    !identifier(fit.method_version) ||
+    fit.evaluation_mode !== 'in_sample' ||
+    fit.causal_status !== 'not_established' ||
+    !window(fit.sample) ||
+    !keys(fit.sample, ['start', 'end', 'nobs']) ||
+    fit.sample.start < '2000-01-01' ||
+    !date(fit.data_vintage) ||
+    fit.data_vintage < fit.sample.end ||
+    !integer(fit.sample.nobs, 1, 10000) ||
+    !integer(fit.selected_lags, 1, 6) ||
+    typeof fit.claim_predictor_retained !== 'boolean' ||
+    !Array.isArray(fit.variables) ||
+    fit.variables.length < 2 ||
+    fit.variables.length > 7 ||
+    !Array.isArray(fit.adf) ||
+    fit.adf.length !== fit.variables.length ||
+    !Array.isArray(fit.retained_predictors)
+  )
+    return false;
+  const step =
+    fit.frequency === 'MS'
+      ? 1
+      : fit.frequency === 'QS'
+        ? 3
+        : fit.frequency === 'YS'
+          ? 12
+          : 0;
+  const start = monthNumber(fit.sample.start);
+  const end = monthNumber(fit.sample.end);
+  if (
+    !step ||
+    (start - 1) % step ||
+    (end - 1) % step ||
+    (end - start) / step + 1 !== fit.sample.nobs
+  )
+    return false;
+  const names = new Set<string>();
+  const series = new Set<string>();
+  for (const [index, row] of fit.variables.entries()) {
+    const adf = fit.adf[index];
+    if (
+      !record(row) ||
+      !keys(row, ['variable', 'series_id', 'native_frequency', 'stock_flow']) ||
+      !variable(row.variable) ||
+      !seriesId(row.series_id) ||
+      !['D', 'W', 'BW', 'M', 'Q', 'SA', 'A'].includes(
+        String(row.native_frequency),
+      ) ||
+      (row.stock_flow !== 'stock' && row.stock_flow !== 'flow') ||
+      names.has(row.variable) ||
+      series.has(row.series_id) ||
+      (index === 0 &&
+        (row.variable !== 'target' || row.series_id !== request.target)) ||
+      (index === 1 &&
+        (row.variable !== 'predictor' ||
+          row.series_id !== request.predictor)) ||
+      !record(adf) ||
+      !keys(adf, ['variable', 'transformation']) ||
+      adf.variable !== row.variable ||
+      ![
+        'level',
+        'monthly_percentage_change',
+        'period_percentage_change',
+      ].includes(String(adf.transformation))
+    )
+      return false;
+    names.add(row.variable);
+    series.add(row.series_id);
+  }
+  const retained = new Set(fit.retained_predictors);
+  return (
+    retained.size === fit.retained_predictors.length &&
+    fit.retained_predictors.every(
+      (name) => name !== 'target' && names.has(name),
+    ) &&
+    retained.has('predictor') === fit.claim_predictor_retained
+  );
+}
+
+function validHistoricalAssessment(
+  assessment: RecordValue,
+  link: RecordValue,
+  analysisId: unknown,
+  results: Map<string, RecordValue>,
+): boolean {
+  const live = assessment.ere_live;
+  if (!record(live) || !keys(live, ['request', 'response'])) return false;
+  const { request, response } = live;
+  if (
+    assessment.gate !== 'passed' ||
+    assessment.ere_request != null ||
+    assessment.ere_response != null ||
+    !record(request) ||
+    !keys(request, [...refs, 'target', 'predictor']) ||
+    !references(request) ||
+    request.analysis_id !== analysisId ||
+    request.link_id !== link.id ||
+    !Array.isArray(link.premise_ids) ||
+    link.premise_ids.length !== 1 ||
+    request.premise_statement_id !== link.premise_ids[0] ||
+    request.conclusion_statement_id !== link.conclusion_id ||
+    link.inference_kind === 'predictive' ||
+    !seriesId(request.target) ||
+    !seriesId(request.predictor) ||
+    request.target === request.predictor ||
+    request.target !==
+      mappedHistoricalSeries(
+        results.get(String(request.conclusion_statement_id)),
+        request.conclusion_statement_id,
+      ) ||
+    request.predictor !==
+      mappedHistoricalSeries(
+        results.get(String(request.premise_statement_id)),
+        request.premise_statement_id,
+      ) ||
+    !record(response) ||
+    !keys(response, ['status', 'code', 'message', 'result']) ||
+    !['unsupported', 'unavailable', 'completed', 'error'].includes(
+      String(response.status),
+    ) ||
+    response.status !== assessment.ere_status ||
+    !variable(response.code) ||
+    response.code !== assessment.ere_code ||
+    !message(response.message) ||
+    response.message !== assessment.ere_message
+  )
+    return false;
+  return response.status === 'completed'
+    ? validHistoricalFit(response.result, request)
+    : response.result == null;
+}
+
 /** Reject diagnostic envelopes that disagree with factual gates or mapped checks. */
 export function validEREAssessment(
   assessment: RecordValue,
@@ -282,6 +454,8 @@ export function validEREAssessment(
     return false;
   if ((assessment.ere_code == null) !== (assessment.ere_message == null))
     return false;
+  if (assessment.ere_live != null)
+    return validHistoricalAssessment(assessment, link, analysisId, results);
   if (assessment.gate !== 'passed')
     return (
       status ===

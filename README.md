@@ -304,19 +304,24 @@ This keeps your saved index and model cache for the next start.
 
 ### Optional: enable statistical context
 
-First produce or restore the frozen report bundle described in the
-[ERE service guide](services/ere/README.md). Set `ERE_BUNDLE_PATH` to that bundle
-and `ERE_API_URL=http://ere:8003` in `.env`, then start the optional service and
-recreate the API with its updated configuration:
+To fit on demand, set `ERE_ON_DEMAND=true`, `ERE_API_URL=http://ere:8003` and
+`FRED_API_KEY` in the root `.env`. No frozen model bundle is needed for this mode.
+Rebuild the services and browser:
 
 ```powershell
-docker compose --profile ere up --build -d ere api
+docker compose --profile ere up --build -d ere api web
 ```
 
-The ERE service publishes no host port and uses no Jev/FRED keys. Leave
-`ERE_API_URL` blank to run factual verification without it. Unsupported metrics,
-missing bundles and ERE failures remain separate from the factual verdicts. This
-local setup does not publish or update the shared Sites frontend.
+At **http://127.0.0.1:5175**, submit a Single Claim with an asserted relationship
+between two historical statements that can both be verified. **Statistical
+context** shows the actual fitted sample and whether the predictor was retained.
+Dates in the factual statements do not restrict the model's historical window.
+
+To serve the frozen CPI-to-unemployment profile instead, leave `ERE_ON_DEMAND`
+unset and set `ERE_BUNDLE_PATH` to a valid bundle from the
+[ERE service guide](services/ere/README.md). Leave `ERE_API_URL` blank to disable
+ERE. Unsupported pairs and ERE failures do not change factual verdicts. This
+local setup does not publish or update the hosted web app.
 
 ### Optional: shorter commands with just
 

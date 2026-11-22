@@ -119,6 +119,16 @@ their prose. Completed reports must match both metrics and contain the whole cla
 window in their fitted sample. The diagnostic remains about that full sample;
 there is no new fit for the requested subperiod.
 
+### On-demand historical context
+
+When `ERE_ON_DEMAND=true`, a passed factual gate can carry `ere_live` instead of
+the legacy `ere_request`/`ere_response` pair. The request binds the premise and
+conclusion to their grounded native FRED IDs. The response contains a validated
+projection of the fresh fit (sample, frequency, vintage, lags, transforms, and
+retention) or a refusal/error. The fitted sample does not have to contain the
+dates checked for the factual statements. `assessment_status` stays
+`not_assessed`, and historical evidence cannot coexist with a v1 exchange.
+
 ## Standalone ERE service contract
 
 `ere.py` defines `ERERequest` and `EREResponse` under `ere-service-1.0`. They are

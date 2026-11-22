@@ -169,3 +169,98 @@ class EREResponse(EREReferences):
         if self.result is not None and self.result.profile_id != self.profile_id:
             raise ValueError("Response and result must identify the same profile")
         return self
+
+
+SeriesID = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_]{1,80}$")]
+
+
+class EREHistoricalRequest(EREReferences):
+    target: SeriesID
+    predictor: SeriesID
+
+    @model_validator(mode="after")
+    def distinct_series(self):
+        if self.target == self.predictor:
+            raise ValueError("Historical ERE requires distinct series")
+        return self
+
+
+class EREHistoricalSample(EREWindow):
+    model_config = ConfigDict(extra="ignore")
+    nobs: int = Field(ge=1, le=10_000)
+
+
+class EREHistoricalVariable(ERERecord):
+    variable: VariableName
+    series_id: SeriesID
+    native_frequency: Literal["D", "W", "BW", "M", "Q", "SA", "A"]
+    stock_flow: Literal["stock", "flow"]
+
+
+class EREHistoricalTransform(ERERecord):
+    model_config = ConfigDict(extra="ignore")
+    variable: VariableName
+    transformation: Literal["level", "monthly_percentage_change", "period_percentage_change"]
+
+
+class EREHistoricalFit(ERERecord):
+    model_config = ConfigDict(extra="ignore")
+    method_version: Identifier
+    sample: EREHistoricalSample
+    frequency: Literal["MS", "QS", "YS"]
+    data_vintage: date
+    selected_lags: int = Field(ge=1, le=6)
+    claim_predictor_retained: bool = Field(strict=True)
+    retained_predictors: list[VariableName] = Field(max_length=6)
+    variables: list[EREHistoricalVariable] = Field(min_length=2, max_length=7)
+    adf: list[EREHistoricalTransform] = Field(min_length=2, max_length=7)
+    evaluation_mode: Literal["in_sample"]
+    causal_status: Literal["not_established"]
+
+    @model_validator(mode="after")
+    def consistent_fit(self):
+        a, b = self.sample.start, self.sample.end
+        step = {"MS": 1, "QS": 3, "YS": 12}[self.frequency]
+        span = (b.year - a.year) * 12 + b.month - a.month
+        if ((a.month - 1) % step or (b.month - 1) % step
+                or self.sample.nobs != span // step + 1
+                or a < date(2000, 1, 1) or self.data_vintage < b):
+            raise ValueError("Historical ERE fitted periods do not match the default window")
+        names = [row.variable for row in self.variables]
+        retained = set(self.retained_predictors)
+        if (names[:2] != ["target", "predictor"] or len(set(names)) != len(names)
+                or len({row.series_id for row in self.variables}) != len(names)
+                or [row.variable for row in self.adf] != names
+                or len(retained) != len(self.retained_predictors)
+                or not retained <= set(names[1:])
+                or self.claim_predictor_retained != ("predictor" in retained)):
+            raise ValueError("Historical ERE variables do not match the fit")
+        return self
+
+
+class EREHistoricalResponse(ERERecord):
+    status: Literal["completed", "unsupported", "unavailable", "error"]
+    code: Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_]{0,63}$")]
+    message: Annotated[str, StringConstraints(min_length=1, max_length=2000)]
+    result: EREHistoricalFit | None = None
+
+    @model_validator(mode="after")
+    def matching_status(self):
+        if (self.status == "completed") != (self.result is not None):
+            raise ValueError("Only a completed historical ERE response can carry a fit")
+        return self
+
+
+class EREHistoricalAssessment(ERERecord):
+    request: EREHistoricalRequest
+    response: EREHistoricalResponse
+
+    @model_validator(mode="after")
+    def matching_series(self):
+        result = self.response.result
+        if result is not None and (
+            result.variables[0].series_id != self.request.target
+            or result.variables[1].series_id != self.request.predictor
+        ):
+            raise ValueError("Historical ERE result must identify the requested pair")
+        return self

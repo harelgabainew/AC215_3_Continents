@@ -1,4 +1,4 @@
-"""Standalone on-demand ERE API; the argument adapter still uses v1."""
+"""On-demand ERE API; the argument adapter opts into the default window."""
 
 import asyncio
 from datetime import date, datetime

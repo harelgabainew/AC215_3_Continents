@@ -1,5 +1,28 @@
 # ERE Google Cloud deployment (Pulumi)
 
+### Optional on-demand web rollout (not deployed)
+
+Keep the existing promoted bundle and v1 startup probe so the frozen path
+remains available. In the ERE stack, set `onDemand` to `true` and review the
+preview before any deployment. This adds a runtime `FRED_API_KEY` reference
+to the stack's existing FRED secret and `secretAccessor` for the ERE runtime
+identity only. It does not grant new invocation access.
+
+For an approved rollout:
+
+1. Deploy the ERE revision first. Check authenticated `/api/v2/ready` and a
+   real fit; readiness alone does not contact FRED.
+2. Deploy a compatible Analysis API and web build from the same source revision
+   with `ereOnDemand` still off. Check the existing frozen flow. If updating RAG
+   to this branch as well, restore the matching
+   [DVC index](../../../infra/runbooks/restore.md) before switching RAG traffic.
+3. Set `ereOnDemand` to `true` on the API stack and redeploy it (and its
+   Discussion Live worker if enabled). Submit an eligible claim through the
+   hosted app and check both factual verdicts and the fitted sample.
+
+To roll back on-demand routing, disable `ereOnDemand` on the API stack first.
+This restores v1 routing. The ERE stack can then disable `onDemand` if needed.
+
 Pulumi JavaScript program (project `antagonist-ere`) that owns all Google Cloud
 infrastructure for ERE:
 
