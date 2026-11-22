@@ -34,7 +34,7 @@ The tracked [root template](../../.env.example) lists the current runtime inputs
 
 | Variable | Required / default | Consumer |
 |---|---|---|
-| `FRED_API_KEY` | Required for live analysis; no default | Analysis API only |
+| `FRED_API_KEY` | Required for live analysis; no default | Analysis API and optional on-demand ERE v2 |
 | `JEV_API_KEY` | Required for structured argument extraction; no regex fallback | Analysis API only |
 | `RERANKER_MODE` | `active`; alternatives `shadow` or `off` | RAG API |
 | `RERANKER_MODEL_PATH` | `/app/artifacts/series-reranker-v1` | RAG API; path inside container |
@@ -72,7 +72,8 @@ tokens and scoped invoker grants. Compose does not enable these cloud auth modes
 
 `.gitignore` excludes `.env` files and `.dockerignore` excludes them from build
 contexts. Dockerfiles do not copy `.env` or pass FRED keys as build arguments.
-Compose injects `FRED_API_KEY` into the API at runtime. It is not injected into RAG,
+Compose injects `FRED_API_KEY` into the API and optional ERE service at runtime.
+It is not injected into RAG,
 ingestion, frontend or offline test containers. Runtime administrators can inspect
 container environments, so do not share expanded Compose configuration or raw
 container inspection output that includes environment values.

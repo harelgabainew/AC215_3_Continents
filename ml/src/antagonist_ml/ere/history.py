@@ -84,7 +84,7 @@ def _configuration(series, start, end, vintage):
         _fail("invalid_window", "The history window cannot end after its vintage.")
 
 
-def _parse_response(raw: bytes, *, start: str, end: str, vintage: str):
+def parse_history_response(raw: bytes, *, start: str, end: str, vintage: str, allow_empty=False):
     if len(raw) > MAX_RESPONSE_BYTES:
         _fail("response_too_large", "The provider response exceeds the snapshot bound.")
     try:
@@ -96,8 +96,8 @@ def _parse_response(raw: bytes, *, start: str, end: str, vintage: str):
     if payload.get("realtime_start") != vintage or payload.get("realtime_end") != vintage:
         _fail("vintage_mismatch", "The provider did not preserve the requested vintage.")
     rows = payload.get("observations")
-    if not isinstance(rows, list) or not 1 <= len(rows) <= MAX_OBSERVATIONS:
-        _fail("invalid_observations", "The response must contain a bounded nonempty observation list.")
+    if not isinstance(rows, list) or len(rows) > MAX_OBSERVATIONS or (not rows and not allow_empty):
+        _fail("invalid_observations", "The response does not contain the required bounded observation list.")
     count = payload.get("count")
     if type(count) is not int or count != len(rows) or payload.get("offset") != 0:
         _fail("incomplete_response", "The response is incomplete or requires pagination.")
@@ -191,7 +191,7 @@ def prepare_snapshot(
             raw = bytes(body)
             if api_key.encode() in raw:
                 _fail("unsafe_response", "The provider response contains credential material and cannot be saved.")
-            rows = _parse_response(raw, start=start, end=end, vintage=vintage)
+            rows = parse_history_response(raw, start=start, end=end, vintage=vintage)
             filename = sid + ".json"
             raw_files[filename] = raw
             entries[variable] = {
@@ -273,7 +273,7 @@ def load_snapshot(destination: str | Path) -> tuple[dict, dict[str, list[dict]]]
             raw = path.read_bytes()
             if _digest(raw) != entry["sha256"] or len(raw) != entry["bytes"]:
                 _fail("raw_hash_mismatch", "A snapshot response does not match its recorded bytes.")
-            rows = _parse_response(raw, start=manifest["start"], end=manifest["end"], vintage=manifest["vintage"])
+            rows = parse_history_response(raw, start=manifest["start"], end=manifest["end"], vintage=manifest["vintage"])
             if (
                 len(rows) != entry["observation_count"]
                 or sum(row["value"] is None for row in rows) != entry["missing_count"]

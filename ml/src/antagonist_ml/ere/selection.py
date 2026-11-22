@@ -90,22 +90,27 @@ def select_predictors(
     adf_alpha=0.05,
     min_observations=60,
     min_residual_df=10,
+    frequency="MS",
 ):
     """Run the initial in-sample method and return a finite JSON-safe report.
 
     Snapshot/semantic profile identity belongs in the caller's immutable run
     manifest. This function does not infer a forecast or truth verdict.
     """
-    data, adf = prepare_stationary(frame, alpha=adf_alpha, min_observations=min_observations)
+    data, adf = prepare_stationary(
+        frame, alpha=adf_alpha, min_observations=min_observations, frequency=frequency,
+    )
     if target == claim_predictor or target not in data or claim_predictor not in data:
         raise EREDataError("invalid_input", "Target and claim predictor must identify different input series.")
-    y, X, blocks = build_lagged_sample(data, target, max_lags=max_lags, min_residual_df=min_residual_df)
+    y, X, blocks = build_lagged_sample(
+        data, target, max_lags=max_lags, min_residual_df=min_residual_df, frequency=frequency,
+    )
     lag_order, lag_scores = choose_lag_order(y, X, blocks, max_lags=max_lags, min_residual_df=min_residual_df)
     selected_blocks = {variable: names[:lag_order] for variable, names in blocks.items()}
     model, retained, history = backward_bic(y, X, selected_blocks, target, min_residual_df=min_residual_df)
     report = {
         "schema_version": "ere-selection-1.0",
-        "method_version": METHOD_VERSION,
+        "method_version": METHOD_VERSION if frequency == "MS" else "period-adf-bic-1",
         "status": "completed",
         "operation": "predictor_selection",
         "evaluation_mode": "in_sample",

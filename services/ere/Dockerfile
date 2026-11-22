@@ -6,9 +6,10 @@ COPY packages/contracts/pyproject.toml packages/contracts/pyproject.toml
 COPY packages/contracts/src packages/contracts/src
 COPY ml/pyproject.toml ml/uv.lock ml/
 COPY ml/src ml/src
+COPY configs configs
 COPY services/ere/pyproject.toml services/ere/uv.lock services/ere/
 COPY services/ere/src services/ere/src
-RUN uv sync --project services/ere --locked --no-dev
+RUN uv sync --project services/ere --locked --no-dev --extra live
 ENV PATH="/app/.venv/bin:$PATH" ERE_ARTIFACT_DIR=/app/ere-bundle
 USER 10001:10001
 EXPOSE 8003
@@ -16,10 +17,9 @@ CMD ["python", "-m", "uvicorn", "antagonist_ere.main:app", "--host", "0.0.0.0", 
 
 FROM runtime AS tests
 USER root
-RUN uv sync --project services/ere --locked
+RUN uv sync --project services/ere --locked --extra live
 COPY packages/contracts/schemas packages/contracts/schemas
 COPY tests tests
-COPY configs configs
 COPY services/api/src services/api/src
 COPY pytest.ini pytest.ini
 COPY scripts/smoke_ere.py scripts/smoke_ere.py

@@ -1,15 +1,15 @@
-# ERE frozen diagnostic service
+# ERE diagnostic service
 
 **MS4 status, November 21:** Discussion Live reuses this frozen diagnostic after
 eligible factual gates; two real-provider local discussion cases reached it.
 No new MS4 temporal/predictive improvement has been trained, evaluated or promoted.
 See [W5 and its remaining scientific work](../../docs/milestones/ms4/STATUS_MS4.md).
 
-This service loads one hash-verified report produced by the
+The existing v1 service loads one hash-verified report produced by the
 [offline ERE runner](../../ml/README.md#offline-ere-pilot), either locally or in
 the Vertex AI bundle pipeline. It returns **in-sample
 predictor-selection context** for monthly CPI growth → unemployment-rate level.
-It does not fit models, fetch FRED/Jev data, forecast, assess causal effects or
+V1 does not fit models, fetch FRED/Jev data, forecast, assess causal effects or
 change a factual verdict. The main application can attach compatible results
 after factual gates; the frontend displays them as separate Statistical context.
 
@@ -18,6 +18,37 @@ The package serves a complete report bundle produced by
 The loader verifies hashes, profile/report consistency and interpretation limits.
 The original raw histories need not be present in the serving container. They
 remain required for reproducing the fitted report.
+
+## On-demand v2
+
+The standalone v2 endpoint runs the same ADF, lag-order BIC and backward
+predictor-block selection as the notebook. It does not need the frozen bundle.
+The application continues to call v1; see the [routing handoff](../../docs/team/ERE_ROUTING_HANDOFF.md).
+
+From the repository root, with `FRED_API_KEY` in the untracked root `.env`:
+
+```powershell
+uv run --project services/ere --locked --extra live --env-file .env python -m uvicorn antagonist_ere.main:app --host 127.0.0.1 --port 8003 --no-access-log
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8003/api/v2/relationships/analyze' -ContentType 'application/json' -Body '{"target":"UNRATE","predictor":"CPIAUCSL","start":"2000-01-01","end":"2025-09-30"}'
+```
+
+`GET /api/v2/ready` checks configuration, not live FRED connectivity. The POST
+accepts catalog FRED IDs and optional `start` (default January 2000) and `end`
+(default latest complete period). Every request fetches fresh observations at
+one FRED vintage and refits on the available common history. The five monthly
+pilot controls are candidates; a control used by the claim is not added twice.
+The coarser claim series determines the monthly, quarterly or calendar-year
+model frequency. Faster inputs are grouped by observation date: use the last
+stock observation and sum flows, including flow indexes and annualized flows,
+under this project's modeling rule. No upsampling or gap filling. A
+daily-only/weekly-only or semiannual model calendar is not yet supported.
+Requests may span up to 150 years; the existing minimum-history and regression
+checks still apply.
+
+The report identifies the input series, aggregation frequency, vintage, fitted
+dates, transforms, lags and whether the explanatory series was retained.
+Retention does not establish a causal effect. No forecasting, holdout, data
+cache or fit cache is used. This endpoint has not been deployed to Cloud Run.
 
 ## Run locally
 
@@ -54,8 +85,8 @@ ID token for that audience within the existing ERE deadline and forwards
 invoker grant; the ERE application itself has no Firebase sign-in middleware.
 Compose leaves this mode off and does not pass `ERE_AUTH`.
 
-The scientific stack is unnecessary for report serving. The service depends on
-the lightweight shared contracts and artifact validator, not on training imports.
+V1-only serving does not load the scientific stack. The container includes the
+optional `live` extra; v2 is enabled by a configured `FRED_API_KEY`.
 
 For the optional internal Compose service:
 
@@ -87,7 +118,7 @@ if impersonation is refused. It does not exercise the API's metadata-server toke
 path, which runs only inside Cloud Run.
 
 The `tests` Docker target includes the lightweight service, artifact, contract
-and API-client checks. It needs no scientific extra or provider credentials:
+and API-client checks, including v2 fits with mocked FRED. It needs no provider credentials:
 
 ```powershell
 docker build --target tests -f services/ere/Dockerfile -t antagonist-ere-service-tests .

@@ -1,4 +1,4 @@
-"""Serve one validated, frozen predictor-selection report without model fitting."""
+"""Serve frozen v1 and standalone on-demand v2 ERE diagnostics."""
 
 import asyncio
 from decimal import Decimal
@@ -13,6 +13,7 @@ from pydantic import ValidationError
 from antagonist_contracts.ere import ERERequest, EREResponse, ERESelectionResult
 from antagonist_ml.ere.artifacts import BundleError, load_bundle
 
+from .live import add_live_routes
 from .logger import add_request_logging, setup_logging
 
 # No raw input, query strings, caller headers, credentials or file paths in logs.
@@ -113,7 +114,7 @@ def _result(bundle):
     )
 
 
-def create_app(*, artifact_dir=None, loader=load_bundle):
+def create_app(*, artifact_dir=None, loader=load_bundle, fred_api_key=None, fred_transport=None, today=None):
     """Load one approved directory once; invalid bundles keep readiness false.
 
     Directory paths come only from deployment configuration, never requests.
@@ -223,6 +224,7 @@ def create_app(*, artifact_dir=None, loader=load_bundle):
             payload=result,
         )
 
+    add_live_routes(app, api_key=fred_api_key, transport=fred_transport, today=today)
     return app
 
 

@@ -10,6 +10,9 @@ dependencies = [
   "uvicorn==0.54.0",
 ]
 
+[project.optional-dependencies]
+live = ["antagonist-ml[ere]"]
+
 [dependency-groups]
 dev = [
     "pytest==8.4.2",
