@@ -23,10 +23,13 @@ cloud authentication, publication and recovery later. Her
 [concrete handoff](../docs/team/PAM.md#data-versioning-handoff) lists candidate
 identities, required evidence and promotion steps.
 
-The existing DVC pointer describes the October 19 backup, not the current local
-Docker volume. It remains unchanged until the replacement is uploaded and verified.
-Do not commit a new pointer that teammates cannot pull. Current publication/access
-evidence and candidate identities are recorded in the inventory.
+The DVC pointer now describes the November 22 ERE catalog index: 1,000 series
+and 1,288 chunks. The new collection was built from the previous embeddings
+after verifying that all chunk IDs, documents, and metadata were unchanged.
+The backup was pushed to GCS, pulled into an empty cache, checked file by file,
+and restored into an isolated Chroma volume that passed readiness and exact-ID
+search without reingestion. The live volume was not replaced. The October 19
+backup remains accessible through its historical Git pointer.
 
 ## Check Git-versioned data
 
