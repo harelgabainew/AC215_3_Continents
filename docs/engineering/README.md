@@ -9,6 +9,7 @@
 - [Cloud deployment evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md): deployed services/auth/Hosting, real factual API check, Cloud Logging trace, succeeded Vertex ERE pipeline and explicit training/serving limits.
 - [November 4 coverage review](test-coverage-review-2026-11-04.md): reproduced failures, fixes, measured checks and remaining coverage gaps before MS3.
 - [Argument documentation review](argument-documentation-review-2026-11-04.md): reconciled current guides, preserved historical records and remaining acceptance boundaries.
+- [Continuous deployment](../../README.md#continuous-deployment): GitHub Actions workflows that run `pulumi up` for each stack when its folder changes on `main`, and the [CI bootstrap stack](../../infra/ci/pulumi/README.md) that gives them keyless GCP access.
 - [Contributing](../../CONTRIBUTING.md): coordinated changes and publication checks.
 - [Startup](../../infra/runbooks/startup.md) and [troubleshooting](../../infra/runbooks/troubleshooting.md): Docker operation.
 

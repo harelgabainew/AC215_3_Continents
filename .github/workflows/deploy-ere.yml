@@ -1,0 +1,33 @@
+# Deploys the ERE pipeline and service; paths mirror the services/ere and ml Dockerfile COPY lines (plus contracts and configs).
+name: Deploy ERE pipeline and service
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/ere/Dockerfile'
+      - 'services/ere/pyproject.toml'
+      - 'services/ere/uv.lock'
+      - 'services/ere/src/**'
+      - 'services/ere/vertexpipeline/**'
+      - 'services/ere/pulumi/**'
+      - 'ml/Dockerfile'
+      - 'ml/pyproject.toml'
+      - 'ml/uv.lock'
+      - 'ml/src/**'
+      - 'packages/contracts/pyproject.toml'
+      - 'packages/contracts/src/**'
+      - 'configs/**'
+      - '.dockerignore'
+      - '.github/workflows/deploy-ere.yml'
+      - '.github/workflows/_pulumi-up.yml'
+      - '!**/*.md'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  ere:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: services/ere/pulumi
+    secrets: inherit

@@ -1,0 +1,40 @@
+# Deploys the data stack (Chroma + ingest job) and the RAG stack; paths mirror the RAG Dockerfile COPY lines because the data stack builds that image.
+name: Deploy data (Chroma + ingest) and RAG
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/data/pulumi/**'
+      - 'services/rag_api/*.py'
+      - 'services/rag_api/pyproject.toml'
+      - 'services/rag_api/uv.lock'
+      - 'services/rag_api/Dockerfile'
+      - 'configs/fred_catalog.json'
+      - 'configs/catalog.yaml'
+      - 'configs/chunking_policy.yaml'
+      - '.dockerignore'
+      - '.github/workflows/deploy-data.yml'
+      - '.github/workflows/_pulumi-up.yml'
+      - '!**/*.md'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  data:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: services/data/pulumi
+      # The image bakes in an embedding model, so the runner needs extra disk.
+      free-disk-space: true
+      # Idempotent ingest job; reuses a complete index.
+      post-deploy: |
+        gcloud run jobs execute "$(pulumi stack output ingestJob --stack "$PULUMI_STACK")" --region "$(pulumi stack output region --stack "$PULUMI_STACK")" --project "$(pulumi stack output project --stack "$PULUMI_STACK")" --wait
+    secrets: inherit
+  rag:
+    # Runs after the data stack so the rag stack picks up the new ragImage output.
+    needs: data
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: services/rag_api/pulumi
+    secrets: inherit

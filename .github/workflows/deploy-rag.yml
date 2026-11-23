@@ -1,0 +1,20 @@
+# Deploys the RAG API stack when only its Pulumi program changes; code changes under services/rag_api deploy through deploy-data.yml because the data stack builds the image.
+name: Deploy RAG API
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/rag_api/pulumi/**'
+      - '.github/workflows/deploy-rag.yml'
+      - '.github/workflows/_pulumi-up.yml'
+      - '!**/*.md'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  rag:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: services/rag_api/pulumi
+    secrets: inherit

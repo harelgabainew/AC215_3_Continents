@@ -1,0 +1,24 @@
+# Deploys the web app to Firebase Hosting; paths cover the web source and the contract schemas that its contract check reads.
+name: Deploy web (Firebase Hosting)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/web/**'
+      - 'apps/pulumi/**'
+      - 'packages/contracts/schemas/**'
+      - '.github/workflows/deploy-web.yml'
+      - '.github/workflows/_pulumi-up.yml'
+      - '!**/*.md'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  web:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: apps/pulumi
+      # The Pulumi program runs npm ci and npm run check in apps/web, which needs Node >= 22.13; the web contract check reads packages/contracts/schemas.
+      node-version-file: apps/web/.node-version
+    secrets: inherit
