@@ -28,9 +28,13 @@ Chroma on a VM, a completed ingestion job, a successful Vertex AI ERE
 snapshot → select → validate pipeline, and a real FRED-backed API verdict.
 Use https://the-antagonist-513806.web.app with an allowlisted Google account.
 These are dated deployment observations, not a fresh availability or accuracy
-check. **The cloud RAG deployment has MiniLM reranking disabled.** W&B tracking,
-a Vertex AI MiniLM training run, held-out ERE forecasting, dashboards/alerts and
-an end-to-end cloud ERE request remain unverified or unfinished.
+check. **The cloud RAG deployment has MiniLM reranking disabled.** The
+[November 12 training record](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md)
+documents six MiniLM reranker training runs on Vertex AI, tracked in W&B; their
+weights are not deployed. Held-out ERE forecasting, dashboards/alerts and an
+end-to-end cloud ERE request remain unverified or unfinished. See
+[Milestone 3 deliverables](#milestone-3-deliverables) for what changed since
+Milestone 2 and how to train, deploy, run the pipelines and call the API.
 
 **November 6 ERE integration:** the argument workflow can now attach optional
 statistical context after its factual prerequisites pass, with a separate evidence
@@ -74,8 +78,9 @@ or available evidence is insufficient, the system requests clarification or abst
 - [Architecture](#architecture)
 - [Models and machine learning](#models-and-machine-learning)
 - [Data and model versions](#data-and-model-versions)
+- [Milestone 3 deliverables](#milestone-3-deliverables)
 - [Milestone 2 deliverables](#milestone-2-deliverables)
-- [Milestone 3: future work and plan](#milestone-3-future-work-and-plan)
+- [Milestone 3: plan and remaining work](#milestone-3-plan-and-remaining-work)
 
 ## Current capabilities and limits
 
@@ -751,6 +756,84 @@ A changed metadata fingerprint selects a separate collection; old collections
 remain available and partial ingestion resumes. Review model compatibility after
 a refresh. Generated examples have grounding labels, not assumed truth labels.
 
+## Milestone 3 deliverables
+
+### Changes since Milestone 2
+
+| Area | Milestone 2 | Added or changed in Milestone 3 |
+|---|---|---|
+| Input and verification | One claim per request | One person's argument: Jev 1.14.0 extracts statements and asserted links, each eligible subclaim is verified independently, and factual gates are recorded ([argument flow](docs/architecture/argument-verification-flow.md)) |
+| Statistical context | None | Optional ERE predictor-selection report after a passed gate, served by [services/ere](services/ere/README.md); contract `0.10.0` |
+| Deployment | Local Docker Compose | Google Cloud via Pulumi: API, RAG and ERE on Cloud Run, Chroma on a Compute Engine VM, an ingest Cloud Run job, and the web app on Firebase Hosting |
+| Access | Local only | Firebase Google sign-in with an email allowlist, which includes the teaching staff ([auth stack](services/auth/pulumi/README.md)) |
+| ML pipelines | Local Docker training and scripts | Vertex AI Pipelines: the ERE bundle pipeline (snapshot → select → validate) and the reranker training pipeline (six runs → compare) |
+| Experiment tracking | None; local training output files | W&B tracking for reranker training on Vertex AI, CPU and NVIDIA T4 ([experiment](experiments/pam/reranker-vertex-ai/README.md)) |
+| Monitoring | Local JSON logs | Structured logs in Cloud Logging, with a request ID that links API and RAG entries |
+| Tests | Unit, integration and e2e suites | Added API authentication tests, argument and ERE integration tests, and the reranker pipeline's offline tests ([test guide](tests/README.md)) |
+
+### Requirement map
+
+| MS3 requirement | Where it is met | Evidence |
+|---|---|---|
+| 1. Experiment tracking (W&B) and serverless training on Vertex AI | [experiments/pam/reranker-vertex-ai](experiments/pam/reranker-vertex-ai/README.md) | [Training record with W&B screenshots](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md) |
+| 1. Multi-GPU or distributed training | Not applicable: one T4 trains the ~23M-parameter reranker in about 2 minutes | Same record |
+| 2. Serverless deployment | Pulumi stacks under `services/*/pulumi` and `apps/pulumi` | [Cloud deployment record](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
+| 3. ML workflow on Vertex AI | [ERE pipeline](services/ere/vertexpipeline/README.md), [reranker pipeline](experiments/pam/reranker-vertex-ai/README.md#2-run-the-ml-pipeline) | ERE run `4640159590015565824`; reranker run `3861054446666514432` |
+| 4. Production monitoring | Cloud Logging and Cloud Run metrics | [Monitoring and logs](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#monitoring-and-logs) |
+| 5. Working, documented and tested API | [services/api](services/api/README.md), [tests](tests/README.md) | [Deployed `/analyze` response](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json) |
+
+### How to reproduce training runs
+
+The reranker training runs on Vertex AI as a Kubeflow pipeline deployed with
+Pulumi, and every run logs to the W&B project `reranker-vertex-ai`. The W&B API key
+is stored as a Pulumi secret and copied to Secret Manager, where the training step
+reads it. The experiment guide covers the
+[W&B setup](experiments/pam/reranker-vertex-ai/README.md#wb-experiment-tracking),
+the [Vertex AI job configuration](experiments/pam/reranker-vertex-ai/README.md#vertex-ai-job-configuration)
+and [what pins a run](experiments/pam/reranker-vertex-ai/README.md#what-pins-a-run).
+
+### How to deploy the service
+
+Each component has its own Pulumi stack. Deploy them in this order, running
+`npm ci` and `pulumi up` in each folder after setting the configuration its README
+lists:
+
+1. [Data: Chroma VM, network and ingest job](services/data/pulumi/README.md)
+2. [RAG service](services/rag_api/pulumi/README.md)
+3. [ERE service and pipeline](services/ere/pulumi/README.md) (optional)
+4. [Firebase sign-in](services/auth/pulumi/README.md)
+5. [Analysis API](services/api/pulumi/README.md#deploy)
+6. [Web app on Firebase Hosting](apps/pulumi/README.md)
+
+To redeploy after a code or configuration change, run `pulumi up` again in the
+affected stack. It rebuilds the image and rolls out a new Cloud Run revision.
+
+### How to run the ML pipelines
+
+- **ERE bundle pipeline:** [deploy and start a run](services/ere/pulumi/README.md#deploy-and-promote),
+  then [inspect it](services/ere/pulumi/README.md#start-and-inspect-pipeline-runs).
+  Pipeline code and recompilation are described in [services/ere/vertexpipeline](services/ere/vertexpipeline/README.md).
+- **Reranker training pipeline:** [deploy and run](experiments/pam/reranker-vertex-ai/README.md#deploy-and-run).
+
+### How to access the API
+
+The deployed API is https://antagonist-api-dha4u3j3ja-uc.a.run.app, and the web app
+is https://the-antagonist-513806.web.app. `GET /api/v1/health` is public. The other
+endpoints need a Firebase ID token from an allowlisted Google account, which
+`node token-helper.js` in [services/auth/pulumi](services/auth/pulumi/README.md)
+provides:
+
+```bash
+curl "$API_URL/api/v1/health"
+curl -X POST "$API_URL/api/v1/analyze" \
+  -H "Authorization: Bearer $API_TOKEN" -H "Content-Type: application/json" \
+  -d '{"text": "The U.S. unemployment rate increased from May 2024 to June 2024.", "input_type": "single_claim"}'
+```
+
+Endpoints, input and output formats and more examples are in the
+[API guide](services/api/README.md). The recorded response is
+[analyze-response.json](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json).
+
 ## Milestone 2 deliverables
 
 This is a historical MS2 implementation/evidence index. Capture dates and recorded
@@ -779,7 +862,7 @@ application without mocked responses. This evidence does not establish the final
 submitted commit, its startup/reuse checks or Canvas receipt. Keep any verified
 submission record separate from current development status.
 
-## Milestone 3: future work and plan
+## Milestone 3: plan and remaining work
 
 The [November 4 MS3 plan draft](docs/milestones/ms3/PLAN_ms3_v2.md), based on
 [Harel's completed audit](docs/milestones/ms3/audit/audit-harel.md) as the sole
@@ -799,7 +882,9 @@ Argument extraction, per-claim verification and factual-gate UI are implemented
 with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
 0.10.0. Cloud services, Firebase sign-in/Hosting, structured Cloud Logging and the
 Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-Held-out ERE evaluation, calibrated forecasts, W&B/Vertex MiniLM training, cloud
+MiniLM reranker training on Vertex AI with W&B tracking has a
+[recorded run](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md);
+its weights are not deployed. Held-out ERE evaluation, calibrated forecasts, cloud
 reranker activation and generated explanation remain unfinished; the deployed
 selection diagnostic does not complete MS3.
 Harel's audit is finished; further planning does not wait for additional audits.

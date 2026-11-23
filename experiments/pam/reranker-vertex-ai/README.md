@@ -1,0 +1,380 @@
+# Reranker Vertex AI
+
+**Status: completed on Vertex AI · run by Pam · pipeline job `3861054446666514432`, November 12, 2026 (UTC).**
+All six training runs and the comparison succeeded. Every run is logged in W&B.
+This is an experiment: nothing here is deployed, and production keeps `series-reranker-v1`.
+
+Slides: [reranker-vertex-ai.pptx](reranker-vertex-ai.pptx) (3 slides with speaker notes).
+
+## Question
+
+Does training the production reranker recipe for **6 epochs instead of 3**
+change ranking quality? Is the answer the same on **CPU and on a T4 GPU**? How
+much of any difference is run-to-run noise?
+
+This is also the MS3 "advanced training workflows" deliverable:
+
+| Rubric item | Where it is met |
+|---|---|
+| Experiment tracking with W&B | Every run logs config, curves, metrics and an artifact to W&B project `reranker-vertex-ai` ([W&B tracking](#wb-experiment-tracking)); the data is exported into [evidence/wandb](evidence/wandb/3861054446666514432/) |
+| Serverless training on Vertex AI, at least one run logged and reproducible | Six runs in one Vertex AI pipeline job, deployed with Pulumi, pinned by image digest, lock, data hash and seed ([reproduce](#1-reproduce-the-training-runs)) |
+| Multi-GPU or distributed training, if applicable | **Not applicable.** One T4 trains this ~23M-parameter MiniLM cross-encoder in 1.5–2.6 minutes. Splitting it across GPUs would add start-up and synchronization overhead without a useful speed-up |
+
+## Results
+
+Pipeline job `3861054446666514432` ran from 01:15 to 03:00 UTC on November 12, 2026.
+All six runs use the same 762 evaluation queries, and every run starts from the same untrained score:
+- top-1 accuracy 0.8543;
+- MRR@5 0.8815.
+
+| Run | Hardware | Epochs | Training time | Top-1 after | MRR@5 after | W&B |
+|---|---|---|---|---|---|---|
+| `cpu-3ep` | 8 vCPU | 3 | 47.0 min | 0.9121 | 0.9140 | [wynjvdyx](https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/wynjvdyx) |
+| `cpu-6ep` | 8 vCPU | 6 | 94.3 min | 0.9160 | 0.9160 | [q359fliz](https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/q359fliz) |
+| `cpu-3ep-repeat` | 8 vCPU | 3 | 52.1 min | 0.9121 | 0.9140 | [u8z1g63r](https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/u8z1g63r) |
+| `gpu-3ep` | 1× T4 | 3 | 1.6 min | 0.9108 | 0.9134 | [geiphc5s](https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/geiphc5s) |
+| `gpu-6ep` | 1× T4 | 6 | 2.6 min | 0.9160 | 0.9160 | [n4e8tw5u](https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/n4e8tw5u) |
+| `gpu-3ep-repeat` | 1× T4 | 3 | 1.5 min | 0.9108 | 0.9134 | [d9f32kd0](https://forge.coreweave.com/wandb/pamelafahim-hlaing/reranker-vertex-ai/runs/d9f32kd0) |
+
+The full report, with weight hashes and per-query changes, is
+[comparison.md](evidence/vertex/3861054446666514432/comparison.md). What the results show:
+
+- **Training helps.** Top-1 rises from 85.4% to 91.1–91.6% in every run.
+- **Noise.** Each repeat ranks all 762 queries exactly as its original (0/762 top-1
+  changes) on both devices. The trained weights are not byte-identical, however:
+  - on GPU, because fp16 arithmetic is not exact;
+  - on CPU, the full-length runs differ too, although the short smoke-run pair
+    matched; the training loss is identical (0.3459).
+
+  So the claim is "same results", not "same weights".
+- **6 vs 3 epochs.** CPU fixes 3 queries and GPU fixes 4; none are broken. This is a
+  small gain, larger than the observed noise.
+- **Ceiling.** Hit@5 is 0.916 before and after training. The reranker only reorders
+  the top 5 frozen MiniLM candidates, so 91.6% is the best top-1 it can reach. At
+  6 epochs it reaches that ceiling on both devices, so better candidates would help
+  more than more epochs.
+- **CPU vs T4.** At 6 epochs the scores are identical. At 3 epochs the T4 gets 1
+  query fewer right (694 vs 695 of 762). The T4 trains about 29× faster at
+  3 epochs and 36× faster at 6.
+
+  Each GPU task still took about 8 minutes end to end, because Vertex has to start
+  the machine and pull the large GPU image. The whole job took 1 h 45 min, set by the
+  slowest run, `cpu-6ep`.
+
+The metrics come from reused development rows, so read them as evidence, not as a
+reason to change production (see [Limitations](#limitations)).
+
+## W&B experiment tracking
+
+Each training run logs four things to W&B:
+- **Config:** the training signature (seed 42, epochs, learning rate, batch size,
+  negatives, max length, data hash), device, GPU model, image digest, code hashes
+  and packages.
+- **Curves:** `train/loss`, `train/learning_rate`, `train/grad_norm` and
+  `train/epoch` every 30 steps, streamed live from Vertex AI through the
+  Hugging Face Trainer's `report_to=["wandb"]`.
+- **Summary:** top-1, MRR@5, hit@5 and recall@5 before and after training, training
+  time and the trained-weights SHA-256.
+- **Artifact:** `run-<id>`, containing `manifest.json`, `evaluation.json`,
+  `evaluation.predictions.jsonl` and `crossencoder/training.json`. The weights
+  themselves stay in the bucket.
+
+Runs are tagged `full`/`smoke`, `cpu`/`cuda` and `epochs-N`. W&B's **group** is the
+Vertex pipeline job ID, which is also the run directory in the bucket. One job's
+runs therefore sit together in W&B and line up one-to-one with its outputs. Each
+run's `manifest.json` stores its W&B entity, project, run ID and URL.
+
+How the API key flows, without ever being logged:
+1. Pulumi holds it as an encrypted stack secret (`wandbApiKey`).
+2. Pulumi copies it into Secret Manager as `reranker-vertex-ai-wandb-api-key`.
+3. Only the pipeline service account can read it. The `train` step reads it at
+   start-up via the metadata server, and the step's JSON logs redact it.
+
+Repository copies of the W&B record:
+
+| Path | Contents |
+|---|---|
+| [evidence/wandb/3861054446666514432/runs.json](evidence/wandb/3861054446666514432/runs.json) | Per run: name, ID, URL, group, tags, key config, full summary |
+| [evidence/wandb/3861054446666514432/history.csv](evidence/wandb/3861054446666514432/history.csv) | Every logged training step: loss, learning rate, gradient norm, epoch |
+| [docs evidence record](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md): [gpu-3ep](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-3ep-charts.png), [gpu-6ep](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-6ep-charts.png), [gpu-3ep-repeat](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-3ep-repeat-charts.png) | W&B dashboard screenshots |
+| [evidence/vertex/3861054446666514432/](evidence/vertex/3861054446666514432/) | `comparison.json`/`.md` from the pipeline, and `pipeline-job.json` (task states, times, machine specs and images, read from the Vertex AI API) |
+
+[`export_wandb.py`](export_wandb.py) regenerates the W&B files. It runs in the CPU
+image, which already has `wandb`, and takes the key from Secret Manager:
+
+```bash
+cd experiments/pam/reranker-vertex-ai
+export WANDB_API_KEY="$(gcloud secrets versions access latest --secret=reranker-vertex-ai-wandb-api-key --project the-antagonist-513806)"
+MSYS_NO_PATHCONV=1 docker run --rm -e WANDB_API_KEY --mount "type=bind,source=$(pwd -W),target=/work" \
+  --entrypoint python reranker-vertex-ai-cpu /work/export_wandb.py --job <pipeline job ID>
+```
+
+It refuses to overwrite an existing export.
+
+![W&B charts for gpu-6ep](../../../docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/wandb-gpu-6ep-charts.png)
+
+## 1. Reproduce the training runs
+
+### Origin and what changed
+
+[`train_reranker.py`](train_reranker.py) is a copy of
+[Harel's trainer](../../harel/semantic-grounding-2026-10/train_reranker.py) at
+commit `1e18617`. Harel's folder is unchanged.
+
+The copy adds:
+- `--epochs` (default 3, his recipe);
+- `--device cpu|cuda`, which refuses to fall back to CPU silently;
+- `--image`, recorded in the manifest;
+- W&B logging.
+
+`train_crossencoder` is his function with two changes: an epoch count and
+`report_to=["wandb"]`. Everything else is imported unchanged from his
+[`retrieval.py`](../../harel/semantic-grounding-2026-10/retrieval.py):
+- corpus;
+- hard-negative mining;
+- metrics;
+- reranking.
+
+The training data is his frozen `data/development.jsonl`, read in place and
+hash-checked. His seed (42), learning rate (2e-5), batch size (16), warmup and loss
+are kept.
+
+[`pyproject.toml`](pyproject.toml) is his environment plus `wandb==0.31.0`. Torch
+is split into `cpu` and `cu129` extras, so both images come from one
+[`uv.lock`](uv.lock), and every one of his pins is kept. `cu129` covers both the
+T4 (`sm_75`) and newer local GPUs.
+
+### Vertex AI job configuration
+
+The six runs are defined once, in
+[`runs.py`](vertexpipeline/reranker_pipeline_steps/runs.py).
+[`pipeline.py`](vertexpipeline/pipeline.py) compiles them into the KFP v2 spec
+[`reranker_pipeline.yaml`](vertexpipeline/reranker_pipeline.yaml). That file is
+generated: never edit it by hand. The wiring mirrors the
+[ERE pipeline](../../../services/ere/vertexpipeline/pipeline.py).
+
+| Task | Runs | Machine | Image |
+|---|---|---|---|
+| `train-cpu` ×3 | `cpu-3ep`, `cpu-6ep`, `cpu-3ep-repeat` | 8 vCPU, 16 GB | `reranker-cpu@sha256:c01cc1ee…` |
+| `train-gpu` ×3 | `gpu-3ep`, `gpu-6ep`, `gpu-3ep-repeat` | 4 vCPU, 15 GB, 1× `NVIDIA_TESLA_T4` | `reranker-gpu@sha256:d849429c…` |
+| `compare` | after all six | 1 vCPU, 2 GB | CPU image |
+
+Pipeline job settings:
+- **Parameters:** `runs_root` (the bucket's `runs/`), `wandb_secret` (the Secret
+  Manager version) and `run_kind` (`smoke` = 4 queries per run, `full`).
+- **Service account:** `reranker-training@<project>`, with only these grants:
+  - Vertex AI User;
+  - Logs Writer;
+  - object admin on the bucket;
+  - reader on the image repository;
+  - accessor on the W&B secret;
+  - `actAs` on itself.
+- **Caching:** off, so every submission trains again.
+- **Outputs:** written through Cloud Storage FUSE.
+
+The exact submitted job, including images and machine specs, is recorded in
+[pipeline-job.json](evidence/vertex/3861054446666514432/pipeline-job.json).
+
+[`pulumi/`](pulumi/) is stack `reranker-vertex-ai`, mirroring
+[`services/ere/pulumi`](../../../services/ere/pulumi/README.md). It creates:
+- the APIs;
+- an Artifact Registry repository;
+- both training images, built for `linux/amd64` and pinned by digest;
+- a private versioned bucket;
+- the service account and its role bindings;
+- the W&B secret;
+- the uploaded pipeline spec, with the image digests substituted in;
+- a paused Cloud Scheduler job that submits `pipelineJobs.create`.
+
+### What pins a run
+
+| Pin | How |
+|---|---|
+| Code and environment | The image digest is recorded in the manifest and W&B. Images install from `uv.lock` with `--locked`; the manifest also records the lock hash and the SHA-256 of `train_reranker.py` and Harel's `retrieval.py` |
+| Models | Both upstream models are pinned by revision and baked into the image (`cache_models.py`); runs use `--local-files-only` |
+| Data | The frozen `development.jsonl` hash is checked before training |
+| Randomness | Seed 42 |
+
+To reproduce job `3861054446666514432`, submit the same spec with `runKind full`
+(next section). Expect the same scores. Expect different weight bytes, as the noise
+pairs above showed.
+
+## 2. Run the ML pipeline
+
+### Prerequisites
+
+Before you start:
+- `gcloud auth application-default login`
+- Pulumi CLI, Node.js 20+, and Docker with buildx.
+- **T4 quota:** "Custom model training Nvidia T4 GPUs" in `us-central1` must be at
+  least 3, one per parallel GPU run. On November 11 it was 0; it was raised to 3.
+  In the console the service is listed as **Agent Platform API**: filter by
+  `custom_model_training_nvidia_t4_gpus`.
+- **A W&B account and API key** (wandb.ai → User settings → API keys).
+
+### Deploy and run
+
+All commands are run from the repository root in Git Bash.
+
+```bash
+cd experiments/pam/reranker-vertex-ai/pulumi
+npm ci
+pulumi stack select dev                     # or: pulumi stack init dev && pulumi config set gcp:project <project>
+pulumi config set --secret wandbApiKey      # prompts; paste the key
+pulumi config set runKind smoke             # smoke first: all six runs + compare on 4 queries each
+pulumi up                                   # builds and pushes both images (the GPU image is ~13 GB unpacked)
+eval "$(pulumi stack output runCommand)"    # resumes the scheduler job, runs it once, pauses it again
+pulumi config set runKind full && pulumi up # then the full comparison
+eval "$(pulumi stack output runCommand)"
+```
+
+Each `runCommand` creates a new Vertex pipeline job. To follow it:
+- **Vertex AI → Pipelines** in the console, for the graph and step logs;
+- **W&B → project `reranker-vertex-ai`**, for live curves (group = job ID);
+- Cloud Logging, for the steps' JSON events:
+  ```bash
+  gcloud logging read 'jsonPayload.service="reranker-pipeline"' --project <project> --limit 20
+  ```
+
+The full run takes about 1 h 45 min. The T4 runs finish in about 8 minutes; the
+CPU runs take the rest.
+
+### Outputs
+
+```text
+gs://<project>-reranker-vertex-ai/runs/<pipeline job>/<run>/
+    manifest.json                     # status, hashes (code, lock, data, weights), image digest, W&B ids
+    evaluation.json                   # top-1, MRR@5, hit@5, recall@5 before/after training
+    evaluation.predictions.jsonl
+    training_negatives.jsonl
+    crossencoder/{training.json,model/}
+gs://<project>-reranker-vertex-ai/runs/<pipeline job>/comparison/{comparison.json,comparison.md}
+```
+
+### GPU driver note
+
+Vertex AI mounts the host NVIDIA driver at `/usr/local/nvidia/lib64` but does not
+put it on the loader path. NVIDIA's CUDA base images set that path; `python:3.13-slim`
+does not. Without it, torch reports no CUDA, and the trainer stops rather than
+silently training on CPU. That is what failed the first smoke run,
+`7845614216982560768`. The [Dockerfile](Dockerfile) sets
+`LD_LIBRARY_PATH=/usr/local/nvidia/lib64`. After that fix, smoke run
+`1582514510193754112` passed all seven tasks.
+
+### Local tests and smoke runs
+
+```bash
+docker build --target tests -f experiments/pam/reranker-vertex-ai/Dockerfile -t reranker-vertex-ai-tests .
+docker run --rm --network none reranker-vertex-ai-tests
+
+docker build --target runtime -f experiments/pam/reranker-vertex-ai/Dockerfile -t reranker-vertex-ai-cpu .
+docker build --target runtime --build-arg TORCH=cu129 -f experiments/pam/reranker-vertex-ai/Dockerfile -t reranker-vertex-ai-gpu .
+mkdir -p artifacts/training-runs/reranker-vertex-ai-local
+docker run --rm --network none -e WANDB_MODE=offline \
+  --mount "type=bind,source=$(pwd -W)/artifacts/training-runs/reranker-vertex-ai-local,target=/outputs" \
+  reranker-vertex-ai-cpu --output /outputs/smoke-cpu-3ep --epochs 3 --smoke --local-files-only
+# GPU: use the -gpu image, add --gpus all and --device cuda.
+```
+
+To recompile the pipeline after changing `runs.py` or `pipeline.py`, reuse ERE's
+uv project, which pins `kfp==2.18.0`:
+
+```bash
+uv run --project services/ere/vertexpipeline --locked python experiments/pam/reranker-vertex-ai/vertexpipeline/pipeline.py
+uv run --project services/ere/vertexpipeline --locked python experiments/pam/reranker-vertex-ai/vertexpipeline/pipeline.py --check
+```
+
+## 3. Deploy the service
+
+This experiment trains and compares models; it does not deploy one. In the cloud,
+`antagonist-rag` runs with `RERANKER_MODE=off`. Production is unchanged.
+
+The live application runs on Cloud Run and Firebase Hosting. It is deployed from
+the Pulumi `dev` stacks in this order:
+1. [data](../../../services/data/pulumi/README.md): Chroma VM, VPC and the ingest
+   Cloud Run job.
+2. [RAG](../../../services/rag_api/pulumi/README.md): private Cloud Run service.
+3. [ERE](../../../services/ere/pulumi/README.md): its Vertex pipeline, then the
+   private Cloud Run service with `bundleRun`.
+4. [auth](../../../services/auth/pulumi/README.md): Firebase sign-in and allowlist.
+5. [API](../../../services/api/pulumi/README.md): public Cloud Run service; the
+   sign-in check is enforced by the API.
+6. [web](../../../apps/pulumi/README.md): Firebase Hosting.
+
+Each stack follows the same pattern:
+
+```bash
+cd services/api/pulumi        # or the stack's directory
+npm install
+pulumi stack select dev
+pulumi config set gcp:project <project-id> && pulumi config set gcp:region us-central1
+pulumi config set --secret <key> <value>   # per stack, e.g. fredApiKey and jevApiKey for the API
+pulumi up                                  # builds the image, pushes it by digest, rolls out a revision
+pulumi stack output url
+```
+
+Each stack README lists its configuration keys and stack references. For the API,
+these are `ragStack`, `ereStack`, `dataStack` and `authStack`. The deployed
+revisions and image digests checked on November 11 are in the
+[cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+
+## 4. Access the API
+
+Base URL: `https://antagonist-api-dha4u3j3ja-uc.a.run.app` (`pulumi stack output url`
+in `services/api/pulumi`). Every route except `/api/v1/health` needs a Firebase ID
+token from an allowlisted Google account.
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/v1/health` | Liveness check; no external calls and no token needed |
+| `GET /api/v1/ready` | Runs a small live Jev/RAG/FRED example; returns 503 until it works |
+| `POST /api/v1/analyze` | Analyzes one person's argument (`text`, `input_type: single_claim`, optional `reference_date`, `time_zone`); returns contract 0.10.0 |
+| `GET /api/v1/examples` | Lists the catalog series and template examples |
+
+Get a token with `node token-helper.js` in `services/auth/pulumi`. It opens a local
+Google sign-in page and shows the token. Then:
+
+```bash
+API_URL=https://antagonist-api-dha4u3j3ja-uc.a.run.app
+curl "$API_URL/api/v1/health"                                  # {"status":"ok"}
+curl -H "Authorization: Bearer $API_TOKEN" "$API_URL/api/v1/ready"
+curl -X POST "$API_URL/api/v1/analyze" \
+  -H "Authorization: Bearer $API_TOKEN" -H "Content-Type: application/json" \
+  -d '{"text":"The U.S. unemployment rate increased from May 2024 to June 2024.","input_type":"single_claim"}'
+```
+
+On November 11 the analyze call returned **SUPPORTED**: UNRATE went from 3.9 to 4.1.
+The full request and response are in
+[analyze-response.json](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json).
+Field-level documentation is in the [API README](../../../services/api/README.md).
+
+## Layout
+
+| Path | Role |
+|---|---|
+| [`train_reranker.py`](train_reranker.py) | Training script (see [Origin](#origin-and-what-changed)) |
+| [`cache_models.py`](cache_models.py) | Bakes both pinned upstream models into the image |
+| [`export_wandb.py`](export_wandb.py) | Copies a job's W&B runs and training history into `evidence/wandb/` |
+| [`Dockerfile`](Dockerfile) | Targets `runtime` (build arg `TORCH=cpu` or `cu129`) and `tests`; build context is the repository root |
+| [`tests/`](tests/) | Harel's three training-boundary tests run against this copy, plus argument checks |
+| [`vertexpipeline/`](vertexpipeline/) | KFP pipeline, step code (`train`, `compare`, `runs`, `common`) and its offline tests |
+| [`pulumi/`](pulumi/) | Stack `reranker-vertex-ai` |
+| [`evidence/`](evidence/) | W&B export and screenshots, Vertex job record, comparison |
+| [`reranker-vertex-ai.pptx`](reranker-vertex-ai.pptx) | Three-slide summary: process, W&B, results |
+
+## Limitations
+
+- Metrics come from reused development rows and frozen MiniLM candidates. They
+  are not production RAG and not an independent benchmark. Harel's
+  [training guide](../../harel/semantic-grounding-2026-10/TRAINING.md) has the
+  same limits.
+- Choosing 6 epochs because it scores higher here would be selecting on this
+  evaluation set. A production change needs held-out confirmation. The ceiling
+  result suggests better candidates would help more than more epochs.
+- Smoke runs only check that everything runs; their metrics are not results.
+- The W&B API key was shared in a chat during setup. Rotate it in W&B, then
+  `pulumi config set --secret wandbApiKey` and `pulumi up` to update Secret Manager.
+- Cost: the full job used about 3.6 hours of 8-vCPU machines and 25 minutes of T4
+  machines. The stack's standing costs are image storage in Artifact Registry and
+  the bucket. `pulumi destroy` removes them, but only after the bucket is emptied,
+  because it is not force-destroyed.

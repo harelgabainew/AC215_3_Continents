@@ -1,0 +1,5 @@
+config:
+  gcp:project: the-antagonist-513806
+  reranker-vertex-ai:wandbApiKey:
+    secure: AAABAJHEZyM0wgRDB1KocJsx6bW2qSUkDNAW2injEzkQHT5+yy0T9ZQQlVuUkCvV95UcZtIvpVcPBg69tlJtEOwE1ZOWBc/ljjnDLoSQaDYZ2LylEXvsPRiuTbqg3VlkZV+JyPyDYN387cfiEOieqJz9qyehmg==
+  reranker-vertex-ai:runKind: full
