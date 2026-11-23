@@ -808,6 +808,37 @@ lists:
 To redeploy after a code or configuration change, run `pulumi up` again in the
 affected stack. It rebuilds the image and rolls out a new Cloud Run revision.
 
+### Continuous deployment
+
+GitHub Actions runs the same `pulumi up` on every push to `main`. Each workflow
+deploys only when files its stack builds from have changed. Documentation-only
+changes (`*.md`) never deploy.
+
+| Workflow | Deploys | Triggered by changes in |
+| --- | --- | --- |
+| [deploy-data.yml](.github/workflows/deploy-data.yml) | data stack, runs the ingest job, then the RAG stack | `services/data/pulumi`, RAG image sources (`services/rag_api` code, lock, Dockerfile), catalog/chunking configs |
+| [deploy-rag.yml](.github/workflows/deploy-rag.yml) | RAG stack | `services/rag_api/pulumi` |
+| [deploy-api.yml](.github/workflows/deploy-api.yml) | API stack | `services/api`, `packages/contracts` (Python), `ml` (Python), `configs` |
+| [deploy-ere.yml](.github/workflows/deploy-ere.yml) | ERE pipeline and service | `services/ere`, `ml`, `packages/contracts` (Python), `configs` |
+| [deploy-auth.yml](.github/workflows/deploy-auth.yml) | auth stack, then the API stack (allowlist) | `services/auth/pulumi` |
+| [deploy-web.yml](.github/workflows/deploy-web.yml) | web app on Firebase Hosting | `apps/web`, `apps/pulumi`, `packages/contracts/schemas` |
+
+All six workflows call [_pulumi-up.yml](.github/workflows/_pulumi-up.yml). It
+authenticates to Google Cloud through Workload Identity Federation, so no
+service account key is stored. It then runs the stack's npm tests and
+`pulumi up` on the `dev` stack. Each stack deploys one run at a time; a second
+run waits for the first to finish.
+
+The workflows run with the identity the [CI bootstrap stack](infra/ci/pulumi/README.md)
+creates. Deploy that stack once by hand. It sets up the GitHub variables
+`GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_DEPLOY_SERVICE_ACCOUNT`, and it expects
+a `PULUMI_ACCESS_TOKEN` repository secret. Only `main` can deploy. To redeploy
+a stack without a code change, run its workflow from the Actions tab on `main`.
+
+Stack configuration is read from the committed `Pulumi.dev.yaml` files, so
+commit a configuration change before CI deploys it. A value set only locally
+with `pulumi config set` is reverted by the next CI deploy.
+
 ### How to run the ML pipelines
 
 - **ERE bundle pipeline:** [deploy and start a run](services/ere/pulumi/README.md#deploy-and-promote),

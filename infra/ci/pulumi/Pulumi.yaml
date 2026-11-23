@@ -1,0 +1,6 @@
+name: antagonist-ci
+description: Keyless GitHub Actions to GCP deploy access (Workload Identity Federation) for The Antagonist's Pulumi stacks. One-time bootstrap, run locally.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

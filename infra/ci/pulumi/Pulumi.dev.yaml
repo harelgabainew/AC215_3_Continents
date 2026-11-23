@@ -1,0 +1,4 @@
+config:
+  gcp:project: the-antagonist-513806
+  # The owner/repo the GitHub Actions workflows run in.
+  antagonist-ci:githubRepository: harelgabainew/AC215_3_Continents
