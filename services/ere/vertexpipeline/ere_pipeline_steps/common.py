@@ -63,7 +63,7 @@ class RunDirs(NamedTuple):
 
 
 def redact_value(value):
-    """Never write this value in a log line (applied after JSON encoding)."""
+    """Never write this value in a log line (also matched in its JSON-escaped form)."""
     if isinstance(value, str) and len(value) >= 8:
         _REDACT_VALUES.add(value)
 
@@ -73,6 +73,12 @@ def redact(text):
         text = pattern.sub(replacement, text)
     for value in _REDACT_VALUES:
         text = text.replace(value, "[REDACTED]")
+        # The formatter redacts after json.dumps, so also match the value as JSON
+        # escapes it (quote, backslash, control and non-ASCII characters).
+        for ensure_ascii in (True, False):
+            escaped = json.dumps(value, ensure_ascii=ensure_ascii)[1:-1]
+            if escaped != value:
+                text = text.replace(escaped, "[REDACTED]")
     return text
 
 

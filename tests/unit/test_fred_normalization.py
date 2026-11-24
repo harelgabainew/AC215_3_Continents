@@ -459,16 +459,14 @@ def test_clean_notes_does_not_alter_the_raw_notes_input() -> None:
     assert raw == snapshot
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "BOILERPLATE 'ice data' has no word boundary, so it matches inside "
-        "'price data' and drops a legitimate descriptive sentence."
-    ),
-)
 def test_descriptive_sentence_mentioning_price_data_is_kept() -> None:
     notes = "Consumer price data are collected monthly for 80 cities."
     assert clean_notes(notes) == [notes]
+
+
+def test_ice_data_licensing_sentence_is_still_dropped() -> None:
+    notes = "Measures crude output. Source: ICE Data Indices, LLC, used with permission."
+    assert clean_notes(notes) == ["Measures crude output."]
 
 
 @pytest.mark.xfail(

@@ -9,7 +9,7 @@ BOILERPLATE = re.compile(
             r"reprinted with permission",
             r"written (approval|permission)",
             r"terms of use",
-            r"ice data",
+            r"\bice data\b",  # ICE Data licensing; not "price data"
             r"top level data",
             r"^starting (in|with)",
             r"for (more|further) information",

@@ -414,13 +414,33 @@ def test_firestore_begin_transaction_failure_is_sanitized():
     assert str(error.value) == UNAVAILABLE
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=KeyError,
-    reason="transact() decodes stored documents without the guard read() has, so a malformed "
-    "document escapes as a raw KeyError instead of StoreUnavailable",
-)
 def test_firestore_transaction_reports_a_malformed_stored_document_as_unavailable():
     store = firestore(FakeFirestore(documents={"jobs/a": {"fields": {}}}))
     with pytest.raises(StoreUnavailable):
         store.transact(["a"], lambda rows: ({}, None))
+
+
+@pytest.mark.parametrize("payload", ["{not json", "", b"\xff"])
+def test_sqlite_transaction_reports_a_corrupt_stored_payload_as_unavailable(tmp_path, payload):
+    import sqlite3
+
+    store = SQLiteDocuments(tmp_path / "jobs.sqlite3")
+    with sqlite3.connect(store.path) as db:
+        db.execute("INSERT INTO documents(id,payload) VALUES(?,?)", ("a", payload))
+    calls = []
+    with pytest.raises(StoreUnavailable) as error:
+        store.transact(["a"], lambda rows: calls.append(rows) or ({}, None))
+    assert str(error.value) == "Discussion storage returned invalid data"
+    assert error.value.__cause__ is None
+    assert calls == []
+
+
+@pytest.mark.parametrize("payload", ["{not json", "", b"\xff"])
+def test_sqlite_read_reports_a_corrupt_stored_payload_as_unavailable(tmp_path, payload):
+    import sqlite3
+
+    store = SQLiteDocuments(tmp_path / "jobs.sqlite3")
+    with sqlite3.connect(store.path) as db:
+        db.execute("INSERT INTO documents(id,payload) VALUES(?,?)", ("a", payload))
+    with pytest.raises(StoreUnavailable, match="returned invalid data"):
+        store.read("a")
