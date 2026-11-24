@@ -1,8 +1,8 @@
 name: Tests
 on:
-  # Branch pushes are covered by their pull_request run; main always runs everything.
-  push:
-    branches: [main]
+  # Branch pushes are covered by their pull_request run, and merging does not
+  # repeat it. Run this workflow by hand from the Actions tab for a branch without
+  # a pull request, or to check main; a manual run tests every area.
   pull_request:
   workflow_dispatch:
 permissions:
@@ -129,7 +129,7 @@ jobs:
                     ("infra-ci", "infra/ci/pulumi")]
           matched = json.loads(os.environ.get("MATCHED") or "[]")
           areas = {name.split("-", 1)[0] for name in matched}
-          # push to main, workflow_dispatch and shared wiring changes run everything.
+          # workflow_dispatch and shared wiring changes run everything.
           run_all = os.environ["EVENT"] != "pull_request" or "shared" in areas
           programs = [{"slug": slug, "dir": path} for slug, path in PULUMI
                       if run_all or f"pulumi-{slug}" in matched]
@@ -316,6 +316,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  # The one place the frontend gate runs natively in a Tests run. The Docker jobs
+  # below pass WEB_GATE=build, so they build the production bundle without
+  # repeating these checks.
   frontend-coverage:
     needs: changes
     if: ${{ needs.changes.outputs.frontend == 'true' }}
@@ -332,7 +335,19 @@ jobs:
           cache-dependency-path: apps/web/package-lock.json
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
+      - name: Contract drift check
+        run: npm run contracts:check
+      - name: Formatting check
+        if: ${{ !cancelled() }}
+        run: npm run format:check
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: npm run lint
+      - name: Typecheck
+        if: ${{ !cancelled() }}
+        run: npm run typecheck
       - name: Frontend unit tests with coverage
+        if: ${{ !cancelled() }}
         run: npm run test:coverage
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
@@ -349,7 +364,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build frontend and pinned browser environment
-        run: docker build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .
+        run: docker build --build-arg WEB_GATE=build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .
       - name: Workflow and visual regression checks
         run: docker run --name antagonist-browser-results --init --ipc=host antagonist-browser-tests
       - name: Collect browser reports
@@ -376,6 +391,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Production Nginx and API smoke test with isolated test sources
+        env:
+          WEB_GATE: build
         run: >-
           docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml
           up --build --abort-on-container-exit --exit-code-from browser
@@ -402,16 +419,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Frontend tests, typecheck and production build
-        run: docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
+      - name: Production build of the Nginx image
+        run: docker build --build-arg WEB_GATE=build --target runtime -f apps/web/Dockerfile -t antagonist-web .
       - name: Audit frontend dependencies
         run: |
-          docker build --target build -f apps/web/Dockerfile -t antagonist-web-build .
+          docker build --build-arg WEB_GATE=build --target build -f apps/web/Dockerfile -t antagonist-web-build .
           docker run --rm antagonist-web-build npm run audit:check
       - name: Scan shipped Nginx image
         if: ${{ !cancelled() }}
         run: |
-          docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
+          docker build --build-arg WEB_GATE=build --target runtime -f apps/web/Dockerfile -t antagonist-web .
           mkdir -p artifacts/frontend-security
           docker save --platform linux/amd64 antagonist-web:latest -o artifacts/frontend-security/image.tar
           docker run --rm -v "$PWD/artifacts/frontend-security:/scan" aquasec/trivy:0.76.0@sha256:2416d1f74045b57274df1a340eee6b510cacd73c66a6ccb8da092b117eb7d222 image --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output /scan/container-scan.json
@@ -464,7 +481,7 @@ jobs:
         run: |
           python scripts/coverage_report.py --backend coverage/backend --frontend coverage/frontend/lcov.info \
             --pulumi coverage/pulumi --skipped "$SKIPPED" --revision "$REVISION" \
-            --output coverage-report.md --badge-json coverage-badge.json
+            --output coverage-report.md
           cat coverage-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Post or update the sticky PR comment
         if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
@@ -482,15 +499,6 @@ jobs:
           else
             gh api --method POST "repos/$REPO/issues/$PR/comments" -F body=@coverage-report.md > /dev/null
           fi
-      # Shields "endpoint" JSON for the backend total. Nothing publishes it; a
-      # README badge could later point https://img.shields.io/endpoint?url=... at
-      # a hosted copy of this file (for example a gist or GitHub Pages).
-      - uses: actions/upload-artifact@v4
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        with:
-          name: coverage-badge
-          path: coverage-badge.json
-          if-no-files-found: warn
 
   # The one check for branch protection: fails when change detection or any
   # test job failed or was cancelled; jobs skipped as unchanged count as passed.

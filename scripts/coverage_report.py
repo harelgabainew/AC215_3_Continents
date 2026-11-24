@@ -291,8 +291,8 @@ def render_lowest(files: list[tuple[str, str, int, int]], skipped: bool = False)
 
 
 def render(backend_dir: Path | None, frontend_lcov: Path | None, pulumi_dir: Path | None,
-           revision: str | None = None, *, skipped: frozenset[str] = frozenset()) -> tuple[str, Stats | None]:
-    """Return the markdown report and the backend total used for the endpoint badge.
+           revision: str | None = None, *, skipped: frozenset[str] = frozenset()) -> str:
+    """Return the markdown report.
 
     Areas in ``skipped`` render as skipped whether or not their files exist.
     """
@@ -311,14 +311,7 @@ def render(backend_dir: Path | None, frontend_lcov: Path | None, pulumi_dir: Pat
     lines += ["", *render_lowest(backend["files"], "backend" in skipped), ""]
     commit = f"Commit `{revision[:7]}`. " if revision else ""
     lines.append(f"_{commit}Floor enforcement lives in the backend-coverage job; this report is informational._")
-    return "\n".join(lines) + "\n", backend["total"]
-
-
-def badge_endpoint(total: Stats | None, skipped: bool = False) -> dict:
-    if skipped:
-        return {"schemaVersion": 1, "label": "coverage", "message": "skipped", "color": "lightgrey"}
-    percent = total.percent if total else None
-    return {"schemaVersion": 1, "label": "coverage", "message": format_percent(percent), "color": color_for(percent)}
+    return "\n".join(lines) + "\n"
 
 
 def parse_skipped(value: str) -> frozenset[str]:
@@ -341,15 +334,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skipped", type=parse_skipped, default=frozenset(),
                         help="comma-separated areas skipped as unchanged: backend, frontend, infrastructure")
     parser.add_argument("--output", type=Path, help="write markdown here instead of stdout")
-    parser.add_argument("--badge-json", type=Path, help="write a shields endpoint JSON for the backend total")
     args = parser.parse_args(argv)
-    markdown, total = render(args.backend, args.frontend, args.pulumi, args.revision, skipped=args.skipped)
+    markdown = render(args.backend, args.frontend, args.pulumi, args.revision, skipped=args.skipped)
     if args.output:
         args.output.write_text(markdown, encoding="utf-8")
     else:
         sys.stdout.write(markdown)
-    if args.badge_json:
-        args.badge_json.write_text(json.dumps(badge_endpoint(total, "backend" in args.skipped)) + "\n", encoding="utf-8")
     return 0
 
 

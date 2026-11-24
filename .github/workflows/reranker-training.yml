@@ -1,21 +1,7 @@
 name: Reranker training environment
 on:
-  # Branch pushes are covered by their pull_request run.
-  push:
-    branches: [main]
-    paths:
-      - '.gitattributes'
-      - 'Makefile'
-      - 'experiments/harel/semantic-grounding-2026-10/**'
-      - 'ml/**'
-      - 'packages/contracts/**'
-      - 'configs/**'
-      - 'services/rag_api/catalog.py'
-      - 'services/rag_api/chunking.py'
-      - 'services/rag_api/cleaning.py'
-      - '.github/workflows/reranker-training.yml'
-      # Later patterns win: Markdown-only changes do not run training checks.
-      - '!**/*.md'
+  # Pull requests run it; merging does not repeat it. Run it by hand from the
+  # Actions tab to check main.
   pull_request:
     paths:
       - '.gitattributes'
