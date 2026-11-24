@@ -2,11 +2,12 @@
 # Metadata chunking policy. Implemented in services/rag_api/chunking.py,
 # chroma_store.py (search), and cleaning.py (clean_notes).
 
-version: 2
-document_version: sentence-notes120-overlap1-v2
+version: 3
+document_version: sentence-notes120-overlap1-v3
 chunk: "title: <title> | text: Units: <units>. Frequency: <frequency>. <seasonal adjustment>. <notes part>"
 notes:
-  cleaning: drop sentences about licensing, contacts, data availability, and source codes; remove links and HTML tags
+  cleaning: drop sentences about licensing, contacts, data availability, and source codes; remove links (keeping trailing punctuation) and HTML tags
+  # v3: links no longer swallow a sentence's final period or leave a ")" behind (47 of 1,000 series changed)
   split: at sentence boundaries, never inside a sentence
   max_words: 120          # per notes part, header excluded; a longer single sentence becomes its own chunk
   overlap: 1 sentence     # each chunk starts with the previous chunk's last sentence, if it fits
