@@ -469,25 +469,20 @@ def test_ice_data_licensing_sentence_is_still_dropped() -> None:
     assert clean_notes(notes) == ["Measures crude output."]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "A bare URL followed by a period swallows the period, so the sentence "
-        "boundary is lost and the descriptive sentence merges with the next one."
-    ),
-)
 def test_bare_url_before_a_period_does_not_merge_into_boilerplate() -> None:
     notes = "Measures total output, see https://example.org/a. Copyright 2020, Example."
     assert any(s.startswith("Measures total output") for s in clean_notes(notes))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "LINKS_AND_TAGS stops a parenthesised link at the first ')', so a URL "
-        "containing parentheses leaves a stray ')' in the cleaned sentence."
-    ),
-)
 def test_parenthesised_link_with_nested_parentheses_is_fully_removed() -> None:
     notes = "The page (https://en.wikipedia.org/wiki/Foo_(bar)) explains it."
     assert clean_notes(notes) == ["The page explains it."]
+
+
+def test_link_between_two_periods_leaves_a_single_period() -> None:
+    notes = "Published in Review 1-6. https://doi.org/10.1/x. Next sentence here."
+    assert clean_notes(notes) == ["Published in Review 1-6.", "Next sentence here."]
+
+
+def test_ellipsis_is_not_collapsed() -> None:
+    assert clean_notes("Values rise... and then fall.") == ["Values rise... and then fall."]

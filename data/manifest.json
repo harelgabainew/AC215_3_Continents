@@ -13,8 +13,8 @@
       "path": "configs/chunking_policy.yaml",
       "role": "runtime-metadata-or-policy",
       "hash_mode": "lf-normalized",
-      "sha256": "67b987220e1e97b0b4f2bb47a1ba9df5efc4aeeaf57f4a29ee5c46ce2e3efc10",
-      "bytes": 1265
+      "sha256": "54b5bff3ac421fc6a508c17ec90e5b696d6f9bb3b238f977c401dfe762fe8051",
+      "bytes": 1405
     },
     {
       "path": "configs/fred_catalog.json",

@@ -24,7 +24,17 @@ BOILERPLATE = re.compile(
     ),
     re.IGNORECASE,
 )
-LINKS_AND_TAGS = re.compile(r"\s*\(https?://[^)]*\)|https?://\S+|<[^>]+>")
+LINKS_AND_TAGS = re.compile(
+    # A link in parentheses; the URL may itself contain one level of parentheses.
+    r"\s*\(https?://(?:[^()\s]|\([^()\s]*\))*\)"
+    # A bare link. Trailing punctuation stays, so "see https://x. Next" still
+    # ends the sentence.
+    r"|\s*https?://\S+?(?=[.,;:!?)\]]*(?:\s|$))"
+    r"|<[^>]+>"
+)
+# A period left directly after sentence punctuation once a link between them is
+# removed ("1-6. <link>." becomes "1-6. ."). Ellipses are not affected.
+DOUBLED_PERIOD = re.compile(r"(?<!\.)([.!?])\s*\.(?=\s|$)")
 # A sentence ends at a line break, or at ".", "!" or "?" followed by a capital letter.
 # The space is optional because FRED sometimes omits it ("United States.For more").
 # The character before the period must be lowercase, a digit, or ")" so that
@@ -34,6 +44,6 @@ SENTENCE_END = re.compile(r"\n+|(?<=[a-z0-9)][.!?])\s*(?=[A-Z])")
 
 def clean_notes(notes: str) -> list[str]:
     """The sentences of the notes that describe the series, with whitespace collapsed."""
-    text = LINKS_AND_TAGS.sub("", notes.replace("�", ""))
+    text = DOUBLED_PERIOD.sub(r"\1", LINKS_AND_TAGS.sub("", notes.replace("�", "")))
     sentences = (" ".join(s.split()) for s in SENTENCE_END.split(text))
     return [s for s in sentences if s and not BOILERPLATE.search(s)]
