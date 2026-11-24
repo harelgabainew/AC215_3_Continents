@@ -4,18 +4,23 @@ Only the tests image contains this module. Narratives are controlled test data,
 not evidence of a successful live classification or model generation.
 """
 from contextlib import asynccontextmanager
-from threading import Event, Thread
 from tempfile import TemporaryDirectory
+from threading import Event, Thread
 
-from antagonist_contracts import (
-    DiscussionRequest, DiscussionSourceRecord, DiscussionClassification,
-    DiscussionMention, DiscussionResult, DiscussionCitation, DiscussionRole,
-)
-from antagonist_api.jobs.settings import DiscussionSettings
+from antagonist_api.jobs.dispatch import reconcile
 from antagonist_api.jobs.repository import JobRepository
 from antagonist_api.jobs.runtime import StageRunner
+from antagonist_api.jobs.settings import DiscussionSettings
 from antagonist_api.jobs.storage import SQLiteDocuments
-from antagonist_api.jobs.dispatch import reconcile
+from antagonist_contracts import (
+    DiscussionCitation,
+    DiscussionClassification,
+    DiscussionMention,
+    DiscussionRequest,
+    DiscussionResult,
+    DiscussionRole,
+    DiscussionSourceRecord,
+)
 
 directory = TemporaryDirectory(prefix="discussion-browser-fixture-")
 settings = DiscussionSettings(enabled=True, synthesis_enabled=True, development_uid="offline-browser", sqlite_path=directory.name + "/jobs.sqlite", max_daily_jobs=1000)

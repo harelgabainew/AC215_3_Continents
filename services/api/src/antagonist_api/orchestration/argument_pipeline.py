@@ -4,24 +4,27 @@ import logging
 import os
 from time import monotonic
 from uuid import uuid4
+
 from pydantic import ValidationError
+
 from antagonist_contracts import AnalysisResponse, ClaimSpec, GroundingInfo
 from antagonist_contracts.argument import Argument, StatementExecution
-from antagonist_ml.inference.argument_extraction import extract, MODEL
 from antagonist_ml.inference.argument_context import resolve_context
-from antagonist_ml.inference.jev_grounding import ground
+from antagonist_ml.inference.argument_extraction import MODEL, extract
 from antagonist_ml.inference.grounding_compiler import VERSION
+from antagonist_ml.inference.jev_grounding import ground
 from antagonist_ml.inference.time_resolution import time_context
+
 from ..catalog import CATALOG, POLICY
-from ..errors import DependencyUnavailable
 from ..ere_client import EREClient
+from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient, JevSession
 from ..observations import ObservationClient, fred_vintage
 from ..retrieval import SeriesRetriever
 from ..verification.quantitative_verifier import (
     QuantitativeVerifier,
-    claim_problem,
     abstain,
+    claim_problem,
 )
 from .argument_gate import assess_relationships
 from .ere_adapter import enrich_relationships

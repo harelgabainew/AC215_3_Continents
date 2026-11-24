@@ -1,15 +1,21 @@
 """Active Jev candidate/decoder/compiler checks; synthetic selections, no providers."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
-from antagonist_ml.inference.grounding_compiler import compile_frame, decode, eligibility
+from antagonist_ml.inference.grounding_compiler import (
+    compile_frame,
+    decode,
+    eligibility,
+)
 from antagonist_ml.inference.jev_questions import build_request
 from antagonist_ml.inference.literal_dates import candidates
-from antagonist_ml.inference.model_extraction import build_extraction_questions, decode_extraction
+from antagonist_ml.inference.model_extraction import (
+    build_extraction_questions,
+    decode_extraction,
+)
 from antagonist_ml.inference.time_resolution import time_context
-
 
 TEXT = "UNRATE fell from May 2020 to last month."
 
@@ -86,7 +92,7 @@ def test_explicit_local_reference_date_is_not_converted_again(zone):
 
 
 def test_omitted_reference_uses_one_timezone_local_submission_clock():
-    now = datetime(2024, 3, 1, 0, 30, tzinfo=timezone.utc)
+    now = datetime(2024, 3, 1, 0, 30, tzinfo=UTC)
     west = time_context(time_zone="America/Los_Angeles", now=now)
     east = time_context(time_zone="Asia/Jerusalem", now=now)
     assert relative_rows("last month", west.reference_date.isoformat(), west.time_zone)[0]["period"] == "2024-01"

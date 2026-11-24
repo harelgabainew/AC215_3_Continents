@@ -1,6 +1,7 @@
 """Selected refined extraction protocol; no benchmark data or runtime variants."""
 
 from antagonist_contracts.argument import Argument
+
 from . import argument_prompts as v1
 
 MODEL = v1.MODEL

@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=22.13.0"
   },
+  "scripts": {
+    "test": "node --check index.js && node --check deploy-hosting.mjs && node --test tests/*.test.js"
+  },
   "dependencies": {
     "@pulumi/command": "1.2.1",
     "@pulumi/gcp": "^8.30.0",

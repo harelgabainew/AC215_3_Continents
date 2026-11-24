@@ -3,9 +3,9 @@
 import io
 import json
 import logging
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 import httpx
 import pytest
@@ -15,7 +15,6 @@ from antagonist_contracts import ERERequest, EREResponse
 from antagonist_ere import main as service
 from antagonist_ere.logger import SafeJsonFormatter
 from antagonist_ml.ere.artifacts import load_bundle
-from tests.ml.test_ere_artifacts import synthetic_bundle
 
 ROOT = Path(__file__).resolve().parents[2]
 

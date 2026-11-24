@@ -6,16 +6,16 @@ FastAPI routes via TestClient, not a network/browser. Neither is cloud evidence.
 Only case.input reaches the engine; evaluation labels are never forwarded.
 """
 import argparse
-from dataclasses import replace
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
+from dataclasses import replace
+from datetime import UTC, datetime
 from pathlib import Path
 from time import monotonic, sleep
 from uuid import uuid4
 
-from discussion_validation_budget import ValidationBudget, BudgetedGenerator
+from discussion_validation_budget import BudgetedGenerator, ValidationBudget
 
 
 def save(path, value):
@@ -88,10 +88,10 @@ def main():
         parser.error("Real Jev/FRED/Vertex calls require explicit --allow-live")
     from antagonist_api.discussion.engine import DiscussionEngine
     from antagonist_api.discussion.generation import GenerationClient
-    from antagonist_api.jobs.settings import DiscussionSettings
+    from antagonist_api.jobs.dispatch import reconcile
     from antagonist_api.jobs.repository import TERMINAL, public
     from antagonist_api.jobs.runtime import StageRunner, repository_from_settings
-    from antagonist_api.jobs.dispatch import reconcile
+    from antagonist_api.jobs.settings import DiscussionSettings
     from antagonist_api.logger import setup_logging
     settings = DiscussionSettings.from_env()
     policy = None
@@ -117,7 +117,7 @@ def main():
     repository = repository_from_settings(settings, budget_policy=policy)
     policy_audit = policy.install(repository) if policy is not None else None
     runner = StageRunner(repository, DiscussionEngine(generator=generator))
-    save(args.output / "manifest.json", {"started_at": datetime.now(timezone.utc).isoformat(),
+    save(args.output / "manifest.json", {"started_at": datetime.now(UTC).isoformat(),
         "evidence_class": "real-provider local Docker API/worker" if args.worker else "real-provider local FastAPI TestClient",
         "configuration_revision": repository.configuration_revision, "runtime_manifest": repository.manifest,
         "evaluation_only": True, "independent_acceptance": False,
@@ -156,6 +156,7 @@ def main():
                 sleep(1)
         else:
             from fastapi.testclient import TestClient
+
             from antagonist_api.main import create_app
             document, cases = load_cases(args.cases, args.case)
             save(args.output / "inputs.json", {"dataset_version": document.get("dataset_version"),

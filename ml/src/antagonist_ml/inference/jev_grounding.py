@@ -1,9 +1,9 @@
 """Two sequential model calls, followed by the deterministic native compiler."""
 
 from . import jev_questions as semantic
-from .argument_prompts import choice, picked
 from .argument_context import reviewed_mentions
-from .grounding_compiler import decode, compile_frame, eligibility
+from .argument_prompts import choice, picked
+from .grounding_compiler import compile_frame, decode, eligibility
 
 
 def ground(query, candidates, context, argument, node, resolved, call):

@@ -1,16 +1,16 @@
-from pathlib import Path
-from urllib.parse import urlsplit
 import hashlib
 import json
 import logging
 import os
+from pathlib import Path
+from urllib.parse import urlsplit
 
 import chromadb
 import torch
 from sentence_transformers import SentenceTransformer
 
-from services.rag_api.catalog import FINGERPRINT, IDS, ALIASES
-from services.rag_api.chunking import build_chunks, DOCUMENT_VERSION, POLICY
+from services.rag_api.catalog import ALIASES, FINGERPRINT, IDS
+from services.rag_api.chunking import DOCUMENT_VERSION, POLICY, build_chunks
 
 MODEL = "google/embeddinggemma-2"
 REVISION = "914f7f89142e33e77833254d9c9b90c3cef7303b"

@@ -15,8 +15,8 @@ from fastapi.testclient import TestClient
 
 from antagonist_api.auth import (
     MAX_TOKEN_BYTES,
-    AuthError,
     Authenticator,
+    AuthError,
     AuthSettings,
     FirebaseVerifier,
 )

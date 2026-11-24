@@ -2,11 +2,14 @@
 
 import logging
 import os
-from time import perf_counter, monotonic
+from time import monotonic, perf_counter
 from urllib.parse import urlsplit
+
 import httpx
 from pydantic import ValidationError
+
 from antagonist_contracts import SeriesCandidate
+
 from .catalog import CATALOG
 from .errors import DependencyUnavailable
 from .id_tokens import AUTH_MODES, CredentialsUnavailable, IdentityTokens
@@ -58,12 +61,13 @@ class SeriesRetriever:
         candidates = self._search(text, top_k)
         # Ranking remains semantic. Reviewed metric mentions additionally request real
         # indexed records by ID, so a missing top-five candidate is not invented.
+        import re
+
         from antagonist_ml.inference.argument_context import reviewed_mentions
         from antagonist_ml.inference.explicit_ids import (
-            explicit_series_ids,
             REVIEWED_PATTERNS,
+            explicit_series_ids,
         )
-        import re
 
         ids = set(explicit_series_ids(text, CATALOG["series"]))
         for m in re.finditer(r"\b[A-Z][A-Z0-9_]+\b", text):

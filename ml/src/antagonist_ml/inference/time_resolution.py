@@ -2,8 +2,9 @@
 
 import calendar
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
+
 from antagonist_contracts import ResolvedPeriod, TimeContext
 
 MONTHS = {
@@ -19,7 +20,7 @@ PERIOD = rf"(?:{RELATIVE}|{ABSOLUTE})"
 
 
 def time_context(reference_date=None, time_zone="UTC", now=None):
-    captured = now if now is not None else datetime.now(timezone.utc)
+    captured = now if now is not None else datetime.now(UTC)
     if captured.tzinfo is None or captured.utcoffset() is None:
         raise ValueError("The analysis clock must include a time zone.")
     local_date = captured.astimezone(ZoneInfo(time_zone)).date()

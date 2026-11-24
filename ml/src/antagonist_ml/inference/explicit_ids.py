@@ -9,10 +9,9 @@ candidate metadata outside the supplied catalog keys influence selection.
 import json
 import re
 
-
-VERSION = "source-explicit-ids-v1"
 from antagonist_ml.catalog import ROOT
 
+VERSION = "source-explicit-ids-v1"
 RULE_PATH = ROOT / "configs/metric_phrases.json"
 # Read pattern strings only, not the rule's mapped series or transformation.
 # The public functions below perform no I/O and leave their inputs unchanged.

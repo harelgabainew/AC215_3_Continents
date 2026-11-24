@@ -3,7 +3,7 @@
 import logging
 from time import perf_counter
 
-from services.rag_api.catalog import RECORDS, IDS
+from services.rag_api.catalog import IDS, RECORDS
 from services.rag_api.chroma_store import COLLECTION, FredVectorStore
 from services.rag_api.chunking import EXPECTED_CHUNKS, EXPECTED_IDS
 from services.rag_api.logger import elapsed_ms, setup_logging

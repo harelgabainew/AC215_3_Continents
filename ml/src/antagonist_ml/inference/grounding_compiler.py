@@ -6,14 +6,16 @@ No labels are accepted by any function in this module.
 """
 
 from datetime import date
-from . import jev_questions as v3
-from .model_extraction import decode_extraction
+
 from antagonist_contracts import ClaimSpec, VerificationMetric
 from antagonist_ml.catalog import CATALOG
-from .check_construction import make_check, period, shift
-from antagonist_ml.inference.check_periods import required_observations, observation_day
-from antagonist_ml.inference.time_resolution import resolve_period, observation_date
+from antagonist_ml.inference.check_periods import observation_day, required_observations
+from antagonist_ml.inference.time_resolution import observation_date, resolve_period
 from antagonist_ml.periods import ANNUAL_MEAN
+
+from . import jev_questions as v3
+from .check_construction import make_check, period, shift
+from .model_extraction import decode_extraction
 
 VERSION = "jev-separated-layers-v2-last-month"
 
@@ -112,7 +114,10 @@ def normalize_period(source, meta):
 
 def compile_frame(frame, request):
     d, e, state = frame["decisions"], frame["extraction"], request["state"]
-    pick = lambda k: d[k]["choice"]
+
+    def pick(k):
+        return d[k]["choice"]
+
     if pick("scope") != "single" or pick("form") == "other":
         return {"status": "unsupported_scope", "reason": pick("scope"), "claim": None}
     if not frame["metric0"] or (pick("form") == "cross" and not frame["metric1"]):
@@ -359,7 +364,10 @@ def eligibility(compiled, frame, request):
     check = raw.get("verification_check")
     state = request["state"]
     issues = []
-    add = lambda kind, detail: issues.append({"kind": kind, "detail": detail})
+
+    def add(kind, detail):
+        issues.append({"kind": kind, "detail": detail})
+
     if compiled.get("weak_fields"):
         add("confidence", compiled["weak_fields"])
     fit = frame["decisions"].get("definition_fit")

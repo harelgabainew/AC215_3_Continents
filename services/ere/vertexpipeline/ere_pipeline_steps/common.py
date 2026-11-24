@@ -2,7 +2,6 @@
 
 import base64
 import contextlib
-from datetime import date, datetime, timezone
 import io
 import json
 import logging
@@ -11,10 +10,10 @@ import re
 import sys
 import time
 import traceback
-from typing import NamedTuple
 import urllib.error
 import urllib.request
-
+from datetime import UTC, date, datetime
+from typing import NamedTuple
 
 # Vertex AI mounts Cloud Storage with FUSE: gs://BUCKET/path -> /gcs/BUCKET/path.
 FUSE_ROOT = "/gcs"
@@ -90,7 +89,7 @@ class JsonFormatter(logging.Formatter):
         self.pipeline_job = pipeline_job
 
     def format(self, record):
-        created = datetime.fromtimestamp(record.created, timezone.utc)
+        created = datetime.fromtimestamp(record.created, UTC)
         data = {
             "timestamp": created.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
             "asctime": self.formatTime(record),

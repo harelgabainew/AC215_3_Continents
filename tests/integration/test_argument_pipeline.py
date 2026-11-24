@@ -2,8 +2,9 @@
 
 import pytest
 from fastapi.testclient import TestClient
+
 from antagonist_api.main import create_app
-from tests.argument_helpers import RECORDINGS, NOW, replay_pipeline
+from tests.argument_helpers import NOW, RECORDINGS, replay_pipeline
 
 
 @pytest.mark.parametrize("case", list(RECORDINGS["graphs"]))
@@ -126,6 +127,7 @@ def test_default_application_has_no_regex_fallback(monkeypatch):
 
 def test_cancellation_stops_before_model_calls(monkeypatch):
     from threading import Event
+
     from antagonist_api.errors import DependencyUnavailable
 
     pipeline, provider = replay_pipeline("ARG-006", monkeypatch)

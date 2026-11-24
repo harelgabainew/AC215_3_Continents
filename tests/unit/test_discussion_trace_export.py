@@ -1,13 +1,24 @@
 """Adversarial metadata export: no source labels, prose, URLs or secret strings."""
-from copy import deepcopy
 import json
+from copy import deepcopy
 
 import pytest
-from antagonist_contracts import DiscussionRequest, DiscussionResult, DiscussionSourceRecord, DiscussionTarget
+
 from antagonist_api.jobs.repository import JobRepository
 from antagonist_api.jobs.settings import DiscussionSettings
 from antagonist_api.jobs.storage import SQLiteDocuments
-from scripts.export_discussion_trace import export_trace, load_json, main, MAX_INPUT_BYTES
+from antagonist_contracts import (
+    DiscussionRequest,
+    DiscussionResult,
+    DiscussionSourceRecord,
+    DiscussionTarget,
+)
+from scripts.export_discussion_trace import (
+    MAX_INPUT_BYTES,
+    export_trace,
+    load_json,
+    main,
+)
 
 PRIVATE = "PRIVATE_MARKER_alice_token_123"
 

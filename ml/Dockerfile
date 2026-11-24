@@ -20,7 +20,8 @@ RUN uv sync --project ml --locked --extra ere
 COPY packages/contracts/schemas packages/contracts/schemas
 COPY tests tests
 COPY pytest.ini pytest.ini
-CMD ["python", "-m", "pytest", "-q", "tests/ml/test_ere_features.py", "tests/ml/test_ere_selection.py", "tests/ml/test_ere_history.py", "tests/ml/test_ere_runner.py"]
+COPY scripts/test_lanes.py scripts/test_lanes.py
+CMD ["python", "scripts/test_lanes.py", "run", "ml-ere"]
 
 # Vertex AI pipeline steps (services/ere/vertexpipeline): the ere image plus the
 # stdlib-only step package, run as `python -m ere_pipeline_steps.<step>` from /app.
@@ -32,4 +33,13 @@ RUN uv sync --project ml --locked
 COPY packages/contracts/schemas packages/contracts/schemas
 COPY tests tests
 COPY pytest.ini pytest.ini
-CMD ["python", "-m", "pytest", "-q", "tests/ml", "--ignore=tests/ml/test_ere_features.py", "--ignore=tests/ml/test_ere_selection.py", "--ignore=tests/ml/test_ere_history.py", "--ignore=tests/ml/test_ere_runner.py"]
+COPY scripts/test_lanes.py scripts/test_lanes.py
+CMD ["python", "scripts/test_lanes.py", "run", "ml"]
+
+# Vertex AI pipeline step tests (services/ere/vertexpipeline/tests): the ere-tests
+# image plus the step package, its tests and the reviewed stage 1 evidence they read.
+FROM ere-tests AS ere-pipeline-tests
+COPY services/ere/vertexpipeline/ere_pipeline_steps services/ere/vertexpipeline/ere_pipeline_steps
+COPY services/ere/vertexpipeline/tests services/ere/vertexpipeline/tests
+COPY docs/milestones/ms3/evidence/ere-stage1-2026-11-06 docs/milestones/ms3/evidence/ere-stage1-2026-11-06
+CMD ["python", "scripts/test_lanes.py", "run", "ere-pipeline"]

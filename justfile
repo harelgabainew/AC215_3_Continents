@@ -43,8 +43,32 @@ test-ml:
 check-web:
     docker compose build web
 
-# Run the three backend test suites and the frontend build checks.
-test: test-api test-rag test-ml check-web
+# Run the offline ERE snapshot/predictor-selection tests in Docker.
+test-ml-ere:
+    docker compose --profile test run --build --rm ml-ere-tests
+
+# Run the ERE report service tests in Docker.
+test-ere:
+    docker compose --profile test run --build --rm ere-tests
+
+# Run the ERE Vertex AI pipeline step tests in Docker.
+test-ere-pipeline:
+    docker compose --profile test run --build --rm ere-pipeline-tests
+
+# Lanes are defined once in scripts/test_lanes.py.
+# Run every offline backend test lane and the frontend build checks.
+test: test-api test-rag test-ml test-ml-ere test-ere test-ere-pipeline check-web
+
+# Lint Python with the ruff version pinned in CI (rules in ruff.toml).
+lint:
+    uvx ruff@0.17.6 check .
+
+# Fail unless every test file belongs to exactly one test lane.
+test-lanes:
+    uv run --no-project python scripts/test_lanes.py check
+
+# Everything CI runs offline: lint, lane check, backend/frontend tests, Pulumi tests.
+check-all: lint test-lanes test test-infra
 
 # Check the running application against real Jev/RAG/FRED argument analysis; requires uv.
 smoke:
@@ -71,9 +95,19 @@ discussion-logs:
 # Configuration/resource-graph tests use Pulumi mocks and never contact GCP.
 test-infra:
     npm --prefix services/api/pulumi ci --ignore-scripts --no-audit --no-fund
-    npm --prefix services/api/pulumi test
+    npm --prefix services/api/pulumi run --if-present test
     npm --prefix services/rag_api/pulumi ci --ignore-scripts --no-audit --no-fund
-    npm --prefix services/rag_api/pulumi test
+    npm --prefix services/rag_api/pulumi run --if-present test
+    npm --prefix services/data/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix services/data/pulumi run --if-present test
+    npm --prefix services/auth/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix services/auth/pulumi run --if-present test
+    npm --prefix services/ere/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix services/ere/pulumi run --if-present test
+    npm --prefix apps/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix apps/pulumi run --if-present test
+    npm --prefix infra/ci/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix infra/ci/pulumi run --if-present test
 
 # Backend coverage is collected per locked component and combined by CI.
 coverage-api:

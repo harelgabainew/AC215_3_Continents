@@ -341,7 +341,9 @@ Reopen your terminal after installation; restart VS Code if it still cannot find
 | `just up` | Build and start the application, waiting for healthy services |
 | `just status` | Show services and the ingestion job |
 | `just logs` | Show recent service logs |
-| `just test` | Run API, RAG and model-export tests, then the frontend build checks |
+| `just test` | Run every offline backend test lane (API, RAG, model export, offline ERE, ERE service and ERE pipeline steps), then the frontend build checks |
+| `just lint` | Lint Python with ruff; see [Linting, test lanes and coverage](#linting-test-lanes-and-coverage) |
+| `just check-all` | Repeat the offline CI checks locally: lint, lane check, `just test` and the Pulumi tests |
 | `just smoke` | Check the running application against real FRED data; requires uv |
 | `just down` | Stop the application while keeping saved volumes |
 
@@ -377,14 +379,22 @@ With Docker Desktop running, use these commands from the project root:
 docker compose --profile test run --build --rm api-tests
 docker compose --profile test run --build --rm rag-tests
 docker compose --profile test run --build --rm ml-tests
+docker compose --profile test run --build --rm ml-ere-tests
+docker compose --profile test run --build --rm ere-tests
+docker compose --profile test run --build --rm ere-pipeline-tests
 docker compose build web
 ```
+
+`just test` runs all of these.
 
 | Check | What it tests |
 |---|---|
 | API | Claim interpretation, dates and units, FRED response handling, calculations, evidence guards, contracts, golden regressions and structured request logging |
 | RAG | Cleaning, chunking, embedded/HTTP client selection, index reuse/resume, search responses, candidate ordering, fallback and structured logs |
 | Model export | Packaging complete model files, validating hashes and refusing incomplete or conflicting exports |
+| ML ERE | Offline ERE snapshot integrity and predictor selection |
+| ERE service | The frozen ERE report service and its API client |
+| ERE pipeline | The Vertex AI pipeline step code in `services/ere/vertexpipeline` |
 | Frontend build | Shared-contract consistency, formatting, lint, TypeScript, Node unit/render checks and production compilation |
 
 These backend checks use controlled external responses. Chroma storage tests use
@@ -392,10 +402,29 @@ a real temporary database with a fake encoder; they do not download the producti
 embedding model. No live FRED key is supplied to the test containers, although
 Compose still reads the root `.env` for configuration. Image builds may need
 internet access. Docker can reuse previously successful build/check layers.
+The Compose test services run with `network_mode: none`.
 
 Two real-checkpoint RAG tests are optional and normally skipped unless their
 model/evaluation inputs are explicitly supplied. Ordinary RAG test success is not
 proof that the selected production weights ran.
+
+#### Linting, test lanes and coverage
+
+- **Lint:** the root [ruff.toml](ruff.toml) sets the Python rules. Only linting is
+  enforced; there is no root Python installation and `ruff format` is not run.
+  Run `just lint` (or `make lint`), which is `uvx ruff@0.17.6 check .`, the version CI pins.
+- **Test lanes:** [scripts/test_lanes.py](scripts/test_lanes.py) decides which test
+  files run in which Docker test image. `just test-lanes` fails if a test file belongs
+  to no lane or to two. The `lint` CI job runs the same check.
+- **Pulumi tests:** each of the seven Pulumi programs has tests that run without cloud
+  credentials. `just test-infra` runs them all; CI runs one `infrastructure (<dir>)`
+  job per program.
+- **Coverage:** the backend floor of 50% still gates CI. On pull requests the
+  `coverage-report` job also renders backend, frontend and Pulumi coverage, with the
+  lowest-covered backend files, into the job summary and a comment on same-repo pull requests.
+  It reports; only the backend floor fails a build.
+
+The [test guide](tests/README.md) has the full commands, lane list and coverage details.
 
 ### 2. Check the running application
 
@@ -814,20 +843,36 @@ GitHub Actions runs the same `pulumi up` on every push to `main`. Each workflow
 deploys only when files its stack builds from have changed. Documentation-only
 changes (`*.md`) never deploy.
 
-| Workflow | Deploys | Triggered by changes in |
-| --- | --- | --- |
-| [deploy-data.yml](.github/workflows/deploy-data.yml) | data stack, runs the ingest job, then the RAG stack | `services/data/pulumi`, RAG image sources (`services/rag_api` code, lock, Dockerfile), catalog/chunking configs |
-| [deploy-rag.yml](.github/workflows/deploy-rag.yml) | RAG stack | `services/rag_api/pulumi` |
-| [deploy-api.yml](.github/workflows/deploy-api.yml) | API stack | `services/api`, `packages/contracts` (Python), `ml` (Python), `configs` |
-| [deploy-ere.yml](.github/workflows/deploy-ere.yml) | ERE pipeline and service | `services/ere`, `ml`, `packages/contracts` (Python), `configs` |
-| [deploy-auth.yml](.github/workflows/deploy-auth.yml) | auth stack, then the API stack (allowlist) | `services/auth/pulumi` |
-| [deploy-web.yml](.github/workflows/deploy-web.yml) | web app on Firebase Hosting | `apps/web`, `apps/pulumi`, `packages/contracts/schemas` |
+| Workflow | Deploys | Triggered by changes in | Smoke checks |
+| --- | --- | --- | --- |
+| [deploy-data.yml](.github/workflows/deploy-data.yml) | data stack, runs the ingest job, then the RAG stack | `services/data/pulumi`, RAG image sources (`services/rag_api` code, lock, Dockerfile), catalog/chunking configs | `rag` |
+| [deploy-rag.yml](.github/workflows/deploy-rag.yml) | RAG stack | `services/rag_api/pulumi` | `rag` |
+| [deploy-api.yml](.github/workflows/deploy-api.yml) | API stack | `services/api`, `packages/contracts` (Python), `ml` (Python), `configs` | `api`, `web` |
+| [deploy-ere.yml](.github/workflows/deploy-ere.yml) | ERE pipeline and service | `services/ere`, `ml`, `packages/contracts` (Python), `configs` | `ere` |
+| [deploy-auth.yml](.github/workflows/deploy-auth.yml) | auth stack, then the API stack (allowlist) | `services/auth/pulumi` | `api` |
+| [deploy-web.yml](.github/workflows/deploy-web.yml) | web app on Firebase Hosting | `apps/web`, `apps/pulumi`, `packages/contracts/schemas` | `web`, `api` |
 
 All six workflows call [_pulumi-up.yml](.github/workflows/_pulumi-up.yml). It
 authenticates to Google Cloud through Workload Identity Federation, so no
-service account key is stored. It then runs the stack's npm tests and
-`pulumi up` on the `dev` stack. Each stack deploys one run at a time; a second
+service account key is stored. It then runs the stack's Pulumi program tests
+(`npm run --if-present test`) before `pulumi up` on the `dev` stack, so a failing
+test stops the deploy. Each stack deploys one run at a time; a second
 run waits for the first to finish.
+
+Each workflow ends with a `smoke` job that calls
+[_post-deploy-smoke.yml](.github/workflows/_post-deploy-smoke.yml), which runs
+[scripts/post_deploy_smoke.py](scripts/post_deploy_smoke.py) (standard library only)
+against the deployed `dev` services for the checks in the last column:
+
+- `web`: the home page serves HTML and `/app-config.json` matches the API URL and has Firebase settings.
+- `api`: `/api/v1/health` responds, `/api/v1/examples` is rejected without a token and with an invalid one, and the CORS preflight allows the web origin.
+- `rag` and `ere`: `/ready` (RAG) or `/api/v1/health` (ERE) succeeds with a Google ID token for the deploy service account and is rejected without one. ERE is skipped when no ERE bundle has been promoted.
+
+Calls to the API that need a signed-in user are not covered, because CI cannot get
+a Firebase token for an allowlisted Google user. The `rag` and `ere` checks need a
+token that only `main` can obtain. Run the manual
+[post-deploy-smoke.yml](.github/workflows/post-deploy-smoke.yml) workflow from
+`main` to check all four services without deploying.
 
 The workflows run with the identity the [CI bootstrap stack](infra/ci/pulumi/README.md)
 creates. Deploy that stack once by hand. It sets up the GitHub variables

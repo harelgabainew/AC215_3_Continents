@@ -21,6 +21,8 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+# Local coverage reports (CI uploads its own copies as artifacts).
+lcov.info
 
 # Local job databases and workspace backups are not release artifacts.
 docs/milestones/ms4/evidence/**/*.sqlite3*

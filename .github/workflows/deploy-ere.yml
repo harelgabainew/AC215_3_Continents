@@ -31,3 +31,10 @@ jobs:
     with:
       working-directory: services/ere/pulumi
     secrets: inherit
+  smoke:
+    # Smoke-tests the deployed services once every stack above has applied.
+    needs: ere
+    uses: ./.github/workflows/_post-deploy-smoke.yml
+    with:
+      checks: ere
+    secrets: inherit

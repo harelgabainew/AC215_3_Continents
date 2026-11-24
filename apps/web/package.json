@@ -15,6 +15,7 @@
     "check": "npm run contracts:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
     "format": "oxfmt",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:coverage": "node --experimental-strip-types --experimental-test-coverage --test-coverage-exclude='tests/**' --test-reporter=spec --test-reporter=lcov --test-reporter-destination=stdout --test-reporter-destination=lcov.info --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "contracts:generate": "node scripts/contracts.mjs",
     "contracts:check": "node scripts/contracts.mjs --check",

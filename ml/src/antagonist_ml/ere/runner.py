@@ -1,13 +1,13 @@
 """Explicit offline pilot commands; never called by the analysis API."""
 
 import argparse
-from datetime import datetime, timezone
 import hashlib
-from importlib.metadata import version
 import json
 import os
-from pathlib import Path
 import sys
+from datetime import UTC, datetime
+from importlib.metadata import version
+from pathlib import Path
 
 import pandas as pd
 import yaml
@@ -105,7 +105,7 @@ def run_selection(snapshot, output, profile_path):
     files = {"profile.json": _json(profile), "report.json": _json(report)}
     run = {
         "schema_version": "ere-run-1",
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "profile_id": profile["profile_id"],
         "snapshot_id": manifest["snapshot_id"],
         "snapshot_manifest_sha256": _sha(snapshot_manifest_bytes),

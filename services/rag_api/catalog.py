@@ -2,8 +2,9 @@
 
 import hashlib
 import json
-import yaml
 from pathlib import Path
+
+import yaml
 
 PATH = Path(__file__).resolve().parents[2] / "configs/fred_catalog.json"
 RAW = PATH.read_bytes()

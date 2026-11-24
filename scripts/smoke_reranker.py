@@ -1,9 +1,9 @@
 """Compare real HTTP metadata retrieval before and after enabling shadow ranking."""
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -28,7 +28,7 @@ def request(base, path, body=None):
 
 def collect(rag):
     return {
-        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "captured_at": datetime.now(UTC).isoformat(),
         "ready": request(rag, "/ready"),
         "searches": [request(rag, "/search", body) for body in SEARCHES],
     }

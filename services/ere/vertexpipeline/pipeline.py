@@ -11,12 +11,11 @@ The image placeholder is replaced with the pushed digest by ``services/ere/pulum
 """
 
 import argparse
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 from kfp import compiler, dsl
-
 
 PIPELINE_NAME = "ere-bundle"
 IMAGE = "__ERE_PIPELINE_IMAGE__"

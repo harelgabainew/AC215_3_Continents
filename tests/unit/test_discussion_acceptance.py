@@ -1,9 +1,9 @@
 """Evaluation tooling safeguards; synthetic scorer fixtures are not model results."""
 import copy
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from scripts import discussion_acceptance as evaluation

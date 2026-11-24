@@ -1,18 +1,23 @@
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import replace
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 import pytest
-from antagonist_contracts import DiscussionRequest, DiscussionSourceRecord, DiscussionClassification
+
+from antagonist_api.jobs.dispatch import reconcile
+from antagonist_api.jobs.repository import JobError, JobRepository, public
+from antagonist_api.jobs.runtime import StageControl, StageRunner
 from antagonist_api.jobs.settings import DiscussionSettings
 from antagonist_api.jobs.storage import SQLiteDocuments
-from antagonist_api.jobs.repository import JobRepository, JobError, public
-from antagonist_api.jobs.runtime import StageRunner, StageControl
-from antagonist_api.jobs.dispatch import reconcile
+from antagonist_contracts import (
+    DiscussionClassification,
+    DiscussionRequest,
+    DiscussionSourceRecord,
+)
 
 
 class Clock:
     def __init__(self):
-        self.now = datetime(2026, 11, 21, 12, tzinfo=timezone.utc)
+        self.now = datetime(2026, 11, 21, 12, tzinfo=UTC)
     def __call__(self):
         return self.now
     def advance(self, seconds):

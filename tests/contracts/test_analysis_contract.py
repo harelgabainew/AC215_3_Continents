@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
+
 from antagonist_contracts import AnalysisResponse, AnalyzeRequest, Observation
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -5,12 +5,12 @@ never a command-line argument. This gateway exposes only four application routes
 """
 
 import argparse
-import getpass
 import asyncio
-from collections import deque
-from contextlib import suppress
+import getpass
 import hmac
 import json
+from collections import deque
+from contextlib import suppress
 from time import monotonic
 
 import httpx

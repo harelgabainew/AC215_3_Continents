@@ -36,5 +36,6 @@ ENV RERANKER_MODEL_PATH=/app/artifacts/series-reranker-v1
 FROM runtime AS tests
 RUN uv sync --project services/rag_api --locked
 COPY tests tests
-COPY scripts/run_backend_coverage.py scripts/run_backend_coverage.py
-CMD ["python", "-m", "pytest", "-q", "tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py", "tests/unit/test_rag_api.py", "tests/unit/test_reranker.py", "tests/unit/test_ingest.py", "tests/unit/test_rag_logging.py", "tests/integration/test_chunked_store.py", "tests/integration/test_reranker_runtime.py"]
+COPY pytest.ini pytest.ini
+COPY scripts/run_backend_coverage.py scripts/test_lanes.py scripts/
+CMD ["python", "scripts/test_lanes.py", "run", "rag"]

@@ -1,5 +1,7 @@
 from decimal import Decimal
+
 import pytest
+
 from antagonist_api.verification.quantitative_verifier import QuantitativeVerifier
 
 

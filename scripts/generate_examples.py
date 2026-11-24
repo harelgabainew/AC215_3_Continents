@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+
 from antagonist_ml.examples import labeled_examples
 
 if __name__ == "__main__":

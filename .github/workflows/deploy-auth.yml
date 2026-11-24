@@ -25,3 +25,10 @@ jobs:
     with:
       working-directory: services/api/pulumi
     secrets: inherit
+  smoke:
+    # Smoke-tests the deployed services once every stack above has applied.
+    needs: [auth, api]
+    uses: ./.github/workflows/_post-deploy-smoke.yml
+    with:
+      checks: api
+    secrets: inherit

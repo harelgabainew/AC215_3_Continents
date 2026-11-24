@@ -6,9 +6,32 @@ implemented behavior from demos, historical results and planned capabilities.
 
 ## Validation before publication
 
-Run the relevant checks in the [test guide](tests/README.md). The current Tests workflow has eight jobs: `offline`, `ere-offline`,
-`data-integrity`, `infrastructure`, `frontend-browser`, `frontend-integration`,
-`frontend-security` and `backend-coverage`. The independent `data-integrity` job checks the versioned
+Run the relevant checks in the [test guide](tests/README.md). The Tests workflow
+runs on pull requests, on pushes to `main` and on manual dispatch. Its first job,
+`changes`, decides which areas a pull request touched, and each test job runs only
+for its area: `lint`; `offline`, `ere-offline` and `backend-coverage` (backend);
+`data-integrity`; `frontend-coverage`, `frontend-browser`, `frontend-integration`
+and `frontend-security` (frontend); and `infrastructure`, a matrix with one check
+per changed Pulumi directory, named `infrastructure (<dir>)`. `coverage-report` posts
+the coverage comment. Markdown-only changes run no tests. Pushes to `main`, manual
+runs and changes to shared wiring (`test.yml`, `pytest.ini`, `ruff.toml`,
+`compose.yaml`, `.dockerignore` and the test-lane and coverage scripts) run every
+job. The final `tests-passed` job fails if any job failed and treats skipped jobs
+as passing; require only that check in branch protection. A branch without a pull
+request gets CI only through a manual run from the Actions tab. The area paths are
+in the `changes` job of [test.yml](.github/workflows/test.yml). Run `just check-all` (or
+`make check-all`) to repeat the offline CI checks locally: Python lint, the
+test-lane check, every Docker test lane (`api`, `rag`, `ml`, `ml-ere`, `ere`,
+`ere-pipeline`) with the frontend build checks, and the Pulumi program tests.
+For Python changes, run `just lint` (or `make lint`), which runs
+`uvx ruff@0.17.6 check .` with the root `ruff.toml`; only linting is enforced,
+not `ruff format`. Pulumi program tests run with `npm test` in each stack
+directory. Every test file must belong to exactly one lane in `scripts/test_lanes.py`. Files
+under `tests/unit`, `tests/contracts`, `tests/discussion` and `tests/ml` join a
+default lane automatically; a new file elsewhere under `tests/` must be assigned
+there. Check this with `python scripts/test_lanes.py check` (`just test-lanes`) and
+`tests/unit/test_test_lanes.py`.
+The independent `data-integrity` job checks the versioned
 source-data inventory and DVC pointer bytes without credentials; it does not prove
 cloud availability. Run `python scripts/check_data_integrity.py` locally and see
 the [data guide](data/README.md) before intentionally refreshing its manifest.

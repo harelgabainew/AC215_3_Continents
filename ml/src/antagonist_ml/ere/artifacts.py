@@ -4,14 +4,13 @@ Hashes establish byte identity, not scientific validity or approval. The first
 service accepts only the reviewed monthly CPI-growth -> unemployment profile.
 """
 
-from dataclasses import dataclass
-from datetime import date, datetime
 import hashlib
 import json
 import math
-from pathlib import Path
 import re
-
+from dataclasses import dataclass
+from datetime import date, datetime
+from pathlib import Path
 
 PROFILE_ID = "martin-monthly-cpi-unrate-diagnostic-v1"
 MAX_FILE_BYTES = 1_048_576

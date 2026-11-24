@@ -17,8 +17,8 @@ from antagonist_api.logger import (
 )
 from antagonist_api.main import create_app
 from antagonist_api.observations import ObservationClient
-from tests.reference.analysis_pipeline import AnalysisPipeline
 from antagonist_api.retrieval import SeriesRetriever
+from tests.reference.analysis_pipeline import AnalysisPipeline
 from tests.reference.grounding import EXAMPLE
 
 

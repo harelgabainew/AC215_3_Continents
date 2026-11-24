@@ -1,8 +1,9 @@
 """Typed check construction and normalized calendar operations; no text grounder."""
 
+import calendar
 import re
 from datetime import date
-import calendar
+
 from antagonist_contracts import VerificationCheck
 
 

@@ -10,7 +10,6 @@ from tempfile import TemporaryDirectory
 from antagonist_ere.main import create_app
 from tests.ml.test_ere_artifacts import synthetic_bundle
 
-
 _temporary = TemporaryDirectory(prefix="antagonist-browser-ere-")
 _directory, *_ = synthetic_bundle.__wrapped__(Path(_temporary.name))
 app = create_app(artifact_dir=_directory)

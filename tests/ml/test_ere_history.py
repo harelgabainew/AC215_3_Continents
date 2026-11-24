@@ -5,7 +5,6 @@ import pytest
 
 from antagonist_ml.ere.history import SnapshotError, load_snapshot, prepare_snapshot
 
-
 KEY = "test-only-fred-credential"
 VINTAGE = "2026-11-06"
 
