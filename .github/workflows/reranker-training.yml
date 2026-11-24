@@ -1,6 +1,8 @@
 name: Reranker training environment
 on:
+  # Branch pushes are covered by their pull_request run.
   push:
+    branches: [main]
     paths:
       - '.gitattributes'
       - 'Makefile'
@@ -12,6 +14,8 @@ on:
       - 'services/rag_api/chunking.py'
       - 'services/rag_api/cleaning.py'
       - '.github/workflows/reranker-training.yml'
+      # Later patterns win: Markdown-only changes do not run training checks.
+      - '!**/*.md'
   pull_request:
     paths:
       - '.gitattributes'
@@ -24,6 +28,9 @@ on:
       - 'services/rag_api/chunking.py'
       - 'services/rag_api/cleaning.py'
       - '.github/workflows/reranker-training.yml'
+      # Later patterns win: Markdown-only changes do not run training checks.
+      - '!**/*.md'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

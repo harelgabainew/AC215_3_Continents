@@ -1,14 +1,19 @@
-from dataclasses import replace
 import base64
 import json
 from urllib.parse import unquote
+
 import httpx
 import pytest
-from antagonist_api.jobs.storage import FirestoreDocuments, MetadataAccessToken, StoreUnavailable
-from antagonist_api.jobs.dispatch import CloudTasksDispatcher
-from antagonist_api.jobs.settings import DiscussionSettings
+
 from antagonist_api.discussion_worker import TaskIdentity
+from antagonist_api.jobs.dispatch import CloudTasksDispatcher
 from antagonist_api.jobs.repository import JobError
+from antagonist_api.jobs.settings import DiscussionSettings
+from antagonist_api.jobs.storage import (
+    FirestoreDocuments,
+    MetadataAccessToken,
+    StoreUnavailable,
+)
 
 
 def test_firestore_transaction_read_write_conflict_retry_and_ttl():

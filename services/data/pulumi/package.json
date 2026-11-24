@@ -3,6 +3,9 @@
   "private": true,
   "description": "Pulumi program that deploys the private Chroma vector store and the Cloud Run ingest job.",
   "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --check network.js && node --check chroma.js && node --check ingest.js && node --test tests/*.test.js"
+  },
   "engines": {
     "node": ">=20"
   },

@@ -6,14 +6,14 @@ Use Python 3.10+ for these standard-library commands. Contract checks use the AP
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-from datetime import date, datetime
 import hashlib
 import json
-from pathlib import Path
 import re
 import subprocess
 import unicodedata
+from collections import Counter
+from datetime import date, datetime
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / 'golden_dataset/discussions/acceptance-v1'

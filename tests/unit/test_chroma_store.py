@@ -1,20 +1,19 @@
 import os
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import numpy as np
 import torch
 
 from services.rag_api.chroma_store import (
-    INDEX_METADATA,
     COLLECTION,
+    INDEX_METADATA,
     MODEL,
     REVISION,
     FredVectorStore,
     make_client,
 )
-
 from services.rag_api.chunking import CHUNK_WORDS, build_chunks, chunk_sentences
 
 MODULE = "services.rag_api.chroma_store"

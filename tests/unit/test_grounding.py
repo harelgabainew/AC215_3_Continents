@@ -1,5 +1,6 @@
 import pytest
-from tests.reference.grounding import ClaimGrounder, EXAMPLE
+
+from tests.reference.grounding import EXAMPLE, ClaimGrounder
 
 
 @pytest.mark.parametrize(

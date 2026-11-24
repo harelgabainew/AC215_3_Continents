@@ -4,23 +4,28 @@ Vertex uses Application Default Credentials (workload identity in Cloud Run).
 Provider availability is not semantic acceptance. There are no automatic retries.
 """
 
-from copy import deepcopy
-from dataclasses import dataclass
-from datetime import datetime, timezone
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP, localcontext
 import json
 import os
-from pathlib import Path
 import re
+from copy import deepcopy
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation, localcontext
+from pathlib import Path
 from time import monotonic
 from urllib.parse import urlparse
 
 import httpx
-from ..bounded_http import exchange, HTTPInterrupted, HTTPStatusFailure
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
 from antagonist_contracts.discussion import (
-    DiscussionContribution, DiscussionNarrative, DiscussionResult, DiscussionRole,
+    DiscussionContribution,
+    DiscussionNarrative,
+    DiscussionResult,
+    DiscussionRole,
 )
+
+from ..bounded_http import HTTPInterrupted, HTTPStatusFailure, exchange
 
 PROMPT_VERSION = "discussion-grounded-roles-6"
 MAX_RESPONSE_BYTES = 2_000_000
@@ -297,7 +302,7 @@ class GenerationClient:
         absolute_deadline = monotonic() + self.timeout
         if getattr(control, "deadline_at", None):
             persisted_deadline = datetime.fromisoformat(control.deadline_at.replace("Z", "+00:00"))
-            absolute_deadline = min(absolute_deadline, monotonic() + (persisted_deadline - datetime.now(timezone.utc)).total_seconds())
+            absolute_deadline = min(absolute_deadline, monotonic() + (persisted_deadline - datetime.now(UTC)).total_seconds())
         if absolute_deadline <= monotonic():
             raise GenerationError("generation_deadline_exceeded")
         cancel_event = getattr(control, "cancel_event", None)

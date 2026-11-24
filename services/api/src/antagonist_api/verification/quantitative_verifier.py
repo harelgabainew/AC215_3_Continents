@@ -1,8 +1,9 @@
 """Exact dated comparisons after semantic and evidence checks."""
 
 from datetime import date
-from decimal import Decimal, ROUND_HALF_UP, localcontext
+from decimal import ROUND_HALF_UP, Decimal, localcontext
 from fractions import Fraction
+
 from antagonist_contracts import (
     Calculation,
     ClaimResult,
@@ -10,8 +11,9 @@ from antagonist_contracts import (
     Observation,
     Reason,
 )
-from ..catalog import CATALOG, POLICY, valid_value
 from antagonist_ml.periods import ANNUAL_MEAN, observation_groups
+
+from ..catalog import CATALOG, POLICY, valid_value
 
 
 def claim_problem(claim: ClaimSpec) -> Reason | None:

@@ -7,12 +7,12 @@ series, statuses and token counts remain useful metadata, not anonymous data.
 from __future__ import annotations
 
 import argparse
-from datetime import date
 import hashlib
 import json
-from pathlib import Path
 import re
 import sys
+from datetime import date
+from pathlib import Path
 
 from antagonist_contracts import DiscussionJob
 

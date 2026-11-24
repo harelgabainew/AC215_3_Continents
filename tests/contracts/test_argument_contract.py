@@ -1,8 +1,10 @@
-from copy import deepcopy
 import json
+from copy import deepcopy
 from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
+
 from antagonist_contracts import AnalysisResponse
 
 EXAMPLES = json.loads(

@@ -2,10 +2,12 @@
 
 import json
 from time import monotonic
+
 import httpx
 import pytest
+
 from antagonist_api.errors import DependencyUnavailable
-from antagonist_api.extraction.jev_client import JevClient, JevSession, SLOTS
+from antagonist_api.extraction.jev_client import SLOTS, JevClient, JevSession
 from antagonist_ml.inference.argument_prompts import MODEL
 
 REQUEST = {

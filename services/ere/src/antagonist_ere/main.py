@@ -1,9 +1,9 @@
 """Serve one validated, frozen predictor-selection report without model fitting."""
 
 import asyncio
-from decimal import Decimal
 import logging
 import os
+from decimal import Decimal
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError

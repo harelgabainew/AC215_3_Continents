@@ -1,7 +1,9 @@
 """Real Chroma persistence with an offline fake encoder; no FRED/model download."""
 
 from unittest.mock import patch
+
 import numpy as np
+
 from services.rag_api.chroma_store import FredVectorStore
 
 MODULE = "services.rag_api.chroma_store"

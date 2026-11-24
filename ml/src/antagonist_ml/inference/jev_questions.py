@@ -2,9 +2,11 @@
 
 import json
 from itertools import combinations
-from antagonist_ml.catalog import ROOT, CATALOG
-from .model_extraction import build_extraction_questions
+
+from antagonist_ml.catalog import CATALOG, ROOT
+
 from .explicit_ids import explicit_series_ids
+from .model_extraction import build_extraction_questions
 
 CALCULATIONS = {}
 for _form in ("compare", "value", "change"):

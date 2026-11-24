@@ -1,10 +1,12 @@
 """API, parser and verifier together; only the two external services are mocked."""
 
 from unittest.mock import Mock
+
 import pytest
 from fastapi.testclient import TestClient
-from antagonist_api.main import create_app
+
 from antagonist_api.errors import DependencyUnavailable
+from antagonist_api.main import create_app
 from tests.reference.analysis_pipeline import AnalysisPipeline
 from tests.reference.grounding import EXAMPLE
 

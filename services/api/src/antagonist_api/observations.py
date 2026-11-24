@@ -2,14 +2,17 @@
 
 import logging
 import os
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
-from time import perf_counter, monotonic
+from time import monotonic, perf_counter
 from zoneinfo import ZoneInfo
+
 import httpx
+
 from antagonist_contracts import ClaimSpec, Observation
-from antagonist_ml.periods import observation_groups
 from antagonist_ml.inference.check_periods import required_observations
+from antagonist_ml.periods import observation_groups
+
 from .catalog import CATALOG, valid_value
 from .errors import DependencyUnavailable
 from .logger import elapsed_ms
@@ -94,7 +97,7 @@ class ObservationClient:
             if claim.verification_check
             else [(claim.series_id, group) for group in observation_groups(claim)]
         )
-        acquired = datetime.now(timezone.utc)
+        acquired = datetime.now(UTC)
         realtime = (
             {"realtime_start": self.vintage, "realtime_end": self.vintage}
             if self.vintage

@@ -1,7 +1,7 @@
 """Exact FRED observation dates required by a compositional interpretation."""
 
-from datetime import date
 import re
+from datetime import date
 
 
 def observation_day(series_id, period, catalog):

@@ -22,3 +22,10 @@ jobs:
       # The Pulumi program runs npm ci and npm run check in apps/web, which needs Node >= 22.13; the web contract check reads packages/contracts/schemas.
       node-version-file: apps/web/.node-version
     secrets: inherit
+  smoke:
+    # Smoke-tests the deployed services once every stack above has applied.
+    needs: web
+    uses: ./.github/workflows/_post-deploy-smoke.yml
+    with:
+      checks: web,api
+    secrets: inherit

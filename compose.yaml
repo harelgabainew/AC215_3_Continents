@@ -91,6 +91,7 @@ services:
 
   api-tests:
     profiles: [test]
+    network_mode: none
     build:
       context: .
       dockerfile: services/api/Dockerfile
@@ -98,6 +99,7 @@ services:
 
   rag-tests:
     profiles: [test]
+    network_mode: none
     build:
       context: .
       dockerfile: services/rag_api/Dockerfile
@@ -105,10 +107,27 @@ services:
 
   ml-tests:
     profiles: [test]
+    network_mode: none
     build:
       context: .
       dockerfile: ml/Dockerfile
       target: tests
+
+  ml-ere-tests:
+    profiles: [test]
+    network_mode: none
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      target: ere-tests
+
+  ere-pipeline-tests:
+    profiles: [test]
+    network_mode: none
+    build:
+      context: .
+      dockerfile: ml/Dockerfile
+      target: ere-pipeline-tests
 
   ere:
     profiles: [ere]
@@ -129,6 +148,7 @@ services:
 
   ere-tests:
     profiles: [test]
+    network_mode: none
     build:
       context: .
       dockerfile: services/ere/Dockerfile

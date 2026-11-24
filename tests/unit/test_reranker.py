@@ -1,9 +1,9 @@
 """No model downloads: artifact validation, ranking policy and shadow isolation."""
 
-from concurrent.futures import ThreadPoolExecutor
-from copy import deepcopy
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from threading import Event
 from unittest.mock import Mock, patch
 
@@ -12,8 +12,16 @@ import pytest
 
 from services.rag_api.catalog import FINGERPRINT
 from services.rag_api.chunking import DOCUMENT_VERSION
-from services.rag_api.reranker import SeriesReranker, CandidateReranker, validate_artifact
-from services.rag_api.ranking_policy import dollar_basis, dollar_mismatch_penalties, POLICY_VERSION
+from services.rag_api.ranking_policy import (
+    POLICY_VERSION,
+    dollar_basis,
+    dollar_mismatch_penalties,
+)
+from services.rag_api.reranker import (
+    CandidateReranker,
+    SeriesReranker,
+    validate_artifact,
+)
 
 
 def records(count=5):

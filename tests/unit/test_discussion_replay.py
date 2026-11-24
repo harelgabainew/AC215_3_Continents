@@ -1,7 +1,8 @@
 """Offline checks for the opt-in paid component replay boundary."""
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 import httpx
 import pytest
 
@@ -9,8 +10,8 @@ import pytest
 def replay_modules(monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2] / "scripts"))
     import replay_discussion_generation as replay
+    from discussion_validation_budget import BudgetedGenerator, ValidationBudget
     from evaluate_discussion_live import RecordingGenerator
-    from discussion_validation_budget import ValidationBudget, BudgetedGenerator
     return replay, RecordingGenerator, ValidationBudget, BudgetedGenerator
 
 

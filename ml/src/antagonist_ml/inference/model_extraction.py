@@ -8,12 +8,12 @@ series eligibility and any chronological comparison canonicalization.
 """
 
 import calendar
-from datetime import date, timedelta
-from decimal import Decimal, InvalidOperation, localcontext
 import math
 import re
-from .literal_dates import candidates as date_candidates
+from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation, localcontext
 
+from .literal_dates import candidates as date_candidates
 
 VERSION = "jev-source-candidates-v2-last-month"
 PREFIX = "extract_"
@@ -485,12 +485,15 @@ def _component_decoder(answers, text, reference_date, time_zone, active_periods=
             a = a.model_dump(mode="json")
         probabilities = a.get("probabilities") if isinstance(a, dict) else None
         selected = a.get("choice") if isinstance(a, dict) else None
-        valid_number = lambda v: (
-            isinstance(v, (int, float))
-            and not isinstance(v, bool)
-            and math.isfinite(v)
-            and 0 <= v <= 1
-        )
+
+        def valid_number(v):
+            return (
+                isinstance(v, (int, float))
+                and not isinstance(v, bool)
+                and math.isfinite(v)
+                and 0 <= v <= 1
+            )
+
         if (
             not isinstance(a, dict)
             or a.get("type") != "choice"
@@ -511,7 +514,10 @@ def _component_decoder(answers, text, reference_date, time_zone, active_periods=
         result["raw_components"][key] = a
     for index in range(active_periods):
         key = f"{PREFIX}p{index}_"
-        get = lambda name: choices[key + name]
+
+        def get(name, key=key):
+            return choices[key + name]
+
         kind = get("kind")
         used = [key + "kind"]
         row = {

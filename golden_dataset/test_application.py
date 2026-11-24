@@ -6,8 +6,8 @@ Only the unchanged sentence is submitted. IDs and labels are scoring references.
 """
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 for directory in (ROOT, ROOT / "services/api/src", ROOT / "ml/src", ROOT / "packages/contracts/src"):
@@ -16,11 +16,12 @@ for directory in (ROOT, ROOT / "services/api/src", ROOT / "ml/src", ROOT / "pack
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from antagonist_ml.catalog import CATALOG
+
 from antagonist_api.main import create_app
 from antagonist_api.observations import ObservationClient
-from tests.reference.analysis_pipeline import AnalysisPipeline
+from antagonist_ml.catalog import CATALOG
 from scripts.evaluate_golden import prediction
+from tests.reference.analysis_pipeline import AnalysisPipeline
 
 HERE = Path(__file__).resolve().parent
 CASES = [json.loads(line) for line in (HERE / "golden_claims.jsonl").read_text().splitlines() if line.strip()]

@@ -1,8 +1,8 @@
 """Explicit HTTP smoke for the frozen ERE report service, without FRED or Jev."""
 
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -41,7 +41,7 @@ def main():
     refused = EREResponse.model_validate(call("/api/v1/relationships/analyze", payload))
     assert refused.status == "unsupported" and refused.code == "metric_mismatch" and refused.result is None
     receipt = {
-        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "checked_at": datetime.now(UTC).isoformat(),
         "scope": "real HTTP to frozen report service; supplied metric request, not application factual gating",
         "ready": ready, "capabilities": capabilities,
         "request": request.model_dump(mode="json"),

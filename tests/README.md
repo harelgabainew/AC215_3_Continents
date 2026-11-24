@@ -5,13 +5,108 @@ tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
+## Lint, test lanes and local gates
+
+Current implementation on branch `feature/more-testing`; these changes are not
+evidence of a GitHub run.
+
+**Python lint.** The root [ruff.toml](../ruff.toml) is the only Python lint
+configuration. CI, `justfile` and `Makefile` pin Ruff 0.17.6 and run check mode only:
+`ruff format` is not enforced, so existing formatting stays.
+
+```powershell
+uvx ruff@0.17.6 check .
+just lint        # or: make lint
+```
+
+- Rules: `E4`, `E7`, `E9`, `F`, `B`, `I` and `UP` for Python 3.12. `B905` is ignored
+  because `zip(strict=...)` would change behavior on unequal lengths. First-party
+  import roots are listed under `[lint.isort]`.
+- Excluded: `experiments`, `docs`, `artifacts`, `scripts/archive`, virtualenvs and
+  `node_modules`.
+- `E402` is ignored for `scripts/*.py`, `golden_dataset/test_application.py`, the
+  `explore_fred_metadata.ipynb` notebook and `tests/frontend_integration/api.py`,
+  which set up `sys.path` or fixtures before importing project code.
+- `packages/contracts/src/antagonist_contracts/__init__.py` has a `# isort: split`
+  marker before the Discussion imports. They must follow `.models` because
+  `discussion` imports it and `models` re-imports `discussion`; sorting across the
+  marker would create a circular import.
+- `tests/ere/conftest.py` re-exports the `synthetic_bundle` fixture from
+  `tests/ml/test_ere_artifacts.py` so pytest resolves it by name in the ERE service
+  tests. Importing it into the test module would shadow it with the test parameter
+  (Ruff F811), hence the `noqa` there.
+
+The `lint` job in the [CI workflow](../.github/workflows/test.yml) runs
+`ruff check --output-format=github .` and then `python scripts/test_lanes.py check`.
+Frontend lint and formatting remain part of `npm run check` in `apps/web`.
+
+**Test lanes.** [scripts/test_lanes.py](../scripts/test_lanes.py) is the single
+source of which test files run in which offline Docker test image. Each Docker test
+stage's default command (`python scripts/test_lanes.py run <lane>`) and
+`scripts/run_backend_coverage.py` read it, so a hand-maintained list can no longer
+leave a file out of one copy.
+
+| Lane | Image and target | Compose service, just recipe | Collects |
+|---|---|---|---|
+| `api` (default) | `services/api/Dockerfile` `tests` | `api-tests`, `test-api` | Every `tests/unit`, `tests/contracts` and `tests/discussion` file not claimed below, the API/argument/Discussion integration files, `golden_dataset/test_application.py` |
+| `rag` | `services/rag_api/Dockerfile` `tests` | `rag-tests`, `test-rag` | Listed FRED, cleaning, Chroma, RAG API, reranker, ingest and RAG logging unit tests plus the Chroma, reranker-runtime and retrieval-pipeline integration files |
+| `ml` (default) | `ml/Dockerfile` `tests` | `ml-tests`, `test-ml` | Every `tests/ml` file not claimed by `ml-ere` or `ere` |
+| `ml-ere` | `ml/Dockerfile` `ere-tests` | `ml-ere-tests`, `test-ml-ere` | ERE features, selection, history and runner tests (needs the `ere` extra) |
+| `ere` | `services/ere/Dockerfile` `tests` | `ere-tests`, `test-ere` | `tests/ere/test_*.py`, ERE artifact validation and ERE contract tests |
+| `ere-pipeline` | `ml/Dockerfile` `ere-pipeline-tests` | `ere-pipeline-tests`, `test-ere-pipeline` | The whole `services/ere/vertexpipeline/tests` directory |
+
+Specific lanes (`rag`, `ere`, `ml-ere`, `ere-pipeline`) and the `LIVE_ONLY` and
+`NOT_RUN` lists claim files first; the default lanes `api` and `ml` take the rest.
+`LIVE_ONLY` holds `tests/e2e/test_*.py`, `tests/smoke/test_*.py` and
+`tests/integration/test_catalog_retrieval.py`, which need the running stack or real
+providers and are collected by no offline lane. `NOT_RUN` is empty and requires a
+reason for each entry. The script's own lists are authoritative for exact files.
+
+```powershell
+python scripts/test_lanes.py list api        # print a lane's pytest paths
+python scripts/test_lanes.py run api         # run it with pytest (extra args after --)
+python scripts/test_lanes.py check           # every test file has exactly one home
+```
+
+The script is standard library only. A new file under `tests/unit`, `tests/contracts`
+or `tests/discussion` joins `api` automatically, and a new `tests/ml` file joins `ml`.
+A new file anywhere else, for example `tests/integration`, has no default and
+`check` fails until you add it to a lane, `LIVE_ONLY` or `NOT_RUN`. A file claimed
+by two lanes or a listed file that does not exist also fails the check.
+`tests/unit/test_test_lanes.py` runs the same check in the `api` lane and covers the
+default, unassigned, missing and doubly-assigned cases against temporary trees.
+
+`pytest.ini` sets `addopts = -rs`, so skip reasons are printed. Real-weight and live
+files report why they skipped instead of passing silently, for example
+`test_reranker_runtime.py` without local weights.
+
+**Recipes.** The [justfile](../justfile) and [Makefile](../Makefile) share these targets:
+
+| Target | Runs |
+|---|---|
+| `lint` | Ruff check as above |
+| `test-lanes` | `scripts/test_lanes.py check` |
+| `test` | The `api`, `rag`, `ml`, `ml-ere`, `ere` and `ere-pipeline` lanes in Docker, then `docker compose build web` (frontend checks) |
+| `test-infra` | `npm ci` and `npm run --if-present test` in all seven Pulumi projects |
+| `check-all` | `lint`, `test-lanes`, `test` and `test-infra`: the offline Python, frontend build and Pulumi checks CI runs. It does not run the browser suites, coverage floor, data-integrity or image-scan jobs |
+
+Only the `justfile` has one recipe per lane: `test-api`, `test-rag`, `test-ml`,
+`test-ml-ere`, `test-ere` and `test-ere-pipeline`. Without `just`, run a single lane
+with `docker compose --profile test run --build --rm <service>` using the service
+names in the lane table. Every Compose test service (`api-tests`, `rag-tests`,
+`ml-tests`, `ml-ere-tests`, `ere-tests`, `ere-pipeline-tests`) sets
+`network_mode: none`, matching CI's `docker run --network none`, so a test that
+reaches the network fails locally instead of only in CI.
+
 ## Backend coverage and Discussion infrastructure
 
-`scripts/run_backend_coverage.py api|rag|ere` runs the corresponding existing
-offline test selection with coverage in that component's locked test image. The
-API lane also collects production Discussion tests under `tests/unit`,
-`tests/contracts`, every `tests/integration/test_discussion_*.py` file, and
-`tests/discussion` when present. Reports include JSON, XML,
+`scripts/run_backend_coverage.py api|rag|ere` runs the same files as that
+component's lane in its locked test image (it calls `lane_paths` from
+`scripts/test_lanes.py`) with coverage. The `api` lane includes the production
+Discussion tests under `tests/unit`, `tests/contracts`,
+`tests/integration/test_discussion_*.py` and `tests/discussion` when present.
+`tests/unit/test_ere_client.py` is a `tests/unit` file and so now runs in `api`, no
+longer in the `ere` run. Reports include JSON, XML,
 readable missing-line output and a source-hash/test-result manifest. Dependencies
 remain in component locks; there is no root test environment.
 
@@ -27,14 +122,64 @@ Missing/failed/inconsistent component receipts fail the gate. Branch information
 is retained in component reports, while the required aggregate is line coverage.
 
 `python -m unittest tests.unit.test_backend_coverage -v` exercises missing-report,
-failed-test, mismatched-source/revision and denominator failure cases. `just
-test-infra` runs locked Node configuration/Pulumi-resource tests with mocks. Neither
-command contacts a cloud service or establishes live model quality. The
+failed-test, mismatched-source/revision and denominator failure cases. It does not
+contact a cloud service or establish live model quality. The
 [Discussion runbook](../infra/runbooks/discussion.md) separates local durability,
 hosted IAM/queue acceptance and provider/semantic acceptance.
 
 Coverage numbers belong to the exact source manifests in each receipt. A local
 intermediate measurement is not a final CI run or hosted acceptance result.
+
+### Coverage report on pull requests
+
+The `coverage-report` job in [test.yml](../.github/workflows/test.yml) runs after
+`backend-coverage`, `infrastructure` and `frontend-coverage` (with `always()`, so a
+failed input still produces a report) and runs
+[scripts/coverage_report.py](../scripts/coverage_report.py). It reads the three
+inputs below and renders markdown to the job summary. On pull requests from the same
+repository it also creates or updates one sticky comment, identified by the hidden
+marker `<!-- antagonist-coverage-report -->`; fork pull requests get the job summary
+only, and the comment step cannot fail the job.
+
+| Input | Source | Enforcement |
+|---|---|---|
+| Backend (API, RAG, ERE) | `backend-coverage-*` artifacts and `summary.json` from `combine_backend_coverage.py` | Line floor of 50% stays enforced in `backend-coverage`, not here |
+| Frontend | `npm run test:coverage` in `apps/web` (Node built-in coverage, `lcov.info`), uploaded by the `frontend-coverage` job | None; informational |
+| Pulumi programs | `pulumi-coverage-<slug>` artifacts, one `lcov.info` per `infrastructure` matrix leg, produced by `node --experimental-test-coverage` over `tests/*.test.js` (skipped for a directory without such files) | None; the step is `continue-on-error` |
+
+The report has shields.io badges, a table with a text progress bar, covered/total
+lines, branches and floor status per component (backend total, API, RAG, ERE,
+frontend, Pulumi total and each Pulumi program), and a collapsed table of the ten
+lowest-covered backend files. A missing component renders as `n/a` and never fails
+the build. The report is informational: it is not a second gate and does not change
+the backend denominator described above. `tests/unit/test_coverage_report.py` covers
+rendering and missing inputs.
+
+On pushes to `main` the job also uploads a `coverage-badge` artifact, a shields.io
+endpoint JSON (`schemaVersion`, `label`, `message`, `color`) for the backend total.
+Nothing publishes it yet, so no README badge reads it.
+
+### Pulumi program tests
+
+Every Pulumi project has `npm test` using Pulumi mocks and no cloud credentials.
+
+| Project directory | `infrastructure` matrix slug |
+|---|---|
+| `services/api/pulumi` | `api` |
+| `services/rag_api/pulumi` | `rag-api` |
+| `services/data/pulumi` | `data` |
+| `services/auth/pulumi` | `auth` |
+| `services/ere/pulumi` | `ere` |
+| `apps/pulumi` (web hosting) | `apps` |
+| `infra/ci/pulumi` | `infra-ci` |
+
+The CI `infrastructure` job is a matrix over these seven directories, so its checks
+appear as `infrastructure (<dir>)`, for example `infrastructure (apps/pulumi)`. Locally,
+`just test-infra` or `make test-infra` runs `npm ci --ignore-scripts` and
+`npm run --if-present test` in each. The reusable
+[_pulumi-up.yml](../.github/workflows/_pulumi-up.yml) also runs
+`npm run --if-present test` before every `pulumi up` in the deploy workflows. These
+tests check configuration and the resource graph, not deployed behavior.
 
 ## Argument evaluator checks
 
@@ -79,15 +224,22 @@ for the separate real-provider check and the preserved legacy recording boundary
 
 Run from the repository root. Docker Desktop must be running for container
 commands; the isolated local ERE tests below do not require it. The root .env is
-needed by Compose interpolation; offline test containers receive no provider keys and
-mock external requests. Image builds require network access on first use.
+needed by Compose interpolation; offline test containers receive no provider keys,
+run with no network (`network_mode: none`) and mock external requests. Image builds
+require network access on first use. The lanes and their files are described in
+[Lint, test lanes and local gates](#lint-test-lanes-and-local-gates).
 
 ```powershell
 docker compose --profile test run --build --rm api-tests
 docker compose --profile test run --build --rm rag-tests
 docker compose --profile test run --build --rm ml-tests
+docker compose --profile test run --build --rm ml-ere-tests
+docker compose --profile test run --build --rm ere-tests
+docker compose --profile test run --build --rm ere-pipeline-tests
 docker compose build web
 ```
+
+`just test` and `make test` run exactly this list.
 
 The separate [reranker-only CPU training environment](../experiments/harel/semantic-grounding-2026-10/TRAINING.md)
 has its own container tests:
@@ -124,8 +276,16 @@ project has no host ports, live volumes or credentials.
 Neither suite proves live FRED availability. Inspect intentional screenshot changes
 in the pinned browser image before updating references.
 
-The [CI workflow](../.github/workflows/test.yml) defines `data-integrity`, `offline`,
-`ere-offline`, `frontend-browser`, `frontend-integration` and `frontend-security`.
+The [CI workflow](../.github/workflows/test.yml) defines `lint`, `data-integrity`,
+`offline`, `ere-offline`, `backend-coverage`, `infrastructure` (a matrix, see
+[Pulumi program tests](#pulumi-program-tests)), `frontend-coverage`, `frontend-browser`,
+`frontend-integration`, `frontend-security` and `coverage-report`, plus the `changes`
+and `tests-passed` jobs. On pull requests, `changes` runs each test job only when
+files it builds or tests changed (backend, data, frontend, lint or a Pulumi
+directory), and the coverage comment marks unchanged areas as skipped. Pushes to
+`main`, manual runs and edits to shared wiring run everything. `tests-passed` is the
+single check to require in branch protection. See
+[CONTRIBUTING.md](../CONTRIBUTING.md#validation-before-publication).
 The data-integrity job
 tests the data validator and checks committed source hashes and DVC pointer metadata
 without cloud credentials. It does not establish that remote DVC objects are retrievable.
@@ -169,6 +329,11 @@ Local validation of the repair, separate from a new GitHub run:
 These are offline/controlled-dependency checks, not new model-quality,
 live-provider or cloud deployment evidence.
 
+Current note: this table is the November 12 record and is not rerun. The Playwright
+integration suite in `apps/web/tests/integration` now has seven tests in four spec files
+(`argument`, `discussion`, `ere` and `production`), so "6 passed" is that date's
+count, not the current one.
+
 ## Authentication, logging and cloud evidence
 
 `tests/unit/test_api_auth.py` exercises `AUTH_MODE=firebase` with locally signed
@@ -189,8 +354,58 @@ analysis, API/RAG Cloud Logging correlation and a successful ERE bundle pipeline
 Its RAG revision had `RERANKER_MODE=off`; this is not trained-reranker cloud
 inference or held-out ERE evaluation. The standalone
 [Vertex pipeline tests](../services/ere/vertexpipeline/README.md) use their own
-locked environment and mocked cloud/runner boundaries, outside the default
-application Docker suites.
+locked environment and mocked cloud/runner boundaries. They are the `ere-pipeline`
+lane: the `ere-pipeline-tests` stage of `ml/Dockerfile`, run by the `ere-offline` CI
+job and by `just test`, separate from the API/RAG/ML application suites.
+
+## Post-deploy smoke checks
+
+[scripts/post_deploy_smoke.py](../scripts/post_deploy_smoke.py) checks the deployed
+dev services after a Pulumi deploy. It uses only the standard library, never calls
+`gcloud`, and takes ID tokens only from `RAG_ID_TOKEN` and `ERE_ID_TOKEN`, which it
+redacts from every line it prints.
+
+```powershell
+python scripts/post_deploy_smoke.py --check web,api,rag,ere --web-url URL --api-url URL --rag-url URL --ere-url URL
+```
+
+URLs fall back to `WEB_URL`, `API_URL`, `RAG_URL` and `ERE_URL`; `--timeout` (or
+`SMOKE_TIMEOUT`, default 300 seconds) bounds each sub-check including retries.
+Transient results (no response, 429 or 5xx) are retried with exponential backoff
+from 2 to 20 seconds. Each line is `PASS`, `FAIL` or `SKIP`; the exit code is 1 if
+any check failed.
+
+| Check | What it asserts |
+|---|---|
+| `web` | `GET /` serves HTML; `GET /app-config.json` is JSON whose `apiBaseUrl` equals the API URL and whose `firebase.projectId` and `firebase.authDomain` are non-empty. Needs both web and API URLs |
+| `api` | `GET /api/v1/health` is 200; `GET /api/v1/examples` is 401 with no token and with an invalid token; a CORS preflight from the web origin allows that origin and the `authorization` header (skipped without a web URL) |
+| `rag` | `GET /ready` is 200 with a Cloud Run ID token and 401/403 without one |
+| `ere` | `GET /api/v1/health` is 200 with an ID token and 401/403 without one; reported `SKIP` when no ERE URL exists (the stack output is absent until an ERE bundle is promoted) |
+
+In CI, the reusable [_post-deploy-smoke.yml](../.github/workflows/_post-deploy-smoke.yml)
+reads the stack URLs from Pulumi outputs and, for `rag` and `ere`, obtains an ID token
+for the deploy service account through workload identity federation. Each
+`deploy-*.yml` workflow ends with a `smoke` job that runs after its stacks apply:
+
+| Workflow | Checks |
+|---|---|
+| `deploy-api.yml` | `api,web` |
+| `deploy-auth.yml` | `api` |
+| `deploy-data.yml`, `deploy-rag.yml` | `rag` |
+| `deploy-ere.yml` | `ere` |
+| `deploy-web.yml` | `web,api` |
+
+The manual [post-deploy-smoke.yml](../.github/workflows/post-deploy-smoke.yml)
+(`workflow_dispatch` only, no schedule) runs all four checks. Per the workflow comments,
+the ID-token checks can obtain credentials only from `refs/heads/main`; from another
+ref, only `web` and `api` can run.
+
+Authenticated API calls are deliberately not covered: CI cannot obtain a Firebase ID
+token for an allowlisted Google user, so these checks prove deployment, routing, the
+401 auth gate and CORS, not signed-in analysis. They are not evidence of model or
+application correctness. `tests/unit/test_post_deploy_smoke.py` tests the script
+offline against a local HTTP server. Record actual deployed-run results separately;
+this documentation is not one.
 
 ## Offline ERE checks
 
@@ -201,7 +416,8 @@ deadline checks (including mocked Cloud Run ID-token
 authentication and `X-Request-ID` forwarding) in `tests/unit/test_ere_client.py`.
 `tests/ere/test_service.py` also checks the service's JSON log events, request-ID
 correlation and exclusion of bodies, credentials and artifact paths. The `ere-offline` CI job also
-builds `services/ere/Dockerfile --target tests` and runs it without network access.
+builds `services/ere/Dockerfile --target tests` and runs it without network access,
+and builds and runs the `ere-pipeline-tests` stage of `ml/Dockerfile` the same way.
 This lightweight service image does not install the scientific extra. Real HTTP
 and Docker evidence is recorded in the [stage 2 report](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).
 
@@ -265,7 +481,17 @@ not evidence of a successful GitHub run. Live snapshot acquisition is an explici
 | `e2e/test_claim_to_verdict.py` | Opt-in HTTP through the web proxy, real embeddings/Chroma and FRED |
 | `apps/web/tests/*.test.mjs` | Node unit/render checks: contracts, response mapping, request deadlines/cancellation, workflow, evidence and demo behavior |
 | `apps/web/tests/e2e/` | Desktop/mobile Chromium workflows and Windows/Linux visual references; intercepted API responses |
-| `apps/web/tests/integration/`, `tests/frontend_integration/` | Isolated production frontend/proxy/API smoke test with synthetic external dependencies |
+| `apps/web/tests/integration/*.spec.mjs` (Playwright specs), `tests/frontend_integration/` (isolated Compose stack and API/fixture code, not specs) | Isolated production frontend/proxy/API smoke test with synthetic external dependencies |
+| `unit/test_claim_contracts.py` | Claim/analysis contract rules in `antagonist_contracts.models`: request limits, exact decimal text, explicit nulls, timezone-aware timestamps, enums, closed objects, JSON round trips and agreement with the published schemas |
+| `unit/test_fred_normalization.py` | Offline FRED metadata/observation normalization edges: malformed payloads, request construction, missing values, key hygiene and note cleaning, with the HTTP layer replaced |
+| `integration/test_retrieval_pipeline.py` | Catalog to chunks to real temporary Chroma to retrieval with a deterministic fake encoder: ranking by word overlap, re-indexing, reopening, revision/dimension mismatches, resumable ingest and RAG API readiness. It does not measure real embedding quality; runs in the `rag` lane |
+| `smoke/test_services_start.py` | Opt-in (`ANTAGONIST_LIVE_TESTS=1`) live check of the running Compose stack: web `/healthz` and page, API liveness versus readiness, RAG readiness, optional ERE (needs `ANTAGONIST_ERE_URL`), and no configured secret values in responses. Skips without the opt-in; it is in `LIVE_ONLY` |
+| `unit/test_test_lanes.py`, `unit/test_coverage_report.py`, `unit/test_post_deploy_smoke.py` | The lane guard, the coverage report renderer (missing inputs) and `scripts/post_deploy_smoke.py` against a local HTTP server; all offline |
+| `ml/test_ere_service_edges.py`, `unit/test_ere_client_edges.py` | Edges of the ERE serving app (needs `antagonist_ere`) and of the bounded ERE client that `ere/test_service.py` and `unit/test_ere_client.py` leave open |
+| Discussion edge files (`unit/test_discussion_classification_validation.py`, `test_discussion_dispatch_edges.py`, `test_discussion_jobs_runtime.py`, `test_discussion_worker_routes.py`, `test_job_storage_edges.py`) | Offline classification bounds and replay validation, Cloud Tasks outbox dispatch/reconcile, stage runner and repository selection, private worker routes and job-store failure/atomicity |
+| Jev and verifier edge files (`unit/test_check_construction_periods.py`, `test_compositional_verifier_edges.py`, `test_explicit_ids_literal_dates.py`, `test_grounding_compiler_branches.py`, `test_model_extraction_decoding.py`) | Branch and failure behavior of check construction, the exact compositional verifier, explicit series IDs and literal dates, the grounding compiler and Jev model-extraction decoding |
+| `../services/ere/vertexpipeline/tests/` | Vertex AI pipeline step tests (lane `ere-pipeline`); the added `test_common_edges.py` and `test_validate_select_edges.py` cover step edge cases |
+| `../*/pulumi/tests/`, `../apps/pulumi/tests/`, `../infra/ci/pulumi/tests/` | Pulumi mock program tests, see [Pulumi program tests](#pulumi-program-tests) |
 
 Live checks require the running stack and valid server-side Jev/FRED keys:
 
@@ -273,9 +499,14 @@ Live checks require the running stack and valid server-side Jev/FRED keys:
 docker compose up --build -d
 python scripts/smoke_test.py
 $env:ANTAGONIST_LIVE_TESTS = '1'
-uv run --project services/api --locked python -m pytest -q tests/e2e tests/integration/test_catalog_retrieval.py
+uv run --project services/api --locked python -m pytest -q tests/e2e tests/smoke tests/integration/test_catalog_retrieval.py
 Remove-Item Env:ANTAGONIST_LIVE_TESTS
 ```
+
+`tests/smoke` separates liveness from readiness: `/api/v1/ready` runs a small live
+Jev/RAG/FRED analysis, so the stack needs the same keys. Its default addresses are the Compose host ports and can
+be overridden with `ANTAGONIST_BASE_URL`, `ANTAGONIST_API_URL` and
+`ANTAGONIST_RAG_URL`. The ERE test runs only when `ANTAGONIST_ERE_URL` is set.
 
 These helpers and `ANTAGONIST_BASE_URL` do not supply user/service authorization
 headers. Use an unauthenticated local stack; substituting the hosted URL does
@@ -302,10 +533,12 @@ python scripts/smoke_test.py --output artifacts/new-live-argument-http.json
 ```
 
 Offline fixtures are synthetic unless explicitly identified as the recorded live
-run. They never serve real API requests. These files are comment-only scaffolds
-and collect no tests: `integration/test_retrieval_pipeline.py`,
+run. They never serve real API requests. `integration/test_retrieval_pipeline.py`,
 `smoke/test_services_start.py`, `unit/test_claim_contracts.py` and
-`unit/test_fred_normalization.py`. File counts are not passing-test evidence.
+`unit/test_fred_normalization.py` were comment-only scaffolds in earlier revisions
+and are now executable tests (see the test map). Only the smoke file is live-only.
+File counts are not passing-test evidence, and none of these has been recorded here
+as a CI run.
 
 The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) defines remaining ERE and
 generated-explanation checks. Argument coverage is documented below. The offline

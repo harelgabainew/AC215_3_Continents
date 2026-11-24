@@ -9,8 +9,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 
 FORBIDDEN_PARTS = {"tests", "test", "fixtures", "experiments", "golden_dataset", "evaluation", "node_modules", "pulumi"}
 

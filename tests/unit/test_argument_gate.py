@@ -1,8 +1,10 @@
 from copy import deepcopy
+
 import pytest
-from antagonist_contracts import ClaimSpec, ClaimResult
-from antagonist_contracts.argument import Argument
+
 from antagonist_api.orchestration.argument_gate import assess_relationships
+from antagonist_contracts import ClaimResult, ClaimSpec
+from antagonist_contracts.argument import Argument
 from tests.argument_helpers import RECORDINGS
 
 

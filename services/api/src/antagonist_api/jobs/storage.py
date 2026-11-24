@@ -3,11 +3,11 @@
 Each job is one bounded document, so expiry never leaves child documents behind.
 Provider work never executes inside a database transaction.
 """
+import json
+import sqlite3
 from contextlib import contextmanager
 from copy import deepcopy
-import json
 from pathlib import Path
-import sqlite3
 from threading import Lock
 from time import monotonic
 from urllib.parse import quote

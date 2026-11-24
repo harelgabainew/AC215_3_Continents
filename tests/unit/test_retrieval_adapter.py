@@ -1,8 +1,9 @@
 import httpx
 import pytest
+
+from antagonist_api.catalog import CATALOG
 from antagonist_api.errors import DependencyUnavailable
 from antagonist_api.retrieval import SeriesRetriever
-from antagonist_api.catalog import CATALOG
 
 
 def record(candidate):

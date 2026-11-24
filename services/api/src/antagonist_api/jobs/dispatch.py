@@ -3,8 +3,10 @@ import base64
 import hashlib
 import json
 from urllib.parse import quote
+
 import httpx
-from .repository import JobError, TERMINAL
+
+from .repository import TERMINAL, JobError
 from .storage import MetadataAccessToken, StoreUnavailable
 
 

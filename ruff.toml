@@ -1,0 +1,45 @@
+# Python lint rules for the whole monorepo. CI runs `ruff check .` with the
+# version pinned in .github/workflows/test.yml and the justfile; locally:
+#   uvx ruff@0.17.6 check .
+# Only linting is enforced. `ruff format` is not, so existing formatting stays.
+target-version = "py312"
+extend-exclude = [
+    "experiments",       # research evidence; not imported by production code
+    "docs",              # copied source snapshots kept as dated evidence
+    "artifacts",
+    "scripts/archive",   # retired scripts kept for history
+    "**/.venv",
+    "**/node_modules",
+]
+
+[lint]
+select = [
+    "E4", "E7", "E9", # pycodestyle errors that are not formatting
+    "F",              # pyflakes: unused/undefined names, redefinitions
+    "B",              # bugbear: likely bugs
+    "I",              # import sorting
+    "UP",             # pyupgrade for the target Python version
+]
+ignore = [
+    "B905", # zip(strict=...) would change behavior on unequal lengths
+]
+
+[lint.isort]
+known-first-party = [
+    "antagonist_api",
+    "antagonist_contracts",
+    "antagonist_ere",
+    "antagonist_ml",
+    "services",
+    "tests",
+]
+
+[lint.per-file-ignores]
+# These modules put the repository source roots on sys.path before importing
+# project code, so the imports cannot come first.
+"scripts/*.py" = ["E402"]
+"golden_dataset/test_application.py" = ["E402"]
+"services/rag_api/explore_fred_metadata.ipynb" = ["E402"]
+# Imports are interleaved with fixture setup that must run in this order
+# (the test app is built between them); reordering could change behavior.
+"tests/frontend_integration/api.py" = ["E402"]

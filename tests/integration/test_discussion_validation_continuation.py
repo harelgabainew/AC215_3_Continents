@@ -1,15 +1,20 @@
 """An explicit finite validation extension preserves real quota semantics."""
 from copy import deepcopy
 from dataclasses import replace
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 import pytest
 
-from antagonist_contracts import DiscussionRequest
-from antagonist_api.jobs.repository import JobRepository, JobError, BUDGETS, DAILY_BUDGETS
+from antagonist_api.jobs.repository import (
+    BUDGETS,
+    DAILY_BUDGETS,
+    JobError,
+    JobRepository,
+)
 from antagonist_api.jobs.settings import DiscussionSettings
 from antagonist_api.jobs.storage import SQLiteDocuments
 from antagonist_api.jobs.validation_budget import ValidationBudgetPolicy
-
+from antagonist_contracts import DiscussionRequest
 
 POLICY = {
     "schema_version": "discussion-validation-budget-1", "id": "release-followup-five-jobs",
@@ -24,7 +29,7 @@ POLICY = {
 
 @pytest.fixture
 def continuation(tmp_path):
-    time = [datetime(2026, 11, 21, 12, tzinfo=timezone.utc)]
+    time = [datetime(2026, 11, 21, 12, tzinfo=UTC)]
     settings = DiscussionSettings(enabled=True, development_uid="evaluation", max_daily_jobs=17,
                                   sqlite_path=str(tmp_path / "existing.sqlite3"))
     store = SQLiteDocuments(settings.sqlite_path)
@@ -57,10 +62,14 @@ def test_extension_rejects_stale_start_without_mutating_ledger(continuation, def
     api, worker, policy, time, _ = continuation
     def mutate(values):
         ledger = values["admission"]
-        if defect == "jobs": ledger["daily_jobs"] += 1
-        elif defect == "usage": ledger["usage"]["generation_calls"] += 1
-        elif defect == "active": ledger["active"]["job"] = {"owner": "someone"}
-        else: time[0] += timedelta(days=1)
+        if defect == "jobs":
+            ledger["daily_jobs"] += 1
+        elif defect == "usage":
+            ledger["usage"]["generation_calls"] += 1
+        elif defect == "active":
+            ledger["active"]["job"] = {"owner": "someone"}
+        else:
+            time[0] += timedelta(days=1)
         return {"admission": ledger}, None
     api.documents.transact(["admission"], mutate)
     before = api.documents.read("admission")
@@ -204,12 +213,18 @@ def test_supersession_rejects_mismatch_without_mutation(continuation, defect):
     api, worker, policy, _ = superseding_policy(continuation)
     def mutate(values):
         ledger = values["admission"]
-        if defect == "hash": ledger["validation_budget_policy"]["sha256"] = "0" * 64
-        elif defect == "usage": ledger["usage"]["generation_calls"] += 1
-        elif defect == "jobs": ledger["daily_jobs"] += 1
-        elif defect == "active": ledger["active"]["running"] = {"owner": "evaluation"}
-        elif defect == "history": ledger["validation_budget_policy_history"] = "invalid"
-        else: ledger.pop("validation_budget_policy")
+        if defect == "hash":
+            ledger["validation_budget_policy"]["sha256"] = "0" * 64
+        elif defect == "usage":
+            ledger["usage"]["generation_calls"] += 1
+        elif defect == "jobs":
+            ledger["daily_jobs"] += 1
+        elif defect == "active":
+            ledger["active"]["running"] = {"owner": "evaluation"}
+        elif defect == "history":
+            ledger["validation_budget_policy_history"] = "invalid"
+        else:
+            ledger.pop("validation_budget_policy")
         return {"admission": ledger}, None
     api.documents.transact(["admission"], mutate)
     before = api.documents.read("admission")

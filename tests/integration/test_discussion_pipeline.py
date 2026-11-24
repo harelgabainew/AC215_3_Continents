@@ -2,19 +2,19 @@
 
 This is offline integration evidence, not a live provider or cloud assertion.
 """
-from contextlib import contextmanager
-from dataclasses import replace
 import json
+from contextlib import contextmanager
 
 from fastapi.testclient import TestClient
-from antagonist_api.main import create_app
+
 from antagonist_api.discussion.engine import DiscussionEngine
-from antagonist_api.jobs.settings import DiscussionSettings
-from antagonist_api.jobs.repository import JobRepository, TERMINAL
+from antagonist_api.jobs.repository import TERMINAL, JobRepository
 from antagonist_api.jobs.runtime import StageRunner
+from antagonist_api.jobs.settings import DiscussionSettings
 from antagonist_api.jobs.storage import SQLiteDocuments
+from antagonist_api.main import create_app
 from antagonist_ml.inference.argument_prompts import tokens
-from tests.argument_helpers import replay_pipeline, RECORDINGS
+from tests.argument_helpers import RECORDINGS, replay_pipeline
 
 
 class ClassifierRecording:

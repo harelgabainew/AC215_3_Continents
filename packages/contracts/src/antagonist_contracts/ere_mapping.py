@@ -5,11 +5,12 @@ The check used by deterministic verification is the authority for metric meaning
 Ordinary year-over-year inflation is never renamed monthly CPI growth.
 """
 
+import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-import re
-from typing import TYPE_CHECKING, Mapping
+from typing import TYPE_CHECKING
 
 from .ere import EREMetric, ERERequest, EREWindow
 

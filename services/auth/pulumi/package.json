@@ -3,6 +3,9 @@
   "private": true,
   "description": "Pulumi program that configures Firebase Authentication with Google sign-in.",
   "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --test tests/*.test.js"
+  },
   "engines": {
     "node": ">=20"
   },

@@ -7,21 +7,21 @@ HTTP: uvicorn antagonist_api.discussion_worker:app --host 0.0.0.0 --port 8004
 import argparse
 import asyncio
 import logging
-from threading import Lock, Event, Thread
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from threading import Event, Lock, Thread
 from time import sleep
 
+import jwt
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-import jwt
 from pydantic import BaseModel, ConfigDict, Field
 
-from .jobs.settings import DiscussionSettings
-from .jobs.runtime import StageRunner, repository_from_settings
-from .jobs.repository import JobError, iso
 from .jobs.dispatch import CloudTasksDispatcher, reconcile
+from .jobs.repository import JobError, iso
+from .jobs.runtime import StageRunner, repository_from_settings
+from .jobs.settings import DiscussionSettings
 from .jobs.storage import StoreUnavailable
-from .logger import setup_logging, add_request_logging
+from .logger import add_request_logging, setup_logging
 
 LOGGER = logging.getLogger(__name__)
 
@@ -40,7 +40,10 @@ class TaskIdentity:
         self.settings = settings
         if key_for is None:
             client = jwt.PyJWKClient("https://www.googleapis.com/oauth2/v3/certs", cache_jwk_set=True, lifespan=3600, timeout=5)
-            key_for = lambda token: client.get_signing_key_from_jwt(token).key
+
+            def key_for(token):
+                return client.get_signing_key_from_jwt(token).key
+
         self.key_for = key_for
 
     def check(self, authorization, *, reconciler=False):
@@ -138,7 +141,7 @@ def main():
     if args.healthcheck:
         health = repository.documents.read("local_health") or {}
         try:
-            age = (datetime.now(timezone.utc) - datetime.fromisoformat(health["updated_at"].replace("Z", "+00:00"))).total_seconds()
+            age = (datetime.now(UTC) - datetime.fromisoformat(health["updated_at"].replace("Z", "+00:00"))).total_seconds()
             if 0 <= age < 60:
                 return
         except (KeyError, ValueError, TypeError):

@@ -1,23 +1,24 @@
 """FastAPI entry point. Importing creates no network activity or training jobs."""
 
-import logging
 import asyncio
+import logging
 import os
 from threading import Event
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from antagonist_contracts import AnalyzeRequest, AnalysisResponse
 
-EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
+from antagonist_contracts import AnalysisResponse, AnalyzeRequest
 from antagonist_ml.examples import series_examples
-from .auth import AuthError, Authenticator, AuthSettings
+
+from .auth import Authenticator, AuthError, AuthSettings
 from .catalog import CATALOG
 from .errors import DependencyUnavailable
 from .logger import REQUEST_ID_HEADER, add_request_logging, setup_logging
 from .orchestration.argument_pipeline import ArgumentPipeline
 
+EXAMPLE = "The U.S. unemployment rate increased from May 2024 to June 2024."
 LOGGER = logging.getLogger(__name__)
 
 

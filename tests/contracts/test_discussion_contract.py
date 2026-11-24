@@ -1,11 +1,20 @@
 import json
 from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
+
 from antagonist_contracts import (
-    DiscussionRequest, DiscussionJob, DiscussionCapabilities, DiscussionResult,
-    DiscussionSourceRecord, DiscussionTarget, DiscussionSource, DiscussionMention,
-    DiscussionCitation, DiscussionRole,
+    DiscussionCapabilities,
+    DiscussionCitation,
+    DiscussionJob,
+    DiscussionMention,
+    DiscussionRequest,
+    DiscussionResult,
+    DiscussionRole,
+    DiscussionSource,
+    DiscussionSourceRecord,
+    DiscussionTarget,
 )
 
 
@@ -57,7 +66,10 @@ def result():
 
 
 def role():
-    narrative = lambda sid: {"text": "The source expresses this position.", "citation_ids": ["source:" + sid]}
+
+    def narrative(sid):
+        return {"text": "The source expresses this position.", "citation_ids": ["source:" + sid]}
+
     return DiscussionRole(role="support", status="completed", summary=[narrative("post")], contributions=[{"source_id": sid, "summary": narrative(sid), "assessment": narrative(sid)} for sid in ("post", "c1")], conclusion=[narrative("post")], model="test-only", prompt_version="test", evidence_revision="frozen-revision")
 
 

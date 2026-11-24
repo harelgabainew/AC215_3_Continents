@@ -5,10 +5,10 @@ Requires a running RAG service and backend JEV_API_KEY/FRED_API_KEY.
 """
 
 import argparse
-from datetime import datetime, timezone
 import json
-from pathlib import Path
 import sys
+from datetime import UTC, datetime
+from pathlib import Path
 from time import monotonic
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,7 +43,7 @@ def main():
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     report = {
-        "started_at": datetime.now(timezone.utc).isoformat(),
+        "started_at": datetime.now(UTC).isoformat(),
         "purpose": "Live production argument integration smoke; selected examples, not an accuracy benchmark.",
         "cases": [],
     }

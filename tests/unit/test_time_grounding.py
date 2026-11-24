@@ -1,19 +1,21 @@
 """Fixed-clock date semantics and conservative interpretation boundaries."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import Mock
+
 import pytest
 from pydantic import ValidationError
+
 from antagonist_contracts import AnalyzeRequest, SeriesCandidate
 from antagonist_ml.catalog import CATALOG
-from tests.reference.grounding import ClaimGrounder
 from antagonist_ml.inference.time_resolution import resolve_period, time_context
 from tests.reference.analysis_pipeline import AnalysisPipeline
+from tests.reference.grounding import ClaimGrounder
 
 
 @pytest.fixture
 def context():
-    return time_context(now=datetime(2026, 10, 17, 12, tzinfo=timezone.utc))
+    return time_context(now=datetime(2026, 10, 17, 12, tzinfo=UTC))
 
 
 def candidate_for(series):
@@ -57,7 +59,7 @@ def test_date_resolution(context, text, start, end, kind):
 
 
 def test_clock_timezone_leap_day_and_year_boundaries():
-    instant = datetime(2024, 3, 1, 0, 30, tzinfo=timezone.utc)
+    instant = datetime(2024, 3, 1, 0, 30, tzinfo=UTC)
     west = time_context(time_zone="America/Los_Angeles", now=instant)
     east = time_context(time_zone="Asia/Jerusalem", now=instant)
     assert str(west.reference_date) == "2024-02-29"
@@ -71,7 +73,7 @@ def test_clock_timezone_leap_day_and_year_boundaries():
 def test_dst_uses_local_calendar_days():
     context = time_context(
         time_zone="America/New_York",
-        now=datetime(2026, 3, 9, 4, 30, tzinfo=timezone.utc),
+        now=datetime(2026, 3, 9, 4, 30, tzinfo=UTC),
     )
     assert str(resolve_period("yesterday", context).start) == "2026-03-08"
 

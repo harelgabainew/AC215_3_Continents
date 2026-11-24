@@ -1,9 +1,173 @@
 name: Tests
-on: [push, pull_request]
+on:
+  # Branch pushes are covered by their pull_request run; main always runs everything.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  # Decides which areas a pull request touches. Every other job needs it and is
+  # skipped when its area is unchanged; tests-passed aggregates the results.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      backend: ${{ steps.decide.outputs.backend }}
+      data: ${{ steps.decide.outputs.data }}
+      frontend: ${{ steps.decide.outputs.frontend }}
+      lint: ${{ steps.decide.outputs.lint }}
+      infrastructure: ${{ steps.decide.outputs.infrastructure }}
+      pulumi-matrix: ${{ steps.decide.outputs.pulumi-matrix }}
+      skipped: ${{ steps.decide.outputs.skipped }}
+    steps:
+      # Only pull requests are filtered (file list from the API, no checkout).
+      # A file counts for an area when it matches any filter named <area>-*. With
+      # predicate-quantifier 'every', a file matches a filter when it matches its
+      # first glob and none of its '!' exclusions, so Markdown-only changes run
+      # nothing. Markdown under golden_dataset/ is frozen, hashed data and counts.
+      - uses: dorny/paths-filter@0e4a8c6effa4802afeda77dc8d303f8176d7dfad # v3.0.4
+        id: filter
+        if: ${{ github.event_name == 'pull_request' }}
+        with:
+          predicate-quantifier: every
+          filters: |
+            # Shared CI and test wiring: any change runs every area.
+            shared-root:
+              - '{.github/workflows/test.yml,pytest.ini,ruff.toml,compose.yaml,docker-compose.yml,.dockerignore}'
+            shared-scripts:
+              - 'scripts/{test_lanes,run_backend_coverage,combine_backend_coverage,coverage_report}.py'
+            # API, RAG, ERE and ml test images: their COPY sources and lanes.
+            backend-services:
+              - 'services/{api,rag_api,ere}/**'
+              - '!**/pulumi/**'
+              - '!**/*.md'
+              - '!**/*.ipynb'
+            backend-shared:
+              - '{ml,packages/contracts,configs}/**'
+              - '!**/*.md'
+              - '!**/*.ipynb'
+            backend-tests:
+              - 'tests/**'
+              - '!tests/frontend_integration/**'
+              - '!**/*.md'
+            backend-golden:
+              - 'golden_dataset/**'
+            backend-scripts:
+              - 'scripts/**'
+              - '!scripts/archive/**'
+              - '!**/*.md'
+            backend-ere-evidence:
+              - 'docs/milestones/ms3/evidence/ere-stage1-2026-11-06/**'
+              - '!**/*.md'
+            # Inputs of check_data_integrity.py (data/manifest.json inventory) and
+            # discussion_acceptance.py.
+            data-dvc:
+              - '{data/**,.dvc/**,**/*.dvc,.gitattributes}'
+              - '!**/*.md'
+            data-golden:
+              - 'golden_dataset/**'
+            data-fixtures:
+              - '{ml/data,tests/fixtures,packages/contracts/examples}/**'
+              - '!**/*.md'
+            data-evidence:
+              - '{experiments,docs/milestones}/**/*.{json,jsonl,csv,parquet,npy,npz,gz,zip}'
+            data-configs:
+              - 'configs/{fred_catalog.json,metric_phrases.json,catalog.yaml,chunking_policy.yaml,verifier_policy.yaml}'
+            data-checks:
+              - '{scripts/check_data_integrity.py,scripts/discussion_acceptance.py,tests/unit/test_data_integrity.py,tests/unit/test_discussion_acceptance.py}'
+            # Web image (apps/web/Dockerfile COPY lines) and the isolated integration stack.
+            frontend-web:
+              - '{apps/web,packages/contracts/schemas,tests/frontend_integration}/**'
+              - '!**/*.md'
+            frontend-fixtures:
+              - 'tests/fixtures/jev/responses.json'
+            # One filter per Pulumi program; the name after pulumi- is its slug.
+            pulumi-api:
+              - 'services/api/pulumi/**'
+              - '!**/*.md'
+            pulumi-rag-api:
+              - 'services/rag_api/pulumi/**'
+              - '!**/*.md'
+            pulumi-data:
+              - 'services/data/pulumi/**'
+              - '!**/*.md'
+            pulumi-auth:
+              - 'services/auth/pulumi/**'
+              - '!**/*.md'
+            pulumi-ere:
+              - 'services/ere/pulumi/**'
+              - '!**/*.md'
+            pulumi-apps:
+              - 'apps/pulumi/**'
+              - '!**/*.md'
+            pulumi-infra-ci:
+              - 'infra/ci/pulumi/**'
+              - '!**/*.md'
+            # Ruff and the test-lane check.
+            lint-python:
+              - '**/*.{py,ipynb}'
+            lint-tests:
+              - 'tests/**'
+              - '!**/*.md'
+      - name: Decide which areas run
+        id: decide
+        shell: python
+        env:
+          EVENT: ${{ github.event_name }}
+          MATCHED: ${{ steps.filter.outputs.changes }}
+        run: |
+          import json
+          import os
+
+          PULUMI = [("api", "services/api/pulumi"), ("rag-api", "services/rag_api/pulumi"),
+                    ("data", "services/data/pulumi"), ("auth", "services/auth/pulumi"),
+                    ("ere", "services/ere/pulumi"), ("apps", "apps/pulumi"),
+                    ("infra-ci", "infra/ci/pulumi")]
+          matched = json.loads(os.environ.get("MATCHED") or "[]")
+          areas = {name.split("-", 1)[0] for name in matched}
+          # push to main, workflow_dispatch and shared wiring changes run everything.
+          run_all = os.environ["EVENT"] != "pull_request" or "shared" in areas
+          programs = [{"slug": slug, "dir": path} for slug, path in PULUMI
+                      if run_all or f"pulumi-{slug}" in matched]
+          result = {area: run_all or area in areas for area in ("backend", "data", "frontend", "lint")}
+          result["infrastructure"] = bool(programs)
+          skipped = [area for area in ("backend", "frontend", "infrastructure") if not result[area]]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              for area, value in result.items():
+                  out.write(f"{area}={str(value).lower()}\n")
+              out.write(f"pulumi-matrix={json.dumps({'include': programs})}\n")
+              out.write(f"skipped={','.join(skipped)}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("| Area | Runs |\n| --- | --- |\n")
+              for area, value in result.items():
+                  summary.write(f"| {area} | {'yes' if value else 'skipped, no changes'} |\n")
+              summary.write(f"\nPulumi programs: {', '.join(p['dir'] for p in programs) or 'none'}\n")
+          print(json.dumps({"run_all": run_all, "matched": matched, **result, "programs": programs}, indent=2))
+
+  lint:
+    needs: changes
+    if: ${{ needs.changes.outputs.lint == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned ruff
+        run: python -m pip install ruff==0.17.6
+      - name: Ruff lint (rules in ruff.toml)
+        run: ruff check --output-format=github .
+      - name: Every test file belongs to exactly one test lane
+        if: ${{ !cancelled() }}
+        run: python scripts/test_lanes.py check
+
   ere-offline:
+    needs: changes
+    if: ${{ needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,6 +175,10 @@ jobs:
         run: docker build --target ere-tests -f ml/Dockerfile -t antagonist-ere-tests .
       - name: Test snapshot integrity and predictor selection without network
         run: docker run --rm --network none antagonist-ere-tests
+      - name: Test Vertex AI pipeline steps without network
+        run: |
+          docker build --target ere-pipeline-tests -f ml/Dockerfile -t antagonist-ere-pipeline-tests .
+          docker run --rm --network none antagonist-ere-pipeline-tests
       - name: Build lightweight ERE report service tests
         run: docker build --target tests -f services/ere/Dockerfile -t antagonist-ere-service-tests .
       - name: Test report service and API client without network
@@ -29,6 +197,8 @@ jobs:
           if-no-files-found: error
 
   data-integrity:
+    needs: changes
+    if: ${{ needs.changes.outputs.data == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +216,8 @@ jobs:
         run: python scripts/check_data_integrity.py
 
   offline:
+    needs: changes
+    if: ${{ needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -64,12 +236,10 @@ jobs:
           docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-api-runtime python /runtime-audit.py --component api > artifacts/backend-coverage/runtime-audit-api.json
           docker build --target runtime -f services/rag_api/Dockerfile -t antagonist-rag-runtime .
           docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-rag-runtime python /runtime-audit.py --component rag > artifacts/backend-coverage/runtime-audit-rag.json
-      - name: Frontend tests, typecheck and production build
-        run: docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
       - name: Reranker checkpoint export validation
         run: |
           docker build --target tests -f ml/Dockerfile -t antagonist-ml-tests .
-          docker run --rm antagonist-ml-tests
+          docker run --rm --network none antagonist-ml-tests
           docker build --target runtime -f ml/Dockerfile -t antagonist-ml-runtime .
           docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-ml-runtime python /runtime-audit.py --component ml > artifacts/backend-coverage/runtime-audit-ml.json
       - uses: actions/upload-artifact@v4
@@ -80,8 +250,9 @@ jobs:
           if-no-files-found: error
 
   backend-coverage:
-    needs: [offline, ere-offline]
-    if: ${{ always() }}
+    # Runs after a failed lane too, so the gate reports what is missing.
+    needs: [changes, offline, ere-offline]
+    if: ${{ always() && needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -103,22 +274,77 @@ jobs:
           if-no-files-found: warn
 
   infrastructure:
+    name: infrastructure (${{ matrix.dir }})
+    # Only the changed Pulumi programs; skipped (never an empty matrix) when none.
+    needs: changes
+    if: ${{ needs.changes.outputs.infrastructure == 'true' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.changes.outputs.pulumi-matrix) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: services/api/pulumi/package-lock.json
+          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Test configuration and Pulumi resource graph without cloud credentials
+        run: npm run --if-present test
+      - name: Measure Pulumi program test coverage (informational)
+        id: coverage
+        continue-on-error: true
         run: |
-          npm --prefix services/api/pulumi ci --ignore-scripts --no-audit --no-fund
-          npm --prefix services/api/pulumi test
-          npm --prefix services/rag_api/pulumi ci --ignore-scripts --no-audit --no-fund
-          npm --prefix services/rag_api/pulumi test
+          if ! compgen -G 'tests/*.test.js' > /dev/null; then
+            echo "No tests/*.test.js in ${{ matrix.dir }}; skipping coverage."
+            exit 0
+          fi
+          node --experimental-test-coverage --test-coverage-exclude='tests/**' \
+            --test-reporter=spec --test-reporter=lcov \
+            --test-reporter-destination=stdout --test-reporter-destination=lcov.info \
+            --test tests/*.test.js
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: pulumi-coverage-${{ matrix.slug }}
+          path: ${{ matrix.dir }}/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
+
+  frontend-coverage:
+    needs: changes
+    if: ${{ needs.changes.outputs.frontend == 'true' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Frontend unit tests with coverage
+        run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: frontend-coverage
+          path: apps/web/lcov.info
+          if-no-files-found: warn
+          retention-days: 14
 
   frontend-browser:
+    needs: changes
+    if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -143,6 +369,9 @@ jobs:
         run: docker rm -f antagonist-browser-results || true
 
   frontend-integration:
+    # Builds the API and ERE test images too, so backend changes also run it.
+    needs: changes
+    if: ${{ needs.changes.outputs.frontend == 'true' || needs.changes.outputs.backend == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -168,9 +397,13 @@ jobs:
         run: docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml down --volumes
 
   frontend-security:
+    needs: changes
+    if: ${{ needs.changes.outputs.frontend == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Frontend tests, typecheck and production build
+        run: docker build --target runtime -f apps/web/Dockerfile -t antagonist-web .
       - name: Audit frontend dependencies
         run: |
           docker build --target build -f apps/web/Dockerfile -t antagonist-web-build .
@@ -188,3 +421,96 @@ jobs:
           name: frontend-container-scan
           path: artifacts/frontend-security/container-scan.json
           retention-days: 14
+
+  coverage-report:
+    # Informational; not part of tests-passed. Skipped when no measured area ran.
+    needs: [changes, backend-coverage, infrastructure, frontend-coverage]
+    if: >-
+      ${{ always() && needs.changes.result == 'success' && (needs.changes.outputs.backend == 'true'
+      || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.infrastructure == 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Download backend coverage receipts and gate summary
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: backend-coverage-*
+          path: coverage/backend
+          merge-multiple: true
+      - name: Download frontend coverage
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: frontend-coverage
+          path: coverage/frontend
+          merge-multiple: true
+      - name: Download Pulumi coverage
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: pulumi-coverage-*
+          path: coverage/pulumi
+      - name: Render coverage report
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+          SKIPPED: ${{ needs.changes.outputs.skipped }}
+        run: |
+          python scripts/coverage_report.py --backend coverage/backend --frontend coverage/frontend/lcov.info \
+            --pulumi coverage/pulumi --skipped "$SKIPPED" --revision "$REVISION" \
+            --output coverage-report.md --badge-json coverage-badge.json
+          cat coverage-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post or update the sticky PR comment
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          marker='<!-- antagonist-coverage-report -->'
+          id=$(gh api --paginate "repos/$REPO/issues/$PR/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\"))) | .id" | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$REPO/issues/comments/$id" -F body=@coverage-report.md > /dev/null
+          else
+            gh api --method POST "repos/$REPO/issues/$PR/comments" -F body=@coverage-report.md > /dev/null
+          fi
+      # Shields "endpoint" JSON for the backend total. Nothing publishes it; a
+      # README badge could later point https://img.shields.io/endpoint?url=... at
+      # a hosted copy of this file (for example a gist or GitHub Pages).
+      - uses: actions/upload-artifact@v4
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        with:
+          name: coverage-badge
+          path: coverage-badge.json
+          if-no-files-found: warn
+
+  # The one check for branch protection: fails when change detection or any
+  # test job failed or was cancelled; jobs skipped as unchanged count as passed.
+  tests-passed:
+    needs: [changes, lint, ere-offline, data-integrity, offline, backend-coverage, infrastructure,
+            frontend-coverage, frontend-browser, frontend-integration, frontend-security]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require success or skipped for every job
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          if [ "$(echo "$RESULTS" | jq -r '.changes.result')" != success ]; then
+            echo "::error::Change detection did not succeed, so no area was tested."
+            exit 1
+          fi
+          bad=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key] | join(", ")')
+          if [ -n "$bad" ]; then
+            echo "::error::Failed or cancelled: $bad"
+            exit 1
+          fi

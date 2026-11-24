@@ -4,23 +4,23 @@ This does not rerun Jev/FRED or mutate a job. It is not full-pipeline acceptance
 Use the original cumulative validation ledger; failures retain reservations.
 """
 import argparse
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from threading import Event
 from time import monotonic
 from uuid import uuid4
 
-from discussion_validation_budget import ValidationBudget, BudgetedGenerator
+from discussion_validation_budget import BudgetedGenerator, ValidationBudget
 from evaluate_discussion_live import RecordingGenerator, save
 
 
 class ReplayControl:
     def __init__(self, seconds):
         self.deadline = monotonic() + seconds
-        self.deadline_at = (datetime.now(timezone.utc) + timedelta(seconds=seconds)).isoformat()
+        self.deadline_at = (datetime.now(UTC) + timedelta(seconds=seconds)).isoformat()
         self.cancel_event = Event()
         self.calls = []
 
@@ -62,8 +62,8 @@ def main():
         parser.error("Component validation is not a Cloud Run entrypoint")
     if not args.budget_ledger.is_file():
         parser.error("Reuse the existing cumulative validation ledger")
-    from antagonist_contracts.discussion import DiscussionResult
     from antagonist_api.discussion.generation import GenerationClient, generate_role
+    from antagonist_contracts.discussion import DiscussionResult
     data = args.job.read_bytes()
     if len(data) > 2_000_000:
         parser.error("Recorded job exceeds validation input bound")
@@ -76,7 +76,7 @@ def main():
     generator = RecordingGenerator(generator, args.output)
     control = ReplayControl(min(client.timeout, 900))
     save(args.output / "manifest.json", {
-        "started_at": datetime.now(timezone.utc).isoformat(),
+        "started_at": datetime.now(UTC).isoformat(),
         "evidence_class": "real-provider generation component replay",
         "independent_acceptance": False, "full_pipeline": False,
         "source_job_sha256": hashlib.sha256(data).hexdigest(),

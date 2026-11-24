@@ -1,8 +1,10 @@
 """Live catalog coverage without fetching numerical observations."""
 
 import os
+
 import httpx
 import pytest
+
 from antagonist_ml.catalog import CATALOG
 
 

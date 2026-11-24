@@ -6,7 +6,11 @@ from fractions import Fraction
 from itertools import product
 
 from antagonist_contracts import Calculation, ClaimResult, Reason
-from antagonist_ml.inference.check_periods import observation_day, reading_days, required_observations
+from antagonist_ml.inference.check_periods import (
+    reading_days,
+    required_observations,
+)
+
 from ..catalog import CATALOG, valid_value
 from .quantitative_verifier import abstain, decimal_text
 
@@ -112,7 +116,8 @@ def verify_check(claim, evidence):
                 if check.left.transform == "level" and catalog[left]["units"] != catalog[right]["units"]:
                     units = [catalog[s]["units"].lower() for s in (left, right)]
                     if all(u in ("millions of dollars", "billions of dollars") for u in units):
-                        b *= unit_scale(catalog[left]); a *= unit_scale(catalog[right])
+                        b *= unit_scale(catalog[left])
+                        a *= unit_scale(catalog[right])
                         difference_units = "U.S. dollars"
                     elif {left, right} != {"JTSJOL", "UNEMPLOY"}:
                         return stop("UNIT_MISMATCH", "Cross-series unit conversion is not reviewed for these metrics.")

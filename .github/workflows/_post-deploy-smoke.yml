@@ -1,0 +1,114 @@
+# Reusable workflow: smoke-tests deployed dev services with scripts/post_deploy_smoke.py. Called by deploy-*.yml and post-deploy-smoke.yml.
+# Needs, set by the caller or the repository:
+#   - Input checks: comma list of web, api, rag, ere (for example api,web).
+#   - Repo variables GCP_WORKLOAD_IDENTITY_PROVIDER and GCP_DEPLOY_SERVICE_ACCOUNT, plus the
+#     optional PULUMI_ORG (default pamelafahimhlaing-gmail-com-org), as in _pulumi-up.yml.
+#   - Repo secret PULUMI_ACCESS_TOKEN (read-only use: stack outputs).
+#   - Caller permissions: contents: read and id-token: write (no permissions are declared here).
+# The rag and ere checks send a Google ID token for the deploy service account, which the WIF attribute
+# condition in infra/ci/pulumi only issues on refs/heads/main. Runs from other refs can still run the
+# web and api checks, which need no GCP credentials. The ERE url output is absent until an ERE bundle
+# is promoted; the script then reports SKIP for ere.
+name: Post-deploy smoke
+on:
+  workflow_call:
+    inputs:
+      checks:
+        description: Comma list of checks to run (web, api, rag, ere)
+        type: string
+        required: true
+    secrets:
+      PULUMI_ACCESS_TOKEN:
+        required: true
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PULUMI_STACK: ${{ vars.PULUMI_ORG || 'pamelafahimhlaing-gmail-com-org' }}/dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pulumi CLI
+        uses: pulumi/actions@v6
+      - name: Read stack outputs
+        id: outputs
+        shell: bash
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          CHECKS: ${{ inputs.checks }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$CHECKS" =~ ^[a-z,]+$ ]]; then
+            echo "::error::checks must match ^[a-z,]+\$"
+            exit 1
+          fi
+          has() { [[ ",$CHECKS," == *",$1,"* ]]; }
+          web_url=''
+          api_url=''
+          rag_url=''
+          ere_url=''
+          # The web check reads the API url and the api check uses the web url as its CORS origin.
+          if has web || has api; then
+            web_url="$(pulumi stack output url --stack "$PULUMI_STACK" --cwd apps/pulumi)"
+            api_url="$(pulumi stack output url --stack "$PULUMI_STACK" --cwd services/api/pulumi)"
+          fi
+          if has rag; then
+            rag_url="$(pulumi stack output url --stack "$PULUMI_STACK" --cwd services/rag_api/pulumi)"
+          fi
+          if has ere; then
+            # The url output is absent until an ERE bundle is promoted; an empty value lets the
+            # script SKIP ere. Reading all outputs as JSON keeps real Pulumi errors (token, stack) fatal.
+            ere_outputs="$(pulumi stack output --json --stack "$PULUMI_STACK" --cwd services/ere/pulumi)"
+            ere_url="$(jq -r '.url // empty' <<<"$ere_outputs")"
+          fi
+          {
+            echo "web_url=$web_url"
+            echo "api_url=$api_url"
+            echo "rag_url=$rag_url"
+            echo "ere_url=$ere_url"
+          } >> "$GITHUB_OUTPUT"
+      - name: Authenticate for RAG
+        id: rag-auth
+        if: contains(format(',{0},', inputs.checks), ',rag,') && steps.outputs.outputs.rag_url != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          token_format: id_token
+          id_token_audience: ${{ steps.outputs.outputs.rag_url }}
+          id_token_include_email: true
+          create_credentials_file: false
+      - name: Authenticate for ERE
+        id: ere-auth
+        if: contains(format(',{0},', inputs.checks), ',ere,') && steps.outputs.outputs.ere_url != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          token_format: id_token
+          id_token_audience: ${{ steps.outputs.outputs.ere_url }}
+          id_token_include_email: true
+          create_credentials_file: false
+      - name: Mask ID tokens
+        shell: bash
+        env:
+          RAG_ID_TOKEN: ${{ steps.rag-auth.outputs.id_token }}
+          ERE_ID_TOKEN: ${{ steps.ere-auth.outputs.id_token }}
+        run: |
+          # The auth action already masks these; this is defense in depth.
+          if [[ -n "$RAG_ID_TOKEN" ]]; then echo "::add-mask::$RAG_ID_TOKEN"; fi
+          if [[ -n "$ERE_ID_TOKEN" ]]; then echo "::add-mask::$ERE_ID_TOKEN"; fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Smoke checks
+        shell: bash
+        env:
+          CHECKS: ${{ inputs.checks }}
+          WEB_URL: ${{ steps.outputs.outputs.web_url }}
+          API_URL: ${{ steps.outputs.outputs.api_url }}
+          RAG_URL: ${{ steps.outputs.outputs.rag_url }}
+          ERE_URL: ${{ steps.outputs.outputs.ere_url }}
+          RAG_ID_TOKEN: ${{ steps.rag-auth.outputs.id_token }}
+          ERE_ID_TOKEN: ${{ steps.ere-auth.outputs.id_token }}
+        run: python scripts/post_deploy_smoke.py --check "$CHECKS"

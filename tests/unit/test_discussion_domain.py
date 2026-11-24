@@ -1,23 +1,36 @@
 """Domain boundaries exercised without inference providers or golden runtime data."""
-from contextlib import contextmanager
-from copy import deepcopy
-from datetime import datetime, timezone, timedelta
-from types import SimpleNamespace
 import json
+from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
-from antagonist_contracts import TimeContext
-from antagonist_contracts.discussion import DiscussionRequest, DiscussionSourceRecord, DiscussionRole
-from antagonist_ml.inference.argument_prompts import attribute_request, tokens
-from antagonist_ml.inference.discussion_classification import classification_request, classify_source
+
 from antagonist_api.discussion.engine import DiscussionEngine, assemble_records
 from antagonist_api.discussion.generation import (
-    GenerationClient, GenerationError, generate_role, messages_for, output_schema,
-    parse_json, vertex_schema, evidence_view,
+    GenerationClient,
+    GenerationError,
+    evidence_view,
+    generate_role,
+    messages_for,
+    output_schema,
+    parse_json,
+    vertex_schema,
 )
 from antagonist_api.orchestration.verification_context import VerificationContext
+from antagonist_contracts import TimeContext
+from antagonist_contracts.discussion import (
+    DiscussionRequest,
+    DiscussionRole,
+    DiscussionSourceRecord,
+)
+from antagonist_ml.inference.argument_prompts import attribute_request
+from antagonist_ml.inference.discussion_classification import (
+    classification_request,
+    classify_source,
+)
 
 
 class Control:
@@ -259,7 +272,7 @@ def test_source_classification_keeps_emoji_and_does_not_verify(submission):
 
 
 def test_shared_context_pins_time_ids_and_charges_every_fred_attempt():
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     job = {"id": "job", "input_revision": "revision", "deadline_at": (now + timedelta(minutes=30)).isoformat(),
         "time_context": TimeContext(analyzed_at=now, reference_date="2026-10-18", time_zone="UTC", reference_source="user_supplied").model_dump(mode="json")}
     control = Control()
@@ -267,7 +280,8 @@ def test_shared_context_pins_time_ids_and_charges_every_fred_attempt():
     b = VerificationContext(job, "post", control)
     assert a.analysis_id == b.analysis_id
     assert a.time_context.reference_date.isoformat() == "2026-10-18"
-    a.before_fred(); a.before_fred()
+    a.before_fred()
+    a.before_fred()
     assert control.charges == [("fred_requests", 1), ("fred_requests", 1)]
     control.cancel = True
     with pytest.raises(RuntimeError):
@@ -277,8 +291,11 @@ def test_shared_context_pins_time_ids_and_charges_every_fred_attempt():
 
 def test_calculated_decline_magnitude_is_not_new_arithmetic():
     from decimal import Decimal
-    from types import SimpleNamespace
-    from antagonist_api.discussion.generation import cited_change_magnitude, numeric_values
+
+    from antagonist_api.discussion.generation import (
+        cited_change_magnitude,
+        numeric_values,
+    )
     calculation = SimpleNamespace(result="-2.2")
     # Actual first integrated arbiter phrasing; its cited delta stores the sign.
     assert cited_change_magnitude(calculation) == {Decimal("2.2")}
@@ -292,7 +309,11 @@ def test_calculated_decline_magnitude_is_not_new_arithmetic():
 
 def test_bound_unresolved_assertion_numbers_can_be_attributed_but_not_invented():
     from types import SimpleNamespace as Obj
-    from antagonist_api.discussion.generation import semantic_safeguards, GenerationError
+
+    from antagonist_api.discussion.generation import (
+        GenerationError,
+        semantic_safeguards,
+    )
     source = Obj(source=Obj(id="c1"), mentions=[Obj(binding_status="bound", statement_id="C1", text="Unemployment fell from 13.2% to 11%.")],
                  analysis=Obj(claim_results=[], executions=[Obj(statement_id="C1", reason="Needs dates and geography.")]))
     record = Obj(sources=[source], citations=[Obj(id="claim:c1:C1", kind="claim", source_id="c1", statement_id="C1")])
@@ -306,6 +327,7 @@ def test_bound_unresolved_assertion_numbers_can_be_attributed_but_not_invented()
 
 def test_explicit_ere_display_rounding_does_not_allow_new_numbers():
     from decimal import Decimal
+
     from antagonist_api.discussion.generation import cited_roundings
     values = {Decimal("0.48475")}
     assert cited_roundings("approximately 0.48 percent", values) == {Decimal("0.48")}
@@ -324,6 +346,7 @@ def test_explicit_ere_display_rounding_does_not_allow_new_numbers():
 ])
 def test_two_decimal_calculation_display_only(prose, accepted):
     from decimal import Decimal
+
     from antagonist_api.discussion.generation import cited_calculation_displays
     expected = {Decimal("0.48")} if accepted else set()
     assert cited_calculation_displays(prose, {Decimal("0.48475")}) == expected
@@ -360,8 +383,10 @@ def test_actual_v5_support_numeric_rejection_regression_and_typed_relation():
 
 
 def test_known_normative_factual_status_regression_is_withheld(record):
-    from antagonist_api.discussion.generation import semantic_safeguards, GenerationError
-    from antagonist_contracts.discussion import DiscussionRole
+    from antagonist_api.discussion.generation import (
+        GenerationError,
+        semantic_safeguards,
+    )
     text = role_text(record)
     text["contributions"][0]["assessment"]["text"] = "This remains an unverified value preference."
     role = DiscussionRole(role="oppose", status="completed", **text, model="fixture", prompt_version="fixture",
@@ -408,6 +433,7 @@ def test_gate_interpretations_keep_review_and_engine_capability_separate(gate, c
 ])
 def test_unresolved_gate_does_not_become_unsupported_capability(prose):
     from types import SimpleNamespace as Obj
+
     from antagonist_api.discussion.generation import semantic_safeguards
     relation = Obj(link_id="L1", gate="unresolved", model_dump=lambda **_: {"gate": "unresolved"})
     source = Obj(source=Obj(id="post"), analysis=Obj(relationships=[relation]))
@@ -429,7 +455,11 @@ def test_unresolved_gate_does_not_become_unsupported_capability(prose):
 ])
 def test_observed_authority_comparison_requires_the_actual_checked_citation(prose):
     from types import SimpleNamespace as Obj
-    from antagonist_api.discussion.generation import semantic_safeguards, GenerationError
+
+    from antagonist_api.discussion.generation import (
+        GenerationError,
+        semantic_safeguards,
+    )
     source = Obj(source=Obj(id="c1"), mentions=[Obj(binding_status="bound", statement_id="C1", text="Unemployment fell.")],
                  analysis=Obj(claim_results=[], executions=[Obj(statement_id="C1", reason="Needs clarification.")]))
     record = Obj(sources=[source], citations=[Obj(id="claim:c1:C1", kind="claim", source_id="c1", statement_id="C1")])
@@ -458,8 +488,8 @@ def test_failed_checkpoints_preserve_sources_and_error_codes(submission):
 
 
 def test_verified_source_handoff_uses_exact_bound_spans(monkeypatch):
-    from tests.argument_helpers import replay_pipeline, RECORDINGS, NOW
     from antagonist_ml.inference.time_resolution import time_context
+    from tests.argument_helpers import NOW, RECORDINGS, replay_pipeline
     actual, _ = replay_pipeline("ARG-006", monkeypatch)
     text = RECORDINGS["graphs"]["ARG-006"]["prediction"]["submitted_text"]
     submission = DiscussionRequest(main_post={"id": "post", "author": "A", "text": text}, reference_date="2026-10-18")
@@ -467,7 +497,7 @@ def test_verified_source_handoff_uses_exact_bound_spans(monkeypatch):
     mentions = [{"id": f"post:{s['id']}", "source_id": "post", **{k: s[k] for k in ("text", "start", "end")},
         "attribution": "self", "attributed_source_id": "post", "endorsement": "asserted", "stance": "supports"}
         for s in graph["statements"]]
-    job = {"id": "job", "input_revision": "revision", "deadline_at": (datetime.now(timezone.utc)+timedelta(minutes=20)).isoformat(),
+    job = {"id": "job", "input_revision": "revision", "deadline_at": (datetime.now(UTC)+timedelta(minutes=20)).isoformat(),
            "request": submission.model_dump(mode="json"), "time_context": time_context("2026-10-18", "UTC", NOW).model_dump(mode="json"),
            "checkpoints": {"classify:post": {"classification": {"status": "complete"}, "mentions": mentions}}}
     result = DiscussionEngine(pipeline=actual).run_stage(job, "verify:post", Control())

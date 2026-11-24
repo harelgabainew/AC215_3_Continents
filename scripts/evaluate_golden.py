@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
@@ -238,7 +238,7 @@ def main() -> int:
     api_ready = request(args.base_url, "/api/v1/ready")
     if not api_ready["ready"] or api_ready["mode"] != "live":
         raise ValueError("Full live analysis readiness failed")
-    started_at = datetime.now(timezone.utc).isoformat()
+    started_at = datetime.now(UTC).isoformat()
     results = evaluate(
         cases,
         lambda text: request(
@@ -259,7 +259,7 @@ def main() -> int:
     report = {
         "evaluation_kind": "reused_team_golden_raw_text_end_to_end_not_held_out",
         "started_at": started_at,
-        "finished_at": datetime.now(timezone.utc).isoformat(),
+        "finished_at": datetime.now(UTC).isoformat(),
         "checkout_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
