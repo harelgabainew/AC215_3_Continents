@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import (
+    AfterValidator,
     AwareDatetime,
     BaseModel,
     ConfigDict,
@@ -17,7 +18,19 @@ from pydantic import (
 from .argument import Argument, RelationshipAssessment, StatementExecution
 
 SCHEMA_VERSION = "0.10.0"
-DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
+
+
+def _require_ascii(value: str) -> str:
+    # pydantic's regex \d matches every Unicode digit, but the published JSON schema
+    # pattern is ASCII-only in ECMAScript clients. Keep the schema text and close the gap here.
+    if not value.isascii():
+        raise ValueError("decimal text must contain only ASCII digits")
+    return value
+
+
+DecimalText = Annotated[
+    str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$"), AfterValidator(_require_ascii)
+]
 
 
 class Contract(BaseModel):

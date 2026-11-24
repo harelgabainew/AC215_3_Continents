@@ -32,6 +32,18 @@ def encode(value):
     return text
 
 
+def decode(raw, extract=None):
+    """Decode a stored document; malformed data is a storage failure, not a caller bug."""
+    try:
+        return json.loads(extract(raw) if extract else raw)
+    except (ValueError, KeyError, TypeError):
+        raise StoreUnavailable("Discussion storage returned invalid data") from None
+
+
+def firestore_payload(response):
+    return response.json()["fields"]["payload"]["stringValue"]
+
+
 class SQLiteDocuments:
     def __init__(self, path):
         self.path = str(path)
@@ -55,7 +67,7 @@ class SQLiteDocuments:
     def read(self, key):
         with self.connection() as db:
             row = db.execute("SELECT payload FROM documents WHERE id=?", (key,)).fetchone()
-            return json.loads(row[0]) if row else None
+            return decode(row[0]) if row else None
 
     def transact(self, keys, change):
         with self.connection() as db:
@@ -64,7 +76,7 @@ class SQLiteDocuments:
                 values = {}
                 for key in keys:
                     row = db.execute("SELECT payload FROM documents WHERE id=?", (key,)).fetchone()
-                    values[key] = json.loads(row[0]) if row else None
+                    values[key] = decode(row[0]) if row else None
                 writes, result = change(deepcopy(values))
                 for key, value in writes.items():
                     if key not in keys:
@@ -137,10 +149,7 @@ class FirestoreDocuments:
         response = self._request("GET", f"/{self.collection}/{quote(key, safe='')}", allowed=(404,))
         if response.status_code == 404:
             return None
-        try:
-            return json.loads(response.json()["fields"]["payload"]["stringValue"])
-        except (ValueError, KeyError, TypeError):
-            raise StoreUnavailable("Discussion storage returned invalid data") from None
+        return decode(response, firestore_payload)
 
     def transact(self, keys, change):
         for _attempt in range(4):
@@ -150,7 +159,7 @@ class FirestoreDocuments:
                 values = {}
                 for key in keys:
                     response = self._request("GET", f"/{self.collection}/{quote(key, safe='')}", params={"transaction": transaction}, allowed=(404,))
-                    values[key] = None if response.status_code == 404 else json.loads(response.json()["fields"]["payload"]["stringValue"])
+                    values[key] = None if response.status_code == 404 else decode(response, firestore_payload)
                 writes, result = change(deepcopy(values))
                 operations = []
                 for key, value in writes.items():

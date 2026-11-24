@@ -520,8 +520,6 @@ def test_redact_replaces_registered_values_in_any_context():
     pytest.param("sec\\ret-value-123", id="backslash"),
     pytest.param("secret-v\u00e9lue-123", id="non-ascii"),
 ])
-@pytest.mark.xfail(strict=True, reason="redact() runs after json.dumps, so a registered secret containing a "
-                   "character that JSON escapes is not matched literally and leaks into the log line")
 def test_registered_secret_with_json_escaped_character_is_redacted(log, capsys, secret):
     common.redact_value(secret)
     log.info("value is %s", secret)

@@ -314,7 +314,9 @@ def test_observation_value_is_required_even_though_it_may_be_null():
     assert {"type": "null"} in schema["properties"]["value"]["anyOf"]
 
 
-@pytest.mark.parametrize("value", ["0", "-0.0", "4.10", "007", "-1.5", "1234567.890"])
+@pytest.mark.parametrize(
+    "value", ["0", "10", "1.5", "-0.25", "-0.0", "4.10", "007", "-1.5", "1234567.890"]
+)
 def test_observation_value_text_is_preserved_verbatim(value):
     observation = Observation(**observation_data(value=value))
     assert observation.value == value
@@ -332,14 +334,6 @@ def test_observation_value_rejects_non_decimal_text(value):
     assert single_error(excinfo) == (("value",), "string_pattern_mismatch")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "DecimalText uses \\d, which pydantic's Rust regex matches against all Unicode "
-        "digits, so Observation(value='\u0661') validates although JSON-schema consumers "
-        "(ECMAScript \\d is ASCII only) would reject the same published pattern"
-    ),
-)
 def test_observation_value_rejects_non_ascii_digits():
     with pytest.raises(ValidationError):
         Observation(**observation_data(value="\u0661.\u0665"))
