@@ -362,6 +362,13 @@ the same digest. The runtime patch list therefore also pins `libxslt` 1.1.43-r4,
 The existing high/critical scan gate and unprivileged runtime remain unchanged;
 no advisory is suppressed.
 
+On November 25 the web image build failed in CI with "unable to select packages":
+Alpine's v3.24 repository keeps only the newest build of each package and had
+replaced the pinned `nginx` 1.30.7-r0 and `libexpat` 2.10.0-r0 with `nginx`
+1.30.8-r0 and `libexpat` 2.11.0-r0. The runtime stage now pins those two versions;
+the other pins were still served. Exact pins break the build each time Alpine
+replaces one, until a newer reviewed stable digest lets them be removed.
+
 ## Single-person arguments
 
 The Single claim tab now submits one person's argument, potentially with multiple
