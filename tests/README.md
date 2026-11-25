@@ -285,9 +285,13 @@ The [CI workflow](../.github/workflows/test.yml) defines `lint`, `data-integrity
 and `tests-passed` jobs. On pull requests, `changes` runs each test job only when
 files it builds or tests changed (backend, data, frontend, lint or a Pulumi
 directory), and the coverage comment marks unchanged areas as skipped. Manual runs
-and edits to shared wiring run everything. The workflow has no `push` trigger, so a
-merge to `main` does not repeat the pull request run; start it by hand from the
-Actions tab to test `main` or a branch without a pull request. `tests-passed` is the
+and edits to shared wiring run everything. Every push to `main` also starts the
+workflow, as the MS4 requirement for automatic tests on every commit or pull request
+asks: `changes` skips all test jobs when GitHub links the pushed commit to a merged
+pull request (its pull request run already tested it) and runs everything for a
+commit pushed straight to `main`, or when that lookup fails. The run summary names
+the pull request that covered a skipped push. Start the workflow by hand from the
+Actions tab to test a branch without a pull request. `tests-passed` is the
 single check to require in branch protection. See
 [CONTRIBUTING.md](../CONTRIBUTING.md#validation-before-publication).
 The data-integrity job
