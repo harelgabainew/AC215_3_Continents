@@ -8,9 +8,7 @@ from pathlib import Path
 
 from scripts.coverage_report import (
     MARKER,
-    Stats,
     badge,
-    badge_endpoint,
     color_for,
     load_pulumi,
     main,
@@ -82,7 +80,7 @@ class LcovTests(unittest.TestCase):
                 (directory / "lcov.info").write_text("SF:x.js\n" + text, encoding="utf-8")
             programs = load_pulumi(root)
             self.assertEqual(list(programs), ["api", "rag"])
-            markdown, _ = render(None, None, root)
+            markdown = render(None, None, root)
             self.assertIn("| Pulumi | █████░░░░░ 50.0% | 10/20 |", markdown)
             self.assertIn("&nbsp;&nbsp;↳ rag | ██████████ 100.0% | 10/10 |", markdown)
             self.assertIn("&nbsp;&nbsp;↳ api | ░░░░░░░░░░ 0.0% | 0/10 |", markdown)
@@ -123,7 +121,7 @@ class CoverageFixture(unittest.TestCase):
 
 class RenderTests(CoverageFixture):
     def test_full_render(self):
-        markdown, total = render(self.backend, self.frontend, self.pulumi, "0123456789abcdef")
+        markdown = render(self.backend, self.frontend, self.pulumi, "0123456789abcdef")
         lines = markdown.splitlines()
         self.assertEqual(lines[0], MARKER)
         self.assertEqual(lines[1], "### Coverage")
@@ -141,17 +139,15 @@ class RenderTests(CoverageFixture):
         self.assertLess(markdown.index("low.py"), markdown.index("services/rag_api/api.py"))
         self.assertIn("Commit `0123456`", markdown)
         self.assertIn("backend-coverage job", lines[-1])
-        self.assertEqual(total.covered, 8)
-        self.assertEqual(markdown, render(self.backend, self.frontend, self.pulumi, "0123456789abcdef")[0])
+        self.assertEqual(markdown, render(self.backend, self.frontend, self.pulumi, "0123456789abcdef"))
 
     def test_failed_floor(self):
         self.write_summary(False)
-        markdown, _ = render(self.backend, None, None)
+        markdown = render(self.backend, None, None)
         self.assertIn("❌ < 50%", markdown)
 
     def test_missing_components_render_na(self):
-        markdown, total = render(None, None, None)
-        self.assertIsNone(total)
+        markdown = render(None, None, None)
         self.assertEqual(markdown.count("lightgrey"), 6)
         self.assertIn("| Backend total | n/a | n/a | n/a | report missing |", markdown)
         self.assertIn("| Frontend | n/a | n/a | n/a | report missing |", markdown)
@@ -160,17 +156,16 @@ class RenderTests(CoverageFixture):
 
     def test_missing_summary_falls_back_to_coverage_json(self):
         (self.backend / "summary.json").unlink()
-        markdown, total = render(self.backend, None, None)
-        self.assertEqual((total.covered, total.total), (8, 13))
+        markdown = render(self.backend, None, None)
         self.assertIn("| Backend total | ██████░░░░ 61.5% | 8/13 | 61.1% (11/18) | gate summary missing |", markdown)
         self.assertIn("| Frontend | n/a |", markdown)
 
     def test_missing_one_backend_component(self):
         (self.backend / "rag" / "coverage.json").unlink()
-        markdown, _ = render(self.backend, None, None)
+        markdown = render(self.backend, None, None)
         self.assertIn("| RAG | ███████░░░ 66.7% | 2/3 | n/a | — |", markdown)  # gated line total from summary
         (self.backend / "summary.json").unlink()
-        markdown, _ = render(self.backend, None, None)
+        markdown = render(self.backend, None, None)
         self.assertIn("| RAG | n/a | n/a | n/a | report missing |", markdown)
 
     def test_malformed_inputs_do_not_raise(self):
@@ -184,8 +179,7 @@ class SkippedTests(CoverageFixture):
     SKIP = "skipped, no changes"
 
     def test_skipped_backend_ignores_present_data(self):
-        markdown, total = render(self.backend, self.frontend, self.pulumi, skipped=frozenset({"backend"}))
-        self.assertIsNone(total)
+        markdown = render(self.backend, self.frontend, self.pulumi, skipped=frozenset({"backend"}))
         for label in ("Backend total", "API", "RAG", "ERE"):
             self.assertIn(f"| {label} | {self.SKIP} | — | — | {self.SKIP} |", markdown)
             self.assertIn(f"![{label} coverage](https://img.shields.io/badge/{label.replace(' ', '%20')}-skipped-lightgrey)",
@@ -198,15 +192,14 @@ class SkippedTests(CoverageFixture):
         self.assertIn("_Skipped as unchanged in this PR: Backend._", markdown)
 
     def test_skipped_frontend(self):
-        markdown, total = render(self.backend, self.frontend, self.pulumi, skipped=frozenset({"frontend"}))
-        self.assertEqual(total.covered, 8)
+        markdown = render(self.backend, self.frontend, self.pulumi, skipped=frozenset({"frontend"}))
         self.assertIn(f"| Frontend | {self.SKIP} | — | — | {self.SKIP} |", markdown)
         self.assertIn("![Frontend coverage](https://img.shields.io/badge/Frontend-skipped-lightgrey)", markdown)
         self.assertIn("| Backend total | ██████░░░░ 61.5%", markdown)
         self.assertIn("_Skipped as unchanged in this PR: Frontend._", markdown)
 
     def test_skipped_infrastructure_has_no_program_rows(self):
-        markdown, _ = render(self.backend, self.frontend, self.pulumi, skipped=frozenset({"infrastructure"}))
+        markdown = render(self.backend, self.frontend, self.pulumi, skipped=frozenset({"infrastructure"}))
         self.assertIn(f"| Pulumi | {self.SKIP} | — | — | {self.SKIP} |", markdown)
         self.assertIn("![Pulumi coverage](https://img.shields.io/badge/Pulumi-skipped-lightgrey)", markdown)
         self.assertNotIn("↳", markdown)
@@ -215,40 +208,33 @@ class SkippedTests(CoverageFixture):
         self.assertIn("_Skipped as unchanged in this PR: Pulumi._", markdown)
 
     def test_note_lists_areas_in_fixed_order_and_is_absent_when_nothing_skipped(self):
-        markdown, _ = render(None, None, None, skipped=frozenset({"infrastructure", "backend"}))
+        markdown = render(None, None, None, skipped=frozenset({"infrastructure", "backend"}))
         self.assertIn("_Skipped as unchanged in this PR: Backend, Pulumi._", markdown)
         self.assertLess(markdown.index("![Pulumi coverage]"), markdown.index("_Skipped as unchanged"))
         self.assertLess(markdown.index("_Skipped as unchanged"), markdown.index("| Component |"))
-        self.assertNotIn("Skipped as unchanged", render(self.backend, self.frontend, self.pulumi)[0])
-        self.assertNotIn("Skipped as unchanged", render(None, None, None, skipped=frozenset())[0])
+        self.assertNotIn("Skipped as unchanged", render(self.backend, self.frontend, self.pulumi))
+        self.assertNotIn("Skipped as unchanged", render(None, None, None, skipped=frozenset()))
 
     def test_unskipped_missing_area_still_reports_missing(self):
-        markdown, _ = render(None, None, None, skipped=frozenset({"backend"}))
+        markdown = render(None, None, None, skipped=frozenset({"backend"}))
         self.assertIn("| Frontend | n/a | n/a | n/a | report missing |", markdown)
         self.assertIn("| Pulumi | n/a | n/a | n/a | report missing |", markdown)
         self.assertIn(f"| API | {self.SKIP} |", markdown)
 
     def test_all_skipped_is_deterministic(self):
         everything = frozenset({"backend", "frontend", "infrastructure"})
-        first = render(self.backend, self.frontend, self.pulumi, "abc1234", skipped=everything)[0]
-        self.assertEqual(first, render(self.backend, self.frontend, self.pulumi, "abc1234", skipped=everything)[0])
+        first = render(self.backend, self.frontend, self.pulumi, "abc1234", skipped=everything)
+        self.assertEqual(first, render(self.backend, self.frontend, self.pulumi, "abc1234", skipped=everything))
         self.assertEqual(first.count(self.SKIP), 12)
         self.assertIn("_Skipped as unchanged in this PR: Backend, Frontend, Pulumi._", first)
 
 
 class CliTests(unittest.TestCase):
-    def test_badge_endpoint(self):
-        self.assertEqual(badge_endpoint(Stats(713, 1000)),
-                         {"schemaVersion": 1, "label": "coverage", "message": "71.3%", "color": "green"})
-        self.assertEqual(badge_endpoint(None),
-                         {"schemaVersion": 1, "label": "coverage", "message": "n/a", "color": "lightgrey"})
-
     def test_main_writes_files_and_exits_zero_without_inputs(self):
         with tempfile.TemporaryDirectory() as temp:
-            output, badge_path = Path(temp) / "report.md", Path(temp) / "badge.json"
-            self.assertEqual(main(["--output", str(output), "--badge-json", str(badge_path)]), 0)
+            output = Path(temp) / "report.md"
+            self.assertEqual(main(["--output", str(output)]), 0)
             self.assertTrue(output.read_text(encoding="utf-8").startswith(MARKER))
-            self.assertEqual(json.loads(badge_path.read_text(encoding="utf-8"))["message"], "n/a")
 
     def test_parse_skipped(self):
         self.assertEqual(parse_skipped(""), frozenset())
@@ -269,17 +255,6 @@ class CliTests(unittest.TestCase):
             main(["--skipped", "backend,docs"])
         self.assertNotEqual(raised.exception.code, 0)
         self.assertIn("docs", stderr.getvalue())
-
-    def test_badge_endpoint_skipped(self):
-        skipped = {"schemaVersion": 1, "label": "coverage", "message": "skipped", "color": "lightgrey"}
-        self.assertEqual(badge_endpoint(Stats(713, 1000), skipped=True), skipped)
-        with tempfile.TemporaryDirectory() as temp:
-            badge_path = Path(temp) / "badge.json"
-            self.assertEqual(main(["--skipped", "backend", "--badge-json", str(badge_path), "--output",
-                                   str(Path(temp) / "r.md")]), 0)
-            self.assertEqual(json.loads(badge_path.read_text(encoding="utf-8")), skipped)
-            main(["--skipped", "frontend", "--badge-json", str(badge_path), "--output", str(Path(temp) / "r.md")])
-            self.assertEqual(json.loads(badge_path.read_text(encoding="utf-8"))["message"], "n/a")
 
     def test_badge_skipped(self):
         self.assertEqual(badge("API", 90, skipped=True),

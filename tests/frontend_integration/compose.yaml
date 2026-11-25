@@ -35,6 +35,10 @@ services:
       context: ../..
       dockerfile: apps/web/Dockerfile
       target: runtime
+      # CI sets WEB_GATE=build because its frontend-coverage job runs the web
+      # gate once per Tests run; local runs keep the full gate.
+      args:
+        WEB_GATE: ${WEB_GATE:-full}
     depends_on:
       api:
         condition: service_healthy
@@ -43,6 +47,8 @@ services:
       context: ../..
       dockerfile: apps/web/Dockerfile
       target: browser-tests
+      args:
+        WEB_GATE: ${WEB_GATE:-full}
     environment:
       PLAYWRIGHT_BASE_URL: http://web:8080
     depends_on:

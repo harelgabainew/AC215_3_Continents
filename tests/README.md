@@ -144,7 +144,7 @@ only, and the comment step cannot fail the job.
 | Input | Source | Enforcement |
 |---|---|---|
 | Backend (API, RAG, ERE) | `backend-coverage-*` artifacts and `summary.json` from `combine_backend_coverage.py` | Line floor of 50% stays enforced in `backend-coverage`, not here |
-| Frontend | `npm run test:coverage` in `apps/web` (Node built-in coverage, `lcov.info`), uploaded by the `frontend-coverage` job | None; informational |
+| Frontend | `npm run test:coverage` in `apps/web` (Node built-in coverage, `lcov.info`), uploaded by the `frontend-coverage` job, which also runs the contract, format, lint and type checks | None; informational |
 | Pulumi programs | `pulumi-coverage-<slug>` artifacts, one `lcov.info` per `infrastructure` matrix leg, produced by `node --experimental-test-coverage` over `tests/*.test.js` (skipped for a directory without such files) | None; the step is `continue-on-error` |
 
 The report has shields.io badges, a table with a text progress bar, covered/total
@@ -154,10 +154,6 @@ lowest-covered backend files. A missing component renders as `n/a` and never fai
 the build. The report is informational: it is not a second gate and does not change
 the backend denominator described above. `tests/unit/test_coverage_report.py` covers
 rendering and missing inputs.
-
-On pushes to `main` the job also uploads a `coverage-badge` artifact, a shields.io
-endpoint JSON (`schemaVersion`, `label`, `message`, `color`) for the backend total.
-Nothing publishes it yet, so no README badge reads it.
 
 ### Pulumi program tests
 
@@ -254,9 +250,15 @@ downloads. The separate `Reranker training environment` CI workflow runs them.
 Real short training,
 export and loading are recorded separately from these offline tests.
 
-The web image runs contract drift, formatting, lint, TypeScript, Node's built-in
-unit/render tests and the static production build before producing its Nginx
-runtime. Use Node 22 with `npm ci` and `npm run check` inside `apps/web`.
+A local build of the web image (`docker compose build web`) runs contract drift,
+formatting, lint, TypeScript, Node's built-in unit/render tests and the static
+production build before producing its Nginx runtime. Use Node 22 with `npm ci` and
+`npm run check` inside `apps/web`. In CI the image build argument `WEB_GATE=build`
+skips that gate and runs only the production build: the `frontend-coverage` job runs
+contract drift, formatting, lint, TypeScript and the unit tests (with coverage)
+natively, once per Tests run, instead of once in each Docker job. The isolated
+integration Compose project reads `WEB_GATE` from the environment and defaults to the
+full gate.
 
 ## Frontend workflow and production-path checks
 
@@ -282,8 +284,10 @@ The [CI workflow](../.github/workflows/test.yml) defines `lint`, `data-integrity
 `frontend-integration`, `frontend-security` and `coverage-report`, plus the `changes`
 and `tests-passed` jobs. On pull requests, `changes` runs each test job only when
 files it builds or tests changed (backend, data, frontend, lint or a Pulumi
-directory), and the coverage comment marks unchanged areas as skipped. Pushes to
-`main`, manual runs and edits to shared wiring run everything. `tests-passed` is the
+directory), and the coverage comment marks unchanged areas as skipped. Manual runs
+and edits to shared wiring run everything. The workflow has no `push` trigger, so a
+merge to `main` does not repeat the pull request run; start it by hand from the
+Actions tab to test `main` or a branch without a pull request. `tests-passed` is the
 single check to require in branch protection. See
 [CONTRIBUTING.md](../CONTRIBUTING.md#validation-before-publication).
 The data-integrity job

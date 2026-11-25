@@ -21,6 +21,15 @@ function createIngest({ project, region, repoRoot, apis, registry, network, chro
     // overrides the command. Target `cloudrun` is `runtime` plus the model files
     // (about 1.6 GB larger uncompressed); compose and CI keep `runtime`.
     const imageName = pulumi.interpolate`${registry.prefix}/rag`;
+    // Registry build cache, a separate tag in the same repository. It lets a CI
+    // runner (fresh each run, no local layer cache) reuse unchanged layers, above
+    // all the ~1.6 GB model layer. Best-effort: a missing cache ref only means a
+    // full build, and `ignoreError` keeps a failed export from failing the deploy,
+    // so a laptop `pulumi up` behaves as before. `max` also caches the
+    // intermediate stages; Artifact Registry needs the OCI image-manifest form.
+    // The provider always builds with a docker-container buildx builder (it creates
+    // one when the default is the plain `docker` driver), which can export cache.
+    const cacheRef = pulumi.interpolate`${imageName}:buildcache`;
     const image = new dockerBuild.Image("rag-image", {
         context: { location: repoRoot },
         dockerfile: { location: path.join(repoRoot, "services", "rag_api", "Dockerfile") },
@@ -29,6 +38,18 @@ function createIngest({ project, region, repoRoot, apis, registry, network, chro
         push: true,
         tags: [pulumi.interpolate`${imageName}:latest`],
         registries: registry.credentials,
+        cacheFrom: [{ registry: { ref: cacheRef } }],
+        cacheTo: [
+            {
+                registry: {
+                    ref: cacheRef,
+                    mode: dockerBuild.CacheMode.Max,
+                    imageManifest: true,
+                    ociMediaTypes: true,
+                    ignoreError: true,
+                },
+            },
+        ],
     });
     // Deploy by digest so every new image updates the job definition.
     const imageRef = pulumi.interpolate`${imageName}@${image.digest}`;

@@ -21,7 +21,7 @@ on:
         type: string
         default: ''
       post-deploy:
-        description: Bash script run in working-directory after a successful up
+        description: Bash script run in working-directory after a successful up; the step is skipped when empty
         type: string
         default: ''
       free-disk-space:

@@ -852,6 +852,24 @@ changes (`*.md`) never deploy.
 | [deploy-auth.yml](.github/workflows/deploy-auth.yml) | auth stack, then the API stack (allowlist) | `services/auth/pulumi` | `api` |
 | [deploy-web.yml](.github/workflows/deploy-web.yml) | web app on Firebase Hosting | `apps/web`, `apps/pulumi`, `packages/contracts/schemas` | `web`, `api` |
 
+In `deploy-data.yml` a `changes` job decides whether the ingest job runs. The job
+is idempotent, but a no-op run still costs about two minutes, so a push runs it only
+when a file that decides the index changed since the previous commit
+(`configs/chunking_policy.yaml`, `configs/fred_catalog.json`,
+`services/rag_api/{chroma_store,chunking,cleaning,catalog,ingest}.py`, `pyproject.toml`
+or `uv.lock`). A code-only change elsewhere (for example `api.py`) still rebuilds and
+redeploys the image and the RAG stack but skips ingest. `configs/catalog.yaml` feeds
+only query-time aliases, so it does not trigger ingest. A push with no usable previous
+commit runs it; a manual run runs it only when the `ingest` input is true. Bump
+`document_version` in `configs/chunking_policy.yaml` when a cleaning or chunking rule
+changes: the index identity does not see code changes, so without the bump the old
+index is reused. If a run that needed ingest fails before it, start the workflow
+manually with `ingest` set to true.
+
+The RAG image build keeps a registry cache (`rag:buildcache`), and the Dockerfile
+downloads the embedding model in a stage that only the modules `prefetch_model.py`
+imports invalidate, so a typical code-only deploy rebuilds a few small layers.
+
 All six workflows call [_pulumi-up.yml](.github/workflows/_pulumi-up.yml). It
 authenticates to Google Cloud through Workload Identity Federation, so no
 service account key is stored. It then runs the stack's Pulumi program tests

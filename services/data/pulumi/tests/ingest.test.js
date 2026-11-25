@@ -15,6 +15,12 @@ test("rag-image builds the cloudrun target and pushes to the data repository (mo
     assert.match(img.inputs.dockerfile.location, /services[\\/]rag_api[\\/]Dockerfile$/);
     assert.ok(path.isAbsolute(img.inputs.context.location));
     assert.deepEqual(img.inputs.tags, ["us-central1-docker.pkg.dev/test-project/antagonist-data/rag:latest"]);
+    // Best-effort registry build cache in the same repository.
+    const cache = "us-central1-docker.pkg.dev/test-project/antagonist-data/rag:buildcache";
+    assert.deepEqual(img.inputs.cacheFrom, [{ registry: { ref: cache } }]);
+    assert.deepEqual(img.inputs.cacheTo, [
+        { registry: { ref: cache, mode: "max", imageManifest: true, ociMediaTypes: true, ignoreError: true } },
+    ]);
     // The registry credentials contain the access token, so they are a secret.
     const creds = img.inputs.registries.value;
     assert.equal(creds[0].address, "us-central1-docker.pkg.dev");

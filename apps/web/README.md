@@ -227,8 +227,10 @@ docker compose up -d --no-deps web
 
 The frontend build checks contract drift, formatting, lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The unused legacy frontend was removed after reference and baseline checks; Git commit `a9f62a7` preserves it.
 
-The Firebase stack instead runs `npm ci` and `npm run build`; it does not run
-`npm run check` automatically. Run that gate separately before publication. The
+The Firebase stack runs `npm ci` and `npm run check` (`apps/pulumi/index.js`) before it
+uploads, so the deploy repeats the full gate. In CI the Docker builds pass
+`--build-arg WEB_GATE=build`, which replaces the gate in the image with the
+production build; the `frontend-coverage` job runs the gate natively instead. The
 [November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 documents Hosting, signed-in readiness and an authenticated API verdict, not a
 browser screenshot of a returned verdict or general model quality. Its RAG

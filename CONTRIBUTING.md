@@ -7,14 +7,14 @@ implemented behavior from demos, historical results and planned capabilities.
 ## Validation before publication
 
 Run the relevant checks in the [test guide](tests/README.md). The Tests workflow
-runs on pull requests, on pushes to `main` and on manual dispatch. Its first job,
-`changes`, decides which areas a pull request touched, and each test job runs only
+runs on pull requests and on manual dispatch; a push to `main` does not repeat the
+pull request run. Its first job, `changes`, decides which areas a pull request touched, and each test job runs only
 for its area: `lint`; `offline`, `ere-offline` and `backend-coverage` (backend);
 `data-integrity`; `frontend-coverage`, `frontend-browser`, `frontend-integration`
 and `frontend-security` (frontend); and `infrastructure`, a matrix with one check
 per changed Pulumi directory, named `infrastructure (<dir>)`. `coverage-report` posts
-the coverage comment. Markdown-only changes run no tests. Pushes to `main`, manual
-runs and changes to shared wiring (`test.yml`, `pytest.ini`, `ruff.toml`,
+the coverage comment. Markdown-only changes run no tests. Manual runs
+and changes to shared wiring (`test.yml`, `pytest.ini`, `ruff.toml`,
 `compose.yaml`, `.dockerignore` and the test-lane and coverage scripts) run every
 job. The final `tests-passed` job fails if any job failed and treats skipped jobs
 as passing; require only that check in branch protection. A branch without a pull
@@ -41,11 +41,12 @@ equivalent are documented in the [test guide](tests/README.md#offline-ere-checks
 The separate, path-filtered
 [reranker training workflow](.github/workflows/reranker-training.yml) checks the
 locked training environment and data boundaries offline.
-For frontend changes, run `npm run check` and `npm run audit:check` in `apps/web`,
-then the pinned browser checks and isolated production-path smoke test. Review
+For frontend changes, run `npm run check` and `npm run audit:check` in `apps/web`
+(in CI, `frontend-coverage` runs the checks natively once and the Docker jobs only
+build; `docker compose build web` still runs the full gate locally), then the pinned browser checks and isolated production-path smoke test. Review
 intentional screenshot changes; CI must not regenerate its own baselines.
 
-GitHub Actions runs on pushes and pull requests. On October 17, 2026, the private
+GitHub Actions runs the Tests workflow on pull requests and manual dispatch. On October 17, 2026, the private
 repository's plan returned HTTP 403 for branch protection. That dated result does
 not establish the current account settings. Verify checks before publishing, and
 claim required-check merge enforcement only when current settings confirm it.

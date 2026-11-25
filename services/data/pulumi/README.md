@@ -60,11 +60,24 @@ Chroma; the API does not read `CHROMA_URL` today.
   set, so the image is about 1.6 GB larger uncompressed (about 0.9 GB compressed)
   and neither the job nor the RAG service downloads the model (no Hugging Face
   rate limits). Do not set `HF_HOME` on the job or service; it would hide the
-  baked cache;
+  baked cache. The model is downloaded in its own Dockerfile stage that copies only
+  the modules `prefetch_model.py` imports, so a change to `api.py` or the reranker
+  does not re-download it;
+- a registry build cache for that image, the tag `rag:buildcache` in the same
+  repository (`cacheFrom`/`cacheTo`, `mode: max`, OCI image manifest as Artifact
+  Registry requires). It lets a CI runner, which has no local layer cache, reuse the
+  dependency and model layers. It is best-effort: with no cache tag yet, or if the
+  export fails (`ignoreError`), the build runs in full as before, so a laptop
+  `pulumi up` is unaffected. The provider builds with a `docker-container` buildx
+  builder (it creates one when only the default `docker` driver exists), which is
+  what allows cache export;
 - the service account `antagonist-ingest-run` with no project roles;
 - the Cloud Run job `antagonist-ingest` (2 vCPU, 8 GiB, one-hour timeout).
 
-`pulumi up` does not run the job.
+`pulumi up` does not run the job. The GitHub Actions deploy runs it only when the
+index inputs changed (see "Continuous deployment" in the root README); to run it
+yourself use `eval "$(pulumi stack output ingestCommand)"` below, or start the
+workflow manually with `ingest` set to true.
 
 ## Prerequisites
 
