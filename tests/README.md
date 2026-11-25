@@ -5,10 +5,68 @@ tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
+## Testing strategy
+
+Tests are layered, and the default is offline and deterministic. Unit and
+integration tests run in locked Docker images with the network disabled, so a pass
+does not depend on Jev, FRED, Vertex AI or Hugging Face being reachable. External
+providers are replaced by recorded responses, fakes or mocks. System tests drive the
+built frontend in a real browser. Tests that need the running stack or real providers
+are opt-in and no CI job runs them, so a CI pass is evidence about code paths, not
+about live model quality or provider availability.
+
+| Level | What it checks | Where | Tool | CI job | Run locally |
+|---|---|---|---|---|---|
+| Unit (backend) | One function or module at a time: grounding, calculations, the verifier, contracts, API and RAG routes with dependencies replaced, logging, authentication, reranker export and ERE selection | `tests/unit/`, `tests/contracts/`, `tests/ml/` | pytest | `offline`, `ere-offline` | `just test-api`, `just test-rag`, `just test-ml`, `just test-ml-ere` |
+| Unit (frontend) | Response mapping, request deadlines and cancellation, workflow state and rendered components | `apps/web/tests/*.test.mjs` | Node's built-in test runner | `frontend-coverage` | `npm test` in `apps/web` |
+| Unit (infrastructure) | Each Pulumi program's configuration and resource graph, without cloud credentials | `tests/` in each Pulumi directory | Node's built-in test runner with Pulumi mocks | `infrastructure` | `just test-infra` |
+| Integration | Several components together: the argument and Discussion pipelines through the API with recorded providers, retrieval over a real temporary Chroma store with a fake encoder, and the ERE service with its client | `tests/integration/`, `tests/ere/`, `golden_dataset/test_application.py` | pytest | `offline`, `ere-offline` | `just test-api`, `just test-rag`, `just test-ere` |
+| System | User flows in a browser. One suite runs the workflows on desktop and mobile Chromium with visual references and intercepted API responses. The other runs browser → Nginx → FastAPI → ERE in an isolated Compose stack with recorded Jev/FRED responses | `apps/web/tests/e2e/`, `apps/web/tests/integration/`, `tests/frontend_integration/` | Playwright | `frontend-browser`, `frontend-integration` | [Frontend workflow and production-path checks](#frontend-workflow-and-production-path-checks) |
+| Live (opt-in) | The running stack with real Jev, RAG and FRED | `tests/e2e/`, `tests/smoke/`, `tests/integration/test_catalog_retrieval.py` | pytest with `ANTAGONIST_LIVE_TESTS=1` | None | [tests/e2e](e2e/README.md), [tests/smoke](smoke/README.md) |
+
+The same workflow runs checks that are not test levels: `lint` (Ruff and the
+test-lane check), the frontend contract, format, lint and type checks in
+`frontend-coverage`, `data-integrity` (data manifest and DVC pointers),
+`frontend-security` (dependency audit and an image scan of the shipped Nginx image)
+and the runtime-image audits in `offline` and `ere-offline`.
+
+**Tools.** pytest runs every Python test through
+[scripts/test_lanes.py](../scripts/test_lanes.py), and coverage.py measures backend
+coverage. Ruff 0.17.6 lints Python. The frontend uses Node 22's built-in test runner
+and coverage, oxlint, oxfmt and the TypeScript compiler; Playwright 1.64.1 runs the
+browser suites in a pinned image. Pulumi programs use Node's test runner with Pulumi
+mocks. Docker and Compose provide the locked test images, and Trivy scans the web image.
+
+**Coverage.** CI measures line coverage of the API, RAG and ERE serving code and
+fails the `backend-coverage` job below 50%. `coverage-report` posts one table for
+backend, frontend and Pulumi coverage on each pull request. On November 25, 2026 the
+report on pull request #23 (commit `cc1017c`) showed 95.1% backend line coverage
+(3,255 of 3,421 lines): API 94.8%, RAG 96.3% and ERE 97.8%, with the frontend at
+88.1% and the Pulumi programs at 99.1%. Coverage is code exercised, not model
+accuracy. See [Backend coverage](#backend-coverage-and-discussion-infrastructure).
+
+**Run the tests yourself.** The offline lanes need Docker with Compose and `just` or
+`make`; there is no root Python environment. `check-all` also needs `uv` (Ruff and
+the lane check) and Node 22 (Pulumi tests), and `coverage` needs `uv`.
+
+```powershell
+just check-all          # or: make check-all. Ruff, lane check, every offline Docker lane, the frontend gate, Pulumi tests
+just test-api           # one lane; also test-rag, test-ml, test-ml-ere, test-ere, test-ere-pipeline
+just coverage           # backend coverage for the API, RAG and ERE, with the 50% floor
+make test-web-browser   # browser workflow and visual checks in the pinned Playwright image
+```
+
+For the frontend alone, run `npm ci` and `npm run check` in `apps/web`. The sections
+below give each lane's files, the browser and integration commands and the coverage
+rules; the [test map](#test-map) says what each test file checks.
+[CONTRIBUTING.md](../CONTRIBUTING.md#validation-before-publication) says when the CI
+workflow runs and which jobs a change triggers.
+
 ## Lint, test lanes and local gates
 
-Current implementation on branch `feature/more-testing`; these changes are not
-evidence of a GitHub run.
+Merged to `main` in pull request #18. Pull request #22's
+[Tests run](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/45440714060)
+on November 24, 2026 ran every Tests job and all of them passed.
 
 **Python lint.** The root [ruff.toml](../ruff.toml) is the only Python lint
 configuration. CI, `justfile` and `Makefile` pin Ruff 0.17.6 and run check mode only:
