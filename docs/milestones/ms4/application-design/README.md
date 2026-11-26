@@ -8,9 +8,9 @@
 [contract guide](../../../../packages/contracts/README.md) and the
 [API guide](../../../../services/api/README.md); where this page differs, they are right.
 
-**Slides:** [ms4-application-design-v2.pptx](ms4-application-design-v2.pptx), ten slides:
-a cover, one slide per section below, a second Technical Architecture slide (the
-deployment view) and a proposed Dockerfile-linting appendix.
+**Slides:** [ms4-application-design-v2.pptx](ms4-application-design-v2.pptx), nine slides:
+a cover, one slide per section below and a second Technical Architecture slide (the
+deployment view).
 Every slide includes speaker notes. The [original deck](ms4-application-design.pptx)
 is preserved.
 
@@ -114,12 +114,7 @@ Deployment view (cloud; local Compose runs the same services behind Nginx):
 | CI/CD | GitHub Actions; see [CI and testing](../ci-and-testing/README.md) |
 
 **Linting.** Ruff checks Python; oxlint checks frontend JavaScript/TypeScript.
-oxfmt formats the frontend, and TypeScript checks types. **Proposed addition:
-Hadolint** would check Dockerfiles and shell commands inside `RUN` instructions,
-alongside the existing tools. Hadolint is not configured in this repository or CI;
-this proposal adds no executed check. See the
-[proposed Dockerfile gate](../ci-and-testing/README.md#proposed-dockerfile-linting)
-and [Hadolint documentation](https://github.com/hadolint/hadolint).
+oxfmt formats the frontend, and TypeScript checks types.
 
 | Design pattern | Where |
 |---|---|
