@@ -1,6 +1,7 @@
 """Source-linked argument structure; extraction is not a truth assessment."""
 
 from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .ere import EREHistoricalAssessment, ERERequest, EREResponse
@@ -81,32 +82,32 @@ class Argument(Record):
                     raise ValueError("Unknown context reference")
                 if ref == c.id:
                     raise ValueError("Use self for own context")
-        if len({l.id for l in self.links}) != len(self.links):
+        if len({link.id for link in self.links}) != len(self.links):
             raise ValueError("Duplicate link IDs")
         seen = set()
-        for l in self.links:
+        for link in self.links:
             if (
-                l.conclusion_id not in ids
-                or not set(l.premise_ids) <= ids
-                or l.conclusion_id in l.premise_ids
+                link.conclusion_id not in ids
+                or not set(link.premise_ids) <= ids
+                or link.conclusion_id in link.premise_ids
             ):
                 raise ValueError("Dangling or self inference")
-            if len(set(l.premise_ids)) != len(l.premise_ids):
+            if len(set(link.premise_ids)) != len(link.premise_ids):
                 raise ValueError("Duplicate premise")
             key = (
-                tuple(sorted(l.premise_ids)),
-                l.conclusion_id,
-                l.relation,
-                l.inference_kind,
-                l.polarity,
+                tuple(sorted(link.premise_ids)),
+                link.conclusion_id,
+                link.relation,
+                link.inference_kind,
+                link.polarity,
             )
             if key in seen:
                 raise ValueError("Duplicate link")
             seen.add(key)
-            if l.connective and (
-                l.connective.end > len(self.submitted_text)
-                or self.submitted_text[l.connective.start : l.connective.end]
-                != l.connective.text
+            if link.connective and (
+                link.connective.end > len(self.submitted_text)
+                or self.submitted_text[link.connective.start : link.connective.end]
+                != link.connective.text
             ):
                 raise ValueError("Invalid connective span")
         if (

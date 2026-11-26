@@ -1,0 +1,16 @@
+{
+  "name": "antagonist-ci-pulumi",
+  "private": true,
+  "description": "Pulumi program that lets GitHub Actions deploy to GCP through Workload Identity Federation.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@pulumi/gcp": "^8.30.0",
+    "@pulumi/pulumi": "^3.170.0"
+  }
+}

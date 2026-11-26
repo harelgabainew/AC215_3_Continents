@@ -4,8 +4,8 @@ This module is only copied into the API's tests image, never its runtime image.
 No production environment switch or fallback can activate these sources.
 """
 
-from antagonist_contracts import Observation, SeriesCandidate
 from antagonist_api.main import create_app
+from antagonist_contracts import Observation, SeriesCandidate
 from tests.reference.analysis_pipeline import AnalysisPipeline
 
 
@@ -49,15 +49,24 @@ class TestSources:
 
 
 sources = TestSources()
-from tests.frontend_integration.discussion_fixture import settings as discussion_settings, repository as discussion_repository, attach_worker
+from tests.frontend_integration.discussion_fixture import attach_worker
+from tests.frontend_integration.discussion_fixture import (
+    repository as discussion_repository,
+)
+from tests.frontend_integration.discussion_fixture import (
+    settings as discussion_settings,
+)
+
 app = create_app(AnalysisPipeline(retriever=sources, observations=sources), discussion_settings=discussion_settings, discussion_repository=discussion_repository)
 
 # Argument cases exercise the NEW production pipeline with recorded external
 # model/RAG/FRED responses. Existing MS2 browser cases remain reference regressions.
-from tests.argument_helpers import RECORDINGS, replay_pipeline
 from pytest import MonkeyPatch
+
 from antagonist_api.ere_client import EREClient
+from tests.argument_helpers import RECORDINGS, replay_pipeline
 from tests.integration.test_argument_ere import ere_pipeline
+
 reference_pipeline = app.state.pipeline
 
 

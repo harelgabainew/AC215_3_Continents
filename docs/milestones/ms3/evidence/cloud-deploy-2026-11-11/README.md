@@ -15,6 +15,9 @@ It does not record teammate acceptance, a submitted commit or a quality evaluati
 | 5. Working API | Live `/health`, `/ready` and `/analyze` calls with a real FRED-backed verdict | API reference and tests live in [services/api](../../../../../services/api/README.md) and [tests](../../../../../tests/README.md) |
 | 1. Advanced training | — | W&B tracking and a Vertex AI training run are not done |
 
+Later record: W&B-tracked training on Vertex AI was completed on November 12 and
+is recorded in the [reranker training record](../reranker-vertex-ai-2026-11-12/README.md).
+
 ## Deployed resources
 
 Observed with `gcloud run services describe`, `gcloud run jobs executions list` and

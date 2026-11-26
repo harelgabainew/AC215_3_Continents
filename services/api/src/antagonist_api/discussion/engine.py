@@ -4,17 +4,22 @@ Source text never becomes instructions. Exact attribution/binding and the existi
 deterministic engine remain authoritative; generation is an optional later stage.
 """
 
-from copy import deepcopy
 import hashlib
 import json
 import logging
 
 from antagonist_contracts.discussion import (
-    DiscussionRequest, DiscussionClassification, DiscussionMention,
-    DiscussionSourceRecord, DiscussionResult, DiscussionTarget,
-    DiscussionCitation, DiscussionRole,
+    DiscussionCitation,
+    DiscussionClassification,
+    DiscussionMention,
+    DiscussionRequest,
+    DiscussionResult,
+    DiscussionRole,
+    DiscussionSourceRecord,
+    DiscussionTarget,
 )
-from antagonist_ml.inference.discussion_classification import classify_source, THRESHOLD
+from antagonist_ml.inference.discussion_classification import THRESHOLD, classify_source
+
 from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient
 from ..orchestration.argument_pipeline import ArgumentPipeline

@@ -11,18 +11,16 @@ import io
 import json
 import logging
 import os
-from pathlib import Path
 import subprocess
 import sys
 import types
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 import pytest
 import yaml
-
 from ere_pipeline_steps import common, select, snapshot, validate
-
 
 REPO = Path(__file__).resolve().parents[4]
 STEPS_ROOT = Path(__file__).resolve().parents[1]

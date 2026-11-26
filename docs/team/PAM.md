@@ -1,7 +1,7 @@
 # Pam — workstream
 
 **Current workstream · reconciled November 12, 2026.** See the [team allocation](README.md)
-and [MS3 task board](../PROJECT_TRACKER.md#task-board).
+and [MS3 task board](../PROJECT_TRACKER.md#4-ms3-task-board).
 
 Pam owns cloud training execution, pipeline/deployment configuration,
 identities/access, versioned artifact hosting, operational logs and rollback.
@@ -25,8 +25,9 @@ correlated API/RAG logs, and a successful Vertex ERE snapshot/selection/validati
 pipeline whose bundle loaded in ERE. Stack READMEs and run/revision identities
 are linked there.
 
-The cloud MiniLM reranker is off. W&B tracking, Vertex MiniLM training,
-dashboards/alerts, rollback/recovery acceptance, independent setup and a cloud
+The cloud MiniLM reranker is off. W&B-tracked MiniLM training on Vertex AI was
+completed on November 12 ([training record](../milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md));
+its weights are not deployed. Dashboards/alerts, rollback/recovery acceptance, independent setup and a cloud
 ERE diagnostic request remain open. Pipeline GCS publication does not complete
 the separate DVC candidate handoff below. No build-source commit or teammate
 acceptance is inferred from deployed image identities.
@@ -110,7 +111,7 @@ Pam's remaining work:
 6. Refresh the source-data registry after reviewing the pointer changes, update
    recovery/inventory documentation and commit only the pointers, manifests and
    supporting code/docs. Publish those Git references after their GCS objects are
-   recoverable. Close the task with the evidence in the [tracker](../PROJECT_TRACKER.md#task-board).
+   recoverable. Close the task with the evidence in the [tracker](../PROJECT_TRACKER.md#4-ms3-task-board).
 
 Do not upload `artifacts/` wholesale. It includes duplicate/retired/smoke models,
 logs, image archives and a large vulnerability cache. Historical provider responses

@@ -1,7 +1,7 @@
 """Persisted discussion budget/time adapter for the existing argument executor."""
 
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from time import monotonic
 from uuid import NAMESPACE_URL, uuid5
 
@@ -28,7 +28,7 @@ class VerificationContext:
         expiry = datetime.fromisoformat(job["deadline_at"].replace("Z", "+00:00"))
         if getattr(control, "deadline_at", None):
             expiry = min(expiry, datetime.fromisoformat(control.deadline_at.replace("Z", "+00:00")))
-        self.deadline = monotonic() + max(0, (expiry - datetime.now(timezone.utc)).total_seconds())
+        self.deadline = monotonic() + max(0, (expiry - datetime.now(UTC)).total_seconds())
         self.analysis_id = str(uuid5(NAMESPACE_URL, f"{job['id']}:{job['input_revision']}:{source_id}"))
         # The worker heartbeat sets this event after durable cancellation/lease
         # checks. Transport polling must not turn into repeated store reads.

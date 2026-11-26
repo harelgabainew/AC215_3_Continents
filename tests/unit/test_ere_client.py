@@ -8,8 +8,8 @@ from time import monotonic, time
 import httpx
 import pytest
 
-from antagonist_contracts import ERERequest
 from antagonist_api.ere_client import EREClient
+from antagonist_contracts import ERERequest
 
 
 def request():

@@ -1,8 +1,16 @@
 """Evaluator correctness, not provider/model accuracy."""
-from copy import deepcopy
 import unittest
+from copy import deepcopy
 
-from scripts.evaluate_arguments import ROOT, load_cases, read, request_payload, score, subset, summarize
+from scripts.evaluate_arguments import (
+    ROOT,
+    load_cases,
+    read,
+    request_payload,
+    score,
+    subset,
+    summarize,
+)
 
 
 class ArgumentEvaluationTests(unittest.TestCase):

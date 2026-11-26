@@ -1,9 +1,9 @@
 """Serve frozen v1 and standalone on-demand v2 ERE diagnostics."""
 
 import asyncio
-from decimal import Decimal
 import logging
 import os
+from decimal import Decimal
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError

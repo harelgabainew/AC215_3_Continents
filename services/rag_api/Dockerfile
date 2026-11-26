@@ -1,15 +1,22 @@
-FROM python:3.14-slim AS runtime
+# Layer order matters for build time. `deps` (interpreter, uv, locked dependencies)
+# changes only with pyproject.toml/uv.lock. `model` downloads the ~1.6 GB embedding
+# model from only the files prefetch_model.py imports, so editing api.py, the
+# reranker, ingest.py and so on does not re-download it. `runtime` adds all the
+# service code on top of `deps`.
+FROM python:3.14-slim AS deps
 COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv
 COPY services/rag_api/pyproject.toml services/rag_api/uv.lock services/rag_api/
 RUN uv sync --project services/rag_api --locked --no-dev
+ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app"
+
+FROM deps AS runtime
 COPY services/rag_api/*.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
 COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
-ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app"
 EXPOSE 8001
 CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]
 
@@ -18,10 +25,24 @@ CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0",
 # start took ~62 s (past the API's 60 s RAG timeout) and parallel instances were
 # rate limited (HTTP 429) by Hugging Face. Compose and CI keep `runtime`, which
 # uses the hf-cache volume instead.
+#
+# The download runs in its own stage with only the modules prefetch_model.py
+# imports (chroma_store -> catalog, chunking -> cleaning; logger) and the configs
+# they read at import time. Keep this list in step with those imports. A change
+# to any of them (an index input) re-downloads the model; a change to any other
+# service file does not.
+FROM deps AS model
+ENV HF_HOME=/app/hf-cache
+COPY services/rag_api/prefetch_model.py services/rag_api/chroma_store.py services/rag_api/catalog.py services/rag_api/chunking.py services/rag_api/cleaning.py services/rag_api/logger.py services/rag_api/
+COPY configs/fred_catalog.json configs/fred_catalog.json
+COPY configs/catalog.yaml configs/catalog.yaml
+COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
+RUN python -m services.rag_api.prefetch_model
+
 FROM runtime AS cloudrun
 ENV HF_HOME=/app/hf-cache
-RUN python -m services.rag_api.prefetch_model
-# Set after the prefetch so only the build contacts Hugging Face; at runtime a
+COPY --from=model /app/hf-cache /app/hf-cache
+# Set after the model stage so only the build contacts Hugging Face; at runtime a
 # missing file fails fast instead of downloading.
 ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 
@@ -37,5 +58,6 @@ ENV RERANKER_MODEL_PATH=/app/artifacts/series-reranker-v1
 FROM runtime AS tests
 RUN uv sync --project services/rag_api --locked
 COPY tests tests
-COPY scripts/run_backend_coverage.py scripts/run_backend_coverage.py
-CMD ["python", "-m", "pytest", "-q", "tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py", "tests/unit/test_rag_api.py", "tests/unit/test_reranker.py", "tests/unit/test_ingest.py", "tests/unit/test_rag_logging.py", "tests/integration/test_chunked_store.py", "tests/integration/test_reranker_runtime.py"]
+COPY pytest.ini pytest.ini
+COPY scripts/run_backend_coverage.py scripts/test_lanes.py scripts/
+CMD ["python", "scripts/test_lanes.py", "run", "rag"]

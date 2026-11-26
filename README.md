@@ -28,9 +28,13 @@ Chroma on a VM, a completed ingestion job, a successful Vertex AI ERE
 snapshot → select → validate pipeline, and a real FRED-backed API verdict.
 Use https://the-antagonist-513806.web.app with an allowlisted Google account.
 These are dated deployment observations, not a fresh availability or accuracy
-check. **The cloud RAG deployment has MiniLM reranking disabled.** W&B tracking,
-a Vertex AI MiniLM training run, held-out ERE forecasting, dashboards/alerts and
-an end-to-end cloud ERE request remain unverified or unfinished.
+check. **The cloud RAG deployment has MiniLM reranking disabled.** The
+[November 12 training record](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md)
+documents six MiniLM reranker training runs on Vertex AI, tracked in W&B; their
+weights are not deployed. Held-out ERE forecasting, dashboards/alerts and an
+end-to-end cloud ERE request remain unverified or unfinished. See
+[Milestone 3 deliverables](#milestone-3-deliverables) for what changed since
+Milestone 2 and how to train, deploy, run the pipelines and call the API.
 
 **November 6 ERE integration:** the argument workflow can now attach optional
 statistical context after its factual prerequisites pass, with a separate evidence
@@ -74,8 +78,9 @@ or available evidence is insufficient, the system requests clarification or abst
 - [Architecture](#architecture)
 - [Models and machine learning](#models-and-machine-learning)
 - [Data and model versions](#data-and-model-versions)
+- [Milestone 3 deliverables](#milestone-3-deliverables)
 - [Milestone 2 deliverables](#milestone-2-deliverables)
-- [Milestone 3: future work and plan](#milestone-3-future-work-and-plan)
+- [Milestone 3: plan and remaining work](#milestone-3-plan-and-remaining-work)
 
 ## Current capabilities and limits
 
@@ -341,7 +346,9 @@ Reopen your terminal after installation; restart VS Code if it still cannot find
 | `just up` | Build and start the application, waiting for healthy services |
 | `just status` | Show services and the ingestion job |
 | `just logs` | Show recent service logs |
-| `just test` | Run API, RAG and model-export tests, then the frontend build checks |
+| `just test` | Run every offline backend test lane (API, RAG, model export, offline ERE, ERE service and ERE pipeline steps), then the frontend build checks |
+| `just lint` | Lint Python with ruff; see [Linting, test lanes and coverage](#linting-test-lanes-and-coverage) |
+| `just check-all` | Repeat the offline CI checks locally: lint, lane check, `just test` and the Pulumi tests |
 | `just smoke` | Check the running application against real FRED data; requires uv |
 | `just down` | Stop the application while keeping saved volumes |
 
@@ -377,14 +384,22 @@ With Docker Desktop running, use these commands from the project root:
 docker compose --profile test run --build --rm api-tests
 docker compose --profile test run --build --rm rag-tests
 docker compose --profile test run --build --rm ml-tests
+docker compose --profile test run --build --rm ml-ere-tests
+docker compose --profile test run --build --rm ere-tests
+docker compose --profile test run --build --rm ere-pipeline-tests
 docker compose build web
 ```
+
+`just test` runs all of these.
 
 | Check | What it tests |
 |---|---|
 | API | Claim interpretation, dates and units, FRED response handling, calculations, evidence guards, contracts, golden regressions and structured request logging |
 | RAG | Cleaning, chunking, embedded/HTTP client selection, index reuse/resume, search responses, candidate ordering, fallback and structured logs |
 | Model export | Packaging complete model files, validating hashes and refusing incomplete or conflicting exports |
+| ML ERE | Offline ERE snapshot integrity and predictor selection |
+| ERE service | The frozen ERE report service and its API client |
+| ERE pipeline | The Vertex AI pipeline step code in `services/ere/vertexpipeline` |
 | Frontend build | Shared-contract consistency, formatting, lint, TypeScript, Node unit/render checks and production compilation |
 
 These backend checks use controlled external responses. Chroma storage tests use
@@ -392,10 +407,29 @@ a real temporary database with a fake encoder; they do not download the producti
 embedding model. No live FRED key is supplied to the test containers, although
 Compose still reads the root `.env` for configuration. Image builds may need
 internet access. Docker can reuse previously successful build/check layers.
+The Compose test services run with `network_mode: none`.
 
 Two real-checkpoint RAG tests are optional and normally skipped unless their
 model/evaluation inputs are explicitly supplied. Ordinary RAG test success is not
 proof that the selected production weights ran.
+
+#### Linting, test lanes and coverage
+
+- **Lint:** the root [ruff.toml](ruff.toml) sets the Python rules. Only linting is
+  enforced; there is no root Python installation and `ruff format` is not run.
+  Run `just lint` (or `make lint`), which is `uvx ruff@0.17.6 check .`, the version CI pins.
+- **Test lanes:** [scripts/test_lanes.py](scripts/test_lanes.py) decides which test
+  files run in which Docker test image. `just test-lanes` fails if a test file belongs
+  to no lane or to two. The `lint` CI job runs the same check.
+- **Pulumi tests:** each of the seven Pulumi programs has tests that run without cloud
+  credentials. `just test-infra` runs them all; CI runs one `infrastructure (<dir>)`
+  job per program.
+- **Coverage:** the backend floor of 50% still gates CI. On pull requests the
+  `coverage-report` job also renders backend, frontend and Pulumi coverage, with the
+  lowest-covered backend files, into the job summary and a comment on same-repo pull requests.
+  It reports; only the backend floor fails a build.
+
+The [test guide](tests/README.md) has the full commands, lane list and coverage details.
 
 ### 2. Check the running application
 
@@ -756,6 +790,149 @@ A changed metadata fingerprint selects a separate collection; old collections
 remain available and partial ingestion resumes. Review model compatibility after
 a refresh. Generated examples have grounding labels, not assumed truth labels.
 
+## Milestone 3 deliverables
+
+### Changes since Milestone 2
+
+| Area | Milestone 2 | Added or changed in Milestone 3 |
+|---|---|---|
+| Input and verification | One claim per request | One person's argument: Jev 1.14.0 extracts statements and asserted links, each eligible subclaim is verified independently, and factual gates are recorded ([argument flow](docs/architecture/argument-verification-flow.md)) |
+| Statistical context | None | Optional ERE predictor-selection report after a passed gate, served by [services/ere](services/ere/README.md); contract `0.10.0` |
+| Deployment | Local Docker Compose | Google Cloud via Pulumi: API, RAG and ERE on Cloud Run, Chroma on a Compute Engine VM, an ingest Cloud Run job, and the web app on Firebase Hosting |
+| Access | Local only | Firebase Google sign-in with an email allowlist, which includes the teaching staff ([auth stack](services/auth/pulumi/README.md)) |
+| ML pipelines | Local Docker training and scripts | Vertex AI Pipelines: the ERE bundle pipeline (snapshot → select → validate) and the reranker training pipeline (six runs → compare) |
+| Experiment tracking | None; local training output files | W&B tracking for reranker training on Vertex AI, CPU and NVIDIA T4 ([experiment](experiments/pam/reranker-vertex-ai/README.md)) |
+| Monitoring | Local JSON logs | Structured logs in Cloud Logging, with a request ID that links API and RAG entries |
+| Tests | Unit, integration and e2e suites | Added API authentication tests, argument and ERE integration tests, and the reranker pipeline's offline tests ([test guide](tests/README.md)) |
+
+### Requirement map
+
+| MS3 requirement | Where it is met | Evidence |
+|---|---|---|
+| 1. Experiment tracking (W&B) and serverless training on Vertex AI | [experiments/pam/reranker-vertex-ai](experiments/pam/reranker-vertex-ai/README.md) | [Training record with W&B screenshots](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md) |
+| 1. Multi-GPU or distributed training | Not applicable: one T4 trains the ~23M-parameter reranker in about 2 minutes | Same record |
+| 2. Serverless deployment | Pulumi stacks under `services/*/pulumi` and `apps/pulumi` | [Cloud deployment record](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
+| 3. ML workflow on Vertex AI | [ERE pipeline](services/ere/vertexpipeline/README.md), [reranker pipeline](experiments/pam/reranker-vertex-ai/README.md#2-run-the-ml-pipeline) | ERE run `4640159590015565824`; reranker run `3861054446666514432` |
+| 4. Production monitoring | Cloud Logging and Cloud Run metrics | [Monitoring and logs](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#monitoring-and-logs) |
+| 5. Working, documented and tested API | [services/api](services/api/README.md), [tests](tests/README.md) | [Deployed `/analyze` response](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json) |
+
+### How to reproduce training runs
+
+The reranker training runs on Vertex AI as a Kubeflow pipeline deployed with
+Pulumi, and every run logs to the W&B project `reranker-vertex-ai`. The W&B API key
+is stored as a Pulumi secret and copied to Secret Manager, where the training step
+reads it. The experiment guide covers the
+[W&B setup](experiments/pam/reranker-vertex-ai/README.md#wb-experiment-tracking),
+the [Vertex AI job configuration](experiments/pam/reranker-vertex-ai/README.md#vertex-ai-job-configuration)
+and [what pins a run](experiments/pam/reranker-vertex-ai/README.md#what-pins-a-run).
+
+### How to deploy the service
+
+Each component has its own Pulumi stack. Deploy them in this order, running
+`npm ci` and `pulumi up` in each folder after setting the configuration its README
+lists:
+
+1. [Data: Chroma VM, network and ingest job](services/data/pulumi/README.md)
+2. [RAG service](services/rag_api/pulumi/README.md)
+3. [ERE service and pipeline](services/ere/pulumi/README.md) (optional)
+4. [Firebase sign-in](services/auth/pulumi/README.md)
+5. [Analysis API](services/api/pulumi/README.md#deploy)
+6. [Web app on Firebase Hosting](apps/pulumi/README.md)
+
+To redeploy after a code or configuration change, run `pulumi up` again in the
+affected stack. It rebuilds the image and rolls out a new Cloud Run revision.
+
+### Continuous deployment
+
+GitHub Actions runs the same `pulumi up` on every push to `main`. Each workflow
+deploys only when files its stack builds from have changed. Documentation-only
+changes (`*.md`) never deploy.
+
+| Workflow | Deploys | Triggered by changes in | Smoke checks |
+| --- | --- | --- | --- |
+| [deploy-data.yml](.github/workflows/deploy-data.yml) | data stack, runs the ingest job, then the RAG stack | `services/data/pulumi`, RAG image sources (`services/rag_api` code, lock, Dockerfile), catalog/chunking configs | `rag` |
+| [deploy-rag.yml](.github/workflows/deploy-rag.yml) | RAG stack | `services/rag_api/pulumi` | `rag` |
+| [deploy-api.yml](.github/workflows/deploy-api.yml) | API stack | `services/api`, `packages/contracts` (Python), `ml` (Python), `configs` | `api`, `web` |
+| [deploy-ere.yml](.github/workflows/deploy-ere.yml) | ERE pipeline and service | `services/ere`, `ml`, `packages/contracts` (Python), `configs` | `ere` |
+| [deploy-auth.yml](.github/workflows/deploy-auth.yml) | auth stack, then the API stack (allowlist) | `services/auth/pulumi` | `api` |
+| [deploy-web.yml](.github/workflows/deploy-web.yml) | web app on Firebase Hosting | `apps/web`, `apps/pulumi`, `packages/contracts/schemas` | `web`, `api` |
+
+In `deploy-data.yml` a `changes` job decides whether the ingest job runs. The job
+is idempotent, but a no-op run still costs about two minutes, so a push runs it only
+when a file that decides the index changed since the previous commit
+(`configs/chunking_policy.yaml`, `configs/fred_catalog.json`,
+`services/rag_api/{chroma_store,chunking,cleaning,catalog,ingest}.py`, `pyproject.toml`
+or `uv.lock`). A code-only change elsewhere (for example `api.py`) still rebuilds and
+redeploys the image and the RAG stack but skips ingest. `configs/catalog.yaml` feeds
+only query-time aliases, so it does not trigger ingest. A push with no usable previous
+commit runs it; a manual run runs it only when the `ingest` input is true. Bump
+`document_version` in `configs/chunking_policy.yaml` when a cleaning or chunking rule
+changes: the index identity does not see code changes, so without the bump the old
+index is reused. If a run that needed ingest fails before it, start the workflow
+manually with `ingest` set to true.
+
+The RAG image build keeps a registry cache (`rag:buildcache`), and the Dockerfile
+downloads the embedding model in a stage that only the modules `prefetch_model.py`
+imports invalidate, so a typical code-only deploy rebuilds a few small layers.
+
+All six workflows call [_pulumi-up.yml](.github/workflows/_pulumi-up.yml). It
+authenticates to Google Cloud through Workload Identity Federation, so no
+service account key is stored. It then runs the stack's Pulumi program tests
+(`npm run --if-present test`) before `pulumi up` on the `dev` stack, so a failing
+test stops the deploy. Each stack deploys one run at a time; a second
+run waits for the first to finish.
+
+Each workflow ends with a `smoke` job that calls
+[_post-deploy-smoke.yml](.github/workflows/_post-deploy-smoke.yml), which runs
+[scripts/post_deploy_smoke.py](scripts/post_deploy_smoke.py) (standard library only)
+against the deployed `dev` services for the checks in the last column:
+
+- `web`: the home page serves HTML and `/app-config.json` matches the API URL and has Firebase settings.
+- `api`: `/api/v1/health` responds, `/api/v1/examples` is rejected without a token and with an invalid one, and the CORS preflight allows the web origin.
+- `rag` and `ere`: `/ready` (RAG) or `/api/v1/health` (ERE) succeeds with a Google ID token for the deploy service account and is rejected without one. ERE is skipped when no ERE bundle has been promoted.
+
+Calls to the API that need a signed-in user are not covered, because CI cannot get
+a Firebase token for an allowlisted Google user. The `rag` and `ere` checks need a
+token that only `main` can obtain. Run the manual
+[post-deploy-smoke.yml](.github/workflows/post-deploy-smoke.yml) workflow from
+`main` to check all four services without deploying.
+
+The workflows run with the identity the [CI bootstrap stack](infra/ci/pulumi/README.md)
+creates. Deploy that stack once by hand. It sets up the GitHub variables
+`GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_DEPLOY_SERVICE_ACCOUNT`, and it expects
+a `PULUMI_ACCESS_TOKEN` repository secret. Only `main` can deploy. To redeploy
+a stack without a code change, run its workflow from the Actions tab on `main`.
+
+Stack configuration is read from the committed `Pulumi.dev.yaml` files, so
+commit a configuration change before CI deploys it. A value set only locally
+with `pulumi config set` is reverted by the next CI deploy.
+
+### How to run the ML pipelines
+
+- **ERE bundle pipeline:** [deploy and start a run](services/ere/pulumi/README.md#deploy-and-promote),
+  then [inspect it](services/ere/pulumi/README.md#start-and-inspect-pipeline-runs).
+  Pipeline code and recompilation are described in [services/ere/vertexpipeline](services/ere/vertexpipeline/README.md).
+- **Reranker training pipeline:** [deploy and run](experiments/pam/reranker-vertex-ai/README.md#deploy-and-run).
+
+### How to access the API
+
+The deployed API is https://antagonist-api-dha4u3j3ja-uc.a.run.app, and the web app
+is https://the-antagonist-513806.web.app. `GET /api/v1/health` is public. The other
+endpoints need a Firebase ID token from an allowlisted Google account, which
+`node token-helper.js` in [services/auth/pulumi](services/auth/pulumi/README.md)
+provides:
+
+```bash
+curl "$API_URL/api/v1/health"
+curl -X POST "$API_URL/api/v1/analyze" \
+  -H "Authorization: Bearer $API_TOKEN" -H "Content-Type: application/json" \
+  -d '{"text": "The U.S. unemployment rate increased from May 2024 to June 2024.", "input_type": "single_claim"}'
+```
+
+Endpoints, input and output formats and more examples are in the
+[API guide](services/api/README.md). The recorded response is
+[analyze-response.json](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json).
+
 ## Milestone 2 deliverables
 
 This is a historical MS2 implementation/evidence index. Capture dates and recorded
@@ -784,7 +961,7 @@ application without mocked responses. This evidence does not establish the final
 submitted commit, its startup/reuse checks or Canvas receipt. Keep any verified
 submission record separate from current development status.
 
-## Milestone 3: future work and plan
+## Milestone 3: plan and remaining work
 
 The [November 4 MS3 plan draft](docs/milestones/ms3/PLAN_ms3_v2.md), based on
 [Harel's completed audit](docs/milestones/ms3/audit/audit-harel.md) as the sole
@@ -804,7 +981,9 @@ Argument extraction, per-claim verification and factual-gate UI are implemented
 with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
 0.10.0. Cloud services, Firebase sign-in/Hosting, structured Cloud Logging and the
 Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-Held-out ERE evaluation, calibrated forecasts, W&B/Vertex MiniLM training, cloud
+MiniLM reranker training on Vertex AI with W&B tracking has a
+[recorded run](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md);
+its weights are not deployed. Held-out ERE evaluation, calibrated forecasts, cloud
 reranker activation and generated explanation remain unfinished; the deployed
 selection diagnostic does not complete MS3.
 Harel's audit is finished; further planning does not wait for additional audits.

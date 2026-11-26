@@ -6,12 +6,11 @@ can be attached. Run only with an enabled ERE service and valid backend keys.
 """
 
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 from smoke_test import request
-
 
 EXAMPLE = (
     "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; "
@@ -41,7 +40,7 @@ def run(base_url):
     assert result["causal_status"] == "not_established"
     assert result["uncertainty_status"] == "not_evaluated"
     return {
-        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "checked_at": datetime.now(UTC).isoformat(),
         "base_url": base_url,
         "scope": "Live Jev, RAG, FRED, deterministic verification and HTTP ERE report; no causal validation.",
         "response": body,

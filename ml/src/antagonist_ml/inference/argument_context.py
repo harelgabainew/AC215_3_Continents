@@ -2,7 +2,9 @@
 
 import json
 import re
+
 from antagonist_ml.catalog import ROOT
+
 from . import argument_prompts as prompts
 from .argument_extraction import TRIM
 from .literal_dates import candidates as literal_dates

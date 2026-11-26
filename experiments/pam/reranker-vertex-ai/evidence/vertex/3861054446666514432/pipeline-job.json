@@ -1,0 +1,140 @@
+{
+  "source": "Vertex AI REST pipelineJobs.get, read 2026-11-12; trimmed",
+  "name": "projects/98041580027/locations/us-central1/pipelineJobs/3861054446666514432",
+  "display_name": "reranker-vertex-ai-full",
+  "state": "PIPELINE_STATE_SUCCEEDED",
+  "create_time": "2026-11-12T01:15:53.734164Z",
+  "start_time": "2026-11-12T01:15:54.441983Z",
+  "end_time": "2026-11-12T03:00:49.196639Z",
+  "service_account": "reranker-training@the-antagonist-513806.iam.gserviceaccount.com",
+  "runtime_config": {
+    "gcsOutputDirectory": "gs://the-antagonist-513806-reranker-vertex-ai/pipeline-root",
+    "parameterValues": {
+      "runs_root": "gs://the-antagonist-513806-reranker-vertex-ai/runs",
+      "wandb_secret": "projects/the-antagonist-513806/secrets/reranker-vertex-ai-wandb-api-key/versions/latest",
+      "run_kind": "full"
+    }
+  },
+  "pipeline": "reranker-vertex-ai",
+  "tasks": [
+    {
+      "task": "compare",
+      "run": null,
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T02:57:34.821856Z",
+      "end": "2026-11-12T03:00:48.974872Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-cpu@sha256:c01cc1eeb10d631949723f9ea6188528a1f3e7b71651ecc0be6c408085025a52",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.compare"
+      ],
+      "cpu": 1,
+      "memory_gb": 2,
+      "accelerator": null,
+      "accelerator_count": null
+    },
+    {
+      "task": "train-cpu",
+      "run": "cpu-3ep",
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T01:15:55.309336Z",
+      "end": "2026-11-12T02:09:31.833595Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-cpu@sha256:c01cc1eeb10d631949723f9ea6188528a1f3e7b71651ecc0be6c408085025a52",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.train"
+      ],
+      "cpu": 8,
+      "memory_gb": 16,
+      "accelerator": null,
+      "accelerator_count": null
+    },
+    {
+      "task": "train-cpu-2",
+      "run": "cpu-6ep",
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T01:15:55.285386Z",
+      "end": "2026-11-12T02:57:34.392959Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-cpu@sha256:c01cc1eeb10d631949723f9ea6188528a1f3e7b71651ecc0be6c408085025a52",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.train"
+      ],
+      "cpu": 8,
+      "memory_gb": 16,
+      "accelerator": null,
+      "accelerator_count": null
+    },
+    {
+      "task": "train-cpu-3",
+      "run": "cpu-3ep-repeat",
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T01:15:55.293653Z",
+      "end": "2026-11-12T02:14:47.391366Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-cpu@sha256:c01cc1eeb10d631949723f9ea6188528a1f3e7b71651ecc0be6c408085025a52",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.train"
+      ],
+      "cpu": 8,
+      "memory_gb": 16,
+      "accelerator": null,
+      "accelerator_count": null
+    },
+    {
+      "task": "train-gpu",
+      "run": "gpu-3ep",
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T01:15:55.407144Z",
+      "end": "2026-11-12T01:23:54.031609Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-gpu@sha256:d849429ccdfec3aa46aeba114ffa16620d89f0201f615e37ed422b86fe776be4",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.train"
+      ],
+      "cpu": 4,
+      "memory_gb": 15,
+      "accelerator": "NVIDIA_TESLA_T4",
+      "accelerator_count": "1"
+    },
+    {
+      "task": "train-gpu-2",
+      "run": "gpu-6ep",
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T01:15:55.275489Z",
+      "end": "2026-11-12T01:24:24.555518Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-gpu@sha256:d849429ccdfec3aa46aeba114ffa16620d89f0201f615e37ed422b86fe776be4",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.train"
+      ],
+      "cpu": 4,
+      "memory_gb": 15,
+      "accelerator": "NVIDIA_TESLA_T4",
+      "accelerator_count": "1"
+    },
+    {
+      "task": "train-gpu-3",
+      "run": "gpu-3ep-repeat",
+      "state": "SUCCEEDED",
+      "start": "2026-11-12T01:15:55.306845Z",
+      "end": "2026-11-12T01:24:24.809410Z",
+      "image": "us-central1-docker.pkg.dev/the-antagonist-513806/reranker-vertex-ai/reranker-gpu@sha256:d849429ccdfec3aa46aeba114ffa16620d89f0201f615e37ed422b86fe776be4",
+      "command": [
+        "python",
+        "-m",
+        "reranker_pipeline_steps.train"
+      ],
+      "cpu": 4,
+      "memory_gb": 15,
+      "accelerator": "NVIDIA_TESLA_T4",
+      "accelerator_count": "1"
+    }
+  ]
+}

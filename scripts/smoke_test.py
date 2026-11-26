@@ -1,7 +1,7 @@
 """Live browser-proxy/API argument smoke. No model or observation fallback."""
 import argparse
-from datetime import datetime, timezone
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -36,16 +36,19 @@ def run(base_url='http://127.0.0.1:5175'):
             assert set(result['calculation']['evidence_ids']) <= {o['observation_id'] for o in result['observations']}
         assert all(a['assessment_status']=='not_assessed' for a in body['relationships'])
         responses.append(body)
-    return {'checked_at':datetime.now(timezone.utc).isoformat(),'base_url':base_url,'readiness':ready,'arguments':responses}
+    return {'checked_at':datetime.now(UTC).isoformat(),'base_url':base_url,'readiness':ready,'arguments':responses}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url',default='http://127.0.0.1:5175')
     parser.add_argument('--output',type=Path)
-    args=parser.parse_args();result=run(args.base_url)
+    args=parser.parse_args()
+    result=run(args.base_url)
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
-        with args.output.open('x',encoding='utf-8') as stream:json.dump(result,stream,indent=2)
+        with args.output.open('x',encoding='utf-8') as stream:
+            json.dump(result,stream,indent=2)
     print('Live argument proxy/API smoke passed.')
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()

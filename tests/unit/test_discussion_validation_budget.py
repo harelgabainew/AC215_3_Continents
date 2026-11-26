@@ -1,5 +1,6 @@
 """Paid validation must preserve reservations and a cumulative cap across runs."""
 import pytest
+
 from scripts.discussion_validation_budget import ValidationBudget
 
 

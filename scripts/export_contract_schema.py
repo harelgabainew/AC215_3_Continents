@@ -2,9 +2,15 @@
 
 import json
 from pathlib import Path
+
 from antagonist_contracts import (
-    AnalysisResponse, AnalyzeRequest, ERERequest, EREResponse,
-    DiscussionRequest, DiscussionJob, DiscussionCapabilities,
+    AnalysisResponse,
+    AnalyzeRequest,
+    DiscussionCapabilities,
+    DiscussionJob,
+    DiscussionRequest,
+    ERERequest,
+    EREResponse,
 )
 
 root = Path(__file__).resolve().parents[1] / "packages/contracts/schemas"

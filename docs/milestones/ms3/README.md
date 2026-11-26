@@ -11,7 +11,11 @@ synthesis of dated evidence, not a new runtime or cloud validation.
 records the Google Cloud `dev` deployment (API, RAG, ERE, Chroma VM, ingest job,
 Firebase sign-in and Hosting), live `/ready` and `/analyze` calls, a request traced
 in Cloud Logging, and the succeeded Vertex AI ERE pipeline run. The trained MiniLM
-reranker is off in the cloud, and W&B tracking and Vertex AI training remain open.
+reranker is off in the cloud.
+
+**November 12 reranker training:** the [training record](evidence/reranker-vertex-ai-2026-11-12/README.md)
+covers six MiniLM reranker runs on Vertex AI (CPU and NVIDIA T4), tracked in W&B,
+with screenshots. The weights are not deployed.
 
 **November 6 ERE integration:** Martin's notebook handoff at `6ae860e` now has
 [reproducible frozen-data selection](evidence/ere-stage1-2026-11-06/README.md), an
@@ -70,7 +74,7 @@ this does not enable discussion requests in the application.
 Current documentation separates implemented argument/diagnostic integration and
 cloud deployment from remaining held-out forecasting, explanation, tracked
 MiniLM training and operational acceptance. Use the [documentation map](../../README.md),
-[task board](../../PROJECT_TRACKER.md#task-board), [team allocation](../../team/README.md)
+[task board](../../PROJECT_TRACKER.md#4-ms3-task-board), [team allocation](../../team/README.md)
 and [ERE method decision](ere-method-decision.md). The method record is deliberately
 unfilled until actual forecasting decisions and participants are recorded.
 Implemented service/stack/pipeline guides now exist; future forecasting evaluation

@@ -4,18 +4,18 @@ Run from root: python -m scripts.evaluate_arguments --output artifacts/ms4-basel
 Standard library only. Reuses authored development cases; not independent accuracy.
 """
 import argparse
-from collections import Counter
-from datetime import datetime, timezone
-from decimal import Decimal
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import time
+from collections import Counter
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from tests.argument_arithmetic import audit, UnsupportedAudit
+from tests.argument_arithmetic import UnsupportedAudit, audit
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTION = {
@@ -244,7 +244,7 @@ def main():
     (args.output / "evaluator.py").write_bytes(Path(__file__).read_bytes())
     (args.output / "arithmetic_auditor.py").write_bytes((ROOT / "tests/argument_arithmetic.py").read_bytes())
     catalog = {s["id"]: s for s in read(ROOT / "configs/fred_catalog.json")["series"]}
-    report = {"scope": "Authored/reused development regression; not independent model accuracy", "started_at": datetime.now(timezone.utc).isoformat(),
+    report = {"scope": "Authored/reused development regression; not independent model accuracy", "started_at": datetime.now(UTC).isoformat(),
               "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "source_hashes": hashes, "evaluator_sha256": digest(Path(__file__)),
               "auditor_sha256": digest(ROOT / "tests/argument_arithmetic.py"), "cases": [], "base_url": args.base_url,
@@ -278,13 +278,16 @@ def main():
             save()
             print(case["id"], row.get("error") or row["scores"]["stage_failures"], flush=True)
         report["rag_after"] = http(args.rag_url + "/ready")
-        identity = lambda r: {k: v for k, v in r.items() if k != "reranker"} | {"reranker": {k: v for k, v in r.get("reranker", {}).items() if k != "counts"}}
+
+        def identity(r):
+            return {k: v for k, v in r.items() if k != "reranker"} | {"reranker": {k: v for k, v in r.get("reranker", {}).items() if k != "counts"}}
+
         report["runtime_identity_stable"] = identity(report["rag_before"][2]) == identity(report["rag_after"][2])
         report["source_hashes_unchanged"] = all(digest(ROOT / path) == value for path, value in hashes.items())
     except Exception as error:
         report["run_error"] = type(error).__name__ + ": " + str(error)
     finally:
-        report["finished_at"] = datetime.now(timezone.utc).isoformat()
+        report["finished_at"] = datetime.now(UTC).isoformat()
         save()
     print(json.dumps(report["summary"], indent=2))
     return 0 if not report.get("run_error") and report.get("runtime_identity_stable") and report.get("source_hashes_unchanged") and report["summary"]["all_scored_checks_passed"] == len(cases) else 1

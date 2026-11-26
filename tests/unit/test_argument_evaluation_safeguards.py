@@ -1,12 +1,9 @@
 import copy
-import json
-from pathlib import Path
-import sys
 import unittest
 from unittest.mock import patch
 
 from scripts import evaluate_arguments as baseline
-from scripts.evaluate_arguments import ROOT, score, UnsupportedAudit
+from scripts.evaluate_arguments import ROOT, UnsupportedAudit, score
 
 
 class EvaluationTests(unittest.TestCase):

@@ -7,9 +7,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, StringConstraints
 
-from services.rag_api.chroma_store import COLLECTION, FredVectorStore, REVISION
-from services.rag_api.catalog import IDS, FINGERPRINT
-from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
+from services.rag_api.catalog import FINGERPRINT, IDS
+from services.rag_api.chroma_store import COLLECTION, REVISION, FredVectorStore
+from services.rag_api.chunking import DOCUMENT_VERSION, EXPECTED_IDS
 from services.rag_api.logger import (
     add_request_logging,
     elapsed_ms,

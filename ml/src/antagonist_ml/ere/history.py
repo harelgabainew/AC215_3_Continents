@@ -6,17 +6,16 @@ Raw responses and source vintage are retained so fitting can run without FRED.
 
 from __future__ import annotations
 
-from datetime import date, datetime, timezone
-from decimal import Decimal, InvalidOperation
 import hashlib
 import json
-from pathlib import Path
 import re
+from collections.abc import Mapping
+from datetime import UTC, date, datetime
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
 from time import monotonic
-from typing import Mapping
 
 import httpx
-
 
 MARTIN_SERIES = {
     "unemployment": "UNRATE",
@@ -152,7 +151,7 @@ def prepare_snapshot(
         _fail("missing_key", "A FRED credential is required for acquisition.")
     if not 0 < request_timeout <= 60 or not 0 < total_timeout <= 600:
         _fail("invalid_budget", "Acquisition timeouts must remain within configured bounds.")
-    vintage = vintage or datetime.now(timezone.utc).date().isoformat()
+    vintage = vintage or datetime.now(UTC).date().isoformat()
     _configuration(series, start, end, vintage)
     started = monotonic()
     entries, raw_files = {}, {}
@@ -198,7 +197,7 @@ def prepare_snapshot(
                 "series_id": sid,
                 "source": ENDPOINT,
                 "request": params,
-                "acquired_at": datetime.now(timezone.utc).isoformat(),
+                "acquired_at": datetime.now(UTC).isoformat(),
                 "realtime_start": vintage,
                 "realtime_end": vintage,
                 "raw_file": filename,
@@ -211,7 +210,7 @@ def prepare_snapshot(
             }
     manifest = {
         "schema_version": SCHEMA_VERSION,
-        "created_at": datetime.now(timezone.utc).isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
         "evaluation_data_policy": "retrospective_revised_data",
         "start": start,
         "end": end,

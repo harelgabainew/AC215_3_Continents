@@ -13,8 +13,8 @@
       "path": "configs/chunking_policy.yaml",
       "role": "runtime-metadata-or-policy",
       "hash_mode": "lf-normalized",
-      "sha256": "67b987220e1e97b0b4f2bb47a1ba9df5efc4aeeaf57f4a29ee5c46ce2e3efc10",
-      "bytes": 1265
+      "sha256": "54b5bff3ac421fc6a508c17ec90e5b696d6f9bb3b238f977c401dfe762fe8051",
+      "bytes": 1405
     },
     {
       "path": "configs/fred_catalog.json",
@@ -44472,6 +44472,49 @@
       "hash_mode": "lf-normalized",
       "sha256": "61325cb4eee9d5664f494f3aa9c7675691906bd9958562547ca2d530c36f2e78",
       "bytes": 6228
+    },
+    {
+      "path": "experiments/pam/reranker-vertex-ai/evidence/vertex/3861054446666514432/comparison.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c92dd06fb87df85c6dc634b4c6a81d1e8f9d09d6aa98410396efbd5d21005041",
+      "bytes": 7436
+    },
+    {
+      "path": "experiments/pam/reranker-vertex-ai/evidence/vertex/3861054446666514432/pipeline-job.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "db2e436630da4513d095309553d38d0255e865293e4d250d94f57093f1eb277f",
+      "bytes": 4797
+    },
+    {
+      "path": "experiments/pam/reranker-vertex-ai/evidence/wandb/3861054446666514432/history.csv",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f85b5ef93f15384726af4a8e125a9a7ab9d5abf915a2a11ba10e56d3a2ee6d75",
+      "bytes": 33340
+    },
+    {
+      "path": "experiments/pam/reranker-vertex-ai/evidence/wandb/3861054446666514432/runs.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b8d16ee5c5081051b7d89af84384c27f9101e541675d5fa5d39515efb8fd2dc2",
+      "bytes": 11012,
+      "records": 6
+    },
+    {
+      "path": "experiments/pam/reranker-vertex-ai/pulumi/package-lock.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "7e2fd4ff22327d4ab4cb7a8728d9258805ca50d7192c5767fd9a465a8019a18d",
+      "bytes": 164051
+    },
+    {
+      "path": "experiments/pam/reranker-vertex-ai/pulumi/package.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8b1b6dbd17cd0c76c4b27955443a9df2e9a798b8b85aa6e3f79eaf54d525b16f",
+      "bytes": 364
     },
     {
       "path": "golden_dataset/arguments/edge-reference-corrections-v1.json",

@@ -9,7 +9,6 @@ import sys
 
 from . import common
 
-
 # docs/milestones/ms3/evidence/ere-stage1-2026-11-06 (reviewed run).
 REVIEWED_BIC = 470.45021472689757
 REVIEWED_REMOVED = ["cpi", "retail_sales", "oil_price"]

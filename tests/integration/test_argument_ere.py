@@ -5,22 +5,22 @@ The helper is also used by the isolated browser -> Nginx -> API -> ERE suite.
 """
 
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from threading import Event
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from antagonist_contracts import ClaimSpec, Observation, SeriesCandidate
 from antagonist_api.catalog import CATALOG
 from antagonist_api.ere_client import EREClient
 from antagonist_api.main import create_app
 from antagonist_api.orchestration.argument_pipeline import ArgumentPipeline
+from antagonist_contracts import ClaimSpec, Observation, SeriesCandidate
 from antagonist_ml.inference.check_periods import required_observations
 from tests.contracts.test_ere_contracts import result_data
 
-NOW = datetime(2026, 11, 6, 12, tzinfo=timezone.utc)
+NOW = datetime(2026, 11, 6, 12, tzinfo=UTC)
 
 
 class ControlledProvider:

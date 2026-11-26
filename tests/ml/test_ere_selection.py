@@ -102,6 +102,7 @@ def test_invalid_direction_cannot_treat_target_as_its_own_claim_predictor():
 
 def test_exact_lag_score_tie_prefers_smaller_lag(monkeypatch):
     from types import SimpleNamespace
+
     from antagonist_ml.ere import selection
 
     y, X, blocks = build_lagged_sample(synthetic_relationship(), "target", max_lags=6)
@@ -115,6 +116,7 @@ def test_exact_lag_score_tie_prefers_smaller_lag(monkeypatch):
 
 def test_equal_removal_scores_use_declared_order_then_stop_without_improvement(monkeypatch):
     from types import SimpleNamespace
+
     from antagonist_ml.ere import selection
 
     y, X, blocks = build_lagged_sample(synthetic_relationship(), "target", max_lags=1)

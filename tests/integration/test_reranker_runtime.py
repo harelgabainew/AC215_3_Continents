@@ -1,9 +1,9 @@
 """Opt-in actual CPU checkpoint tests; no network/model download or live Chroma."""
 
-from collections import defaultdict
-from copy import deepcopy
 import json
 import os
+from collections import defaultdict
+from copy import deepcopy
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -12,8 +12,8 @@ import numpy as np
 import pytest
 
 from services.rag_api.chroma_store import REVISION
-from services.rag_api.reranker import SeriesReranker
 from services.rag_api.ranking_policy import POLICY_VERSION
+from services.rag_api.reranker import SeriesReranker
 
 
 @pytest.fixture(scope="module")

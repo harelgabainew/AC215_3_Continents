@@ -1,20 +1,22 @@
 """Recorded external dependencies; production extraction/compiler/verifier run normally."""
 
-from contextlib import contextmanager
-from copy import deepcopy
-from datetime import datetime, timezone
-from pathlib import Path
 import gzip
 import json
+from contextlib import contextmanager
+from copy import deepcopy
+from datetime import UTC, datetime
+from pathlib import Path
+
 import httpx
-from antagonist_contracts import SeriesCandidate
-from antagonist_api.orchestration.argument_pipeline import ArgumentPipeline
+
 from antagonist_api.observations import ObservationClient
+from antagonist_api.orchestration.argument_pipeline import ArgumentPipeline
+from antagonist_contracts import SeriesCandidate
 
 FIXTURES = Path(__file__).parent / "fixtures/jev"
 RECORDINGS = json.loads(gzip.decompress((FIXTURES / "recordings.json.gz").read_bytes()))
 FRED = json.loads(gzip.decompress((FIXTURES / "fred.json.gz").read_bytes()))["calls"]
-NOW = datetime(2026, 11, 4, 18, tzinfo=timezone.utc)
+NOW = datetime(2026, 11, 4, 18, tzinfo=UTC)
 
 
 class RecordedProvider:

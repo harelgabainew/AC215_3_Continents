@@ -46,7 +46,7 @@ bulk model availability, DVC remote objects or cloud recovery.
 | `configs/fred_catalog.json` | 1,000 FRED series **metadata records**, not numerical histories | `fred-popular-1000-2026-10-15`; acquired `2026-10-15T16:50:12.128781+00:00`; exact raw SHA256 `413ed9a86f179cefee195495f59e18a2bb97d366f831a15d04bcbc2e4cddf62d` |
 | `configs/catalog.yaml` | Reviewed aliases, units and catalog compatibility | Policy `fred-calculations-5`; Git versioned |
 | `configs/metric_phrases.json` | 78 reviewed grounding phrase mappings | Git versioned; raw worktree and Git hashes differ only by line endings |
-| `configs/chunking_policy.yaml` | Metadata chunks: 120 words, one-sentence overlap | Document version `sentence-notes120-overlap1-v2`; runtime computes fingerprint from parsed policy JSON |
+| `configs/chunking_policy.yaml` | Metadata chunks: 120 words, one-sentence overlap | Document version `sentence-notes120-overlap1-v3` (v3 keeps a sentence's final period when a link is removed); runtime computes fingerprint from parsed policy JSON |
 | `configs/verifier_policy.yaml` | Deterministic historical calculation semantics | `fred-calculations-5`; not a learned model |
 | `artifacts/series-reranker-v1/` | Selected cross-encoder, tokenizer and configuration; **8 files, 91,581,803 bytes** | `cross-encoder-16cd8f0835fdc919`; all **7 declared member hashes verified**; local ignored bundle, release backed, no baseline DVC pointer |
 

@@ -7,7 +7,7 @@ Then regenerate examples and rebuild/start the Docker stack.
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +61,7 @@ def main():
         "last_updated",
         "popularity",
     )
-    acquired = datetime.now(timezone.utc)
+    acquired = datetime.now(UTC)
     result = {
         "version": f"fred-popular-1000-{acquired.date()}",
         "acquired_at": acquired.isoformat(),

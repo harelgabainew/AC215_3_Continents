@@ -1,0 +1,38 @@
+# Deploys the API stack; paths mirror the services/api Dockerfile COPY lines (API, contracts, ML package and configs).
+name: Deploy API
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/api/Dockerfile'
+      - 'services/api/pyproject.toml'
+      - 'services/api/uv.lock'
+      - 'services/api/src/**'
+      - 'services/api/pulumi/**'
+      - 'packages/contracts/pyproject.toml'
+      - 'packages/contracts/src/**'
+      - 'ml/pyproject.toml'
+      - 'ml/uv.lock'
+      - 'ml/src/**'
+      - 'configs/**'
+      - '.dockerignore'
+      - '.github/workflows/deploy-api.yml'
+      - '.github/workflows/_pulumi-up.yml'
+      - '!**/*.md'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  api:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: services/api/pulumi
+    secrets: inherit
+  smoke:
+    # Smoke-tests the deployed services once every stack above has applied.
+    needs: api
+    uses: ./.github/workflows/_post-deploy-smoke.yml
+    with:
+      checks: api,web
+    secrets: inherit

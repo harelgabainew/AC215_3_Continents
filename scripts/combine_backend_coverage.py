@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path, PurePosixPath
 import sys
+from pathlib import Path, PurePosixPath
 
 PREFIXES = {"api": "services/api/src/antagonist_api/", "rag": "services/rag_api/", "ere": "services/ere/src/antagonist_ere/"}
 

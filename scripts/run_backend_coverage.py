@@ -9,8 +9,10 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
+
+from test_lanes import lane_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
@@ -23,16 +25,6 @@ SOURCES = {
 OMIT = ["*/pulumi/*", "*/.venv/*", "*/ml/src/antagonist_ml/training/*",
         "*/ml/src/antagonist_ml/ere/selection.py", "*/ml/src/antagonist_ml/ere/runner.py",
         "*/ml/src/antagonist_ml/ere/history.py", "*/ml/src/antagonist_ml/ere/features.py"]
-TESTS = {
-    "api": ["tests/unit", "--ignore=tests/unit/test_chroma_store.py", "--ignore=tests/unit/test_rag_api.py",
-            "--ignore=tests/unit/test_reranker.py", "--ignore=tests/unit/test_ingest.py", "--ignore=tests/unit/test_rag_logging.py",
-            "tests/contracts", "tests/integration/test_analysis_pipeline.py", "tests/integration/test_argument_pipeline.py",
-            "tests/integration/test_argument_ere.py", "golden_dataset/test_application.py"],
-    "rag": ["tests/unit/test_fred.py", "tests/unit/test_cleaning.py", "tests/unit/test_chroma_store.py",
-            "tests/unit/test_rag_api.py", "tests/unit/test_reranker.py", "tests/unit/test_ingest.py",
-            "tests/unit/test_rag_logging.py", "tests/integration/test_chunked_store.py", "tests/integration/test_reranker_runtime.py"],
-    "ere": ["tests/ere", "tests/ml/test_ere_artifacts.py", "tests/contracts/test_ere_contracts.py", "tests/unit/test_ere_client.py"],
-}
 
 
 def main() -> int:
@@ -48,12 +40,8 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=True)
     cov = coverage.Coverage(source=SOURCES[args.component], omit=OMIT, branch=True, data_file=str(output / ".coverage"), config_file=False)
     cov.set_option("run:relative_files", True)
-    tests = list(TESTS[args.component])
-    if args.component == "api":
-        tests.extend(path.relative_to(ROOT).as_posix()
-                     for path in sorted((ROOT / "tests/integration").glob("test_discussion_*.py")))
-        if (ROOT / "tests/discussion").is_dir():
-            tests.append("tests/discussion")
+    # Same files as the component's Docker test stage (scripts/test_lanes.py).
+    tests = lane_paths(args.component, ROOT)
     cov.start()
     result = 1
     try:

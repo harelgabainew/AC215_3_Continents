@@ -1,14 +1,16 @@
 """Every generated example must ground and execute, with synthetic numbers only."""
 
 import json
-from pathlib import Path
 from decimal import Decimal
+from pathlib import Path
+
 import pytest
+
+from antagonist_api.verification.quantitative_verifier import QuantitativeVerifier
 from antagonist_contracts import Observation, SeriesCandidate
 from antagonist_ml.catalog import CATALOG
 from antagonist_ml.examples import labeled_examples
 from tests.reference.grounding import ClaimGrounder
-from antagonist_api.verification.quantitative_verifier import QuantitativeVerifier
 
 
 def candidate_for(series_id):

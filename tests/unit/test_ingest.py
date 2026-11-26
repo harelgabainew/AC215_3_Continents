@@ -1,5 +1,7 @@
 from unittest.mock import Mock
+
 import pytest
+
 from services.rag_api import ingest
 
 

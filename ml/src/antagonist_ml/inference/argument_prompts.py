@@ -4,8 +4,9 @@ Inference accepts source text. It never imports annotations, baseline outputs
 or FRED observations.
 """
 
-from itertools import combinations
 import re
+from itertools import combinations
+
 from antagonist_contracts.argument import Argument
 
 VERSION = "argument-jev-1"

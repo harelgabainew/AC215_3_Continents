@@ -1,6 +1,6 @@
 """Explicit local/cloud settings. Paid discussion work defaults off."""
-from dataclasses import dataclass
 import os
+from dataclasses import dataclass
 
 
 def flag(env, name, default=False):

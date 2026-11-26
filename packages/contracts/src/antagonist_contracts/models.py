@@ -1,9 +1,11 @@
 """Shared contracts. Decimal values travel as strings, never floats."""
 
-from typing import Annotated, Literal
 from datetime import date
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
 from pydantic import (
+    AfterValidator,
     AwareDatetime,
     BaseModel,
     ConfigDict,
@@ -13,10 +15,22 @@ from pydantic import (
     model_validator,
 )
 
-from .argument import Argument, StatementExecution, RelationshipAssessment
+from .argument import Argument, RelationshipAssessment, StatementExecution
 
 SCHEMA_VERSION = "0.10.0"
-DecimalText = Annotated[str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$")]
+
+
+def _require_ascii(value: str) -> str:
+    # pydantic's regex \d matches every Unicode digit, but the published JSON schema
+    # pattern is ASCII-only in ECMAScript clients. Keep the schema text and close the gap here.
+    if not value.isascii():
+        raise ValueError("decimal text must contain only ASCII digits")
+    return value
+
+
+DecimalText = Annotated[
+    str, StringConstraints(pattern=r"^-?\d+(\.\d+)?$"), AfterValidator(_require_ascii)
+]
 
 
 class Contract(BaseModel):
@@ -256,7 +270,7 @@ class AnalysisResponse(Contract):
                     raise ValueError("Invalid context reference")
         if set(linked) != set(results):
             raise ValueError("Orphan claim result")
-        links = {l.id: l for l in graph.links}
+        links = {link.id: link for link in graph.links}
         if {a.link_id for a in self.relationships} != set(links) or len(
             self.relationships
         ) != len(links):
@@ -310,4 +324,4 @@ class AnalysisResponse(Contract):
 
 # Independent discussion envelopes keep the existing analysis schema unchanged.
 # Import only after its reused foundational models have been defined.
-from .discussion import DiscussionRequest, DiscussionJob, DiscussionCapabilities  # noqa: E402,F401
+from .discussion import DiscussionCapabilities, DiscussionJob, DiscussionRequest  # noqa: E402,F401

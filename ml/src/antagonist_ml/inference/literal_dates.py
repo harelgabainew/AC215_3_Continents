@@ -6,8 +6,8 @@ Only explicit 'last month' uses the supplied local reference date.
 """
 
 import calendar
-from datetime import date
 import re
+from datetime import date
 from zoneinfo import ZoneInfo
 
 MONTHS = {name.lower(): i for i, name in enumerate(calendar.month_name) if name}

@@ -1,18 +1,25 @@
 """Transactional lifecycle, admission, cumulative usage, leases and outbox."""
-from copy import deepcopy
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import re
+from copy import deepcopy
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
+
 from pydantic import ValidationError
 
 from antagonist_contracts import (
-    DiscussionJob, DiscussionRequest, DiscussionResult, DiscussionRole,
-    DiscussionSourceRecord, DiscussionTarget, DiscussionCitation,
+    DiscussionCitation,
+    DiscussionJob,
+    DiscussionRequest,
+    DiscussionResult,
+    DiscussionRole,
+    DiscussionSourceRecord,
+    DiscussionTarget,
 )
 from antagonist_ml.inference.time_resolution import time_context
-from .storage import StoreUnavailable, DocumentTooLarge, encode
+
+from .storage import DocumentTooLarge, StoreUnavailable, encode
 
 TERMINAL = {"completed", "partial", "failed", "cancelled", "expired"}
 FINAL_STAGES = {"completed", "failed", "skipped", "uncertain"}
@@ -31,11 +38,11 @@ class JobError(Exception):
 
 
 def utcnow():
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def iso(value):
-    return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
 def digest(value):

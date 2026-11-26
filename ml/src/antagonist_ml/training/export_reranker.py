@@ -3,8 +3,8 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 from antagonist_ml.catalog import CATALOG, ROOT, SNAPSHOT
 from configs.fred_catalog_schema import reranker_catalog_fingerprint

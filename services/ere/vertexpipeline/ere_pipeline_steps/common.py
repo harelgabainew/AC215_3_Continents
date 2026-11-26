@@ -2,7 +2,6 @@
 
 import base64
 import contextlib
-from datetime import date, datetime, timezone
 import io
 import json
 import logging
@@ -11,10 +10,10 @@ import re
 import sys
 import time
 import traceback
-from typing import NamedTuple
 import urllib.error
 import urllib.request
-
+from datetime import UTC, date, datetime
+from typing import NamedTuple
 
 # Vertex AI mounts Cloud Storage with FUSE: gs://BUCKET/path -> /gcs/BUCKET/path.
 FUSE_ROOT = "/gcs"
@@ -64,7 +63,7 @@ class RunDirs(NamedTuple):
 
 
 def redact_value(value):
-    """Never write this value in a log line (applied after JSON encoding)."""
+    """Never write this value in a log line (also matched in its JSON-escaped form)."""
     if isinstance(value, str) and len(value) >= 8:
         _REDACT_VALUES.add(value)
 
@@ -74,6 +73,12 @@ def redact(text):
         text = pattern.sub(replacement, text)
     for value in _REDACT_VALUES:
         text = text.replace(value, "[REDACTED]")
+        # The formatter redacts after json.dumps, so also match the value as JSON
+        # escapes it (quote, backslash, control and non-ASCII characters).
+        for ensure_ascii in (True, False):
+            escaped = json.dumps(value, ensure_ascii=ensure_ascii)[1:-1]
+            if escaped != value:
+                text = text.replace(escaped, "[REDACTED]")
     return text
 
 
@@ -90,7 +95,7 @@ class JsonFormatter(logging.Formatter):
         self.pipeline_job = pipeline_job
 
     def format(self, record):
-        created = datetime.fromtimestamp(record.created, timezone.utc)
+        created = datetime.fromtimestamp(record.created, UTC)
         data = {
             "timestamp": created.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
             "asctime": self.formatTime(record),

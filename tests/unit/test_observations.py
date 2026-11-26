@@ -1,13 +1,15 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 import httpx
 import pytest
+
+from antagonist_api.catalog import CATALOG
 from antagonist_api.errors import DependencyUnavailable
 from antagonist_api.observations import ObservationClient
-from antagonist_api.catalog import CATALOG
 
 
 def payload(period, value="3.9"):
-    today = datetime.now(timezone.utc).date().isoformat()
+    today = datetime.now(UTC).date().isoformat()
     return {
         "units": "lin",
         "count": 1,
@@ -280,8 +282,9 @@ def test_unrelated_provider_failure_is_not_retried_without_a_pin(
 
 def test_argument_acquisition_budget_prevents_network(claim, monkeypatch):
     from time import monotonic
-    from antagonist_api.observations import ObservationClient
+
     from antagonist_api.errors import DependencyUnavailable
+    from antagonist_api.observations import ObservationClient
 
     def unexpected(*args, **kwargs):
         pytest.fail("budget exceeded request must not reach FRED")
@@ -330,7 +333,7 @@ def test_cancelled_fetch_does_not_start_next_http_request(
     monkeypatch.setattr(httpx, "get", get)
     client = ObservationClient(
         "test",
-        vintage=datetime.now(timezone.utc).date().isoformat(),
+        vintage=datetime.now(UTC).date().isoformat(),
         cancel_event=cancelled,
     )
     with pytest.raises(DependencyUnavailable, match="cancelled"):
@@ -376,6 +379,6 @@ def test_pipeline_pins_fred_vintage_in_fred_time_zone(monkeypatch):
     with pytest.raises(Stop):
         pipeline.analyze(
             "The unemployment rate rose.",
-            now=datetime(2026, 11, 11, 0, 5, tzinfo=timezone.utc),
+            now=datetime(2026, 11, 11, 0, 5, tzinfo=UTC),
         )
     assert captured["vintage"] == "2026-11-10"

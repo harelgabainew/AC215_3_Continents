@@ -2,7 +2,9 @@
 
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
+
 from pydantic import AwareDatetime, Field, StringConstraints, model_validator
+
 from .models import AnalysisResponse, AnalyzeRequest, Contract, TimeContext
 
 DISCUSSION_SCHEMA_VERSION = "discussion-1.0"

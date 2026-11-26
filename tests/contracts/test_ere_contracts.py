@@ -1,7 +1,7 @@
 """Standalone diagnostic contracts cannot claim factual or causal conclusions."""
 
-from copy import deepcopy
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import pytest

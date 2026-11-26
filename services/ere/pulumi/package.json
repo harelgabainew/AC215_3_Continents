@@ -3,6 +3,9 @@
   "private": true,
   "description": "Pulumi program that deploys the ERE Vertex AI pipeline and the ERE Cloud Run service.",
   "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --test tests/*.test.js"
+  },
   "engines": {
     "node": ">=20"
   },

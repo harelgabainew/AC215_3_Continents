@@ -5,9 +5,9 @@ answer annotations nor invokes factual verification, case builders or an arbiter
 Three calls per source at most; the runner owns the shared transport/time budget.
 """
 
-from datetime import date
 import math
 import re
+from datetime import date
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from antagonist_ml.inference.argument_prompts import choice, picked, tokens

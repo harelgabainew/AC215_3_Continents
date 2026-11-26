@@ -5,10 +5,10 @@ from threading import Event
 
 import pytest
 
-from antagonist_contracts.argument import Argument
 from antagonist_api.ere_client import EREClient
 from antagonist_api.orchestration.argument_gate import assess_relationships
 from antagonist_api.orchestration.ere_adapter import enrich_relationships
+from antagonist_contracts.argument import Argument
 from tests.integration.test_argument_ere import NOW, completed_response, ere_pipeline
 
 

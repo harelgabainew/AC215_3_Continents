@@ -1,16 +1,17 @@
 """New operation boundaries and inherited evidence safeguards."""
 
 from unittest.mock import Mock
-import pytest
 
+import pytest
+from test_time_grounding import candidate_for
+
+from antagonist_api.verification.compositional_verifier import verify_check
 from antagonist_contracts import Observation
 from antagonist_ml.catalog import CATALOG
-from tests.reference.composition import CompositionalGrounder
 from antagonist_ml.inference.check_periods import observation_day, required_observations
-from antagonist_api.verification.compositional_verifier import verify_check
-from tests.reference.grounding import ClaimGrounder
 from tests.reference.analysis_pipeline import AnalysisPipeline
-from test_time_grounding import candidate_for
+from tests.reference.composition import CompositionalGrounder
+from tests.reference.grounding import ClaimGrounder
 
 
 def grounded(text):

@@ -2,8 +2,9 @@
 
 import hashlib
 import json
-import yaml
 from pathlib import Path
+
+import yaml
 
 from configs.fred_catalog_schema import reranker_catalog_fingerprint
 

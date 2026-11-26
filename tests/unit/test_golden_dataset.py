@@ -5,7 +5,14 @@ from decimal import Decimal
 
 import pytest
 
-from golden_dataset.verify_claims import Evidence, evaluate, interval, label, months_before, prepare
+from golden_dataset.verify_claims import (
+    Evidence,
+    evaluate,
+    interval,
+    label,
+    months_before,
+    prepare,
+)
 
 CATALOG = {
     "RATE": {"title": "A rate", "units": "Percent", "frequency": "Monthly", "seasonal_adjustment": "SA"},

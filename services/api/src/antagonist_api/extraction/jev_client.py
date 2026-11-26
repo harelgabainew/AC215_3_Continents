@@ -4,17 +4,20 @@ No credentials or raw requests/responses are logged. A session belongs to one
 analysis; no mutable question state is shared between requests.
 """
 
-from contextlib import contextmanager
 import asyncio
 import json
 import logging
 import os
+from contextlib import contextmanager
 from threading import BoundedSemaphore
 from time import monotonic
+
 import httpx
+
 from antagonist_ml.inference.argument_prompts import MODEL, picked
+
+from ..bounded_http import HTTPInterrupted, exchange_async
 from ..errors import DependencyUnavailable
-from ..bounded_http import exchange_async, HTTPInterrupted
 
 LOGGER = logging.getLogger(__name__)
 SLOTS = BoundedSemaphore(3)

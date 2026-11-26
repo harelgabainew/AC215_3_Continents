@@ -4,12 +4,11 @@ Not imported by production. The November 21 approval is a $5 total validation
 cap, not a production spending authorization. Conservative reservations survive
 failed/uncertain calls. Prices are operator-supplied and recorded with a source.
 """
-from datetime import datetime, timezone
-from dataclasses import replace
-from decimal import Decimal, ROUND_CEILING
-import json
-from pathlib import Path
 import sqlite3
+from dataclasses import replace
+from datetime import UTC, datetime
+from decimal import ROUND_CEILING, Decimal
+from pathlib import Path
 from uuid import uuid4
 
 
@@ -51,7 +50,7 @@ class ValidationBudget:
             active_cap = db.execute("SELECT cap FROM budget_config WHERE id=1").fetchone()[0]
             if spent + value > active_cap:
                 raise ValueError("Vertex validation spending cap reached")
-            db.execute("INSERT INTO calls VALUES(?,?,?,?,?,?,?)", (call_id, datetime.now(timezone.utc).isoformat(),
+            db.execute("INSERT INTO calls VALUES(?,?,?,?,?,?,?)", (call_id, datetime.now(UTC).isoformat(),
                 value, value, usage.get("input_tokens", 0), usage.get("output_tokens", 0), "reserved_or_uncertain"))
         return call_id
 

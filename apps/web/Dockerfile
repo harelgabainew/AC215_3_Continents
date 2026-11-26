@@ -5,7 +5,14 @@ RUN npm ci --no-audit --no-fund
 COPY apps/web ./
 COPY tests/fixtures/jev/responses.json /app/tests/fixtures/jev/responses.json
 COPY packages/contracts/schemas /app/packages/contracts/schemas
-RUN npm run check
+# Local builds (docker compose build web, just check-web) run the whole gate.
+# CI builds this image in three jobs and passes WEB_GATE=build: the
+# frontend-coverage job runs contracts, format, lint, typecheck and unit tests
+# once per Tests run, and the web deploy runs npm run check before it uploads.
+ARG WEB_GATE=full
+RUN if [ "$WEB_GATE" = full ]; then npm run check; \
+    elif [ "$WEB_GATE" = build ]; then npm run build; \
+    else echo "WEB_GATE must be full or build" >&2; exit 1; fi
 
 # The same browser/OS image is used for visual baselines and CI comparisons.
 FROM mcr.microsoft.com/playwright:v1.64.1-noble@sha256:7852dc5a7d72f5fe458a597d690f6c42fbc8e9e26ddfa95f8e6ef552558d9bbf AS browser-tests
@@ -17,6 +24,9 @@ CMD ["npm", "run", "test:browser"]
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime
 # The current stable digest predates these security fixes. Remove the pins when
 # a newer reviewed stable image includes them; retain the unprivileged runtime.
+# Alpine's repository keeps only the newest build of each package, so a pin
+# fails the build ("unable to select packages") once Alpine replaces it: move
+# that pin to the version the repository now serves.
 USER root
 # These unused vendor modules pin the vulnerable nginx version; this app uses
 # only static serving and the built-in HTTP proxy. Keep its unprivileged config.
@@ -25,12 +35,12 @@ RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-
     brotli-libs=1.2.1-r0 \
     curl=8.23.0-r0 \
     libcurl=8.23.0-r0 \
-    libexpat=2.10.0-r0 \
+    libexpat=2.11.0-r0 \
     libxslt=1.1.43-r4 \
     libxml2=2.13.9-r3 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
-    nginx=1.30.7-r0 \
+    nginx=1.30.8-r0 \
     zlib=1.4-r0
 USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf

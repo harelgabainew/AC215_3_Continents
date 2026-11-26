@@ -1,10 +1,9 @@
 """Bounded compositional rules; receives text and catalog metadata, never truth labels."""
 
-from datetime import date
 import calendar
 import json
-from pathlib import Path
 import re
+from datetime import date
 
 from antagonist_contracts import VerificationCheck, VerificationMetric
 from antagonist_ml.catalog import ROOT

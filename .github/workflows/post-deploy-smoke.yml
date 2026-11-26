@@ -1,0 +1,14 @@
+# On-demand smoke test of every deployed dev service (web, api, rag, ere); no schedule or push trigger.
+# rag and ere need GCP credentials, which only refs/heads/main can obtain, so run this from main.
+name: Post-deploy smoke
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  smoke:
+    uses: ./.github/workflows/_post-deploy-smoke.yml
+    with:
+      checks: web,api,rag,ere
+    secrets: inherit

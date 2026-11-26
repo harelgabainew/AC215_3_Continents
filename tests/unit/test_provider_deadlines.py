@@ -1,17 +1,22 @@
 """Absolute deadlines/cancellation, including auth, with no real provider calls."""
 import asyncio
-from datetime import datetime, timedelta, timezone
 import json
+from datetime import UTC, datetime, timedelta
 from threading import Event, Timer
 from time import monotonic
 from urllib.parse import parse_qs
+
 import httpx
 import pytest
 
-from antagonist_api.bounded_http import exchange, HTTPInterrupted, HTTPStatusFailure
-from antagonist_api.discussion.generation import GenerationClient, GenerationError, _adc_token
-from antagonist_api.extraction.jev_client import JevClient
+from antagonist_api.bounded_http import HTTPInterrupted, HTTPStatusFailure, exchange
+from antagonist_api.discussion.generation import (
+    GenerationClient,
+    GenerationError,
+    _adc_token,
+)
 from antagonist_api.errors import DependencyUnavailable
+from antagonist_api.extraction.jev_client import JevClient
 from tests.unit.test_jev_client import REQUEST
 
 
@@ -81,7 +86,7 @@ def test_jev_respects_shorter_context_deadline_and_releases_slot():
 
 class Control:
     def __init__(self, remaining=10):
-        self.deadline_at = (datetime.now(timezone.utc) + timedelta(seconds=remaining)).isoformat()
+        self.deadline_at = (datetime.now(UTC) + timedelta(seconds=remaining)).isoformat()
         self.cancel_event = Event()
         self.begun, self.finished = [], []
     def check(self):
@@ -249,7 +254,7 @@ def test_error_diagnostic_stream_bound_closes_early():
 def test_verification_transport_watcher_uses_heartbeat_event_without_store_reads():
     from antagonist_api.orchestration.verification_context import VerificationContext
     from antagonist_contracts import TimeContext
-    now, control = datetime.now(timezone.utc), Control()
+    now, control = datetime.now(UTC), Control()
     checks = []
     control.check = lambda: checks.append("store")
     job = {"id": "job", "input_revision": "revision", "deadline_at": control.deadline_at,

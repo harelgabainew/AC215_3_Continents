@@ -28,8 +28,10 @@ From the repository root, put `FRED_API_KEY` and `JEV_API_KEY` in the ignored `.
 embedding-model download need network access. Live analysis requires backend Jev/FRED access.
 
 The optional root [justfile](../../justfile) wraps these commands: `just up`,
-`just status`, `just test`, `just smoke`, and `just down`. Use `just --dry-run up`
-to inspect the startup command. Compose remains the runtime, and uv/npm remain the
+`just status`, `just test`, `just smoke`, and `just down`. `just test` runs every
+offline backend test lane in Docker (API, RAG, ML, ML ERE, ERE service and ERE
+pipeline steps; the Compose test services have no network) and then builds the
+frontend. Use `just --dry-run up` to inspect the startup command. Compose remains the runtime, and uv/npm remain the
 dependency managers. Installation instructions are in the
 [root README](../../README.md#optional-shorter-commands-with-just).
 
@@ -71,6 +73,24 @@ changes also require [schema and frontend type regeneration](../../packages/cont
 
 Local validation does not replace the planned independent setup rehearsal on
 another machine.
+
+## Lint and the full offline check
+
+Python lint uses the root `ruff.toml`, which CI also reads. Only `ruff check` is
+enforced; formatting is not. Ruff is not installed into any project environment:
+run it through uv with the version CI pins.
+
+```powershell
+uvx ruff@0.17.6 check .
+```
+
+`just lint` (or `make lint`) runs the same command. `just test-lanes` runs
+`scripts/test_lanes.py check`, which fails when a test file belongs to no Docker test
+lane or to two. `just test-infra` runs the Pulumi program tests, which need Node and
+no cloud credentials. Before opening a pull request, `just check-all` (or
+`make check-all`) runs lint, the lane check, `just test` and the Pulumi tests: the
+offline checks CI runs, not the browser, integration, security, data-integrity or live checks. The
+[test guide](../../tests/README.md) lists each check and its evidence limits.
 
 ## Python environment boundaries and training
 

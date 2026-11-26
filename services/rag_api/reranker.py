@@ -1,11 +1,11 @@
 """Bounded CPU reranking with rule priority and explicit failure fallback."""
 
-from collections import Counter
 import hashlib
 import json
 import logging
 import math
 import os
+from collections import Counter
 from pathlib import Path
 from threading import Lock
 from time import perf_counter

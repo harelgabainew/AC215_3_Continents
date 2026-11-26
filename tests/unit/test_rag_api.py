@@ -1,13 +1,13 @@
 import unittest
-import numpy as np
 from unittest.mock import Mock, patch
 
+import numpy as np
 from fastapi.testclient import TestClient
 
 from services.rag_api.api import app
+from services.rag_api.catalog import FINGERPRINT, IDS
 from services.rag_api.chroma_store import REVISION
-from services.rag_api.catalog import IDS, FINGERPRINT
-from services.rag_api.chunking import EXPECTED_IDS, DOCUMENT_VERSION
+from services.rag_api.chunking import DOCUMENT_VERSION, EXPECTED_IDS
 from services.rag_api.reranker import CandidateReranker, SeriesReranker
 
 MODULE = "services.rag_api.api"

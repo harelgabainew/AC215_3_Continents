@@ -1,7 +1,9 @@
 """Opt-in HTTP end-to-end test through the production web proxy, using real services."""
 
 import os
+
 import pytest
+
 from scripts.smoke_test import run
 
 

@@ -23,9 +23,9 @@ COPY tests tests
 COPY services/api/src services/api/src
 COPY pytest.ini pytest.ini
 COPY scripts/smoke_ere.py scripts/smoke_ere.py
-COPY scripts/run_backend_coverage.py scripts/run_backend_coverage.py
+COPY scripts/run_backend_coverage.py scripts/test_lanes.py scripts/
 ENV PYTHONPATH=/app/services/api/src
-CMD ["python", "-m", "pytest", "-q", "tests/ere", "tests/ml/test_ere_artifacts.py", "tests/contracts/test_ere_contracts.py", "tests/unit/test_ere_client.py"]
+CMD ["python", "scripts/test_lanes.py", "run", "ere"]
 
 # Cloud Run image with the frozen bundle baked in (services/ere/pulumi). Build only
 # with the named context: --build-context ere-bundle=<bundle directory>.

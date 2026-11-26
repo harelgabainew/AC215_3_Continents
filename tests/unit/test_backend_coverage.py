@@ -1,8 +1,8 @@
 """The coverage gate must not average percentages or accept missing receipts."""
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
 from scripts.combine_backend_coverage import combine, normalize_path
 

@@ -2,14 +2,21 @@
 import json
 import logging
 from threading import Lock
+
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
-from antagonist_contracts import DiscussionRequest, DiscussionJob, DiscussionCapabilities
+
+from antagonist_contracts import (
+    DiscussionCapabilities,
+    DiscussionJob,
+    DiscussionRequest,
+)
+
 from ..auth import AuthError
-from ..jobs.settings import DiscussionSettings
 from ..jobs.repository import JobError, public
 from ..jobs.runtime import repository_from_settings
+from ..jobs.settings import DiscussionSettings
 from ..jobs.storage import StoreUnavailable
 
 LOGGER = logging.getLogger(__name__)

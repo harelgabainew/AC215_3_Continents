@@ -1,8 +1,8 @@
 """Independent level-change arithmetic tests; no live providers or model calls."""
-from decimal import Decimal
 import json
-from pathlib import Path
 import unittest
+from decimal import Decimal
+from pathlib import Path
 
 from tests.argument_arithmetic import UnsupportedAudit, audit
 

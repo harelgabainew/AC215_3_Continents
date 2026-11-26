@@ -1,14 +1,14 @@
-from .argument import Argument, StatementExecution, RelationshipAssessment
+from .argument import Argument, RelationshipAssessment, StatementExecution
 from .ere import (
     ERE_SCHEMA_VERSION,
     EREMetric,
-    EREWindow,
-    ERESample,
     ERERequest,
-    EREVariable,
-    ERESelectionStep,
-    ERESelectionResult,
     EREResponse,
+    ERESample,
+    ERESelectionResult,
+    ERESelectionStep,
+    EREVariable,
+    EREWindow,
 )
 from .models import (
     SCHEMA_VERSION,
@@ -20,20 +20,34 @@ from .models import (
     GroundingInfo,
     Observation,
     Reason,
-    SeriesCandidate,
     RerankingInfo,
-    TimeContext,
     ResolvedPeriod,
+    SeriesCandidate,
+    TimeContext,
     VerificationCheck,
     VerificationMetric,
 )
 
+# isort: split
+# Must follow .models: discussion imports it and models re-imports discussion.
 from .discussion import (
-    DISCUSSION_SCHEMA_VERSION, DiscussionSource, DiscussionRequest,
-    DiscussionClassification, DiscussionMention, DiscussionSourceRecord,
-    DiscussionTarget, DiscussionCitation, DiscussionNarrative,
-    DiscussionContribution, DiscussionRole, DiscussionRoles, DiscussionResult,
-    DiscussionStage, DiscussionJob, DiscussionLimits, DiscussionCapabilities,
+    DISCUSSION_SCHEMA_VERSION,
+    DiscussionCapabilities,
+    DiscussionCitation,
+    DiscussionClassification,
+    DiscussionContribution,
+    DiscussionJob,
+    DiscussionLimits,
+    DiscussionMention,
+    DiscussionNarrative,
+    DiscussionRequest,
+    DiscussionResult,
+    DiscussionRole,
+    DiscussionRoles,
+    DiscussionSource,
+    DiscussionSourceRecord,
+    DiscussionStage,
+    DiscussionTarget,
 )
 
 __all__ = [

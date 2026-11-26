@@ -1,0 +1,94 @@
+# Reusable workflow: deploys one Pulumi JS stack (<org>/dev) to GCP. Called by deploy-*.yml.
+# Needs, set by the caller or the repository:
+#   - Repo variables GCP_WORKLOAD_IDENTITY_PROVIDER and GCP_DEPLOY_SERVICE_ACCOUNT, plus the
+#     optional PULUMI_ORG (default pamelafahimhlaing-gmail-com-org). The first two are
+#     outputs of infra/ci/pulumi.
+#   - Repo secret PULUMI_ACCESS_TOKEN.
+#   - Caller permissions: contents: read and id-token: write (no permissions are declared here).
+name: Pulumi up
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Pulumi project directory
+        type: string
+        required: true
+      node-version:
+        type: string
+        default: '22'
+      node-version-file:
+        description: When non-empty, used instead of node-version
+        type: string
+        default: ''
+      post-deploy:
+        description: Bash script run in working-directory after a successful up; the step is skipped when empty
+        type: string
+        default: ''
+      free-disk-space:
+        type: boolean
+        default: false
+    secrets:
+      PULUMI_ACCESS_TOKEN:
+        required: true
+jobs:
+  up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # Job-level, so two workflows deploying the same stack queue instead of colliding on the Pulumi lock.
+    concurrency:
+      group: pulumi-${{ inputs.working-directory }}
+      cancel-in-progress: false
+    env:
+      PULUMI_STACK: ${{ vars.PULUMI_ORG || 'pamelafahimhlaing-gmail-com-org' }}/dev
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        if: inputs.free-disk-space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version-file == '' && inputs.node-version || '' }}
+          node-version-file: ${{ inputs.node-version-file }}
+          cache: npm
+          cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Install dependencies
+        working-directory: ${{ inputs.working-directory }}
+        run: npm ci
+      - name: Unit tests (skipped when the project has no test script)
+        working-directory: ${{ inputs.working-directory }}
+        run: npm run --if-present test
+      - name: Pulumi up
+        uses: pulumi/actions@v6
+        with:
+          command: up
+          work-dir: ${{ inputs.working-directory }}
+          stack-name: ${{ env.PULUMI_STACK }}
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+      - name: Post-deploy
+        if: inputs.post-deploy != ''
+        shell: bash
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          POST_DEPLOY: ${{ inputs.post-deploy }}
+        run: bash -c "$POST_DEPLOY"
+      - name: Stack outputs summary
+        working-directory: ${{ inputs.working-directory }}
+        env:
+          PULUMI_ACCESS_TOKEN: ${{ secrets.PULUMI_ACCESS_TOKEN }}
+          WORK_DIR: ${{ inputs.working-directory }}
+        run: |
+          {
+            echo "### ${WORK_DIR} (${PULUMI_STACK})"
+            echo '```'
+            pulumi stack output --stack "$PULUMI_STACK"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

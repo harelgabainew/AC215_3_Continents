@@ -227,8 +227,10 @@ docker compose up -d --no-deps web
 
 The frontend build checks contract drift, formatting, lint, TypeScript, unit/render tests and the production export. The runtime image contains only Nginx and static files, with a `/healthz` health check. The unused legacy frontend was removed after reference and baseline checks; Git commit `a9f62a7` preserves it.
 
-The Firebase stack instead runs `npm ci` and `npm run build`; it does not run
-`npm run check` automatically. Run that gate separately before publication. The
+The Firebase stack runs `npm ci` and `npm run check` (`apps/pulumi/index.js`) before it
+uploads, so the deploy repeats the full gate. In CI the Docker builds pass
+`--build-arg WEB_GATE=build`, which replaces the gate in the image with the
+production build; the `frontend-coverage` job runs the gate natively instead. The
 [November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 documents Hosting, signed-in readiness and an authenticated API verdict, not a
 browser screenshot of a returned verdict or general model quality. Its RAG
@@ -361,6 +363,13 @@ the same digest. The runtime patch list therefore also pins `libxslt` 1.1.43-r4,
 `musl`/`musl-utils` 1.2.6-r3 and the repository's available `zlib` 1.4-r0.
 The existing high/critical scan gate and unprivileged runtime remain unchanged;
 no advisory is suppressed.
+
+On November 25 the web image build failed in CI with "unable to select packages":
+Alpine's v3.24 repository keeps only the newest build of each package and had
+replaced the pinned `nginx` 1.30.7-r0 and `libexpat` 2.10.0-r0 with `nginx`
+1.30.8-r0 and `libexpat` 2.11.0-r0. The runtime stage now pins those two versions;
+the other pins were still served. Exact pins break the build each time Alpine
+replaces one, until a newer reviewed stable digest lets them be removed.
 
 ## Single-person arguments
 

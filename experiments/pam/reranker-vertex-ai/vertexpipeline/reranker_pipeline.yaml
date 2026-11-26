@@ -1,0 +1,443 @@
+# PIPELINE DEFINITION
+# Name: reranker-vertex-ai
+# Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; never promoted.
+# Inputs:
+#    run_kind: str [Default: 'smoke']
+#    runs_root: str
+#    wandb_secret: str
+components:
+  comp-compare:
+    executorLabel: exec-compare
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+  comp-train-cpu:
+    executorLabel: exec-train-cpu
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        run_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+        wandb_secret:
+          parameterType: STRING
+  comp-train-cpu-2:
+    executorLabel: exec-train-cpu-2
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        run_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+        wandb_secret:
+          parameterType: STRING
+  comp-train-cpu-3:
+    executorLabel: exec-train-cpu-3
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        run_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+        wandb_secret:
+          parameterType: STRING
+  comp-train-gpu:
+    executorLabel: exec-train-gpu
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        run_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+        wandb_secret:
+          parameterType: STRING
+  comp-train-gpu-2:
+    executorLabel: exec-train-gpu-2
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        run_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+        wandb_secret:
+          parameterType: STRING
+  comp-train-gpu-3:
+    executorLabel: exec-train-gpu-3
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        run_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+        wandb_secret:
+          parameterType: STRING
+deploymentSpec:
+  executors:
+    exec-compare:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.compare
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-train-cpu:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-name
+        - '{{$.inputs.parameters[''run_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --image
+        - __RERANKER_CPU_IMAGE__
+        - --wandb-secret
+        - '{{$.inputs.parameters[''wandb_secret'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.train
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 8.0
+          memoryLimit: 16.0
+          resourceCpuLimit: '8'
+          resourceMemoryLimit: 16G
+    exec-train-cpu-2:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-name
+        - '{{$.inputs.parameters[''run_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --image
+        - __RERANKER_CPU_IMAGE__
+        - --wandb-secret
+        - '{{$.inputs.parameters[''wandb_secret'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.train
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 8.0
+          memoryLimit: 16.0
+          resourceCpuLimit: '8'
+          resourceMemoryLimit: 16G
+    exec-train-cpu-3:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-name
+        - '{{$.inputs.parameters[''run_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --image
+        - __RERANKER_CPU_IMAGE__
+        - --wandb-secret
+        - '{{$.inputs.parameters[''wandb_secret'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.train
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 8.0
+          memoryLimit: 16.0
+          resourceCpuLimit: '8'
+          resourceMemoryLimit: 16G
+    exec-train-gpu:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-name
+        - '{{$.inputs.parameters[''run_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --image
+        - __RERANKER_GPU_IMAGE__
+        - --wandb-secret
+        - '{{$.inputs.parameters[''wandb_secret'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.train
+        image: __RERANKER_GPU_IMAGE__
+        resources:
+          accelerator:
+            count: '1'
+            resourceCount: '1'
+            resourceType: NVIDIA_TESLA_T4
+            type: NVIDIA_TESLA_T4
+          cpuLimit: 4.0
+          memoryLimit: 15.0
+          resourceCpuLimit: '4'
+          resourceMemoryLimit: 15G
+    exec-train-gpu-2:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-name
+        - '{{$.inputs.parameters[''run_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --image
+        - __RERANKER_GPU_IMAGE__
+        - --wandb-secret
+        - '{{$.inputs.parameters[''wandb_secret'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.train
+        image: __RERANKER_GPU_IMAGE__
+        resources:
+          accelerator:
+            count: '1'
+            resourceCount: '1'
+            resourceType: NVIDIA_TESLA_T4
+            type: NVIDIA_TESLA_T4
+          cpuLimit: 4.0
+          memoryLimit: 15.0
+          resourceCpuLimit: '4'
+          resourceMemoryLimit: 15G
+    exec-train-gpu-3:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-name
+        - '{{$.inputs.parameters[''run_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --image
+        - __RERANKER_GPU_IMAGE__
+        - --wandb-secret
+        - '{{$.inputs.parameters[''wandb_secret'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.train
+        image: __RERANKER_GPU_IMAGE__
+        resources:
+          accelerator:
+            count: '1'
+            resourceCount: '1'
+            resourceType: NVIDIA_TESLA_T4
+            type: NVIDIA_TESLA_T4
+          cpuLimit: 4.0
+          memoryLimit: 15.0
+          resourceCpuLimit: '4'
+          resourceMemoryLimit: 15G
+pipelineInfo:
+  description: 'Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat;
+    never promoted.'
+  name: reranker-vertex-ai
+root:
+  dag:
+    tasks:
+      compare:
+        cachingOptions: {}
+        componentRef:
+          name: comp-compare
+        dependentTasks:
+        - train-cpu
+        - train-cpu-2
+        - train-cpu-3
+        - train-gpu
+        - train-gpu-2
+        - train-gpu-3
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            runs_root:
+              componentInputParameter: runs_root
+        taskInfo:
+          name: compare
+      train-cpu:
+        cachingOptions: {}
+        componentRef:
+          name: comp-train-cpu
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            run_kind:
+              componentInputParameter: run_kind
+            run_name:
+              runtimeValue:
+                constant: cpu-3ep
+            runs_root:
+              componentInputParameter: runs_root
+            wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: cpu-3ep
+      train-cpu-2:
+        cachingOptions: {}
+        componentRef:
+          name: comp-train-cpu-2
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            run_kind:
+              componentInputParameter: run_kind
+            run_name:
+              runtimeValue:
+                constant: cpu-6ep
+            runs_root:
+              componentInputParameter: runs_root
+            wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: cpu-6ep
+      train-cpu-3:
+        cachingOptions: {}
+        componentRef:
+          name: comp-train-cpu-3
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            run_kind:
+              componentInputParameter: run_kind
+            run_name:
+              runtimeValue:
+                constant: cpu-3ep-repeat
+            runs_root:
+              componentInputParameter: runs_root
+            wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: cpu-3ep-repeat
+      train-gpu:
+        cachingOptions: {}
+        componentRef:
+          name: comp-train-gpu
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            run_kind:
+              componentInputParameter: run_kind
+            run_name:
+              runtimeValue:
+                constant: gpu-3ep
+            runs_root:
+              componentInputParameter: runs_root
+            wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: gpu-3ep
+      train-gpu-2:
+        cachingOptions: {}
+        componentRef:
+          name: comp-train-gpu-2
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            run_kind:
+              componentInputParameter: run_kind
+            run_name:
+              runtimeValue:
+                constant: gpu-6ep
+            runs_root:
+              componentInputParameter: runs_root
+            wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: gpu-6ep
+      train-gpu-3:
+        cachingOptions: {}
+        componentRef:
+          name: comp-train-gpu-3
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            run_kind:
+              componentInputParameter: run_kind
+            run_name:
+              runtimeValue:
+                constant: gpu-3ep-repeat
+            runs_root:
+              componentInputParameter: runs_root
+            wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: gpu-3ep-repeat
+  inputDefinitions:
+    parameters:
+      run_kind:
+        defaultValue: smoke
+        isOptional: true
+        parameterType: STRING
+      runs_root:
+        parameterType: STRING
+      wandb_secret:
+        parameterType: STRING
+schemaVersion: 2.1.0
+sdkVersion: kfp-2.18.0

@@ -1,6 +1,12 @@
 name: Reranker training environment
 on:
+  # Pull requests run it, and so does every push to main that touches these paths,
+  # as the MS4 CI requirement asks ("on every commit or pull request"). PR #22
+  # removed the push trigger as a cost cleanup, which left commits pushed straight
+  # to main untested; it is back, and the `changes` job skips a push only when the
+  # commit is the merge of a pull request whose run already tested it.
   push:
+    branches: [main]
     paths:
       - '.gitattributes'
       - 'Makefile'
@@ -12,6 +18,8 @@ on:
       - 'services/rag_api/chunking.py'
       - 'services/rag_api/cleaning.py'
       - '.github/workflows/reranker-training.yml'
+      # Later patterns win: Markdown-only changes do not run training checks.
+      - '!**/*.md'
   pull_request:
     paths:
       - '.gitattributes'
@@ -24,10 +32,47 @@ on:
       - 'services/rag_api/chunking.py'
       - 'services/rag_api/cleaning.py'
       - '.github/workflows/reranker-training.yml'
+      # Later patterns win: Markdown-only changes do not run training checks.
+      - '!**/*.md'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  # Same rule as the `changes` job in test.yml: a push to main is skipped only when
+  # GitHub links the commit to a pull request merged into main. A direct push, a
+  # failed lookup, a pull request and a manual run all train.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Check whether a merged pull request already tested this push
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          prs=""
+          if [ "$EVENT" = push ]; then
+            prs=$(gh api "repos/$REPO/commits/$SHA/pulls" \
+              --jq "[.[] | select(.merged_at != null and .base.ref == \"$BRANCH\") | \"#\(.number)\"] | join(\", \")") || prs=""
+          fi
+          if [ -n "$prs" ]; then
+            echo "Commit $SHA is the merge of pull request $prs, already tested by its pull_request run: skipping"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Training checks skipped: tested by pull request $prs" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
   training:
+    needs: changes
+    if: ${{ needs.changes.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

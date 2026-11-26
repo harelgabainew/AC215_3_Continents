@@ -1,11 +1,12 @@
-from fastapi.testclient import TestClient
 import pytest
-from antagonist_api.auth import Authenticator, AuthSettings, AuthError
-from antagonist_api.main import create_app
+from fastapi.testclient import TestClient
+
+from antagonist_api.auth import Authenticator, AuthError, AuthSettings
+from antagonist_api.discussion_worker import create_worker_app
+from antagonist_api.jobs.repository import JobRepository
 from antagonist_api.jobs.settings import DiscussionSettings
 from antagonist_api.jobs.storage import SQLiteDocuments
-from antagonist_api.jobs.repository import JobRepository
-from antagonist_api.discussion_worker import create_worker_app
+from antagonist_api.main import create_app
 
 
 def app(tmp_path, **overrides):
@@ -102,6 +103,7 @@ def test_idempotency_header_is_permitted_for_explicit_cors_origin(tmp_path):
 
 def test_offline_browser_fixture_completes_through_production_routes_and_runner():
     from time import monotonic, sleep
+
     from tests.frontend_integration.api import app as fixture_app
     with TestClient(fixture_app) as client:
         body = payload()

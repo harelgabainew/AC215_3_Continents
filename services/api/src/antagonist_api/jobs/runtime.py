@@ -1,12 +1,11 @@
 """Stage runner and durable provider accounting. No automatic inference replay."""
+import logging
 from threading import Event, Thread
 from time import perf_counter
-import logging
-from .repository import JobError
-from .settings import DiscussionSettings
-from .storage import SQLiteDocuments, FirestoreDocuments, StoreUnavailable
-from .repository import JobRepository
+
 from ..logger import correlation_id_ctx
+from .repository import JobError, JobRepository
+from .storage import FirestoreDocuments, SQLiteDocuments, StoreUnavailable
 
 LOGGER = logging.getLogger(__name__)
 

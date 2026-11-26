@@ -5,14 +5,14 @@ RAG was off/shadow. It must contain raw_candidates.json and predictions.json.
 """
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import median
 from time import perf_counter
 
-from smoke_reranker import collect, request, SEARCHES
+from smoke_reranker import SEARCHES, collect, request
 
 
 def run(args):
@@ -23,7 +23,10 @@ def run(args):
     if args.baseline:
         before = json.loads(args.baseline.read_text(encoding="utf-8"))
         for old, new in zip(before["searches"], current["searches"], strict=True):
-            strip = lambda rows: {r["id"]: {k: v for k, v in r.items() if k != "reranking"} for r in rows}
+
+            def strip(rows):
+                return {r["id"]: {k: v for k, v in r.items() if k != "reranking"} for r in rows}
+
             assert strip(old) == strip(new), "Candidate contents changed"
 
     raw = {r["id"]: r["records"] for r in json.loads((args.evaluation / "raw_candidates.json").read_text(encoding="utf-8"))}
@@ -59,7 +62,7 @@ def run(args):
     final = request(args.rag_url, "/ready")["reranker"]
     assert final["counts"].get("failed", 0) == status["counts"].get("failed", 0)
     return {
-        "checked_at": datetime.now(timezone.utc).isoformat(), "reranker": final,
+        "checked_at": datetime.now(UTC).isoformat(), "reranker": final,
         "http_rankings_match_checkpoint_policy": len(predictions),
         "candidate_contents_preserved": len(predictions),
         "concurrent_requests": concurrency,
