@@ -432,6 +432,7 @@
       "type": "object"
     },
     "EREHistoricalFit": {
+      "additionalProperties": false,
       "properties": {
         "method_version": {
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
@@ -609,6 +610,7 @@
       "type": "object"
     },
     "EREHistoricalSample": {
+      "additionalProperties": false,
       "properties": {
         "start": {
           "format": "date",
@@ -636,6 +638,7 @@
       "type": "object"
     },
     "EREHistoricalTransform": {
+      "additionalProperties": false,
       "properties": {
         "variable": {
           "pattern": "^[a-z][a-z0-9_]{0,63}$",

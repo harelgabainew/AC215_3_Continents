@@ -184,8 +184,16 @@ class EREHistoricalRequest(EREReferences):
         return self
 
 
+# The ERE service sends the full fit report; these models drop its extra fields
+# when parsing, and the API only ever emits the declared ones, so the published
+# schema stays closed to extra properties.
+IGNORE_EXTRA_CLOSED_SCHEMA = ConfigDict(
+    extra="ignore", json_schema_extra={"additionalProperties": False}
+)
+
+
 class EREHistoricalSample(EREWindow):
-    model_config = ConfigDict(extra="ignore")
+    model_config = IGNORE_EXTRA_CLOSED_SCHEMA
     nobs: int = Field(ge=1, le=10_000)
 
 
@@ -197,13 +205,13 @@ class EREHistoricalVariable(ERERecord):
 
 
 class EREHistoricalTransform(ERERecord):
-    model_config = ConfigDict(extra="ignore")
+    model_config = IGNORE_EXTRA_CLOSED_SCHEMA
     variable: VariableName
     transformation: Literal["level", "monthly_percentage_change", "period_percentage_change"]
 
 
 class EREHistoricalFit(ERERecord):
-    model_config = ConfigDict(extra="ignore")
+    model_config = IGNORE_EXTRA_CLOSED_SCHEMA
     method_version: Identifier
     sample: EREHistoricalSample
     frequency: Literal["MS", "QS", "YS"]
