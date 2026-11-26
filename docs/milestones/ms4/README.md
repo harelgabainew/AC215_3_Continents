@@ -10,8 +10,6 @@ repository. It summarizes the linked architecture guides and adds no new test re
 **November 26 CI and testing record:** [CI and testing](ci-and-testing/README.md)
 documents the CI setup, automated tests and test documentation (deliverables 3, 4
 and 5), with [slides and speaker notes](ci-and-testing/ms4-ci-cd-testing-v2.pptx).
-Both records distinguish existing Ruff/oxlint checks from proposed Hadolint
-Dockerfile linting; Hadolint has not been added to CI.
 The [coverage record](ci-and-testing/coverage-2026-11-26.md) comes from a full
 Tests run on `main` at `6cbe4cf`: 19 of 19 jobs passed and backend line coverage was
 95.1% against the 50% floor. Offline checks only; no live-provider, model-quality or
