@@ -10,9 +10,9 @@
 a manual `Tests` run on `6cbe4cf` after pull requests #26 and #25 merged. 19 of 19
 jobs passed. Coverage from that run: [coverage-2026-11-26.md](coverage-2026-11-26.md).
 
-**Slides:** [ms4-ci-cd-testing-v2.pptx](ms4-ci-cd-testing-v2.pptx), seven slides: pipeline overview,
-CI flow, test levels, coverage and lint gates, deployment on merge, pull requests
-#17 to #26, and proposed Dockerfile linting. Every slide includes speaker notes.
+**Slides:** [ms4-ci-cd-testing-v2.pptx](ms4-ci-cd-testing-v2.pptx), six slides: pipeline overview,
+CI flow, test levels, coverage and lint gates, deployment on merge and pull requests
+#17 to #26. Every slide includes speaker notes.
 The [original deck](ms4-ci-cd-testing.pptx) is preserved.
 
 ## 3. Continuous Integration Setup
@@ -135,30 +135,6 @@ paths, not model quality or provider availability.
 | Test environments | Docker, Docker Compose |
 | Image scan | Trivy 0.76.0 |
 | CI | GitHub Actions |
-
-### Proposed Dockerfile linting
-
-Keep Ruff for Python and oxlint for frontend JavaScript/TypeScript. Add
-[Hadolint](https://github.com/hadolint/hadolint) alongside them to check Dockerfile
-instructions and shell commands inside `RUN` through ShellCheck. It can catch
-problems such as an untagged base image, a relative `WORKDIR` and unsafe shell
-quoting before an image is built. Trivy continues to scan built images for known
-vulnerabilities; that is a separate check.
-
-**Status: proposed only.** Hadolint is not configured in this repository or any
-CI job, and no Hadolint result is included in the recorded 19-job run. The local
-PATH check on November 26 also found no Hadolint executable.
-
-After choosing and pinning a Hadolint version or image digest, the proposed
-runtime-Dockerfile invocation is:
-
-```text
-hadolint services/api/Dockerfile services/rag_api/Dockerfile services/ere/Dockerfile ml/Dockerfile apps/web/Dockerfile
-```
-
-A future CI step should report findings through the existing `tests-passed` gate.
-That implementation and its validation remain pending. Experiment Dockerfiles
-would need an explicit scope decision before joining this gate.
 
 ### Manual test commands
 
