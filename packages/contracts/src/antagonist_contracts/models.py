@@ -309,7 +309,11 @@ class AnalysisResponse(Contract):
                 raise ValueError("Passing gate requires supported factual results")
             request = a.ere_live.request if a.ere_live is not None else a.ere_request
             if request is not None:
-                from .ere_mapping import EREMappingUnsupported, map_ere_request, map_historical_request
+                from .ere_mapping import (
+                    EREMappingUnsupported,
+                    map_ere_request,
+                    map_historical_request,
+                )
 
                 mapper = map_historical_request if a.ere_live is not None else map_ere_request
                 expected = mapper(

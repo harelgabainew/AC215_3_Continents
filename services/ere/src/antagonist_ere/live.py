@@ -1,8 +1,8 @@
 """On-demand ERE API; the argument adapter opts into the default window."""
 
 import asyncio
-from datetime import date, datetime
 import logging
+from datetime import date, datetime
 from os import environ
 from time import perf_counter
 from typing import Annotated, Literal
@@ -43,7 +43,12 @@ def add_live_routes(app, *, api_key=None, transport=None, today=None):
         from antagonist_ml.catalog import CATALOG
         from antagonist_ml.ere.errors import EREDataError
         from antagonist_ml.ere.history import SnapshotError
-        from antagonist_ml.ere.live import complete_window, fetch_histories, fit_histories, resolve_variables
+        from antagonist_ml.ere.live import (
+            complete_window,
+            fetch_histories,
+            fit_histories,
+            resolve_variables,
+        )
 
         fred_tz = ZoneInfo("America/Chicago")
         today = today or (lambda: datetime.now(fred_tz).date())

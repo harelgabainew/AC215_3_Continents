@@ -9,8 +9,16 @@ from time import monotonic
 
 from antagonist_contracts import EREResponse
 from antagonist_contracts.argument import RelationshipAssessment
-from antagonist_contracts.ere import EREHistoricalAssessment, EREHistoricalRequest, EREHistoricalResponse
-from antagonist_contracts.ere_mapping import EREMappingUnsupported, map_ere_request, map_historical_request
+from antagonist_contracts.ere import (
+    EREHistoricalAssessment,
+    EREHistoricalRequest,
+    EREHistoricalResponse,
+)
+from antagonist_contracts.ere_mapping import (
+    EREMappingUnsupported,
+    map_ere_request,
+    map_historical_request,
+)
 
 LOGGER = logging.getLogger(__name__)
 STAGE_TIMEOUT_SECONDS = 10

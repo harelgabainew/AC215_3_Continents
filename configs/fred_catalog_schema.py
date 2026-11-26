@@ -3,7 +3,6 @@
 import hashlib
 import json
 
-
 STOCK_FLOW_FIELD = "stock_flow"
 STOCK_FLOW_VALUES = ("stock", "flow")
 

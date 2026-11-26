@@ -12,7 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from configs.fred_catalog_schema import STOCK_FLOW_FIELD, catalog_bytes, validate_stock_flow
+from configs.fred_catalog_schema import (
+    STOCK_FLOW_FIELD,
+    catalog_bytes,
+    validate_stock_flow,
+)
 from services.rag_api.fred import get_popular_series
 
 CATALOG_PATH = ROOT / "configs/fred_catalog.json"

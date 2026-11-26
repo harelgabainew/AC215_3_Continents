@@ -9,7 +9,11 @@ import httpx
 from pydantic import ValidationError
 
 from antagonist_contracts import ERERequest, EREResponse
-from antagonist_contracts.ere import EREHistoricalAssessment, EREHistoricalRequest, EREHistoricalResponse
+from antagonist_contracts.ere import (
+    EREHistoricalAssessment,
+    EREHistoricalRequest,
+    EREHistoricalResponse,
+)
 
 from .id_tokens import (
     AUTH_MODES,

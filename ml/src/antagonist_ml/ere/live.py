@@ -9,7 +9,14 @@ import pandas as pd
 
 from .errors import EREDataError
 from .features import PERIODS
-from .history import ENDPOINT, MARTIN_SERIES, MAX_OBSERVATIONS, MAX_RESPONSE_BYTES, SnapshotError, parse_history_response
+from .history import (
+    ENDPOINT,
+    MARTIN_SERIES,
+    MAX_OBSERVATIONS,
+    MAX_RESPONSE_BYTES,
+    SnapshotError,
+    parse_history_response,
+)
 from .selection import select_predictors
 
 MONTHLY_CONTROLS = {
