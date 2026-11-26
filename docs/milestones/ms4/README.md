@@ -1,5 +1,22 @@
 # MS4 — implementation and evidence
 
+**November 26 application design record:** [Application design](application-design/README.md)
+consolidates the user interface screens and flow, solution and technical architecture,
+data flow, a sequence diagram, the API contract summary and code organization
+(deliverable 1), with [slides and speaker notes](application-design/ms4-application-design-v2.pptx). The
+screens are captures of the running frontend; the MS1 mockup is still not in the
+repository. It summarizes the linked architecture guides and adds no new test result.
+
+**November 26 CI and testing record:** [CI and testing](ci-and-testing/README.md)
+documents the CI setup, automated tests and test documentation (deliverables 3, 4
+and 5), with [slides and speaker notes](ci-and-testing/ms4-ci-cd-testing-v2.pptx).
+Both records distinguish existing Ruff/oxlint checks from proposed Hadolint
+Dockerfile linting; Hadolint has not been added to CI.
+The [coverage record](ci-and-testing/coverage-2026-11-26.md) comes from a full
+Tests run on `main` at `6cbe4cf`: 19 of 19 jobs passed and backend line coverage was
+95.1% against the 50% floor. Offline checks only; no live-provider, model-quality or
+cloud result is implied.
+
 **November 21 acceptance-set preparation:** [40-case discussion candidate](../../../golden_dataset/discussions/acceptance-v1/README.md)
 now has 124 sources, a frozen protocol/label guide, separate inputs/annotations,
 review records, overlap checks and provisional scoring. See [creation evidence](evidence/discussion-acceptance-set-2026-11-21/README.md).
