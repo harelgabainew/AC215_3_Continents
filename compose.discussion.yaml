@@ -4,6 +4,10 @@ x-discussion-environment: &discussion-environment
   # Discussion starts the ERE profile. A separate override avoids inheriting an
   # intentionally blank Single claim ERE_API_URL; an explicit empty value disables it.
   ERE_API_URL: ${DISCUSSION_ERE_API_URL-http://ere:8003}
+  # The API and worker must agree: ERE_ON_DEMAND is part of the job configuration
+  # revision, and the worker fails jobs created under a different revision.
+  ERE_ON_DEMAND: ${ERE_ON_DEMAND:-false}
+  ERE_TIMEOUT_SECONDS: ${ERE_TIMEOUT_SECONDS:-}
   DISCUSSION_ENABLED: "true"
   DISCUSSION_STORE: sqlite
   DISCUSSION_SQLITE_PATH: /app/state/discussions.sqlite3

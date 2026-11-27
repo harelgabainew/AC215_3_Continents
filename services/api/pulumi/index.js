@@ -37,6 +37,16 @@ const ereOnDemand = config.getBoolean("ereOnDemand") ?? false;
 if (ereOnDemand && !ereStackName) {
     throw new pulumi.RunError("ereOnDemand requires ereStack.");
 }
+// Optional ERE wait (seconds) for the API and Discussion worker; unset keeps the
+// application's 10-second default. Cloud Run cold starts and fresh FRED fetches
+// can need more. Keep the ERE stack's requestTimeout above this value.
+const ereTimeoutSeconds = config.getNumber("ereTimeoutSeconds");
+if (ereTimeoutSeconds !== undefined && !(ereTimeoutSeconds > 0 && ereTimeoutSeconds <= 120)) {
+    throw new pulumi.RunError("ereTimeoutSeconds must be greater than 0 and at most 120.");
+}
+if (ereTimeoutSeconds !== undefined && !ereStackName) {
+    throw new pulumi.RunError("ereTimeoutSeconds requires ereStack.");
+}
 // Optional private Chroma server, deployed by services/data/pulumi. Set to that
 // stack's fully qualified name, e.g. `organization/antagonist-data/dev`. Leave
 // unset to deploy without VPC access or CHROMA_URL.
@@ -195,6 +205,9 @@ if (ereStackName) {
         { name: "ERE_API_URL", value: ereUrl },
         { name: "ERE_AUTH", value: "google-id-token" },
     ];
+    if (ereTimeoutSeconds !== undefined) {
+        ereEnvs.push({ name: "ERE_TIMEOUT_SECONDS", value: String(ereTimeoutSeconds) });
+    }
     if (ereOnDemand) {
         ereEnvs.push({
             name: "ERE_ON_DEMAND",

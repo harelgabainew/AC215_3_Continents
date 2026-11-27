@@ -224,7 +224,8 @@ Google-managed service agents (not created here):
 | `serviceName` | `antagonist-ere` | Cloud Run service and runtime account prefix |
 | `minInstances` / `maxInstances` | `0` / `2` | Autoscaling bounds |
 | `cpu` / `memory` | `1` / `512Mi` | Container limits |
-| `requestTimeout` | `30s` | Above the API's ten-second ERE stage budget |
+| `requestTimeout` | `30s` | Above the API's ERE budget (ten seconds unless the API stack sets `ereTimeoutSeconds`) |
+| `acquisitionTimeoutSeconds` | unset (8) | Optional on-demand FRED acquisition limit, at most 110; sets `ERE_ACQUISITION_TIMEOUT_SECONDS`. Requires `onDemand`; keep it below the API's `ereTimeoutSeconds` |
 | `logLevel` | `INFO` | Sets the service's `LOG_LEVEL` |
 
 Outputs: `project`, `region`, `bucket`, `bundleRoot`, `pipelineRoot`,

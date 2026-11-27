@@ -150,3 +150,23 @@ test("service is private-by-IAM: no public invoker grant, runtime account has no
     assert.equal(container.startupProbe.httpGet.path, "/api/v1/ready");
     assert.equal(container.livenessProbe.httpGet.path, "/api/v1/health");
 });
+
+const onDemandBuild = (overrides) => createService({
+    project: "test-project", region: "us-central1", repoRoot: "/repo", apis: [], registry, bundle: gcsBundle,
+    settings: { ...settings, onDemand: true, ...overrides },
+    fredSecret: { secretId: pulumi.output("antagonist-api-fred-api-key"), dependsOn: [] },
+});
+const containerEnvNames = (made) => only(made, "gcp:cloudrunv2/service:Service")[0].inputs.template.containers[0].envs.map((env) => env.name);
+
+test("on-demand without acquisitionTimeoutSeconds keeps the service default (no override env)", async () => {
+    const mark = registrations.length;
+    await settle(onDemandBuild({}));
+    assert.deepEqual(containerEnvNames(registrations.slice(mark)), ["ERE_ARTIFACT_DIR", "LOG_LEVEL", "FRED_API_KEY"]);
+});
+
+test("on-demand acquisitionTimeoutSeconds is passed to the container", async () => {
+    const mark = registrations.length;
+    await settle(onDemandBuild({ acquisitionTimeoutSeconds: 25 }));
+    const envs = only(registrations.slice(mark), "gcp:cloudrunv2/service:Service")[0].inputs.template.containers[0].envs;
+    assert.deepEqual(envs.find((env) => env.name === "ERE_ACQUISITION_TIMEOUT_SECONDS"), { name: "ERE_ACQUISITION_TIMEOUT_SECONDS", value: "25" });
+});

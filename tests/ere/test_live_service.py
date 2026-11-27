@@ -1,5 +1,6 @@
 """End-to-end on-demand fitting with a synthetic FRED transport."""
 
+import asyncio
 from collections import Counter
 from datetime import date
 
@@ -9,6 +10,11 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
+from antagonist_ere.live import (
+    DEFAULT_ACQUISITION_SECONDS,
+    MAX_ACQUISITION_SECONDS,
+    acquisition_timeout_from_env,
+)
 from antagonist_ere.main import create_app
 from antagonist_ml.ere.errors import EREDataError
 from antagonist_ml.ere.live import Variable, _aggregate, complete_window, fit_histories
@@ -123,3 +129,36 @@ def test_unsupported_pair_is_refused_before_fetching():
                                fred_transport=httpx.MockTransport(no_fetch))) as client:
         response = client.post("/api/v2/relationships/analyze", json={"target": "DGS10", "predictor": "DGS2"})
     assert response.json()["code"] == "unsupported_model_frequency"
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(None, 8), ("", 8), (" ", 8), ("25", 25.0), ("0.5", 0.5)])
+def test_acquisition_timeout_defaults_when_blank_and_parses_seconds(raw, expected):
+    assert DEFAULT_ACQUISITION_SECONDS == 8
+    assert acquisition_timeout_from_env(raw) == expected
+
+
+@pytest.mark.parametrize("raw", ["0", "-1", str(MAX_ACQUISITION_SECONDS + 1), "nan", "inf", "slow"])
+def test_acquisition_timeout_rejects_invalid_values(raw):
+    with pytest.raises(ValueError, match="ERE_ACQUISITION_TIMEOUT_SECONDS"):
+        acquisition_timeout_from_env(raw)
+
+
+def test_invalid_acquisition_timeout_fails_at_startup(monkeypatch):
+    monkeypatch.setenv("ERE_ACQUISITION_TIMEOUT_SECONDS", "slow")
+    with pytest.raises(ValueError, match="ERE_ACQUISITION_TIMEOUT_SECONDS"):
+        create_app(artifact_dir="", fred_api_key="fixture-key")
+
+
+def test_configured_acquisition_timeout_bounds_a_slow_fred(monkeypatch):
+    monkeypatch.setenv("ERE_ACQUISITION_TIMEOUT_SECONDS", "0.05")
+
+    async def stalled(_request):
+        await asyncio.sleep(5)
+        pytest.fail("The acquisition budget should have expired first")
+
+    with TestClient(create_app(artifact_dir="", fred_api_key="fixture-key",
+                               fred_transport=httpx.MockTransport(stalled),
+                               today=lambda: date(2010, 1, 2))) as client:
+        response = client.post("/api/v2/relationships/analyze", json={"target": "UNRATE", "predictor": "CPIAUCSL"})
+    assert response.status_code == 504
+    assert response.json()["code"] == "acquisition_timeout"

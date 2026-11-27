@@ -41,11 +41,24 @@ const serviceSettings = {
     maxInstances: config.getNumber("maxInstances") ?? 2,
     cpu: config.get("cpu") || "1",
     memory: config.get("memory") || "512Mi",
-    // The API's ERE stage budget is ten seconds, including on-demand requests.
+    // The API's ERE budget defaults to ten seconds (ereTimeoutSeconds on the API
+    // stack raises it); keep this above that value.
     requestTimeout: config.get("requestTimeout") || "30s",
     logLevel: config.get("logLevel") || "INFO",
     onDemand: config.getBoolean("onDemand") ?? false,
+    // Optional on-demand FRED acquisition limit in seconds; unset keeps 8.
+    // Keep it below the API stack's ereTimeoutSeconds.
+    acquisitionTimeoutSeconds: config.getNumber("acquisitionTimeoutSeconds"),
 };
+if (serviceSettings.acquisitionTimeoutSeconds !== undefined) {
+    const seconds = serviceSettings.acquisitionTimeoutSeconds;
+    if (!(seconds > 0 && seconds <= 110)) {
+        throw new pulumi.RunError("acquisitionTimeoutSeconds must be greater than 0 and at most 110.");
+    }
+    if (!serviceSettings.onDemand) {
+        throw new pulumi.RunError("acquisitionTimeoutSeconds requires onDemand.");
+    }
+}
 
 // ---- Which bundle the service serves ----------------------------------------
 // bundleRun: a pipeline job name whose selection/ directory in this stack's

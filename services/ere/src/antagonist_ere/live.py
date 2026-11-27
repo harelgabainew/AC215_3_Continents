@@ -37,8 +37,32 @@ class LiveResponse(BaseModel):
     result: dict | None = None
 
 
-def add_live_routes(app, *, api_key=None, transport=None, today=None):
+DEFAULT_ACQUISITION_SECONDS = 8
+# The caller's ERE_TIMEOUT_SECONDS (API side, at most 120) should exceed this.
+MAX_ACQUISITION_SECONDS = 110
+
+
+def acquisition_timeout_from_env(value):
+    """Parse ERE_ACQUISITION_TIMEOUT_SECONDS; blank or unset keeps the default."""
+    if value is None or not value.strip():
+        return DEFAULT_ACQUISITION_SECONDS
+    try:
+        seconds = float(value)
+    except ValueError:
+        raise ValueError("ERE_ACQUISITION_TIMEOUT_SECONDS must be a number of seconds") from None
+    if not 0 < seconds <= MAX_ACQUISITION_SECONDS:
+        raise ValueError(
+            f"ERE_ACQUISITION_TIMEOUT_SECONDS must be greater than zero and at most {MAX_ACQUISITION_SECONDS}"
+        )
+    return seconds
+
+
+def add_live_routes(app, *, api_key=None, transport=None, today=None, acquisition_timeout=None):
     key = (environ.get("FRED_API_KEY", "") if api_key is None else api_key).strip()
+    acquisition_timeout = (
+        acquisition_timeout_from_env(environ.get("ERE_ACQUISITION_TIMEOUT_SECONDS"))
+        if acquisition_timeout is None else acquisition_timeout
+    )
     if key:
         from antagonist_ml.catalog import CATALOG
         from antagonist_ml.ere.errors import EREDataError
@@ -85,6 +109,7 @@ def add_live_routes(app, *, api_key=None, transport=None, today=None):
                 start, end = complete_window(request.start, request.end, vintage, frequency)
                 histories = await fetch_histories(
                     variables, start=start, end=end, vintage=vintage, api_key=key, transport=transport,
+                    timeout=acquisition_timeout,
                 )
                 report = await run_in_threadpool(fit_histories, histories, variables, frequency=frequency)
             except EREDataError as exc:

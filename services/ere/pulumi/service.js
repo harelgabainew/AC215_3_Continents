@@ -137,6 +137,10 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
                                 name: "FRED_API_KEY",
                                 valueSource: { secretKeyRef: { secret: fredSecret.secretId, version: "latest" } },
                             }] : []),
+                            ...(settings.onDemand && settings.acquisitionTimeoutSeconds !== undefined ? [{
+                                name: "ERE_ACQUISITION_TIMEOUT_SECONDS",
+                                value: String(settings.acquisitionTimeoutSeconds),
+                            }] : []),
                         ],
                         ...(gcsBundle ? { volumeMounts: [{ name: "ere-bundle", mountPath: BUNDLE_DIR }] } : {}),
                         startupProbe: {

@@ -26,6 +26,20 @@ from .logger import REQUEST_ID_HEADER, correlation_id_ctx
 
 LOGGER = logging.getLogger(__name__)
 REFERENCE_FIELDS = ("analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id", "profile_id")
+DEFAULT_TIMEOUT_SECONDS = 10
+# Cloud Run cold starts and fresh FRED acquisition can exceed the local default.
+# The ceiling keeps the optional ERE stage well inside the analysis deadline.
+MAX_TIMEOUT_SECONDS = 120
+
+
+def timeout_from_env(value):
+    """Parse ERE_TIMEOUT_SECONDS; blank or unset keeps the default."""
+    if value is None or not value.strip():
+        return DEFAULT_TIMEOUT_SECONDS
+    try:
+        return float(value)
+    except ValueError:
+        raise ValueError("ERE_TIMEOUT_SECONDS must be a number of seconds") from None
 
 
 def _outcome(request, status, code, message):
@@ -36,9 +50,9 @@ def _outcome(request, status, code, message):
 
 
 class EREClient:
-    def __init__(self, base_url=None, *, transport=None, timeout=10, clock=monotonic, auth=None, on_demand=False):
-        if not 0 < timeout <= 10:
-            raise ValueError("ERE timeout must be greater than zero and at most ten seconds")
+    def __init__(self, base_url=None, *, transport=None, timeout=DEFAULT_TIMEOUT_SECONDS, clock=monotonic, auth=None, on_demand=False):
+        if not 0 < timeout <= MAX_TIMEOUT_SECONDS:
+            raise ValueError(f"ERE timeout must be greater than zero and at most {MAX_TIMEOUT_SECONDS} seconds")
         if auth and auth not in AUTH_MODES:
             raise ValueError("ERE auth must be blank or google-id-token")
         if auth and base_url and urlsplit(base_url).scheme != "https":

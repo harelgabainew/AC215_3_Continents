@@ -115,10 +115,17 @@ async def _fetch(client, variable, *, start, end, vintage, api_key):
     return rows
 
 
-async def fetch_histories(variables, *, start, end, vintage, api_key, transport=None):
-    async with httpx.AsyncClient(transport=transport, follow_redirects=False, timeout=8) as client:
+ACQUISITION_TIMEOUT_SECONDS = 8
+
+
+async def fetch_histories(
+    variables, *, start, end, vintage, api_key, transport=None,
+    timeout=ACQUISITION_TIMEOUT_SECONDS,
+):
+    """Fetch every variable concurrently; ``timeout`` bounds the whole acquisition."""
+    async with httpx.AsyncClient(transport=transport, follow_redirects=False, timeout=timeout) as client:
         try:
-            async with asyncio.timeout(8):
+            async with asyncio.timeout(timeout):
                 results = await asyncio.gather(*(
                     _fetch(client, variable, start=start, end=end, vintage=vintage, api_key=api_key)
                     for variable in variables.values()

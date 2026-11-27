@@ -21,11 +21,20 @@ from antagonist_contracts.ere_mapping import (
 )
 
 LOGGER = logging.getLogger(__name__)
+# Fallback for clients without a numeric timeout; EREClient's configured
+# timeout (ERE_TIMEOUT_SECONDS) is otherwise the shared stage budget.
 STAGE_TIMEOUT_SECONDS = 10
 REFERENCE_FIELDS = (
     "analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id",
     "profile_id",
 )
+
+
+def _stage_budget(client):
+    budget = getattr(client, "timeout", None)
+    if isinstance(budget, bool) or not isinstance(budget, int | float) or not 0 < budget < float("inf"):
+        return STAGE_TIMEOUT_SECONDS
+    return budget
 
 
 def _failure(request, code, message):
@@ -62,12 +71,12 @@ def enrich_relationships(
     *, analysis_id, graph, results, assessments, client,
     deadline=None, cancel_event=None, clock=monotonic,
 ):
-    """Attach ERE context to passed gates with a single shared ten-second budget.
+    """Attach ERE context to passed gates with one shared budget (the client timeout).
 
 Only frozen v1 requests may share a response within the analysis. No factual
 result or graph node is mutated, including when the optional service fails.
     """
-    stage_deadline = clock() + STAGE_TIMEOUT_SECONDS
+    stage_deadline = clock() + _stage_budget(client)
     if deadline is not None:
         stage_deadline = min(stage_deadline, deadline)
     links = {link.id: link for link in graph.links}

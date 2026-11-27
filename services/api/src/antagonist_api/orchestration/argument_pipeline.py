@@ -16,7 +16,7 @@ from antagonist_ml.inference.jev_grounding import ground
 from antagonist_ml.inference.time_resolution import time_context
 
 from ..catalog import CATALOG, POLICY
-from ..ere_client import EREClient
+from ..ere_client import EREClient, timeout_from_env
 from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient, JevSession
 from ..observations import ObservationClient, fred_vintage
@@ -56,6 +56,7 @@ class ArgumentPipeline:
         self.ere_client = ere_client if ere_client is not None else EREClient(
             os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"),
             on_demand=os.getenv("ERE_ON_DEMAND", "false").lower() == "true",
+            timeout=timeout_from_env(os.getenv("ERE_TIMEOUT_SECONDS")),
         )
 
     def analyze(

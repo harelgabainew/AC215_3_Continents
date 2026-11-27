@@ -15,7 +15,16 @@ from time import time
 import httpx
 import pytest
 
-from antagonist_api.ere_client import EREClient
+from antagonist_api.ere_client import (
+    DEFAULT_TIMEOUT_SECONDS,
+    MAX_TIMEOUT_SECONDS,
+    EREClient,
+    timeout_from_env,
+)
+from antagonist_api.orchestration.ere_adapter import (
+    STAGE_TIMEOUT_SECONDS,
+    _stage_budget,
+)
 from antagonist_contracts import ERERequest
 from tests.integration.test_argument_ere import completed_response
 from tests.unit.test_ere_client import (
@@ -29,15 +38,45 @@ from tests.unit.test_ere_client import request as ere_request
 LOGGER_NAME = "antagonist_api.ere_client"
 
 
-@pytest.mark.parametrize("timeout", [0, -1, 10.001, float("nan"), float("inf")])
-def test_timeout_outside_zero_to_ten_seconds_is_rejected(timeout):
-    with pytest.raises(ValueError, match="at most ten seconds"):
+@pytest.mark.parametrize("timeout", [0, -1, MAX_TIMEOUT_SECONDS + 0.001, float("nan"), float("inf")])
+def test_timeout_outside_zero_to_maximum_is_rejected(timeout):
+    with pytest.raises(ValueError, match=f"at most {MAX_TIMEOUT_SECONDS} seconds"):
         EREClient("http://ere:8003", timeout=timeout)
 
 
-@pytest.mark.parametrize("timeout", [0.001, 10])
-def test_timeout_bounds_are_inclusive_of_ten_and_exclusive_of_zero(timeout):
+@pytest.mark.parametrize("timeout", [0.001, 10, 30, MAX_TIMEOUT_SECONDS])
+def test_timeout_bounds_are_inclusive_of_maximum_and_exclusive_of_zero(timeout):
     assert EREClient("http://ere:8003", timeout=timeout).timeout == timeout
+
+
+def test_default_timeout_is_unchanged():
+    assert DEFAULT_TIMEOUT_SECONDS == 10
+    assert EREClient("http://ere:8003").timeout == DEFAULT_TIMEOUT_SECONDS
+
+
+@pytest.mark.parametrize(("raw", "expected"), [(None, 10), ("", 10), ("  ", 10), ("30", 30.0), (" 45.5 ", 45.5)])
+def test_timeout_from_env_parses_seconds_and_defaults_when_blank(raw, expected):
+    assert timeout_from_env(raw) == expected
+
+
+def test_timeout_from_env_rejects_non_numbers():
+    with pytest.raises(ValueError, match="ERE_TIMEOUT_SECONDS"):
+        timeout_from_env("thirty")
+
+
+def test_configured_timeout_beyond_maximum_fails_at_construction():
+    with pytest.raises(ValueError, match="at most"):
+        EREClient("http://ere:8003", timeout=timeout_from_env("600"))
+
+
+def test_stage_budget_follows_the_client_timeout():
+    assert _stage_budget(EREClient("http://ere:8003", timeout=45)) == 45
+
+
+@pytest.mark.parametrize("client", [object(), type("C", (), {"timeout": True})(), type("C", (), {"timeout": "30"})(),
+                                    type("C", (), {"timeout": float("inf")})(), type("C", (), {"timeout": 0})()])
+def test_stage_budget_falls_back_for_clients_without_a_usable_timeout(client):
+    assert _stage_budget(client) == STAGE_TIMEOUT_SECONDS
 
 
 @pytest.mark.parametrize("base_url", [
