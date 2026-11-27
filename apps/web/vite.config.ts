@@ -4,8 +4,10 @@ import { defineConfig, loadEnv } from 'vite';
 export default defineConfig(({ mode, isPreview }) => {
   const env = loadEnv(mode, process.cwd(), 'API_PROXY_TARGET');
   // Server-side setting only. No FRED credentials or direct browser API origin.
+  // Only backend routes: a bare '/api' prefix also captures dev source modules
+  // such as /api/client.ts, which then 404 at the backend and break hydration.
   const proxy = {
-    '/api': {
+    '/api/v1': {
       target: env.API_PROXY_TARGET || 'http://127.0.0.1:8002',
       changeOrigin: true,
     },

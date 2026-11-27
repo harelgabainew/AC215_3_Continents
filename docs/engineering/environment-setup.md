@@ -44,7 +44,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5176. Local `/api` requests proxy to
+Open http://127.0.0.1:5176. Local `/api/v1` requests proxy to
 `http://127.0.0.1:8002`; set server-side `API_PROXY_TARGET` if that address differs.
 The production Compose frontend is separately available at
 http://127.0.0.1:5175. Do not put any provider keys in frontend environment variables.
