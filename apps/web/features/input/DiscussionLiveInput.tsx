@@ -1,7 +1,8 @@
 'use client';
 import { useRef, useState, type SyntheticEvent } from 'react';
-import { ArrowRight, Plus, RotateCcw } from 'lucide-react';
+import { ArrowRight, CornerDownRight, Plus, RotateCcw, X } from 'lucide-react';
 import { DISCUSSION_EXAMPLE } from './discussion-example';
+import AuthorAvatar from './AuthorAvatar';
 import {
   isDiscussionRequest,
   type DiscussionCapabilities,
@@ -96,163 +97,189 @@ export default function DiscussionLiveInput({
   }
   return (
     <form className="discussion-input" onSubmit={(event) => void submit(event)}>
-      <div className="row spread">
-        <p className="small-label">
-          Main post + up to {maxSources - 1} comments
-        </p>
-        <button
-          type="button"
-          className="text-button"
-          disabled={busy}
-          onClick={loadExample}
-        >
-          <RotateCcw size={14} /> Load example
-        </button>
-      </div>
-      <p className="demo-note">
-        Include who said what. Opinions and reactions stay in the review too.
-        The example uses US FRED series and fills these fields; Analyze runs a
-        new live check.
-      </p>
       <fieldset disabled={busy || !capabilities?.enabled}>
-        <section className="discussion-source-input">
-          <h2>Main post</h2>
-          <label className="field-label" htmlFor="discussion-post-author">
-            Post author
-          </label>
-          <input
-            id="discussion-post-author"
-            value={post.author}
-            maxLength={100}
-            required
-            onChange={(e) => setPost({ ...post, author: e.target.value })}
-          />
-          <label className="field-label" htmlFor="discussion-post-text">
+        <section className="source-card is-main">
+          <header className="source-card-head">
+            <AuthorAvatar name={post.author} main />
+            <div className="source-card-who">
+              <h2>Main post</h2>
+              <label className="sr-only" htmlFor="discussion-post-author">
+                Post author
+              </label>
+              <input
+                id="discussion-post-author"
+                className="source-author"
+                placeholder="Author name"
+                value={post.author}
+                maxLength={100}
+                required
+                onChange={(e) => setPost({ ...post, author: e.target.value })}
+              />
+            </div>
+            <button
+              type="button"
+              className="text-button source-card-action"
+              disabled={busy}
+              onClick={loadExample}
+            >
+              <RotateCcw size={14} /> Load example
+            </button>
+          </header>
+          <label className="sr-only" htmlFor="discussion-post-text">
             Main post text
           </label>
           <textarea
             id="discussion-post-text"
+            className="source-text"
+            placeholder="Paste the post that started the discussion…"
             value={post.text}
             required
             onChange={(e) => setPost({ ...post, text: e.target.value })}
-            aria-describedby="discussion-source-limit"
           />
+          <SourceCount text={post.text} max={maxChars} />
         </section>
-        {comments.map((source, index) => (
-          <section className="discussion-source-input" key={source.id}>
-            <div className="row spread">
-              <h2>Comment {index + 1}</h2>
-              <button
-                type="button"
-                className="text-button"
-                onClick={() => remove(source.id)}
-              >
-                Remove comment {index + 1}
-              </button>
+        <div className="discussion-thread">
+          {comments.map((source, index) => (
+            <section className="source-card" key={source.id}>
+              <header className="source-card-head">
+                <AuthorAvatar name={source.author} />
+                <div className="source-card-who">
+                  <h2>Comment {index + 1}</h2>
+                  <label className="sr-only" htmlFor={`author-${source.id}`}>
+                    Comment {index + 1} author
+                  </label>
+                  <input
+                    id={`author-${source.id}`}
+                    className="source-author"
+                    placeholder="Author name"
+                    value={source.author}
+                    required
+                    maxLength={100}
+                    onChange={(e) =>
+                      updateComment(source.id, { author: e.target.value })
+                    }
+                  />
+                </div>
+                <button
+                  type="button"
+                  className="source-card-remove"
+                  title="Remove comment"
+                  onClick={() => remove(source.id)}
+                >
+                  <X size={15} aria-hidden="true" />
+                  <span className="sr-only">Remove comment {index + 1}</span>
+                </button>
+              </header>
+              <label className="sr-only" htmlFor={`text-${source.id}`}>
+                Comment {index + 1} text
+              </label>
+              <textarea
+                id={`text-${source.id}`}
+                className="source-text"
+                placeholder="Paste the reply…"
+                value={source.text}
+                required
+                onChange={(e) =>
+                  updateComment(source.id, { text: e.target.value })
+                }
+              />
+              <div className="source-card-foot">
+                <span className="source-reply-text" aria-hidden="true">
+                  <CornerDownRight size={13} /> Replies to
+                </span>
+                <label className="sr-only" htmlFor={`reply-${source.id}`}>
+                  Comment {index + 1} replies to
+                </label>
+                <select
+                  id={`reply-${source.id}`}
+                  className="source-reply-select"
+                  value={source.reply_to ?? ''}
+                  onChange={(e) =>
+                    updateComment(source.id, {
+                      reply_to: e.target.value || null,
+                    })
+                  }
+                >
+                  <option value="">No explicit reply target</option>
+                  {[post, ...comments.slice(0, index)].map((s, i) => (
+                    <option value={s.id} key={s.id}>
+                      {i === 0 ? 'Main post' : `Comment ${i}`} —{' '}
+                      {s.author || 'Unnamed author'}
+                    </option>
+                  ))}
+                </select>
+                <SourceCount text={source.text} max={maxChars} />
+              </div>
+            </section>
+          ))}
+          <button
+            type="button"
+            className="discussion-add-comment"
+            disabled={comments.length >= maxSources - 1}
+            onClick={() => {
+              let id = '';
+              do {
+                id = `comment_${nextId.current++}`;
+              } while ([post, ...comments].some((s) => s.id === id));
+              setComments([
+                ...comments,
+                { id, author: '', text: '', reply_to: post.id },
+              ]);
+            }}
+          >
+            <Plus size={15} /> Add comment
+          </button>
+        </div>
+        <div className="input-options">
+          <details className="live-disclosure input-option">
+            <summary>Reference date and time zone</summary>
+            <div className="input-option-grid">
+              <div>
+                <label
+                  className="field-label"
+                  htmlFor="discussion-reference-date"
+                >
+                  Original discussion date (optional)
+                </label>
+                <input
+                  id="discussion-reference-date"
+                  type="date"
+                  value={reference}
+                  onChange={(e) => setReference(e.target.value)}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="discussion-time-zone">
+                  Named time zone
+                </label>
+                <input
+                  id="discussion-time-zone"
+                  value={timeZone}
+                  onChange={(e) => setTimeZone(e.target.value)}
+                  required
+                />
+              </div>
             </div>
-            <label className="field-label" htmlFor={`author-${source.id}`}>
-              Comment {index + 1} author
-            </label>
-            <input
-              id={`author-${source.id}`}
-              value={source.author}
-              required
-              maxLength={100}
-              onChange={(e) =>
-                updateComment(source.id, { author: e.target.value })
-              }
-            />
-            <label className="field-label" htmlFor={`text-${source.id}`}>
-              Comment {index + 1} text
-            </label>
-            <textarea
-              id={`text-${source.id}`}
-              value={source.text}
-              required
-              onChange={(e) =>
-                updateComment(source.id, { text: e.target.value })
-              }
-            />
-            <label className="field-label" htmlFor={`reply-${source.id}`}>
-              Comment {index + 1} replies to
-            </label>
-            <select
-              id={`reply-${source.id}`}
-              value={source.reply_to ?? ''}
-              onChange={(e) =>
-                updateComment(source.id, { reply_to: e.target.value || null })
-              }
+            <p className="demo-note">
+              Relative phrases such as “last month” are read from this date.
+              Leave it blank to use today.
+            </p>
+          </details>
+        </div>
+        <div className="input-bottom input-submit">
+          <div className="input-budget">
+            <span>
+              {total.toLocaleString()} / {maxTotal.toLocaleString()} characters
+            </span>
+            <span
+              className={`budget-bar${total > maxTotal ? ' over' : ''}`}
+              aria-hidden="true"
             >
-              <option value="">No explicit reply target</option>
-              {[post, ...comments.slice(0, index)].map((s, i) => (
-                <option value={s.id} key={s.id}>
-                  {i === 0 ? 'Main post' : `Comment ${i}`} —{' '}
-                  {s.author || 'Unnamed author'}
-                </option>
-              ))}
-            </select>
-          </section>
-        ))}
-        <button
-          type="button"
-          className="text-button discussion-add-comment"
-          disabled={comments.length >= maxSources - 1}
-          onClick={() => {
-            let id = '';
-            do {
-              id = `comment_${nextId.current++}`;
-            } while ([post, ...comments].some((s) => s.id === id));
-            setComments([
-              ...comments,
-              { id, author: '', text: '', reply_to: post.id },
-            ]);
-          }}
-        >
-          <Plus size={15} /> Add comment
-        </button>
-        <details className="live-disclosure">
-          <summary>Reference date and time zone</summary>
-          <label className="field-label" htmlFor="discussion-reference-date">
-            Original discussion date (optional)
-          </label>
-          <input
-            id="discussion-reference-date"
-            type="date"
-            value={reference}
-            onChange={(e) => setReference(e.target.value)}
-          />
-          <label className="field-label" htmlFor="discussion-time-zone">
-            Named time zone
-          </label>
-          <input
-            id="discussion-time-zone"
-            value={timeZone}
-            onChange={(e) => setTimeZone(e.target.value)}
-            required
-          />
-          <p className="demo-note">
-            Blank date uses submission time. This context is frozen for the job.
-            Source observations use currently published data, including
-            revisions; an undated comment is not automatically assigned another
-            source’s dates.
-          </p>
-        </details>
-        <details className="live-disclosure discussion-input-limits">
-          <summary>Source labels and input limits</summary>
-          <p id="discussion-source-limit" className="demo-note">
-            Author labels are supplied by you, not verified identities. Up to{' '}
-            {maxChars.toLocaleString()} characters and{' '}
-            {capabilities?.limits.max_source_tokens ?? 240} extraction tokens
-            per source; {capabilities?.limits.max_total_tokens ?? 600} tokens
-            across the discussion. The server checks token limits; nothing is
-            silently truncated. Leading and trailing whitespace is removed
-            before submission.
-          </p>
-        </details>
-        <div className="input-bottom">
-          <span>
-            {total.toLocaleString()} / {maxTotal.toLocaleString()} characters
-          </span>
+              <span
+                style={{ width: `${Math.min(100, (total / maxTotal) * 100)}%` }}
+              />
+            </span>
+          </div>
           <button
             type="submit"
             className="primary"
@@ -269,5 +296,16 @@ export default function DiscussionLiveInput({
         </div>
       )}
     </form>
+  );
+}
+
+/** Per-source size, shown only as a source approaches its limit. */
+function SourceCount({ text, max }: { text: string; max: number }) {
+  const used = Array.from(text).length;
+  if (used < max * 0.8) return null;
+  return (
+    <span className={`source-count${used > max ? ' over' : ''}`}>
+      {used.toLocaleString()} / {max.toLocaleString()}
+    </span>
   );
 }

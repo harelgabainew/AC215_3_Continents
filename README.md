@@ -149,7 +149,7 @@ unavailable or error states; each claim retains its own factual result.
   evidence-grounded cases and an arbiter report. It defaults off; generation is
   separately gated. See the [discussion flow](docs/architecture/discussion-verification-flow.md)
   and [integration evidence](docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/README.md).
-  Discussion · Demo and Screenshot · Demo remain demonstrations.
+  The input screen no longer offers the demo tabs.
   The backend's generated examples catalog is also not yet available as a browsable
   frontend feature.
 - **Statistical context has narrow coverage.** The current ERE profile requires
@@ -317,8 +317,9 @@ Rebuild the services and browser:
 docker compose --profile ere up --build -d ere api web
 ```
 
-At **http://127.0.0.1:5175**, submit a Single Claim with an asserted relationship
-between two historical statements that can both be verified. **Statistical
+At **http://127.0.0.1:5175**, submit a Claim with an asserted relationship
+between two historical statements that can both be verified; the default Claim
+text is one such argument. **Statistical
 context** shows the actual fitted sample and whether the predictor was retained.
 Dates in the factual statements do not restrict the model's historical window.
 
@@ -614,8 +615,8 @@ relative periods use the submission date and browser time zone.
 and evidence inspection are live. Relationship gates report prerequisite facts;
 optional ERE reports add separate statistical context while relationship validity
 remains unassessed. **Compare the cases** opens a perspectives view whose synthesis is not yet
-connected for Single claim. The separate **Discussion · Live** mode has its own
-durable job/report workflow; **Discussion · Demo** and Screenshot remain demos.
+connected for Single claim. The separate **Discussion · Live** mode (the **Discussion** tab) has its own
+durable job/report workflow; the input screen no longer offers the demo tabs.
 
 ## Architecture
 

@@ -1,5 +1,6 @@
 'use client';
 import type { LiveAnalysis } from '@/api/contracts';
+import { isAbortError, submitSingleClaim } from '@/api/client';
 import { readSavedDiscussion } from '@/api/discussion-client';
 import {
   analyze,
@@ -22,7 +23,14 @@ import {
 import { flushSync } from 'react-dom';
 
 import { useDemoTools } from '@/demo/use-demo-tools';
-const stages = ['Discussion', 'Claims & evidence', 'Perspectives'];
+
+/** A Single claim request in flight, or the failure it ended with. */
+export type LiveRequest =
+  | { kind: 'idle' }
+  | { kind: 'loading'; text: string }
+  | { kind: 'failed'; text: string; message: string };
+
+const stages = ['Your input', 'Claims & evidence', 'Perspectives'];
 const phaseLabels = [
   'Preparing discussion',
   'Extracting & grouping claims',
@@ -69,6 +77,53 @@ export function useWorkspace() {
     dispatch({ type: 'live-result', response });
     go(1);
   };
+  // The claim request lives here, not in the input form, so it survives the
+  // move to Claims & evidence while the result is pending.
+  const [liveRequest, setLiveRequest] = useState<LiveRequest>({
+    kind: 'idle',
+  });
+  const liveAbort = useRef<AbortController | null>(null);
+  useEffect(() => () => liveAbort.current?.abort(), []);
+  async function submitLiveClaim(claim: string) {
+    liveAbort.current?.abort();
+    const controller = new AbortController();
+    liveAbort.current = controller;
+    setLiveRequest({ kind: 'loading', text: claim });
+    dispatch({ type: 'live-pending' });
+    go(1);
+    try {
+      const response = await submitSingleClaim(claim, controller.signal, {
+        reference_date: liveReferenceDate,
+      });
+      if (controller.signal.aborted || liveAbort.current !== controller) return;
+      setLiveRequest({ kind: 'idle' });
+      acceptLiveResult(response);
+    } catch (e) {
+      if (
+        controller.signal.aborted ||
+        isAbortError(e) ||
+        liveAbort.current !== controller
+      )
+        return;
+      setLiveRequest({
+        kind: 'failed',
+        text: claim,
+        message:
+          e instanceof Error
+            ? e.message
+            : 'The claim could not be submitted. Please retry.',
+      });
+    }
+  }
+  function dropLiveRequest() {
+    liveAbort.current?.abort();
+    liveAbort.current = null;
+    setLiveRequest({ kind: 'idle' });
+  }
+  function cancelLiveClaim() {
+    dropLiveRequest();
+    go(0);
+  }
   const replaceLiveResult = (response: LiveAnalysis) =>
     dispatch({ type: 'live-result', response, replace: true });
   const setLiveContext = (context: Partial<ReviewContext>) =>
@@ -181,6 +236,7 @@ export function useWorkspace() {
       return;
     const m = value;
     cancel();
+    dropLiveRequest();
     dispatch({ type: 'mode', mode: m });
     setError('');
     setEvidenceIds([]);
@@ -194,6 +250,7 @@ export function useWorkspace() {
   function newInvestigation(mode: InputMode) {
     setLiveReferenceDate('');
     cancel();
+    dropLiveRequest();
     dispatch({ type: 'reset', mode });
     setText('');
     setQuestion('');
@@ -332,6 +389,9 @@ export function useWorkspace() {
     liveAnalysis,
     clearLiveAnalysis,
     acceptLiveResult,
+    liveRequest,
+    submitLiveClaim,
+    cancelLiveClaim,
     replaceLiveResult,
     newInvestigation,
     liveContext,

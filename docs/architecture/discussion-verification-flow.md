@@ -4,7 +4,7 @@
 [current evidence](../milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
 for five actual jobs completing all 15 roles, separate review and retained wording/
 interpretation limitations. This is not held-out accuracy or general acceptance. Infrastructure definitions are not a deployed
-service. Existing Single claim, Discussion · Demo and Screenshot · Demo remain.
+service. Existing Single claim remains; the demo tabs were removed from the input screen.
 
 ```mermaid
 flowchart TD

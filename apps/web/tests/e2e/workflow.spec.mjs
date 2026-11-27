@@ -88,7 +88,6 @@ test('visual baseline: input, claim review, evidence map, drawer and perspective
   page,
 }) => {
   await prepare(page);
-  await page.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(page).toHaveScreenshot('input.png', { fullPage: true });
   await page.locator('#live-claim').fill(REFERENCE_CLAIM);
   await analyze(page);
@@ -192,52 +191,6 @@ test('failed edit and cancellation preserve the last verified result', async ({
   await expect(page.locator('#live-review-title')).toHaveText(original);
 });
 
-test('discussion demo retains analysis, editing, graph and scripted perspectives', async ({
-  page,
-}) => {
-  await prepare(page);
-  await page.getByRole('tab', { name: 'Discussion · Demo' }).click();
-  await page.getByRole('button', { name: 'Analyze discussion' }).click();
-  await expect(
-    page.getByRole('heading', { name: 'What does the evidence say?' }),
-  ).toBeVisible();
-  await expect(page).toHaveScreenshot('demo-review.png', { fullPage: true });
-  await page.getByRole('button', { name: 'Edit C1', exact: true }).click();
-  await page.locator('#edit-claim').fill('An unknown demo claim.');
-  await page.getByRole('button', { name: 'Save claim' }).click();
-  await expect(page.locator('#claim-C1')).toContainText(
-    'Insufficient evidence',
-  );
-  await page.getByRole('tab', { name: 'Evidence map' }).click();
-  await expect(page.getByText('From source to conclusion')).toBeVisible();
-  await page.getByRole('button', { name: 'Compare the cases' }).click();
-  await expect(
-    page.getByText('Supporting case', { exact: true }),
-  ).toBeVisible();
-  await expect(page.getByText('Opposing case', { exact: true })).toBeVisible();
-});
-
-test('screenshots retain local preview and manual transcription demo', async ({
-  page,
-}) => {
-  await prepare(page);
-  await page.getByRole('tab', { name: 'Screenshot · Demo' }).click();
-  await page.locator('#screenshot').setInputFiles({
-    name: 'test.png',
-    mimeType: 'image/png',
-    buffer: Buffer.from(
-      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aXm0AAAAASUVORK5CYII=',
-      'base64',
-    ),
-  });
-  await expect(page.locator('.screenshot-preview')).toBeVisible();
-  await page
-    .locator('textarea:visible')
-    .fill('U.S. unemployment increased from 2023 to 2024.');
-  await page.getByRole('button', { name: 'Analyze discussion' }).click();
-  await expect(page.locator('.claim-conclusion')).toContainText('Supported');
-});
-
 test('new investigation stays in live mode and clears the previous result', async ({
   page,
 }) => {
@@ -248,7 +201,7 @@ test('new investigation stays in live mode and clears the previous result', asyn
     .getByRole('button', { name: 'New discussion', exact: true })
     .click();
   await expect(
-    page.getByRole('tab', { name: 'Single claim', exact: true }),
+    page.getByRole('tab', { name: 'Claim', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByLabel('Economic claim', { exact: true })).toHaveValue(
     '',

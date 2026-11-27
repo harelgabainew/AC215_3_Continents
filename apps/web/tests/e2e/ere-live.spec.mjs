@@ -54,9 +54,7 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
   await expect(
     page.getByText('Relationship: Not assessed.', { exact: true }),
   ).toBeVisible();
-  await context
-    .getByText('Inspect statistical evidence and limitations', { exact: true })
-    .click();
+  await context.getByText('Model details', { exact: true }).click();
   await expect(context).toContainText(
     'CPIAUCSL — percentage change from the previous month',
   );

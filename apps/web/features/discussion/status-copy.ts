@@ -1,0 +1,108 @@
+import type { DiscussionJob } from '@/api/discussion-contracts';
+
+type Status = DiscussionJob['status'];
+type Stage = { id: string; status?: string };
+type Role = { status: string; error_code?: string | null };
+type Source = { status: string };
+/** The fields this copy reads; a full DiscussionJob satisfies it. */
+export interface StatusJob {
+  status: Status;
+  stages: readonly Stage[];
+  result: null | {
+    roles: Record<string, Role>;
+    sources: readonly Source[];
+  };
+}
+
+const TITLES: Record<Status, string> = {
+  queued: 'Waiting to start',
+  running: 'Analyzing the discussion',
+  cancel_requested: 'Cancelling',
+  completed: 'Analysis complete',
+  partial: 'Analysis finished with gaps',
+  failed: 'Analysis failed',
+  cancelled: 'Analysis cancelled',
+  expired: 'Analysis expired',
+};
+
+/** Plain-language heading for a job status. */
+export function discussionStatusTitle(status: Status): string {
+  return TITLES[status];
+}
+
+const ROLE_STAGES = new Set(['support', 'oppose', 'arbiter']);
+const count = (n: number, one: string, many = `${one}s`) =>
+  `${n} ${n === 1 ? one : many}`;
+const sentenceList = (items: string[]) =>
+  items.length < 2
+    ? (items[0] ?? '')
+    : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+
+/** What is missing from a job that finished with gaps, most specific first. */
+export function discussionGaps(job: StatusJob): string[] {
+  const gaps: string[] = [];
+  const roles = job.result ? Object.values(job.result.roles) : [];
+  const off = roles.filter(
+    (r) => r.status === 'unavailable' && r.error_code === 'synthesis_disabled',
+  ).length;
+  const rejected = roles.filter((r) => r.status === 'rejected').length;
+  const unavailable = roles.filter(
+    (r) => r.status === 'unavailable' && r.error_code !== 'synthesis_disabled',
+  ).length;
+  const incomplete = (job.result?.sources ?? []).filter(
+    (s) => s.status === 'partial' || s.status === 'error',
+  ).length;
+  const failed = job.stages.filter((s) => s.status === 'failed').length;
+  const uncertain = job.stages.filter((s) => s.status === 'uncertain').length;
+  const skipped = job.stages.filter(
+    // Report stages skipped because synthesis is off are covered above.
+    (s) => s.status === 'skipped' && !(off && ROLE_STAGES.has(s.id)),
+  ).length;
+  if (off) gaps.push('case generation is turned off');
+  if (rejected)
+    gaps.push(
+      `${count(rejected, 'generated report')} ${rejected === 1 ? 'was' : 'were'} not accepted`,
+    );
+  if (unavailable)
+    gaps.push(
+      `${count(unavailable, 'generated report')} ${unavailable === 1 ? 'is' : 'are'} unavailable`,
+    );
+  if (incomplete)
+    gaps.push(
+      `${count(incomplete, 'contribution')} could only be partly analyzed`,
+    );
+  if (failed) gaps.push(`${count(failed, 'step')} failed`);
+  if (uncertain)
+    gaps.push(`${count(uncertain, 'step')} could not be confirmed`);
+  if (skipped)
+    gaps.push(
+      `${count(skipped, 'step')} ${skipped === 1 ? 'was' : 'were'} skipped`,
+    );
+  return gaps;
+}
+
+/** One plain sentence on where the job stands and, if it has gaps, why. */
+export function discussionStatusSummary(job: StatusJob): string {
+  switch (job.status) {
+    case 'queued':
+      return 'Waiting for the server to start. This page updates automatically.';
+    case 'running':
+      return 'Running on the server. Evidence appears below as each step finishes, and this page updates automatically.';
+    case 'cancel_requested':
+      return 'Stopping the job. Evidence finished so far is kept.';
+    case 'completed':
+      return 'Every step finished. Review the evidence below.';
+    case 'cancelled':
+      return 'Stopped at your request. Evidence finished before cancelling is kept below.';
+    case 'expired':
+      return 'This job is past its retention period, so its results may no longer be available.';
+    case 'failed':
+      return 'The job stopped with an error. Any evidence it finished is still shown below.';
+    case 'partial': {
+      const gaps = discussionGaps(job);
+      return gaps.length
+        ? `Finished, but ${sentenceList(gaps)}. Everything that did finish is shown below.`
+        : 'Finished, but some results are incomplete. Everything that did finish is shown below.';
+    }
+  }
+}

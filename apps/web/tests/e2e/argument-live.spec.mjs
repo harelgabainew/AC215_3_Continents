@@ -13,9 +13,11 @@ test('opt-in real Jev, RAG and FRED argument through the browser proxy', async (
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible({ timeout: 180_000 });
-  await expect(page.locator('#live-claim')).toHaveValue(
-    'Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.',
-  );
+  await page
+    .locator('#live-claim')
+    .fill(
+      'Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.',
+    );
   const pending = page.waitForResponse(
     (r) => r.url().endsWith('/api/v1/analyze'),
     { timeout: 330_000 },

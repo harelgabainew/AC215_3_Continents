@@ -1,7 +1,7 @@
 import type { Stage } from './workflow';
 import type { LiveAnalysis } from '@/api/contracts';
 import type { ReviewContext } from '@/features/review/model';
-import type { Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 export interface LiveWorkspaceProps {
   response: LiveAnalysis;
   context: ReviewContext;
@@ -13,4 +13,6 @@ export interface LiveWorkspaceProps {
   onNavigate: (step: Stage) => void;
   onNew: () => void;
   onLockChange: (locked: boolean) => void;
+  /** Step navigation, rendered under the page heading. */
+  stepper?: ReactNode;
 }

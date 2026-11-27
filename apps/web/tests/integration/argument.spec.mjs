@@ -9,9 +9,7 @@ async function submit(page, text) {
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
-  if (text === mixed)
-    await expect(page.locator('#live-claim')).toHaveValue(mixed);
-  else await page.locator('#live-claim').fill(text);
+  await page.locator('#live-claim').fill(text);
   await page
     .getByRole('button', { name: 'Analyze claim', exact: true })
     .click();
@@ -25,8 +23,9 @@ test('parent argument, selected evidence, relationship gate and edit invalidatio
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await submit(page, mixed);
+  await expect(page.getByText('2 claims', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('2 claims · 1 asserted relationship'),
+    page.getByText('1 asserted relationship', { exact: true }),
   ).toBeVisible();
   await expect(page.locator('#argument-C1')).toContainText('Inflation');
   await expect(page.locator('#argument-C2')).toContainText('unemployment');
@@ -68,8 +67,9 @@ test('parent argument, selected evidence, relationship gate and edit invalidatio
   await page
     .getByRole('button', { name: 'Save argument', exact: true })
     .click();
+  await expect(page.getByText('3 claims', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('3 claims · 1 asserted relationship'),
+    page.getByText('1 asserted relationship', { exact: true }),
   ).toBeVisible();
   await expect(page.locator('#argument-C3')).toContainText('PAYEMS');
   await page
@@ -84,8 +84,9 @@ test('one claim has no invented relationship; no-claim input can be edited', asy
   page,
 }) => {
   await submit(page, single);
+  await expect(page.getByText('1 claim', { exact: true })).toBeVisible();
   await expect(
-    page.getByText('1 claim · 0 asserted relationships'),
+    page.getByText('0 asserted relationships', { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Relationship assessment' }),

@@ -5,7 +5,7 @@ tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
-`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. **Discussion · Live** is a separate structured discussion/job workflow, enabled by the backend's capability response. **Discussion · Demo** and **Screenshot · Demo** retain their original behavior. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
+`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. **Discussion · Live** (the **Discussion** tab) is a separate structured discussion/job workflow, enabled by the backend's capability response. The input screen offers two tabs, **Claim** (Single claim) and **Discussion**; the original demo code remains in `demo/`. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
@@ -87,8 +87,14 @@ silently dropping claims. There is no fixture fallback.
 factual result, inherited context where needed, and separately asserted relationships.
 **Claim review** and **Evidence map** offer two ways to select a subclaim's evidence.
 `LiveClaimReview.tsx` displays only the selected result's observations, calculation,
-interpretation and provenance. All decimal values and missing observations come
-from the backend; the browser does not calculate a verdict.
+interpretation and provenance. It leads with the verdict, one plain sentence and
+**What the data shows** (series, the two dated values and the verifier's change);
+**How the claim was interpreted**, **How it was checked**, **Source details** and
+**Notes and limitations** are collapsed. Claim cards use the same one-line reading
+when a result has two observations of one series, and otherwise keep the
+verifier's explanation. All values, changes and missing observations come from the
+backend; the browser only groups digits and rounds the displayed change, keeps the
+exact values in the details, and does not calculate a verdict.
 
 Supported, Refuted and Insufficient evidence are factual verifier outcomes.
 Needs clarification, Not checked and Check unavailable distinguish interpretation,
@@ -118,21 +124,36 @@ local context; the source page is not fetched. Cancellation aborts the browser
 request and lets the API stop subsequent work; an in-flight provider call can
 continue until its bounded timeout.
 
-The parent **Include** checkbox records the selection for future perspectives.
-The Single claim Perspectives view explicitly says generation is unimplemented.
-Discussion · Demo and Screenshot · Demo, including their case comparison and
-related WebMCP tools, remain separate demos. Discussion · Live has its own job
+The Claim Perspectives view says that cases are generated for discussions, not
+single claims. The Discussion · Demo code, including its case comparison and
+related WebMCP tools, remains separate but has no input tab. The Discussion tab has its own job
 and role-result interface described below. Legacy non-argument receipts are rendered by
 an explicit historical compatibility view for regression checks.
 
-The initial text and **Load example** now use:
+The initial text, restored by reloading the page, is:
 
-> Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.
+> Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.
 
-This is an argument to investigate, not a verified assertion. The recorded/live
-checks extract two factual claims and an asserted inference. The inflation claim
-is refuted and the unemployment claim supported in the recorded run; the factual
-gate fails while the second claim retains its own verdict. FRED can revise data.
+This is an argument to investigate, not a verified assertion. It uses plain names
+so retrieval has to find the series. In a local live run on November 27, 2026,
+they resolved to `PCE` (13,812.8 → 12,249.2, an 11.32% fall) and `INDPRO`
+(96.392 → 83.6378); both claims were supported, the factual gate passed and
+on-demand ERE completed (2000-08 to 2026-10, 315 monthly observations, predictor
+retained). That context is in-sample predictor selection, not causal evidence.
+FRED can revise data. Plain "retail sales" is not a good substitute: it matches
+several FRED series and grounding declines it, and its retail-and-food-services
+reading duplicates the `RSAFS` control, which makes the fit singular.
+
+Statistical context leads with a plain verdict ("Pattern found" or "No pattern
+found") and one sentence naming the series; a "How this works" tooltip explains
+the method, and **Model details** keeps the fitted sample, transforms, lags,
+controls and provenance.
+
+The documented CPI example
+(`CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.`)
+still passes its factual gate, but on-demand ERE returns `missing_data` for it:
+FRED has no October 2025 CPIAUCSL or UNRATE observation, and the fit does not
+fill gaps. The frozen v1 profile is not affected.
 
 ## Relative and historical dates
 
@@ -152,7 +173,7 @@ describes the retired grammar, not a guarantee of current model coverage.
 | Relationship assessment         | Factual gates and optional contextual ERE selection diagnostic                 | Held-out forecasting, uncertainty and causal assessment     |
 | Perspectives                    | Parent inclusion recorded; generation unavailable                              | Support/Refute/Arbiter agents                               |
 | Discussion · Live               | Attributed input, durable job polling/cancel, source evidence and role reports | Configured worker/provider and separate semantic acceptance |
-| Discussion/Screenshot · Demo    | Existing browser-only demos                                                    | Automated OCR remains unimplemented                         |
+| Discussion · Demo               | No input tab; demo code and optional WebMCP tools remain                       | Illustrative only; not live fact checks                     |
 | Source URLs                     | Local context and safe outgoing link                                           | Fetching and source verification                            |
 | Generated explanations          | Deterministic explanations from verified calculations                          | Evidence-grounded narrative generation                      |
 
@@ -165,7 +186,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `npm start`. Both local servers forward `/api` to the backend. Set the server-side `API_PROXY_TARGET` environment variable before starting if the API uses another address. No FRED credentials belong in this frontend.
+Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `npm start`. Both local servers forward `/api/v1` to the backend. Set the server-side `API_PROXY_TARGET` environment variable before starting if the API uses another address. No FRED credentials belong in this frontend.
 
 `npm start` uses Vite's local preview server. The Compose/container runtime serves
 exported `dist/client` files through unprivileged Nginx on port 8080, with
@@ -238,12 +259,13 @@ deployment had `RERANKER_MODE=off`, so it is not trained-reranker serving eviden
 
 ## Demo walkthrough
 
-1. Select **Discussion · Demo**, keep the preloaded discussion and click **Analyze discussion**.
-2. In **Claims & evidence**, read each claim's verdict, explanation and evidence values together. Open an evidence row for calculations and provenance, or expand the original comments. Edit wording or exclude a claim from perspectives here. Filters and the **Evidence map** offer alternate ways to inspect the same analysis.
-3. Open **Compare the cases**. Both scripted cases receive the same included evidence IDs. Click a citation to inspect the corresponding evidence, or a claim in the synthesis to return directly to its explanation. Swap positions to demonstrate that display order does not change synthesis.
-4. Start a new discussion.
+The input screen no longer offers the Discussion · Demo or Screenshot · Demo tabs. The demo
+screens below remain in `demo/`; only the optional WebMCP `analyze_demo_discussion` tool,
+which has not been exercised in a browser exposing that API, still opens them.
 
-**Screenshot · Demo** supports a local image preview and manual transcription (PNG/JPEG/WebP, 5 MB maximum); automated OCR is not connected.
+1. In **Claims & evidence**, read each claim's verdict, explanation and evidence values together. Open an evidence row for calculations and provenance, or expand the original comments. Edit wording or exclude a claim from perspectives here. Filters and the **Evidence map** offer alternate ways to inspect the same analysis.
+2. Open **Compare the cases**. Both scripted cases receive the same included evidence IDs. Click a citation to inspect the corresponding evidence, or a claim in the synthesis to return directly to its explanation. Swap positions to demonstrate that display order does not change synthesis.
+3. Start a new discussion.
 
 ## Demo capabilities and limitations
 
@@ -251,8 +273,8 @@ deployment had `RERANKER_MODE=off`, so it is not trained-reranker serving eviden
 - Simulated: three bundled evidence fixtures, five staged progress messages, example-question support/refute arguments and synthesis. FRED-style unemployment numbers mirror the worked training example; Census-style income numbers are invented for demonstrating nominal/real differences. No claim is represented as verified public data.
 - Unknown claims abstain. Changing a recognized claim invalidates its previous evidence unless the edited wording matches another fixture. No percentage is presented as calibrated confidence.
 - Custom central questions intentionally receive no fabricated opposing cases or generated synthesis.
-- Discussion and screenshot demos do not call live data connectors, trained models, LLM agents or automated OCR. Their calculations and cases still use the bundled fixtures.
-- Demo text and images stay in the browser and are not retained across reloads. **Single claim** and **Discussion · Live** send their own input to the backend; demo actions do not create analysis requests or discussion jobs.
+- The discussion demo does not call live data connectors, trained models or LLM agents. Its calculations and cases still use the bundled fixtures.
+- Demo text stays in the browser and are not retained across reloads. **Single claim** and **Discussion · Live** send their own input to the backend; demo actions do not create analysis requests or discussion jobs.
 
 ## Validation
 
@@ -266,7 +288,7 @@ npm run test:browser
 
 The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. The redundant `lint:all` alias was removed; use `npm run lint`.
 
-Playwright runs eight workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, discussion demo, screenshot/manual transcription demo, reset behavior, unresolved filters, and historical-reference preservation across rechecks. Twelve screenshots per operating system protect the input, claim review, map, drawer, Perspectives and demo review. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
+Playwright runs six workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, reset behavior, unresolved filters, and historical-reference preservation across rechecks. Ten screenshots per operating system protect the input, claim review, map, drawer and Perspectives. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
 
 CI compares Linux screenshots in the pinned Playwright 1.64.1 Noble image, matching the package version. Windows references preserve the original pre-refactor appearance. Run the same container checks locally from the repository root:
 
@@ -396,7 +418,7 @@ fixtures do not establish real-model accuracy or cloud deployment.
 
 ## Discussion · Live
 
-This separately implemented workflow uses `discussion-1.0`; it does not replace
+The input tab is labelled **Discussion**. This separately implemented workflow uses `discussion-1.0`; it does not replace
 the existing 0.10.0 Single claim contract or either demo. Availability and limits
 come from the cheap `GET /api/v1/discussions/capabilities` endpoint. Disabled
 discussion or synthesis is shown explicitly. A visible tab does not establish
@@ -421,7 +443,7 @@ that a worker or generation provider is configured or deployed.
    relationships. Unbound engine output remains labelled and cannot become
    attributed discussion evidence. Statistical context retains its existing limits.
    The **Claims & evidence** step uses source review cards and the existing
-   evidence drawer. **Review contribution** exposes complete source details and
+   evidence drawer. **Review** on each contribution card exposes complete source details and
    relationships, including the verification engine's separate extraction status
    and uncertainties; factual links open the exact calculation. The classification
    table and processing/provenance details are available in disclosures.
@@ -438,7 +460,7 @@ that a worker or generation provider is configured or deployed.
 Each status/create/cancel request has a 30-second deadline; the server job has its
 own persisted budget. Closing/switching a tab stops browser requests, not server
 work. **Cancel server job** requests actual server cancellation and preserves
-completed evidence. **Refresh status** reconnects without starting paid work.
+completed evidence. Status updates poll automatically while the job runs and pause after a request error; **Reconnect** resumes them without starting paid work.
 Only an opaque job ID is kept in tab-scoped `sessionStorage`, scoped to the API
 URL. Reload resumes that job through authorization; no discussion text or token
 is written to browser storage by this workflow. Permission/expired-job failures

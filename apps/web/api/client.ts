@@ -15,8 +15,12 @@ export const SESSION_EXPIRED_MESSAGE =
   'Your sign-in has expired. Sign in again.';
 export const ACCOUNT_NOT_ALLOWED_MESSAGE =
   'This Google account is not allowed to use The Antagonist.';
+// Both statements are supported and their link passes the factual gate, so
+// the default also shows ERE statistical context when that service is enabled.
+// Plain names let retrieval find the series (PCE and INDPRO); neither has the
+// October 2025 FRED gap that blocks on-demand CPI or UNRATE fits.
 export const LIVE_EXAMPLE =
-  'Inflation rose from January 2020 to January 2021; therefore, unemployment rose from March 2020 to March 2021.';
+  'Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.';
 
 export class ApiError extends Error {
   status: number | null;

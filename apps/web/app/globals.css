@@ -2,7 +2,9 @@
 @import 'tw-animate-css';
 @import './control-variants.css';
 @import './fonts.css';
+@import './composer.css';
 @import './discussion.css';
+@import './review.css';
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -294,36 +296,66 @@ fieldset {
 .input-panel .panel-title .small-label {
   font-size: 0.8rem;
 }
+/* Input mode switch: a segmented control. No fixed height or overflow, so it
+   never shows a scrollbar. */
 .input-tabs {
-  width: 100%;
-  overflow-x: auto;
-  height: 42px !important;
+  display: inline-flex !important;
+  width: auto !important;
+  height: auto !important;
   justify-content: start !important;
-  gap: 23px !important;
-  background: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
+  gap: 4px !important;
   margin-bottom: 22px;
-  border-bottom: 1px solid var(--border);
+  padding: 4px !important;
+  border: 1px solid #e6e7ea;
+  border-radius: 10px !important;
+  background: #f3f4f6 !important;
 }
 .input-tabs button {
+  display: inline-flex !important;
   flex: none !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: auto !important;
+  padding: 7px 16px !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  border-radius: 7px !important;
   box-shadow: none !important;
+  background: transparent !important;
+  color: #5f646b !important;
   font-size: 0.875rem !important;
-  font-weight: 400 !important;
-  padding: 0 0 13px !important;
-  color: #81858b !important;
-  background: none !important;
-  height: 42px !important;
+  font-weight: 500 !important;
+  transition:
+    background 150ms,
+    color 150ms,
+    box-shadow 150ms;
+}
+.input-tabs button:hover {
+  color: #25282c !important;
 }
 .input-tabs button[data-active] {
-  color: #24282d !important;
-  border-bottom: 1px solid #353b43 !important;
+  background: #fff !important;
+  color: #25282c !important;
+  box-shadow:
+    0 1px 2px rgb(20 24 28 / 0.08),
+    0 0 0 1px rgb(20 24 28 / 0.05) !important;
+}
+.input-tabs button:focus-visible {
+  outline: 2px solid #657b98 !important;
+  outline-offset: 1px;
 }
 .input-tabs svg {
-  display: none;
+  width: 15px;
+  height: 15px;
+}
+/* The input screen repeats the brand as its title. */
+.step-0 .page-heading .brand-hero {
+  font-size: 3.4rem;
+  font-weight: 500;
+  letter-spacing: -2.6px;
+  line-height: 1;
+}
+.step-0 .page-heading .brand-hero:focus {
+  outline: none;
 }
 .field-label {
   display: block;
@@ -1409,11 +1441,13 @@ footer {
   .workflow-step {
     font-size: 0.8rem;
   }
-  .input-tabs {
-    gap: 21px !important;
-  }
   .input-tabs button {
-    font-size: 0.8rem !important;
+    padding: 6px 14px !important;
+    font-size: 0.85rem !important;
+  }
+  .step-0 .page-heading .brand-hero {
+    font-size: 2.8rem;
+    letter-spacing: -2px;
   }
   .panel-title > .small-label {
     max-width: 190px;
@@ -1793,4 +1827,89 @@ footer {
 }
 .argument-edit output {
   display: block;
+}
+.status-badges {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.review-badges {
+  margin-top: 12px;
+}
+.status-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid #e1e3e6;
+  border-radius: 999px;
+  background: #fafafa;
+  color: #5f646b;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  cursor: help;
+}
+.status-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b5b9bf;
+}
+.status-badge.on {
+  border-color: #b8dcc0;
+  background: #eef7f0;
+  color: #2f6b3b;
+}
+.status-badge.on::before {
+  background: #3f8a50;
+}
+.status-badge.off {
+  border-color: #f0c89c;
+  background: #fff4e8;
+  color: #92560f;
+}
+.status-badge.off::before {
+  background: #e0832a;
+}
+.status-badge:focus-visible {
+  outline: 2px solid #353b43;
+  outline-offset: 2px;
+}
+.status-badge::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  width: max-content;
+  max-width: min(300px, 80vw);
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: #24282d;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: normal;
+  pointer-events: none;
+  /* Out of layout until shown, so a hidden tooltip never widens the page. */
+  display: none;
+}
+.status-badge:hover::after,
+.status-badge:focus-visible::after,
+.status-badge:focus::after {
+  display: block;
+}
+@media (max-width: 760px) {
+  .status-badge::after {
+    max-width: min(300px, 70vw);
+  }
+  .status-badges > .status-badge:nth-child(2)::after {
+    right: 0;
+    left: auto;
+  }
+}
+/* The Discussion grid already spaces its rows. */
+.discussion-live > .live-connection {
+  margin-bottom: 0;
 }

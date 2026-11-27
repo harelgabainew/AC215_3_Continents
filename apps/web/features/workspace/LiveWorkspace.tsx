@@ -29,11 +29,9 @@ function LegacyResultWorkspace(props: LiveWorkspaceProps) {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">
-            {step === 1
-              ? 'Claims & evidence'
-              : 'One question · One shared evidence pool'}
-          </p>
+          {step !== 1 && (
+            <p className="eyebrow">One question · One shared evidence pool</p>
+          )}
           <h1 ref={headingRef} tabIndex={-1}>
             {step === 1
               ? 'What does the evidence say?'
@@ -44,6 +42,7 @@ function LegacyResultWorkspace(props: LiveWorkspaceProps) {
           )}
         </div>
       </div>
+      {props.stepper}
 
       {step === 1 ? (
         <LiveClaimsScreen state={state} />

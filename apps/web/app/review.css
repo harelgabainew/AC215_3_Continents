@@ -1,0 +1,922 @@
+/* Claims & evidence review. Uses the composer's cards (composer.css); the
+   ".argument-workspace" prefix outranks the older rules later in globals.css. */
+.fact-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid #e1e3e6;
+  border-radius: 999px;
+  background: #fafafa;
+  color: #5f646b;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* The argument as submitted. */
+.argument-workspace .argument-parent {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.argument-workspace .argument-parent blockquote {
+  margin: 10px 0 12px;
+  color: #25282c;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.argument-workspace .argument-parent .source-card-label {
+  margin: 0;
+}
+.argument-workspace .source-card-action + .source-card-action {
+  margin-left: 6px;
+}
+.argument-workspace .argument-parent > .small-label {
+  margin-top: 10px;
+}
+
+/* One card per extracted claim, verdict first. */
+.argument-workspace .argument-claims {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.argument-workspace .argument-claims .claim-review {
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.argument-workspace .argument-claims .source-card-head {
+  align-items: flex-start;
+}
+.argument-workspace .claim-number {
+  margin-top: 1px;
+  font-size: 0.7rem;
+}
+.argument-workspace .argument-claims .claim-review h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 5px 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  line-height: 1.55;
+}
+.argument-workspace .argument-claims .claim-conclusion {
+  flex: none;
+  margin: 3px 0 0 auto;
+}
+.argument-workspace .argument-claims .claim-review > p {
+  margin: 8px 0 0 46px;
+  color: #626c78;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.argument-workspace .argument-claims .claim-review > .claim-context {
+  color: #4d545c;
+  font-size: 0.85rem;
+}
+.argument-workspace .claim-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.argument-workspace .claim-actions .text-button {
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+/* Verdicts as pills, colored like the status badges. */
+:is(
+    .argument-workspace .argument-claims,
+    .discussion-results .discussion-fact-summary,
+    .live-review .claim-conclusion
+  )
+  .verdict {
+  padding: 3px 10px;
+  border: 1px solid #e1e3e6;
+  border-radius: 999px;
+  background: #f6f7f8;
+  color: #5f646b;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+:is(
+    .argument-workspace .argument-claims,
+    .discussion-results .discussion-fact-summary,
+    .live-review .claim-conclusion
+  )
+  .verdict.supported {
+  border-color: #b8dcc0;
+  background: #eef7f0;
+  color: #2f6b3b;
+}
+:is(
+    .argument-workspace .argument-claims,
+    .discussion-results .discussion-fact-summary,
+    .live-review .claim-conclusion
+  )
+  .verdict.refuted {
+  border-color: #efc2bb;
+  background: #fdf0ee;
+  color: #9b3b2f;
+}
+:is(
+    .argument-workspace .argument-claims,
+    .discussion-results .discussion-fact-summary,
+    .live-review .claim-conclusion
+  )
+  .verdict.context {
+  border-color: #f0c89c;
+  background: #fff4e8;
+  color: #92560f;
+}
+:is(
+    .argument-workspace .argument-claims,
+    .discussion-results .discussion-fact-summary,
+    .live-review .claim-conclusion
+  )
+  .verdict.opinion {
+  border-color: #cfd8e6;
+  background: #f1f4f9;
+  color: #47577a;
+}
+
+/* The asserted relationship between claims. */
+.argument-workspace .argument-relationships {
+  margin: 18px 0 0;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.argument-workspace .argument-relationships .source-card-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.argument-workspace .argument-relationships article {
+  margin-top: 10px;
+  padding-left: 46px;
+}
+.argument-workspace .argument-relationships h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.argument-workspace .relationship-rows {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+.argument-workspace .relationship-rows > div {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+}
+.argument-workspace .relationship-rows dt {
+  padding-top: 1px;
+  color: #80858c;
+  font-size: 0.8rem;
+}
+.argument-workspace .relationship-rows dd {
+  margin: 0;
+  color: #30353c;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.argument-workspace .relationship-verdict {
+  display: inline-flex;
+  padding: 1px 9px;
+  border: 1px solid #e1e3e6;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #4d545c;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.argument-workspace .argument-relationships .ere-context {
+  margin-top: 12px;
+  border-color: var(--border);
+  border-radius: 10px;
+}
+
+/* Perspectives hand-off, laid out like the input screens' submit bar. */
+.argument-workspace .argument-perspectives {
+  margin: 24px 0 0;
+}
+.argument-workspace .argument-include {
+  display: grid;
+  gap: 2px;
+}
+.argument-workspace .argument-include .small-label {
+  margin: 0;
+}
+.argument-workspace .argument-perspectives .secondary {
+  gap: 7px;
+}
+@media (max-width: 760px) {
+  .argument-workspace .argument-parent .source-card-head,
+  .argument-workspace .argument-claims .source-card-head {
+    flex-wrap: wrap;
+  }
+  .argument-workspace .argument-claims .claim-review h2 {
+    flex-basis: calc(100% - 44px);
+  }
+  .argument-workspace .argument-claims .claim-conclusion {
+    margin: 0 0 0 42px;
+  }
+  .argument-workspace .argument-claims .claim-review > p,
+  .argument-workspace .argument-relationships article {
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .argument-workspace .relationship-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+/* Statistical context is supporting detail: keep it present but quieter. */
+.argument-workspace .argument-relationships .ere-context {
+  padding: 12px 14px;
+  background: #fafbfc;
+}
+.argument-workspace .ere-context h4 {
+  margin: 0 0 6px;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.argument-workspace .ere-context p {
+  margin: 6px 0;
+  color: #4d545c;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.argument-workspace .ere-context .ere-conclusion strong {
+  color: #30353c;
+  font-weight: 600;
+}
+/* Claim cards: the two observations in one readable line. */
+.argument-workspace .argument-claims .claim-data strong {
+  color: #30353c;
+  font-weight: 600;
+}
+.argument-workspace .argument-claims .claim-data-units,
+.argument-workspace .argument-claims .claim-data-change {
+  color: #7d8793;
+}
+
+/* Evidence drawer: verdict, then the data, then the collapsibles. */
+.live-review .claim-conclusion {
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+/* A 300px flex basis became a 300px height once the row stacks on phones. */
+.live-review .claim-conclusion > p:last-child {
+  flex: 1 1 auto;
+  color: #30353c;
+  font-size: 0.95rem;
+}
+@media (max-width: 760px) {
+  .live-review .claim-conclusion {
+    align-items: flex-start;
+  }
+}
+.live-review .live-evidence-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.live-review .live-evidence-head h3 {
+  margin: 0;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.live-review .live-evidence-head a {
+  font-size: 0.8rem;
+}
+.live-review .live-source-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+.live-review .live-source-title strong {
+  color: #30353c;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.live-review .value-pair {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin: 16px 0 10px;
+}
+.live-review .value-pair .value-arrow {
+  padding-bottom: 6px;
+  color: #b0b6bd;
+  font-size: 1.2rem;
+}
+.live-review .live-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  color: #7d8793;
+  font-size: 0.8rem;
+}
+.live-review .live-result strong {
+  margin-left: 4px;
+  color: #30353c;
+  font-weight: 600;
+}
+.live-review .evidence-card.live-evidence {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfc;
+}
+.live-review > .demo-note {
+  margin-top: 14px;
+}
+
+/* Plain-language verdict first; the method sits in a tooltip and details. */
+.ere-context .ere-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ere-context .ere-head > h4 {
+  margin: 0;
+}
+.ere-context .ere-help .status-badge::after {
+  right: 0;
+  left: auto;
+  max-width: min(340px, 80vw);
+}
+.ere-context .ere-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.ere-context .ere-verdict .fact-pill {
+  flex: none;
+}
+.ere-context .ere-verdict strong {
+  color: #30353c;
+  font-weight: 600;
+}
+.argument-workspace .ere-details > summary {
+  margin-top: 6px;
+  color: #5f656d;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.argument-workspace .ere-details h5 {
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+}
+@media (max-width: 760px) {
+  .argument-workspace .argument-parent .source-card-who {
+    flex: 1 1 calc(100% - 46px);
+  }
+  .argument-workspace .argument-parent .source-card-action {
+    order: 3;
+  }
+  .argument-workspace .argument-parent .source-card-action:first-of-type {
+    margin-left: 44px;
+  }
+}
+
+/* Discussion evidence: contributions as the same thread of cards as the input. */
+.discussion-results .source-card-author {
+  color: #25282c;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.discussion-live .discussion-results .discussion-target {
+  display: block;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.discussion-results .discussion-target blockquote {
+  margin: 10px 0 0;
+  color: #25282c;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.discussion-results .contribution-heading {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 0 0 12px;
+}
+.discussion-results .contribution-list,
+.discussion-results .contribution-thread {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.discussion-results .contribution-thread {
+  position: relative;
+  padding-left: 48px;
+}
+.discussion-results .contribution-thread > .source-card::before,
+.discussion-results .contribution-thread > .source-card::after {
+  content: '';
+  position: absolute;
+  background: #e2e4e8;
+}
+/* Connector from the rail to this card. */
+.discussion-results .contribution-thread > .source-card::before {
+  top: 31px;
+  left: -14px;
+  width: 14px;
+  height: 1.5px;
+}
+/* Rail segment: through the gap above and down this card, ending at the last connector. */
+.discussion-results .contribution-thread > .source-card::after {
+  top: -15px;
+  bottom: -1px;
+  left: -15px;
+  width: 1.5px;
+}
+.discussion-results .contribution-thread > .source-card:last-child::after {
+  bottom: auto;
+  height: 47px;
+}
+.discussion-live .discussion-results .discussion-contribution.source-card {
+  display: block;
+  margin: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.discussion-live
+  .discussion-results
+  .discussion-contribution.source-card.is-main {
+  border-color: #dcdfe3;
+}
+.discussion-results .discussion-contribution h3.discussion-original {
+  margin: 10px 0 0;
+  color: #25282c;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.discussion-results .discussion-fact-summary {
+  margin-top: 12px;
+  gap: 6px;
+}
+.discussion-results .discussion-fact-summary li {
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+.discussion-results .discussion-fact-summary .id-link {
+  color: #30353c;
+  font-size: 0.88rem;
+  text-align: left;
+}
+.discussion-results .contribution-empty {
+  margin: 10px 0 0;
+  color: #8b9097;
+  font-size: 0.85rem;
+}
+.discussion-results .contribution-foot {
+  margin-top: 12px;
+}
+.fact-pill.is-warning {
+  border-color: #f0c89c;
+  background: #fff4e8;
+  color: #92560f;
+}
+.discussion-results .source-id-tag {
+  margin-left: auto;
+  color: #9a9ea5;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+}
+.discussion-results .contribution-review {
+  gap: 5px;
+  font-size: 0.82rem;
+}
+.discussion-results .discussion-more {
+  margin-top: 10px;
+}
+.discussion-results .discussion-more .discussion-overview {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .discussion-results .contribution-thread {
+    padding-left: 38px;
+  }
+  .discussion-results .contribution-thread > .source-card::before {
+    top: 27px;
+    left: -10px;
+    width: 10px;
+  }
+  .discussion-results .contribution-thread > .source-card::after {
+    left: -11px;
+  }
+  .discussion-results .contribution-thread > .source-card:last-child::after {
+    height: 43px;
+  }
+  .discussion-results .source-id-tag {
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .discussion-results .source-card-head {
+    flex-wrap: wrap;
+  }
+  .discussion-results .source-card-head > .source-card-who {
+    flex: 1 1 calc(100% - 46px);
+  }
+  .discussion-results .source-card-head > :is(.fact-pill, .status-badge) {
+    margin-left: 40px;
+  }
+  .discussion-results .discussion-fact-summary li {
+    align-items: flex-start;
+  }
+}
+
+/* Pending Single claim: indeterminate bar and one placeholder card. */
+.live-pending .pending-progress {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+.live-pending .pending-progress-label {
+  color: #5f656d;
+  font-size: 0.82rem;
+}
+.live-pending .pending-bar {
+  position: relative;
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eceef1;
+}
+.live-pending .pending-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  border-radius: inherit;
+  background: #5f7a99;
+  animation: pending-slide 1.4s var(--ease) infinite;
+}
+@keyframes pending-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+.live-pending .claim-placeholder {
+  display: grid;
+  gap: 10px;
+}
+.live-pending .placeholder-block,
+.live-pending .placeholder-line,
+.live-pending .placeholder-pill {
+  display: block;
+  background: linear-gradient(90deg, #eef0f3 25%, #f6f7f9 50%, #eef0f3 75%);
+  background-size: 200% 100%;
+  animation: placeholder-shimmer 1.6s linear infinite;
+}
+.live-pending .placeholder-line {
+  height: 12px;
+  border-radius: 6px;
+}
+.live-pending .source-card-head .placeholder-line {
+  align-self: center;
+}
+.live-pending .placeholder-pill {
+  width: 78px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 999px;
+}
+.live-pending .claim-placeholder > .placeholder-line {
+  margin-left: 46px;
+}
+.live-pending .placeholder-note {
+  margin: 2px 0 0 46px;
+  color: #9a9ea5;
+  font-size: 0.78rem;
+}
+@keyframes placeholder-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-pending .pending-bar > span {
+    width: 100%;
+    opacity: 0.45;
+    animation: none;
+  }
+  .live-pending :is(.placeholder-block, .placeholder-line, .placeholder-pill) {
+    animation: none;
+  }
+}
+.live-pending .pending-actions {
+  justify-content: space-between;
+}
+@media (max-width: 760px) {
+  .live-pending .claim-placeholder > .placeholder-line,
+  .live-pending .placeholder-note {
+    margin-left: 0;
+  }
+}
+
+/* Contribution review sheet: who said it, the checks, then the details. */
+.evidence-sheet .source-review {
+  display: grid;
+  gap: 0;
+  padding: 0;
+}
+.evidence-sheet .source-review .source-card-author {
+  margin: 0;
+  color: #25282c;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.evidence-sheet .source-review > blockquote.discussion-original {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid #d5d8dd;
+  border-radius: 0 8px 8px 0;
+  background: #f8f9fa;
+  color: #25282c;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.evidence-sheet .review-meta {
+  margin-top: 10px;
+}
+.evidence-sheet .review-section {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+.evidence-sheet .review-section-title {
+  margin: 0;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.evidence-sheet .review-cards {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.evidence-sheet .review-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+}
+.evidence-sheet .review-cards > .review-card {
+  border-bottom: 1px solid var(--border);
+}
+.evidence-sheet .review-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.evidence-sheet .review-card-text {
+  margin: 0;
+  color: #30353c;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.evidence-sheet .review-card .small-label {
+  margin: 0;
+}
+.evidence-sheet .review-card-action {
+  justify-self: end;
+  gap: 5px;
+  font-size: 0.82rem;
+}
+.evidence-sheet .review-note {
+  margin: 0;
+  color: #5f656d;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.evidence-sheet .review-note strong {
+  color: #30353c;
+  font-weight: 600;
+}
+.evidence-sheet .review-empty {
+  margin: 0;
+  color: #8b9097;
+  font-size: 0.85rem;
+}
+.evidence-sheet .source-id-tag {
+  color: #9a9ea5;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+}
+.fact-pill.is-ok {
+  border-color: #b8dcc0;
+  background: #eef7f0;
+  color: #2f6b3b;
+}
+.evidence-sheet .review-cards .verdict {
+  padding: 3px 10px;
+  border: 1px solid #e1e3e6;
+  border-radius: 999px;
+  background: #f6f7f8;
+  color: #5f646b;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+}
+.evidence-sheet .review-cards .verdict.supported {
+  border-color: #b8dcc0;
+  background: #eef7f0;
+  color: #2f6b3b;
+}
+.evidence-sheet .review-cards .verdict.refuted {
+  border-color: #efc2bb;
+  background: #fdf0ee;
+  color: #9b3b2f;
+}
+.evidence-sheet .review-cards .verdict.context {
+  border-color: #f0c89c;
+  background: #fff4e8;
+  color: #92560f;
+}
+/* Statistical context inside a relationship card: present, but quiet. */
+.evidence-sheet .review-card .ere-context {
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-color: var(--border);
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.evidence-sheet .review-card .ere-context h4 {
+  margin: 0 0 4px;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.evidence-sheet .review-card .ere-context p {
+  margin: 4px 0;
+  color: #4d545c;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.evidence-sheet .review-more {
+  margin-top: 24px;
+}
+.evidence-sheet .review-more ul {
+  margin: 6px 0 8px 21px;
+  padding-left: 16px;
+  color: #4d545c;
+  font-size: 0.85rem;
+}
+.evidence-sheet .review-more .metadata {
+  margin: 6px 0 8px 21px;
+}
+.evidence-sheet .review-more .discussion-mentions {
+  margin-left: 21px;
+  padding-left: 0;
+  list-style: none;
+}
+.evidence-sheet .review-more .discussion-mentions blockquote {
+  margin: 0 0 4px;
+  font-size: 0.88rem;
+}
+.evidence-sheet .review-more .demo-note {
+  margin: 6px 0 8px 21px;
+}
+.evidence-sheet .input-option.is-flagged > summary {
+  color: #92560f;
+}
+.evidence-sheet .input-option.is-flagged > summary::after {
+  content: 'needs review';
+  padding: 1px 8px;
+  border: 1px solid #f0c89c;
+  border-radius: 999px;
+  background: #fff4e8;
+  color: #92560f;
+  font-size: 0.7rem;
+}
+.evidence-sheet .review-cards > .review-card {
+  margin: 0;
+}
+
+/* Perspectives: each generated role is a card with the same header pattern. */
+.discussion-results .discussion-cases {
+  gap: 14px;
+}
+.discussion-results .discussion-role.panel {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.discussion-results .discussion-role.arbiter {
+  margin-top: 14px;
+  border-color: #dcdfe3;
+}
+.discussion-results .source-card-who .role-title {
+  margin: 0;
+  text-transform: none;
+  color: #25282c;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.discussion-results .role-avatar.is-support {
+  background: #eef7f0;
+  color: #2f6b3b;
+}
+.discussion-results .role-avatar.is-oppose {
+  background: #fdf0ee;
+  color: #9b3b2f;
+}
+.discussion-results .role-avatar.is-arbiter {
+  background: #292c30;
+  color: #fff;
+}
+.discussion-results .role-head .fact-pill {
+  margin-left: auto;
+}
+.discussion-results .discussion-role .discussion-narrative p {
+  color: #30353c;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.discussion-results .discussion-role h4 {
+  margin: 4px 0 0;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.perspectives-unavailable {
+  margin: 0 0 18px;
+  color: #5f656d;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .discussion-results .discussion-cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .discussion-results .role-head {
+    flex-wrap: wrap;
+  }
+  .discussion-results .role-head .fact-pill {
+    margin-left: 42px;
+  }
+}

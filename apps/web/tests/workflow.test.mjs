@@ -62,3 +62,19 @@ test('editing input and starting again cannot retain a previous verdict', () => 
   assert.equal(reset.liveText, '');
   assert.equal(reset.liveContext.originalText, '');
 });
+
+test('a submitted claim waits on Claims & evidence until its result arrives', () => {
+  const pending = reduce(initialWorkflow, { type: 'live-pending' });
+  assert.equal(pending.step, 1);
+  assert.equal(pending.liveAnalysis, null);
+  // The pending step does not unlock free navigation without a result.
+  assert.equal(reduce(pending, { type: 'navigate', step: 2 }).step, 1);
+  const done = reduce(pending, { type: 'live-result', response: receipt() });
+  assert.equal(done.step, 1);
+  assert.ok(done.liveAnalysis);
+  const discussion = reduce(initialWorkflow, {
+    type: 'mode',
+    mode: 'discussion_live',
+  });
+  assert.equal(reduce(discussion, { type: 'live-pending' }), discussion);
+});

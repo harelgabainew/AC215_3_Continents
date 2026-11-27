@@ -21,9 +21,7 @@ async function open(page, cap = capabilities) {
     route.fulfill({ json: cap }),
   );
   await page.goto('/');
-  await page
-    .getByRole('tab', { name: 'Discussion · Live', exact: true })
-    .click();
+  await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await expect(
     page.getByText(
       cap.enabled
@@ -51,7 +49,7 @@ async function fill(page) {
     .fill('2026-10-18');
   await page.getByLabel('Named time zone').fill('UTC');
 }
-test('live mode is explicit, disabled capabilities cannot submit, and demos create no live jobs', async ({
+test('live mode is explicit and disabled capabilities cannot submit or create live jobs', async ({
   page,
 }) => {
   const mutations = [];
@@ -70,26 +68,7 @@ test('live mode is explicit, disabled capabilities cannot submit, and demos crea
   await expect(
     page.getByRole('button', { name: 'Analyze live discussion' }),
   ).toBeDisabled();
-  await page
-    .getByRole('tab', { name: 'Discussion · Demo', exact: true })
-    .click();
-  await page
-    .getByRole('button', { name: 'Analyze discussion', exact: true })
-    .click();
-  await expect(
-    page.getByRole('heading', { name: 'What does the evidence say?' }),
-  ).toBeVisible();
-  await page.getByRole('button', { name: 'Edit C1', exact: true }).click();
-  await page.locator('#edit-claim').fill('A changed demo claim.');
-  await page.getByRole('button', { name: 'Save claim', exact: true }).click();
-  await page
-    .getByRole('button', { name: 'Compare the cases', exact: true })
-    .click();
-  await expect(
-    page.getByText('Supporting case', { exact: true }),
-  ).toBeVisible();
   expect(mutations).toEqual([]);
-  await expect(page.locator('.topbar summary')).toHaveText('Demo');
 });
 test('submit freezes attributed input, shows server stages and partial facts, and cancels the server job', async ({
   page,
@@ -142,7 +121,10 @@ test('submit freezes attributed input, shows server stages and partial facts, an
   await fill(page);
   await page.getByRole('button', { name: 'Analyze live discussion' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Discussion running', exact: true }),
+    page.getByRole('heading', {
+      name: 'Analyzing the discussion',
+      exact: true,
+    }),
   ).toBeVisible();
   expect(sent).toEqual(discussionRequest());
   await expect(
@@ -165,7 +147,7 @@ test('submit freezes attributed input, shows server stages and partial facts, an
     .getByRole('button', { name: 'Cancel server job', exact: true })
     .click();
   await expect(
-    page.getByRole('heading', { name: 'Discussion cancelled', exact: true }),
+    page.getByRole('heading', { name: 'Analysis cancelled', exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),
@@ -200,15 +182,15 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await fill(page);
   await page.getByRole('button', { name: 'Analyze live discussion' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Discussion completed', exact: true }),
+    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
   ).toBeVisible();
   const beforeReload = readinessCalls;
   await page.reload();
   await expect(
-    page.getByRole('tab', { name: 'Discussion · Live', exact: true }),
+    page.getByRole('tab', { name: 'Discussion', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');
   await expect(
-    page.getByRole('heading', { name: 'Discussion completed', exact: true }),
+    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
   ).toBeVisible();
   expect(submits).toBe(1);
   expect(readinessCalls).toBe(beforeReload);
@@ -304,9 +286,12 @@ test('invalid status response cannot replace verified evidence or create generat
   page,
 }) => {
   const job = discussionJob();
+  // A running job keeps polling automatically, so the next status response
+  // arrives without any manual refresh.
+  const running = { ...job, status: 'running' };
   let invalid = false;
   await page.route('**/api/v1/discussions', (route) =>
-    route.fulfill({ status: 202, json: job }),
+    route.fulfill({ status: 202, json: { ...running, revision: 1 } }),
   );
   await page.route(`**/api/v1/discussions/${job.job_id}`, (route) =>
     route.fulfill({
@@ -319,21 +304,25 @@ test('invalid status response cannot replace verified evidence or create generat
               target: { ...job.result.target, text: 'Foreign target' },
             },
           }
-        : job,
+        : running,
     }),
   );
   await open(page);
   await fill(page);
   await page.getByRole('button', { name: 'Analyze live discussion' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Discussion partial', exact: true }),
+    page.getByRole('heading', {
+      name: 'Analyzing the discussion',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Every contribution', exact: true }),
   ).toBeVisible();
   invalid = true;
-  await page
-    .getByRole('button', { name: 'Refresh status', exact: true })
-    .click();
   await expect(page.getByRole('alert')).toContainText(
     'unexpected discussion response',
+    { timeout: 15_000 },
   );
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),

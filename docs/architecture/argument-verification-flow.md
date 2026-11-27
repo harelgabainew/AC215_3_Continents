@@ -3,7 +3,7 @@
 **Current implementation · reconciled November 12, 2026 · contract 0.10.0.** One person submits
 an argument through **Single claim**. It may contain zero to six extracted
 statements. The separate [Discussion Live workflow](discussion-verification-flow.md)
-reuses this executor for each eligible source. Discussion · Demo and Screenshot · Demo remain separate experiences.
+reuses this executor for each eligible source. The input screen no longer offers the demo tabs.
 
 0. When authentication is enabled, the browser signs in with Google through
    Firebase and sends its ID token to the API. The API enforces token verification

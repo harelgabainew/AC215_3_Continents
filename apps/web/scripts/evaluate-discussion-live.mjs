@@ -289,9 +289,7 @@ export async function main(argv = process.argv.slice(2)) {
   try {
     await page.goto(base.href, { waitUntil: 'domcontentloaded' });
     if (!inspectJob) {
-      await page
-        .getByRole('tab', { name: 'Discussion · Live', exact: true })
-        .click();
+      await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
       await page
         .getByText('Live discussion service enabled', { exact: true })
         .waitFor();
@@ -410,12 +408,8 @@ export async function main(argv = process.argv.slice(2)) {
       throw new Error('Unexpected observed UI submission count.');
     await save(path.join(output, 'result.json'), latest);
     manifest.final_status = latest.status;
-    await page
-      .getByRole('heading', {
-        name: `Discussion ${latest.status.replaceAll('_', ' ')}`,
-        exact: true,
-      })
-      .waitFor();
+    // The UI shows a plain-language heading; the section records the raw status.
+    await page.locator(`[data-discussion-status="${latest.status}"]`).waitFor();
     await page.screenshot({
       path: path.join(output, 'result-desktop.png'),
       fullPage: true,

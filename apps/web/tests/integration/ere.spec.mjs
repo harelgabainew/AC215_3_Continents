@@ -40,11 +40,12 @@ test('passed facts attach HTTP ERE context without changing either verdict', asy
     name: 'Statistical context for L1',
   });
   await expect(
+    context.getByText('No pattern found', { exact: true }),
+  ).toBeVisible();
+  await context.getByText('Model details', { exact: true }).click();
+  await expect(
     context.getByText('Predictor not retained in this model.', { exact: true }),
   ).toBeVisible();
-  await context
-    .getByText('Inspect statistical evidence and limitations', { exact: true })
-    .click();
   await expect(
     context.getByText(
       'Synthetic test-only in-sample report; no causal conclusion.',
@@ -105,6 +106,10 @@ for (const predictor of ['RSAFS', 'PCE']) {
     });
     if (predictor === 'RSAFS') {
       expect(relationship.ere_status).toBe('completed');
+      await expect(
+        context.getByText('Pattern found', { exact: true }),
+      ).toBeVisible();
+      await context.getByText('Model details', { exact: true }).click();
       await expect(
         context.getByText('Predictor retained in this model.'),
       ).toBeVisible();

@@ -212,7 +212,6 @@ export default function AuthGate({ children }: { children: ReactNode }) {
       <div className="page-heading">
         <div>
           <p className="eyebrow">Sign in required</p>
-          <h1>Sign in to Antagonist</h1>
           <p>
             Check one person’s argument against source evidence. Sign in with an
             approved Google account to continue.

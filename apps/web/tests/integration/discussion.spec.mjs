@@ -4,9 +4,7 @@ test('production discussion routes persist source evidence, complete controlled 
   page,
 }) => {
   await page.goto('/');
-  await page
-    .getByRole('tab', { name: 'Discussion · Live', exact: true })
-    .click();
+  await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await expect(
     page.getByText('Live discussion service enabled', { exact: true }),
   ).toBeVisible();
@@ -24,7 +22,7 @@ test('production discussion routes persist source evidence, complete controlled 
     .getByRole('button', { name: 'Analyze live discussion', exact: true })
     .click();
   await expect(
-    page.getByRole('heading', { name: 'Discussion completed', exact: true }),
+    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
   ).toBeVisible({ timeout: 25000 });
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),
@@ -59,7 +57,7 @@ test('production discussion routes persist source evidence, complete controlled 
 
   await page.reload();
   await expect(
-    page.getByRole('heading', { name: 'Discussion completed', exact: true }),
+    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
   ).toBeVisible();
   await page.screenshot({
     path: test.info().outputPath('discussion-real-http.png'),

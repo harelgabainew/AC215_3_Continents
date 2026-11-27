@@ -5,6 +5,11 @@ import {
   type Observation,
 } from '@/api/contracts';
 import { Fragment } from 'react';
+import {
+  evidenceSummary,
+  periodLabel,
+  verdictSentence,
+} from './evidence-summary';
 
 const FRED_NOTICE =
   'This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.';
@@ -47,13 +52,20 @@ function ObservationSource({ observation }: { observation: Observation }) {
   );
 }
 
-/** Displays the validated API response. No fixture matching, arithmetic or inferred verdicts. */
+/**
+ * Displays the validated API response. No fixture matching, arithmetic or
+ * inferred verdicts: the default view leads with the verdict and the data,
+ * and interpretation, calculation and provenance stay one click away.
+ */
 export default function LiveClaimReview({
   response,
   selectedResult,
+  showClaim = true,
 }: {
   response: LiveAnalysis;
   selectedResult?: LiveAnalysis['claim_results'][number];
+  /** False when the surrounding sheet already shows the claim. */
+  showClaim?: boolean;
 }) {
   const result = selectedResult ?? response.claim_results[0];
   const { claim, observations, calculation, selected_series: series } = result;
@@ -66,34 +78,41 @@ export default function LiveClaimReview({
   );
   const explanation =
     result.explanation || 'The service did not provide an explanation.';
+  const plain = verdictSentence(result);
+  const summary = evidenceSummary(result);
   const reasons = result.reasons.filter(
     (reason) => reason.message !== result.explanation,
   );
   const selectedSource = sourceUrl(series?.source_url);
   const interpreted =
     claim.unresolved_fields.length === 0 && claim.series_id !== null;
+  const title = (
+    <h2 id="live-claim-title" className={showClaim ? undefined : 'sr-only'}>
+      “{selectedResult ? result.claim.claim_text : response.submitted_text}”
+    </h2>
+  );
   return (
     <article
       className="claim-review live-review"
       aria-labelledby="live-claim-title"
     >
-      <div className="claim-review-meta">
-        <span className="small-label">
-          {selectedResult
-            ? `${result.claim.claim_id} · factual check`
-            : 'Single claim · live analysis'}
-        </span>
-        <span className="small-label">{series?.provider}</span>
-      </div>
-      <h2 id="live-claim-title">
-        “{selectedResult ? result.claim.claim_text : response.submitted_text}”
-      </h2>
+      {showClaim && (
+        <div className="claim-review-meta">
+          <span className="small-label">
+            {selectedResult
+              ? `${result.claim.claim_id} · factual check`
+              : 'Claim · live analysis'}
+          </span>
+          <span className="small-label">{series?.provider}</span>
+        </div>
+      )}
+      {title}
       <div className="claim-conclusion">
         <span className={`verdict ${verdict.tone}`}>
           <span aria-hidden="true">{verdict.symbol}</span>
           {verdict.label}
         </span>
-        <p>{explanation}</p>
+        <p>{plain ?? explanation}</p>
       </div>
       {reasons.length > 0 && (
         <ul className="live-reasons" aria-label="Reasons">
@@ -111,6 +130,109 @@ export default function LiveClaimReview({
           . Revise the claim and analyze it again.
         </p>
       )}
+
+      <section
+        className="evidence-card live-evidence"
+        aria-labelledby="live-evidence-title"
+      >
+        <div className="live-evidence-head">
+          <h3 id="live-evidence-title">What the data shows</h3>
+          {selectedSource && (
+            <a href={selectedSource} target="_blank" rel="noreferrer">
+              {series?.provider ?? 'Source'} ↗
+            </a>
+          )}
+        </div>
+        {series && (
+          <p className="live-source-title">
+            <strong>{series.title}</strong>
+            <span className="source-id-tag">{series.series_id}</span>
+          </p>
+        )}
+        {observations.length === 0 ? (
+          <p className="demo-note">
+            No observations were returned for this claim.
+          </p>
+        ) : observations.length === 2 ? (
+          <div className="value-pair">
+            {observations.map((observation, index) => (
+              <Fragment key={observation.observation_id}>
+                {index === 1 && (
+                  <span className="value-arrow" aria-hidden="true">
+                    →
+                  </span>
+                )}
+                <div id={observationAnchor(observation.observation_id)}>
+                  <span>
+                    {observations[0].series_id !== observations[1].series_id
+                      ? `${observation.series_id} · `
+                      : ''}
+                    <time dateTime={observation.date}>
+                      {periodLabel(observation.date, observation.frequency)}
+                    </time>
+                  </span>
+                  <strong>
+                    {observation.value === null
+                      ? 'Missing observation'
+                      : (summary?.points[index].value ?? observation.value)}
+                  </strong>
+                  {observation.value !== null && !summary?.units && (
+                    <small>{observation.units}</small>
+                  )}
+                </div>
+              </Fragment>
+            ))}
+          </div>
+        ) : (
+          // oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Keyboard users need to focus this horizontal scroll region.
+          <section
+            className="live-table-scroll"
+            tabIndex={0}
+            aria-label="Observation table, scroll horizontally if needed"
+          >
+            <table className="live-observations">
+              <caption>
+                All returned observations; values are shown as supplied by the
+                source.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Units</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                {observations.map((observation) => (
+                  <tr
+                    key={observation.observation_id}
+                    id={observationAnchor(observation.observation_id)}
+                  >
+                    <th scope="row">{observation.date}</th>
+                    <td>{observation.value ?? 'Missing observation'}</td>
+                    <td>{observation.units}</td>
+                    <td>
+                      <ObservationSource observation={observation} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+          // oxlint-enable jsx-a11y/no-noninteractive-tabindex
+        )}
+        {summary && (summary.units || summary.change) && (
+          <p className="live-result">
+            {summary.units && <span>{summary.units}</span>}
+            {summary.change && (
+              <span>
+                Change <strong>{summary.change}</strong>
+              </span>
+            )}
+          </p>
+        )}
+      </section>
 
       <details className="live-disclosure">
         <summary>How the claim was interpreted</summary>
@@ -230,124 +352,35 @@ export default function LiveClaimReview({
         )}
       </details>
 
-      <section
-        className="evidence-card live-evidence"
-        aria-labelledby="live-evidence-title"
-      >
-        <div className="row spread">
-          <h3 id="live-evidence-title">Evidence</h3>
-          <span className="small-label">
-            {observations.length} observations
-          </span>
-        </div>
-        {series && (
-          <p className="live-source-title">
-            {series.series_id} · {series.title}
-          </p>
-        )}
-        {observations.length === 0 ? (
-          <p className="demo-note">
-            No observations were returned for this claim.
-          </p>
-        ) : observations.length === 2 ? (
-          <div className="value-pair">
-            {observations.map((observation) => (
-              <div
-                key={observation.observation_id}
-                id={observationAnchor(observation.observation_id)}
-              >
-                <span>
-                  {observations[0].series_id !== observations[1].series_id
-                    ? `${observation.series_id} · `
-                    : ''}
-                  {observation.date}
-                </span>
-                <strong>
-                  {observation.value ?? 'Missing observation'}
-                  {observation.value !== null && (
-                    <small>{observation.units}</small>
-                  )}
-                </strong>
-                <div className="live-observation-source">
-                  <ObservationSource observation={observation} />
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          // oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Keyboard users need to focus this horizontal scroll region.
-          <section
-            className="live-table-scroll"
-            tabIndex={0}
-            aria-label="Observation table, scroll horizontally if needed"
-          >
-            <table className="live-observations">
-              <caption>
-                All returned observations; values are shown as supplied by the
-                source.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Date</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Units</th>
-                  <th scope="col">Source</th>
-                </tr>
-              </thead>
-              <tbody>
-                {observations.map((observation) => (
-                  <tr
-                    key={observation.observation_id}
-                    id={observationAnchor(observation.observation_id)}
-                  >
-                    <th scope="row">{observation.date}</th>
-                    <td>{observation.value ?? 'Missing observation'}</td>
-                    <td>{observation.units}</td>
-                    <td>
-                      <ObservationSource observation={observation} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-          // oxlint-enable jsx-a11y/no-noninteractive-tabindex
-        )}
-        {calculation ? (
-          <details className="live-disclosure">
-            <summary>Calculation</summary>
-            <div className="calculation">
-              <span>Calculation returned by the analysis service</span>
-              <code>
-                {calculation.expression} = {calculation.result}{' '}
-                {calculation.unit}
-              </code>
-              <code>Comparison: {calculation.operation}</code>
+      {calculation ? (
+        <details className="live-disclosure">
+          <summary>How it was checked</summary>
+          <div className="calculation">
+            {plain && <p>{explanation}</p>}
+            <span>Calculation returned by the analysis service</span>
+            <code>
+              {calculation.expression} = {calculation.result} {calculation.unit}
+            </code>
+            <code>Comparison: {calculation.operation}</code>
+            {calculation.interpretation !== explanation && (
               <p>{calculation.interpretation}</p>
-              <div className="live-input-references">
-                <span>Observations used: </span>
-                {calculation.evidence_ids.map((id) => (
-                  <a key={id} href={`#${observationAnchor(id)}`}>
-                    {id}
-                  </a>
-                ))}
-              </div>
+            )}
+            <div className="live-input-references">
+              <span>Observations used: </span>
+              {calculation.evidence_ids.map((id) => (
+                <a key={id} href={`#${observationAnchor(id)}`}>
+                  {id}
+                </a>
+              ))}
             </div>
-          </details>
-        ) : (
-          <p className="demo-note">No calculation was returned.</p>
-        )}
-      </section>
+          </div>
+        </details>
+      ) : (
+        <p className="demo-note">No calculation was returned.</p>
+      )}
 
       <details className="live-disclosure">
-        <summary>Definition &amp; provenance</summary>
-        {selectedSource && (
-          <p>
-            <a href={selectedSource} target="_blank" rel="noreferrer">
-              View source series ↗
-            </a>
-          </p>
-        )}
+        <summary>Source details</summary>
         <Metadata
           rows={[
             ['Series', series?.series_id ?? claim.series_id],
@@ -399,6 +432,8 @@ export default function LiveClaimReview({
             <Metadata
               rows={[
                 ['Observation ID', observation.observation_id],
+                ['Value', observation.value ?? 'Missing observation'],
+                ['Units', observation.units],
                 ['Provider', observation.provider],
                 ['Source', observation.source],
                 ['Acquired at', observation.acquired_at],
@@ -419,7 +454,7 @@ export default function LiveClaimReview({
       </details>
       {response.warnings.length > 0 && (
         <details className="live-disclosure">
-          <summary>Analysis notes &amp; limitations</summary>
+          <summary>Notes and limitations</summary>
           <ul>
             {response.warnings.map((warning, index) => (
               <li key={index}>{warning}</li>

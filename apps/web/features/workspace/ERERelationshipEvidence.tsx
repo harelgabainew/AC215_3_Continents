@@ -3,6 +3,22 @@ import type {
   RelationshipAssessment,
   EREMetric,
 } from '@/api/generated/analysis_response';
+import StatusBadge from '@/features/input/StatusBadge';
+
+/** Claim results carry the FRED title of each grounded series. */
+type ClaimResultLike = {
+  selected_series?: { series_id: string; title: string } | null;
+};
+
+const HOW_IT_WORKS =
+  'A regression explains the second series from its own recent values, recent values of the first series and several other economic indicators, over the whole period shown rather than only the dates in the claim. Each series is first put in a stable form (its level or its change). An indicator is kept only if it improves the model by more than a penalty for the extra terms (BIC). “Pattern found” means the first series was kept. This is a fit to past data, not a forecast test or proof of cause.';
+
+const PLAIN_REASON: Record<string, string> = {
+  missing_data:
+    'A month is missing from the published data, and gaps are never filled in.',
+  singular_design:
+    'The first series moves in step with an indicator already in the model, so their contributions cannot be separated.',
+};
 
 function metricLabel(metric: EREMetric) {
   const transformation = {
@@ -13,12 +29,81 @@ function metricLabel(metric: EREMetric) {
   return `${metric.series_id} — ${transformation}`;
 }
 
-function HistoricalEvidence({ fit }: { fit: EREHistoricalFit }) {
+const monthYear = (iso: string) =>
+  new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+/**
+ * The plain-language answer shown by default. "Retained" is reported as a
+ * pattern in past data: never as causation, a forecast or a significance test.
+ */
+function Verdict({
+  retained,
+  predictor,
+  target,
+  frequency,
+  lags,
+  start,
+  end,
+}: {
+  retained: boolean;
+  predictor: string;
+  target: string;
+  frequency: 'monthly' | 'quarterly' | 'annual';
+  lags: number;
+  start: string;
+  end: string;
+}) {
+  const unit = { monthly: 'month', quarterly: 'quarter', annual: 'year' }[
+    frequency
+  ];
+  const window =
+    lags === 1 ? `the previous ${unit}` : `the previous ${lags} ${unit}s`;
+  return (
+    <>
+      <p className="ere-verdict">
+        <span className={`fact-pill${retained ? ' is-ok' : ''}`}>
+          {retained ? 'Pattern found' : 'No pattern found'}
+        </span>
+        <strong>
+          {retained
+            ? `Past values of ${predictor} helped explain ${target}.`
+            : `Past values of ${predictor} added no clear explanatory value for ${target}.`}
+        </strong>
+      </p>
+      <p>
+        Over {monthYear(start)}–{monthYear(end)} ({frequency} data), adding{' '}
+        {window} of {predictor} {retained ? 'improved' : 'did not improve'} a
+        model of {target} enough to be kept, after considering the recent values
+        of {target} itself and other economic indicators.
+      </p>
+      <p className="small-label">
+        {retained
+          ? 'This is a pattern in past data, not proof that one causes the other, and it does not test the specific dates in the claim.'
+          : 'This does not show that there is no link; this test found no added value.'}
+      </p>
+    </>
+  );
+}
+
+function HistoricalEvidence({
+  fit,
+  name,
+}: {
+  fit: EREHistoricalFit;
+  name: (seriesId: string) => string;
+}) {
   const { observation, lagUnit } = {
     MS: { observation: 'monthly', lagUnit: 'month' },
     QS: { observation: 'quarterly', lagUnit: 'quarter' },
     YS: { observation: 'annual', lagUnit: 'year' },
-  }[fit.frequency];
+  }[fit.frequency] as {
+    observation: 'monthly' | 'quarterly' | 'annual';
+    lagUnit: string;
+  };
   const [target, predictor, ...controls] = fit.variables;
   const retained = new Set<string>(fit.retained_predictors);
   const describe = (series: (typeof fit.variables)[number]) => {
@@ -29,24 +114,29 @@ function HistoricalEvidence({ fit }: { fit: EREHistoricalFit }) {
   };
   return (
     <>
-      <p className="ere-conclusion">
-        <strong>
-          Predictor {fit.claim_predictor_retained ? 'retained' : 'not retained'}{' '}
-          in this model.
-        </strong>
-      </p>
-      <p>
-        Fitted on demand: {fit.sample.start} to {fit.sample.end} ·{' '}
-        {fit.sample.nobs} {observation} observations.
-      </p>
-      <p className="small-label">
-        This is in-sample model selection across the fitted history. It does not
-        establish causation, effect direction, or what happened during the dates
-        cited in the claim.
-      </p>
+      <Verdict
+        retained={fit.claim_predictor_retained}
+        predictor={name(predictor.series_id)}
+        target={name(target.series_id)}
+        frequency={observation}
+        lags={fit.selected_lags}
+        start={fit.sample.start}
+        end={fit.sample.end}
+      />
       <details className="live-disclosure ere-details">
-        <summary>Inspect statistical evidence and limitations</summary>
+        <summary>Model details</summary>
         <dl>
+          <dt>Model result</dt>
+          <dd>
+            Predictor{' '}
+            {fit.claim_predictor_retained ? 'retained' : 'not retained'} in this
+            model.
+          </dd>
+          <dt>Fitted data</dt>
+          <dd>
+            Fitted on demand: {fit.sample.start} to {fit.sample.end} ·{' '}
+            {fit.sample.nobs} {observation} observations
+          </dd>
           <dt>Predictor</dt>
           <dd>{describe(predictor)}</dd>
           <dt>Target</dt>
@@ -75,8 +165,10 @@ function HistoricalEvidence({ fit }: { fit: EREHistoricalFit }) {
           </>
         )}
         <p className="small-label">
-          The model preferred lower BIC when comparing candidate models on the
-          same observations. Retention is not a significance test.
+          This is in-sample model selection across the fitted history: models
+          were compared by BIC on the same observations. Retention is not a
+          significance test, and it does not establish causation or effect
+          direction.
         </p>
       </details>
     </>
@@ -86,12 +178,22 @@ function HistoricalEvidence({ fit }: { fit: EREHistoricalFit }) {
 /** The diagnostic is statistical context, separate from each claim's factual result. */
 export default function ERERelationshipEvidence({
   assessment,
+  claimResults = [],
 }: {
   assessment: RelationshipAssessment;
+  claimResults?: ReadonlyArray<ClaimResultLike>;
 }) {
   const result = assessment.ere_response?.result;
   const fit = assessment.ere_live?.response.result;
   const status = assessment.ere_status;
+  const titles = new Map(
+    claimResults.flatMap((r) =>
+      r.selected_series
+        ? [[r.selected_series.series_id, r.selected_series.title] as const]
+        : [],
+    ),
+  );
+  const name = (seriesId: string) => titles.get(seriesId) ?? seriesId;
   const fallback = {
     blocked: 'Required factual or extraction checks prevent this assessment.',
     unsupported:
@@ -101,37 +203,42 @@ export default function ERERelationshipEvidence({
       'Statistical analysis could not be completed. The factual checks remain available.',
     completed: '',
   }[status];
+  const completed = status === 'completed' && (fit || result);
   return (
     <section
       className="ere-context"
       aria-label={`Statistical context for ${assessment.link_id}`}
     >
-      <h4>Statistical context</h4>
+      <div className="ere-head">
+        <h4>Statistical context</h4>
+        {completed && (
+          <span className="ere-help">
+            <StatusBadge label="How this works" detail={HOW_IT_WORKS} />
+          </span>
+        )}
+      </div>
       {status === 'completed' && fit ? (
-        <HistoricalEvidence fit={fit} />
+        <HistoricalEvidence fit={fit} name={name} />
       ) : status === 'completed' && result ? (
         <>
-          <p className="ere-conclusion">
-            <strong>
-              Predictor{' '}
-              {result.predictor_retained ? 'retained' : 'not retained'} in this
-              model.
-            </strong>
-          </p>
-          <p>
-            {result.predictor_retained
-              ? 'The fitted model kept the predictor when comparing the candidate models.'
-              : 'The fitted model removed the predictor when comparing the candidate models.'}{' '}
-            This is an in-sample model-selection result, not a test of whether
-            the argument is true.
-          </p>
-          <p className="small-label">
-            Context only. Causation is not established; effect direction and
-            forecast uncertainty are not assessed.
-          </p>
+          <Verdict
+            retained={result.predictor_retained}
+            predictor={name(result.predictor.series_id)}
+            target={name(result.target.series_id)}
+            frequency="monthly"
+            lags={result.selected_lags}
+            start={result.sample.start}
+            end={result.sample.end}
+          />
           <details className="live-disclosure ere-details">
-            <summary>Inspect statistical evidence and limitations</summary>
+            <summary>Model details</summary>
             <dl>
+              <dt>Model result</dt>
+              <dd>
+                Predictor{' '}
+                {result.predictor_retained ? 'retained' : 'not retained'} in
+                this model.
+              </dd>
               <dt>Predictor</dt>
               <dd>{metricLabel(result.predictor)}</dd>
               <dt>Target</dt>
@@ -187,6 +294,12 @@ export default function ERERelationshipEvidence({
               ))}
             </ol>
             <h5>Limitations</h5>
+            <p className="small-label">
+              This is an in-sample model-selection result from a frozen report,
+              not a test of whether the argument is true. Context only.
+              Causation is not established; effect direction and forecast
+              uncertainty are not assessed.
+            </p>
             <ul>
               {result.limitations.map((item, index) => (
                 <li key={index}>{item}</li>
@@ -209,18 +322,23 @@ export default function ERERelationshipEvidence({
         </>
       ) : (
         <>
-          <p>
-            <strong>
-              {status === 'blocked'
-                ? 'Not run'
-                : status === 'unsupported'
-                  ? 'Not supported'
-                  : status === 'error'
-                    ? 'Could not complete'
-                    : 'Unavailable'}
-              .
-            </strong>{' '}
-            {assessment.ere_message || fallback}
+          <p className="ere-verdict">
+            <span className="fact-pill">Not tested</span>
+            <span>
+              <strong>
+                {status === 'blocked'
+                  ? 'Not run'
+                  : status === 'unsupported'
+                    ? 'Not supported'
+                    : status === 'error'
+                      ? 'Could not complete'
+                      : 'Unavailable'}
+                .
+              </strong>{' '}
+              {(assessment.ere_code && PLAIN_REASON[assessment.ere_code]) ||
+                assessment.ere_message ||
+                fallback}
+            </span>
           </p>
           <p className="small-label">
             Each claim keeps its own factual result. No statistical or causal

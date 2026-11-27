@@ -36,14 +36,15 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   const context = page.getByRole('region', {
     name: 'Statistical context for L1',
   });
+  await expect(
+    context.getByText('No pattern found', { exact: true }),
+  ).toBeVisible();
   await expect(context).toContainText('Predictor not retained in this model.');
   await expect(context).toContainText('Causation is not established');
   await expect(
     page.getByText('Relationship: Not assessed.', { exact: true }),
   ).toBeVisible();
-  await context
-    .getByText('Inspect statistical evidence and limitations', { exact: true })
-    .click();
+  await context.getByText('Model details', { exact: true }).click();
   await expect(context).toContainText(
     'CPIAUCSL — percentage change from the previous month',
   );

@@ -9,7 +9,30 @@ import {
 import { sourceUrl, verdictDisplay } from '@/api/contracts';
 import type { LiveWorkspaceProps } from '@/state/live-types';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
+import { evidenceSummary } from '@/features/evidence/evidence-summary';
 import ERERelationshipEvidence from './ERERelationshipEvidence';
+
+/** The two observations behind a claim, in words a reader can check at a glance. */
+function ClaimData({
+  summary,
+}: {
+  summary: NonNullable<ReturnType<typeof evidenceSummary>>;
+}) {
+  const [first, second] = summary.points;
+  return (
+    <p className="claim-reason claim-data">
+      <span>{summary.title}:</span> <strong>{first.value}</strong> in{' '}
+      {first.label} → <strong>{second.value}</strong> in {second.label}
+      {summary.units && (
+        <span className="claim-data-units"> · {summary.units}</span>
+      )}
+      {summary.change && (
+        <span className="claim-data-change"> · change {summary.change}</span>
+      )}
+    </p>
+  );
+}
+import { ArrowRight, GitMerge, Pencil, Plus, Quote } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -29,8 +52,7 @@ export default function ArgumentWorkspace({
   onNavigate,
   onNew,
   onLockChange,
-  included,
-  onInclude,
+  stepper,
 }: LiveWorkspaceProps) {
   const graph = response.argument!;
   const [selected, setSelected] = useState<string | null>(null);
@@ -146,9 +168,10 @@ export default function ArgumentWorkspace({
         <h1 ref={headingRef} tabIndex={-1}>
           {context.question || 'Compare the cases'}
         </h1>
-        <p>
-          Supporting, challenging and synthesis agents are not implemented.
-          Individual claim evidence is available for review.
+        {stepper}
+        <p className="perspectives-unavailable">
+          Supporting and opposing cases are generated for discussions, not for
+          single claims. Use the Discussion tab to compare cases.
         </p>
         <button onClick={() => onNavigate(1)}>
           Back to claims &amp; evidence
@@ -159,15 +182,28 @@ export default function ArgumentWorkspace({
     <div className="argument-workspace">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">Claims &amp; evidence</p>
           <h1 ref={headingRef} tabIndex={-1}>
             What does the evidence say?
           </h1>
           {context.question && <p>{context.question}</p>}
         </div>
       </div>
-      <section className="panel argument-parent">
-        <p className="eyebrow">One person&apos;s argument</p>
+      {stepper}
+      <section className="panel argument-parent source-card is-main">
+        <div className="source-card-head">
+          <span className="source-avatar is-main" aria-hidden="true">
+            <Quote size={14} />
+          </span>
+          <div className="source-card-who">
+            <p className="source-card-label">One person&apos;s argument</p>
+          </div>
+          <button className="text-button source-card-action" onClick={edit}>
+            <Pencil size={13} /> Edit argument
+          </button>
+          <button className="text-button source-card-action" onClick={onNew}>
+            <Plus size={14} /> New argument
+          </button>
+        </div>
         <blockquote>{response.submitted_text}</blockquote>
         {context.originalText &&
           context.originalText !== response.submitted_text && (
@@ -184,12 +220,16 @@ export default function ArgumentWorkspace({
             · Supplied for context; the source page was not fetched.
           </p>
         )}
-        <p>
-          {graph.statements.length}{' '}
-          {graph.statements.length === 1 ? 'claim' : 'claims'} ·{' '}
-          {graph.links.length} asserted{' '}
-          {graph.links.length === 1 ? 'relationship' : 'relationships'}
-        </p>
+        <div className="row status-badges argument-facts">
+          <span className="fact-pill">
+            {graph.statements.length}{' '}
+            {graph.statements.length === 1 ? 'claim' : 'claims'}
+          </span>
+          <span className="fact-pill">
+            {graph.links.length} asserted{' '}
+            {graph.links.length === 1 ? 'relationship' : 'relationships'}
+          </span>
+        </div>
         {graph.status === 'error' ? (
           <output>
             Argument extraction could not be completed. Edit the wording or try
@@ -205,24 +245,13 @@ export default function ArgumentWorkspace({
             No checkable economic proposition was extracted. Add a statement
             with a measure and dates.
           </output>
-        ) : (
-          <p className="small-label">
-            Review the extracted claims against your original wording.
-            Extraction is not guaranteed complete.
-          </p>
-        )}
+        ) : null}
         {(graph.uncertainties ?? []).length > 0 && (
           <output>
             Some parts of the extraction need review. Relationship assessment
             may be blocked.
           </output>
         )}
-        <button className="secondary" onClick={edit}>
-          Edit argument
-        </button>{' '}
-        <button className="text-button" onClick={onNew}>
-          New argument
-        </button>
       </section>
       <Tabs value={view} onValueChange={(value) => setView(String(value))}>
         <TabsList className="view-tabs">
@@ -235,41 +264,57 @@ export default function ArgumentWorkspace({
               const r = results.get(s.id);
               const e = executions.get(s.id);
               const verdict = r ? verdictDisplay(r) : null;
+              const data = r ? evidenceSummary(r) : null;
               return (
                 <article
-                  className="claim-review"
+                  className="claim-review source-card"
                   key={s.id}
                   aria-labelledby={`argument-${s.id}`}
                 >
-                  <h2 id={`argument-${s.id}`}>
-                    {s.id} — {s.text}
-                  </h2>
+                  <div className="source-card-head">
+                    <span
+                      className="source-avatar claim-number"
+                      aria-hidden="true"
+                    >
+                      {s.id}
+                    </span>
+                    <h2 id={`argument-${s.id}`}>
+                      <span className="sr-only">{s.id} — </span>
+                      {s.text}
+                    </h2>
+                    <div className="claim-conclusion">
+                      <span
+                        className={`verdict ${verdict?.tone ?? 'insufficient'}`}
+                      >
+                        {verdict?.label ??
+                          (e?.status === 'provider_error'
+                            ? 'Check unavailable'
+                            : e?.status === 'skipped'
+                              ? 'Not checked'
+                              : 'Needs clarification')}
+                      </span>
+                    </div>
+                  </div>
                   {e?.resolved_text && e.resolved_text !== s.text && (
-                    <p>
+                    <p className="claim-context">
                       <strong>With inherited context:</strong> {e.resolved_text}
                     </p>
                   )}
-                  <div className="claim-conclusion">
-                    <span
-                      className={`verdict ${verdict?.tone ?? 'insufficient'}`}
-                    >
-                      {verdict?.label ??
-                        (e?.status === 'provider_error'
-                          ? 'Check unavailable'
-                          : e?.status === 'skipped'
-                            ? 'Not checked'
-                            : 'Needs clarification')}
-                    </span>
-                  </div>
-                  <p>{e?.reason}</p>
+                  {data ? (
+                    <ClaimData summary={data} />
+                  ) : (
+                    e?.reason && <p className="claim-reason">{e.reason}</p>
+                  )}
                   {r && (
-                    <button
-                      className="secondary"
-                      onClick={() => setSelected(s.id)}
-                      aria-label={`View evidence for ${s.id}`}
-                    >
-                      View evidence
-                    </button>
+                    <div className="claim-actions">
+                      <button
+                        className="text-button"
+                        onClick={() => setSelected(s.id)}
+                        aria-label={`View evidence for ${s.id}`}
+                      >
+                        View evidence <ArrowRight size={14} />
+                      </button>
+                    </div>
                   )}
                 </article>
               );
@@ -310,8 +355,15 @@ export default function ArgumentWorkspace({
         </TabsContent>
       </Tabs>
       {graph.links.length > 0 && (
-        <section className="panel argument-relationships">
-          <h2>Relationship assessment</h2>
+        <section className="panel argument-relationships source-card">
+          <div className="source-card-head">
+            <span className="source-avatar" aria-hidden="true">
+              <GitMerge size={14} />
+            </span>
+            <div className="source-card-who">
+              <h2 className="source-card-label">Relationship assessment</h2>
+            </div>
+          </div>
           {graph.links.map((link) => {
             const a = response.relationships?.find(
               (item) => item.link_id === link.id,
@@ -322,44 +374,41 @@ export default function ArgumentWorkspace({
                   {link.premise_ids.join(
                     link.premise_combination === 'any_of' ? ' or ' : ' + ',
                   )}{' '}
-                  → {link.conclusion_id}
+                  → {link.conclusion_id}{' '}
+                  <span className="fact-pill">
+                    {link.connective?.text ||
+                      link.relation.replaceAll('_', ' ')}
+                    {link.polarity === 'negative' ? ' (denied)' : ''}
+                  </span>
                 </h3>
-                <p>
-                  Asserted connection:{' '}
-                  {link.connective?.text || link.relation.replaceAll('_', ' ')}
-                  {link.polarity === 'negative' ? ' (denied)' : ''}
-                </p>
-                <p>
-                  <strong>Factual checks:</strong> {a?.reason}
-                </p>
-                <p>
-                  <strong>Relationship: Not assessed.</strong> The
-                  speaker&apos;s inference has not been established.
-                </p>
-                <p className="small-label">
-                  Supported facts do not prove an inference. Correlation or
-                  predictive improvement alone would not establish causation.
-                </p>
-                {a && <ERERelationshipEvidence assessment={a} />}
+                <dl className="relationship-rows">
+                  <div>
+                    <dt>Factual checks</dt>
+                    <dd>{a?.reason}</dd>
+                  </div>
+                  <div>
+                    <dt>Inference</dt>
+                    <dd>
+                      <strong className="relationship-verdict">
+                        Relationship: Not assessed.
+                      </strong>
+                    </dd>
+                  </div>
+                </dl>
+                {a && (
+                  <ERERelationshipEvidence
+                    assessment={a}
+                    claimResults={response.claim_results}
+                  />
+                )}
               </article>
             );
           })}
         </section>
       )}
-      <section className="panel argument-perspectives">
-        <label className="include-control">
-          <input
-            type="checkbox"
-            checked={included}
-            onChange={(e) => onInclude(e.target.checked)}
-          />{' '}
-          Include this argument&apos;s evidence in perspectives
-        </label>
-        <p className="small-label">
-          Perspective generation is not implemented.
-        </p>
+      <section className="argument-perspectives input-bottom">
         <button className="secondary" onClick={() => onNavigate(2)}>
-          Compare the cases
+          Compare the cases <ArrowRight size={15} />
         </button>
       </section>
       <Sheet
@@ -377,13 +426,11 @@ export default function ArgumentWorkspace({
             <SheetDescription>{selectedStatement?.text}</SheetDescription>
           </SheetHeader>
           <div className="sheet-evidence">
-            <p className="small-label">
-              Original argument: {response.submitted_text}
-            </p>
             {selectedResult && (
               <LiveClaimReview
                 response={response}
                 selectedResult={selectedResult}
+                showClaim={false}
               />
             )}
           </div>

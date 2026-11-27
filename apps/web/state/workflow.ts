@@ -33,6 +33,7 @@ export type WorkflowAction =
   | { type: 'navigate'; step: Stage }
   | { type: 'live-text'; text: string }
   | { type: 'live-clear' }
+  | { type: 'live-pending' }
   | { type: 'live-result'; response: LiveAnalysis; replace?: boolean }
   | { type: 'context'; context: Partial<ReviewContext> }
   | { type: 'include'; included: boolean }
@@ -65,6 +66,10 @@ export function workflowReducer(
       return { ...state, liveText: action.text, liveAnalysis: null, step: 0 };
     case 'live-clear':
       return { ...state, liveAnalysis: null, step: 0 };
+    case 'live-pending':
+      // A submitted claim moves to Claims & evidence while its result is pending.
+      if (state.mode !== 'claim') return state;
+      return { ...state, analysis: null, liveAnalysis: null, step: 1 };
     case 'live-result':
       if (state.mode !== 'claim') return state;
       return {
