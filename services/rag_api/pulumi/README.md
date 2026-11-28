@@ -47,8 +47,10 @@ for the approved v1 model, build command, state access and rollback gates.
 - the runtime service account `antagonist-rag-run` with no project roles;
 - the Cloud Run v2 service `antagonist-rag` (config `serviceName`):
   - port 8001, second-generation execution environment, startup CPU boost on;
-  - 0 to 2 instances (scales to zero), 2 vCPU, 8 GiB, concurrency 10 per
-    instance, 120 s request timeout;
+  - 0 to 2 instances by default (scales to zero), 2 vCPU, 8 GiB, concurrency
+    10 per instance, 120 s request timeout. The `dev` stack keeps one
+    instance warm until January 4, 2027 (see
+    [Operations and cost](#operations-and-cost));
   - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE` and
     `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
     and overriding it would break offline loading;
@@ -87,8 +89,27 @@ ingest job took about 25 s for download plus load in us-central1, a service cold
 start was observed at about 62 s, past the 60 s that the API's RAG client
 ([retrieval.py](../../api/src/antagonist_api/retrieval.py)) gives each `/search`
 call (less if the 300 s analysis budget is nearly spent), and parallel instances
-were rate limited (HTTP 429) by Hugging Face. The cold-start time with the baked
-model has not been measured on Cloud Run yet.
+were rate limited (HTTP 429) by Hugging Face.
+
+The cold start with the baked model was read from Cloud Logging for the `dev`
+stack on November 28, 2026 (times in UTC):
+
+- Eight instance starts from November 25 to 28 took 50 to 62 s from
+  `Starting new instance` to a passed startup probe: three near 50 s and five
+  near 61 s.
+- Model loading (`startup_completed` `duration_ms`) took 5 to 8 s in the 25 most
+  recent starts (November 18 to 28). In the one start read line by line
+  (November 28, 17:29), 53.7 s passed before uvicorn's first log line, so most
+  of a cold start comes before application startup. The logs do not separate
+  image start from Python imports within that time.
+- Three of the eight starts outlasted the API's 60 s `/search` timeout. The API
+  logged `rag_search_failed` with `ReadTimeout` after 60.1 s on November 27 at
+  17:55 and November 28 at 11:38 and 17:30, and the first request after idling
+  returned 503 (`/api/v1/ready` twice, `/api/v1/analyze` once).
+
+The `dev` stack keeps one instance warm for now; see
+[Operations and cost](#operations-and-cost). The startup time itself is
+unchanged.
 
 ## Access model
 
@@ -152,7 +173,7 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `gcp:region` | `us-central1` | Must match the data stack's region |
 | `dataStack` | required | Fully qualified data stack name |
 | `serviceName` | `antagonist-rag` | Cloud Run service name |
-| `minInstances` / `maxInstances` | `0` / `2` | Autoscaling bounds |
+| `minInstances` / `maxInstances` | `0` / `2` | Autoscaling bounds; `dev` sets `minInstances` to `1` until January 4, 2027 |
 | `cpu` / `memory` | `2` / `8Gi` | Container limits; see the memory note above |
 | `concurrency` | `10` | Requests per instance |
 | `requestTimeout` | `120s` | Above the API's 60 s per-search timeout |
@@ -170,6 +191,18 @@ Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` an
 - Cloud Run bills only while instances run; with `minInstances` 0 an idle service
   costs nothing, but each request after idling pays a cold start. See the
   [Cloud Run pricing](https://cloud.google.com/run/pricing) page.
+- Warm instance on `dev` (decision by Pam, November 28, 2026):
+  [Pulumi.dev.yaml](Pulumi.dev.yaml) sets `minInstances` to `1` so the first
+  request after idling stops timing out (see
+  [Startup and probes](#startup-and-probes)). It stays on until grades are out
+  on January 4, 2027; delete the setting after that to return to scale-to-zero.
+  The cost is estimated at about US$2 a day for 2 vCPU and 8 GiB kept idle. That
+  figure is an estimate and has not been checked against the billing report.
+- Billing: the project is charged to Pam's course credit. At 90% of that credit
+  she will ask Martin and Harel to switch the project to their billing account
+  (`gcloud billing projects link <project> --billing-account=<their account>`).
+  Nothing switches automatically. This records Pam's plan, not an agreement by
+  Martin or Harel.
 - Startup and search logs (`startup_completed`, `search_completed`,
   `index_incomplete`) are in Cloud Logging under the service.
 - `pulumi destroy` removes the service and its runtime account; the image, Chroma
