@@ -8,7 +8,8 @@ PRs retain changed-area filters. Offline reranker environment checks also cover
 relevant pushes to every branch. Workflow regression tests protect these rules.
 Its first GitHub runs, a branch push and a pull request run on `d1ca91e`, each
 passed 19 of 19 jobs; the run on `main` after the merge is not recorded here. The
-historical run/coverage records below remain unchanged.
+[v3 slides](ci-and-testing/ms4-ci-cd-testing-v3.pptx) describe the new trigger
+rules. The historical run/coverage records below remain unchanged.
 
 **November 26 application design record:** [Application design](application-design/README.md)
 consolidates the user interface screens and flow, solution and technical architecture,

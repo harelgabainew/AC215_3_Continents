@@ -14,12 +14,13 @@ MS4 record for deliverables 3, 4 and 5. The authorities are
 a manual `Tests` run on `6cbe4cf` after pull requests #26 and #25 merged. 19 of 19
 jobs passed. Coverage from that run: [coverage-2026-11-26.md](coverage-2026-11-26.md).
 
-**Slides:** [ms4-ci-cd-testing-v2.pptx](ms4-ci-cd-testing-v2.pptx), six slides: pipeline overview,
+**Slides:** [ms4-ci-cd-testing-v3.pptx](ms4-ci-cd-testing-v3.pptx), six slides: pipeline overview,
 CI flow, test levels, coverage and lint gates, deployment on merge and pull requests
-#17 to #26. Every slide includes speaker notes.
-The [original deck](ms4-ci-cd-testing.pptx) is preserved.
-Both slide decks predate the local push/merge follow-up below; their CI trigger
-descriptions describe the earlier recorded workflow.
+#17 to #30. Every slide includes speaker notes. Version 3 (November 28, 2026)
+describes the trigger rules of the follow-up below: slides 1, 2 and 6 changed, and
+its test counts and coverage remain those of run 45805523194.
+The [v2 deck](ms4-ci-cd-testing-v2.pptx) and the [original deck](ms4-ci-cd-testing.pptx)
+are preserved; their CI trigger descriptions describe the earlier recorded workflow.
 
 ## 3. Continuous Integration Setup
 
