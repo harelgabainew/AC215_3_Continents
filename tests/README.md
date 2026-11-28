@@ -343,15 +343,24 @@ The [CI workflow](../.github/workflows/test.yml) defines `lint`, `data-integrity
 and `tests-passed` jobs. On pull requests, `changes` runs each test job only when
 files it builds or tests changed (backend, data, frontend, lint or a Pulumi
 directory), and the coverage comment marks unchanged areas as skipped. Manual runs
-and edits to shared wiring run everything. Every push to `main` also starts the
-workflow, as the MS4 requirement for automatic tests on every commit or pull request
-asks: `changes` skips all test jobs when GitHub links the pushed commit to a merged
-pull request (its pull request run already tested it) and runs everything for a
-commit pushed straight to `main`, or when that lookup fails. The run summary names
-the pull request that covered a skipped push. Start the workflow by hand from the
-Actions tab to test a branch without a pull request. `tests-passed` is the
+and edits to shared wiring run everything. Every branch/tag push also runs every
+area, including branches without PRs and the final `main` commit after a merge.
+There is no merged-PR lookup or test skip on pushes. A push on an open PR branch
+therefore gets a full push run and the filtered PR run. Markdown-only PRs skip
+test jobs; pushes do not. Both `test.yml` and `reranker-training.yml` count as
+shared wiring for PR filtering. `tests-passed` is the
 single check to require in branch protection. See
 [CONTRIBUTING.md](../CONTRIBUTING.md#validation-before-publication).
+
+The November 26 follow-up is checked locally by
+`tests/unit/test_ci_workflows.py`. It executes the workflow's actual Python area
+selector for branch pushes, direct/merge pushes, tag pushes, manual runs and PR
+filters; it also guards the unrestricted push triggers and coverage/browser gate
+wiring. The API test image copies the two workflow definitions only in its test
+stage. Run `uv run --project services/api --locked python -m pytest -q tests/unit/test_ci_workflows.py`
+from the repository root. These regression checks do not submit GitHub jobs or
+establish branch protection. Historical CI/coverage receipts keep their original
+commits and trigger behavior.
 The data-integrity job
 tests the data validator and checks committed source hashes and DVC pointer metadata
 without cloud credentials. It does not establish that remote DVC objects are retrievable.
@@ -553,6 +562,7 @@ not evidence of a successful GitHub run. Live snapshot acquisition is an explici
 | `integration/test_retrieval_pipeline.py` | Catalog to chunks to real temporary Chroma to retrieval with a deterministic fake encoder: ranking by word overlap, re-indexing, reopening, revision/dimension mismatches, resumable ingest and RAG API readiness. It does not measure real embedding quality; runs in the `rag` lane |
 | `smoke/test_services_start.py` | Opt-in (`ANTAGONIST_LIVE_TESTS=1`) live check of the running Compose stack: web `/healthz` and page, API liveness versus readiness, RAG readiness, optional ERE (needs `ANTAGONIST_ERE_URL`), and no configured secret values in responses. Skips without the opt-in; it is in `LIVE_ONLY` |
 | `unit/test_test_lanes.py`, `unit/test_coverage_report.py`, `unit/test_post_deploy_smoke.py` | The lane guard, the coverage report renderer (missing inputs) and `scripts/post_deploy_smoke.py` against a local HTTP server; all offline |
+| `unit/test_ci_workflows.py` | Runs the real CI area selector and checks branch/tag pushes, merges, manual runs, PR filters, training-environment triggers and final coverage/browser gate wiring; offline |
 | `ml/test_ere_service_edges.py`, `unit/test_ere_client_edges.py` | Edges of the ERE serving app (needs `antagonist_ere`) and of the bounded ERE client that `ere/test_service.py` and `unit/test_ere_client.py` leave open |
 | Discussion edge files (`unit/test_discussion_classification_validation.py`, `test_discussion_dispatch_edges.py`, `test_discussion_jobs_runtime.py`, `test_discussion_worker_routes.py`, `test_job_storage_edges.py`) | Offline classification bounds and replay validation, Cloud Tasks outbox dispatch/reconcile, stage runner and repository selection, private worker routes and job-store failure/atomicity |
 | Jev and verifier edge files (`unit/test_check_construction_periods.py`, `test_compositional_verifier_edges.py`, `test_explicit_ids_literal_dates.py`, `test_grounding_compiler_branches.py`, `test_model_extraction_decoding.py`) | Branch and failure behavior of check construction, the exact compositional verifier, explicit series IDs and literal dates, the grounding compiler and Jev model-extraction decoding |

@@ -1,22 +1,18 @@
 name: Tests
 on:
-  # Every commit that reaches main is tested automatically, as the MS4 CI
-  # requirement asks ("on every commit or pull request"). PR #22 removed the push
-  # trigger as a cost cleanup, which left commits pushed straight to main untested;
-  # it is back, and the `changes` job skips a push only when the commit is the
-  # merge of a pull request whose run already tested it. Branch pushes are covered
-  # by their pull_request run. Run this workflow by hand from the Actions tab for a
-  # branch without a pull request; a manual run tests every area.
-  push:
-    branches: [main]
+  # MS4 CI requirement: build, lint and test "on every commit or pull request",
+  # with results reported on each. Every branch/tag push runs all offline CI
+  # checks, including branch pushes without a PR and the final main commit after
+  # a merge. PRs retain area filters. A commit on an open PR gets both runs; no
+  # merged-PR lookup skips push checks.
+  push: {}
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  # Decides which areas a pull request touches, and whether a push to main still
-  # needs a run. Every other job needs it and is skipped when its area is
-  # unchanged; tests-passed aggregates the results.
+  # Filters pull requests by changed area. Pushes and manual runs select every
+  # area; tests-passed aggregates the results.
   changes:
     runs-on: ubuntu-latest
     permissions:
@@ -31,27 +27,6 @@ jobs:
       pulumi-matrix: ${{ steps.decide.outputs.pulumi-matrix }}
       skipped: ${{ steps.decide.outputs.skipped }}
     steps:
-      # A push to main skips every test job only when GitHub links the pushed
-      # commit to a pull request merged into main: that pull request's run already
-      # tested it. A direct push (no merged pull request) runs every area. If the
-      # lookup fails, the push runs every area too, so an error never skips tests.
-      - name: Check whether a merged pull request already tested this push
-        id: merged
-        if: ${{ github.event_name == 'push' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          SHA: ${{ github.sha }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          prs=$(gh api "repos/$REPO/commits/$SHA/pulls" \
-            --jq "[.[] | select(.merged_at != null and .base.ref == \"$BRANCH\") | \"#\(.number)\"] | join(\", \")") || prs=""
-          if [ -n "$prs" ]; then
-            echo "Commit $SHA is the merge of pull request $prs, already tested by its pull_request run"
-            echo "tested-by=$prs" >> "$GITHUB_OUTPUT"
-          else
-            echo "Commit $SHA was pushed without a merged pull request: testing every area"
-          fi
       # Only pull requests are filtered (file list from the API, no checkout).
       # A file counts for an area when it matches any filter named <area>-*. With
       # predicate-quantifier 'every', a file matches a filter when it matches its
@@ -65,7 +40,7 @@ jobs:
           filters: |
             # Shared CI and test wiring: any change runs every area.
             shared-root:
-              - '{.github/workflows/test.yml,pytest.ini,ruff.toml,compose.yaml,docker-compose.yml,.dockerignore}'
+              - '{.github/workflows/test.yml,.github/workflows/reranker-training.yml,pytest.ini,ruff.toml,compose.yaml,docker-compose.yml,.dockerignore}'
             shared-scripts:
               - 'scripts/{test_lanes,run_backend_coverage,combine_backend_coverage,coverage_report}.py'
             # API, RAG, ERE and ml test images: their COPY sources and lanes.
@@ -147,7 +122,6 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           MATCHED: ${{ steps.filter.outputs.changes }}
-          TESTED_BY: ${{ steps.merged.outputs.tested-by }}
         run: |
           import json
           import os
@@ -158,10 +132,8 @@ jobs:
                     ("infra-ci", "infra/ci/pulumi")]
           matched = json.loads(os.environ.get("MATCHED") or "[]")
           areas = {name.split("-", 1)[0] for name in matched}
-          # Set only on a push to main that a merged pull request's run already tested.
-          tested_by = os.environ.get("TESTED_BY", "")
-          # A direct push to main, workflow_dispatch and shared wiring changes run everything.
-          run_all = not tested_by and (os.environ["EVENT"] != "pull_request" or "shared" in areas)
+          # Every push (including merges), manual run and shared wiring change runs all.
+          run_all = os.environ["EVENT"] != "pull_request" or "shared" in areas
           programs = [{"slug": slug, "dir": path} for slug, path in PULUMI
                       if run_all or f"pulumi-{slug}" in matched]
           result = {area: run_all or area in areas for area in ("backend", "data", "frontend", "lint")}
@@ -172,13 +144,12 @@ jobs:
                   out.write(f"{area}={str(value).lower()}\n")
               out.write(f"pulumi-matrix={json.dumps({'include': programs})}\n")
               out.write(f"skipped={','.join(skipped)}\n")
-          reason = f"skipped, tested by pull request {tested_by}" if tested_by else "skipped, no changes"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write("| Area | Runs |\n| --- | --- |\n")
               for area, value in result.items():
-                  summary.write(f"| {area} | {'yes' if value else reason} |\n")
+                  summary.write(f"| {area} | {'yes' if value else 'skipped, no changes'} |\n")
               summary.write(f"\nPulumi programs: {', '.join(p['dir'] for p in programs) or 'none'}\n")
-          print(json.dumps({"run_all": run_all, "tested_by": tested_by, "matched": matched, **result,
+          print(json.dumps({"run_all": run_all, "matched": matched, **result,
                             "programs": programs}, indent=2))
 
   lint:
