@@ -27,14 +27,15 @@ CMD ["python", "-m", "uvicorn", "services.rag_api.api:app", "--host", "0.0.0.0",
 # uses the hf-cache volume instead.
 #
 # The download runs in its own stage with only the modules prefetch_model.py
-# imports (chroma_store -> catalog, chunking -> cleaning; logger) and the configs
-# they read at import time. Keep this list in step with those imports. A change
-# to any of them (an index input) re-downloads the model; a change to any other
-# service file does not.
+# imports (chroma_store -> catalog -> configs/fred_catalog_schema, chunking ->
+# cleaning; logger) and the configs they read at import time. Keep this list in
+# step with those imports. A change to any of them (an index input) re-downloads
+# the model; a change to any other service file does not.
 FROM deps AS model
 ENV HF_HOME=/app/hf-cache
 COPY services/rag_api/prefetch_model.py services/rag_api/chroma_store.py services/rag_api/catalog.py services/rag_api/chunking.py services/rag_api/cleaning.py services/rag_api/logger.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
+COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 RUN python -m services.rag_api.prefetch_model
