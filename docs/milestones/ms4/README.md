@@ -1,12 +1,14 @@
 # MS4 — implementation and evidence
 
-**November 26 local CI follow-up:** the [CI/testing guide](ci-and-testing/README.md)
-now maps the MS4 requirements to actual checks and local commands. Local workflow
-changes run every Tests area on each branch/tag push, including branches without
-PRs and final merged commits; PRs retain changed-area filters. Offline reranker
-environment checks also cover relevant pushes to every branch. Workflow regression
-tests protect these rules. This follow-up has not been published or executed on
-GitHub; the historical run/coverage records below remain unchanged.
+**November 26 CI follow-up, published November 28 as pull request #30:** the
+[CI/testing guide](ci-and-testing/README.md) now maps the MS4 requirements to
+actual checks and local commands. The workflow changes run every Tests area on
+each branch/tag push, including branches without PRs and final merged commits;
+PRs retain changed-area filters. Offline reranker environment checks also cover
+relevant pushes to every branch. Workflow regression tests protect these rules.
+Its first GitHub runs, a branch push and a pull request run on `d1ca91e`, each
+passed 19 of 19 jobs; the run on `main` after the merge is not recorded here. The
+historical run/coverage records below remain unchanged.
 
 **November 26 application design record:** [Application design](application-design/README.md)
 consolidates the user interface screens and flow, solution and technical architecture,

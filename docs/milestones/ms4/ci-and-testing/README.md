@@ -1,8 +1,9 @@
 # MS4 CI and testing
 
-**Status:** MS4 CI follow-up, written locally on November 26, 2026 on `386df98`
-and rebased on `main` at `0a836d1` on November 28. The follow-up expands automatic
-push checks; at this commit it has not been run on GitHub.
+**Status:** MS4 CI follow-up, written locally on November 26, 2026 on `386df98`,
+rebased on `main` at `0a836d1` and published as pull request #30 on November 28.
+The follow-up expands automatic push checks. Its first GitHub runs are listed
+under "Follow-up execution evidence" in section 3.
 Recorded CI/coverage evidence below remains pinned to `6cbe4cf`.
 MS4 record for deliverables 3, 4 and 5. The authorities are
 [test.yml](../../../../.github/workflows/test.yml),
@@ -36,7 +37,9 @@ without relying on a PR association or its check status. Every push includes
 Markdown-only changes. Model/provider-dependent live tests remain opt-in.
 
 Cost of a full run, measured on run 45805523194: 19 jobs and 983 job-seconds,
-which is 27 runner-minutes when each job is rounded up to a whole minute.
+which is 27 runner-minutes when each job is rounded up to a whole minute. The
+two full runs on `d1ca91e` below took 1,033 and 1,054 job-seconds, also 27
+runner-minutes each.
 
 | Job | Build | Lint and static checks | Tests |
 |---|---|---|---|
@@ -75,10 +78,20 @@ and manual runs, including merges. Its push and PR path filters remain aligned.
 | [45803479949](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/45803479949) | `push`, merge of #25 | `6cbe4cf` | Test jobs skipped: "tested by pull request #25"; `tests-passed` passed |
 | [45805523194](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/45805523194) | `workflow_dispatch` | `6cbe4cf` | 19 of 19 jobs passed |
 
+**Follow-up execution evidence (pull request #30, November 28, 2026):**
+
+| Run | Workflow and event | Commit | Result |
+|---|---|---|---|
+| [46173904411](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173904411) | `Tests`, `push` to `ci/test-every-push` before the pull request was opened | `d1ca91e` | 19 of 19 jobs passed |
+| [46173946494](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173946494) | `Tests`, `pull_request` #30; it changes shared wiring, so every area ran | `d1ca91e` | 19 of 19 jobs passed |
+| [46173904478](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173904478) | `Reranker training environment`, `push` | `d1ca91e` | Passed |
+| [46173946482](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173946482) | `Reranker training environment`, `pull_request` #30 | `d1ca91e` | Passed |
+
 **Limits.**
 
-- The new trigger behavior has local regression checks only. Actual GitHub
-  push/PR/merge runs require separate publication authorization and new receipts.
+- The rows above cover a branch push without a pull request and a pull request
+  run. Not yet observed under the new rules: the push to `main` after a merge, a
+  tag push, and a pull request run that filters to some areas only.
 - Run 45805523194 tests the combined historical `6cbe4cf`. Its job counts and
   coverage figures are not measurements of the modified checkout.
 - Required-check enforcement on `main` (branch protection) is not verified.

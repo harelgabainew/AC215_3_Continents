@@ -55,8 +55,9 @@ push trigger to every branch/tag. This validates branch pushes without PRs and
 the final merged commit independently of prior PR results. PR #22 had removed
 the main push trigger; #26 (first reviewed as #23) restored it while skipping
 merged PRs. Those changes remain historical records. Local workflow regression
-tests do not establish a new GitHub run; publication and hosted checks need their
-own receipts. On October 17, 2026, the private
+tests do not establish a GitHub run; the first hosted runs of these rules are
+recorded in the [MS4 CI record](docs/milestones/ms4/ci-and-testing/README.md).
+On October 17, 2026, the private
 repository's plan returned HTTP 403 for branch protection. That dated result does
 not establish the current account settings. Verify checks before publishing, and
 claim required-check merge enforcement only when current settings confirm it.
