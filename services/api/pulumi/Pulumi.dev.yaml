@@ -7,3 +7,22 @@ config:
   antagonist-api:ereStack: pamelafahimhlaing-gmail-com-org/antagonist-ere/dev
   antagonist-api:ragStack: pamelafahimhlaing-gmail-com-org/antagonist-rag/dev
   antagonist-api:authStack: pamelafahimhlaing-gmail-com-org/antagonist-auth/dev
+  # Discussion: job database, task queue, worker and generated cases. Values are the v6
+  # profile in infra/runbooks/discussion-cloud-handoff.md, with the four switches on.
+  antagonist-api:discussionInfrastructure: true
+  antagonist-api:discussionName: antagonist-api-discussion
+  antagonist-api:discussionDatabase: antagonist-api-discussion-jobs
+  antagonist-api:discussionEnabled: true
+  antagonist-api:discussionDispatchEnabled: true
+  antagonist-api:discussionReconcilerPaused: false
+  antagonist-api:discussionSynthesisEnabled: true
+  antagonist-api:discussionGenerationProvider: vertex
+  antagonist-api:discussionGenerationModel: gemini-3.8-flash
+  antagonist-api:discussionVertexProject: the-antagonist-513806
+  antagonist-api:discussionVertexLocation: global
+  antagonist-api:discussionGenerationSeconds: 240
+  antagonist-api:discussionMaxOutputTokens: 8192
+  antagonist-api:discussionContextTokens: 65536
+  antagonist-api:discussionAlertsEnabled: false
+  antagonist-api:discussionNotificationChannels:
+    - projects/the-antagonist-513806/notificationChannels/12312799718804857950
