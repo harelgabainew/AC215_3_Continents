@@ -21,6 +21,7 @@ COPY packages/contracts/examples packages/contracts/examples
 COPY ml/data/evaluation ml/data/evaluation
 COPY ml/data/examples ml/data/examples
 COPY tests tests
+COPY .github/workflows/test.yml .github/workflows/reranker-training.yml .github/workflows/
 COPY pytest.ini pytest.ini
 COPY scripts scripts
 COPY services/rag_api/fred.py services/rag_api/fred.py

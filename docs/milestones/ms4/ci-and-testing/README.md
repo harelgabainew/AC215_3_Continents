@@ -1,7 +1,11 @@
 # MS4 CI and testing
 
-**Status:** current implementation, checked November 26, 2026 against `main` at
-`6cbe4cf`. MS4 record for deliverables 3, 4 and 5. The authorities are
+**Status:** MS4 CI follow-up, written locally on November 26, 2026 on `386df98`,
+rebased on `main` at `0a836d1` and published as pull request #30 on November 28.
+The follow-up expands automatic push checks. Its first GitHub runs are listed
+under "Follow-up execution evidence" in section 3.
+Recorded CI/coverage evidence below remains pinned to `6cbe4cf`.
+MS4 record for deliverables 3, 4 and 5. The authorities are
 [test.yml](../../../../.github/workflows/test.yml),
 [scripts/test_lanes.py](../../../../scripts/test_lanes.py) and the
 [test guide](../../../../tests/README.md); where this page differs, they are right.
@@ -10,10 +14,13 @@
 a manual `Tests` run on `6cbe4cf` after pull requests #26 and #25 merged. 19 of 19
 jobs passed. Coverage from that run: [coverage-2026-11-26.md](coverage-2026-11-26.md).
 
-**Slides:** [ms4-ci-cd-testing-v2.pptx](ms4-ci-cd-testing-v2.pptx), six slides: pipeline overview,
+**Slides:** [ms4-ci-cd-testing-v3.pptx](ms4-ci-cd-testing-v3.pptx), six slides: pipeline overview,
 CI flow, test levels, coverage and lint gates, deployment on merge and pull requests
-#17 to #26. Every slide includes speaker notes.
-The [original deck](ms4-ci-cd-testing.pptx) is preserved.
+#17 to #30. Every slide includes speaker notes. Version 3 (November 28, 2026)
+describes the trigger rules of the follow-up below: slides 1, 2 and 6 changed, and
+its test counts and coverage remain those of run 45805523194.
+The [v2 deck](ms4-ci-cd-testing-v2.pptx) and the [original deck](ms4-ci-cd-testing.pptx)
+are preserved; their CI trigger descriptions describe the earlier recorded workflow.
 
 ## 3. Continuous Integration Setup
 
@@ -21,13 +28,23 @@ GitHub Actions workflow `Tests`, `ubuntu-latest`.
 
 | Trigger | Jobs that run |
 |---|---|
-| `pull_request` | Jobs for the areas the diff touches. Shared wiring (`test.yml`, `pytest.ini`, `ruff.toml`, `compose.yaml`, `.dockerignore`, lane and coverage scripts) runs all. Markdown-only runs none. |
-| `push` to `main` | All, unless GitHub links the commit to a pull request merged into `main`, whose run already tested it. A failed lookup runs all. |
+| `pull_request` | Jobs for the areas the diff touches. Shared wiring (`test.yml`, `reranker-training.yml`, `pytest.ini`, `ruff.toml`, `compose.yaml`, `.dockerignore`, lane and coverage scripts) runs all. Markdown-only runs none. |
+| Every branch/tag `push` | All areas, including a branch without a PR and the final `main` commit after a merge. No merged-PR skip. |
 | `workflow_dispatch` | All. |
+
+An open PR branch produces a full push run and a filtered PR run. This adds CI
+work compared with reusing PR checks, and validates the pushed/merged revision
+without relying on a PR association or its check status. Every push includes
+Markdown-only changes. Model/provider-dependent live tests remain opt-in.
+
+Cost of a full run, measured on run 45805523194: 19 jobs and 983 job-seconds,
+which is 27 runner-minutes when each job is rounded up to a whole minute. The
+two full runs on `d1ca91e` below took 1,033 and 1,054 job-seconds, also 27
+runner-minutes each.
 
 | Job | Build | Lint and static checks | Tests |
 |---|---|---|---|
-| `changes` | | Area selection from the diff (`dorny/paths-filter`), merged-PR lookup | |
+| `changes` | | PR area selection (`dorny/paths-filter`); selects all areas on pushes/manual runs | |
 | `lint` | | Ruff 0.17.6 (`ruff.toml`); `scripts/test_lanes.py check` | |
 | `offline` | API, RAG and ML test and runtime images | Runtime-image audit | pytest lanes `api`, `rag`, `ml`, `--network none` |
 | `ere-offline` | ERE pilot, pipeline and service images | Runtime-image audit | pytest lanes `ml-ere`, `ere-pipeline`, `ere`, `--network none` |
@@ -49,8 +66,11 @@ Playwright reports, Trivy scan JSON.
 
 **Related workflows.** `Reranker training environment`
 ([reranker-training.yml](../../../../.github/workflows/reranker-training.yml)) checks
-the locked training environment offline, path-filtered, with the same push rule.
+the locked training environment offline, on relevant pushes to any branch, PRs
+and manual runs, including merges. Its push and PR path filters remain aligned.
 `deploy-*.yml` is continuous deployment and outside these deliverables.
+
+**Historical execution evidence (before this follow-up):**
 
 | Run | Event | Commit | Result |
 |---|---|---|---|
@@ -59,13 +79,58 @@ the locked training environment offline, path-filtered, with the same push rule.
 | [45803479949](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/45803479949) | `push`, merge of #25 | `6cbe4cf` | Test jobs skipped: "tested by pull request #25"; `tests-passed` passed |
 | [45805523194](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/45805523194) | `workflow_dispatch` | `6cbe4cf` | 19 of 19 jobs passed |
 
+**Follow-up execution evidence (pull request #30, November 28, 2026):**
+
+| Run | Workflow and event | Commit | Result |
+|---|---|---|---|
+| [46173904411](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173904411) | `Tests`, `push` to `ci/test-every-push` before the pull request was opened | `d1ca91e` | 19 of 19 jobs passed |
+| [46173946494](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173946494) | `Tests`, `pull_request` #30; it changes shared wiring, so every area ran | `d1ca91e` | 19 of 19 jobs passed |
+| [46173904478](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173904478) | `Reranker training environment`, `push` | `d1ca91e` | Passed |
+| [46173946482](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46173946482) | `Reranker training environment`, `pull_request` #30 | `d1ca91e` | Passed |
+
 **Limits.**
 
-- No commit has been pushed to `main` without a pull request since #26, so that
-  path (run all) has not been observed in a real run.
-- Pull requests merged in sequence are each tested alone. Run 45805523194 is the
-  test of the combined `6cbe4cf`.
+- The rows above cover a branch push without a pull request and a pull request
+  run. Not yet observed under the new rules: the push to `main` after a merge, a
+  tag push, and a pull request run that filters to some areas only.
+- Run 45805523194 tests the combined historical `6cbe4cf`. Its job counts and
+  coverage figures are not measurements of the modified checkout.
 - Required-check enforcement on `main` (branch protection) is not verified.
+
+### MS4 requirement mapping
+
+Quoted text is from MS4 objectives 3 (Continuous Integration) and 4 (Automated
+Testing).
+
+| Requirement | Implemented check | Manual reproduction |
+|---|---|---|
+| 3. "Implement CI using GitHub Actions or a similar tool" | GitHub Actions workflow `Tests` ([test.yml](../../../../.github/workflows/test.yml)) | Actions tab, `workflow_dispatch` |
+| 3. "Automate building, linting, and testing on every commit or pull request" | Every branch/tag push runs all areas; pull requests run the areas they touch. Build: Docker test and runtime images, production web bundle. Lint: Ruff, oxlint, oxfmt and TypeScript. Test: every offline lane | `just check-all` |
+| 4. "Unit tests ... for APIs and the front end" | pytest offline API/RAG/ERE lanes with recorded providers, contract and failure/recovery cases; Node tests for the frontend | `just test-api`, `just test-rag`, `just test-ere`, `just check-web` |
+| 4. "End-to-end tests for APIs and the front end" | Argument and Discussion pipelines through the API with recorded providers; Playwright desktop/mobile workflows; isolated browser-to-Nginx-to-API-to-ERE checks | `make test-web-browser`; Compose commands below |
+| 4. "All tests run automatically in the CI pipeline" | Every offline suite is a job that `tests-passed` requires. Tests that need the running stack or real providers are opt-in and no CI job runs them | `just check-all` |
+| 4. "Results reported on every commit or pull request" | One check per job on each pushed commit and pull request, with `tests-passed` as the summary; run summary with the area table and coverage; one updated coverage comment on pull requests; uploaded reports | Commit status and Actions tab |
+| Backend coverage at least 50% | Coverage receipts merged by `combine_backend_coverage.py --floor 50`; required by `tests-passed` | `just coverage` |
+| Test strategy, tools and local instructions | This guide and `tests/README.md`, including explicit offline/live boundaries | Commands in section 5 |
+| Prevent regression of CI triggers | `tests/unit/test_ci_workflows.py` executes the real area selector and guards trigger/final-gate wiring | API locked environment, `python -m pytest -q tests/unit/test_ci_workflows.py` |
+
+**Local validation, November 26:** 34 tests passed in the existing API Python
+3.13 environment: `test_ci_workflows.py`, `test_test_lanes.py`,
+`test_backend_coverage.py` and `test_runtime_artifact_audit.py`.
+`python scripts/test_lanes.py check` and `git diff --check` also passed.
+The Ruff run was not executed because uv cache-access approval was declined;
+the Docker daemon is unavailable, so container checks were not rerun.
+Remote execution, cloud operations, independent model quality and course
+acceptance remain separate evidence.
+
+**Local validation, November 28** (rebased on `0a836d1`): the same four test
+files passed again, 34 tests. `python scripts/test_lanes.py check`, Ruff 0.17.6
+(`uvx ruff@0.17.6 check .`), actionlint (actionlint-py 1.7.12.25) on `test.yml`
+and `reranker-training.yml`, and `git diff --check` passed. The API test image
+built (`--target tests`) and the 15 workflow tests passed inside it with
+`--network none`, which exercises the new `COPY` of the two workflow files. The
+other Docker lanes, the frontend gate and the browser suites were not rerun
+locally.
 
 ## 4. Automated Testing Implementation
 
