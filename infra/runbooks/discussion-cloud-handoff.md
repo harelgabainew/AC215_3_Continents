@@ -1,5 +1,13 @@
 # Discussion release in the existing team project
 
+**November 29 status:** the API-stack part of this handoff was applied through
+deploy-on-merge (pull request #31) in one step, not in the staged order below. See the
+[deployment record](../../docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).
+The access section predates deploy-on-merge: `deploy-api.yml` applies checked-in
+stack settings with the repository's Pulumi token and deploy identity. The reranker
+promotion, hosted acceptance checks and frontend steps were not performed. The rest
+of this document is the November 21 handoff, kept as written.
+
 **Main publication security follow-up, November 21:** use the current GitHub
 `main` source and the patched web runtime
 `us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/web@sha256:206e190c4f07fa834dfd229d20c3478ffb721956939562a94227f78c569afc23`.

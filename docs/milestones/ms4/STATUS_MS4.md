@@ -50,7 +50,7 @@ not imply independent model accuracy or completion of every original acceptance 
 | W7 GenAI evaluation/defenses | Partial | Trusted/untrusted separation, input/output/citation/ownership checks, adversarial unit cases, separate agent review | Actual refusal training with before/after and over-refusal results; independent evaluation judge calibration/validation, bias/stability tests, human references. Product arbiter is not that judge |
 | W8 Observability | Partial | Structured job/stage/version/usage logs, quotas, trace export, dashboard and two optional alert definitions | Data/model/system baselines, labeled quality monitoring, tested alert delivery and breach/recovery, complete parity audit and response ownership |
 | W9 Tests/CI | Core delivered; audit gaps remain | Eight successful GitHub jobs, backend coverage above 50%, source/image audits, browser/HTTP/security checks, real failing scan followed by fix | Lecture-to-test matrix, scoped Python lint lane, intentional coverage-floor failure in isolated CI, verified branch protection/required-check enforcement |
-| W10 Environments/release | Partial; cloud blocked | One-command configured Compose, immutable artifacts, local cancellation/idempotency/restart, isolated test/evaluation stores, owner handoff | Second clean environment cold/cached reproduction; comprehensive environment parity; actual cloud auth/storage/queue recovery/cancellation and rollback. No deploy-on-merge |
+| W10 Environments/release | Partial; applied to the dev cloud stack November 29, hosted checks open | One-command configured Compose, immutable artifacts, local cancellation/idempotency/restart, isolated test/evaluation stores, owner handoff, [cloud deployment record](evidence/discussion-cloud-deploy-2026-11-29/README.md) | Second clean environment cold/cached reproduction; comprehensive environment parity; actual cloud auth/storage/queue recovery/cancellation and rollback checks |
 | W11 Design/demo/submission | Partial | Architecture/contracts/component guides, diagrams, actual browser evidence, CI/QA records and repository navigation | Final consolidated design/rubric package and authoritative earlier mockup, MS4 slides/team rehearsal, frozen `milestone4` branch/full SHA and actual Canvas receipt |
 
 ## Evidence and its limits
@@ -130,6 +130,12 @@ These are recommended next actions, not newly assigned teammate responsibilities
 or authorization to spend beyond the existing validation cap.
 
 ## What to ask the teammate who owns Pulumi
+
+**November 29 update:** the resources in step 4 and the apply in step 5 happened
+through pull request #31, with every flag on in one step; see the
+[deployment record](evidence/discussion-cloud-deploy-2026-11-29/README.md). The
+reranker promotion in step 3, the validation in steps 5 and 6 and the receipts in
+step 7 remain open. The message and steps below are the November 21 text.
 
 Suggested message to send yourself (not sent by the assistant):
 

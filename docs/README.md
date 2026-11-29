@@ -15,6 +15,12 @@ is not a runtime test run.
 
 ## Start here
 
+**November 29 Discussion cloud deployment:** Discussion, dispatch and synthesis are
+enabled on the `dev` API stack. Start with the
+[deployment record](milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).
+Hosted acceptance checks, the semantic gate and broader model-quality acceptance
+remain open.
+
 **November 21 Discussion Live follow-up:** the [current workflow](architecture/discussion-verification-flow.md)
 and [release evidence](milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
 record the enabled bounded local preview, matching UI, real Load example, five

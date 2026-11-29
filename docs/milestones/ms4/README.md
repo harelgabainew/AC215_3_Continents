@@ -36,6 +36,12 @@ Discussion Live is published with passing CI; ERE research, independent evaluati
 production monitoring, cloud validation and submission work remain partial/open.
 This does not change existing team assignments or the finished MS3 audit.
 
+**November 29 — Discussion cloud deployment:** Discussion, dispatch and synthesis are
+enabled on the `dev` API stack (pull request #31; decided by Pam, not reviewed by
+Harel). See the [deployment record](evidence/discussion-cloud-deploy-2026-11-29/README.md).
+The cloud-blocked statement in the November 21 note below describes that date.
+Hosted acceptance checks and reranker promotion have not run.
+
 **November 21 — Discussion Live follow-up:** the bounded local preview is enabled
 at http://127.0.0.1:5175, with the existing design, editable Load example and three
 Vertex report roles. [Current evidence](evidence/discussion-live-integration-2026-11-21/release-followup/README.md)

@@ -9,6 +9,14 @@ This does not change existing team assignments or the finished MS3 audit.
 record the current API/frontend/integration tests, data-inventory additions and
 remaining cloud access blocker. GitHub publication and cloud deployment are separate.
 
+**November 29 Discussion cloud deployment:** the `dev` API stack runs Discussion with
+dispatch and Vertex synthesis enabled, applied through deploy-on-merge (pull request #31).
+The [deployment record](docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)
+lists the settings, preview, apply and observed cloud state. Pam decided this; Harel
+has not reviewed it, and synthesis is on before the runbook's semantic gate. Hosted
+acceptance checks have not run. The cloud statements in the November 21 note below
+describe that date.
+
 **November 21 Discussion Live follow-up:** the full bounded local preview runs at
 http://127.0.0.1:5175 with the existing UI layout, a real Load example action,
 Jev/per-source verification, optional ERE and all three Vertex report roles.
@@ -616,7 +624,8 @@ and evidence inspection are live. Relationship gates report prerequisite facts;
 optional ERE reports add separate statistical context while relationship validity
 remains unassessed. **Compare the cases** opens a perspectives view whose synthesis is not yet
 connected for Single claim. The separate **Discussion · Live** mode (the **Discussion** tab) has its own
-durable job/report workflow; the input screen no longer offers the demo tabs.
+durable job/report workflow; the input screen no longer offers the demo tabs. In the
+cloud app it is enabled since November 29, 2026 ([record](docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)).
 
 ## Architecture
 

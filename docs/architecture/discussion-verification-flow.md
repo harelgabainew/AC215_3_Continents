@@ -1,5 +1,10 @@
 # Discussion Live: implemented workflow
 
+**November 29, 2026 · enabled on the `dev` cloud stack; hosted acceptance open.** The
+[deployment record](../milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)
+has the settings and observed cloud state. Statements below about undeployed
+infrastructure describe November 21.
+
 **November 21, 2026 · bounded local preview enabled; cloud gates open.** See the
 [current evidence](../milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
 for five actual jobs completing all 15 roles, separate review and retained wording/
