@@ -8,6 +8,10 @@ with mocks; these checks require no cloud credentials and do not deploy.
 The [existing-team cloud handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
 records actual backend access requirements, exact rollback identities and the
 sequence for the shared project; it does not claim that a preview or apply ran.
+Since November 29, 2026 the `dev` stack has these resources, with Discussion,
+dispatch and synthesis enabled; see the
+[deployment record](../../../docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).
+To turn it off, set the switches to `false`. Never remove `discussionInfrastructure`.
 
 The `imageDigest` setting accepts a full tested `registry/image@sha256:...`
 reference and bypasses rebuilding during promotion. Otherwise `releaseTag` and

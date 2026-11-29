@@ -111,6 +111,10 @@ false. Existing stacks create none of these resources until explicitly enabled.
 The database and queue are protected resources; disabling the feature means
 changing runtime flags, not setting infrastructure ownership back to false.
 
+**Current `dev` stack, November 29, 2026:** these resources exist, and Discussion,
+dispatch and synthesis are enabled. See the
+[deployment record](../../docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).
+
 For the authorized release, use the existing shared project and existing team
 stacks described in the [cloud handoff](discussion-cloud-handoff.md). Add Discussion
 resources behind disabled flags in the existing API stack. Do not adopt `(default)` Firestore or create a second owner of
@@ -175,7 +179,8 @@ This uses the locked Pulumi Node packages and mocks. It creates no GCP resources
 After installing the Pulumi CLI and restoring authorized cloud credentials, run
 `pulumi preview` from `services/api/pulumi` on the intended staging stack. Review
 replacements, imports, secrets, names, IAM and deletion protection before any
-apply. No automatic deploy-on-push workflow is installed.
+apply. `deploy-api.yml` applies the checked-in stack settings on merges to `main`
+without a preview step, so run the preview from an authorized machine before merging.
 
 GCP login/ADC and Pulumi backend login are separate requirements. The checked-in
 API `dev` config references `pamelafahimhlaing-gmail-com-org` stacks for auth, RAG
@@ -248,6 +253,9 @@ records any subsequent paid validation and its semantic decision. Do not treat s
 numeric checks or a completed role as semantic acceptance. Keep synthesis off
 for release until the separate semantic gate is satisfied; the existing saved
 jobs remain historical evidence and are not retroactively certified.
+
+**November 29, 2026:** synthesis was enabled on the `dev` stack by Pam's decision
+before this gate was satisfied. The gate is unchanged and still open.
 
 ## Monitoring and rollback
 

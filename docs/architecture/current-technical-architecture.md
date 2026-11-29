@@ -14,6 +14,11 @@ Five development jobs complete all 15 roles, with documented remaining quality
 limits. Configuration defaults remain opt-in. Its Firestore/Cloud Tasks/private-worker Pulumi definitions are
 not a cloud deployment; the dated MS3 cloud observations below remain historical.
 
+**November 29 cloud addition:** those definitions are applied on the `dev` API stack,
+with Discussion, dispatch and synthesis enabled. See the
+[deployment record](../milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md);
+hosted acceptance checks have not run.
+
 | Component | Current responsibility |
 | --- | --- |
 | Web | Single-person argument input; parent/subclaim review; selected evidence; separate statistical context and provenance; local Nginx proxy or Firebase Hosting with runtime API configuration and Google sign-in |
@@ -24,7 +29,7 @@ not a cloud deployment; the dated MS3 cloud observations below remain historical
 | FRED | Exact observations acquired on demand, with dates, vintage and source provenance |
 | ERE service | Optional frozen CPI-to-unemployment report by default; opt-in on-demand historical fits for eligible pairs. Neither mode assesses relationship validity. |
 | Discussion job API/worker | Owner-scoped admission, immutable input/configuration, durable stages, per-source reuse of factual verification, polling and cancellation; optional generated roles |
-| Discussion storage/dispatch | SQLite plus local dispatcher in the optional Compose override; named Firestore, Cloud Tasks and private Cloud Run worker defined for future authenticated staging |
+| Discussion storage/dispatch | SQLite plus local dispatcher in the optional Compose override; named Firestore, Cloud Tasks and private Cloud Run worker on the `dev` API stack since November 29, 2026 |
 
 Docker Compose still starts Chroma, one-off ingestion, RAG, API and web using
 healthchecks. The original index and model artifacts are unchanged by argument
