@@ -1,3 +1,11 @@
 config:
   gcp:project: the-antagonist-513806
   antagonist-rag:dataStack: pamelafahimhlaing-gmail-com-org/antagonist-data/dev
+  # Keeps one instance warm. Cold starts measured 50 to 62 s (November 25-28,
+  # 2026) and the slower ones outlast the API's 60 s RAG timeout, so the first
+  # request after idling failed. Estimated at about US$2 a day.
+  # Decision by Pam, November 28, 2026: this stays on until grades are out on
+  # January 4, 2027; delete the setting after that to return to scale-to-zero.
+  # At 90% of her course credit Pam will ask Martin and Harel to switch the
+  # project to their billing account. See README.md, Operations and cost.
+  antagonist-rag:minInstances: 1
