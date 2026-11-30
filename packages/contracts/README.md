@@ -83,6 +83,8 @@ records; their `semantic_status` remains `not_evaluated`, because structural
 validation is not independent semantic acceptance. See the
 [durable job boundary](../../services/api/src/antagonist_api/jobs/README.md).
 
+The additive `preparation-1.0` and `claim-preparation-session-1` contracts live in `src/antagonist_contracts/preparation.py`. Export request, result, answer, action, capabilities and session schemas/types together. Session validators bind receipts to current ready predicates and relationship gates to their current facts. Independent `argument-1.1` supports overlapping spans for distinct prepared predicates; legacy `argument-1.0` remains strict. `VerificationCheck` adds `range_high`, `range_low` and explicit `range_ties`. See [Claim preparation](../../docs/architecture/claim-preparation-flow.md); default-off implementation is not live acceptance.
+
 ## Argument contract 0.10.0
 
 `single_claim` now means one speaker's submission, with zero to six statements.
@@ -158,3 +160,19 @@ the standalone service cannot infer that gate from caller-supplied correlation I
 See the [ERE service commands and endpoints](../../services/ere/README.md),
 [stage 3 evidence](../../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
 and the [integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md).
+
+## Discussion source preparation (local Phase 4)
+
+`DiscussionSourcePreparation` is exported through the shared models and package
+alongside `schemas/discussion_source_preparation.json`. Its generated frontend
+type, runtime schema and `api/discussion-preparation.ts` guard are updated together.
+Legacy v1 jobs retain their main-post invariants. Version 2 jobs add waiting, source preparations and focus/actions. `AnalysisResponse.argument` also accepts the prepared `argument-1.1` graph; `argument-1.0` remains strict.
+
+The record binds the existing 32-character job ID and 64-character input content
+hash to an exact `DiscussionSource` and `PreparationResult`. The nested result ID
+includes that scope; its numbered revision tracks source clarification separately.
+Author/reply metadata is retained, source ID/text must match exactly, and nested
+preparation validators enforce context/provenance ownership. Predicate C1 in one
+source cannot share a global identity with C1 in another source, job or input.
+
+The v2 parent workflow persists these preparations and exposes the typed `discussion_preparation_action.json` contract at the owner-scoped job action endpoint. Readiness is not a factual result. Both preparation ownership and classified assertion binding must permit execution. Export the job/request/action schemas and generated types/runtime guards together. See the [current flow](../../docs/architecture/discussion-preparation-flow.md).

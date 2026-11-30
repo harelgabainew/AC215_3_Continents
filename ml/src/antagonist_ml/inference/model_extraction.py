@@ -13,9 +13,9 @@ import re
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, localcontext
 
-from .literal_dates import candidates as date_candidates
+from .literal_dates import distinct_candidates as date_candidates
 
-VERSION = "jev-source-candidates-v2-last-month"
+VERSION = "jev-source-candidates-v3-distinct-periods"
 PREFIX = "extract_"
 NONE = "none"
 MAX_TOKENS = 254

@@ -70,7 +70,7 @@ class Argument(Record):
         previous = 0
         for c in self.statements:
             if (
-                c.start < previous
+                (self.schema_version == "argument-1.0" and c.start < previous)
                 or c.end > len(self.submitted_text)
                 or c.end <= c.start
                 or self.submitted_text[c.start : c.end] != c.text
@@ -116,6 +116,28 @@ class Argument(Record):
             or len(self.disjunction) == 1
         ):
             raise ValueError("Invalid disjunction")
+        return self
+
+
+class PreparedStatement(Statement):
+    # Supplied by the deterministic preparation adapter, never a model truth label.
+    interpretation_key: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class PreparedArgument(Argument):
+    """Separate version for reviewed predicates that can share source words.
+
+    Legacy Argument still accepts argument-1.0 only and rejects overlapping spans.
+    Phase 4 also carries this version in the prepared Discussion analysis envelope.
+    """
+    schema_version: Literal["argument-1.1"] = "argument-1.1"
+    statements: list[PreparedStatement] = Field(max_length=6)
+
+    @model_validator(mode="after")
+    def distinct_interpretations(self):
+        keys = [s.interpretation_key for s in self.statements]
+        if len(set(keys)) != len(keys):
+            raise ValueError("Duplicate prepared predicate interpretations")
         return self
 
 

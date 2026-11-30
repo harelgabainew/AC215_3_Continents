@@ -1,0 +1,93 @@
+{
+  "stage": "joint_relation_C1",
+  "request": {
+    "state": {
+      "submitted_text": "The US unemployment rate was 95 percent in April 2020.",
+      "task": "Extract what the speaker states and the relationships the speaker asserts. Never assess factual truth, causal validity or economic plausibility. Do not correct values or invent missing premises. A relation is not an extra atomic statement.",
+      "statements": [
+        {
+          "id": "C1",
+          "text": "The US unemployment rate was 95 percent in April 2020",
+          "start": 0,
+          "end": 53
+        }
+      ],
+      "target_conclusion": "C1",
+      "selected_attributes": {
+        "C1_mode": {
+          "choice": "asserted",
+          "probability": 1.0
+        },
+        "C1_type": {
+          "choice": "historical_numeric",
+          "probability": 1.0
+        },
+        "C1_negated": {
+          "choice": "no",
+          "probability": 1.0
+        },
+        "C1_dates": {
+          "choice": "self",
+          "probability": 1.0
+        },
+        "C1_subject": {
+          "choice": "self",
+          "probability": 1.0
+        },
+        "disjunction": {
+          "choice": "none",
+          "probability": 1.0
+        },
+        "coverage": {
+          "choice": "complete",
+          "probability": 0.98
+        }
+      }
+    },
+    "questions": {
+      "link": {
+        "type": "choice",
+        "instructions": "Identify the incoming relationship the SPEAKER asserts for C1: 'The US unemployment rate was 95 percent in April 2020'. Choose premise IDs and type together. Source order does not determine inference direction. Q because P has P as premise/cause and Q as conclusion/effect. P therefore Q is an unspecified inference, not automatically causation. If P then Q is conditional, not two asserted facts. Mere adjacent statements or and do not imply reasoning. A joint premise group must be explicitly offered together; do not include unrelated neighboring propositions. For a chain use the immediate premise, not transitive closure. For contrast use the earlier clause as premise and the later clause as target. Never assess whether the inference is actually valid. For P or Q; either supports R, both P and Q form the disjunctive premise group. Generic therefore/consequently/reason for concluding describes inference, not causation. A reason to BELIEVE a proposition is not necessarily a CAUSE of the economic event. If the target is a future forecast and the connection is evidential support, choose predictive. Referencing earlier dates (same period) without an explicit argumentative connector is NOT contrast or support. Contrast is only when the text explicitly contrasts the two propositions, not whenever directions differ.",
+        "criteria": {
+          "none": "No such incoming relation is asserted for this proposition.",
+          "unresolved": "A relation exists but its premises/type are unclear or multiple independent premise groups feed this conclusion."
+        }
+      },
+      "marker": {
+        "type": "choice",
+        "instructions": "Which exact source phrase expresses the incoming relation for C1? If there is no incoming relation select none. Select the occurrence connecting these particular clauses, not another link in a chain.",
+        "criteria": {
+          "none": "No connective for this incoming relation.",
+          "unresolved": "The relation has no clear listed source connective."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "link": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 1.0,
+        "probabilities": {
+          "none": 1.0,
+          "unresolved": 0.0
+        }
+      },
+      "marker": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.98,
+        "probabilities": {
+          "none": 0.99,
+          "unresolved": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1036,
+      "output_tokens": 65
+    }
+  }
+}

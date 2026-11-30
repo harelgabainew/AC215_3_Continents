@@ -16,6 +16,7 @@ import {
   saveDiscussionId,
   submitDiscussion,
   newDiscussionSubmissionKey,
+  updateDiscussionPreparation,
 } from '@/api/discussion-client';
 
 /** Only the opaque job ID is stored. Source text and tokens are never persisted by this hook. */
@@ -33,6 +34,7 @@ export function useDiscussionWorkspace() {
   const operation = useRef<AbortController | null>(null);
   const generation = useRef(0);
   const submissionKey = useRef<{ input: string; key: string } | null>(null);
+  const actionKeys = useRef(new Map<string, string>());
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,7 +69,7 @@ export function useDiscussionWorkspace() {
         if (controller.signal.aborted || generation.current !== epoch) return;
         setJob((previous) => acceptDiscussionRevision(previous, next));
         setError('');
-        if (!terminalDiscussion(next.status)) {
+        if (!terminalDiscussion(next.status) && next.status !== 'waiting') {
           timer = setTimeout(() => void poll(), delay);
           delay = Math.min(delay * 1.4, 8000);
         }
@@ -174,6 +176,43 @@ export function useDiscussionWorkspace() {
     setError('');
     setBusy(false);
   }
+  async function preparationAction(action: Record<string, unknown>) {
+    if (!job || busy) return;
+    generation.current++;
+    const epoch = generation.current;
+    operation.current?.abort();
+    const controller = new AbortController();
+    operation.current = controller;
+    setBusy(true);
+    setError('');
+    const payload = {
+      ...action,
+      expected_revision: job.evidence_revision ?? 0,
+    };
+    const signature = JSON.stringify([job.job_id, payload]);
+    if (!actionKeys.current.has(signature))
+      actionKeys.current.set(signature, newDiscussionSubmissionKey());
+    try {
+      const next = await updateDiscussionPreparation(
+        job.job_id,
+        payload,
+        actionKeys.current.get(signature)!,
+        controller.signal,
+      );
+      if (!controller.signal.aborted && epoch === generation.current)
+        setJob(next);
+    } catch (e) {
+      if (!controller.signal.aborted && epoch === generation.current)
+        setError(
+          e instanceof Error ? e.message : 'Could not save this answer.',
+        );
+    } finally {
+      if (epoch === generation.current) {
+        setBusy(false);
+        setRefresh((n) => n + 1);
+      }
+    }
+  }
   return {
     capabilities,
     job,
@@ -184,6 +223,7 @@ export function useDiscussionWorkspace() {
     submit,
     cancel,
     edit,
+    preparationAction,
     reconnect: () => {
       setError('');
       setRefresh((n) => n + 1);

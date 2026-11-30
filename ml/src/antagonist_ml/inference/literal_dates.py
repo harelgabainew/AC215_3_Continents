@@ -124,3 +124,23 @@ def candidates(text, reference_date=None, time_zone="UTC"):
     if len(hits) > 250:
         raise ValueError("Too many literal date candidates")
     return {f"d{i}": h for i, h in enumerate(hits)}
+
+
+def distinct_candidates(text, reference_date=None, time_zone="UTC"):
+    """One choice per period/granularity; retain every literal occurrence.
+
+    A day and a month are not equivalent. Neither are two different years or
+    periods. Choice IDs preserve the first occurrence for stable provenance.
+    """
+    grouped, keys = {}, {}
+    for cid, hit in candidates(text, reference_date, time_zone).items():
+        key = (hit["kind"], hit["period"])
+        if key not in keys:
+            keys[key] = cid
+            grouped[cid] = dict(hit)
+        else:
+            first = grouped[keys[key]]
+            if "occurrences" not in first:
+                first["occurrences"] = [dict(first)]
+            first["occurrences"].append(dict(hit))
+    return grouped

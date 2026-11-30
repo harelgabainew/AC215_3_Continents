@@ -231,14 +231,14 @@ def unresolved(reason):
 # --- compile_frame: early exits ----------------------------------------------
 
 
-@pytest.mark.parametrize("decisions,reason", [
-    ({"scope": "causal"}, "causal"),
-    ({"scope": "multiple"}, "multiple"),
-    ({"form": "other"}, "single"),
+@pytest.mark.parametrize("decisions,status,reason", [
+    ({"scope": "causal"}, "unsupported_scope", "causal"),
+    ({"scope": "multiple"}, "unsupported_scope", "multiple"),
+    ({"form": "other"}, "unsupported_calculation", "calculation_not_supported"),
 ])
-def test_unsupported_scope_or_form_is_reported_without_a_claim(decisions, reason):
+def test_unsupported_scope_or_form_is_reported_without_a_claim(decisions, status, reason):
     assert compiled_for(decisions=decisions) == {
-        "status": "unsupported_scope", "reason": reason, "claim": None}
+        "status": status, "reason": reason, "claim": None}
 
 
 def test_missing_metric_selection_is_unresolved():
@@ -574,7 +574,7 @@ def test_clean_selection_is_eligible_and_a_non_constructed_one_reports_its_reaso
     assert policy((frame, request)) == {"eligible": True, "issues": []}
     assert issues(eligibility(unresolved("period"), frame, request)) == [("no_schema", "period")]
     scope = {"status": "unsupported_scope", "claim": None}
-    assert issues(eligibility(scope, frame, request)) == [("no_schema", "unsupported_scope")]
+    assert issues(eligibility(scope, frame, request)) == [("unsupported_scope", "unsupported_scope")]
 
 
 @pytest.mark.parametrize("fit,probability,blocked", [

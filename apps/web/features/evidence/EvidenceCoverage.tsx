@@ -20,7 +20,7 @@ const labels: Record<CheckStatus, string> = {
 export default function EvidenceCoverage(
   props:
     | { response: LiveAnalysis; sources?: never }
-    | { response?: never; sources: SourceRecord[] },
+    | { response?: never; sources: SourceRecord[]; hasMainPost?: boolean },
 ) {
   const { response, sources } = props;
   const checks = sources
@@ -65,7 +65,7 @@ export default function EvidenceCoverage(
       <h2>{heading}</h2>
       <p>
         {sources
-          ? `${sources.length} contributions: the main post and ${Math.max(0, sources.length - 1)} comments. Counts refer to extracted statements, not whole comments.`
+          ? `${sources.length} contributions${props.hasMainPost === false ? '' : `: the main post and ${Math.max(0, sources.length - 1)} comments`}. Counts refer to extracted statements, not whole comments.`
           : `${progress}${response.argument?.links.length ? ' This does not establish the asserted relationship.' : ''}`}
       </p>
       {!!incomplete && (

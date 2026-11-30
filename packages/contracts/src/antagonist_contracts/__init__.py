@@ -1,4 +1,9 @@
-from .argument import Argument, RelationshipAssessment, StatementExecution
+from .argument import (
+    Argument,
+    PreparedArgument,
+    RelationshipAssessment,
+    StatementExecution,
+)
 from .ere import (
     ERE_SCHEMA_VERSION,
     EREMetric,
@@ -49,8 +54,21 @@ from .discussion import (
     DiscussionStage,
     DiscussionTarget,
 )
+from .discussion_preparation import DiscussionSourcePreparation
+from .preparation import (
+    PREPARATION_VERSION,
+    PreparationAction,
+    PreparationAnswer,
+    PreparationCapabilities,
+    PreparationRequest,
+    PreparationResult,
+    PreparationSession,
+)
 
 __all__ = [
+    "DiscussionSourcePreparation",
+    "PreparationSession", "PreparationCapabilities", "PreparationAction",
+    "PREPARATION_VERSION", "PreparationAnswer", "PreparationRequest", "PreparationResult", "PreparedArgument",
     "DISCUSSION_SCHEMA_VERSION", "DiscussionSource", "DiscussionRequest",
     "DiscussionClassification", "DiscussionMention", "DiscussionSourceRecord",
     "DiscussionTarget", "DiscussionCitation", "DiscussionNarrative",

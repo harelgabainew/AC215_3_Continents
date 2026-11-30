@@ -1,0 +1,13 @@
+{
+  "mode": "new",
+  "source_file": "/tmp/phase3/scripts/evaluate_preparation_live.py",
+  "python_sources": {
+    "pipeline": "/tmp/phase3/services/api/src/antagonist_api/orchestration/argument_pipeline.py",
+    "retrieval": "/tmp/phase3/services/api/src/antagonist_api/retrieval.py"
+  },
+  "catalog": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+  "vintage": "2026-11-30",
+  "batch_id": "preparation_validation_ms4_20261130_a",
+  "independent_acceptance": false,
+  "evidence_class": "fresh local providers"
+}

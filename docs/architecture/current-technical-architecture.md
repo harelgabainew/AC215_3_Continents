@@ -1,5 +1,9 @@
 # The Antagonist: current technical architecture
 
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+
+**November 30 opt-in local addition:** [Claim preparation and clarification](claim-preparation-flow.md) adds a separate durable input/answer/execute path. Its [live acceptance remains open](../milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md); the default legacy flow and prior cloud observations below are unchanged.
+
 **Implemented · reconciled November 12, 2026 · contract 0.10.0.** Cloud observations
 below are from November 11, not a new deployment or health check. See the
 [argument verification flow](argument-verification-flow.md) for the complete request

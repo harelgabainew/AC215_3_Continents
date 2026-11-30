@@ -254,7 +254,7 @@ def test_missing_or_invalid_vertex_output_usage_keeps_reservation(record, usage)
 
 
 def test_source_classification_keeps_emoji_and_does_not_verify(submission):
-    body = submission.model_dump(mode="json", exclude={"schema_version"})
+    body = submission.model_dump(mode="json", exclude={"schema_version", "focus", "facts_only", "context", "suggest_focus"})
     for source in [body["main_post"], *body["comments"]]:
         if source["reply_to"] is None:
             del source["reply_to"]

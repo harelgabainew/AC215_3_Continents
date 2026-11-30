@@ -63,6 +63,11 @@
       ],
       "default": null,
       "title": "Reason"
+    },
+    "preparation_enabled": {
+      "default": false,
+      "title": "Preparation Enabled",
+      "type": "boolean"
     }
   },
   "required": [

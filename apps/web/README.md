@@ -1,5 +1,7 @@
 # Antagonist frontend
 
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](../../docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+
 **MS4 publication:** Implemented behavior and remaining original-plan work are
 tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
@@ -73,6 +75,8 @@ Keep `tests/`, including `tests/e2e/snapshots/`: these are test code and version
 The host's `node_modules/` is excluded from Docker build inputs. The build stage installs its own dependencies, and the browser-test stage includes them. The final Nginx image contains no `node_modules/` directory, although the exported browser JavaScript includes the library code the application needs.
 
 The approved dependency cleanup is recorded in the component review. Interface fonts are pinned locally in `public/fonts/`, with licenses and hashes, so builds and browsers do not need Google Fonts access to preserve the validated typography.
+
+The opt-in [Claim preparation flow](../../docs/architecture/claim-preparation-flow.md) now uses `PreparationWorkspace`, `PreparationReview`, `use-preparation` and `api/preparation-client.ts`. Capability discovery preserves the legacy flow when disabled. Answers stay on input; partial review is explicit. Session URLs/sessionStorage contain only a server-owned opaque ID. The API and generated session/result guards validate replies; stale polls cannot replace newer revisions. See the [Phase 3 report](../../docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md) before enabling: live review-policy acceptance remains open.
 
 ## Current integration: one person's argument → Claims & evidence
 
@@ -484,7 +488,7 @@ that a worker or generation provider is configured or deployed.
    ranges remain in browser memory during review; split/merged edits retain their
    original ranges, not fabricated exact offsets for edited text. Only selected
    reviewed sources are sent. Raw/excluded text is not retained after navigation or
-   reload; server-side raw provenance and target-less discussions remain Phase 4 work.
+   reload; server-side raw provenance remains outside this increment. With preparation enabled, v2 supports threads without a supplied main post.
 3. Submit with an idempotency key. The browser polls the returned owned job with
    bounded backoff. The status sentence describes actual running stages as
    understanding input, checking facts, bringing evidence together, preparing cases

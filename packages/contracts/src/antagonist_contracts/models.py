@@ -15,7 +15,12 @@ from pydantic import (
     model_validator,
 )
 
-from .argument import Argument, RelationshipAssessment, StatementExecution
+from .argument import (
+    Argument,
+    PreparedArgument,
+    RelationshipAssessment,
+    StatementExecution,
+)
 
 SCHEMA_VERSION = "0.10.0"
 
@@ -132,7 +137,7 @@ class VerificationMetric(Contract):
 
 
 class VerificationCheck(Contract):
-    kind: Literal["compare", "cross", "value", "change"]
+    kind: Literal["compare", "cross", "value", "change", "range_high", "range_low"]
     left: VerificationMetric
     right: VerificationMetric | None = None
     periods: list[str] = Field(min_length=1, max_length=2)
@@ -143,6 +148,7 @@ class VerificationCheck(Contract):
     measure: Literal["absolute", "percent", "pp", "percent_or_pp"] = "absolute"
     scale: DecimalText = "1"
     direction: Literal[-1, 1] = 1
+    range_ties: Literal["allowed", "strict"] | None = None
 
 
 class ClaimSpec(Contract):
@@ -226,7 +232,7 @@ class AnalysisResponse(Contract):
     verifier_version: str | None = None
     catalog_version: str | None = None
     claim_results: list[ClaimResult]
-    argument: Argument | None = None
+    argument: Argument | PreparedArgument | None = None
     executions: list[StatementExecution] = Field(default_factory=list)
     relationships: list[RelationshipAssessment] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
@@ -329,3 +335,5 @@ class AnalysisResponse(Contract):
 # Independent discussion envelopes keep the existing analysis schema unchanged.
 # Import only after its reused foundational models have been defined.
 from .discussion import DiscussionCapabilities, DiscussionJob, DiscussionRequest  # noqa: E402,F401
+from .discussion_preparation import DiscussionSourcePreparation  # noqa: E402,F401
+from .preparation import PreparationAnswer, PreparationRequest, PreparationResult  # noqa: E402,F401

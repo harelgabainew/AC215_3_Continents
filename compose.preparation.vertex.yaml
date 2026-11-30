@@ -1,0 +1,13 @@
+# Add after compose.preparation.yaml when its proposer uses Vertex.
+# Credentials remain a read-only runtime mount, never image contents.
+services:
+  claim_preparation_worker:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/credentials/google-adc.json
+    volumes:
+      - type: bind
+        source: ${DISCUSSION_ADC_PATH:?Set DISCUSSION_ADC_PATH to your local ADC JSON path}
+        target: /run/credentials/google-adc.json
+        read_only: true
+        bind:
+          create_host_path: false

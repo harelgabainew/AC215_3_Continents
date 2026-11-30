@@ -41,6 +41,8 @@ class DiscussionSettings:
     max_active_jobs: int = 2
     max_daily_jobs: int = 20
     max_attempts: int = 2
+    preparation_enabled: bool = False
+    preparation_generation_calls: int = 8
 
     @classmethod
     def from_env(cls, env=None):
@@ -57,6 +59,8 @@ class DiscussionSettings:
             raise ValueError("Hosted discussion requires durable Firestore storage")
         return cls(
             enabled=enabled, synthesis_enabled=flag(env, "DISCUSSION_SYNTHESIS_ENABLED"),
+            preparation_enabled=flag(env, "DISCUSSION_PREPARATION_ENABLED"),
+            preparation_generation_calls=integer(env, "DISCUSSION_PREPARATION_GENERATION_CALLS", 8, 1, 40),
             dispatch_enabled=flag(env, "DISCUSSION_DISPATCH_ENABLED", True),
             store=store, sqlite_path=env.get("DISCUSSION_SQLITE_PATH", "./data/discussions.sqlite3"),
             development_uid=uid, project_id=env.get("DISCUSSION_PROJECT_ID"),

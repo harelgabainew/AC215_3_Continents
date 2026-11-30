@@ -1,0 +1,225 @@
+{
+  "query": "Industrial production fell by 0.5 percent to 101.2 in September 2024.",
+  "candidates": [
+    {
+      "series_id": "INDPRO",
+      "title": "Industrial Production: Total Index",
+      "units": "Index 2017=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "INDPRO#0",
+      "score": 0.264467,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 1,
+        "rank": 1
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "IPMAN",
+      "title": "Industrial Production: Manufacturing (NAICS)",
+      "units": "Index 2017=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "IPMAN#0",
+      "score": 0.28503495,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/IPMAN",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 2,
+        "rank": 2
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "IPG3344S",
+      "title": "Industrial Production: Manufacturing: Durable Goods: Semiconductor and Other Electronic Component (NAICS = 3344)",
+      "units": "Index 2017=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "IPG3344S#0",
+      "score": 0.29793087,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/IPG3344S",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 3,
+        "rank": 3
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "PCU33323332",
+      "title": "Producer Price Index by Industry: Industrial Machinery Manufacturing",
+      "units": "Index Dec 1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "PCU33323332#0",
+      "score": 0.3025379,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/PCU33323332",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 4,
+        "rank": 4
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "PCUOMFGOMFG",
+      "title": "Producer Price Index by Industry: Total Manufacturing Industries",
+      "units": "Index Dec 1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "PCUOMFGOMFG#0",
+      "score": 0.3026413,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/PCUOMFGOMFG",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 5,
+        "rank": 5
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "OUTMS",
+      "title": "Manufacturing Sector: Real Sectoral Output for All Workers",
+      "units": "Index 2017=100",
+      "frequency": "Quarterly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "OUTMS#0",
+      "score": 0.31265104,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/OUTMS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 6,
+        "rank": 6
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "PCU325325",
+      "title": "Producer Price Index by Industry: Chemical Manufacturing",
+      "units": "Index Dec 1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "PCU325325#0",
+      "score": 0.3172394,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/PCU325325",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 7,
+        "rank": 7
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "IGREA",
+      "title": "Index of Global Real Economic Activity",
+      "units": "Index",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "IGREA#0",
+      "score": 0.32286495,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/IGREA",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 8,
+        "rank": 8
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "WPU061",
+      "title": "Producer Price Index by Commodity: Chemicals and Allied Products: Industrial Chemicals",
+      "units": "Index 1982=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "WPU061#0",
+      "score": 0.324383,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/WPU061",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 9,
+        "rank": 9
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "OPHMFG",
+      "title": "Manufacturing Sector: Labor Productivity (Output per Hour) for All Workers",
+      "units": "Index 2017=100",
+      "frequency": "Quarterly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "OPHMFG#0",
+      "score": 0.32992584,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/OPHMFG",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 10,
+        "rank": 10
+      },
+      "snapshot_id": null
+    }
+  ]
+}

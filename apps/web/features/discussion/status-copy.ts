@@ -17,6 +17,7 @@ export interface StatusJob {
 const TITLES: Record<Status, string> = {
   queued: 'Waiting to start',
   running: 'Analyzing the discussion',
+  waiting: 'Ready for your review',
   cancel_requested: 'Cancelling',
   completed: 'Analysis complete',
   partial: 'Analysis finished with gaps',
@@ -41,6 +42,7 @@ const sentenceList = (items: string[]) =>
 function stageLabel(id: string): string {
   if (id.startsWith('classify:')) return 'Understanding input';
   if (id.startsWith('verify:')) return 'Checking facts';
+  if (id.startsWith('prepare:')) return 'Preparing the checks';
   if (id === 'assemble') return 'Bringing the evidence together';
   if (id === 'support' || id === 'oppose') return 'Preparing cases';
   if (id === 'arbiter') return 'Preparing assessment';
@@ -103,6 +105,8 @@ export function discussionGaps(job: StatusJob): string[] {
 /** One plain sentence on where the job stands and, if it has gaps, why. */
 export function discussionStatusSummary(job: StatusJob): string {
   switch (job.status) {
+    case 'waiting':
+      return 'Add context or review the available evidence. Unresolved comments stay marked.';
     case 'queued':
       return 'Waiting for the server to start. This page updates automatically.';
     case 'running':

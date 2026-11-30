@@ -9,9 +9,17 @@ from antagonist_contracts import (
     DiscussionCapabilities,
     DiscussionJob,
     DiscussionRequest,
+    DiscussionSourcePreparation,
     ERERequest,
     EREResponse,
+    PreparationAction,
+    PreparationAnswer,
+    PreparationCapabilities,
+    PreparationRequest,
+    PreparationResult,
+    PreparationSession,
 )
+from antagonist_contracts.discussion import DiscussionPreparationAction
 
 root = Path(__file__).resolve().parents[1] / "packages/contracts/schemas"
 for name, model in [
@@ -22,6 +30,14 @@ for name, model in [
     ("discussion_request", DiscussionRequest),
     ("discussion_job", DiscussionJob),
     ("discussion_capabilities", DiscussionCapabilities),
+    ("discussion_source_preparation", DiscussionSourcePreparation),
+    ("discussion_preparation_action", DiscussionPreparationAction),
+    ("preparation_request", PreparationRequest),
+    ("preparation_result", PreparationResult),
+    ("preparation_answer", PreparationAnswer),
+    ("preparation_session", PreparationSession),
+    ("preparation_capabilities", PreparationCapabilities),
+    ("preparation_action", PreparationAction),
 ]:
     (root / f"{name}.json").write_text(
         json.dumps(model.model_json_schema(), indent=2) + "\n", encoding="utf-8"

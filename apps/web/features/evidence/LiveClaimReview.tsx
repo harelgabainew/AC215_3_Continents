@@ -351,6 +351,8 @@ export default function LiveClaimReview({
                     cross: 'Two economic measures',
                     compare: 'Dated observations',
                     change: 'Change between observations',
+                    range_high: 'Highest over the full interval',
+                    range_low: 'Lowest over the full interval',
                   }[claim.verification_check.kind]
                 : interpreted
                   ? claim.comparison_basis === 'year_over_year'

@@ -1,0 +1,225 @@
+{
+  "query": "The price of eggs in US cities reached $4.00 per dozen in January 2023.",
+  "candidates": [
+    {
+      "series_id": "APU0000708111",
+      "title": "Average Price: Eggs, Grade A, Large (Cost per Dozen) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000708111#0",
+      "score": 0.23046714,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000708111",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 1,
+        "rank": 1
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000711211",
+      "title": "Average Price: Bananas (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000711211#0",
+      "score": 0.28936982,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000711211",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 2,
+        "rank": 2
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000706111",
+      "title": "Average Price: Chicken, Fresh, Whole (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000706111#0",
+      "score": 0.29325464,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000706111",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 3,
+        "rank": 3
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000FS1101",
+      "title": "Average Price: Butter, Stick (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000FS1101#1",
+      "score": 0.29918125,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000FS1101",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 4,
+        "rank": 4
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000FF1101",
+      "title": "Average Price: Chicken Breast, Boneless (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000FF1101#0",
+      "score": 0.30241108,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000FF1101",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 5,
+        "rank": 5
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000701312",
+      "title": "Average Price: Rice, White, Long Grain, Uncooked (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000701312#0",
+      "score": 0.3028987,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000701312",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 6,
+        "rank": 6
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000704111",
+      "title": "Average Price: Bacon, Sliced (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000704111#1",
+      "score": 0.30315918,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000704111",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 7,
+        "rank": 7
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000702111",
+      "title": "Average Price: Bread, White, Pan (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000702111#0",
+      "score": 0.30585194,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000702111",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 8,
+        "rank": 8
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "APU0000712311",
+      "title": "Average Price: Tomatoes, Field Grown (Cost per Pound/453.6 Grams) in U.S. City Average",
+      "units": "U.S. Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "APU0000712311#0",
+      "score": 0.3061099,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/APU0000712311",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 9,
+        "rank": 9
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "PSHRIUSDM",
+      "title": "Global price of Shrimp",
+      "units": "U.S. Dollars per Kilogram",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "PSHRIUSDM#0",
+      "score": 0.30731845,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/PSHRIUSDM",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 10,
+        "rank": 10
+      },
+      "snapshot_id": null
+    }
+  ]
+}

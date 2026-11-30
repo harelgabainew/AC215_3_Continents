@@ -1,0 +1,172 @@
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:2 char:1
++ docker build --target tests -f services/api/Dockerfile -t antagonist- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.40kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim
+#2 DONE 1.1s
+
+#3 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#3 DONE 1.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 560B done
+#4 DONE 0.0s
+
+#5 [runtime  1/11] FROM
+docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+0.0s done
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#6 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s
+done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 316.95kB 0.1s done
+#7 DONE 0.1s
+
+#8 [runtime  3/11] WORKDIR /app
+#8 CACHED
+
+#9 [runtime  2/11] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#9 CACHED
+
+#10 [runtime  4/11] COPY packages/contracts/pyproject.toml packages/contracts/pyproject.toml
+#10 CACHED
+
+#11 [runtime  5/11] COPY packages/contracts/src packages/contracts/src
+#11 CACHED
+
+#12 [runtime  6/11] COPY ml/pyproject.toml ml/uv.lock ml/
+#12 CACHED
+
+#13 [runtime  7/11] COPY ml/src ml/src
+#13 DONE 0.0s
+
+#14 [runtime  8/11] COPY configs configs
+#14 DONE 0.1s
+
+#15 [runtime  9/11] COPY services/api/pyproject.toml services/api/uv.lock services/api/
+#15 DONE 0.0s
+
+#16 [runtime 10/11] COPY services/api/src services/api/src
+#16 DONE 0.0s
+
+#17 [runtime 11/11] RUN uv sync --project services/api --locked --no-dev
+#17 0.344 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+#17 0.344 Creating virtual environment at: .venv
+#17 0.350 Resolved 40 packages in 4ms
+#17 0.360    Building antagonist-contracts @ file:///app/packages/contracts
+#17 0.360    Building antagonist-ml @ file:///app/ml
+#17 0.757 Downloading cryptography (4.5MiB)
+#17 0.757 Downloading pydantic-core (1.9MiB)
+#17 1.729  Downloaded pydantic-core
+#17 1.881  Downloaded cryptography
+#17 2.484       Built antagonist-contracts @ file:///app/packages/contracts
+#17 2.484       Built antagonist-ml @ file:///app/ml
+#17 2.486 Prepared 32 packages in 2.13s
+#17 2.506 Installed 32 packages in 20ms
+#17 2.506  + annotated-doc==0.0.5
+#17 2.506  + annotated-types==0.8.0
+#17 2.506  + antagonist-contracts==0.6.0 (from file:///app/packages/contracts)
+#17 2.506  + antagonist-ml==0.1.0 (from file:///app/ml)
+#17 2.506  + anyio==4.15.1
+#17 2.506  + certifi==2026.7.22
+#17 2.506  + cffi==2.1.1
+#17 2.506  + charset-normalizer==3.5.2
+#17 2.506  + click==8.5.0
+#17 2.506  + cryptography==50.0.2
+#17 2.506  + fastapi==0.142.2
+#17 2.506  + google-auth==2.63.0
+#17 2.506  + h11==0.16.0
+#17 2.506  + httpcore==1.0.9
+#17 2.506  + httpx==0.28.1
+#17 2.506  + idna==3.20
+#17 2.507  + opentelemetry-api==1.45.1
+#17 2.507  + pyasn1==0.6.5
+#17 2.507  + pyasn1-modules==0.4.2
+#17 2.507  + pycparser==3.12
+#17 2.507  + pydantic==2.11.7
+#17 2.507  + pydantic-core==2.33.2
+#17 2.507  + pyjwt==2.10.1
+#17 2.507  + python-json-logger==4.1.0
+#17 2.507  + pyyaml==6.0.2
+#17 2.507  + requests==2.34.2
+#17 2.507  + starlette==1.8.0
+#17 2.507  + typing-extensions==4.16.0
+#17 2.507  + typing-inspection==0.4.4
+#17 2.507  + tzdata==2026.5
+#17 2.507  + urllib3==2.8.0
+#17 2.507  + uvicorn==0.54.0
+#17 DONE 2.6s
+
+#18 [tests  1/12] RUN uv sync --project services/api --locked
+#18 0.432 Resolved 40 packages in 1ms
+#18 0.684 Downloading pygments (1.2MiB)
+#18 1.036  Downloaded pygments
+#18 1.036 Prepared 5 packages in 602ms
+#18 1.082 Installed 6 packages in 45ms
+#18 1.082  + coverage==7.13.1
+#18 1.082  + iniconfig==2.3.1
+#18 1.082  + packaging==26.3
+#18 1.082  + pluggy==1.7.0
+#18 1.082  + pygments==2.21.0
+#18 1.082  + pytest==8.4.2
+#18 DONE 1.1s
+
+#19 [tests  2/12] COPY packages/contracts/schemas packages/contracts/schemas
+#19 DONE 0.1s
+
+#20 [tests  3/12] COPY packages/contracts/examples packages/contracts/examples
+#20 DONE 0.0s
+
+#21 [tests  4/12] COPY ml/data/evaluation ml/data/evaluation
+#21 DONE 0.0s
+
+#22 [tests  5/12] COPY ml/data/examples ml/data/examples
+#22 DONE 0.0s
+
+#23 [tests  6/12] COPY tests tests
+#23 DONE 0.1s
+
+#24 [tests  7/12] COPY .github/workflows/test.yml .github/workflows/reranker-training.yml .github/workflows/
+#24 DONE 0.1s
+
+#25 [tests  8/12] COPY pytest.ini pytest.ini
+#25 DONE 0.0s
+
+#26 [tests  9/12] COPY scripts scripts
+#26 DONE 0.0s
+
+#27 [tests 10/12] COPY services/rag_api/fred.py services/rag_api/fred.py
+#27 DONE 0.0s
+
+#28 [tests 11/12] COPY services/rag_api/cleaning.py services/rag_api/cleaning.py
+#28 DONE 0.0s
+
+#29 [tests 12/12] COPY golden_dataset golden_dataset
+#29 DONE 0.0s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 1.3s done
+#30 exporting manifest sha256:ea42fb2aff1224cfaf4f4439364f3eb866481e878eb564fdd38d587a3cb9a5ec done
+#30 exporting config sha256:f0c34a67752b49a539705165d528a2d1e7410fbc7a0e3361b8219aa26a821ec2 done
+#30 exporting attestation manifest sha256:ed34f630a73cb8d2cf7391b60987d73aa786612e805a104443263f8646a37029 0.0s done
+#30 exporting manifest list sha256:9b67ec0cb6afd36076e18c614894b791f5d4626f31ba5bfedede856cbd48ab63 done
+#30 naming to docker.io/library/antagonist-api-phase4-tests:latest done
+#30 unpacking to docker.io/library/antagonist-api-phase4-tests:latest
+#30 unpacking to docker.io/library/antagonist-api-phase4-tests:latest 0.9s done
+#30 DONE 2.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/1pgnbu6usu0ogyopmnid3svya

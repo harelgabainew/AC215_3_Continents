@@ -7,9 +7,11 @@ HTTP: uvicorn antagonist_api.discussion_worker:app --host 0.0.0.0 --port 8004
 import argparse
 import asyncio
 import logging
+import os
 from datetime import UTC, datetime
 from threading import Event, Lock, Thread
 from time import sleep
+from typing import Literal
 
 import jwt
 from fastapi import FastAPI, Request
@@ -33,6 +35,14 @@ class TaskRequest(BaseModel):
     input_revision: str = Field(pattern=r"^[a-f0-9]{64}$")
     generation: int = Field(ge=1)
     dispatch_token: str = Field(pattern=r"^[a-f0-9]{32}$")
+
+
+class PreparationTask(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    session_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    revision: int = Field(ge=0)
+    work: Literal["prepare", "execute"]
+    configuration: str = Field(min_length=1, max_length=128)
 
 
 class TaskIdentity:
@@ -61,13 +71,25 @@ class TaskIdentity:
             raise JobError("INVALID_TASK_IDENTITY", 401) from None
 
 
-def create_worker_app(settings=None, repository=None, engine=None, identity=None, dispatcher=None):
+def create_worker_app(settings=None, repository=None, engine=None, identity=None, dispatcher=None,
+                      preparation_repository=None, preparation_worker=None, preparation_enabled=None):
     settings = settings or DiscussionSettings.from_env()
     app = FastAPI(title="Discussion stage worker", docs_url=None, redoc_url=None, openapi_url=None)
     add_request_logging(app, frozenset({"/health"}))
     lock = Lock()
     runtime = {"repository": repository, "engine": engine, "dispatcher": dispatcher}
     identity = identity or TaskIdentity(settings)
+    prep_enabled = os.getenv("CLAIM_PREPARATION_ENABLED", "false").lower() == "true" if preparation_enabled is None else preparation_enabled
+    prep = {"repo":preparation_repository, "worker":preparation_worker}
+
+    def preparation_components():
+        from .preparation.runtime import PreparationWorker, repository_from_env
+        with lock:
+            if prep["repo"] is None:
+                prep["repo"] = repository_from_env()
+            if prep["worker"] is None:
+                prep["worker"] = PreparationWorker(prep["repo"])
+        return prep["repo"], prep["worker"]
 
     def components():
         with lock:
@@ -115,10 +137,36 @@ def create_worker_app(settings=None, repository=None, engine=None, identity=None
     @app.post("/internal/discussions/reconcile")
     async def recover(request: Request):
         identity.check(request.headers.get("authorization"), reconciler=True)
-        if not settings.enabled or not settings.dispatch_enabled:
+        if not (settings.enabled or prep_enabled) or not settings.dispatch_enabled:
             return {"dispatched": 0, "enabled": False}
         repository, _, dispatcher = components()
-        return {"dispatched": await asyncio.to_thread(reconcile, repository, dispatcher)}
+        count = await asyncio.to_thread(reconcile, repository, dispatcher) if settings.enabled else 0
+        if prep_enabled:
+            from .preparation.dispatch import reconcile_preparations
+            prep_repo, _ = preparation_components()
+            count += await asyncio.to_thread(reconcile_preparations, prep_repo, dispatcher)
+        return {"dispatched": count}
+
+    @app.post("/internal/preparations/run")
+    async def run_preparation(body: PreparationTask, request: Request):
+        identity.check(request.headers.get("authorization"))
+        if not prep_enabled or not settings.dispatch_enabled:
+            raise JobError("PREPARATION_DISPATCH_DISABLED", 503)
+        from .preparation.repository import PreparationError
+        repo, worker = preparation_components()
+        entry = repo.pending().get(body.session_id)
+        if not entry:
+            return {"accepted": False}
+        try:
+            value = repo.get(body.session_id, entry["owner"])
+            if (value["revision"] != body.revision or value["work"] != body.work
+                    or value["configuration"] != body.configuration or value["status"] != "queued"):
+                return {"accepted": False}
+            ran = await asyncio.to_thread(worker.run, body.session_id, entry["owner"],
+                expected_revision=body.revision, expected_work=body.work)
+        except PreparationError:
+            return {"accepted": False}
+        return {"accepted": ran}
 
     return app
 

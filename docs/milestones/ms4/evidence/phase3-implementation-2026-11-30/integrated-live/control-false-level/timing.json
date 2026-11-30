@@ -1,0 +1,20 @@
+{
+  "case": "control-false-level",
+  "id": "c8af48febf03681c7fe311b85995e1bc",
+  "status": "completed",
+  "elapsed_seconds": 15.060315419003018,
+  "usage": {
+    "generation_calls": 1,
+    "input_tokens": 5642,
+    "output_tokens": 1805,
+    "jev_calls": 1,
+    "fred_requests": 1
+  },
+  "error": null,
+  "counts": {
+    "jev": 1,
+    "retrieval": 1,
+    "generation": 1,
+    "fred": 1
+  }
+}

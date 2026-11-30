@@ -1,0 +1,225 @@
+{
+  "stage": "preparation_review",
+  "request": {
+    "state": {
+      "source": {
+        "id": "claim",
+        "text": "The federal funds rate was above the unemployment rate in July 2023."
+      },
+      "context": [],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "links": [],
+      "predicates": [
+        {
+          "id": "C1",
+          "quote": "The federal funds rate was above the unemployment rate in July 2023.",
+          "context_ids": [],
+          "interpretation": {
+            "description": "In July 2023, the federal funds rate was above the unemployment rate.",
+            "ownership": "asserted",
+            "metric": null,
+            "operation": "unsupported",
+            "transform": "level",
+            "periods": [
+              "2023-07"
+            ],
+            "quantity": null,
+            "quantity_quote": null,
+            "measure": "absolute",
+            "scale": "1",
+            "operator": "above",
+            "direction": 1,
+            "range_ties": null,
+            "negated": false,
+            "missing": []
+          },
+          "field_sources": {
+            "metric": [
+              "claim"
+            ],
+            "periods": [
+              "claim"
+            ],
+            "quantity": [
+              "claim"
+            ],
+            "operation": [
+              "claim"
+            ],
+            "ownership": [
+              "claim"
+            ],
+            "context": [
+              "claim"
+            ]
+          },
+          "metadata": null
+        }
+      ]
+    },
+    "questions": {
+      "links": {
+        "type": "choice",
+        "instructions": "Are ALL explicit reasoning links faithfully retained, with correct premise/conclusion IDs, connective, polarity and combination? No links is correct when the source asserts none. A change plus resulting level is not by itself an inference. Judge structure, never causality or truth.",
+        "criteria": {
+          "yes": "All and only asserted reasoning retained faithfully.",
+          "no": "Reasoning was dropped or invented.",
+          "uncertain": "Structure is uncertain."
+        }
+      },
+      "C1_metric": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its metric faithful to its original source and linked context? The full economic definition, including real/nominal, population, country, frequency, adjustment, index versus inflation. A missing metric may remain unknown; do not substitute another definition. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_periods": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its periods faithful to its original source and linked context? The target and baseline periods, their roles and frequency, using only this source and its explicitly linked context. Do not use publication date as observation date. A missing year may remain missing. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_quantity": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its quantity faithful to its original source and linked context? Every literal amount, unit, scale and quoted precision for this predicate. Table numbers are not quantities. Preserve false or implausible amounts; do not correct facts. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_operation": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its operation faithful to its original source and linked context? The calculation and comparator literally asserted, including annual versus monthly growth, resulting level, range/path/revision and negation. Unsupported operations must remain represented. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_ownership": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its ownership faithful to its original source and linked context? Whether this speaker asserts, merely quotes, or is uncertain about the numerical claim. A quotation is not automatically endorsement. Opinions/questions do not invent numerical assertions. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_context": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its context faithful to its original source and linked context? Self-contained statements need no external context. Empty context is valid. An explicitly monthly change implies the adjacent prior month. Only supplied context explicitly attached to this source is used. Context IDs must justify inherited information and must not add another speaker's assertion. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "instructions": "Do the proposed predicates retain every numerical assertion in the original source without inventing assertions? A change and resulting level are separate predicates; unsupported range/revision claims count as retained. Preserve ownership, opinions and quotations. Do not judge numerical truth.",
+        "criteria": {
+          "yes": "All numerical assertions retained faithfully, or no numerical assertion is present.",
+          "no": "At least one assertion was omitted, duplicated or invented.",
+          "uncertain": "Coverage is uncertain."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "links": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.85,
+        "probabilities": {
+          "yes": 0.9,
+          "no": 0.09,
+          "uncertain": 0.01
+        }
+      },
+      "C1_metric": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.79,
+        "probabilities": {
+          "yes": 0.86,
+          "no": 0.06,
+          "uncertain": 0.08
+        }
+      },
+      "C1_periods": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.97,
+        "probabilities": {
+          "yes": 0.98,
+          "no": 0.01,
+          "uncertain": 0.01
+        }
+      },
+      "C1_quantity": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.88,
+        "probabilities": {
+          "yes": 0.92,
+          "no": 0.05,
+          "uncertain": 0.03
+        }
+      },
+      "C1_operation": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.96,
+        "probabilities": {
+          "yes": 0.97,
+          "no": 0.02,
+          "uncertain": 0.01
+        }
+      },
+      "C1_ownership": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.88,
+        "probabilities": {
+          "yes": 0.92,
+          "no": 0.05,
+          "uncertain": 0.03
+        }
+      },
+      "C1_context": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.92,
+        "probabilities": {
+          "yes": 0.95,
+          "no": 0.04,
+          "uncertain": 0.01
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.94,
+        "probabilities": {
+          "yes": 0.96,
+          "no": 0.04,
+          "uncertain": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1747,
+      "output_tokens": 316
+    }
+  }
+}

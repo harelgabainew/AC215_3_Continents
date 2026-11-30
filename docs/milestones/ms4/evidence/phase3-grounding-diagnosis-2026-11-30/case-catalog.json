@@ -1,0 +1,828 @@
+[
+  {
+    "id": "official-001",
+    "quote": "Total nonfarm payroll employment rose by 275,000 in February",
+    "source_group": "E",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year; supported change operation",
+    "intended_checks_for_review": "PAYEMS change, January to February 2024, 275,000 persons; preserve the thousands-of-persons conversion.",
+    "proposed_recovery_or_question": "Use the linked release month/year. With the excerpt alone, ask which year February refers to. No new arithmetic operator is needed.",
+    "current_local_retrieval": {
+      "id": "official-001",
+      "annotated_relevant_ids": [
+        "PAYEMS"
+      ],
+      "returned_ids": [
+        "PAYEMS",
+        "PAYNSA",
+        "ADPMNUSNERSA",
+        "ADPWNUSNERSA",
+        "USPRIV"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "PAYEMS"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-002",
+    "quote": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+    "source_group": "E",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year plus overlapping-predicate extraction defect",
+    "intended_checks_for_review": "Two UNRATE checks: +0.2 percentage points and resulting level 3.9%.",
+    "proposed_recovery_or_question": "Fix shared-span predicate representation, then inherit the source date. Ask for the year only if absent; do not ask the user to split the sentence. The old experimental change_and_level label is not proof that both elementary operations are unsupported.",
+    "current_local_retrieval": {
+      "id": "official-002",
+      "annotated_relevant_ids": [
+        "UNRATE"
+      ],
+      "returned_ids": [
+        "UNRATE",
+        "CGBD2534",
+        "U4RATE",
+        "LNS14027662",
+        "UEMP27OV"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "UNRATE"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-003",
+    "quote": "the number of unemployed people increased by 334,000 to 6.5 million.",
+    "source_group": "E",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "period",
+    "eligible": false,
+    "diagnosis": "Missing period plus compound quantity/level",
+    "intended_checks_for_review": "Two UNEMPLOY checks: +334,000 persons and approximately 6.5 million people.",
+    "proposed_recovery_or_question": "Bind the release period and preserve both quantities, their scales and precision. Ask which period only if the release context is not supplied. A single change check would silently drop the level.",
+    "current_local_retrieval": {
+      "id": "official-003",
+      "annotated_relevant_ids": [
+        "UNEMPLOY"
+      ],
+      "returned_ids": [
+        "UEMP27OV",
+        "UEMPLT5",
+        "UEMP5TO14",
+        "U6RATE",
+        "UEMP15OV",
+        "UNEMPLOY"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "UNEMPLOY"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-004",
+    "quote": "In February, the labor force participation rate was 62.5 percent for the third consecutive month",
+    "source_group": "E",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "baseline_status": "unsupported_scope",
+    "baseline_reason": "continuous",
+    "eligible": false,
+    "diagnosis": "Missing year plus multi-month path requirement",
+    "intended_checks_for_review": "CIVPART at the stated 62.5% for December 2023, January 2024 and February 2024 under a declared rounding interpretation.",
+    "proposed_recovery_or_question": "Resolve the source year, then cover every month with a bounded path check or explicit conjunction of level checks. Two endpoints do not prove three consecutive months. A date answer alone does not add this coverage.",
+    "current_local_retrieval": {
+      "id": "official-004",
+      "annotated_relevant_ids": [
+        "CIVPART"
+      ],
+      "returned_ids": [
+        "CIVPART",
+        "LNS11300060",
+        "LNS11300001",
+        "LNS11300036",
+        "U6RATE"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "CIVPART"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-005",
+    "quote": "the employment-population ratio was little changed at 60.1 percent.",
+    "source_group": "E",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing period plus undefined qualitative tolerance",
+    "intended_checks_for_review": "EMRATIO level 60.1%, separately from the phrase little changed.",
+    "proposed_recovery_or_question": "Use source date for the exact level. Leave the qualitative predicate unassessed or ask what size of change counts as little; never compile it as exact equality by default.",
+    "current_local_retrieval": {
+      "id": "official-005",
+      "annotated_relevant_ids": [
+        "EMRATIO"
+      ],
+      "returned_ids": [
+        "EMRATIO",
+        "CE16OV",
+        "U6RATE",
+        "LNS12026620",
+        "USPRIV"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "EMRATIO"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-006",
+    "quote": "In February, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents to $34.57",
+    "source_group": "E",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year plus compound unit conversion",
+    "intended_checks_for_review": "CES0500000003: +$0.05 per hour and level $34.57 in February 2024.",
+    "proposed_recovery_or_question": "Bind the release date, retain both predicates, and normalize five cents to 0.05 dollars. Ask for the year only if missing; unit conversion is the system's responsibility.",
+    "current_local_retrieval": {
+      "id": "official-006",
+      "annotated_relevant_ids": [
+        "CES0500000003"
+      ],
+      "returned_ids": [
+        "CES0500000003",
+        "ADPWNUSNERSA",
+        "ADPMNUSNERSA",
+        "PAYEMS",
+        "AHETPI"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "CES0500000003"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-007",
+    "quote": "The Consumer Price Index for All Urban Consumers (CPI-U) declined 0.1 percent on a seasonally adjusted basis",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "period",
+    "eligible": false,
+    "diagnosis": "Missing observation period",
+    "intended_checks_for_review": "CPIAUCSL relative change from May to June 2024, -0.1%.",
+    "proposed_recovery_or_question": "Inherit June 2024 from the CPI release; ask the month/year only when that context is unavailable. Preserve the explicit seasonal adjustment and decline sign.",
+    "current_local_retrieval": {
+      "id": "official-007",
+      "annotated_relevant_ids": [
+        "CPIAUCSL"
+      ],
+      "returned_ids": [
+        "CPIAUCSL",
+        "CPILFESL",
+        "PCEPILFE",
+        "PCEPI",
+        "SUUR0000SA0",
+        "CPIAUCNS"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "CPIAUCSL"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-008",
+    "quote": "Over the last 12 months, the all items index increased 3.0 percent before seasonal adjustment.",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing target period and incomplete raw retrieval",
+    "intended_checks_for_review": "CPIAUCNS annual change from June 2023 to June 2024, +3.0%; not seasonally adjusted.",
+    "proposed_recovery_or_question": "Use source context, expand the all-items CPI definition and retain the adjustment qualifier. Today's raw candidates omitted CPIAUCNS; the descriptive expansion found it. Ask target month/year only if still missing.",
+    "current_local_retrieval": {
+      "id": "official-008",
+      "annotated_relevant_ids": [
+        "CPIAUCNS"
+      ],
+      "returned_ids": [
+        "IHLIDXUSTPBAFI",
+        "CPIAUCSL",
+        "IHLIDXUS",
+        "IHLIDXNEWUS",
+        "IHLIDXUSTPSOFTDEVE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "CPIAUCNS"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-009",
+    "quote": "The index for gasoline fell 3.8 percent in June",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year",
+    "intended_checks_for_review": "CUSR0000SETB01 monthly gasoline-index change from May to June 2024, -3.8%.",
+    "proposed_recovery_or_question": "Use the CPI release's year and component definition. Do not substitute a retail gasoline dollar price merely because it ranks higher. Ask which year only if no source context exists.",
+    "current_local_retrieval": {
+      "id": "official-009",
+      "annotated_relevant_ids": [
+        "CUSR0000SETB01"
+      ],
+      "returned_ids": [
+        "APU000074714",
+        "GASREGW",
+        "APU00007471A",
+        "CUSR0000SETB01",
+        "GASREGM"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "CUSR0000SETB01"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-010",
+    "quote": "The energy index fell 2.0 percent over the month",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing period",
+    "intended_checks_for_review": "CPIENGSL monthly energy CPI change from May to June 2024, -2.0%.",
+    "proposed_recovery_or_question": "Bind the release month and energy CPI definition; the broad word energy is not an unrestricted commodity index. Ask which month/year only without attributable context.",
+    "current_local_retrieval": {
+      "id": "official-010",
+      "annotated_relevant_ids": [
+        "CPIENGSL"
+      ],
+      "returned_ids": [
+        "PNRGINDEXM",
+        "PCEPILFE",
+        "CPIENGSL",
+        "PCEPI",
+        "T20YIEM"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "CPIENGSL"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-011",
+    "quote": "The index for food increased 0.2 percent in June.",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year",
+    "intended_checks_for_review": "CPIUFDSL monthly food CPI change from May to June 2024, +0.2%.",
+    "proposed_recovery_or_question": "Use release context and the food CPI definition, not a global food commodity measure. The correct series is present today; additional ranking alone does not resolve the date.",
+    "current_local_retrieval": {
+      "id": "official-011",
+      "annotated_relevant_ids": [
+        "CPIUFDSL"
+      ],
+      "returned_ids": [
+        "PFOODINDEXM",
+        "CPIUFDSL",
+        "CUSR0000SAF11",
+        "CPIUFDNS",
+        "CPIFABSL"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "CPIUFDSL"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-012",
+    "quote": "The index for all items less food and energy rose 0.1 percent in June",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year",
+    "intended_checks_for_review": "CPILFESL monthly core CPI change from May to June 2024, +0.1%.",
+    "proposed_recovery_or_question": "Bind all items less food and energy to CPI through this release. Core PCE is a distinct definition even when both appear in candidates. Ask year/context only if actually absent.",
+    "current_local_retrieval": {
+      "id": "official-012",
+      "annotated_relevant_ids": [
+        "CPILFESL"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "PFOODINDEXM",
+        "WPSFD4131",
+        "CORESTICKM159SFRBATL",
+        "CPILFESL"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "CPILFESL"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-013",
+    "quote": "The food index increased 2.2 percent over the last year.",
+    "source_group": "C",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved; p1: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing annual comparison period plus definition-review uncertainty",
+    "intended_checks_for_review": "CPIUFDNS food CPI annual change to June 2024, +2.2%.",
+    "proposed_recovery_or_question": "Bind release date and annual/adjustment meaning. The experimental planner selected CPIUFDNS but its definition review rejected the fit; investigate that disagreement before asking for information already in the source.",
+    "current_local_retrieval": {
+      "id": "official-013",
+      "annotated_relevant_ids": [
+        "CPIUFDNS"
+      ],
+      "returned_ids": [
+        "PFOODINDEXM",
+        "CPIUFDSL",
+        "PCU311311",
+        "IHLIDXUSTPBAFI",
+        "CPIUFDNS"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_clarification",
+      "selected_metric": "CPIUFDNS"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-014",
+    "quote": "Personal income increased $50.4 billion (0.2 percent at a monthly rate) in June",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year plus incomplete compound coverage",
+    "intended_checks_for_review": "PI dollar change +$50.4 billion and relative monthly change +0.2%, May to June 2024.",
+    "proposed_recovery_or_question": "Retain two predicates and distinguish annual-rate dollar levels from the quoted monthly growth. The experimental planner selected only one change and had operation uncertainty despite no missing fields. Fix coverage; ask year only when absent.",
+    "current_local_retrieval": {
+      "id": "official-014",
+      "annotated_relevant_ids": [
+        "PI"
+      ],
+      "returned_ids": [
+        "PI",
+        "RPI",
+        "PCE",
+        "USPRIV",
+        "PAYEMS"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_clarification",
+      "selected_metric": "PI"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-015",
+    "quote": "The PCE price index increased 0.1 percent.",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "period",
+    "eligible": false,
+    "diagnosis": "Missing period, false explicit ID and retrieval defect",
+    "intended_checks_for_review": "PCEPI monthly price-index change +0.1%, May to June 2024.",
+    "proposed_recovery_or_question": "Repair ordinary PCE acronym handling in retrieval and grounding; today's original query returned spending series PCE only. Expand by definition, validate the explicit 0.1 literal, then bind release dates. Do not ask the user to restate the number.",
+    "current_local_retrieval": {
+      "id": "official-015",
+      "annotated_relevant_ids": [
+        "PCEPI"
+      ],
+      "returned_ids": [
+        "PCE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": [
+        "PCE"
+      ]
+    },
+    "historical_context_replay": {
+      "status": "needs_clarification",
+      "selected_metric": "PCEPI"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-016",
+    "quote": "Excluding food and energy, the PCE price index increased 0.2 percent (table 5).",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "period",
+    "eligible": false,
+    "diagnosis": "Missing period plus metric-review uncertainty",
+    "intended_checks_for_review": "PCEPILFE monthly core PCE price-index change +0.2%, May to June 2024.",
+    "proposed_recovery_or_question": "Use source context and review the full excluding-food-and-energy definition. Keep table 5 as a document reference, not a quantity or date. The old planner had no missing fields but a low metric score; that is not automatically a user-context question.",
+    "current_local_retrieval": {
+      "id": "official-016",
+      "annotated_relevant_ids": [
+        "PCEPILFE"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "DPCCRV1Q225SBEA",
+        "PCEPI",
+        "PCETRIM12M159SFRBDAL",
+        "PCETRIM1M158SFRBDAL",
+        "PCE"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_clarification",
+      "selected_metric": "PCEPILFE"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-017",
+    "quote": "Real DPI increased 0.1 percent in June",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "metric",
+    "eligible": false,
+    "diagnosis": "Definition abbreviation and retrieval gap, then missing year",
+    "intended_checks_for_review": "DSPIC96 real disposable personal income change +0.1%, May to June 2024.",
+    "proposed_recovery_or_question": "Expand DPI from the supplied source meaning and retrieve the exact real disposable-income measure. Today's raw search omitted it; the expanded query found it. Never replace disposable income with overall real personal income. Ask year only if absent.",
+    "current_local_retrieval": {
+      "id": "official-017",
+      "annotated_relevant_ids": [
+        "DSPIC96"
+      ],
+      "returned_ids": [
+        "RPI",
+        "STLENI",
+        "RTWEXBGS",
+        "PCEPILFE",
+        "PCU334413334413A"
+      ],
+      "hit": false,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "DSPIC96"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-018",
+    "quote": "real PCE increased 0.2 percent",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unsupported_scope",
+    "baseline_reason": "single",
+    "eligible": false,
+    "diagnosis": "Calculation misclassification, retrieval gap and missing period",
+    "intended_checks_for_review": "PCEC96 real consumption change +0.2%, May to June 2024.",
+    "proposed_recovery_or_question": "Preserve real expenditures, not prices or nominal PCE. Today's raw candidates omitted PCEC96; the expansion found it. The baseline reports unsupported_scope with reason single, losing the actual calculation failure. This ordinary relative change needs recovery, not an invented new operator.",
+    "current_local_retrieval": {
+      "id": "official-018",
+      "annotated_relevant_ids": [
+        "PCEC96"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "PCEPI",
+        "PCETRIM1M158SFRBDAL",
+        "PCETRIM12M159SFRBDAL",
+        "MEDCPIM158SFRBCLE",
+        "PCE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "PCEC96"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-019",
+    "quote": "Personal saving was $703.0 billion in June",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year plus wrong experimental metric selection",
+    "intended_checks_for_review": "PSAVE level $703.0 billion in June 2024 using the release's measure/frequency.",
+    "proposed_recovery_or_question": "Use the release period and compare full PSAVE/PMSAVE definitions. Both are returned today; the prior planner's high-confidence PMSAVE selection was wrong against the annotated release reading. Ask year only when absent; a confidence threshold alone is insufficient.",
+    "current_local_retrieval": {
+      "id": "official-019",
+      "annotated_relevant_ids": [
+        "PSAVE"
+      ],
+      "returned_ids": [
+        "PSAVERT",
+        "PMSAVE",
+        "PSAVE",
+        "REVOLSL",
+        "TOTALSL"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_clarification",
+      "selected_metric": "PMSAVE"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-020",
+    "quote": "From the same month one year ago, the PCE price index for June increased 2.5 percent (table 7).",
+    "source_group": "P",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "baseline_status": "unresolved_selection",
+    "baseline_reason": "p0: source date absent or unresolved; p1: source date absent or unresolved",
+    "eligible": false,
+    "diagnosis": "Missing year for both annual endpoints",
+    "intended_checks_for_review": "PCEPI annual change from June 2023 to June 2024, +2.5%.",
+    "proposed_recovery_or_question": "Resolve the target year from the release and derive the same month one year earlier. Exclude table 7 from numeric operands. Preserve yearly versus monthly growth; no new year-over-year arithmetic is required.",
+    "current_local_retrieval": {
+      "id": "official-020",
+      "annotated_relevant_ids": [
+        "PCEPI"
+      ],
+      "returned_ids": [
+        "PCEPI",
+        "PCEPILFE",
+        "PCETRIM12M159SFRBDAL",
+        "PCETRIM1M158SFRBDAL",
+        "MEDCPIM158SFRBCLE",
+        "PCE"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "plan_ready",
+      "selected_metric": "PCEPI"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-021",
+    "quote": "Real gross domestic product (GDP) increased at an annual rate of 3.0 percent in the second quarter of 2024",
+    "source_group": "G",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "baseline_status": "constructed",
+    "baseline_reason": "confidence; definition; source_unit",
+    "eligible": false,
+    "diagnosis": "Definition/explicit-ID conflict and annualized representation",
+    "intended_checks_for_review": "Real GDP quarterly annualized growth, Q2 2024, +3.0%; evaluate GDPC1 levels or the correctly defined published rate A191RL1Q225SBEA.",
+    "proposed_recovery_or_question": "The period is already complete. Fix (GDP) being treated as a deliberate nominal ID, then validate either a published-rate level check or a supported annualization of real levels. Do not ask for a date or annualize a published growth rate twice.",
+    "current_local_retrieval": {
+      "id": "official-021",
+      "annotated_relevant_ids": [
+        "A191RL1Q225SBEA",
+        "GDPC1"
+      ],
+      "returned_ids": [
+        "STLENI",
+        "GDPC1",
+        "A191RL1Q225SBEA",
+        "GDPC1CTM",
+        "GDPPOT",
+        "GDP"
+      ],
+      "hit": true,
+      "explicit_ids_detected": [
+        "GDP"
+      ]
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "A191RL1Q225SBEA"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-022",
+    "quote": "Current\u2011dollar GDP increased 5.6 percent at an annual rate, or $392.6 billion, in the second quarter to a level of $29.02 trillion",
+    "source_group": "G",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "baseline_status": "unsupported_scope",
+    "baseline_reason": "multiple",
+    "eligible": false,
+    "diagnosis": "Unsupported compound structure with three quantities",
+    "intended_checks_for_review": "Current-dollar GDP in Q2 2024: +5.6% annualized, +$392.6 billion and level $29.02 trillion.",
+    "proposed_recovery_or_question": "Bind the release year, retain all three predicates and normalize scales. Separate dollar-level changes from annualized percent growth. Adding only a date or checking only one number cannot verify the whole sentence.",
+    "current_local_retrieval": {
+      "id": "official-022",
+      "annotated_relevant_ids": [
+        "GDP"
+      ],
+      "returned_ids": [
+        "GDP",
+        "STLENI",
+        "GDPC1",
+        "A191RL1Q225SBEA",
+        "NYGDPMKTPCDWLD"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "GDP"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-023",
+    "quote": "The personal consumption expenditures (PCE) price index increased 2.5 percent, the same as the previous estimate.",
+    "source_group": "G",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "baseline_status": "unsupported_scope",
+    "baseline_reason": "multiple",
+    "eligible": false,
+    "diagnosis": "Compound growth/revision claim and wrong frequency candidates",
+    "intended_checks_for_review": "Quarterly PCE price-index growth +2.5% plus equality with the previous estimate; annotated price-index series PCECTPI.",
+    "proposed_recovery_or_question": "Use the GDP release's quarter/frequency, fix PCE abbreviation binding, and recover the quarterly candidate (found by today's expansion). Keep same as previous estimate as a separate cross-vintage predicate; ordinary growth verification does not establish that revision claim.",
+    "current_local_retrieval": {
+      "id": "official-023",
+      "annotated_relevant_ids": [
+        "PCECTPI"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "PCEPI",
+        "DPCCRV1Q225SBEA",
+        "DPCERE1Q156NBEA",
+        "PCETRIM1M158SFRBDAL",
+        "PCE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": [
+        "PCE"
+      ]
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "PCEPI"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  },
+  {
+    "id": "official-024",
+    "quote": "Real gross domestic income (GDI) increased 3.4 percent in the second quarter",
+    "source_group": "G",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "baseline_status": "unsupported_scope",
+    "baseline_reason": "single",
+    "eligible": false,
+    "diagnosis": "Real-versus-nominal definition unavailable in the annotated catalog set; annualized calculation",
+    "intended_checks_for_review": "Real GDI annualized change in Q2 2024, +3.4%; no annotated supported series ID in this frozen experiment catalog.",
+    "proposed_recovery_or_question": "Do not substitute nominal GDI or GDP. Verify catalog coverage and representation first; report a supported-definition limit if unresolved. The complete source period can be inherited, but asking for dates cannot supply the missing measure. This does not claim FRED globally lacks real GDI.",
+    "current_local_retrieval": {
+      "id": "official-024",
+      "annotated_relevant_ids": [],
+      "returned_ids": [
+        "STLENI",
+        "GDI",
+        "GDPC1CTM",
+        "GDPC1",
+        "A191RL1Q225SBEA"
+      ],
+      "hit": null,
+      "explicit_ids_detected": [
+        "GDI"
+      ]
+    },
+    "historical_context_replay": {
+      "status": "needs_calculation_support",
+      "selected_metric": "GDI"
+    },
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev"
+  }
+]

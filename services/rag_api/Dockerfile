@@ -15,6 +15,7 @@ FROM deps AS runtime
 COPY services/rag_api/*.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
 COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
+COPY configs/series_identifiers.py configs/metric_phrases.json configs/
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 EXPOSE 8001
@@ -36,6 +37,7 @@ ENV HF_HOME=/app/hf-cache
 COPY services/rag_api/prefetch_model.py services/rag_api/chroma_store.py services/rag_api/catalog.py services/rag_api/chunking.py services/rag_api/cleaning.py services/rag_api/logger.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
 COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
+COPY configs/series_identifiers.py configs/metric_phrases.json configs/
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 RUN python -m services.rag_api.prefetch_model

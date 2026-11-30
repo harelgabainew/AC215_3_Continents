@@ -15,7 +15,6 @@ from antagonist_contracts import (
     DiscussionResult,
     DiscussionRole,
     DiscussionSourceRecord,
-    DiscussionTarget,
 )
 from antagonist_ml.inference.time_resolution import time_context
 
@@ -89,6 +88,9 @@ class JobRepository:
         if not re.fullmatch(r"[A-Za-z0-9._:-]{8,128}", idempotency_key or ""):
             raise JobError("INVALID_IDEMPOTENCY_KEY", 422)
         request = DiscussionRequest.model_validate(request)
+        modern = request.schema_version == "discussion-2.0"
+        if modern and not self.settings.preparation_enabled:
+            raise JobError("DISCUSSION_PREPARATION_DISABLED", 503)
         counts = [len(re.findall(r"\w+(?:['’.-]\w+)*|[^\w\s]", source.text)) for source in request.sources]
         if max(counts) > 240 or sum(counts) > 600:
             raise JobError("SOURCE_TOKEN_LIMIT", 422)
@@ -115,8 +117,11 @@ class JobRepository:
                 raise JobError("DISCUSSION_CAPACITY", 429)
             stages = [{"id": f"{kind}:{s.id}", "status": "pending", "attempts": 0, "error_code": None} for s in request.sources for kind in ("classify", "verify")]
             stages += [{"id": s, "status": "pending", "attempts": 0, "error_code": None} for s in ("assemble", "support", "oppose", "arbiter")]
+            if modern:
+                from .prepared import initial_stages
+                stages = initial_stages(request)
             job = dict(
-                schema_version="discussion-1.0", job_id=job_id, id=job_id, owner=owner,
+                schema_version=request.schema_version, job_id=job_id, id=job_id, owner=owner,
                 input_revision=revision, revision=1, status="queued", created_at=iso(now), updated_at=iso(now),
                 expires_at=iso(now + timedelta(seconds=self.settings.retention)),
                 deadline_at=iso(now + timedelta(seconds=self.settings.job_timeout)),
@@ -129,6 +134,11 @@ class JobRepository:
                 validation_budget_policy_sha256=(ledger.get("validation_budget_policy", {}).get("sha256")
                     if ledger.get("validation_budget_policy", {}).get("definition", {}).get("day") == ledger["day"] else None),
             )
+            if modern:
+                job.update(implementation_version="discussion-runtime-2", evidence_revision=0,
+                    preparation_approved=False, source_revisions={}, source_context={}, receipts={}, actions={},
+                    preparation_generation_limit=self.settings.preparation_generation_calls,
+                    budget_limits={**BUDGETS, "generation_calls": self.settings.preparation_generation_calls + 3})
             ledger["active"][job_id] = {"owner": owner, "deadline_at": job["deadline_at"]}
             ledger["daily_jobs"] += 1
             return {key: job, "admission": ledger}, public(job)
@@ -207,8 +217,18 @@ class JobRepository:
 
     def _schedule(self, job, now):
         pending = next((s for s in job["stages"] if s["status"] == "pending"), None)
+        if (job["schema_version"] == "discussion-2.0" and job["request"].get("suggest_focus")
+                and pending and pending["id"] != "focus"):
+            job.update(status="waiting", lease=None)
+            job["outbox"]["pending"] = False
+            return
+        if (job["schema_version"] == "discussion-2.0" and pending and pending["id"].startswith("verify:")
+                and not job["preparation_approved"]):
+            job.update(status="waiting", lease=None)
+            job["outbox"]["pending"] = False
+            return
         if pending is None:
-            complete = job["result"] is not None and all(stage["status"] == "completed" for stage in job["stages"]) and all(r["status"] == "completed" for r in job["result"]["roles"].values()) and all(s["status"] == "completed" for s in job["result"]["sources"])
+            complete = job["result"] is not None and all(stage["status"] == "completed" for stage in job["stages"]) and (job["request"].get("facts_only") or all(r["status"] == "completed" for r in job["result"]["roles"].values())) and all(s["status"] == "completed" for s in job["result"]["sources"])
             job["status"] = "completed" if complete else "partial" if job["result"] else "failed"
             return
         sent = job["outbox"]["sent_at"]
@@ -217,10 +237,10 @@ class JobRepository:
 
     def claim(self, job_id, stage_id=None):
         def claim(job, ledger, now):
-            if job["implementation_version"] != "discussion-runtime-1" or job.get("configuration_revision") != self.configuration_revision:
+            if job["implementation_version"] not in {"discussion-runtime-1", "discussion-runtime-2"} or job.get("configuration_revision") != self.configuration_revision:
                 job.update(status="partial" if job["result"] else "failed", error_code="INCOMPATIBLE_JOB_VERSION", lease=None)
                 return None
-            if job["status"] in TERMINAL or job["status"] == "cancel_requested" or job["lease"]:
+            if job["status"] in TERMINAL or job["status"] in {"cancel_requested", "waiting"} or job["lease"]:
                 return None
             if job["deadline_at"] <= iso(now):
                 job.update(status="expired", error_code="JOB_DEADLINE")
@@ -281,20 +301,39 @@ class JobRepository:
                     if k in delta:
                         delta[k] = max(0, delta[k])
             daily_delta = {k: max(0, v) for k, v in delta.items()} if finish and call.get("day") != ledger["day"] else delta
+            exceeds = False
+            if job.get("budget_exhausted") and not finish:
+                raise JobError("BUDGET_EXHAUSTED")
             for metric, n in delta.items():
-                if job["usage"].get(metric, 0) + n > BUDGETS[metric] or ledger["usage"].get(metric, 0) + daily_delta[metric] > daily_limits[metric]:
+                if job["usage"].get(metric, 0) + n > job.get("budget_limits", BUDGETS)[metric] or ledger["usage"].get(metric, 0) + daily_delta[metric] > daily_limits[metric]:
+                    if finish and job["schema_version"] == "discussion-2.0":
+                        exceeds = True
+                    else:
+                        raise JobError("BUDGET_EXHAUSTED")
+            if job["schema_version"] == "discussion-2.0" and not finish and amounts.get("generation_calls", 0):
+                preparing = lease["stage"].startswith(("prepare:", "focus"))
+                spent = sum(c["reserved"].get("generation_calls", 0) for c in job["calls"].values()
+                            if c["stage"].startswith(("prepare:", "focus")) == preparing)
+                limit = job["preparation_generation_limit"] if preparing else 3
+                if spent + amounts["generation_calls"] > limit:
                     raise JobError("BUDGET_EXHAUSTED")
             for metric, n in delta.items():
                 job["usage"][metric] = max(0, job["usage"].get(metric, 0) + n)
                 ledger["usage"][metric] = max(0, ledger["usage"].get(metric, 0) + daily_delta[metric])
             if finish:
                 call.update(status="finished", actual=amounts)
+                if exceeds:
+                    job["budget_exhausted"] = True
+                    return "BUDGET_EXHAUSTED"
                 return call_id
             if provider:
                 new_id = uuid4().hex
                 job["calls"][new_id] = {"provider": provider, "attempt_id": attempt, "stage": lease["stage"], "reserved": amounts, "status": "started", "day": ledger["day"]}
                 return new_id
-        return self._edit(job_id, account)
+        result = self._edit(job_id, account)
+        if result == "BUDGET_EXHAUSTED":
+            raise JobError(result)
+        return result
 
     def complete(self, job_id, attempt, output=None, error_code=None):
         def complete(job, ledger, now):
@@ -317,6 +356,9 @@ class JobRepository:
                 job["checkpoints"][stage["id"]] = {"error_code": error_code}
             else:
                 job["checkpoints"][stage["id"]] = output
+            if stage["id"] == "focus" and not error_code:
+                from antagonist_contracts.discussion import DiscussionFocus
+                job["suggested_focus"] = DiscussionFocus.model_validate(output).model_dump(mode="json")
             if stage["id"] == "assemble":
                 if error_code:
                     job.update(status="failed", error_code=error_code)
@@ -326,7 +368,7 @@ class JobRepository:
                 role = DiscussionRole.model_validate(output) if not error_code else DiscussionRole(role=stage["id"], status="unavailable", error_code=error_code)
                 job["result"]["roles"][stage["id"]] = role.model_dump(mode="json")
                 job["result"] = DiscussionResult.model_validate(job["result"]).model_dump(mode="json")
-            elif stage["id"].startswith(("classify:", "verify:")):
+            elif stage["id"].startswith(("classify:", "prepare:", "verify:")):
                 self._project_sources(job)
             job["lease"] = None
             job["outbox"] = {"pending": True, "generation": job["outbox"]["generation"] + 1, "sent_at": None}
@@ -355,11 +397,36 @@ class JobRepository:
                 if classified and "classification" in classified:
                     fields["classification"] = classified["classification"]
                     fields["mentions"] = classified.get("mentions", [])
-                error = (verified or {}).get("error_code") or (classified or {}).get("error_code")
+                error = (verified or {}).get("error_code") or (classified or {}).get("error_code") or job["checkpoints"].get("prepare:" + source.id, {}).get("error_code")
                 if error:
                     fields.update(status="error", error_code=error)
                 record = DiscussionSourceRecord.model_validate(fields)
+            prepared = job["checkpoints"].get("prepare:" + source.id, {}).get("preparation")
+            if prepared:
+                from antagonist_contracts.preparation import PreparationResult
+                record.preparation = PreparationResult.model_validate(prepared)
             sources.append(record)
-        target = DiscussionTarget(source_id=request.main_post.id, author=request.main_post.author, text=request.main_post.text, kind=sources[0].classification.target_kind)
-        result = DiscussionResult(target=target, sources=sources, citations=[DiscussionCitation(id="source:" + s.source.id, kind="source", source_id=s.source.id, label=s.source.author) for s in sources], evidence_revision=digest([s.model_dump(mode="json") for s in sources]), warnings=["Processing is incomplete. Source assertions are distinct from verified numerical results."])
+        from ..discussion.engine import target_for
+        target = target_for(request, sources)
+        result = DiscussionResult(schema_version=request.schema_version, facts_only=request.facts_only, target=target, sources=sources, citations=[DiscussionCitation(id="source:" + s.source.id, kind="source", source_id=s.source.id, label=s.source.author) for s in sources], evidence_revision=digest([s.model_dump(mode="json") for s in sources]), warnings=["Processing is incomplete. Source assertions are distinct from verified numerical results."])
         job["result"] = result.model_dump(mode="json")
+
+    def preparation_action(self, job_id, owner, action, key):
+        from .prepared import apply_action
+        def change(job, ledger, now):
+            apply_action(self, job, ledger, now, owner, action, key)
+        self._edit(job_id, change)
+        return public(self.get(job_id, owner))
+
+    def save_prepared_receipt(self, job_id, attempt, sid, fingerprint, result):
+        from antagonist_contracts import ClaimResult
+        parsed = ClaimResult.model_validate(result).model_dump(mode="json")
+        def change(job, ledger, now):
+            lease = self._owned_lease(job, attempt, now)
+            if lease["stage"] != "verify:" + sid:
+                raise JobError("WRONG_RECEIPT_SCOPE")
+            receipts = job["receipts"].setdefault(sid, {})
+            if fingerprint in receipts and receipts[fingerprint]["result"] != parsed:
+                raise JobError("EVIDENCE_REFRESH_REQUIRED")
+            receipts.setdefault(fingerprint, {"result": parsed, "revision": job["evidence_revision"]})
+        self._edit(job_id, change)

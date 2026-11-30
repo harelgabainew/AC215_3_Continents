@@ -1,5 +1,7 @@
 # Documentation index
 
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.
@@ -56,6 +58,8 @@ logs and a successful Vertex ERE pipeline. Cloud MiniLM reranking is off;
 W&B tracking and Vertex MiniLM training remain open.
 The [Martin review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md) explains the
 notebook-to-application changes, evidence and remaining modeling decisions.
+
+New local candidate: [Claim preparation and clarification](architecture/claim-preparation-flow.md), with [Phase 3 implementation/validation evidence](milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md). Default off; live acceptance is still open.
 
 ## Current implementation and operations
 

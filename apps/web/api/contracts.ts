@@ -83,7 +83,14 @@ function validVerificationCheck(value: unknown): boolean {
   if (value == null) return true;
   if (
     !record(value) ||
-    !oneOf(value.kind, ['compare', 'cross', 'value', 'change'])
+    !oneOf(value.kind, [
+      'compare',
+      'cross',
+      'value',
+      'change',
+      'range_high',
+      'range_low',
+    ])
   )
     return false;
   const metric = (m: unknown) =>
@@ -114,7 +121,8 @@ function validVerificationCheck(value: unknown): boolean {
     (value.quantity === null || decimal(value.quantity)) &&
     decimal(value.scale) &&
     oneOf(value.measure, ['absolute', 'percent', 'pp', 'percent_or_pp']) &&
-    (value.direction === 1 || value.direction === -1)
+    (value.direction === 1 || value.direction === -1) &&
+    (value.range_ties == null || oneOf(value.range_ties, ['allowed', 'strict']))
   );
 }
 
@@ -307,7 +315,7 @@ function validArgumentRecords(value: Record<string, unknown>): boolean {
   const graph = value.argument;
   if (
     !record(graph) ||
-    graph.schema_version !== 'argument-1.0' ||
+    !oneOf(graph.schema_version, ['argument-1.0', 'argument-1.1']) ||
     graph.submitted_text !== value.submitted_text ||
     !oneOf(graph.status, [
       'complete',
@@ -354,7 +362,10 @@ function validArgumentRecords(value: Record<string, unknown>): boolean {
       !span(s) ||
       !string(s.id) ||
       ids.has(s.id) ||
-      Number(s.start) < previous ||
+      (graph.schema_version === 'argument-1.0' && Number(s.start) < previous) ||
+      (graph.schema_version === 'argument-1.1' &&
+        (!string(s.interpretation_key) ||
+          !/^[a-f0-9]{64}$/.test(s.interpretation_key))) ||
       !oneOf(s.assertion_mode, [
         'asserted',
         'hypothetical',
@@ -375,6 +386,12 @@ function validArgumentRecords(value: Record<string, unknown>): boolean {
     previous = Number(s.end);
     ids.add(s.id);
   }
+  if (
+    graph.schema_version === 'argument-1.1' &&
+    new Set(graph.statements.map((s) => s.interpretation_key)).size !==
+      graph.statements.length
+  )
+    return false;
   for (const s of graph.statements) {
     for (const ref of [s.date_context, s.subject_context])
       if (

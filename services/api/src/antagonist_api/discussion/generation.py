@@ -187,7 +187,18 @@ def vertex_schema(schema):
     def convert(value):
         if "$ref" in value:
             value = definitions[value["$ref"].split("/")[-1]]
+        if "anyOf" in value:
+            choices = value["anyOf"]
+            nonnull = [item for item in choices if item.get("type") != "null"]
+            if len(nonnull) == 1 and len(nonnull) < len(choices):
+                return {**convert(nonnull[0]), "nullable": True}
+            return {"anyOf": [convert(item) for item in choices]}
         result = {key: deepcopy(value[key]) for key in ("type", "enum", "required") if key in value}
+        # Structured generation accepts enum constraints only on STRING fields,
+        # even though the REST Schema reference also describes numeric enums.
+        # Keep the numeric type; strict server validation enforces its literals.
+        if "enum" in result and any(not isinstance(item, str) for item in result["enum"]):
+            del result["enum"]
         if "properties" in value:
             result["properties"] = {key: convert(item) for key, item in value["properties"].items()}
             result["propertyOrdering"] = list(result["properties"])

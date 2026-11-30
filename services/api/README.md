@@ -1,5 +1,7 @@
 # Analysis API
 
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](../../docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+
 **MS4 publication:** Implemented behavior and remaining original-plan work are
 tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
@@ -35,6 +37,47 @@ See [local/cloud operations](../../infra/runbooks/discussion.md) and the
 - 422: invalid input. 501: multi-person discussion. 503: extraction or total
   dependency failure. Partial per-claim failures stay visible in a 200 response.
 - A calculated `REFUTED` result is a factual outcome, not an operational failure.
+
+## Opt-in Claim preparation
+
+The local Phase 3 candidate adds `/api/v1/preparations` with a separate durable
+worker. **Default off; acceptance remains open.** See the
+[flow](../../docs/architecture/claim-preparation-flow.md) and
+[validation report](../../docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md).
+The existing `/analyze` and Discussion routes remain available.
+
+Routes under that prefix: `GET /capabilities`, `POST /`, `GET /{id}`,
+`POST /{id}/answers`, `/execute`, `/cancel`, and `/retry`. Create, answer and retry
+use `Idempotency-Key`; mutations use the current `expected_revision`. Execute
+accepts `allow_partial: true` only as an explicit user choice. The browser never
+submits executable ClaimSpecs. Authentication uses the existing Firebase owner,
+or the explicitly configured local SQLite development principal.
+
+`CLAIM_PREPARATION_ENABLED=true` enables the API and separate worker entrypoint:
+`python -m antagonist_api.preparation.runtime`. Both need the same store and
+model/config values. Only the worker needs proposer/Jev/FRED credentials.
+All ordinary usage remains subject to the shared daily allowance and cumulative
+per-session limits. Private evaluation scripts do not change application defaults.
+
+Local Compose, with the existing root `.env` configured:
+
+```sh
+docker compose -f compose.yaml -f compose.discussion.yaml -f compose.preparation.yaml --profile discussion --profile preparation up -d --build api web claim_preparation_worker
+```
+
+For a Vertex proposer, also add `-f compose.vertex.yaml` and
+`-f compose.preparation.vertex.yaml` before the profile/options and configure
+`DISCUSSION_ADC_PATH`. These files mount ADC read-only into the appropriate workers;
+credentials are not copied into images. The original `.env` generation provider,
+model, project, location and limits must already be configured. Compose merge
+and credential mount targets were checked locally; this is not a Pulumi change.
+
+The new worker polls its own namespace; it does not process Discussion jobs.
+Waiting releases processing capacity. Sessions expire after 24 hours. The
+existing local Discussion worker's SQLite purge removes expired store documents;
+without that purge process expiry remains logical. Cloud deployment/TTL for the
+new workflow is not part of this increment. Roll back by removing the preparation
+overlays and disabling the capability; retain stored evidence and usage.
 
 ## Example request and response
 
@@ -210,4 +253,4 @@ Validation: [test guide](../../tests/README.md). Run the opt-in live smoke with
 `uv run --env-file .env --project services/api --locked python scripts/smoke_arguments.py --output <new-directory>`.
 
 Cloud Run deployment code (Pulumi, JavaScript) is in [pulumi/](pulumi/README.md).
-It deploys only this API; the RAG service must already be reachable from Cloud Run.
+It deploys the API and opt-in private Discussion/Claim worker infrastructure; the RAG service must already be reachable from Cloud Run.

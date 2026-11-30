@@ -9,6 +9,8 @@ import StatusBadge from '@/features/input/StatusBadge';
 import { useDiscussionWorkspace } from '@/state/use-discussion-workspace';
 import type { WorkspaceState } from '@/state/use-workspace';
 import DiscussionResultView from './DiscussionResultView';
+import DiscussionPreparation from './DiscussionPreparation';
+import DiscussionFocusEditor from './DiscussionFocusEditor';
 import { discussionStatusSummary, discussionStatusTitle } from './status-copy';
 
 export default function DiscussionLiveWorkspace({
@@ -19,9 +21,23 @@ export default function DiscussionLiveWorkspace({
   const state = useDiscussionWorkspace();
   const { capabilities, job, error, busy, jobId } = state;
   const [view, setView] = useState<'evidence' | 'perspectives'>('evidence');
+  const [reviewQuestions, setReviewQuestions] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const stopped = !!job && terminalDiscussion(job.status);
-  const step = job ? (view === 'evidence' ? 1 : 2) : 0;
+  const preparing =
+    !!job &&
+    job.schema_version === 'discussion-2.0' &&
+    (!job.preparation_approved || reviewQuestions) &&
+    !['cancelled', 'expired', 'failed'].includes(job.status);
+  async function preparationAction(action: Record<string, unknown>) {
+    await state.preparationAction(action);
+    if (action.kind === 'execute') setReviewQuestions(false);
+    if (action.kind === 'focus') {
+      setView('evidence');
+      setReviewQuestions(false);
+    }
+  }
+  const step = job && !preparing ? (view === 'evidence' ? 1 : 2) : 0;
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [job?.job_id, view]);
@@ -29,13 +45,15 @@ export default function DiscussionLiveWorkspace({
     state.edit();
     setView('evidence');
   }
-  const synthesisBadge = capabilities && !capabilities.synthesis_enabled && (
-    <StatusBadge
-      tone="off"
-      label="Synthesis disabled"
-      detail="Case generation and arbiter synthesis are disabled. Available factual evidence can still be reviewed; this does not produce a complete generated report."
-    />
-  );
+  const synthesisBadge = !job?.request.facts_only &&
+    capabilities &&
+    !capabilities.synthesis_enabled && (
+      <StatusBadge
+        tone="off"
+        label="Synthesis disabled"
+        detail="Case generation and arbiter synthesis are disabled. Available factual evidence can still be reviewed; this does not produce a complete generated report."
+      />
+    );
   const connection = (
     <div className="live-connection row spread">
       <div className="row status-badges">
@@ -99,32 +117,33 @@ export default function DiscussionLiveWorkspace({
   // On the input screen the steps sit under the Claim/Discussion switch.
   const stepper = (
     <nav className="workflow" aria-label="Discussion workflow">
-      {['Your input', 'Claims & evidence', 'Perspectives'].map(
-        (label, index) => (
-          <button
-            key={label}
-            className={`workflow-step ${step === index ? 'current' : ''} ${job && index < step ? 'done' : ''}`}
-            aria-current={step === index ? 'step' : undefined}
-            disabled={busy || (index === 0 ? !!job && !stopped : !job?.result)}
-            onClick={() =>
-              index === 0
-                ? edit()
-                : setView(index === 1 ? 'evidence' : 'perspectives')
-            }
-          >
-            <span aria-hidden="true">
-              {job && index < step ? <Check size={14} /> : index + 1}
-            </span>
-            <b>{label}</b>
-            {index < 2 && <ArrowRight size={16} />}
-          </button>
-        ),
-      )}
+      {(job?.request.facts_only
+        ? ['Your input', 'Claims & evidence']
+        : ['Your input', 'Claims & evidence', 'Perspectives']
+      ).map((label, index) => (
+        <button
+          key={label}
+          className={`workflow-step ${step === index ? 'current' : ''} ${job && index < step ? 'done' : ''}`}
+          aria-current={step === index ? 'step' : undefined}
+          disabled={busy || (index === 0 ? !!job && !stopped : !job?.result)}
+          onClick={() =>
+            index === 0
+              ? edit()
+              : setView(index === 1 ? 'evidence' : 'perspectives')
+          }
+        >
+          <span aria-hidden="true">
+            {job && index < step ? <Check size={14} /> : index + 1}
+          </span>
+          <b>{label}</b>
+          {index < 2 && <ArrowRight size={16} />}
+        </button>
+      ))}
     </nav>
   );
   return (
     <>
-      {!job ? (
+      {!job || preparing ? (
         <div className="step-0">
           <InputScreen
             workspace={workspace}
@@ -133,7 +152,14 @@ export default function DiscussionLiveWorkspace({
               <div className="discussion-live">
                 {connection}
                 {notices}
-                {jobId ? (
+                {job && preparing ? (
+                  <DiscussionPreparation
+                    job={job}
+                    busy={busy}
+                    onAction={preparationAction}
+                    onCancel={state.cancel}
+                  />
+                ) : jobId ? (
                   <output>Restoring your saved discussion job…</output>
                 ) : (
                   <DiscussionLiveInput
@@ -244,7 +270,29 @@ export default function DiscussionLiveWorkspace({
               )}
             </section>
           )}
-          <DiscussionResultView key={job.job_id} job={job} view={view} />
+          {job.schema_version === 'discussion-2.0' &&
+            ['partial', 'completed'].includes(job.status) && (
+              <DiscussionFocusEditor
+                key={`focus:${job.job_id}:${job.evidence_revision}`}
+                job={job}
+                busy={busy}
+                onAction={preparationAction}
+              />
+            )}
+          <DiscussionResultView
+            key={`${job.job_id}:${job.evidence_revision}`}
+            job={job}
+            view={view}
+          />
+          {job.schema_version === 'discussion-2.0' &&
+            stopped &&
+            job.result?.sources.some(
+              (s) => s.preparation?.questions?.length,
+            ) && (
+              <button onClick={() => setReviewQuestions(true)}>
+                Clarify unresolved comments
+              </button>
+            )}
           <div className="bottom-nav">
             {view === 'perspectives' ? (
               <button
@@ -264,7 +312,7 @@ export default function DiscussionLiveWorkspace({
                 Edit discussion and start a new job
               </button>
             )}
-            {view === 'evidence' ? (
+            {view === 'evidence' && !job.request.facts_only ? (
               <button
                 type="button"
                 className="primary"
@@ -273,7 +321,7 @@ export default function DiscussionLiveWorkspace({
               >
                 Compare the cases <ArrowRight size={16} />
               </button>
-            ) : (
+            ) : view === 'perspectives' ? (
               <button
                 type="button"
                 className="text-button"
@@ -282,7 +330,7 @@ export default function DiscussionLiveWorkspace({
               >
                 Edit discussion and start a new job
               </button>
-            )}
+            ) : null}
           </div>
         </div>
       )}

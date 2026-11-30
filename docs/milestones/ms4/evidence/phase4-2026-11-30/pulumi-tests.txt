@@ -1,0 +1,22 @@
+
+> test
+> npm run check && node --test tests/*.test.js
+
+
+> check
+> tsc --allowJs --checkJs --noEmit --skipLibCheck --target es2022 --module commonjs index.js discussion.js discussion-config.js
+
+✔ existing stacks remain unchanged unless resources are explicitly enabled (1.7921ms)
+✔ preparation requires full dispatch, hosted generation and adequate worker timeout (0.4314ms)
+✔ hosted configuration rejects insecure identity, mutable promotions and invalid limits (0.5402ms)
+✔ resource graph keeps worker private, persistence protected and identities scoped (68.9805ms)
+✔ operational alerts reuse explicit channels and remain disabled until enabled (46.1645ms)
+✔ preparation flags and budgets match API and private worker (52.0203ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1343.041

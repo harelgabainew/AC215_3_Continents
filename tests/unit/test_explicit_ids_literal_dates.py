@@ -14,6 +14,24 @@ from antagonist_ml.inference.literal_dates import candidates
 CATALOG_IDS = {"UNRATE": {}, "PCE": {}, "GDP": {}}
 
 
+@pytest.mark.parametrize("text", [
+    "The PCE price index increased 0.1 percent.",
+    "Real gross domestic product (GDP) rose in 2024.",
+    "Personal consumption expenditures (PCE) price index rose.",
+])
+def test_economic_abbreviations_are_not_deliberate_identifiers(text):
+    assert explicit_series_ids(text, CATALOG_IDS) == []
+
+
+@pytest.mark.parametrize("text", [
+    "Real gross domestic product, series id: GDP, rose.",
+    "Real gross domestic product (`GDP`) rose.",
+    "The PCE price index (series id: GDP) rose.",
+])
+def test_explicit_syntax_keeps_definition_conflicts_visible(text):
+    assert explicit_series_ids(text, CATALOG_IDS) == ["GDP"]
+
+
 def mention(series_id, start, end, text, kind):
     return {"series_id": series_id, "start": start, "end": end, "text": text, "kind": kind}
 
@@ -171,3 +189,13 @@ def test_leap_day_is_accepted_only_in_leap_years():
 
 def test_text_without_dates_has_no_candidates():
     assert candidates("Unemployment was low.") == {}
+
+
+def test_equivalent_dates_keep_all_occurrences_without_splitting_choices():
+    from antagonist_ml.inference.literal_dates import distinct_candidates
+    text = "May 2024 (2024-05), June 2024, May 2025 and 2024-05-01."
+    choices = list(distinct_candidates(text).values())
+    assert [(c["kind"], c["period"]) for c in choices] == [
+        ("month", "2024-05"), ("month", "2024-06"), ("month", "2025-05"), ("day", "2024-05-01")]
+    assert [c["text"] for c in choices[0]["occurrences"]] == ["May 2024", "2024-05"]
+    assert all(text[c["start"]:c["end"]] == c["text"] for c in choices[0]["occurrences"])

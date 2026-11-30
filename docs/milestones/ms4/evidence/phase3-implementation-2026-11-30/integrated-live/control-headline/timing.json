@@ -1,0 +1,19 @@
+{
+  "case": "control-headline",
+  "id": "a05fdd561219a97d97f8f777906e960b",
+  "status": "failed",
+  "elapsed_seconds": 106.12885814199399,
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 14721,
+    "output_tokens": 13449,
+    "jev_calls": 1
+  },
+  "error": null,
+  "counts": {
+    "jev": 1,
+    "retrieval": 2,
+    "generation": 2,
+    "fred": 0
+  }
+}

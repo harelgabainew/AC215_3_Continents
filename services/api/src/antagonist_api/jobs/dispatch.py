@@ -49,7 +49,7 @@ def reconcile(repository, dispatcher=None, runner=None):
         try:
             repository.recover(job_id)
             job = repository.get(job_id)
-            if job["status"] in TERMINAL or job["status"] == "cancel_requested" or job["lease"]:
+            if job["status"] in TERMINAL or job["status"] in {"cancel_requested", "waiting"} or job["lease"]:
                 continue
             if not repository.settings.dispatch_enabled:
                 continue

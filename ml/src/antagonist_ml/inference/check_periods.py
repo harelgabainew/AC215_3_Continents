@@ -35,6 +35,25 @@ def reading_days(series_id, period, transform, catalog):
     return [date.fromisoformat(day).replace(year=int(day[:4]) - 1).isoformat(), day]
 
 
+def range_periods(check, catalog):
+    """Inclusive comparison interval, bounded before any observation requests."""
+    if len(check.periods) != 2 or check.range_ties not in {"allowed", "strict"}:
+        raise ValueError("Range checks need explicit boundaries and tie semantics.")
+    frequency = catalog[check.left.series[0]]["frequency_short"]
+    if frequency not in {"M", "Q"}:
+        raise ValueError("Range checks support monthly or quarterly observations.")
+    a, b = [date.fromisoformat(observation_day(check.left.series[0], p, catalog)) for p in check.periods]
+    step = 1 if frequency == "M" else 3
+    start, end = a.year * 12 + a.month - 1, b.year * 12 + b.month - 1
+    if not 0 < end - start <= 119 * step:
+        raise ValueError("Range checks require 2 to 120 complete periods.")
+    result = []
+    for value in range(start, end + 1, step):
+        year, month = divmod(value, 12)
+        result.append(f"{year:04}-{month + 1:02}" if frequency == "M" else f"{year:04}Q{month // 3 + 1}")
+    return result
+
+
 def required_observations(check, catalog):
     if check.kind in ("value", "cross"):
         if len(check.periods) != 1:
@@ -46,11 +65,18 @@ def required_observations(check, catalog):
     expected = {
         "compare": {"higher", "lower", "same"}, "cross": {"higher", "lower", "same"},
         "value": {"above", "below", "equal", "about"}, "change": {"more", "less", "about"},
+        "range_high": {"higher"}, "range_low": {"lower"},
     }
     if check.operator not in expected[check.kind]:
         raise ValueError("Operator does not match the interpretation.")
     if check.kind in ("value", "change") and check.quantity is None:
         raise ValueError("A quantity is required.")
+    is_range = check.kind in {"range_high", "range_low"}
+    if is_range and (check.quantity is not None or check.scale != "1" or len(check.left.series) != 1):
+        raise ValueError("Range checks compare one unscaled measure without a threshold.")
+    if not is_range and check.range_ties is not None:
+        raise ValueError("Tie semantics apply only to range checks.")
+    periods = range_periods(check, catalog) if is_range else check.periods
     result = set()
     for metric in (check.left, check.right):
         if metric is None:
@@ -67,6 +93,6 @@ def required_observations(check, catalog):
                 raise ValueError("Changes require chronological, different periods.")
             if check.kind == "compare" and days[0] == days[1]:
                 raise ValueError("A temporal comparison needs two different periods.")
-            for period in check.periods:
+            for period in periods:
                 result.update((sid, d) for d in reading_days(sid, period, metric.transform, catalog))
     return sorted(result)

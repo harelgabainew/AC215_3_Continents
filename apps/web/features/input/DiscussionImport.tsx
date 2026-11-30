@@ -34,6 +34,11 @@ export default function DiscussionImport({
   const [rows, setRows] = useState<DraftSource[]>([]);
   const parsedFrom = useRef<{ raw: string; format: ImportFormat } | null>(null);
   const [mainId, setMainId] = useState('post');
+  const [focusMode, setFocusMode] = useState<
+    'infer' | 'main' | 'topic' | 'facts'
+  >('infer');
+  const [topic, setTopic] = useState('');
+  const modern = !!capabilities?.preparation_enabled;
   const [reviewing, setReviewing] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [reference, setReference] = useState('');
@@ -59,11 +64,51 @@ export default function DiscussionImport({
     (sum, row) => sum + Array.from(row.text.trim()).length,
     0,
   );
+  function inputRequest() {
+    if (!modern) return reviewedRequest(rows, mainId, reference, timeZone);
+    if (focusMode === 'main') {
+      const legacy = reviewedRequest(rows, mainId, reference, timeZone);
+      return {
+        ...legacy,
+        schema_version: 'discussion-2.0' as const,
+        facts_only: false,
+        suggest_focus: false,
+        context: [],
+        focus: {
+          text: legacy.main_post!.text,
+          source_id: legacy.main_post!.id,
+          kind: 'unclear' as const,
+        },
+      };
+    }
+    return {
+      schema_version: 'discussion-2.0' as const,
+      main_post: null,
+      comments: selected.map((row) => ({
+        id: row.id,
+        author: row.author.trim(),
+        text: row.text.trim(),
+        reply_to: row.reply_to,
+      })),
+      reference_date: reference || null,
+      time_zone: timeZone,
+      context: [],
+      facts_only: focusMode === 'facts',
+      suggest_focus: focusMode === 'infer',
+      focus:
+        focusMode === 'topic'
+          ? { text: topic.trim(), source_id: null, kind: 'unclear' as const }
+          : null,
+    };
+  }
   function reviewProblem(): string | null {
-    if (!selected.some((row) => row.id === mainId))
+    if (
+      (!modern || focusMode === 'main') &&
+      !selected.some((row) => row.id === mainId)
+    )
       return 'Include and select the original main post.';
     if (selected.length > maxSources)
-      return `Select at most ${maxSources} contributions: one main post and ${maxSources - 1} comments. All excluded comments stay in this draft.`;
+      return `Select at most ${maxSources} contributions${modern ? '' : `: one main post and ${maxSources - 1} comments`}. All excluded comments stay in this draft.`;
     if (
       chars > maxTotal ||
       selected.some((row) => Array.from(row.text.trim()).length > maxChars)
@@ -71,9 +116,9 @@ export default function DiscussionImport({
       return 'The selected text exceeds the service character limit. Shorten it or select fewer comments.';
     const problem = tokenProblem(selected, tokenLimits);
     if (problem) return problem;
-    const request = reviewedRequest(rows, mainId, reference, timeZone);
+    const request = inputRequest();
     if (!isDiscussionRequest(request))
-      return 'Check every selected author and text, the date and time zone. Replies must point to the main post or an earlier selected comment.';
+      return 'Check every selected author and text, the date and time zone. Replies must point to an earlier selected contribution.';
     return null;
   }
   const problem = reviewing ? reviewProblem() : null;
@@ -105,7 +150,7 @@ export default function DiscussionImport({
   }
   function loadExample() {
     setRaw(
-      [DISCUSSION_EXAMPLE.main_post, ...DISCUSSION_EXAMPLE.comments]
+      [DISCUSSION_EXAMPLE.main_post!, ...DISCUSSION_EXAMPLE.comments]
         .map((source) => `${source.author}: ${source.text}`)
         .join('\n\n'),
     );
@@ -119,7 +164,7 @@ export default function DiscussionImport({
     event.preventDefault();
     if (!reviewing || !confirmed || problem || busy || !capabilities?.enabled)
       return;
-    await onSubmit(reviewedRequest(rows, mainId, reference, timeZone));
+    await onSubmit(inputRequest());
   }
   return (
     <form
@@ -178,9 +223,10 @@ export default function DiscussionImport({
               </select>
             </div>
             <p className="demo-note">
-              Analyze one main post and up to {maxSources - 1} comments at a
-              time. Larger pastes can be reviewed and selected here. If you only
-              copied replies, include the original post too.
+              {modern
+                ? `Analyze up to ${maxSources} selected comments at a time. A main post is optional.`
+                : `Analyze one main post and up to ${maxSources - 1} comments at a time. If you only copied replies, include the original post too.`}{' '}
+              Larger pastes can be reviewed and selected here.
             </p>
             {rows.length > 0 && (
               <p className="demo-note">
@@ -222,11 +268,68 @@ export default function DiscussionImport({
                 Back to paste
               </button>
             </div>
+            {modern && (
+              <fieldset className="panel">
+                <legend>Discussion topic</legend>
+                <label>
+                  <input
+                    type="radio"
+                    name="topic-mode"
+                    checked={focusMode === 'infer'}
+                    onChange={() => {
+                      setFocusMode('infer');
+                      setConfirmed(false);
+                    }}
+                  />{' '}
+                  No main post or title — suggest a topic from all selected
+                  comments
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="topic-mode"
+                    checked={focusMode === 'topic'}
+                    onChange={() => {
+                      setFocusMode('topic');
+                      setConfirmed(false);
+                    }}
+                  />{' '}
+                  I have a title or topic
+                </label>
+                {focusMode === 'topic' && (
+                  <input
+                    aria-label="Discussion title or topic"
+                    maxLength={8000}
+                    value={topic}
+                    onChange={(e) => {
+                      setTopic(e.target.value);
+                      setConfirmed(false);
+                    }}
+                  />
+                )}
+                <label>
+                  <input
+                    type="radio"
+                    name="topic-mode"
+                    checked={focusMode === 'facts'}
+                    onChange={() => {
+                      setFocusMode('facts');
+                      setConfirmed(false);
+                    }}
+                  />{' '}
+                  Check facts without comparing sides
+                </label>
+                <p className="demo-note">
+                  You can also choose an actual main post below. An inferred
+                  topic is shown for your review before comparison.
+                </p>
+              </fieldset>
+            )}
             <p className="demo-note">
-              The first entry is suggested as the main post. Choose the actual
-              original post, check the authors and text, and select what to
-              analyze. Author labels are supplied names, not verified
-              identities.
+              {modern
+                ? 'Review all selected comments. If there is an actual main post, select it below. Check the authors and text, and select what to analyze.'
+                : 'The first entry is suggested as the main post. Choose the actual original post, check the authors and text, and select what to analyze.'}{' '}
+              Author labels are supplied names, not verified identities.
             </p>
             <output className="discussion-import-count">
               {selected.length} of {rows.length} contributions selected ·{' '}
@@ -234,11 +337,18 @@ export default function DiscussionImport({
             </output>
             <div className="discussion-import-rows">
               {rows.map((row, index) => {
-                const isMain = row.id === mainId;
-                const prior = [
-                  rows.find((item) => item.id === mainId),
-                  ...rows.slice(0, index).filter((item) => item.id !== mainId),
-                ].filter(
+                const isMain =
+                  (!modern || focusMode === 'main') && row.id === mainId;
+                const prior = (
+                  modern && focusMode !== 'main'
+                    ? rows.slice(0, index)
+                    : [
+                        rows.find((item) => item.id === mainId),
+                        ...rows
+                          .slice(0, index)
+                          .filter((item) => item.id !== mainId),
+                      ]
+                ).filter(
                   (item): item is DraftSource =>
                     !!item && item.included && item.id !== row.id,
                 );
@@ -310,6 +420,7 @@ export default function DiscussionImport({
                           checked={isMain}
                           onChange={() => {
                             setMainId(row.id);
+                            setFocusMode('main');
                             change(rows);
                           }}
                         />{' '}
@@ -387,7 +498,8 @@ export default function DiscussionImport({
                             )}
                             {prior.map((item) => (
                               <option key={item.id} value={item.id}>
-                                {item.id === mainId
+                                {(!modern || focusMode === 'main') &&
+                                item.id === mainId
                                   ? 'Main post'
                                   : `Contribution ${rows.indexOf(item) + 1}`}{' '}
                                 — {item.author}
@@ -461,7 +573,9 @@ export default function DiscussionImport({
                 checked={confirmed}
                 onChange={(event) => setConfirmed(event.target.checked)}
               />{' '}
-              I reviewed the main post, authors and comment boundaries.
+              {modern
+                ? 'I reviewed the authors and comment boundaries.'
+                : 'I reviewed the main post, authors and comment boundaries.'}
             </label>
             <div className="input-bottom">
               <button

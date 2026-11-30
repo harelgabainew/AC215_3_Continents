@@ -5,6 +5,8 @@ RUN npm ci --no-audit --no-fund
 COPY apps/web ./
 COPY tests/fixtures/jev/responses.json /app/tests/fixtures/jev/responses.json
 COPY packages/contracts/schemas /app/packages/contracts/schemas
+COPY packages/contracts/examples/preparation_result.*.json /app/packages/contracts/examples/
+COPY packages/contracts/examples/discussion_job.*.json /app/packages/contracts/examples/
 # Local builds (docker compose build web, just check-web) run the whole gate.
 # CI builds this image in three jobs and passes WEB_GATE=build: the
 # frontend-coverage job runs contracts, format, lint, typecheck and unit tests
@@ -18,6 +20,7 @@ RUN if [ "$WEB_GATE" = full ]; then npm run check; \
 FROM mcr.microsoft.com/playwright:v1.64.1-noble@sha256:7852dc5a7d72f5fe458a597d690f6c42fbc8e9e26ddfa95f8e6ef552558d9bbf AS browser-tests
 WORKDIR /app/apps/web
 COPY --from=build /app/apps/web ./
+COPY --from=build /app/packages/contracts/examples /app/packages/contracts/examples
 ENV CI=true
 CMD ["npm", "run", "test:browser"]
 

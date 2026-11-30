@@ -1,5 +1,11 @@
 # Discussion Live: implemented workflow
 
+**November 30 Phase 4 local candidate:** [Discussion preparation v2](discussion-preparation-flow.md)
+connects shared Claim preparation, source clarification, partial evidence, independent
+or inferred comparison topics, selective reuse and hosted Claim dispatch definitions.
+It is default off and tested offline; it is not deployed or real-provider accepted.
+The legacy v1 workflow and dated observations below remain useful for old jobs.
+
 **November 30, 2026 · local paste-intake increment, not deployed:** the Discussion
 tab now defaults to a browser-only paste/review step. Users correct source
 boundaries/authors, choose the supplied original main post, and explicitly select

@@ -1,0 +1,1011 @@
+{
+  "date": "2026-11-30",
+  "coverage": [
+    {
+      "id": "official-001",
+      "annotated_relevant_ids": [
+        "PAYEMS"
+      ],
+      "returned_ids": [
+        "PAYEMS",
+        "PAYNSA",
+        "ADPMNUSNERSA",
+        "ADPWNUSNERSA",
+        "USPRIV"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-002",
+      "annotated_relevant_ids": [
+        "UNRATE"
+      ],
+      "returned_ids": [
+        "UNRATE",
+        "CGBD2534",
+        "U4RATE",
+        "LNS14027662",
+        "UEMP27OV"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-003",
+      "annotated_relevant_ids": [
+        "UNEMPLOY"
+      ],
+      "returned_ids": [
+        "UEMP27OV",
+        "UEMPLT5",
+        "UEMP5TO14",
+        "U6RATE",
+        "UEMP15OV",
+        "UNEMPLOY"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-004",
+      "annotated_relevant_ids": [
+        "CIVPART"
+      ],
+      "returned_ids": [
+        "CIVPART",
+        "LNS11300060",
+        "LNS11300001",
+        "LNS11300036",
+        "U6RATE"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-005",
+      "annotated_relevant_ids": [
+        "EMRATIO"
+      ],
+      "returned_ids": [
+        "EMRATIO",
+        "CE16OV",
+        "U6RATE",
+        "LNS12026620",
+        "USPRIV"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-006",
+      "annotated_relevant_ids": [
+        "CES0500000003"
+      ],
+      "returned_ids": [
+        "CES0500000003",
+        "ADPWNUSNERSA",
+        "ADPMNUSNERSA",
+        "PAYEMS",
+        "AHETPI"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-007",
+      "annotated_relevant_ids": [
+        "CPIAUCSL"
+      ],
+      "returned_ids": [
+        "CPIAUCSL",
+        "CPILFESL",
+        "PCEPILFE",
+        "PCEPI",
+        "SUUR0000SA0",
+        "CPIAUCNS"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-008",
+      "annotated_relevant_ids": [
+        "CPIAUCNS"
+      ],
+      "returned_ids": [
+        "IHLIDXUSTPBAFI",
+        "CPIAUCSL",
+        "IHLIDXUS",
+        "IHLIDXNEWUS",
+        "IHLIDXUSTPSOFTDEVE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-009",
+      "annotated_relevant_ids": [
+        "CUSR0000SETB01"
+      ],
+      "returned_ids": [
+        "APU000074714",
+        "GASREGW",
+        "APU00007471A",
+        "CUSR0000SETB01",
+        "GASREGM"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-010",
+      "annotated_relevant_ids": [
+        "CPIENGSL"
+      ],
+      "returned_ids": [
+        "PNRGINDEXM",
+        "PCEPILFE",
+        "CPIENGSL",
+        "PCEPI",
+        "T20YIEM"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-011",
+      "annotated_relevant_ids": [
+        "CPIUFDSL"
+      ],
+      "returned_ids": [
+        "PFOODINDEXM",
+        "CPIUFDSL",
+        "CUSR0000SAF11",
+        "CPIUFDNS",
+        "CPIFABSL"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-012",
+      "annotated_relevant_ids": [
+        "CPILFESL"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "PFOODINDEXM",
+        "WPSFD4131",
+        "CORESTICKM159SFRBATL",
+        "CPILFESL"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-013",
+      "annotated_relevant_ids": [
+        "CPIUFDNS"
+      ],
+      "returned_ids": [
+        "PFOODINDEXM",
+        "CPIUFDSL",
+        "PCU311311",
+        "IHLIDXUSTPBAFI",
+        "CPIUFDNS"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-014",
+      "annotated_relevant_ids": [
+        "PI"
+      ],
+      "returned_ids": [
+        "PI",
+        "RPI",
+        "PCE",
+        "USPRIV",
+        "PAYEMS"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-015",
+      "annotated_relevant_ids": [
+        "PCEPI"
+      ],
+      "returned_ids": [
+        "PCE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": [
+        "PCE"
+      ]
+    },
+    {
+      "id": "official-016",
+      "annotated_relevant_ids": [
+        "PCEPILFE"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "DPCCRV1Q225SBEA",
+        "PCEPI",
+        "PCETRIM12M159SFRBDAL",
+        "PCETRIM1M158SFRBDAL",
+        "PCE"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-017",
+      "annotated_relevant_ids": [
+        "DSPIC96"
+      ],
+      "returned_ids": [
+        "RPI",
+        "STLENI",
+        "RTWEXBGS",
+        "PCEPILFE",
+        "PCU334413334413A"
+      ],
+      "hit": false,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-018",
+      "annotated_relevant_ids": [
+        "PCEC96"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "PCEPI",
+        "PCETRIM1M158SFRBDAL",
+        "PCETRIM12M159SFRBDAL",
+        "MEDCPIM158SFRBCLE",
+        "PCE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-019",
+      "annotated_relevant_ids": [
+        "PSAVE"
+      ],
+      "returned_ids": [
+        "PSAVERT",
+        "PMSAVE",
+        "PSAVE",
+        "REVOLSL",
+        "TOTALSL"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-020",
+      "annotated_relevant_ids": [
+        "PCEPI"
+      ],
+      "returned_ids": [
+        "PCEPI",
+        "PCEPILFE",
+        "PCETRIM12M159SFRBDAL",
+        "PCETRIM1M158SFRBDAL",
+        "MEDCPIM158SFRBCLE",
+        "PCE"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-021",
+      "annotated_relevant_ids": [
+        "A191RL1Q225SBEA",
+        "GDPC1"
+      ],
+      "returned_ids": [
+        "STLENI",
+        "GDPC1",
+        "A191RL1Q225SBEA",
+        "GDPC1CTM",
+        "GDPPOT",
+        "GDP"
+      ],
+      "hit": true,
+      "explicit_ids_detected": [
+        "GDP"
+      ]
+    },
+    {
+      "id": "official-022",
+      "annotated_relevant_ids": [
+        "GDP"
+      ],
+      "returned_ids": [
+        "GDP",
+        "STLENI",
+        "GDPC1",
+        "A191RL1Q225SBEA",
+        "NYGDPMKTPCDWLD"
+      ],
+      "hit": true,
+      "explicit_ids_detected": []
+    },
+    {
+      "id": "official-023",
+      "annotated_relevant_ids": [
+        "PCECTPI"
+      ],
+      "returned_ids": [
+        "PCEPILFE",
+        "PCEPI",
+        "DPCCRV1Q225SBEA",
+        "DPCERE1Q156NBEA",
+        "PCETRIM1M158SFRBDAL",
+        "PCE"
+      ],
+      "hit": false,
+      "explicit_ids_detected": [
+        "PCE"
+      ]
+    },
+    {
+      "id": "official-024",
+      "annotated_relevant_ids": [],
+      "returned_ids": [
+        "STLENI",
+        "GDI",
+        "GDPC1CTM",
+        "GDPC1",
+        "A191RL1Q225SBEA"
+      ],
+      "hit": null,
+      "explicit_ids_detected": [
+        "GDI"
+      ]
+    }
+  ],
+  "coverage_summary": {
+    "labeled": 23,
+    "hit": 18
+  },
+  "overlap": {
+    "reproduced": true,
+    "error": "Overlapping, reversed or duplicate statement spans",
+    "exact_request_matches": [
+      "count",
+      "spans"
+    ],
+    "evidence_class": "current_extractor_replay_of_historical_real_Jev"
+  },
+  "wire_contract": {
+    "valid_recorded_response_accepted": true,
+    "missing_answer_rejected": true,
+    "extra_answer_rejected": true,
+    "wrong_probability_keys_rejected": true,
+    "nan_probability_rejected": true
+  },
+  "range_contract": {
+    "rejected": true,
+    "error": "1 validation error for VerificationCheck\nkind\n  Input should be 'compare', 'cross', 'value' or 'change' [type=literal_error, input_value='range_extremum', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/literal_error"
+  },
+  "retrieval_expansion": [
+    {
+      "id": "official-008",
+      "query": "United States Consumer Price Index all items not seasonally adjusted",
+      "candidates": [
+        {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "CPIAUCSL#0",
+          "score": 0.0,
+          "score_type": "reviewed metric alias match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPALTT01USQ657N",
+          "title": "Consumer Price Index: All Items: Total for United States",
+          "units": "Growth rate previous period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPALTT01USQ657N#0",
+          "score": 0.20178267,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPALTT01USQ657N",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPALTT01USM657N",
+          "title": "Consumer Price Index: All Items: Total for United States",
+          "units": "Growth rate previous period",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPALTT01USM657N#0",
+          "score": 0.20514172,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPALTT01USM657N",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "SUUR0000SA0",
+          "title": "Chained Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index Dec 1999=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "SUUR0000SA0#0",
+          "score": 0.20877379,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/SUUR0000SA0",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CWUR0000SA0",
+          "title": "Consumer Price Index for All Urban Wage Earners and Clerical Workers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CWUR0000SA0#0",
+          "score": 0.21343058,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CWUR0000SA0",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIAUCNS",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIAUCNS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "annotated_id_present": true
+    },
+    {
+      "id": "official-015",
+      "query": "Personal consumption expenditures chain type price index monthly",
+      "candidates": [
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#0",
+          "score": 0.1602968,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "IA001260M",
+          "title": "Personal Consumption Expenditures: Services Excluding Energy and Housing (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IA001260M#0",
+          "score": 0.17862517,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IA001260M",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.18559307,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCECTPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCECTPI#0",
+          "score": 0.19176275,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCECTPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DPCCRV1Q225SBEA",
+          "title": "Personal Consumption Expenditures (PCE) Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "DPCCRV1Q225SBEA#0",
+          "score": 0.2036429,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DPCCRV1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "annotated_id_present": true
+    },
+    {
+      "id": "official-017",
+      "query": "Real disposable personal income monthly",
+      "candidates": [
+        {
+          "series_id": "DSPIC96",
+          "title": "Real Disposable Personal Income",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "DSPIC96#0",
+          "score": 0.2419017,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DSPIC96",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "RPI",
+          "title": "Real Personal Income",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "RPI#0",
+          "score": 0.26195157,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/RPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DSPI",
+          "title": "Disposable Personal Income",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "DSPI#0",
+          "score": 0.2652555,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DSPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "A229RX0",
+          "title": "Real Disposable Personal Income: Per Capita",
+          "units": "Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "A229RX0#0",
+          "score": 0.2726559,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/A229RX0",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PI",
+          "title": "Personal Income",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PI#0",
+          "score": 0.27956527,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "annotated_id_present": true
+    },
+    {
+      "id": "official-018",
+      "query": "Real personal consumption expenditures monthly",
+      "candidates": [
+        {
+          "series_id": "PCEC96",
+          "title": "Real Personal Consumption Expenditures",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCEC96#0",
+          "score": 0.21349928,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEC96",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.2339926,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCECC96",
+          "title": "Real Personal Consumption Expenditures",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCECC96#0",
+          "score": 0.2442835,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCECC96",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DPCERE1Q156NBEA",
+          "title": "Shares of gross domestic product: Personal consumption expenditures",
+          "units": "Percent",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "DPCERE1Q156NBEA#0",
+          "score": 0.252496,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DPCERE1Q156NBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "RPI",
+          "title": "Real Personal Income",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "RPI#0",
+          "score": 0.25493765,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/RPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "annotated_id_present": true
+    },
+    {
+      "id": "official-023",
+      "query": "Personal consumption expenditures chain type price index quarterly",
+      "candidates": [
+        {
+          "series_id": "PCECTPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCECTPI#0",
+          "score": 0.17006397,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCECTPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#0",
+          "score": 0.17475569,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DPCCRV1Q225SBEA",
+          "title": "Personal Consumption Expenditures (PCE) Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "DPCCRV1Q225SBEA#0",
+          "score": 0.17521703,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DPCCRV1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "IA001260M",
+          "title": "Personal Consumption Expenditures: Services Excluding Energy and Housing (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IA001260M#0",
+          "score": 0.18728018,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IA001260M",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.19128928,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "annotated_id_present": true
+    }
+  ],
+  "fresh_jev_calls": 0,
+  "fred_requests": 0,
+  "caveat": "Expanded query hit is metadata availability, not grounding accuracy or factual verification."
+}

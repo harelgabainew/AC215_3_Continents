@@ -9,6 +9,7 @@ import chromadb
 import torch
 from sentence_transformers import SentenceTransformer
 
+from configs.series_identifiers import explicit_series_mentions
 from services.rag_api.catalog import ALIASES, FINGERPRINT, IDS
 from services.rag_api.chunking import DOCUMENT_VERSION, POLICY, build_chunks
 
@@ -151,11 +152,9 @@ class FredVectorStore:
         words = text.strip().split()
         if not words:
             return []
-        token = (
-            words[1] if words[0].lower() == "the" and len(words) > 1 else words[0]
-        ).upper()
-        if token in IDS:
-            return self.exact_series(token, "exact_id")
+        mentions = explicit_series_mentions(text, IDS)
+        if mentions and mentions[0]["kind"] == "leading_id":
+            return self.exact_series(mentions[0]["series_id"], "exact_id")
         results = self.semantic_search(text, top_k)
         normalized = " ".join(text.lower().split()).removeprefix("the ")
         alias_id = next(

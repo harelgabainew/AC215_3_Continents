@@ -11,10 +11,12 @@ import type { WorkspaceState } from '@/state/use-workspace';
 export default function InputScreen({
   workspace,
   discussionContent,
+  claimContent,
   stepper,
 }: {
   workspace: WorkspaceState;
   discussionContent?: ReactNode;
+  claimContent?: ReactNode;
   /** Step navigation, shown under the mode switch. */
   stepper?: ReactNode;
 }) {
@@ -103,15 +105,17 @@ export default function InputScreen({
                 />
               </TabsContent>
               <TabsContent value="claim">
-                {mode === 'claim' && storageReady && (
-                  <SingleClaimInput
-                    text={liveText}
-                    referenceDate={liveReferenceDate}
-                    onReferenceDate={setLiveReferenceDate}
-                    onChange={setLiveText}
-                    onSubmit={(claim) => void submitLiveClaim(claim)}
-                  />
-                )}
+                {mode === 'claim' &&
+                  storageReady &&
+                  (claimContent ?? (
+                    <SingleClaimInput
+                      text={liveText}
+                      referenceDate={liveReferenceDate}
+                      onReferenceDate={setLiveReferenceDate}
+                      onChange={setLiveText}
+                      onSubmit={(claim) => void submitLiveClaim(claim)}
+                    />
+                  ))}
               </TabsContent>
               <TabsContent value="discussion_live">
                 {mode === 'discussion_live' && discussionContent}

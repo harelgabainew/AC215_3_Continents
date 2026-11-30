@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 from pydantic import AwareDatetime, Field, StringConstraints, model_validator
 
 from .models import AnalysisResponse, AnalyzeRequest, Contract, TimeContext
+from .preparation import PreparationAnswer, PreparationContext, PreparationResult
 
 DISCUSSION_SCHEMA_VERSION = "discussion-1.0"
 SourceID = Annotated[str, StringConstraints(pattern=r"^[A-Za-z][A-Za-z0-9_-]{0,63}$")]
@@ -13,7 +14,7 @@ Text = Annotated[str, StringConstraints(min_length=1, max_length=8000)]
 Stance = Literal["supports", "refutes", "mixed", "neutral", "unclear"]
 TargetKind = Literal["descriptive", "mixed", "normative", "unclear"]
 RoleName = Literal["support", "oppose", "arbiter"]
-JobStatus = Literal["queued", "running", "completed", "partial", "failed", "cancel_requested", "cancelled", "expired"]
+JobStatus = Literal["queued", "running", "waiting", "completed", "partial", "failed", "cancel_requested", "cancelled", "expired"]
 
 
 class DiscussionSource(Contract):
@@ -31,30 +32,84 @@ class DiscussionSource(Contract):
         return self
 
 
+class DiscussionFocus(Contract):
+    text: Text
+    source_id: SourceID | None = None
+    kind: TargetKind = "unclear"
+
+
+class DiscussionPreparationAction(Contract):
+    kind: Literal["answer", "execute", "focus"]
+    expected_revision: int = Field(ge=0, strict=True)
+    source_id: SourceID | None = None
+    answer: PreparationAnswer | None = None
+    allow_partial: bool = False
+    focus: DiscussionFocus | None = None
+    facts_only: bool = False
+
+    @model_validator(mode="after")
+    def action_shape(self):
+        if self.kind == "answer":
+            if self.source_id is None or self.answer is None:
+                raise ValueError("Answer needs its source and question reference")
+        elif self.answer is not None or self.source_id is not None:
+            raise ValueError("Only answers have source/question fields")
+        if self.kind == "focus" and (self.facts_only == (self.focus is not None)):
+            raise ValueError("Choose one comparison focus or facts-only")
+        if self.kind != "focus" and (self.focus is not None or self.facts_only):
+            raise ValueError("Focus fields require a focus action")
+        return self
+
+
 class DiscussionRequest(Contract):
-    schema_version: Literal["discussion-1.0"] = DISCUSSION_SCHEMA_VERSION
-    main_post: DiscussionSource
-    comments: list[DiscussionSource] = Field(default_factory=list, max_length=4)
+    schema_version: Literal["discussion-1.0", "discussion-2.0"] = DISCUSSION_SCHEMA_VERSION
+    main_post: DiscussionSource | None = None
+    comments: list[DiscussionSource] = Field(default_factory=list, max_length=5)
+    focus: DiscussionFocus | None = None
+    facts_only: bool = False
+    context: list[PreparationContext] = Field(default_factory=list, max_length=40)
+    suggest_focus: bool = False
     reference_date: str | None = None
     time_zone: str = "UTC"
 
     @model_validator(mode="after")
     def valid_input(self):
-        AnalyzeRequest(text=self.main_post.text, reference_date=self.reference_date, time_zone=self.time_zone)
-        if self.main_post.reply_to is not None:
+        if not self.sources or len(self.sources) > 5:
+            raise ValueError("Supply one to five actual sources")
+        if self.schema_version == "discussion-1.0" and (self.main_post is None or self.focus or self.facts_only or self.context or self.suggest_focus):
+            raise ValueError("Legacy discussion requires its original main post")
+        if self.schema_version == "discussion-2.0" and (not self.facts_only and self.focus is None and not self.suggest_focus):
+            raise ValueError("Choose a comparison focus or facts-only review")
+        if self.suggest_focus and (self.focus or self.facts_only):
+            raise ValueError("Topic suggestion precedes focus selection")
+        AnalyzeRequest(text=self.sources[0].text, reference_date=self.reference_date, time_zone=self.time_zone)
+        if self.main_post and self.main_post.reply_to is not None:
             raise ValueError("The main post cannot reply to another source")
-        seen = {self.main_post.id}
+        seen = {self.main_post.id} if self.main_post else set()
         for source in self.comments:
             if source.id in seen or (source.reply_to is not None and source.reply_to not in seen):
                 raise ValueError("Source IDs must be unique and replies must name an earlier source")
             seen.add(source.id)
+        if self.focus and self.focus.source_id:
+            selected = next((s for s in self.sources if s.id == self.focus.source_id), None)
+            if selected is None or selected.text != self.focus.text:
+                raise ValueError("Attributed focus must preserve its selected source")
+        if self.facts_only and self.focus is not None:
+            raise ValueError("Facts-only has no comparison focus")
+        if any(c.source_id not in seen for c in self.context):
+            raise ValueError("Context must belong to a submitted source")
+        for source in self.sources:
+            from .preparation import PreparationRequest
+            PreparationRequest(source={"id": source.id, "text": source.text},
+                context=[c for c in self.context if c.source_id == source.id],
+                reference_date=self.reference_date or "2000-01-01", time_zone=self.time_zone)
         if sum(len(s.text) for s in self.sources) > 16000:
             raise ValueError("Discussion text exceeds 16000 characters")
         return self
 
     @property
     def sources(self):
-        return [self.main_post, *self.comments]
+        return [*([self.main_post] if self.main_post else []), *self.comments]
 
 
 class DiscussionClassification(Contract):
@@ -84,13 +139,29 @@ class DiscussionMention(Contract):
 class DiscussionSourceRecord(Contract):
     source: DiscussionSource
     classification: DiscussionClassification = Field(default_factory=DiscussionClassification)
-    mentions: list[DiscussionMention] = Field(default_factory=list, max_length=6)
+    mentions: list[DiscussionMention] = Field(default_factory=list, max_length=36)
+    preparation: PreparationResult | None = None
+    reused_statement_ids: list[str] = Field(default_factory=list, max_length=6)
     analysis: AnalysisResponse | None = None
     status: Literal["pending", "completed", "partial", "error"] = "pending"
     error_code: str | None = None
 
     @model_validator(mode="after")
     def ownership(self):
+        if self.preparation and (self.preparation.request.source.id != self.source.id or self.preparation.request.source.text != self.source.text):
+            raise ValueError("Preparation must retain its source")
+        if self.reused_statement_ids and (not self.analysis or not set(self.reused_statement_ids) <= {r.claim.claim_id for r in self.analysis.claim_results}):
+            raise ValueError("Reused receipts must occur in current analysis")
+        if len(self.mentions) > 6 and self.preparation is None:
+            raise ValueError("Legacy classification supports at most six mentions")
+        if self.preparation and self.analysis:
+            if self.analysis.argument != self.preparation.argument:
+                raise ValueError("Prepared analysis must retain its reviewed graph")
+            predicates = {p.id:p for p in self.preparation.predicates}
+            for result in self.analysis.claim_results:
+                predicate = predicates.get(result.claim.claim_id)
+                if not predicate or predicate.status != "ready" or predicate.claim != result.claim or predicate.interpretation.ownership != "asserted":
+                    raise ValueError("Numerical result requires the same ready asserted predicate")
         if self.analysis is not None and self.analysis.submitted_text != self.source.text:
             raise ValueError("Analysis must preserve its source text")
         if self.analysis is not None and (self.analysis.execution_mode != "live" or self.analysis.schema_version != "0.10.0"):
@@ -113,8 +184,8 @@ class DiscussionSourceRecord(Contract):
 
 
 class DiscussionTarget(Contract):
-    source_id: SourceID
-    author: str
+    source_id: SourceID | None
+    author: str | None
     text: Text
     kind: TargetKind = "unclear"
 
@@ -171,8 +242,9 @@ class DiscussionRoles(Contract):
 
 
 class DiscussionResult(Contract):
-    schema_version: Literal["discussion-1.0"] = DISCUSSION_SCHEMA_VERSION
+    schema_version: Literal["discussion-1.0", "discussion-2.0"] = DISCUSSION_SCHEMA_VERSION
     target: DiscussionTarget
+    facts_only: bool = False
     sources: list[DiscussionSourceRecord] = Field(min_length=1, max_length=5)
     citations: list[DiscussionCitation] = Field(default_factory=list, max_length=100)
     roles: DiscussionRoles = Field(default_factory=DiscussionRoles)
@@ -185,8 +257,14 @@ class DiscussionResult(Contract):
         if len(by) != len(self.sources):
             raise ValueError("Duplicate source identity")
         first = self.sources[0].source
-        if (self.target.source_id, self.target.author, self.target.text) != (first.id, first.author, first.text):
+        if self.schema_version == "discussion-1.0" and (self.target.source_id, self.target.author, self.target.text) != (first.id, first.author, first.text):
             raise ValueError("The complete original main target must be retained")
+        if self.schema_version == "discussion-2.0" and self.target.source_id is not None:
+            selected = by.get(self.target.source_id)
+            if selected is None or (selected.source.author, selected.source.text) != (self.target.author, self.target.text):
+                raise ValueError("Comparison focus attribution must match its source")
+        if self.target.source_id is None and self.target.author is not None:
+            raise ValueError("Independent focus cannot invent an author")
         mentions = set()
         for source in self.sources:
             for m in source.mentions:
@@ -243,7 +321,7 @@ class DiscussionStage(Contract):
 
 
 class DiscussionJob(Contract):
-    schema_version: Literal["discussion-1.0"] = DISCUSSION_SCHEMA_VERSION
+    schema_version: Literal["discussion-1.0", "discussion-2.0"] = DISCUSSION_SCHEMA_VERSION
     job_id: Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{32}$")]
     input_revision: Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
     revision: int = Field(ge=1)
@@ -259,13 +337,23 @@ class DiscussionJob(Contract):
     error_code: str | None = None
     warnings: list[str] = Field(default_factory=list)
     status_url: str
+    evidence_revision: int = Field(default=0, ge=0)
+    preparation_approved: bool = False
+    suggested_focus: DiscussionFocus | None = None
 
     @model_validator(mode="after")
     def consistent_job(self):
         if self.status_url != f"/api/v1/discussions/{self.job_id}":
             raise ValueError("Invalid job status URL")
-        expected = [f"{kind}:{source.id}" for source in self.request.sources for kind in ("classify", "verify")]
-        expected.extend(("assemble", "support", "oppose", "arbiter"))
+        modern = self.schema_version == "discussion-2.0"
+        if modern != (self.request.schema_version == "discussion-2.0"):
+            raise ValueError("Job and request workflow versions must match")
+        expected = ([f"{kind}:{source.id}" for source in self.request.sources for kind in ("classify", "prepare")]
+                    + [f"verify:{source.id}" for source in self.request.sources] if modern else
+                    [f"{kind}:{source.id}" for source in self.request.sources for kind in ("classify", "verify")])
+        expected.extend(("assemble",) if modern and self.request.facts_only else ("assemble", "support", "oppose", "arbiter"))
+        if modern and self.request.suggest_focus:
+            expected.insert(0, "focus")
         if [stage.id for stage in self.stages] != expected:
             raise ValueError("Discussion stages must match all source stages and report stages in order")
         context = self.time_context
@@ -278,10 +366,15 @@ class DiscussionJob(Contract):
             raise ValueError("Discussion reference date must use the submission's local date")
         if self.result is not None and [s.source for s in self.result.sources] != self.request.sources:
             raise ValueError("Result must preserve all original sources in order")
+        for source in self.result.sources if self.result else []:
+            p = source.preparation
+            if p and (not modern or p.id != f"discussion:{self.job_id}:{self.input_revision}:{source.source.id}"
+                      or p.request.reference_date != self.time_context.reference_date or p.request.time_zone != self.time_context.time_zone):
+                raise ValueError("Preparation belongs to another job/input/time context")
         if self.status == "completed" and (
             self.result is None or any(stage.status != "completed" for stage in self.stages)
             or any(source.status != "completed" for source in self.result.sources)
-            or any(getattr(self.result.roles, name).status != "completed" for name in ("support", "oppose", "arbiter"))
+            or (not self.request.facts_only and any(getattr(self.result.roles, name).status != "completed" for name in ("support", "oppose", "arbiter")))
         ):
             raise ValueError("Completed discussion requires every stage, source and role to complete")
         return self
@@ -301,3 +394,4 @@ class DiscussionCapabilities(Contract):
     synthesis_enabled: bool
     limits: DiscussionLimits = Field(default_factory=DiscussionLimits)
     reason: str | None = None
+    preparation_enabled: bool = False

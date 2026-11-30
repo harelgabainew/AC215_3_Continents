@@ -11,6 +11,7 @@ type Connection =
   | { kind: 'unavailable'; message: string };
 
 interface SingleClaimInputProps {
+  preparation?: boolean;
   text: string;
   onChange: (text: string) => void;
   /** Starts the request; the workspace owns it and shows its progress. */
@@ -26,15 +27,19 @@ export default function SingleClaimInput({
   onSubmit,
   referenceDate,
   onReferenceDate,
+  preparation = false,
 }: SingleClaimInputProps) {
   const [connection, setConnection] = useState<Connection>({
-    kind: 'checking',
+    kind: preparation ? 'ready' : 'checking',
   });
   const [retry, setRetry] = useState(0);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const canSubmit = !!text.trim() && text.length <= MAX_CLAIM_LENGTH;
 
   useEffect(() => {
+    if (preparation) {
+      return;
+    }
     const controller = new AbortController();
     checkReadiness(controller.signal).then(
       () => {
@@ -52,7 +57,7 @@ export default function SingleClaimInput({
       },
     );
     return () => controller.abort();
-  }, [retry]);
+  }, [retry, preparation]);
 
   function updateText(value: string) {
     onChange(value);
@@ -79,14 +84,18 @@ export default function SingleClaimInput({
               connection.kind === 'checking'
                 ? 'Checking…'
                 : connection.kind === 'ready'
-                  ? 'Analysis ready'
+                  ? preparation
+                    ? 'Preparation enabled'
+                    : 'Analysis ready'
                   : 'Analysis unavailable'
             }
             detail={
               connection.kind === 'checking'
                 ? 'Checking live analysis…'
                 : connection.kind === 'ready'
-                  ? 'Live analysis ready'
+                  ? preparation
+                    ? 'Interpretation and evidence checks begin after submission.'
+                    : 'Live analysis ready'
                   : connection.message
             }
           />

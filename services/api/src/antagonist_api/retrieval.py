@@ -61,22 +61,10 @@ class SeriesRetriever:
         candidates = self._search(text, top_k)
         # Ranking remains semantic. Reviewed metric mentions additionally request real
         # indexed records by ID, so a missing top-five candidate is not invented.
-        import re
-
         from antagonist_ml.inference.argument_context import reviewed_mentions
-        from antagonist_ml.inference.explicit_ids import (
-            REVIEWED_PATTERNS,
-            explicit_series_ids,
-        )
+        from antagonist_ml.inference.explicit_ids import explicit_series_ids
 
         ids = set(explicit_series_ids(text, CATALOG["series"]))
-        for m in re.finditer(r"\b[A-Z][A-Z0-9_]+\b", text):
-            if m[0] in CATALOG["series"] and not any(
-                x.start() <= m.start() and x.end() > m.end()
-                for pattern in REVIEWED_PATTERNS
-                for x in pattern.finditer(text)
-            ):
-                ids.add(m[0])
         for mention in reviewed_mentions(text):
             ids.update(mention["reading"]["series"])
         ids = sorted(ids)

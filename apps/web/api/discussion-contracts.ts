@@ -1,3 +1,7 @@
+import { isPreparationResult } from './preparation.ts';
+import { matchesSchema } from './schema-validation.ts';
+import jobSchema from './generated/discussion-job-schema.ts';
+import requestSchema from './generated/discussion-request-schema.ts';
 import { isLiveAnalysis, type LiveAnalysis } from './contracts.ts';
 import type { DiscussionRequest as WireRequest } from './generated/discussion_request.ts';
 import type { DiscussionCapabilities as WireCapabilities } from './generated/discussion_capabilities.ts';
@@ -11,27 +15,47 @@ import type {
 } from './generated/discussion_job.ts';
 
 export type { DiscussionNarrative, DiscussionCitation };
-export type DiscussionSource = Required<WireRequest['main_post']>;
+export type DiscussionSource = Required<NonNullable<WireRequest['main_post']>>;
 export type DiscussionRequest = Omit<
   Required<WireRequest>,
-  'main_post' | 'comments'
-> & { main_post: DiscussionSource; comments: DiscussionSource[] };
+  | 'main_post'
+  | 'comments'
+  | 'focus'
+  | 'facts_only'
+  | 'context'
+  | 'suggest_focus'
+> &
+  Pick<WireRequest, 'focus' | 'facts_only' | 'context' | 'suggest_focus'> & {
+    main_post: DiscussionSource | null;
+    comments: DiscussionSource[];
+  };
 export type DiscussionCapabilities = Omit<
   Required<WireCapabilities>,
-  'limits'
-> & { limits: Required<NonNullable<WireCapabilities['limits']>> };
+  'limits' | 'preparation_enabled'
+> &
+  Pick<WireCapabilities, 'preparation_enabled'> & {
+    limits: Required<NonNullable<WireCapabilities['limits']>>;
+  };
 export type DiscussionRole = Required<WireRole>;
 export type SourceRecord = Omit<
   Required<DiscussionSourceRecord>,
-  'analysis' | 'source' | 'classification' | 'mentions'
-> & {
-  analysis: LiveAnalysis | null;
-  source: DiscussionSource;
-  classification: Required<
-    NonNullable<DiscussionSourceRecord['classification']>
-  >;
-  mentions: Required<NonNullable<DiscussionSourceRecord['mentions']>[number]>[];
-};
+  | 'analysis'
+  | 'source'
+  | 'classification'
+  | 'mentions'
+  | 'preparation'
+  | 'reused_statement_ids'
+> &
+  Pick<DiscussionSourceRecord, 'preparation' | 'reused_statement_ids'> & {
+    analysis: LiveAnalysis | null;
+    source: DiscussionSource;
+    classification: Required<
+      NonNullable<DiscussionSourceRecord['classification']>
+    >;
+    mentions: Required<
+      NonNullable<DiscussionSourceRecord['mentions']>[number]
+    >[];
+  };
 export type DiscussionResult = Omit<
   Required<WireResult>,
   'sources' | 'roles'
@@ -43,10 +67,21 @@ export type DiscussionResult = Omit<
     arbiter: DiscussionRole;
   };
 };
-export type DiscussionJob = Omit<Required<WireJob>, 'request' | 'result'> & {
-  request: DiscussionRequest;
-  result: DiscussionResult | null;
-};
+export type DiscussionJob = Omit<
+  Required<WireJob>,
+  | 'request'
+  | 'result'
+  | 'evidence_revision'
+  | 'preparation_approved'
+  | 'suggested_focus'
+> &
+  Pick<
+    WireJob,
+    'evidence_revision' | 'preparation_approved' | 'suggested_focus'
+  > & {
+    request: DiscussionRequest;
+    result: DiscussionResult | null;
+  };
 type Obj = Record<string, unknown>;
 const object = (v: unknown): v is Obj =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -65,8 +100,8 @@ const integer = (
 ): v is number =>
   typeof v === 'number' && Number.isSafeInteger(v) && v >= min && v <= max;
 const nullable = (v: unknown) => v === null || str(v, 1, 300);
-const keys = (v: Obj, allowed: string[]) =>
-  Object.keys(v).every((k) => allowed.includes(k)) &&
+const keys = (v: Obj, allowed: string[], optional: string[] = []) =>
+  Object.keys(v).every((k) => allowed.includes(k) || optional.includes(k)) &&
   allowed.every((k) => k in v);
 const id = (v: unknown): v is string =>
   str(v) && /^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(v);
@@ -121,30 +156,71 @@ export const sameDiscussionRequest = (
   a.schema_version === b.schema_version &&
   a.reference_date === b.reference_date &&
   a.time_zone === b.time_zone &&
-  sameSource(a.main_post, b.main_post) &&
+  (a.main_post && b.main_post
+    ? sameSource(a.main_post, b.main_post)
+    : a.main_post === b.main_post) &&
+  JSON.stringify(a.focus ?? null) === JSON.stringify(b.focus ?? null) &&
+  !!a.suggest_focus === !!b.suggest_focus &&
+  !!a.facts_only === !!b.facts_only &&
+  JSON.stringify(a.context ?? []) === JSON.stringify(b.context ?? []) &&
   a.comments.length === b.comments.length &&
   a.comments.every((source, index) => sameSource(source, b.comments[index]));
 
 export function isDiscussionRequest(v: unknown): v is DiscussionRequest {
+  if (!matchesSchema(v, requestSchema)) return false;
   if (
     !object(v) ||
-    !keys(v, [
-      'schema_version',
-      'main_post',
-      'comments',
-      'reference_date',
-      'time_zone',
-    ]) ||
-    v.schema_version !== 'discussion-1.0' ||
+    !keys(
+      v,
+      [
+        'schema_version',
+        'main_post',
+        'comments',
+        'reference_date',
+        'time_zone',
+      ],
+      ['focus', 'facts_only', 'context', 'suggest_focus'],
+    ) ||
+    !one(v.schema_version, ['discussion-1.0', 'discussion-2.0']) ||
     !Array.isArray(v.comments) ||
-    v.comments.length > 4 ||
+    v.comments.length + (v.main_post ? 1 : 0) > 5 ||
     !(v.reference_date === null || date(v.reference_date)) ||
     !zone(v.time_zone)
   )
     return false;
+  if (
+    v.schema_version === 'discussion-1.0' &&
+    (!v.main_post ||
+      v.focus ||
+      v.facts_only ||
+      v.suggest_focus ||
+      (Array.isArray(v.context) && v.context.length))
+  )
+    return false;
+  if (v.schema_version === 'discussion-2.0') {
+    if (
+      typeof v.facts_only !== 'boolean' ||
+      (v.facts_only
+        ? v.focus != null || v.suggest_focus
+        : !v.suggest_focus && !object(v.focus))
+    )
+      return false;
+    if (v.suggest_focus && v.focus != null) return false;
+    if (
+      v.focus != null &&
+      (!object(v.focus) ||
+        !keys(v.focus, ['text', 'source_id', 'kind']) ||
+        !str(v.focus.text, 1, 8000) ||
+        !kind(v.focus.kind))
+    )
+      return false;
+  }
   const seen = new Set<string>();
   let total = 0;
-  for (const [index, source] of [v.main_post, ...v.comments].entries()) {
+  for (const [index, source] of [
+    ...(v.main_post ? [v.main_post] : []),
+    ...v.comments,
+  ].entries()) {
     if (
       !object(source) ||
       !keys(source, ['id', 'author', 'text', 'reply_to']) ||
@@ -163,6 +239,23 @@ export function isDiscussionRequest(v: unknown): v is DiscussionRequest {
     total += Array.from(source.text).length;
     seen.add(source.id);
   }
+  if (!seen.size) return false;
+  if (object(v.focus) && v.focus.source_id !== null) {
+    const selected = [v.main_post, ...v.comments].find(
+      (s) => object(s) && s.id === (v.focus as Obj).source_id,
+    );
+    if (!object(selected) || selected.text !== v.focus.text) return false;
+  }
+  if (
+    v.context !== undefined &&
+    (!Array.isArray(v.context) ||
+      v.context.length > 40 ||
+      !v.context.every(
+        (c) =>
+          object(c) && seen.has(String(c.source_id)) && str(c.text, 1, 8000),
+      ))
+  )
+    return false;
   return total <= 16000;
 }
 
@@ -171,16 +264,16 @@ export function isDiscussionCapabilities(
 ): v is DiscussionCapabilities {
   return (
     object(v) &&
-    keys(v, [
-      'schema_version',
-      'enabled',
-      'synthesis_enabled',
-      'limits',
-      'reason',
-    ]) &&
+    keys(
+      v,
+      ['schema_version', 'enabled', 'synthesis_enabled', 'limits', 'reason'],
+      ['preparation_enabled'],
+    ) &&
     v.schema_version === 'discussion-1.0' &&
     typeof v.enabled === 'boolean' &&
     typeof v.synthesis_enabled === 'boolean' &&
+    (v.preparation_enabled === undefined ||
+      typeof v.preparation_enabled === 'boolean') &&
     nullable(v.reason) &&
     object(v.limits) &&
     keys(v.limits, [
@@ -201,20 +294,36 @@ export function isDiscussionCapabilities(
 function sourceRecord(v: unknown, sources: Set<string>): v is SourceRecord {
   if (
     !object(v) ||
-    !keys(v, [
-      'source',
-      'classification',
-      'mentions',
-      'analysis',
-      'status',
-      'error_code',
-    ]) ||
+    !keys(
+      v,
+      [
+        'source',
+        'classification',
+        'mentions',
+        'analysis',
+        'status',
+        'error_code',
+      ],
+      ['preparation', 'reused_statement_ids'],
+    ) ||
     !object(v.source) ||
     !id(v.source.id) ||
     !str(v.source.text) ||
     !one(v.status, ['pending', 'completed', 'partial', 'error']) ||
     !nullable(v.error_code) ||
     !object(v.classification)
+  )
+    return false;
+  if (
+    v.preparation != null &&
+    (!isPreparationResult(v.preparation) ||
+      v.preparation.request.source.id !== v.source.id ||
+      v.preparation.request.source.text !== v.source.text)
+  )
+    return false;
+  if (
+    v.reused_statement_ids !== undefined &&
+    !strings(v.reused_statement_ids, 6)
   )
     return false;
   const c = v.classification;
@@ -255,7 +364,7 @@ function sourceRecord(v: unknown, sources: Set<string>): v is SourceRecord {
     (!isLiveAnalysis(v.analysis) || v.analysis.submitted_text !== v.source.text)
   )
     return false;
-  if (!Array.isArray(v.mentions) || v.mentions.length > 6) return false;
+  if (!Array.isArray(v.mentions) || v.mentions.length > 36) return false;
   const analysis = v.analysis as LiveAnalysis | null;
   for (const m of v.mentions) {
     if (
@@ -318,29 +427,49 @@ function sourceRecord(v: unknown, sources: Set<string>): v is SourceRecord {
 function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
   if (
     !object(v) ||
-    !keys(v, [
-      'schema_version',
-      'target',
-      'sources',
-      'citations',
-      'roles',
-      'evidence_revision',
-      'warnings',
-    ]) ||
-    v.schema_version !== 'discussion-1.0' ||
+    !keys(
+      v,
+      [
+        'schema_version',
+        'target',
+        'sources',
+        'citations',
+        'roles',
+        'evidence_revision',
+        'warnings',
+      ],
+      ['facts_only'],
+    ) ||
+    v.schema_version !== request.schema_version ||
     !str(v.evidence_revision, 1, 100) ||
     !strings(v.warnings) ||
     !Array.isArray(v.sources) ||
-    v.sources.length !== request.comments!.length + 1 ||
+    v.sources.length !==
+      request.comments!.length + (request.main_post ? 1 : 0) ||
     !object(v.target) ||
     !keys(v.target, ['source_id', 'author', 'text', 'kind']) ||
-    v.target.source_id !== request.main_post.id ||
-    v.target.author !== request.main_post.author ||
-    v.target.text !== request.main_post.text ||
+    (request.schema_version === 'discussion-1.0' &&
+      (v.target.source_id !== request.main_post?.id ||
+        v.target.author !== request.main_post?.author ||
+        v.target.text !== request.main_post?.text)) ||
+    (request.schema_version === 'discussion-2.0' &&
+      (v.facts_only !== request.facts_only ||
+        v.target.source_id !== (request.focus?.source_id ?? null) ||
+        v.target.author !==
+          ([
+            ...(request.main_post ? [request.main_post] : []),
+            ...request.comments!,
+          ].find((s) => s.id === request.focus?.source_id)?.author ?? null) ||
+        v.target.text !==
+          (request.focus?.text ??
+            'Factual review of the supplied conversation'))) ||
     !kind(v.target.kind)
   )
     return false;
-  const originals = [request.main_post, ...request.comments!];
+  const originals = [
+    ...(request.main_post ? [request.main_post] : []),
+    ...request.comments!,
+  ];
   const sources = new Set(originals.map((s) => s.id));
   const by = new Map<string, SourceRecord>();
   const mentions = new Set<string>();
@@ -500,27 +629,32 @@ function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
 }
 
 export function isDiscussionJob(v: unknown): v is DiscussionJob {
+  if (!matchesSchema(v, jobSchema)) return false;
   if (
     !object(v) ||
-    !keys(v, [
-      'schema_version',
-      'job_id',
-      'input_revision',
-      'revision',
-      'status',
-      'created_at',
-      'updated_at',
-      'expires_at',
-      'deadline_at',
-      'time_context',
-      'request',
-      'stages',
-      'result',
-      'error_code',
-      'warnings',
-      'status_url',
-    ]) ||
-    v.schema_version !== 'discussion-1.0' ||
+    !keys(
+      v,
+      [
+        'schema_version',
+        'job_id',
+        'input_revision',
+        'revision',
+        'status',
+        'created_at',
+        'updated_at',
+        'expires_at',
+        'deadline_at',
+        'time_context',
+        'request',
+        'stages',
+        'result',
+        'error_code',
+        'warnings',
+        'status_url',
+      ],
+      ['evidence_revision', 'preparation_approved', 'suggested_focus'],
+    ) ||
+    !one(v.schema_version, ['discussion-1.0', 'discussion-2.0']) ||
     !str(v.job_id) ||
     !/^[a-f0-9]{32}$/.test(v.job_id) ||
     !str(v.input_revision) ||
@@ -529,6 +663,7 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
     !one(v.status, [
       'queued',
       'running',
+      'waiting',
       'completed',
       'partial',
       'failed',
@@ -570,15 +705,27 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
         localDate(t.analyzed_at as string, v.request.time_zone))
   )
     return false;
+  const items = [
+    ...(v.request.main_post ? [v.request.main_post] : []),
+    ...v.request.comments,
+  ];
+  const modern = v.schema_version === 'discussion-2.0';
+  if (
+    v.schema_version !== v.request.schema_version ||
+    (modern &&
+      (!integer(v.evidence_revision) ||
+        typeof v.preparation_approved !== 'boolean'))
+  )
+    return false;
   const expectedStages = [
-    ...[v.request.main_post, ...v.request.comments!].flatMap((s) => [
+    ...(modern && v.request.suggest_focus ? ['focus'] : []),
+    ...items.flatMap((s) => [
       `classify:${s.id}`,
-      `verify:${s.id}`,
+      `${modern ? 'prepare' : 'verify'}:${s.id}`,
     ]),
+    ...(modern ? items.map((s) => `verify:${s.id}`) : []),
     'assemble',
-    'support',
-    'oppose',
-    'arbiter',
+    ...(modern && v.request.facts_only ? [] : ['support', 'oppose', 'arbiter']),
   ];
   if (!Array.isArray(v.stages) || v.stages.length !== expectedStages.length)
     return false;
@@ -601,6 +748,29 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
       return false;
   }
   if (v.result !== null && !result(v.result, v.request)) return false;
+  if (object(v.result) && Array.isArray(v.result.sources)) {
+    for (const s of v.result.sources) {
+      const p = s.preparation;
+      if (
+        p &&
+        (p.id !== `discussion:${v.job_id}:${v.input_revision}:${s.source.id}` ||
+          p.request.reference_date !== t.reference_date ||
+          p.request.time_zone !== t.time_zone)
+      )
+        return false;
+      if (
+        (s.reused_statement_ids ?? []).some(
+          (id: string) =>
+            !s.analysis?.claim_results.some(
+              (r: { claim: { claim_id: string } }) => r.claim.claim_id === id,
+            ),
+        )
+      )
+        return false;
+    }
+    if (v.result.target?.source_id === null && v.result.target?.author !== null)
+      return false;
+  }
   if (
     v.status === 'completed' &&
     (!object(v.result) ||
@@ -610,9 +780,10 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
         (source) => object(source) && source.status === 'completed',
       ) ||
       !object(v.result.roles) ||
-      !Object.values(v.result.roles).every(
-        (r) => object(r) && r.status === 'completed',
-      ))
+      (!v.request.facts_only &&
+        !Object.values(v.result.roles).every(
+          (r) => object(r) && r.status === 'completed',
+        )))
   )
     return false;
   return true;
@@ -630,16 +801,21 @@ export function acceptDiscussionRevision(
     next.revision <= current.revision ||
     current.time_context.reference_date !== next.time_context.reference_date ||
     current.time_context.time_zone !== next.time_context.time_zone ||
-    (current.stages.some(
-      (stage) => stage.id === 'assemble' && stage.status === 'completed',
-    ) &&
+    ((current.evidence_revision ?? 0) === (next.evidence_revision ?? 0) &&
+      current.stages.some(
+        (stage) => stage.id === 'assemble' && stage.status === 'completed',
+      ) &&
       current.result !== null &&
       next.result !== null &&
       current.result.evidence_revision !== next.result.evidence_revision) ||
     !sameDiscussionRequest(current.request, next.request)
   )
     return current;
-  if (terminalDiscussion(current.status) && !terminalDiscussion(next.status))
+  if (
+    (next.evidence_revision ?? 0) <= (current.evidence_revision ?? 0) &&
+    terminalDiscussion(current.status) &&
+    !terminalDiscussion(next.status)
+  )
     return current;
   return next;
 }

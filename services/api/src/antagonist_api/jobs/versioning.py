@@ -33,6 +33,8 @@ def runtime_manifest(settings, env=None):
     config = {key: env.get(key, default) for key, default in PUBLIC_CONFIG.items()}
     config["DISCUSSION_VERTEX_PROJECT"] = env.get("DISCUSSION_VERTEX_PROJECT", env.get("DISCUSSION_PROJECT_ID", ""))
     config["synthesis_enabled"] = settings.synthesis_enabled
+    config["preparation_enabled"] = settings.preparation_enabled
+    config["preparation_generation_calls"] = settings.preparation_generation_calls
     config["max_daily_jobs"] = settings.max_daily_jobs
     from ..catalog import CATALOG, POLICY
     manifest = {"source_sha256": sources, "configuration": config,

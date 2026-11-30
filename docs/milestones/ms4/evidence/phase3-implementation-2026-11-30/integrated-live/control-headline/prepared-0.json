@@ -1,0 +1,329 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "a05fdd561219a97d97f8f777906e960b",
+  "revision": 0,
+  "status": "failed",
+  "work": "prepare",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "US inflation hits highest since May after prices climb 3.8% over the last year"
+    },
+    "context": [],
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC"
+  },
+  "preparation": {
+    "schema_version": "preparation-1.0",
+    "id": "a05fdd561219a97d97f8f777906e960b",
+    "revision": 0,
+    "request": {
+      "schema_version": "preparation-1.0",
+      "source": {
+        "id": "claim",
+        "text": "US inflation hits highest since May after prices climb 3.8% over the last year"
+      },
+      "context": [],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC"
+    },
+    "status": "failed",
+    "predicates": [
+      {
+        "id": "C1",
+        "source_id": "claim",
+        "evidence": {
+          "text": "US inflation hits highest since May",
+          "start": 0,
+          "end": 35
+        },
+        "context_ids": [],
+        "interpretation": {
+          "description": "US inflation reached its highest level since May",
+          "ownership": "asserted",
+          "metric": null,
+          "operation": "range_high",
+          "transform": "level",
+          "periods": [],
+          "quantity": null,
+          "quantity_quote": null,
+          "measure": "absolute",
+          "scale": "1",
+          "operator": "higher",
+          "direction": 1,
+          "range_ties": "allowed",
+          "negated": false,
+          "missing": [
+            "metric",
+            "periods"
+          ]
+        },
+        "field_sources": {
+          "metric": [
+            "claim"
+          ],
+          "periods": [
+            "claim"
+          ],
+          "quantity": [
+            "claim"
+          ],
+          "operation": [
+            "claim"
+          ],
+          "ownership": [
+            "claim"
+          ],
+          "context": [
+            "claim"
+          ]
+        },
+        "status": "blocked",
+        "issues": [
+          {
+            "kind": "retrieval_gap",
+            "code": "unresolved_metric",
+            "field": "metric",
+            "message": "The system could not resolve metric; it has not established that user context is missing."
+          },
+          {
+            "kind": "interpretation_failure",
+            "code": "unresolved_periods",
+            "field": "periods",
+            "message": "The system could not resolve periods; it has not established that user context is missing."
+          }
+        ],
+        "review": [
+          {
+            "question": "C1_metric",
+            "choice": "yes",
+            "selected_probability": 0.82,
+            "provider_confidence": 0.73
+          },
+          {
+            "question": "C1_periods",
+            "choice": "yes",
+            "selected_probability": 0.72,
+            "provider_confidence": 0.58
+          },
+          {
+            "question": "C1_quantity",
+            "choice": "yes",
+            "selected_probability": 0.93,
+            "provider_confidence": 0.89
+          },
+          {
+            "question": "C1_operation",
+            "choice": "yes",
+            "selected_probability": 0.88,
+            "provider_confidence": 0.82
+          },
+          {
+            "question": "C1_ownership",
+            "choice": "yes",
+            "selected_probability": 0.96,
+            "provider_confidence": 0.94
+          },
+          {
+            "question": "C1_context",
+            "choice": "yes",
+            "selected_probability": 0.98,
+            "provider_confidence": 0.97
+          },
+          {
+            "question": "C1_missing_metric",
+            "choice": "no",
+            "selected_probability": 0.67,
+            "provider_confidence": 0.5
+          },
+          {
+            "question": "C1_missing_periods",
+            "choice": "no",
+            "selected_probability": 0.87,
+            "provider_confidence": 0.8
+          }
+        ],
+        "claim": null
+      },
+      {
+        "id": "C2",
+        "source_id": "claim",
+        "evidence": {
+          "text": "prices climb 3.8% over the last year",
+          "start": 42,
+          "end": 78
+        },
+        "context_ids": [],
+        "interpretation": {
+          "description": "Prices increased by 3.8% over the last year",
+          "ownership": "asserted",
+          "metric": null,
+          "operation": "change",
+          "transform": "level",
+          "periods": [],
+          "quantity": "3.8",
+          "quantity_quote": "3.8%",
+          "measure": "percent",
+          "scale": "1",
+          "operator": "about",
+          "direction": 1,
+          "range_ties": null,
+          "negated": false,
+          "missing": [
+            "metric",
+            "periods"
+          ]
+        },
+        "field_sources": {
+          "metric": [
+            "claim"
+          ],
+          "periods": [
+            "claim"
+          ],
+          "quantity": [
+            "claim"
+          ],
+          "operation": [
+            "claim"
+          ],
+          "ownership": [
+            "claim"
+          ],
+          "context": [
+            "claim"
+          ]
+        },
+        "status": "blocked",
+        "issues": [
+          {
+            "kind": "retrieval_gap",
+            "code": "unresolved_metric",
+            "field": "metric",
+            "message": "The system could not resolve metric; it has not established that user context is missing."
+          },
+          {
+            "kind": "interpretation_failure",
+            "code": "unresolved_periods",
+            "field": "periods",
+            "message": "The system could not resolve periods; it has not established that user context is missing."
+          }
+        ],
+        "review": [
+          {
+            "question": "C2_metric",
+            "choice": "yes",
+            "selected_probability": 0.8,
+            "provider_confidence": 0.7
+          },
+          {
+            "question": "C2_periods",
+            "choice": "yes",
+            "selected_probability": 0.96,
+            "provider_confidence": 0.94
+          },
+          {
+            "question": "C2_quantity",
+            "choice": "yes",
+            "selected_probability": 0.98,
+            "provider_confidence": 0.97
+          },
+          {
+            "question": "C2_operation",
+            "choice": "yes",
+            "selected_probability": 0.96,
+            "provider_confidence": 0.94
+          },
+          {
+            "question": "C2_ownership",
+            "choice": "yes",
+            "selected_probability": 0.97,
+            "provider_confidence": 0.96
+          },
+          {
+            "question": "C2_context",
+            "choice": "yes",
+            "selected_probability": 0.99,
+            "provider_confidence": 0.98
+          },
+          {
+            "question": "C2_missing_metric",
+            "choice": "no",
+            "selected_probability": 0.65,
+            "provider_confidence": 0.48
+          },
+          {
+            "question": "C2_missing_periods",
+            "choice": "no",
+            "selected_probability": 0.99,
+            "provider_confidence": 0.98
+          }
+        ],
+        "claim": null
+      }
+    ],
+    "questions": [],
+    "issues": [
+      {
+        "kind": "provider_unavailable",
+        "code": "preparation_provider_stopped",
+        "field": null,
+        "message": "Preparation stopped because a provider or its authorized budget was unavailable."
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.1",
+      "submitted_text": "US inflation hits highest since May after prices climb 3.8% over the last year",
+      "status": "complete",
+      "statements": [
+        {
+          "text": "US inflation hits highest since May",
+          "start": 0,
+          "end": 35,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "unresolved",
+          "subject_context": "self",
+          "interpretation_key": "ca9828f6173838ed077f1625f12e8f33ce60539b6284b59695482a844f7c950a"
+        },
+        {
+          "text": "prices climb 3.8% over the last year",
+          "start": 42,
+          "end": 78,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "unresolved",
+          "subject_context": "self",
+          "interpretation_key": "c32b100d376341de8d1dc82d54941d4714b95ae426dd0d6ff78f47638122dd03"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "completeness_certified": false
+      },
+      "uncertainties": [],
+      "provenance": {
+        "adapter": "reviewed-preparation-1"
+      }
+    },
+    "attempts": 2,
+    "implementation": "reviewed-preparation-1"
+  },
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-01T19:36:20.918890+00:00",
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 14721,
+    "output_tokens": 13449,
+    "jev_calls": 1
+  }
+}

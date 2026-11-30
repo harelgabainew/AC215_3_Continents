@@ -1,0 +1,274 @@
+
+Running 54 tests using 2 workers
+
+  -   1 [desktop] › tests/e2e/argument-live.spec.mjs:4:1 › opt-in real Jev, RAG and FRED argument through the browser proxy
+docker : [WebServer] 9:16:02 PM [vite] http proxy error: /api/v1/preparations/capabilities
+At line:3 char:28
++ ... DE -eq 0) { docker run --name phase4-browser-verified --network none  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] 9:1...ns/capabilities:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:02 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓   2 [desktop] › tests/e2e/discussion-paste.spec.mjs:20:1 › paste is default, review makes no requests and submit sends one source-owned batch (966ms)
+  ✓   3 [desktop] › tests/e2e/discussion-paste.spec.mjs:94:1 › oversized discussion keeps every contribution and requires explicit selection (928ms)
+[WebServer] 9:16:03 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:03 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓   5 [desktop] › tests/e2e/discussion-paste.spec.mjs:193:1 › example is an editable paste and token overflow is stopped before any job (571ms)
+  ✓   4 [desktop] › tests/e2e/discussion-paste.spec.mjs:135:1 › split, merge, reply correction and draft switching are editable without submission (935ms)
+  ✓   7 [desktop] › tests/e2e/discussion-preparation.spec.mjs:129:1 › no supplied main post offers a generated topic without inventing a participant (301ms)
+[WebServer] 9:16:04 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓   8 [desktop] › tests/e2e/discussion.spec.mjs:56:1 › live mode is explicit and disabled capabilities cannot submit or create live jobs (334ms)
+  ✘   6 [desktop] › tests/e2e/discussion-preparation.spec.mjs:15:1 › discussion clarification, partial facts, refresh and selective reuse (932ms)
+[WebServer] 9:16:04 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:05 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:05 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  10 [desktop] › tests/e2e/discussion.spec.mjs:164:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.7s)
+[WebServer] 9:16:06 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓   9 [desktop] › tests/e2e/discussion.spec.mjs:77:1 › submit freezes attributed input, shows server stages and partial facts, and cancels the server job (2.7s)
+  ✓  11 [desktop] › tests/e2e/discussion.spec.mjs:337:3 › arbiter stays first and honest when its report is pending (635ms)
+[WebServer] 9:16:07 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:07 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  12 [desktop] › tests/e2e/discussion.spec.mjs:337:3 › arbiter stays first and honest when its report is unavailable (623ms)
+[WebServer] 9:16:08 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  14 [desktop] › tests/e2e/discussion.spec.mjs:434:1 › Load example fills editable live input only and submits that exact discussion once (578ms)
+  -  15 [desktop] › tests/e2e/ere-live.spec.mjs:5:1 › opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy
+[WebServer] 9:16:08 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  16 [desktop] › tests/e2e/ere.spec.mjs:24:1 › contextual model evidence stays separate from factual verdicts and fits the viewport (1.0s)
+[WebServer] 9:16:09 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  13 [desktop] › tests/e2e/discussion.spec.mjs:384:1 › invalid status response cannot replace verified evidence or create generated prose (2.4s)
+[WebServer] 9:16:09 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  17 [desktop] › tests/e2e/ere.spec.mjs:92:1 › unavailable model service leaves factual evidence usable (463ms)
+[WebServer] 9:16:10 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  18 [desktop] › tests/e2e/evidence-layout.spec.mjs:13:1 › claim coverage keeps the original cards, exact evidence and relationship limits (644ms)
+  ✓  19 [desktop] › tests/e2e/evidence-layout.spec.mjs:70:1 › discussion tags stay on original comments and organized drawers preserve source and evidence (1.0s)
+[WebServer] 9:16:11 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  20 [desktop] › tests/e2e/preparation.spec.mjs:15:1 › clarification stays on input, partial evidence and refreshed answers retain original wording (874ms)
+[WebServer] 9:16:11 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  21 [desktop] › tests/e2e/workflow.spec.mjs:31:1 › Claim example restores editable input without submitting and preserves the reference date (498ms)
+[WebServer] 9:16:11 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  22 [desktop] › tests/e2e/workflow.spec.mjs:70:1 › historical reference survives rechecking and resolved dates are inspectable (631ms)
+[WebServer] 9:16:12 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  24 [desktop] › tests/e2e/workflow.spec.mjs:152:1 › edit rechecks, preserves original text, and inclusion changes the shared pool (691ms)
+[WebServer] 9:16:12 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  23 [desktop] › tests/e2e/workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (1.2s)
+[WebServer] 9:16:13 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  26 [desktop] › tests/e2e/workflow.spec.mjs:234:1 › new investigation stays in live mode and clears the previous result (422ms)
+  ✓  25 [desktop] › tests/e2e/workflow.spec.mjs:194:1 › failed edit and cancellation preserve the last verified result (621ms)
+[WebServer] 9:16:13 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  27 [desktop] › tests/e2e/workflow.spec.mjs:254:1 › unresolved claims have no invented evidence and work with review filters (452ms)
+  -  28 [mobile] › tests/e2e/argument-live.spec.mjs:4:1 › opt-in real Jev, RAG and FRED argument through the browser proxy
+[WebServer] 9:16:13 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:14 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  29 [mobile] › tests/e2e/discussion-paste.spec.mjs:94:1 › oversized discussion keeps every contribution and requires explicit selection (717ms)
+[WebServer] 9:16:14 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  30 [mobile] › tests/e2e/discussion-paste.spec.mjs:20:1 › paste is default, review makes no requests and submit sends one source-owned batch (664ms)
+[WebServer] 9:16:14 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  32 [mobile] › tests/e2e/discussion-paste.spec.mjs:193:1 › example is an editable paste and token overflow is stopped before any job (488ms)
+  ✓  31 [mobile] › tests/e2e/discussion-paste.spec.mjs:135:1 › split, merge, reply correction and draft switching are editable without submission (812ms)
+  ✓  34 [mobile] › tests/e2e/discussion-preparation.spec.mjs:129:1 › no supplied main post offers a generated topic without inventing a participant (251ms)
+[WebServer] 9:16:15 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  35 [mobile] › tests/e2e/discussion.spec.mjs:56:1 › live mode is explicit and disabled capabilities cannot submit or create live jobs (284ms)
+[WebServer] 9:16:16 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✘  33 [mobile] › tests/e2e/discussion-preparation.spec.mjs:15:1 › discussion clarification, partial facts, refresh and selective reuse (796ms)
+[WebServer] 9:16:16 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:17 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  37 [mobile] › tests/e2e/discussion.spec.mjs:164:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.6s)
+[WebServer] 9:16:18 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  36 [mobile] › tests/e2e/discussion.spec.mjs:77:1 › submit freezes attributed input, shows server stages and partial facts, and cancels the server job (2.7s)
+  ✓  38 [mobile] › tests/e2e/discussion.spec.mjs:337:3 › arbiter stays first and honest when its report is pending (571ms)
+[WebServer] 9:16:18 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+[WebServer] 9:16:18 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  39 [mobile] › tests/e2e/discussion.spec.mjs:337:3 › arbiter stays first and honest when its report is unavailable (559ms)
+[WebServer] 9:16:19 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  41 [mobile] › tests/e2e/discussion.spec.mjs:434:1 › Load example fills editable live input only and submits that exact discussion once (560ms)
+  -  42 [mobile] › tests/e2e/ere-live.spec.mjs:5:1 › opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy
+[WebServer] 9:16:20 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  43 [mobile] › tests/e2e/ere.spec.mjs:24:1 › contextual model evidence stays separate from factual verdicts and fits the viewport (712ms)
+[WebServer] 9:16:20 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  44 [mobile] › tests/e2e/ere.spec.mjs:92:1 › unavailable model service leaves factual evidence usable (372ms)
+[WebServer] 9:16:21 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  40 [mobile] › tests/e2e/discussion.spec.mjs:384:1 › invalid status response cannot replace verified evidence or create generated prose (2.4s)
+[WebServer] 9:16:21 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  45 [mobile] › tests/e2e/evidence-layout.spec.mjs:13:1 › claim coverage keeps the original cards, exact evidence and relationship limits (562ms)
+  ✓  46 [mobile] › tests/e2e/evidence-layout.spec.mjs:70:1 › discussion tags stay on original comments and organized drawers preserve source and evidence (978ms)
+[WebServer] 9:16:22 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  47 [mobile] › tests/e2e/preparation.spec.mjs:15:1 › clarification stays on input, partial evidence and refreshed answers retain original wording (792ms)
+[WebServer] 9:16:22 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  48 [mobile] › tests/e2e/workflow.spec.mjs:31:1 › Claim example restores editable input without submitting and preserves the reference date (498ms)
+[WebServer] 9:16:22 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  49 [mobile] › tests/e2e/workflow.spec.mjs:70:1 › historical reference survives rechecking and resolved dates are inspectable (607ms)
+[WebServer] 9:16:23 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  50 [mobile] › tests/e2e/workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (908ms)
+[WebServer] 9:16:23 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  51 [mobile] › tests/e2e/workflow.spec.mjs:152:1 › edit rechecks, preserves original text, and inclusion changes the shared pool (694ms)
+[WebServer] 9:16:23 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  53 [mobile] › tests/e2e/workflow.spec.mjs:234:1 › new investigation stays in live mode and clears the previous result (393ms)
+  ✓  52 [mobile] › tests/e2e/workflow.spec.mjs:194:1 › failed edit and cancellation preserve the last verified result (596ms)
+[WebServer] 9:16:24 PM [vite] http proxy error: /api/v1/preparations/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8002
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2021:16)
+  ✓  54 [mobile] › tests/e2e/workflow.spec.mjs:254:1 › unresolved claims have no invented evidence and work with review filters (431ms)
+
+
+  1) [desktop] › tests/e2e/discussion-preparation.spec.mjs:15:1 › discussion clarification, partial facts, refresh and selective reuse
+
+    Error: locator.click: Error: strict mode violation: getByText('Change comparison topic', { exact: true }) resolved to 2 elements:
+        1) <summary>Change comparison topic</summary> aka getByText('Change comparison topic').first()
+        2) <summary>Change comparison topic</summary> aka getByText('Change comparison topic').nth(1)
+
+    Call log:
+      - waiting for getByText('Change comparison topic', { exact: true })
+
+
+      111 |     fullPage: true,
+      112 |   });
+    > 113 |   await page.getByText('Change comparison topic', { exact: true }).click();
+          |                                                                    ^
+      114 |   await page
+      115 |     .getByLabel('Compare against', { exact: true })
+      116 |     .selectOption('topic');
+        at /app/apps/web/tests/e2e/discussion-preparation.spec.mjs:113:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests/e2e/discussion-preparation.spec.mjs:15:1 › discussion clarification, partial facts, refresh and selective reuse
+
+    Error: locator.click: Error: strict mode violation: getByText('Change comparison topic', { exact: true }) resolved to 2 elements:
+        1) <summary>Change comparison topic</summary> aka getByText('Change comparison topic').first()
+        2) <summary>Change comparison topic</summary> aka getByText('Change comparison topic').nth(1)
+
+    Call log:
+      - waiting for getByText('Change comparison topic', { exact: true })
+
+
+      111 |     fullPage: true,
+      112 |   });
+    > 113 |   await page.getByText('Change comparison topic', { exact: true }).click();
+          |                                                                    ^
+      114 |   await page
+      115 |     .getByLabel('Compare against', { exact: true })
+      116 |     .selectOption('topic');
+        at /app/apps/web/tests/e2e/discussion-preparation.spec.mjs:113:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-mobile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-mobile/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-mobile/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/discussion-preparation-dis-a8fc3-refresh-and-selective-reuse-mobile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [desktop] › tests/e2e/discussion-preparation.spec.mjs:15:1 › discussion clarification, partial facts, refresh and selective reuse
+    [mobile] › tests/e2e/discussion-preparation.spec.mjs:15:1 › discussion clarification, partial facts, refresh and selective reuse
+  4 skipped
+  48 passed (24.3s)

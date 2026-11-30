@@ -1,0 +1,225 @@
+{
+  "query": "Retail sales rose 1.2 percent in November, the largest monthly increase since March.",
+  "candidates": [
+    {
+      "series_id": "RSXFS",
+      "title": "Advance Retail Sales: Retail Trade",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RSXFS#0",
+      "score": 0.278803,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RSXFS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 1,
+        "rank": 1
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RSXFSN",
+      "title": "Advance Retail Sales: Retail Trade",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RSXFSN#0",
+      "score": 0.27881247,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RSXFSN",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 2,
+        "rank": 2
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RSAFS",
+      "title": "Advance Retail Sales: Retail Trade and Food Services",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RSAFS#0",
+      "score": 0.2803925,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RSAFS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 3,
+        "rank": 3
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MRTSSM44000USN",
+      "title": "Retail Sales: Retail Trade",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MRTSSM44000USN#0",
+      "score": 0.28273264,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MRTSSM44000USN",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 4,
+        "rank": 4
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MRTSSM44000USS",
+      "title": "Retail Sales: Retail Trade",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MRTSSM44000USS#0",
+      "score": 0.2855683,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MRTSSM44000USS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 5,
+        "rank": 5
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MRTSSM44X72USS",
+      "title": "Retail Sales: Retail Trade and Food Services",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MRTSSM44X72USS#0",
+      "score": 0.2901892,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MRTSSM44X72USS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 6,
+        "rank": 6
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RSFHFS",
+      "title": "Advance Retail Sales: Furniture and Home Furnishings Stores",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RSFHFS#0",
+      "score": 0.29192948,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RSFHFS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 7,
+        "rank": 7
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RETAILIRSA",
+      "title": "Retailers: Inventories to Sales Ratio",
+      "units": "Ratio",
+      "frequency": "Monthly, End of Period",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RETAILIRSA#0",
+      "score": 0.2974147,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RETAILIRSA",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 8,
+        "rank": 8
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RSFSDP",
+      "title": "Advance Retail Sales: Food Services and Drinking Places",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RSFSDP#0",
+      "score": 0.30470335,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RSFSDP",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 9,
+        "rank": 9
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MRTSSM448USN",
+      "title": "Retail Sales: Clothing and Clothing Accessory Stores",
+      "units": "Millions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MRTSSM448USN#0",
+      "score": 0.30536336,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MRTSSM448USN",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 10,
+        "rank": 10
+      },
+      "snapshot_id": null
+    }
+  ]
+}

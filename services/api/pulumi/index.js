@@ -290,7 +290,7 @@ const corsEnvs = corsOrigins.length ? [{ name: "CORS_ALLOWED_ORIGINS", value: co
 const discussion = createDiscussion({
     project, region, settings: discussionSettings, image: imageRef, apiAccount: runtimeAccount, apis,
     providerSecrets: { fred: fredSecret, jev: jevSecret }, downstream: discussionDownstream,
-    generationKey: discussionSettings.synthesis && discussionSettings.provider === "openai_compatible" ? config.requireSecret("discussionGenerationApiKey") : undefined,
+    generationKey: (discussionSettings.synthesis || discussionSettings.preparation || discussionSettings.claimPreparation) && discussionSettings.provider === "openai_compatible" ? config.requireSecret("discussionGenerationApiKey") : undefined,
     logLevel,
 });
 

@@ -173,9 +173,14 @@ class ArgumentPipeline:
                                 kinds = ", ".join(
                                     str(issue["kind"]) for issue in policy["issues"]
                                 )
+                                unsupported = {"unsupported_scope", "unsupported_calculation"} & {
+                                    issue["kind"] for issue in policy["issues"]
+                                }
                                 record["reason"] = (
-                                    "The claim could not be safely grounded ("
-                                    + kinds
+                                    "This statement requires a scope or calculation the verifier does not support ("
+                                    + kinds + "). Additional user context alone cannot enable that calculation."
+                                    if unsupported else
+                                    "The claim could not be safely grounded (" + kinds
                                     + "). Clarify its measure, dates or calculation."
                                 )
                             else:

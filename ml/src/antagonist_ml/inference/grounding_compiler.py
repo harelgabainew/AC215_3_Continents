@@ -118,8 +118,10 @@ def compile_frame(frame, request):
     def pick(k):
         return d[k]["choice"]
 
-    if pick("scope") != "single" or pick("form") == "other":
+    if pick("scope") != "single":
         return {"status": "unsupported_scope", "reason": pick("scope"), "claim": None}
+    if pick("form") == "other":
+        return {"status": "unsupported_calculation", "reason": "calculation_not_supported", "claim": None}
     if not frame["metric0"] or (pick("form") == "cross" and not frame["metric1"]):
         return {"status": "unresolved_selection", "reason": "metric", "claim": None}
     if e["status"] != "decoded":
@@ -355,7 +357,9 @@ def eligibility(compiled, frame, request):
             "eligible": False,
             "issues": [
                 {
-                    "kind": "no_schema",
+                    "kind": compiled["status"] if compiled["status"] in {
+                        "unsupported_scope", "unsupported_calculation"
+                    } else "no_schema",
                     "detail": compiled.get("reason", compiled["status"]),
                 }
             ],

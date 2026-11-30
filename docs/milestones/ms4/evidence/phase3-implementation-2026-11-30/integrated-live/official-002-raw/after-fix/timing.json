@@ -1,0 +1,21 @@
+{
+  "case": "official-002-raw",
+  "round": "corrected-candidate",
+  "id": "ded98c76d92ea6b407200bd2065b29c8",
+  "status": "partial_evidence",
+  "elapsed_seconds": 49.414895070993225,
+  "usage": {
+    "generation_calls": 4,
+    "input_tokens": 29996,
+    "output_tokens": 10908,
+    "jev_calls": 4,
+    "fred_requests": 4
+  },
+  "error": null,
+  "counts": {
+    "jev": 3,
+    "retrieval": 3,
+    "generation": 3,
+    "fred": 1
+  }
+}

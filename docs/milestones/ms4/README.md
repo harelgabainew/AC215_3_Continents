@@ -4,7 +4,21 @@
 turns the audit/system plan into ordered coding steps with files, checks and
 completion criteria. Harel accepted incremental delivery; remaining product
 questions are raised at their relevant step, not as an upfront questionnaire.
-The checklist is new planning work; its implementation steps are not complete.
+Phases 0–2 and the early Discussion paste increment are implemented; the checklist
+records their evidence and publication. Phase 3 now has a connected local implementation, but live acceptance remains open. The [implementation and validation report](PHASE3_IMPLEMENTATION_REPORT.md) records real clarification, the full range executor, selective evidence reuse, completed checks and the remaining review-policy blocker. It remains opt-in and unpublished; the preserved [earlier checkpoint](PHASE3_IMPLEMENTATION_PROGRESS.md) is historical.
+
+**November 30 Phase 4 start:** Harel authorized local integration with Phase 3
+quality limitations retained. The revised [Phase 4 plan](MS4_EXECUTION_PLAN.md#phase-4--share-preparation-across-claim-and-discussion-then-prepare-cloud-execution)
+orders the shared source contract, durable jobs/budgets, clarification UI, focus,
+cloud execution and acceptance. [Grounding failure register](PHASE3_GROUNDING_FAILURE_REGISTER.md)
+indexes all recorded Phase 3 attempts and the 24 diagnosis excerpts, separating
+fixed defects from open failures. [Phase 4 implementation report](PHASE4_IMPLEMENTATION_REPORT.md) records connected v2 preparation, topic generation/review and private cloud execution definitions. Offline checks are complete; Harel deferred real-provider checks. Cloud defaults and deployed services are unchanged. The [4.1 checkpoint](PHASE4_IMPLEMENTATION_PROGRESS.md) is historical.
+
+**November 30 grounding review:** the [Phase 3 diagnosis report](PHASE3_GROUNDING_DIAGNOSIS_REPORT.md)
+contains 24 authentic release excerpts, current-code replay and live local retrieval
+evidence, Jev schema alignment, prior-experiment findings and the proposed recovery
+logic. It is for Harel's review before implementation; historical model receipts,
+fresh retrieval and proposed behavior are explicitly separated.
 
 **November 30 audit:** [Harel's MS4 audit](audit/audit-harel.md) is Finished,
 with Harel as the sole reviewer and all 38 observations preserved. The

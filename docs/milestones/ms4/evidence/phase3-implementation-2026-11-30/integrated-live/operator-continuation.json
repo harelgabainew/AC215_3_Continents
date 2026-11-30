@@ -1,0 +1,5 @@
+{
+  "at": "2026-11-30T19:50:11.951574+00:00",
+  "reason": "Continue only unstarted declared cases. Failed headline is retained and will not be repeated. No budget, input or production-code changes.",
+  "runner_sha256": "1b06291972f81443566cd7cf307268d8330fceb9ac879d3d043c28541af6d178"
+}

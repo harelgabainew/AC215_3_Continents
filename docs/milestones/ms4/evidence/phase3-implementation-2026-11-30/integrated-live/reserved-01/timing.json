@@ -1,0 +1,14 @@
+{
+  "case": "reserved-01",
+  "id": "a1d65e13dc64559cb3e1256a045b0db9",
+  "status": "failed",
+  "elapsed_seconds": 0.18711153000185732,
+  "usage": {},
+  "error": null,
+  "counts": {
+    "jev": 0,
+    "retrieval": 2,
+    "generation": 0,
+    "fred": 0
+  }
+}

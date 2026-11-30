@@ -1,5 +1,45 @@
 {
   "$defs": {
+    "DiscussionFocus": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "kind": {
+          "default": "unclear",
+          "enum": [
+            "descriptive",
+            "mixed",
+            "normative",
+            "unclear"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DiscussionFocus",
+      "type": "object"
+    },
     "DiscussionSource": {
       "additionalProperties": false,
       "properties": {
@@ -41,26 +81,102 @@
       ],
       "title": "DiscussionSource",
       "type": "object"
+    },
+    "PreparationContext": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "supplied_source_context",
+            "user_answer"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "source_id",
+        "origin"
+      ],
+      "title": "PreparationContext",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "discussion-1.0",
       "default": "discussion-1.0",
+      "enum": [
+        "discussion-1.0",
+        "discussion-2.0"
+      ],
       "title": "Schema Version",
       "type": "string"
     },
     "main_post": {
-      "$ref": "#/$defs/DiscussionSource"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiscussionSource"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
     },
     "comments": {
       "items": {
         "$ref": "#/$defs/DiscussionSource"
       },
-      "maxItems": 4,
+      "maxItems": 5,
       "title": "Comments",
       "type": "array"
+    },
+    "focus": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiscussionFocus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "facts_only": {
+      "default": false,
+      "title": "Facts Only",
+      "type": "boolean"
+    },
+    "context": {
+      "items": {
+        "$ref": "#/$defs/PreparationContext"
+      },
+      "maxItems": 40,
+      "title": "Context",
+      "type": "array"
+    },
+    "suggest_focus": {
+      "default": false,
+      "title": "Suggest Focus",
+      "type": "boolean"
     },
     "reference_date": {
       "anyOf": [
@@ -80,9 +196,6 @@
       "type": "string"
     }
   },
-  "required": [
-    "main_post"
-  ],
   "title": "DiscussionRequest",
   "type": "object"
 }

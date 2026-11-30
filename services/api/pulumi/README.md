@@ -179,3 +179,7 @@ works only without `authStack`.
 Stack files (`Pulumi.<stack>.yaml`) contain configuration and encrypted secret
 values. Commit secret values only in their Pulumi-encrypted form.
 `pulumi destroy` removes the service, secrets, service account and repository.
+
+## Phase 4 preparation switches
+
+`discussionPreparationEnabled` and `claimPreparationEnabled` default false. Both use the existing private worker, queue, reconciler and named database. Enabled preparation requires dispatch, an unpaused reconciler and hosted generation configuration, independently of role synthesis. API and worker share flags and preparation budgets. Follow the [preview/activation/rollback runbook](../../../infra/runbooks/preparation-rollout.md); current verification is offline, with no cloud apply.

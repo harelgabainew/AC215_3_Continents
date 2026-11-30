@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "claim_id": "C2",
+    "claim_text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+    "metric": "Unemployment Rate",
+    "series_id": "UNRATE",
+    "geography": "United States",
+    "period_a": "2024-02-01",
+    "period_b": "2024-02-01",
+    "aggregation": "Exact observation comparison",
+    "transformation": "absolute_change",
+    "comparison_basis": "point",
+    "operator": "equal",
+    "claimed_quantity": null,
+    "claimed_quantity_unit": null,
+    "unit": "Percent",
+    "unresolved_fields": [],
+    "parser_version": "reviewed-preparation-2",
+    "resolved_periods": [],
+    "temporal_issue": null,
+    "verification_check": {
+      "kind": "value",
+      "left": {
+        "series": [
+          "UNRATE"
+        ],
+        "transform": "level",
+        "magnitude": false,
+        "daily": null
+      },
+      "right": null,
+      "periods": [
+        "2024-02"
+      ],
+      "operator": "equal",
+      "quantity": "3.9",
+      "measure": "absolute",
+      "scale": "1",
+      "direction": 1,
+      "range_ties": null
+    }
+  },
+  "required": [
+    [
+      "UNRATE",
+      "2024-02-01"
+    ]
+  ],
+  "observations": [
+    {
+      "observation_id": "UNRATE:2024-02-01",
+      "series_id": "UNRATE",
+      "date": "2024-02-01",
+      "value": "3.9",
+      "units": "Percent",
+      "source": "FRED series/observations API",
+      "provider": "FRED / U.S. Bureau of Labor Statistics",
+      "acquired_at": "2026-11-30T20:02:46.393452Z",
+      "realtime_start": "2026-11-30",
+      "realtime_end": "2026-11-30",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "geography": "United States",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+      "snapshot_id": null,
+      "vintage_date": null
+    }
+  ]
+}

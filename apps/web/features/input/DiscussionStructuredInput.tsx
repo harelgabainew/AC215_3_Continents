@@ -62,7 +62,7 @@ export default function DiscussionStructuredInput({
   }
   function loadExample() {
     const example = structuredClone(DISCUSSION_EXAMPLE);
-    setPost(example.main_post);
+    setPost(example.main_post!);
     setComments(example.comments);
     setReference(example.reference_date ?? '');
     setTimeZone(example.time_zone);
@@ -83,7 +83,7 @@ export default function DiscussionStructuredInput({
       time_zone: timeZone,
     };
     const tooLong = tokenProblem(
-      [payload.main_post, ...payload.comments],
+      [payload.main_post!, ...payload.comments],
       capabilities
         ? {
             sourceTokens: capabilities.limits.max_source_tokens,
@@ -108,7 +108,22 @@ export default function DiscussionStructuredInput({
       return;
     }
     setError('');
-    await onSubmit(payload);
+    await onSubmit(
+      capabilities?.preparation_enabled
+        ? {
+            ...payload,
+            schema_version: 'discussion-2.0',
+            focus: {
+              text: payload.main_post!.text,
+              source_id: payload.main_post!.id,
+              kind: 'unclear',
+            },
+            facts_only: false,
+            suggest_focus: false,
+            context: [],
+          }
+        : payload,
+    );
   }
   return (
     <form className="discussion-input" onSubmit={(event) => void submit(event)}>

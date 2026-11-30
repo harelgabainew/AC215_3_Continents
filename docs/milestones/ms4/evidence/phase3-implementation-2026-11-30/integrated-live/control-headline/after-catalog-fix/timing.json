@@ -1,0 +1,20 @@
+{
+  "case": "control-headline",
+  "round": "corrected-candidate",
+  "id": "a05fdd561219a97d97f8f777906e960b",
+  "status": "failed",
+  "elapsed_seconds": 92.35854649099929,
+  "usage": {
+    "generation_calls": 8,
+    "input_tokens": 57559,
+    "output_tokens": 56687,
+    "jev_calls": 4
+  },
+  "error": null,
+  "counts": {
+    "jev": 2,
+    "retrieval": 2,
+    "generation": 2,
+    "fred": 0
+  }
+}

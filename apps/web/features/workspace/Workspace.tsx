@@ -9,8 +9,24 @@ import AccountControl from '@/features/auth/AccountControl';
 import InputScreen from '@/features/input/InputScreen';
 import DiscussionLiveWorkspace from '@/features/discussion/DiscussionLiveWorkspace';
 import { useWorkspace } from '@/state/use-workspace';
+import { useEffect, useState } from 'react';
+import { preparationEnabled } from '@/api/preparation-client';
+import PreparationWorkspace from '@/features/input/PreparationWorkspace';
 export default function Workspace() {
   const workspace = useWorkspace();
+  const [preparation, setPreparation] = useState<boolean | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    preparationEnabled(controller.signal).then(
+      (value) => {
+        if (!controller.signal.aborted) setPreparation(value);
+      },
+      () => {
+        if (!controller.signal.aborted) setPreparation(false);
+      },
+    );
+    return () => controller.abort();
+  }, []);
   const {
     mode,
     step,
@@ -89,6 +105,10 @@ export default function Workspace() {
         )}
         {mode === 'discussion_live' ? (
           <DiscussionLiveWorkspace workspace={workspace} />
+        ) : mode === 'claim' && preparation === null ? (
+          <output>Connecting…</output>
+        ) : mode === 'claim' && preparation ? (
+          <PreparationWorkspace workspace={workspace} />
         ) : step === 0 ? (
           <InputScreen workspace={workspace} stepper={stepper} />
         ) : mode === 'claim' && liveAnalysis ? (

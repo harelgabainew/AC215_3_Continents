@@ -1,0 +1,21 @@
+{
+  "case": "control-compound-level",
+  "round": "corrected-candidate",
+  "id": "8aa45176698179d9314ffbda519d9989",
+  "status": "completed",
+  "elapsed_seconds": 20.169882521993713,
+  "usage": {
+    "generation_calls": 3,
+    "input_tokens": 14222,
+    "output_tokens": 5713,
+    "jev_calls": 1,
+    "fred_requests": 3
+  },
+  "error": null,
+  "counts": {
+    "jev": 1,
+    "retrieval": 1,
+    "generation": 1,
+    "fred": 2
+  }
+}

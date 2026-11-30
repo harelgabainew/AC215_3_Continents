@@ -1,5 +1,7 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](docs/milestones/ms4/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.
@@ -89,6 +91,8 @@ or available evidence is insufficient, the system requests clarification or abst
 - [Milestone 3 deliverables](#milestone-3-deliverables)
 - [Milestone 2 deliverables](#milestone-2-deliverables)
 - [Milestone 3: plan and remaining work](#milestone-3-plan-and-remaining-work)
+
+**November 30 local candidate:** the [opt-in Claim clarification flow](docs/architecture/claim-preparation-flow.md) is implemented, with durable answers, receipt reuse and full range calculations. Its [live acceptance remains open](docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md); defaults and cloud deployment are unchanged.
 
 ## Current capabilities and limits
 

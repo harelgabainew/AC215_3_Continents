@@ -1,5 +1,7 @@
 # The Antagonist — living project tracker
 
+**November 30 local Phase 4 candidate:** [Implementation and offline verification](milestones/ms4/PHASE4_IMPLEMENTATION_REPORT.md) connects shared preparation to Discussion, clarification/partial evidence, inferred or selected topics, and private Claim dispatch definitions. Harel deferred real-provider validation; cloud acceptance and Phase 3 grounding quality remain open. The branch work is uncommitted/unpublished and default off. This does not change team assignments or historical audit status.
+
 **November 21 evaluation-set follow-up:** a [40-case synthetic acceptance candidate](../golden_dataset/discussions/acceptance-v1/README.md)
 is frozen with separate proposed annotations, two-reviewer/adjudication records,
 lexical overlap screening and offline scoring safeguards. No provider call was

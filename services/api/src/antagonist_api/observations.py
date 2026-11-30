@@ -97,6 +97,20 @@ class ObservationClient:
             if claim.verification_check
             else [(claim.series_id, group) for group in observation_groups(claim)]
         )
+        if claim.verification_check and claim.verification_check.kind in {"range_high", "range_low"}:
+            # Fetch contiguous monthly/quarterly runs in one request. Keep a
+            # separate run across a YoY gap, so unrequested dates stay rejected.
+            grouped = []
+            for sid, days in requests:
+                day = days[0]
+                step = 1 if CATALOG["series"][sid]["frequency_short"] == "M" else 3
+                previous = grouped[-1][1][-1] if grouped and grouped[-1][0] == sid else None
+                distance = ((int(day[:4]) - int(previous[:4])) * 12 + int(day[5:7]) - int(previous[5:7])) if previous else None
+                if distance == step:
+                    grouped[-1][1].append(day)
+                else:
+                    grouped.append((sid, [day]))
+            requests = grouped
         acquired = datetime.now(UTC)
         realtime = (
             {"realtime_start": self.vintage, "realtime_end": self.vintage}

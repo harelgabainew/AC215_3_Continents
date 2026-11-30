@@ -1,0 +1,18 @@
+{
+  "case": "control-compound-level",
+  "id": "8aa45176698179d9314ffbda519d9989",
+  "status": "failed",
+  "elapsed_seconds": 24.695470088990987,
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 6838,
+    "output_tokens": 3163
+  },
+  "error": null,
+  "counts": {
+    "jev": 0,
+    "retrieval": 2,
+    "generation": 2,
+    "fred": 0
+  }
+}

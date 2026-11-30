@@ -7,10 +7,14 @@ import type {
 export function discussionSourceLabel(
   sourceId: string,
   sources: readonly SourceRecord[],
+  mainSourceId: string | null = sources[0]?.source.id ?? null,
 ): string {
   const index = sources.findIndex((record) => record.source.id === sourceId);
   if (index < 0) return 'Contribution';
-  const position = index === 0 ? 'Main post' : `Comment ${index}`;
+  const position =
+    sourceId === mainSourceId
+      ? 'Main post'
+      : `Comment ${index + (mainSourceId ? 0 : 1)}`;
   return `${sources[index].source.author} · ${position}`;
 }
 
@@ -18,11 +22,16 @@ export function discussionSourceLabel(
 export function discussionCitationLabel(
   citation: DiscussionCitation,
   sources: readonly SourceRecord[],
+  mainSourceId: string | null = sources[0]?.source.id ?? null,
 ): string {
   const source = sources.find(
     (record) => record.source.id === citation.source_id,
   );
-  const author = discussionSourceLabel(citation.source_id, sources);
+  const author = discussionSourceLabel(
+    citation.source_id,
+    sources,
+    mainSourceId,
+  );
   if (citation.kind === 'source') return `${author} · Original statement`;
   const graph = source?.analysis?.argument;
   const index =

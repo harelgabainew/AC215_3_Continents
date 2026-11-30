@@ -910,6 +910,68 @@
 }
 
 /* Coverage is a statement inventory, separate from argument validity and stance. */
+.preparation-evidence {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+.preparation-evidence > .panel {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.preparation-evidence h2,
+.preparation-flow h2 {
+  font-size: 1.15rem;
+  font-weight: 550;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.preparation-evidence blockquote,
+.preparation-flow blockquote {
+  border-left: 2px solid #d5dde7;
+  padding-left: 14px;
+  color: var(--muted);
+  margin: 12px 0 18px;
+  font-size: 0.9rem;
+}
+.preparation-evidence p,
+.preparation-flow .source-card p {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.preparation-evidence details h3 {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin: 18px 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.preparation-evidence table {
+  width: 100%;
+  font-size: 0.8rem;
+  border-collapse: collapse;
+}
+.preparation-evidence :is(th, td) {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.preparation-evidence a {
+  color: #526e8d;
+  text-decoration: underline;
+}
+.preparation-flow .row {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .preparation-evidence > .panel {
+    padding: 18px;
+  }
+}
+
 .evidence-coverage {
   border: 1px solid #e0e5ec;
   background: #fafbfc;

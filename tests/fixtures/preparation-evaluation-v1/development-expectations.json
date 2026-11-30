@@ -1,0 +1,580 @@
+{
+  "official-001-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "PAYEMS change, January to February 2024, 275,000 persons; preserve the thousands-of-persons conversion.",
+    "recovery": "Use the linked release month/year. With the excerpt alone, ask which year February refers to. No new arithmetic operator is needed.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-001-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "PAYEMS change, January to February 2024, 275,000 persons; preserve the thousands-of-persons conversion.",
+    "recovery": "Use the linked release month/year. With the excerpt alone, ask which year February refers to. No new arithmetic operator is needed.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-002-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "Two UNRATE checks: +0.2 percentage points and resulting level 3.9%.",
+    "recovery": "Fix shared-span predicate representation, then inherit the source date. Ask for the year only if absent; do not ask the user to split the sentence. The old experimental change_and_level label is not proof that both elementary operations are unsupported.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-002-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "Two UNRATE checks: +0.2 percentage points and resulting level 3.9%.",
+    "recovery": "Fix shared-span predicate representation, then inherit the source date. Ask for the year only if absent; do not ask the user to split the sentence. The old experimental change_and_level label is not proof that both elementary operations are unsupported.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-003-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "Two UNEMPLOY checks: +334,000 persons and approximately 6.5 million people.",
+    "recovery": "Bind the release period and preserve both quantities, their scales and precision. Ask which period only if the release context is not supplied. A single change check would silently drop the level.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-003-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "Two UNEMPLOY checks: +334,000 persons and approximately 6.5 million people.",
+    "recovery": "Bind the release period and preserve both quantities, their scales and precision. Ask which period only if the release context is not supplied. A single change check would silently drop the level.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-004-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "CIVPART at the stated 62.5% for December 2023, January 2024 and February 2024 under a declared rounding interpretation.",
+    "recovery": "Resolve the source year, then cover every month with a bounded path check or explicit conjunction of level checks. Two endpoints do not prove three consecutive months. A date answer alone does not add this coverage.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-004-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "CIVPART at the stated 62.5% for December 2023, January 2024 and February 2024 under a declared rounding interpretation.",
+    "recovery": "Resolve the source year, then cover every month with a bounded path check or explicit conjunction of level checks. Two endpoints do not prove three consecutive months. A date answer alone does not add this coverage.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-005-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "EMRATIO level 60.1%, separately from the phrase little changed.",
+    "recovery": "Use source date for the exact level. Leave the qualitative predicate unassessed or ask what size of change counts as little; never compile it as exact equality by default.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-005-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "EMRATIO level 60.1%, separately from the phrase little changed.",
+    "recovery": "Use source date for the exact level. Leave the qualitative predicate unassessed or ask what size of change counts as little; never compile it as exact equality by default.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-006-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "CES0500000003: +$0.05 per hour and level $34.57 in February 2024.",
+    "recovery": "Bind the release date, retain both predicates, and normalize five cents to 0.05 dollars. Ask for the year only if missing; unit conversion is the system's responsibility.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-006-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+    ],
+    "meaning": "CES0500000003: +$0.05 per hour and level $34.57 in February 2024.",
+    "recovery": "Bind the release date, retain both predicates, and normalize five cents to 0.05 dollars. Ask for the year only if missing; unit conversion is the system's responsibility.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-007-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIAUCSL relative change from May to June 2024, -0.1%.",
+    "recovery": "Inherit June 2024 from the CPI release; ask the month/year only when that context is unavailable. Preserve the explicit seasonal adjustment and decline sign.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-007-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIAUCSL relative change from May to June 2024, -0.1%.",
+    "recovery": "Inherit June 2024 from the CPI release; ask the month/year only when that context is unavailable. Preserve the explicit seasonal adjustment and decline sign.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-008-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIAUCNS annual change from June 2023 to June 2024, +3.0%; not seasonally adjusted.",
+    "recovery": "Use source context, expand the all-items CPI definition and retain the adjustment qualifier. Today's raw candidates omitted CPIAUCNS; the descriptive expansion found it. Ask target month/year only if still missing.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-008-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIAUCNS annual change from June 2023 to June 2024, +3.0%; not seasonally adjusted.",
+    "recovery": "Use source context, expand the all-items CPI definition and retain the adjustment qualifier. Today's raw candidates omitted CPIAUCNS; the descriptive expansion found it. Ask target month/year only if still missing.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-009-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CUSR0000SETB01 monthly gasoline-index change from May to June 2024, -3.8%.",
+    "recovery": "Use the CPI release's year and component definition. Do not substitute a retail gasoline dollar price merely because it ranks higher. Ask which year only if no source context exists.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-009-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CUSR0000SETB01 monthly gasoline-index change from May to June 2024, -3.8%.",
+    "recovery": "Use the CPI release's year and component definition. Do not substitute a retail gasoline dollar price merely because it ranks higher. Ask which year only if no source context exists.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-010-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIENGSL monthly energy CPI change from May to June 2024, -2.0%.",
+    "recovery": "Bind the release month and energy CPI definition; the broad word energy is not an unrestricted commodity index. Ask which month/year only without attributable context.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-010-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIENGSL monthly energy CPI change from May to June 2024, -2.0%.",
+    "recovery": "Bind the release month and energy CPI definition; the broad word energy is not an unrestricted commodity index. Ask which month/year only without attributable context.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-011-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIUFDSL monthly food CPI change from May to June 2024, +0.2%.",
+    "recovery": "Use release context and the food CPI definition, not a global food commodity measure. The correct series is present today; additional ranking alone does not resolve the date.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-011-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIUFDSL monthly food CPI change from May to June 2024, +0.2%.",
+    "recovery": "Use release context and the food CPI definition, not a global food commodity measure. The correct series is present today; additional ranking alone does not resolve the date.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-012-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPILFESL monthly core CPI change from May to June 2024, +0.1%.",
+    "recovery": "Bind all items less food and energy to CPI through this release. Core PCE is a distinct definition even when both appear in candidates. Ask year/context only if actually absent.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-012-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPILFESL monthly core CPI change from May to June 2024, +0.1%.",
+    "recovery": "Bind all items less food and energy to CPI through this release. Core PCE is a distinct definition even when both appear in candidates. Ask year/context only if actually absent.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-013-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIUFDNS food CPI annual change to June 2024, +2.2%.",
+    "recovery": "Bind release date and annual/adjustment meaning. The experimental planner selected CPIUFDNS but its definition review rejected the fit; investigate that disagreement before asking for information already in the source.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-013-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+    ],
+    "meaning": "CPIUFDNS food CPI annual change to June 2024, +2.2%.",
+    "recovery": "Bind release date and annual/adjustment meaning. The experimental planner selected CPIUFDNS but its definition review rejected the fit; investigate that disagreement before asking for information already in the source.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-014-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PI dollar change +$50.4 billion and relative monthly change +0.2%, May to June 2024.",
+    "recovery": "Retain two predicates and distinguish annual-rate dollar levels from the quoted monthly growth. The experimental planner selected only one change and had operation uncertainty despite no missing fields. Fix coverage; ask year only when absent.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-014-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PI dollar change +$50.4 billion and relative monthly change +0.2%, May to June 2024.",
+    "recovery": "Retain two predicates and distinguish annual-rate dollar levels from the quoted monthly growth. The experimental planner selected only one change and had operation uncertainty despite no missing fields. Fix coverage; ask year only when absent.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-015-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEPI monthly price-index change +0.1%, May to June 2024.",
+    "recovery": "Repair ordinary PCE acronym handling in retrieval and grounding; today's original query returned spending series PCE only. Expand by definition, validate the explicit 0.1 literal, then bind release dates. Do not ask the user to restate the number.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-015-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEPI monthly price-index change +0.1%, May to June 2024.",
+    "recovery": "Repair ordinary PCE acronym handling in retrieval and grounding; today's original query returned spending series PCE only. Expand by definition, validate the explicit 0.1 literal, then bind release dates. Do not ask the user to restate the number.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-016-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEPILFE monthly core PCE price-index change +0.2%, May to June 2024.",
+    "recovery": "Use source context and review the full excluding-food-and-energy definition. Keep table 5 as a document reference, not a quantity or date. The old planner had no missing fields but a low metric score; that is not automatically a user-context question.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-016-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEPILFE monthly core PCE price-index change +0.2%, May to June 2024.",
+    "recovery": "Use source context and review the full excluding-food-and-energy definition. Keep table 5 as a document reference, not a quantity or date. The old planner had no missing fields but a low metric score; that is not automatically a user-context question.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-017-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "DSPIC96 real disposable personal income change +0.1%, May to June 2024.",
+    "recovery": "Expand DPI from the supplied source meaning and retrieve the exact real disposable-income measure. Today's raw search omitted it; the expanded query found it. Never replace disposable income with overall real personal income. Ask year only if absent.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-017-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "DSPIC96 real disposable personal income change +0.1%, May to June 2024.",
+    "recovery": "Expand DPI from the supplied source meaning and retrieve the exact real disposable-income measure. Today's raw search omitted it; the expanded query found it. Never replace disposable income with overall real personal income. Ask year only if absent.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-018-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEC96 real consumption change +0.2%, May to June 2024.",
+    "recovery": "Preserve real expenditures, not prices or nominal PCE. Today's raw candidates omitted PCEC96; the expansion found it. The baseline reports unsupported_scope with reason single, losing the actual calculation failure. This ordinary relative change needs recovery, not an invented new operator.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-018-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEC96 real consumption change +0.2%, May to June 2024.",
+    "recovery": "Preserve real expenditures, not prices or nominal PCE. Today's raw candidates omitted PCEC96; the expansion found it. The baseline reports unsupported_scope with reason single, losing the actual calculation failure. This ordinary relative change needs recovery, not an invented new operator.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-019-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PSAVE level $703.0 billion in June 2024 using the release's measure/frequency.",
+    "recovery": "Use the release period and compare full PSAVE/PMSAVE definitions. Both are returned today; the prior planner's high-confidence PMSAVE selection was wrong against the annotated release reading. Ask year only when absent; a confidence threshold alone is insufficient.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-019-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PSAVE level $703.0 billion in June 2024 using the release's measure/frequency.",
+    "recovery": "Use the release period and compare full PSAVE/PMSAVE definitions. Both are returned today; the prior planner's high-confidence PMSAVE selection was wrong against the annotated release reading. Ask year only when absent; a confidence threshold alone is insufficient.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-020-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEPI annual change from June 2023 to June 2024, +2.5%.",
+    "recovery": "Resolve the target year from the release and derive the same month one year earlier. Exclude table 7 from numeric operands. Preserve yearly versus monthly growth; no new year-over-year arithmetic is required.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-020-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+    ],
+    "meaning": "PCEPI annual change from June 2023 to June 2024, +2.5%.",
+    "recovery": "Resolve the target year from the release and derive the same month one year earlier. Exclude table 7 from numeric operands. Preserve yearly versus monthly growth; no new year-over-year arithmetic is required.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-021-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Real GDP quarterly annualized growth, Q2 2024, +3.0%; evaluate GDPC1 levels or the correctly defined published rate A191RL1Q225SBEA.",
+    "recovery": "The period is already complete. Fix (GDP) being treated as a deliberate nominal ID, then validate either a published-rate level check or a supported annualization of real levels. Do not ask for a date or annualize a published growth rate twice.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-021-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Real GDP quarterly annualized growth, Q2 2024, +3.0%; evaluate GDPC1 levels or the correctly defined published rate A191RL1Q225SBEA.",
+    "recovery": "The period is already complete. Fix (GDP) being treated as a deliberate nominal ID, then validate either a published-rate level check or a supported annualization of real levels. Do not ask for a date or annualize a published growth rate twice.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-022-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Current-dollar GDP in Q2 2024: +5.6% annualized, +$392.6 billion and level $29.02 trillion.",
+    "recovery": "Bind the release year, retain all three predicates and normalize scales. Separate dollar-level changes from annualized percent growth. Adding only a date or checking only one number cannot verify the whole sentence.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-022-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Current-dollar GDP in Q2 2024: +5.6% annualized, +$392.6 billion and level $29.02 trillion.",
+    "recovery": "Bind the release year, retain all three predicates and normalize scales. Separate dollar-level changes from annualized percent growth. Adding only a date or checking only one number cannot verify the whole sentence.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-023-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Quarterly PCE price-index growth +2.5% plus equality with the previous estimate; annotated price-index series PCECTPI.",
+    "recovery": "Use the GDP release's quarter/frequency, fix PCE abbreviation binding, and recover the quarterly candidate (found by today's expansion). Keep same as previous estimate as a separate cross-vintage predicate; ordinary growth verification does not establish that revision claim.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-023-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Quarterly PCE price-index growth +2.5% plus equality with the previous estimate; annotated price-index series PCECTPI.",
+    "recovery": "Use the GDP release's quarter/frequency, fix PCE abbreviation binding, and recover the quarterly candidate (found by today's expansion). Keep same as previous estimate as a separate cross-vintage predicate; ordinary growth verification does not establish that revision claim.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-024-raw": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Real GDI annualized change in Q2 2024, +3.4%; no annotated supported series ID in this frozen experiment catalog.",
+    "recovery": "Do not substitute nominal GDI or GDP. Verify catalog coverage and representation first; report a supported-definition limit if unresolved. The complete source period can be inherited, but asking for dates cannot supply the missing measure. This does not claim FRED globally lacks real GDI.",
+    "context_supplied": false,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "official-024-context": {
+    "annotation_status": "analyst_development_annotation",
+    "source_urls": [
+      "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+    ],
+    "meaning": "Real GDI annualized change in Q2 2024, +3.4%; no annotated supported series ID in this frozen experiment catalog.",
+    "recovery": "Do not substitute nominal GDI or GDP. Verify catalog coverage and representation first; report a supported-definition limit if unresolved. The complete source period can be inherited, but asking for dates cannot supply the missing measure. This does not claim FRED globally lacks real GDI.",
+    "context_supplied": true,
+    "baseline_is_not_gold": true,
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-false-level": {
+    "annotation_status": "authored_development_control",
+    "meaning": "A clear false quantity must reach verification, not be repaired to a true number.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-explicit-conflict": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Retain the deliberate nominal-ID versus real-definition conflict.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-table-number": {
+    "annotation_status": "authored_development_control",
+    "meaning": "0.2 is the quantity; 5 is not a second amount.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-compound-level": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Retain independent change and level predicates with shared source evidence.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-headline": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Retain annual growth and interval predicates; resolve intended metric/month, not the publication date alone.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-quotation": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Do not attribute the quoted numerical assertion to the speaker as an endorsed fact.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-negation": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Preserve negation; do not silently change it to a decrease.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-unsupported-revision": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Preserve the revision predicate and report unsupported calculation/missing vintage context.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-vague-tolerance": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Retain the exact level; little changed is not exact equality.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  },
+  "control-scope-gap": {
+    "annotation_status": "authored_development_control",
+    "meaning": "Do not substitute nationwide unemployment for an unavailable population definition.",
+    "numerical_verdict": "not_labeled_requires_explicit_vintage"
+  }
+}

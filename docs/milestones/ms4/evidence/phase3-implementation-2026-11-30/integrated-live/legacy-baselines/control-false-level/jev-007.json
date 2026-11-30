@@ -1,0 +1,563 @@
+{
+  "stage": "calculation",
+  "request": {
+    "state": {
+      "claim": "The US unemployment rate was 95 percent in April 2020",
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "series_candidates": {
+        "UNRATE": {
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "United States",
+          "definition_excerpt": "The unemployment rate represents the number of unemployed as a percentage of the labor force. Labor force data are restricted to people 16 years of age and older, who currently reside in 1 of the 50 states or the District of Columbia, who do not reside in institutions (e.g., penal and mental facilities, homes for the aged), and who are not on active duty in the Armed Forces.\r\n\r\nThis rate is also defined as the U-3 measure of labor underutilization.\r\n\r\nThe series comes from the 'Current Population Survey (Household Survey)'\r\n\r\nThe source code is: LNS14000000",
+          "reviewed_aliases": [
+            "U.S. unemployment rate",
+            "US unemployment rate",
+            "United States unemployment rate",
+            "U.S. seasonally adjusted unemployment rate",
+            "unemployment rate",
+            "unemployment"
+          ]
+        },
+        "UEMPLT5": {
+          "title": "Number Unemployed for Less Than 5 Weeks",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS13008396",
+          "reviewed_aliases": []
+        },
+        "U4RATE": {
+          "title": "Total Unemployed Plus Discouraged Workers, as a Percent of the Civilian Labor Force Plus Discouraged Workers (U-4)",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS13327707",
+          "reviewed_aliases": []
+        },
+        "LNS14000024": {
+          "title": "Unemployment Rate - 20 Yrs. & over",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS14000024",
+          "reviewed_aliases": []
+        },
+        "U6RATE": {
+          "title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS13327709",
+          "reviewed_aliases": []
+        },
+        "UNEMPLOY": {
+          "title": "Unemployment Level",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\r\nThe source code is: LNS13000000\r\n\r\nThe Unemployment Level is the aggregate measure of people currently unemployed in the US. Someone in the labor force is defined as unemployed if they were not employed during the survey reference week, were available for work, and made at least one active effort to find a job during the 4-week survey period. \r\n\r\nThe Unemployment Level is collected in the CPS and published by the BLS. It is provided on a monthly basis, so this data is used in part by macroeconomists as an initial economic indicator of current trends. The Unemployment Level helps government agencies, financial markets, ",
+          "reviewed_aliases": []
+        },
+        "CGBD2534": {
+          "title": "Unemployment Rate - College Graduates - Bachelor's Degree, 25 to 34 years",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The unemployment rate represents the number unemployed as a percent of the labor force.\n\nThe series comes from the 'Current Population Survey (Household Survey)'.",
+          "reviewed_aliases": []
+        },
+        "UEMP15OV": {
+          "title": "Number Unemployed for 15 Weeks & over",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS13008516",
+          "reviewed_aliases": []
+        },
+        "UEMP27OV": {
+          "title": "Number Unemployed for 27 Weeks & over",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS13008636",
+          "reviewed_aliases": []
+        },
+        "UEMP15T26": {
+          "title": "Number Unemployed for 15-26 Weeks",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "frequency_short": "M",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "geography": "As defined by the FRED series",
+          "definition_excerpt": "The series comes from the 'Current Population Survey (Household Survey)'\n\nThe source code is: LNS13008876",
+          "reviewed_aliases": []
+        }
+      },
+      "metric_options": {
+        "UNRATE": {
+          "series": [
+            "UNRATE"
+          ],
+          "title": "Unemployment Rate"
+        },
+        "UEMPLT5": {
+          "series": [
+            "UEMPLT5"
+          ],
+          "title": "Number Unemployed for Less Than 5 Weeks"
+        },
+        "U4RATE": {
+          "series": [
+            "U4RATE"
+          ],
+          "title": "Total Unemployed Plus Discouraged Workers, as a Percent of the Civilian Labor Force Plus Discouraged Workers (U-4)"
+        },
+        "LNS14000024": {
+          "series": [
+            "LNS14000024"
+          ],
+          "title": "Unemployment Rate - 20 Yrs. & over"
+        },
+        "U6RATE": {
+          "series": [
+            "U6RATE"
+          ],
+          "title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)"
+        },
+        "UNEMPLOY": {
+          "series": [
+            "UNEMPLOY"
+          ],
+          "title": "Unemployment Level"
+        },
+        "CGBD2534": {
+          "series": [
+            "CGBD2534"
+          ],
+          "title": "Unemployment Rate - College Graduates - Bachelor's Degree, 25 to 34 years"
+        },
+        "UEMP15OV": {
+          "series": [
+            "UEMP15OV"
+          ],
+          "title": "Number Unemployed for 15 Weeks & over"
+        },
+        "UEMP27OV": {
+          "series": [
+            "UEMP27OV"
+          ],
+          "title": "Number Unemployed for 27 Weeks & over"
+        },
+        "UEMP15T26": {
+          "series": [
+            "UEMP15T26"
+          ],
+          "title": "Number Unemployed for 15-26 Weeks"
+        },
+        "none": {
+          "series": [],
+          "meaning": "The full measure does not match available definitions, is absent, or cannot be disambiguated among these options."
+        }
+      },
+      "user_explicit_series_ids": [],
+      "task": "Interpret one economic claim using its complete wording and retrieved metadata. Do not evaluate its truth.",
+      "reviewed_project_metric_conventions": [
+        {
+          "text": "unemployment rate",
+          "start": 7,
+          "end": 24,
+          "reading": {
+            "pattern": "(?:overall unemployment(?: rate)?|unemployment rate|unemployment)",
+            "series": [
+              "UNRATE"
+            ]
+          }
+        }
+      ],
+      "original_argument": "The US unemployment rate was 95 percent in April 2020.",
+      "focus_statement": {
+        "text": "The US unemployment rate was 95 percent in April 2020",
+        "start": 0,
+        "end": 53,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self"
+      },
+      "explicit_context": {},
+      "resolved_source_selections": {
+        "scope": {
+          "choice": "single",
+          "probability": 1.0,
+          "selected_option": "One historical comparison, level/threshold assertion, change amount or reviewed sign/binary assertion."
+        },
+        "period_count": {
+          "choice": "one",
+          "probability": 1.0,
+          "selected_option": "One observation period."
+        },
+        "metric0": {
+          "choice": "UNRATE",
+          "probability": 1.0,
+          "selected_option": {
+            "series": [
+              "UNRATE"
+            ],
+            "title": "Unemployment Rate"
+          }
+        },
+        "metric1": {
+          "choice": "none",
+          "probability": 0.83,
+          "selected_option": {
+            "series": [],
+            "meaning": "The full measure does not match available definitions, is absent, or cannot be disambiguated among these options."
+          }
+        },
+        "extract_quantity": {
+          "choice": "q0",
+          "probability": 0.99,
+          "selected_option": {
+            "text": "95",
+            "start": 29,
+            "end": 31,
+            "quantity": "95",
+            "scale": "1",
+            "scaled_quantity": "95"
+          }
+        },
+        "extract_unit_start": {
+          "choice": "t6",
+          "probability": 0.54,
+          "selected_option": {
+            "text": "percent",
+            "start": 32,
+            "end": 39
+          }
+        },
+        "extract_unit_end": {
+          "choice": "t6",
+          "probability": 0.87,
+          "selected_option": {
+            "text": "percent",
+            "start": 32,
+            "end": 39
+          }
+        },
+        "extract_unit_concept": {
+          "choice": "relative_percent",
+          "probability": 1.0,
+          "selected_option": "The literal unit is percent or %, including a percentage level such as 6.50%. The operation determines level versus relative change; this label does not."
+        },
+        "extract_p0_date": {
+          "choice": "d0",
+          "probability": 1.0,
+          "selected_option": {
+            "start": 43,
+            "end": 53,
+            "text": "April 2020",
+            "kind": "month",
+            "period": "2020-04"
+          }
+        },
+        "extract_p1_date": {
+          "choice": "none",
+          "probability": 0.99,
+          "selected_option": "No such observation date is stated."
+        }
+      }
+    },
+    "questions": {
+      "relation": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. What relationship does the claim explicitly assert about its comparison TARGET relative to its reference/baseline? Read the direction words: increased/rose/higher/larger means higher; decreased/fell/lower/smaller means lower; equal/unchanged means same. Do not reverse this word-level relation for source mention order; a separate question identifies the target operand.",
+        "criteria": {
+          "higher": "The target value is stated to be larger.",
+          "lower": "The target value is stated to be smaller.",
+          "same": "The values are equal.",
+          "none": "No comparison relation is stated or applicable."
+        }
+      },
+      "comparison_target": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. Which SOURCE-MENTIONED operand is the TARGET described by the comparison direction? For a temporal comparison, operands are the first and second date mentions. For a two-metric comparison, operands are the first and second economic measures. 'A was higher than B' describes A; 'increased from A to B' describes B; 'compared with A, B was lower' describes B. Use source mention order, not chronological sorting. Equality can use the first operand as target.",
+        "criteria": {
+          "p0": "The FIRST source-mentioned period or metric is the target.",
+          "p1": "The SECOND source-mentioned period or metric is the target.",
+          "none": "No two-operand comparison applies or its roles are unclear."
+        }
+      },
+      "amount_comparator": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. Classify explicit comparison wording ONLY, separately from number rounding policy. Use measured for plain 'was 3.9%' or 'rose 2%'. For an explicitly stated amount, do not replace it with a sign-only statement.",
+        "criteria": {
+          "measured": "Plain reported measurement/change amount without an explicit inequality, exactly, or approximately.",
+          "about": "Explicit approximately/about/roughly.",
+          "equal": "Explicit exactly/equal to.",
+          "gt": "Explicit above/more than/exceeded/topped.",
+          "lt": "Explicit below/less than.",
+          "none": "No numeric comparison."
+        }
+      },
+      "change_direction": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. For a change assertion (including year-over-year direction without an amount), is the named measure asserted to increase, decrease or stay unchanged? Read baseline-to-target, not token order.",
+        "criteria": {
+          "increase": "Increase/gain/rise/growth.",
+          "decrease": "Decrease/loss/fall/shrinkage.",
+          "unchanged": "No change/equal values.",
+          "none": "No change assertion applies."
+        }
+      },
+      "change_baseline": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. For an amount-of-change claim, which source-mentioned period is the stated starting/baseline period? For other forms this answer is ignored.",
+        "criteria": {
+          "p0": "First-mentioned period.",
+          "p1": "Second-mentioned period.",
+          "previous_month": "Only the target month is named; the assertion is a month-to-month change.",
+          "none": "Not stated or not applicable."
+        }
+      },
+      "implicit_amount": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. If no literal numeric amount is stated, does a known operation itself specify a threshold or magnitude? Choose none for ordinary higher/lower/unchanged comparisons.",
+        "criteria": {
+          "none": "No implicit numeric operation.",
+          "zero_below": "A balance/series is negative, below zero, or a yield spread is inverted.",
+          "zero_above": "A balance/series is positive, above zero.",
+          "binary_one": "A recession indicator states recession occurred (indicator equals one).",
+          "double": "The series doubled: a 100 percent relative increase.",
+          "half": "The stated change is half/half the baseline: 50 percent relative change."
+        }
+      },
+      "calculation": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Interpret the user's wording, regardless of whether its numerical assertion is true. Choose ONE complete calculation. Comparing two inflation rates is compare_yoy; a price LEVEL increasing by X percent is change_level. 'Inflation above X percent' is value_yoy unless an already-published inflation rate is the selected series. Two explicit dates use compare/change, even when exactly a year apart. 'Year to June' names a June target, not an annual average. A deficit 'larger' means a larger positive magnitude, not a larger signed balance. Do not infer causation or drop amounts.",
+        "criteria": {
+          "compare_level": {
+            "form": "compare",
+            "interpretation": "Compare one metric at TWO explicitly stated observation periods; no numeric change amount.",
+            "metric_reading": "Published values directly; published rate series already are rates."
+          },
+          "compare_yoy": {
+            "form": "compare",
+            "interpretation": "Compare one metric at TWO explicitly stated observation periods; no numeric change amount.",
+            "metric_reading": "Year-over-year percentage rate computed FROM monthly LEVEL data, such as inflation from a price index."
+          },
+          "compare_magnitude": {
+            "form": "compare",
+            "interpretation": "Compare one metric at TWO explicitly stated observation periods; no numeric change amount.",
+            "metric_reading": "Negate a signed deficit balance to describe its positive magnitude."
+          },
+          "compare_magnitude_yoy": {
+            "form": "compare",
+            "interpretation": "Compare one metric at TWO explicitly stated observation periods; no numeric change amount.",
+            "metric_reading": "Year-over-year rate of a signed-balance magnitude."
+          },
+          "value_level": {
+            "form": "value",
+            "interpretation": "Compare a metric at ONE stated period with a number, zero/sign or binary value.",
+            "metric_reading": "Published values directly; published rate series already are rates."
+          },
+          "value_yoy": {
+            "form": "value",
+            "interpretation": "Compare a metric at ONE stated period with a number, zero/sign or binary value.",
+            "metric_reading": "Year-over-year percentage rate computed FROM monthly LEVEL data, such as inflation from a price index."
+          },
+          "value_magnitude": {
+            "form": "value",
+            "interpretation": "Compare a metric at ONE stated period with a number, zero/sign or binary value.",
+            "metric_reading": "Negate a signed deficit balance to describe its positive magnitude."
+          },
+          "value_magnitude_yoy": {
+            "form": "value",
+            "interpretation": "Compare a metric at ONE stated period with a number, zero/sign or binary value.",
+            "metric_reading": "Year-over-year rate of a signed-balance magnitude."
+          },
+          "change_level": {
+            "form": "change",
+            "interpretation": "Calculate an amount of change between a baseline and target, then compare its magnitude with a number.",
+            "metric_reading": "Published values directly; published rate series already are rates."
+          },
+          "change_yoy": {
+            "form": "change",
+            "interpretation": "Calculate an amount of change between a baseline and target, then compare its magnitude with a number.",
+            "metric_reading": "Year-over-year percentage rate computed FROM monthly LEVEL data, such as inflation from a price index."
+          },
+          "change_magnitude": {
+            "form": "change",
+            "interpretation": "Calculate an amount of change between a baseline and target, then compare its magnitude with a number.",
+            "metric_reading": "Negate a signed deficit balance to describe its positive magnitude."
+          },
+          "change_magnitude_yoy": {
+            "form": "change",
+            "interpretation": "Calculate an amount of change between a baseline and target, then compare its magnitude with a number.",
+            "metric_reading": "Year-over-year rate of a signed-balance magnitude."
+          },
+          "cross_level": {
+            "form": "cross",
+            "interpretation": "Compare two different metrics at ONE stated period; no numeric difference amount.",
+            "metric_reading": "Published values directly; published rate series already are rates."
+          },
+          "cross_yoy": {
+            "form": "cross",
+            "interpretation": "Compare two different metrics at ONE stated period; no numeric difference amount.",
+            "metric_reading": "Year-over-year percentage rate computed FROM monthly LEVEL data, such as inflation from a price index."
+          },
+          "annual_mean": "Explicit comparison of calendar-year averages of monthly observations.",
+          "prior_year_level": "Only ONE target month is stated and says a LEVEL rose/fell from a year earlier WITHOUT a numeric amount. Code supplies the prior-year baseline. Never choose for TWO explicitly stated dates.",
+          "unsupported": {
+            "form": "other",
+            "interpretation": "Cannot preserve the complete claim with a supported calculation.",
+            "metric_reading": "Published values directly; published rate series already are rates."
+          }
+        }
+      },
+      "definition_fit": {
+        "type": "choice",
+        "instructions": "Populate ONLY the target claim in state.claim. Other clauses in original_argument are context, never additional operands or extra claims. Bracketed inherited context supplies explicitly linked source information for this same target; it is not a second assertion. Apply the project metric conventions in state.reviewed_project_metric_conventions ONLY if the FULL user definition matches: preserve country, population, frequency and other qualifiers. Bare inflation uses the specified CPI alternatives with yoy transformation; a CPI level is not inflation. A reviewed alternatives list means retain those unresolved readings together; do not arbitrarily pick one. Longer phrase matches supersede generic substrings. These conventions never license dropping extra qualifiers or substituting a subgroup with the general population. Check ENTITY DEFINITIONS ONLY, not claim truth, dates, quantities, calculation, probabilities, or extraction completeness. Consider metric0 and any NONEMPTY metric1 in resolved_source_selections; metric1=none is normal for one measure. Compare the selected series' titles/definitions with the claim's stated geography, population/age range, seasonal adjustment and real/nominal basis. A broader age range cannot stand for a narrower group, even if they overlap. An explicit ID contradicting its prose is incompatible. Do not demand a seasonal adjustment the user did not specify. Return unresolved ONLY if metric0 itself is none. A numerical assertion can be false and still refer to the correct entity.",
+        "criteria": {
+          "yes": "Selected nonempty metric definitions match the entity the user describes; no stated qualifier is contradicted.",
+          "no": "A specific stated entity qualifier is contradicted or replaced by a different population/measure.",
+          "unresolved": "No first metric was selected."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "relation": {
+        "type": "choice",
+        "choice": "same",
+        "confidence": 0.67,
+        "probabilities": {
+          "higher": 0.0,
+          "lower": 0.0,
+          "same": 0.75,
+          "none": 0.25
+        }
+      },
+      "comparison_target": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.8,
+        "probabilities": {
+          "p0": 0.13,
+          "p1": 0.0,
+          "none": 0.87
+        }
+      },
+      "amount_comparator": {
+        "type": "choice",
+        "choice": "measured",
+        "confidence": 0.87,
+        "probabilities": {
+          "measured": 0.89,
+          "about": 0.0,
+          "equal": 0.11,
+          "gt": 0.0,
+          "lt": 0.0,
+          "none": 0.0
+        }
+      },
+      "change_direction": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.85,
+        "probabilities": {
+          "increase": 0.0,
+          "decrease": 0.0,
+          "unchanged": 0.11,
+          "none": 0.89
+        }
+      },
+      "change_baseline": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.65,
+        "probabilities": {
+          "p0": 0.25,
+          "p1": 0.0,
+          "previous_month": 0.01,
+          "none": 0.74
+        }
+      },
+      "implicit_amount": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.96,
+        "probabilities": {
+          "none": 0.97,
+          "zero_below": 0.0,
+          "zero_above": 0.03,
+          "binary_one": 0.0,
+          "double": 0.0,
+          "half": 0.0
+        }
+      },
+      "calculation": {
+        "type": "choice",
+        "choice": "value_level",
+        "confidence": 1.0,
+        "probabilities": {
+          "compare_level": 0.0,
+          "compare_yoy": 0.0,
+          "compare_magnitude": 0.0,
+          "compare_magnitude_yoy": 0.0,
+          "value_level": 1.0,
+          "value_yoy": 0.0,
+          "value_magnitude": 0.0,
+          "value_magnitude_yoy": 0.0,
+          "change_level": 0.0,
+          "change_yoy": 0.0,
+          "change_magnitude": 0.0,
+          "change_magnitude_yoy": 0.0,
+          "cross_level": 0.0,
+          "cross_yoy": 0.0,
+          "annual_mean": 0.0,
+          "prior_year_level": 0.0,
+          "unsupported": 0.0
+        }
+      },
+      "definition_fit": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 1.0,
+        "probabilities": {
+          "yes": 1.0,
+          "no": 0.0,
+          "unresolved": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 7237,
+      "output_tokens": 516
+    }
+  }
+}

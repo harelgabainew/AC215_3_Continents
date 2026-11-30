@@ -50,11 +50,17 @@ export function SourceDetails({
   onClaim,
   onStatement,
   sources,
+  mainSourceId = sources?.[0]?.source.id ?? null,
+  modern = false,
+  factsOnly = false,
 }: {
   record: SourceRecord;
   onClaim: (sourceId: string, claimId: string) => void;
   onStatement?: (sourceId: string, statementId: string) => void;
   sources?: SourceRecord[];
+  mainSourceId?: string | null;
+  modern?: boolean;
+  factsOnly?: boolean;
 }) {
   const { source, classification, analysis, mentions } = record;
   const extraction = analysis?.argument;
@@ -77,7 +83,7 @@ export function SourceDetails({
         </div>
       </div>
       <p className="source-card-label">
-        {source.reply_to ? 'Original comment' : 'Original main post'}
+        {source.id === mainSourceId ? 'Original main post' : 'Original comment'}
       </p>
       <blockquote className="discussion-original">{source.text}</blockquote>
       <div className="row status-badges review-meta">
@@ -85,7 +91,7 @@ export function SourceDetails({
           <span className="fact-pill">
             Replies to{' '}
             {sources
-              ? discussionSourceLabel(source.reply_to, sources)
+              ? discussionSourceLabel(source.reply_to, sources, mainSourceId)
               : source.reply_to}
           </span>
         )}
@@ -101,14 +107,18 @@ export function SourceDetails({
         <h4 className="review-section-title">How the comment was classified</h4>
         <ClassificationTags
           classification={classification}
-          main={
-            sources ? sources[0]?.source.id === source.id : !source.reply_to
-          }
+          main={source.id === mainSourceId}
+          topic={modern}
+          hideStance={factsOnly}
         />
         <p className="review-note">
-          Position is relative to the main post. Content labels can overlap;
-          they are not factual verdicts. A language flag can also refer to
-          quoted words.
+          {factsOnly
+            ? 'Stance comparison is off.'
+            : modern
+              ? 'Position is relative to the selected comparison topic.'
+              : 'Position is relative to the main post.'}{' '}
+          Content labels can overlap; they are not factual verdicts. A language
+          flag can also refer to quoted words.
         </p>
       </section>
 
@@ -411,12 +421,14 @@ function Role({
   onCitation,
   citationLabels,
   sources,
+  mainSourceId,
 }: {
   role: DiscussionRole;
   title: string;
   onCitation: (id: string) => void;
   citationLabels: ReadonlyMap<string, string>;
   sources: readonly SourceRecord[];
+  mainSourceId: string | null;
 }) {
   return (
     <section
@@ -467,7 +479,9 @@ function Role({
             <summary>Assessment of every contribution</summary>
             {role.contributions.map((c) => (
               <article key={c.source_id}>
-                <h4>{discussionSourceLabel(c.source_id, sources)}</h4>
+                <h4>
+                  {discussionSourceLabel(c.source_id, sources, mainSourceId)}
+                </h4>
                 <Narrative
                   item={c.summary}
                   onCitation={onCitation}
@@ -544,10 +558,12 @@ export default function DiscussionResultView({
     (s) => s.source.id === selection?.sourceId,
   );
   const citation = result.citations.find((c) => c.id === selection?.citationId);
+  const mainSourceId = job.request.main_post?.id ?? null;
+  const modern = job.schema_version === 'discussion-2.0';
   const citationLabels = new Map(
     result.citations.map((entry) => [
       entry.id,
-      discussionCitationLabel(entry, result.sources),
+      discussionCitationLabel(entry, result.sources, mainSourceId),
     ]),
   );
   const selectedResult = selectedSource?.analysis?.claim_results.find(
@@ -586,7 +602,7 @@ export default function DiscussionResultView({
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
-  const main = result.sources[0];
+  const main = result.sources.find((s) => s.source.id === mainSourceId);
   // The target is usually the main post itself; then it is marked on that card
   // instead of being repeated in a separate panel.
   const targetIsMain =
@@ -595,24 +611,29 @@ export default function DiscussionResultView({
     result.target.text === main.source.text;
   const position = (id: string | null | undefined) => {
     const i = result.sources.findIndex((s) => s.source.id === id);
-    return i < 0 ? null : i === 0 ? 'Main post' : `Comment ${i}`;
+    return i < 0
+      ? null
+      : id === mainSourceId
+        ? 'Main post'
+        : `Comment ${i + (mainSourceId ? 0 : 1)}`;
   };
-  const contribution = (s: (typeof result.sources)[number], index: number) => {
+  const contribution = (s: (typeof result.sources)[number]) => {
+    const isMain = s.source.id === mainSourceId;
     const checks = s.analysis?.claim_results ?? [];
     const relationships = s.analysis?.relationships?.length ?? 0;
     const uncertain =
       s.classification.uncertainties.length > 0 ||
       s.analysis?.argument?.status === 'partial' ||
       (s.analysis?.argument?.uncertainties?.length ?? 0) > 0;
-    const repliesTo = index > 0 ? position(s.source.reply_to) : null;
+    const repliesTo = position(s.source.reply_to);
     return (
       <article
-        className={`claim-review discussion-contribution source-card${index === 0 ? ' is-main' : ''}`}
+        className={`claim-review discussion-contribution source-card${isMain ? ' is-main' : ''}`}
         key={s.source.id}
         id={`discussion-source-${s.source.id}`}
       >
         <div className="source-card-head">
-          <AuthorAvatar name={s.source.author} main={index === 0} />
+          <AuthorAvatar name={s.source.author} main={isMain} />
           <div className="source-card-who">
             <span className="source-card-label">
               {position(s.source.id)}
@@ -620,7 +641,7 @@ export default function DiscussionResultView({
             </span>
             <span className="source-card-author">{s.source.author}</span>
           </div>
-          {index === 0 && targetIsMain && (
+          {s.source.id === result.target.source_id && (
             <span className="fact-pill">Discussion target</span>
           )}
           {s.status !== 'completed' && (
@@ -634,7 +655,9 @@ export default function DiscussionResultView({
         <h3 className="discussion-original">{s.source.text}</h3>
         <ClassificationTags
           classification={s.classification}
-          main={index === 0}
+          main={isMain}
+          topic={modern}
+          hideStance={!!result.facts_only}
         />
         {checks.length > 0 ? (
           <ul className="discussion-fact-summary">
@@ -707,13 +730,30 @@ export default function DiscussionResultView({
   };
   return (
     <div className="discussion-results">
-      {view === 'evidence' && <EvidenceCoverage sources={result.sources} />}
+      {view === 'evidence' && (
+        <EvidenceCoverage
+          sources={result.sources}
+          hasMainPost={!!mainSourceId}
+        />
+      )}
       {(view === 'perspectives' || !targetIsMain) && (
         <section className="panel argument-parent discussion-target source-card is-main">
           <div className="source-card-head">
-            <AuthorAvatar name={result.target.author} main />
+            {result.target.author && (
+              <AuthorAvatar name={result.target.author} main />
+            )}
             <div className="source-card-who">
-              <h2 className="source-card-label">Original main target</h2>
+              <h2 className="source-card-label">
+                {result.schema_version === 'discussion-1.0'
+                  ? 'Original main target'
+                  : result.facts_only
+                    ? 'Facts-only review'
+                    : result.target.source_id
+                      ? 'Selected comparison focus'
+                      : job.suggested_focus?.text === result.target.text
+                        ? 'Inferred comparison topic'
+                        : 'Your comparison topic'}
+              </h2>
               <span className="source-card-author">{result.target.author}</span>
             </div>
           </div>
@@ -734,14 +774,18 @@ export default function DiscussionResultView({
             </div>
           </div>
           <p className="classification-note">
-            Tags describe each comment&apos;s position and content. Factual
-            verdicts are shown separately.
+            {result.facts_only
+              ? "Tags describe each comment's content. Stance comparison is off."
+              : "Tags describe each comment's position and content."}{' '}
+            Factual verdicts are shown separately.
           </p>
           <div className="contribution-list">
-            {result.sources.slice(0, 1).map((s) => contribution(s, 0))}
-            {result.sources.length > 1 && (
+            {!mainSourceId
+              ? result.sources.map(contribution)
+              : result.sources.slice(0, 1).map(contribution)}
+            {mainSourceId && result.sources.length > 1 && (
               <div className="contribution-thread">
-                {result.sources.slice(1).map((s, i) => contribution(s, i + 1))}
+                {result.sources.slice(1).map((s) => contribution(s))}
               </div>
             )}
           </div>
@@ -755,6 +799,7 @@ export default function DiscussionResultView({
             onCitation={cite}
             citationLabels={citationLabels}
             sources={result.sources}
+            mainSourceId={mainSourceId}
           />
           <section aria-label="Cases from the same evidence">
             <div className="cases-grid discussion-cases">
@@ -764,6 +809,7 @@ export default function DiscussionResultView({
                 onCitation={cite}
                 citationLabels={citationLabels}
                 sources={result.sources}
+                mainSourceId={mainSourceId}
               />
               <Role
                 role={result.roles.oppose}
@@ -771,6 +817,7 @@ export default function DiscussionResultView({
                 onCitation={cite}
                 citationLabels={citationLabels}
                 sources={result.sources}
+                mainSourceId={mainSourceId}
               />
             </div>
           </section>
@@ -874,6 +921,7 @@ export default function DiscussionResultView({
                   ? discussionSourceLabel(
                       selectedSource!.source.id,
                       result.sources,
+                      mainSourceId,
                     )
                   : `Evidence for ${selection?.sourceId ?? ''}`)}
             </SheetTitle>
@@ -892,6 +940,7 @@ export default function DiscussionResultView({
                   {discussionSourceLabel(
                     selectedSource.source.id,
                     result.sources,
+                    mainSourceId,
                   )}
                 </p>
                 <blockquote>{selectedSource.source.text}</blockquote>
@@ -900,7 +949,10 @@ export default function DiscussionResultView({
             {reviewing && selectedSource && (
               <SourceDetails
                 record={selectedSource}
+                modern={modern}
+                factsOnly={!!result.facts_only}
                 sources={result.sources}
+                mainSourceId={mainSourceId}
                 onClaim={(sourceId, claimId) =>
                   setSelection({ sourceId, claimId })
                 }

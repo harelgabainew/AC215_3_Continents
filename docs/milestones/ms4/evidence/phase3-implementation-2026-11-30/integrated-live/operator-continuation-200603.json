@@ -1,0 +1,5 @@
+{
+  "at": "2026-11-30T20:06:03.435917+00:00",
+  "reason": "Continue unstarted declared cases and explicitly requested corrected development retries in the same sessions. Prior attempts are retained; no allowance, expiry or counter reset.",
+  "runner_sha256": "fa3a16224cc31ebbdad9f22f5d2e0976357b5089baf952d4c1a9cb4dbba6f948"
+}

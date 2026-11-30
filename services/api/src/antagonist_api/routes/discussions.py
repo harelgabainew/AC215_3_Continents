@@ -12,6 +12,7 @@ from antagonist_contracts import (
     DiscussionJob,
     DiscussionRequest,
 )
+from antagonist_contracts.discussion import DiscussionPreparationAction
 
 from ..auth import AuthError
 from ..jobs.repository import JobError, public
@@ -70,7 +71,9 @@ def install_discussion_routes(app, *, settings=None, repository=None):
             request.app.state.authenticator.check(request.headers.get("authorization"))
         configured = request.app.state.authenticator.enabled or (settings.store == "sqlite" and bool(settings.development_uid))
         enabled = settings.enabled and configured
-        return DiscussionCapabilities(enabled=enabled, synthesis_enabled=enabled and settings.synthesis_enabled, reason=None if enabled else "disabled" if not settings.enabled else "authentication_required")
+        return DiscussionCapabilities(enabled=enabled, synthesis_enabled=enabled and settings.synthesis_enabled,
+            preparation_enabled=enabled and settings.preparation_enabled,
+            reason=None if enabled else "disabled" if not settings.enabled else "authentication_required")
 
     @router.post("", response_model=DiscussionJob, status_code=202)
     async def create(request: Request):
@@ -107,5 +110,24 @@ def install_discussion_routes(app, *, settings=None, repository=None):
     def cancel(job_id: str, request: Request):
         uid = owner(request)
         return repo().cancel(job_id, uid)
+
+    @router.post("/{job_id}/preparation", response_model=DiscussionJob, status_code=202)
+    async def preparation(job_id: str, request: Request):
+        uid = owner(request)
+        if not settings.preparation_enabled:
+            raise JobError("DISCUSSION_PREPARATION_DISABLED", 503)
+        data = bytearray()
+        async for chunk in request.stream():
+            data.extend(chunk)
+            if len(data) > 32000:
+                raise JobError("INPUT_TOO_LARGE", 413)
+        try:
+            action = DiscussionPreparationAction.model_validate(json.loads(data, object_pairs_hook=unique_object))
+        except (ValueError, TypeError, RecursionError):
+            raise JobError("INVALID_ACTION", 422) from None
+        try:
+            return repo().preparation_action(job_id, uid, action.model_dump(mode="json"), request.headers.get("Idempotency-Key"))
+        except ValidationError:
+            raise JobError("INVALID_ACTION_CONTEXT", 422) from None
 
     app.include_router(router)

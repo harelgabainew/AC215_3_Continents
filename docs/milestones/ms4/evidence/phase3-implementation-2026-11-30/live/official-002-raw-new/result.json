@@ -1,0 +1,29 @@
+{
+  "schema_version": "preparation-1.0",
+  "id": "a704f12d-deb5-4a97-a5a3-01ef074eda7e",
+  "revision": 0,
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+    },
+    "context": [],
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC"
+  },
+  "status": "failed",
+  "predicates": [],
+  "questions": [],
+  "issues": [
+    {
+      "kind": "provider_unavailable",
+      "code": "preparation_provider_stopped",
+      "field": null,
+      "message": "Preparation stopped because a provider or its authorized budget was unavailable."
+    }
+  ],
+  "argument": null,
+  "attempts": 1,
+  "implementation": "reviewed-preparation-1"
+}
