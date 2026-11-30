@@ -1,5 +1,11 @@
 # MS4 — implementation and evidence
 
+**Start implementation here:** [MS4 execution checklist](MS4_EXECUTION_PLAN.md)
+turns the audit/system plan into ordered coding steps with files, checks and
+completion criteria. Harel accepted incremental delivery; remaining product
+questions are raised at their relevant step, not as an upfront questionnaire.
+The checklist is new planning work; its implementation steps are not complete.
+
 **November 30 audit:** [Harel's MS4 audit](audit/audit-harel.md) is Finished,
 with Harel as the sole reviewer and all 38 observations preserved. The
 [code/test findings](audit/CODE_REVIEW_FINDINGS_2026-11-30.md) are ready for his

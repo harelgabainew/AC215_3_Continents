@@ -47,7 +47,7 @@ The completed target experience must satisfy these rules:
 
 ## 2. Decisions for Harel, with recommended defaults
 
-All rows currently have status **Proposed — awaiting Harel's review**. These are concrete defaults so that the plan is usable without requiring Harel to design every detail first.
+**November 30 review update:** Harel accepted the incremental-delivery principle in D01. He did not select a particular release cutoff or accept D02–D14 as a batch. The [execution checklist](MS4_EXECUTION_PLAN.md) now supplies the actionable sequence and raises remaining questions only at the relevant step. The other defaults below remain proposals.
 
 | ID | Decision and recommended default | Why / alternative | Needed before |
 |---|---|---|---|
