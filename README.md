@@ -1,6 +1,6 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
-**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](docs/milestones/ms4/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
 
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](docs/milestones/ms4/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,

@@ -12,7 +12,7 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 
 **Accepted by Harel:** incremental delivery, in his November 30 follow-up. This accepts the principle in D01; it does not approve a particular milestone cutoff, every proposed feature choice, or publishing unfinished work.
 
-**Current position:** Phase 2 and the early Discussion paste increment are published to `feat/ms4-frontend-cleanup` as `26f6b89`, following Harel's authorization. Review the app at **http://127.0.0.1:5175**. Coverage summaries, organized drawers and per-comment tags passed the frontend gate, both desktop/mobile browser suites and isolated backend integration checks. [Evidence and screenshots](evidence/phase2-2026-11-30/README.md). **Phase 3 has a connected opt-in local Claim implementation; live acceptance remains open. See the [current implementation and integration verification](PHASE3_IMPLEMENTATION_REPORT.md). Opt-in Discussion v2 now shares preparation, and private Claim dispatch is wired into the existing Pulumi worker/queue definitions; neither has been deployed. The [earlier checkpoint](PHASE3_IMPLEMENTATION_PROGRESS.md) is historical.** [Phase 4 implementation](PHASE4_IMPLEMENTATION_REPORT.md) records the connected source workflow, offline checks and deferred real-provider/cloud acceptance. Perspectives work stays in Phase 5. Phase 1 is published as `bff5d4f`; these branch changes have not been deployed to the cloud by this work. Earlier handoff/preview records below are historical.
+**Current position:** Phases 0-4 and the early Discussion paste increment are published to `feat/ms4-frontend-cleanup`; Phase 3/4 implementation commit `210ff44` passed both GitHub workflows. [Publication, local runtime and CI handoff](PHASE4_PUBLICATION_HANDOFF.md). Review the UI at **http://127.0.0.1:5175**; new analysis is currently limited by the exhausted local daily allowance. The [manual-review allowance](PHASE4_MANUAL_REVIEW_ALLOWANCE.md) is prepared, not activated. Claim and Discussion preparation are enabled locally but remain default-off for cloud rollout; no cloud deployment or live acceptance is implied. [Phase 3 report](PHASE3_IMPLEMENTATION_REPORT.md), [Phase 4 report](PHASE4_IMPLEMENTATION_REPORT.md) and [grounding limitations](PHASE3_GROUNDING_FAILURE_REGISTER.md) retain their evidence and open gates. [Phase 5 detailed plan](PHASE5_IMPLEMENTATION_PLAN.md) is ready for review, not implementation approval. Earlier handoff/preview records below are historical.
 
 ## How we will work
 
@@ -476,6 +476,8 @@ stay in Phases 6–7.
 
 **Dependency:** stable evidence/revision contracts from Phases 3–4. Reuse the active `services/api/src/antagonist_api/discussion/generation.py`; do not revive retired agent scaffolds.
 
+**Detailed sequence:** [Phase 5 implementation plan](PHASE5_IMPLEMENTATION_PLAN.md) adds the offline agent trace audit, HTML approval checkpoints, versioned report migration, durable invalidation and enabled Claim preparation path. Follow that order; the checklist below summarizes scope. No paid validation is authorized by this plan.
+
 ### 5.1 — Freeze the actual evidence packet and shorten the output contract
 
 - [ ] Update `evidence_view`, `messages_for`, `ReportText` and the shared role contract to produce one distinct short explanation per role, its essential limitation and citations. Keep structured source coverage/details without repeating every source in summary and conclusion.
@@ -491,7 +493,7 @@ stay in Phases 6–7.
 
 - [ ] Extend `tests/unit/test_discussion_domain.py` and relevant evaluation tests with the audit's accepted negation reversal plus new paraphrases, swapped ownership, unsupported causal language, borrowed corroboration and unresolved-to-verified upgrades.
 - [ ] Render factual quantities/status from typed evidence where possible. Retain citation/ownership checks; do not label schema acceptance as semantic certification.
-- [ ] Review a bounded real-output set against original text and evidence. Record critical errors and coverage. Keep any optional second-model critic as a separate measured experiment, not an automatic new retry loop.
+- [ ] Review existing real-output receipts and controlled cases against original text and evidence. A fresh bounded live batch needs separate approval. Record critical errors and coverage. Keep any optional second-model critic as a separate measured experiment, not an automatic new retry loop.
 - [ ] Test a failed case, rejected output and missing arbiter; completed facts must remain available.
 
 **Done when:** the declared release set has no observed critical authority/attribution error and Harel can understand the short outputs. This is bounded release evidence, not a general zero-error claim.
@@ -499,7 +501,7 @@ stay in Phases 6–7.
 ### 5.3 — Add the two-sentence Claim assessment
 
 - [ ] Add a bounded Claim task using the same provider transport and validated evidence builder, with its own contract field and session budget. Input consists of the checks/gates/statistical limits, not fabricated opposing cases.
-- [ ] Replace the Discussion-only notice in `ArgumentWorkspace.tsx`; update mode-specific step labels in `state/use-workspace.ts`/`Workspace.tsx`.
+- [ ] Connect the enabled `PreparationWorkspace.tsx` / `use-preparation.ts` Claim path, including its durable assessment action, worker and revision/budget rules. Keep the legacy `ArgumentWorkspace.tsx` path compatible; changing only its notice would miss the enabled workflow.
 - [ ] Keep a deterministic factual summary plus an honest generation-unavailable state when synthesis fails. Generated prose cannot change a factual verdict.
 
 **Decision here:** show the same result with the assessment on its own third step and above the evidence; ask which location Harel wants. Recommend retaining the third step named **Assessment**. Do not decide this by renaming the current empty page early.
