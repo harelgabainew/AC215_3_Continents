@@ -1,5 +1,14 @@
 # Discussion Live: implemented workflow
 
+**November 30, 2026 · local paste-intake increment, not deployed:** the Discussion
+tab now defaults to a browser-only paste/review step. Users correct source
+boundaries/authors, choose the supplied original main post, and explicitly select
+within the existing five-source/token limits. The reviewed draft becomes the same
+`DiscussionRequest` used by structured entry. No new backend endpoint, model-based
+import, independent target or clarification contract was added. Original raw text
+and draft ranges stay in browser memory; the job retains only submitted sources.
+See the [implementation and validation record](../milestones/ms4/evidence/discussion-paste-2026-11-30/README.md).
+
 **November 29, 2026 · enabled on the `dev` cloud stack; hosted acceptance open.** The
 [deployment record](../milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)
 has the settings and observed cloud state. Statements below about undeployed

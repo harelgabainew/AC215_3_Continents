@@ -1,12 +1,18 @@
 # MS4 execution plan
 
+**Branch publication update — November 30:** Harel explicitly requested publishing
+the completed Phase 2 and Discussion paste increment to `feat/ms4-frontend-cleanup`.
+The branch change set includes implementation, tests, approved previews and dated
+validation evidence. Local-only statements in the implementation records describe
+their original checkpoints. Phase 3 remains unstarted; cloud deployment is separate.
+
 **Working checklist · November 30, 2026 · Phases 0–1 complete; Harel reviewed Phase 1 and authorized publication to the working branch.**
 
 Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTATION_PLAN.md) for architectural reasoning and the [audit findings](audit/CODE_REVIEW_FINDINGS_2026-11-30.md) for the baseline problems. Do not require another full planning exercise before starting a step.
 
 **Accepted by Harel:** incremental delivery, in his November 30 follow-up. This accepts the principle in D01; it does not approve a particular milestone cutoff, every proposed feature choice, or publishing unfinished work.
 
-**Current position:** Phase 1 is implemented, checked and reviewed by Harel on `feat/ms4-frontend-cleanup`; he requested publication to that branch. The local app remains at **http://127.0.0.1:5175**. See the [changes, before/after screenshots and verification](evidence/phase1-2026-11-30/README.md) and [deployment/dependency review](evidence/phase1-2026-11-30/DEPLOYMENT_REVIEW.md). Scope is branch publication; no merge to `main` or cloud deployment. **Next planned step: 2.1**, when Harel authorizes continuing; Phase 2 has not started. The initial local handoff records below are historical; the latest progress entry records the publication decision.
+**Current position:** Phase 2 is implemented locally on `feat/ms4-frontend-cleanup`, after Harel approved the [revised HTML](previews/phase2-review-2026-11-30-v2/phase2-review.html) and authorized implementation. Review the app at **http://127.0.0.1:5175**. Coverage summaries, organized drawers and per-comment tags passed the frontend gate, both desktop/mobile browser suites and isolated backend integration checks. [Evidence and screenshots](evidence/phase2-2026-11-30/README.md). **Update: Harel requested Discussion paste intake before Phase 3; the local increment below is implemented and tested. Next: review the new paste flow. Phase 3 remains unstarted.** Perspectives work stays in Phase 5. Phase 1 is published as `bff5d4f`; Phase 2 is not committed, pushed or deployed to the cloud. Earlier handoff/preview records below are historical.
 
 ## How we will work
 
@@ -18,7 +24,7 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 6. Use the release checklist at the end whenever an increment is ready to publish. Local completion is not permission to merge/deploy; current `main` workflows can deploy runtime changes automatically.
 7. Mark a checkbox complete only after its completion check passes. Record `commit / evidence / remaining limitation` beside the step. A fixture demonstration is not a live-provider result.
 
-**Sequence:** frontend cleanup → readable evidence → one working Claim clarification → reuse it in Discussion → useful agent outputs → optional model fixes → measured speed improvements. Additional history/OCR/research tasks remain explicit at the end. QA is included in every phase.
+**Sequence:** frontend cleanup → readable evidence → reviewed Discussion paste intake (brought forward by Harel) → one working Claim clarification → reuse it in Discussion → useful agent outputs → optional model fixes → measured speed improvements. Additional history/OCR/research tasks remain explicit at the end. QA is included in every phase.
 
 ## Phase 0 — Prepare the implementation checkout
 
@@ -113,35 +119,57 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 
 ### 2.1 — Build the proposed evidence layout for review
 
-- [ ] Using current response fixtures, arrange Claim evidence as: coverage sentence → subclaim verdicts → asserted relationships → detail inspection.
-- [ ] Arrange Discussion evidence as: coverage summary → contribution cards → compact classification overview → details. Keep original sources, warnings and calculations accessible.
-- [ ] Build this preview in the existing evidence/result components; do not change API contracts to produce a visual prototype.
+- [ ] Keep the current Claim evidence layout. Add At a glance above the full original argument; retain the current subclaim cards and expanded relationship assessment. Organize View evidence into observations, calculation, source details and the full receipt.
+- [ ] Keep the current Discussion evidence layout, including its processing block and full original comments. Add Evidence coverage above Every contribution, classification tags on each comment and the organized Original comment & details drawer. No extra overview page or aggregate filter section.
+- [ ] Review a standalone HTML preview first, as Harel requested on November 30. Keep production components unchanged until he reviews the proposal; do not change API contracts to produce the prototype.
 
-**Decision at this step — ask after showing the preview:** “Does this give you the right information up front, or is there a specific section you want visible before we apply this layout?” Recommend the arrangement above. This replaces asking Harel to approve an abstract keep/remove list.
+**Decision at this step — review the revised HTML:** Harel has chosen the current layouts plus the coverage summaries and organized drawers. Confirm that the revised file reflects that choice before implementation; do not re-ask whether the original argument/comments should be collapsed. The preview also identifies a small status-copy correction: a missing result can mean needs clarification or outside scope, rather than no factual claim.
 
 **Done when:** Harel's response is recorded beside this step and the chosen visible/detail split is concrete.
 
-### 2.2 — Apply the agreed hierarchy and remove duplicated presentation
+**Preview prepared — November 30:** [standalone HTML](previews/phase2-review-2026-11-30/phase2-review.html) and [explanation, exact display changes and Jev field mapping](previews/phase2-review-2026-11-30/README.md). Includes actual current-layout screenshots, proposed interactive Claim/Discussion/Perspectives views, and the Discussion-only composition example. This is local design work, not application implementation or approval; 2.1 remains unchecked pending Harel's review.
+
+**Revision requested — November 30, Harel:** keep the current Claim and Discussion evidence pages; add the two coverage summaries and improved detail inspection. Put tags on individual comments. Defer Perspectives presentation until agent work. The first preview's separate composition tab was a design demonstration, not a proposed product route. [Revised HTML and scope](previews/phase2-review-2026-11-30-v2/README.md) supersede the first preview as the current review candidate. This feedback requests another preview; it does not authorize implementation.
+
+### 2.2 — Apply the reviewed additions and organize details
 
 - [ ] Apply the chosen layout in `ArgumentWorkspace.tsx` and `DiscussionResultView.tsx`; extract small display helpers where repeated rendering genuinely warrants them.
-- [ ] On Perspectives, keep the case explanations and links to facts; avoid rendering the complete evidence inventory again by default.
-- [ ] Preserve existing long agent prose in inspectable detail until Phase 5 changes its output. Do not manufacture a new summary by cutting off sentences.
+- [ ] Preserve original argument/comment text and the current relationship/processing panels while adding the approved summaries and drawers. Derive coverage and missing-result copy from existing statement/execution data; do not alter verdicts.
+- [ ] Leave Perspectives presentation and role prose unchanged in Phase 2. Revisit both with prompts/output contracts in Phase 5. Do not move conclusions into a disclosure or shorten the reports here.
 
 **Check:** exercise true, refuted, unresolved and unsupported claims, plus long real-output fixtures. A reader can locate the original source and numerical calculation from the visible result.
 
-**Done when:** both result pages have distinct purposes and every hidden detail has a clear inspection path.
+**Code-review clarification — November 30:** live Perspectives already does not repeat the full fact inventory. The first preview proposed collapsing original comments and moving report conclusions into details; Harel's revision retains original comment cards and defers report-presentation work. Do not treat those earlier proposals as approved cleanup or invent a duplicate fact table.
 
-### 2.3 — Add the discussion-composition summary from existing data
+**Done when:** the two evidence pages preserve their current layouts, the chosen additions match the reviewed HTML, and each inspected detail remains traceable to its source. Perspectives stays unchanged.
 
-- [ ] Add a pure summary helper under `features/discussion/` and render counts for stance, opinion/factual content and inflammatory presence.
-- [ ] Keep overlapping categories and mixed/neutral/unclear/unknown values. Count analyzed comments separately from the main post and show the denominator.
-- [ ] Make a count select/filter its underlying contributions; preserve their factual verdicts.
+### 2.3 — Show classification tags on each discussion comment
 
-**Decision at this step:** show a mixed/inflammatory example and ask whether “comments only, main post separate” is the desired overview. Recommend that interpretation before making it the default.
+- [ ] Render stance, content and inflammatory-language labels directly on each comment using existing classification fields. Keep the full original comment and author visible.
+- [ ] Preserve multiple content types and mixed/neutral/unclear/unknown states. Do not turn unavailable classification into neutral or non-inflammatory. A factual-statement tag is not a factual verdict; a language flag does not characterize a person.
+- [ ] Keep the main post identified as the discussion target; do not display its forced self-support stance as an independent supporting comment. Retain classification/extraction uncertainties in detail inspection.
 
-**Check:** a comment containing an opinion and factual premise appears in both relevant categories; unknown classification is not counted as neutral or non-inflammatory. Add meaningful aggregation tests to the existing discussion tests.
+**Decision already given — Harel:** tags belong on each actual comment, not in a separate overview. The revised HTML includes a clearly labeled illustrative discussion in the same evidence page to review overlapping labels, flagged language and unavailable classification. Aggregate counts/filters are deferred, not part of this Phase 2 scope. The audit's interest in counts remains a future consideration; revisit its usefulness before implementing it.
 
-**Phase 2 handoff:** demonstrate reduced duplication, citation inspection and overlapping counts. Do not claim a shortened or more faithful agent response until Phase 5 passes.
+**Check:** a comment containing an opinion and factual premise has both labels on its card; uncertain/unavailable fields remain visibly uncertain. Verify labels against the existing Jev/API fields and cover their presentation in the existing discussion tests. No classifier change is implied.
+
+**Phase 2 handoff:** demonstrate the current layouts with coverage summaries, organized evidence/source drawers, per-comment tags and overlapping/unknown labels. No additional product page or Perspectives redesign. Do not claim a shortened or more faithful agent response until Phase 5 passes.
+
+## Discussion paste increment — brought forward before Phase 3
+
+**November 30, Harel:** requested that whole-discussion paste be implemented and the backend tested now, before Phase 3. This moves the compatible part of 4.1 forward; it does not start shared clarification or independent-target work.
+
+- [x] Default to **Paste a discussion**, retaining **Enter separately** and existing-job editing. Load example fills editable text without creating a job.
+- [x] Locally split common author-labelled, paragraph and line formats into an explicit review. Preserve original text/draft ranges; keep quoted/fenced text in its contribution. Review supplied authors, actual main post and reply links; allow split/merge/edit.
+- [x] Keep all parsed contributions visible. Require explicit selection within the existing five-source limit and confirmation before submission. Show character/token limits from capabilities; enforce bounded raw input before parsing. No paid import call, truncation or limit increase.
+- [x] Submit the reviewed selection as the existing typed batch to the existing Discussion endpoint. No production backend, schema, provider, Docker, Pulumi or dependency change.
+- [x] Verify one five-source paste through actual Nginx/FastAPI/durable-worker HTTP with controlled providers; preserve duplicate authors and source-qualified C1 evidence; reload the persisted job; reject six sources at admission. Ten integration tests passed.
+- [x] Full pinned frontend gate: 157 tests passed. Windows and Linux desktop/mobile suites: 44 passed and four opt-in live skips each. Visually reviewed the new desktop/mobile input and review screenshots.
+- [x] Attempt a real local provider run: one accepted job preserved all five sources exactly and made three Jev calls, then became partial at the existing daily output-token reservation limit. This is live intake evidence, **not** a completed live factual-analysis or agent acceptance result.
+
+**Review:** [http://127.0.0.1:5175](http://127.0.0.1:5175), Discussion → Load example → Review comments. [Execution record and screenshots](evidence/discussion-paste-2026-11-30/README.md). A larger paste shows every contribution and requires explicit selection; keeping existing analysis limits is the implementation choice for this increment, not an inferred team decision to raise them. Phase 2 work remains intact. Nothing from this increment is committed, pushed or cloud-deployed.
+
+**Remaining dependency:** a complete live-provider rerun when the existing daily token reservation has capacity. Do not count the partial run as successful numerical verification. Original/excluded draft text is not persisted with completed jobs. Independent target/factual-only mode, persistent raw provenance and shared clarification remain in Phases 3–4.
 
 ## Phase 3 — Complete one real Claim clarification flow
 
@@ -233,11 +261,12 @@ Names marked **new** below are proposed production modules to create during impl
 
 ### 4.1 — Add a reviewed paste draft
 
-- [ ] Add **new** `features/input/DiscussionImport.tsx` and a bounded API import adapter. Keep `DiscussionLiveInput.tsx` as the structured editor/fallback.
-- [ ] Preserve raw text and offset mappings; propose authors/replies without treating a quote as its author's assertion. Allow split/merge/correction before verification.
-- [ ] Enforce separate raw-paste byte/token/preview-source bounds before any paid parsing. Show all included/excluded sources and analyzed-token limits; never silently take the first five.
+- [x] Add `features/input/DiscussionImport.tsx` with a bounded local splitter and reviewed-request adapter. Completed in the early increment above; the wrapper defaults to paste and `DiscussionStructuredInput.tsx` retains structured entry. The existing backend batch endpoint is sufficient for this increment.
+- [ ] Extend the draft into the Phase 4 preparation/import contract when persistent raw provenance or model-based import is needed; review that server interface with shared clarification.
+- [x] Preserve raw text and original UTF-16 draft ranges locally; recognize supplied author labels, retain quotations, and allow split/merge/correction. Reply links are explicitly reviewed rather than inferred. This does not certify semantic attribution or persist raw source offsets on the server.
+- [x] Enforce separate raw-paste byte/token/preview-source bounds before parsing. Show all included/excluded sources and analyzed-token limits; never silently take the first five. No paid parser is used in the early increment.
 
-**Decision here, after showing an oversized example:** “For the first paste release, keep the current analysis limit and let the user select the comments, or include a measured limit increase in this increment?” Recommend explicit selection first. This does not approve dropping unselected sources silently.
+**Future limit decision, after reviewing the early increment's oversized example:** “For the first paste release, keep the current analysis limit and let the user select the comments, or include a measured limit increase in this increment?” Recommend explicit selection first. This does not approve dropping unselected sources silently.
 
 **Check:** common pasted formats, unknown authors, quotations, wrong parser boundaries and over-limit input. Loading/importing a draft must not start numerical verification.
 
@@ -263,7 +292,7 @@ Names marked **new** below are proposed production modules to create during impl
 ### 4.4 — Complete the paste-to-evidence browser flow
 
 - [ ] Connect import review, target choice, questions and execution in `state/use-discussion-workspace.ts` and `DiscussionLiveWorkspace.tsx`.
-- [ ] Update Phase 2's counts for selected/excluded comments and the confirmed target. Preserve the original conversation for inspection.
+- [ ] Update evidence coverage and per-comment labels for selected/excluded comments and the confirmed target. Preserve the original conversation for inspection. Aggregate discussion counts/filters were deferred during Phase 2 review; revisit their usefulness before adding them.
 - [ ] Run one real mixed discussion and compare it with the equivalent reviewed structured input.
 
 **Phase 4 handoff:** show one ordinary thread, one corrected attribution and one no-target/over-limit flow. Numerical truth, stance and inflammatory classification must remain separate.
@@ -277,6 +306,7 @@ Names marked **new** below are proposed production modules to create during impl
 - [ ] Update `evidence_view`, `messages_for`, `ReportText` and the shared role contract to produce one distinct short explanation per role, its essential limitation and citations. Keep structured source coverage/details without repeating every source in summary and conclusion.
 - [ ] Give support and oppose the complete same evidence; give the arbiter that evidence plus both accepted cases. Preserve normative/uncertain positions and source-local authority.
 - [ ] Update `DiscussionResultView.tsx` for the new role shape while retaining readers for old stored reports. Keep arbiter-first ordering.
+- [ ] Revisit Perspectives presentation alongside the agents, as Harel requested in the Phase 2 review. Show the proposed summaries, conclusion visibility and source-detail arrangement before applying them; the earlier Phase 2 prototype is not approval for those changes.
 
 **Decision here:** show two actual short outputs and ask whether the length/content is informative enough. Start with a few sentences, as Harel requested; do not ask for a word-count policy before there is something to read.
 
@@ -440,3 +470,8 @@ When a step finishes, record its ID, change, validation result, commit (if any) 
 - **November 30 — Harel:** authorized Phase 1 and requested the local app running so he can review the changes. This does not authorize Phase 2 or a push/deployment.
 - **1.1–1.5 complete locally:** five frontend changes above; 138 unit/render tests, 32 browser checks per OS, nine integration checks and one real PCE UI request passed. Four live-provider checks skipped per browser suite; live Discussion generation was not rerun. [Evidence, screenshots and runtime limits](evidence/phase1-2026-11-30/README.md). All 1,447 pre-existing experiment/audit/Phase 0 files remain unchanged. Local app left running at `http://127.0.0.1:5175`; no commit/push/cloud deployment. Harel's review pending; Phase 2 remains unchecked.
 - **November 30 — Harel, review/publication follow-up:** reviewed Phase 1 and said it looked good; asked about later paste intake and processing-detail improvements, then authorized pushing to `feat/ms4-frontend-cleanup` before Phase 2. Docker runtime rebuilt successfully without its runtime cache; 18 pinned Node/Linux web Pulumi tests passed and the npm audit passed. No Docker/Pulumi/dependency changes are required. [Publication scope and evidence](evidence/phase1-2026-11-30/DEPLOYMENT_REVIEW.md). This authorizes the branch push only; Phase 2 and cloud deployment remain unstarted.
+- **November 30 — Harel, Phase 2 preview request:** requested explanations of 2.1–2.3 and a standalone HTML before/after review before implementation. [Preview prepared](previews/phase2-review-2026-11-30/README.md), using existing records and a separately labeled classification fixture. Jev's existing stance/content/inflammatory/status fields were traced to the API. No production source or runtime configuration changed; no Phase 2 implementation, approval or push is implied. Phase 1 commit `bff5d4f` is published on the working branch and its [GitHub Tests run](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46448236261) completed successfully.
+- **November 30 — Harel, revised Phase 2 scope:** preferred the current Claim/Discussion evidence layouts with the proposed At a glance/Evidence coverage summaries and organized drawers; requested tags on each comment and another HTML before implementation. Deferred Perspectives to agent work in Phase 5. [Revised preview](previews/phase2-review-2026-11-30-v2/README.md) uses captured current markup/CSS, saved results and labeled illustrative tags. No new overview page, production edit, commit, push or deployment. Implementation remains pending his review of the revised file.
+- **November 30 — Harel, Phase 2 implementation:** approved the revised preview ("Looks good") and explicitly authorized Phase 2. Implemented 2.1–2.3 locally, preserving the original page layouts and Perspectives reports. Added general coverage/status handling, organized drawers and field-aware per-comment tags. The pinned frontend gate passed 148 unit/render tests; Windows and Linux browser suites each passed 36 tests with four opt-in live checks skipped; nine isolated integration checks passed. Only the four evidence-drawer reference images changed. [Execution record](evidence/phase2-2026-11-30/README.md). Local app is running for Harel's review; no new provider/model run, commit, push or cloud deployment. Phase 3 has not started.
+
+- **November 30 — Harel, Discussion paste brought forward:** explicitly requested bulk comment paste and backend validation before Phase 3. Implemented the bounded local paste/review/batch adapter with the existing analysis limits. Controlled HTTP backend completion passed; one live batch preserved sources but hit the existing daily token reservation limit. [Evidence](evidence/discussion-paste-2026-11-30/README.md). No backend behavior, Phase 3 work, publication or cloud deployment.

@@ -1,0 +1,15 @@
+﻿{
+    "branch":  "feat/ms4-frontend-cleanup",
+    "base_commit":  "bff5d4f1d0e2f64d8dd28fd845eb4e386c5692de",
+    "frontend":  "http://127.0.0.1:5175",
+    "health_status":  200,
+    "page_status":  200,
+    "services":  [
+                     "the-antagonist-web-1 Up 2 minutes (healthy) 127.0.0.1:5175-\u003e8080/tcp",
+                     "the-antagonist-discussion_worker-1 Up About an hour (healthy) 8000/tcp",
+                     "the-antagonist-api-1 Up About an hour (healthy) 127.0.0.1:8002-\u003e8000/tcp",
+                     "the-antagonist-rag_api-1 Up About an hour (healthy) 127.0.0.1:8001-\u003e8001/tcp",
+                     "the-antagonist-ere-1 Up About an hour (healthy) 8003/tcp",
+                     "the-antagonist-chroma-1 Up About an hour (healthy) 8000/tcp"
+                 ]
+}

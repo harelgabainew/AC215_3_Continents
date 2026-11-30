@@ -89,11 +89,16 @@ factual result, inherited context where needed, and separately asserted relation
 **View evidence** button opens its own calculation; relationship gates and
 statistical context remain below the claims. The argument Evidence map has been
 removed. The historical non-argument compatibility view and demo keep their maps.
+**At a glance** summarizes existing statement outcomes above the original argument.
+It counts completed numerical checks separately from clarification, insufficient
+evidence, skipped/unavailable checks and unresolved attribution. Supporting facts
+do not establish the asserted relationship; extraction gaps remain explicit.
 `LiveClaimReview.tsx` displays only the selected result's observations, calculation,
 interpretation and provenance. It leads with the verdict, one plain sentence and
-**What the data shows** (series, the two dated values and the verifier's change);
-**How the claim was interpreted**, **How it was checked**, **Source details** and
-**Notes and limitations** are collapsed. Claim cards use the same one-line reading
+**What the data shows** (series, exact observation table and the verifier's change);
+**How it was checked**, **Source details**, **How the claim was interpreted**,
+**Notes and limitations** and the **Complete factual receipt** are collapsed.
+Claim cards use the same one-line reading
 when a result has two observations of one series, and otherwise keep the
 verifier's explanation. All values, changes and missing observations come from the
 backend; the browser only groups digits and rounds the displayed change, keeps the
@@ -287,6 +292,20 @@ which has not been exercised in a browser exposing that API, still opens them.
 
 ## Validation
 
+The approved MS4 Phase 2 evidence layout preserves the current Claim/Discussion
+pages. Discussion adds **Evidence coverage** above **Every contribution**, with
+classification tags directly on each original comment. The main post has no
+self-support tag. Overlapping content types, uncertain fields and unavailable
+classification stay distinct from factual verdicts. A missing result uses the
+recorded execution/source status instead of implying that there was no claim.
+**Original comment & details** groups original text, classification, independent
+checks, relationships, attribution and the complete source record. Unresolved
+checks can be inspected without starting another request. There is no extra
+overview page, aggregate comment filter or new classifier. Perspectives report
+layout/prose remains unchanged; its redesign belongs with Phase 5 agent work.
+See the [Phase 2 execution record](../../docs/milestones/ms4/evidence/phase2-2026-11-30/README.md)
+for fresh validation and local availability; this is not cloud publication.
+
 ```sh
 npm run check
 npx playwright install chromium
@@ -433,9 +452,19 @@ come from the cheap `GET /api/v1/discussions/capabilities` endpoint. Disabled
 discussion or synthesis is shown explicitly. A visible tab does not establish
 that a worker or generation provider is configured or deployed.
 
-1. Enter the main post, author labels and up to four ordered comments. Optional
-   reply targets refer to earlier sources; duplicate display names do not merge
-   source identities. Leading/trailing whitespace is removed before submission.
+1. **Paste a discussion** is the default local input (November 30 increment).
+   Paste the original post and comments together, then **Review comments**.
+   `Name: text` labels preserve multiline contributions; unlabeled input uses
+   blank lines, with explicit blank-line/every-line overrides. This is a local
+   draft splitter, not a platform scraper or an LLM interpretation. Quoted lines
+   and fenced text stay inside their contribution. Review the suggested main
+   post, authors and boundaries; correct text, split/merge, or change replies.
+   **Enter separately** retains the structured editor and existing-job editing.
+   Switching input methods preserves both drafts while the component is mounted.
+   Optional reply targets refer to the main post or earlier selected comments;
+   duplicate display names do not merge identities. Leading/trailing whitespace
+   is removed before submission. Missing reply targets remain null (the existing
+   classifier uses the main post as context); the importer does not infer nesting.
    **Load example** fills an editable historical CPI/unemployment discussion,
    using US FRED series, dated factual assertions, an opposing assertion, a value
    preference and a causal question. Its default reference date is 2026-11-05 UTC;
@@ -443,8 +472,19 @@ that a worker or generation provider is configured or deployed.
    `features/input/discussion-example.json`; no request or result is created until
    **Analyze live discussion** is clicked. Provider availability and extraction
    still determine the actual result.
-2. Review the reference date/time zone and source/aggregate limits. Server token
-   limits are authoritative; the browser does not guess tokenization or truncate.
+2. Review the reference date/time zone and explicitly confirm the main post,
+   authors and boundaries. Every correction clears this confirmation. Raw import
+   is bounded to 64 KiB UTF-8, 10,000 lexical tokens and 100 preview sources. All
+   contributions are initially included, even when there are too many; users
+   must explicitly select one main post and at most four comments. Excluded
+   contributions remain visible. No text is silently truncated. The browser checks
+   the server's advertised bounds (currently 240 lexical tokens/source, 600 total,
+   8,000 characters/source, 16,000 total), using the same token rule as admission.
+   The backend independently enforces these limits. Original text and UTF-16 draft
+   ranges remain in browser memory during review; split/merged edits retain their
+   original ranges, not fabricated exact offsets for edited text. Only selected
+   reviewed sources are sent. Raw/excluded text is not retained after navigation or
+   reload; server-side raw provenance and target-less discussions remain Phase 4 work.
 3. Submit with an idempotency key. The browser polls the returned owned job with
    bounded backoff. The status sentence describes actual running stages as
    understanding input, checking facts, bringing evidence together, preparing cases
@@ -462,14 +502,19 @@ that a worker or generation provider is configured or deployed.
 5. Read the arbiter assessment first, followed by supporting/opposing cases. Rejected/unavailable
    role prose is not displayed. Generated interpretation carries its semantic
    review status; structural acceptance is not an accuracy measurement.
-   This is display order only: generation dependencies are unchanged. Pending or
-   unavailable arbiter output remains explicitly incomplete. Workflow navigation
-   returns to evidence without creating a new job.
-6. Open citation buttons for the original source or the exact factual/relationship
-   evidence. Labels identify the supplied author, contribution position and check;
-   exact registry IDs remain under **Citation details** in the drawer. Source
-   assertions do not become verified observations. Downloading a
-   receipt is explicit and includes the user's original text.
+
+The paste increment is part of the `feat/ms4-frontend-cleanup` branch delivery;
+cloud deployment is separate. It uses the existing
+`POST /api/v1/discussions` request and backend; no new dependency, schema, Docker,
+Pulumi or provider parsing call is needed. [Checks, screenshots and live-budget
+limitation](../../docs/milestones/ms4/evidence/discussion-paste-2026-11-30/README.md).
+This is display order only: generation dependencies are unchanged. Pending or
+unavailable arbiter output remains explicitly incomplete. Workflow navigation
+returns to evidence without creating a new job. 6. Open citation buttons for the original source or the exact factual/relationship
+evidence. Labels identify the supplied author, contribution position and check;
+exact registry IDs remain under **Citation details** in the drawer. Source
+assertions do not become verified observations. Downloading a
+receipt is explicit and includes the user's original text.
 
 `api/discussion-client.ts` reuses the existing Firebase-aware HTTP transport.
 Each status/create/cancel request has a 30-second deadline; the server job has its

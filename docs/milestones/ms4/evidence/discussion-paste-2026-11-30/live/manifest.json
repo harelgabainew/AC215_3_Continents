@@ -1,0 +1,43 @@
+{
+  "started": "2026-11-30T16:35:38.796Z",
+  "job_id": "c91ec301e0e0a7bc99e620f45415e848",
+  "source_count": 5,
+  "provider_mode": "Existing local live Jev/RAG/FRED/Vertex configuration; no provider mocks",
+  "expected_request": {
+    "schema_version": "discussion-1.0",
+    "main_post": {
+      "id": "post",
+      "author": "Post author",
+      "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+      "reply_to": null
+    },
+    "comments": [
+      {
+        "id": "comment_1",
+        "author": "Participant A",
+        "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+        "reply_to": null
+      },
+      {
+        "id": "comment_2",
+        "author": "Participant B",
+        "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+        "reply_to": null
+      },
+      {
+        "id": "comment_3",
+        "author": "Participant C",
+        "text": "Helping people find work should come before controlling prices.",
+        "reply_to": null
+      },
+      {
+        "id": "comment_4",
+        "author": "Participant D",
+        "text": "Does that establish a causal link?",
+        "reply_to": null
+      }
+    ],
+    "reference_date": "2026-11-05",
+    "time_zone": "UTC"
+  }
+}

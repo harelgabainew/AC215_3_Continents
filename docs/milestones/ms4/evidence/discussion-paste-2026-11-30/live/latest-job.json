@@ -1,0 +1,393 @@
+{
+  "schema_version": "discussion-1.0",
+  "job_id": "c91ec301e0e0a7bc99e620f45415e848",
+  "input_revision": "654431e0dad3ccbc751421e6c327fbe4aaced8d6fb14a8c1ec303011cf57b325",
+  "revision": 63,
+  "status": "partial",
+  "created_at": "2026-11-30T16:35:40.785359Z",
+  "updated_at": "2026-11-30T16:35:56.445168Z",
+  "expires_at": "2026-12-07T16:35:40.785359Z",
+  "deadline_at": "2026-11-30T18:35:40.785359Z",
+  "time_context": {
+    "analyzed_at": "2026-11-30T16:35:40.785359Z",
+    "reference_date": "2026-11-05",
+    "time_zone": "UTC",
+    "reference_source": "user_supplied",
+    "week_starts_on": "Monday",
+    "observation_policy": "exact_periods"
+  },
+  "request": {
+    "schema_version": "discussion-1.0",
+    "main_post": {
+      "id": "post",
+      "author": "Post author",
+      "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+      "reply_to": null
+    },
+    "comments": [
+      {
+        "id": "comment_1",
+        "author": "Participant A",
+        "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+        "reply_to": null
+      },
+      {
+        "id": "comment_2",
+        "author": "Participant B",
+        "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+        "reply_to": null
+      },
+      {
+        "id": "comment_3",
+        "author": "Participant C",
+        "text": "Helping people find work should come before controlling prices.",
+        "reply_to": null
+      },
+      {
+        "id": "comment_4",
+        "author": "Participant D",
+        "text": "Does that establish a causal link?",
+        "reply_to": null
+      }
+    ],
+    "reference_date": "2026-11-05",
+    "time_zone": "UTC"
+  },
+  "stages": [
+    {
+      "id": "classify:post",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:post",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "classify:comment_1",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "verify:comment_1",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_2",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "verify:comment_2",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_3",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "verify:comment_3",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:comment_4",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "verify:comment_4",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "assemble",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "support",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "oppose",
+      "status": "failed",
+      "attempts": 1,
+      "error_code": "BUDGET_EXHAUSTED"
+    },
+    {
+      "id": "arbiter",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    }
+  ],
+  "result": {
+    "schema_version": "discussion-1.0",
+    "target": {
+      "source_id": "post",
+      "author": "Post author",
+      "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+      "kind": "descriptive"
+    },
+    "sources": [
+      {
+        "source": {
+          "id": "post",
+          "author": "Post author",
+          "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "descriptive",
+          "uncertainties": [
+            "spans:end_2: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "post:C1",
+            "source_id": "post",
+            "text": "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020",
+            "start": 0,
+            "end": 70,
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "not_attempted",
+            "statement_id": null
+          },
+          {
+            "id": "post:C2",
+            "source_id": "post",
+            "text": "UNRATE fell from May 2020 to June 2020",
+            "start": 83,
+            "end": 121,
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "not_attempted",
+            "statement_id": null
+          }
+        ],
+        "analysis": null,
+        "status": "error",
+        "error_code": "BUDGET_EXHAUSTED"
+      },
+      {
+        "source": {
+          "id": "comment_1",
+          "author": "Participant A",
+          "text": "In the United States, UNRATE fell from 13.2 percent in May 2020 to 11.0 percent in June 2020.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "unavailable",
+          "stance": "unclear",
+          "relevance": "unclear",
+          "content_types": [],
+          "inflammatory_present": null,
+          "target_kind": "unclear",
+          "uncertainties": []
+        },
+        "mentions": [],
+        "analysis": null,
+        "status": "error",
+        "error_code": "classification_unavailable"
+      },
+      {
+        "source": {
+          "id": "comment_2",
+          "author": "Participant B",
+          "text": "In the United States, UNRATE increased from May 2020 to June 2020.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "unavailable",
+          "stance": "unclear",
+          "relevance": "unclear",
+          "content_types": [],
+          "inflammatory_present": null,
+          "target_kind": "unclear",
+          "uncertainties": []
+        },
+        "mentions": [],
+        "analysis": null,
+        "status": "error",
+        "error_code": "classification_unavailable"
+      },
+      {
+        "source": {
+          "id": "comment_3",
+          "author": "Participant C",
+          "text": "Helping people find work should come before controlling prices.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "unavailable",
+          "stance": "unclear",
+          "relevance": "unclear",
+          "content_types": [],
+          "inflammatory_present": null,
+          "target_kind": "unclear",
+          "uncertainties": []
+        },
+        "mentions": [],
+        "analysis": null,
+        "status": "error",
+        "error_code": "classification_unavailable"
+      },
+      {
+        "source": {
+          "id": "comment_4",
+          "author": "Participant D",
+          "text": "Does that establish a causal link?",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "unavailable",
+          "stance": "unclear",
+          "relevance": "unclear",
+          "content_types": [],
+          "inflammatory_present": null,
+          "target_kind": "unclear",
+          "uncertainties": []
+        },
+        "mentions": [],
+        "analysis": null,
+        "status": "error",
+        "error_code": "classification_unavailable"
+      }
+    ],
+    "citations": [
+      {
+        "id": "source:post",
+        "kind": "source",
+        "source_id": "post",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Post author: original contribution"
+      },
+      {
+        "id": "source:comment_1",
+        "kind": "source",
+        "source_id": "comment_1",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Participant A: original contribution"
+      },
+      {
+        "id": "source:comment_2",
+        "kind": "source",
+        "source_id": "comment_2",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Participant B: original contribution"
+      },
+      {
+        "id": "source:comment_3",
+        "kind": "source",
+        "source_id": "comment_3",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Participant C: original contribution"
+      },
+      {
+        "id": "source:comment_4",
+        "kind": "source",
+        "source_id": "comment_4",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Participant D: original contribution"
+      }
+    ],
+    "roles": {
+      "support": {
+        "status": "unavailable",
+        "role": "support",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": null,
+        "error_code": "BUDGET_EXHAUSTED",
+        "evidence_revision": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      },
+      "oppose": {
+        "status": "unavailable",
+        "role": "oppose",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": null,
+        "error_code": "BUDGET_EXHAUSTED",
+        "evidence_revision": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      },
+      "arbiter": {
+        "status": "unavailable",
+        "role": "arbiter",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": null,
+        "error_code": "case_unavailable",
+        "evidence_revision": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    "evidence_revision": "a681f0b03615813d14918ae6b908708b64aa1535e1d9d344719be1f22b85d5d4",
+    "warnings": [
+      "Supplied author labels identify sources, not authenticated people.",
+      "Classification and expressed stance are model interpretations, not factual verdicts.",
+      "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+      "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+      "ERE is optional in-sample statistical context; relationship validity and causation remain unassessed.",
+      "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+    ]
+  },
+  "error_code": null,
+  "warnings": [],
+  "status_url": "/api/v1/discussions/c91ec301e0e0a7bc99e620f45415e848"
+}

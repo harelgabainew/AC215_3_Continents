@@ -1,0 +1,69 @@
+﻿{
+    "base":  "bff5d4f1d0e2f64d8dd28fd845eb4e386c5692de",
+    "files":  [
+                  {
+                      "sha256":  "4bb1e1f5a7f68d7dc1beb9ccebee2aab1190288065e60ff731fa307d97b212ca",
+                      "path":  "apps/web/features/input/DiscussionLiveInput.tsx"
+                  },
+                  {
+                      "sha256":  "b46839574f25459bd41cc4ae283c1fd32dc0fbb06746474fab913f6b21178ab9",
+                      "path":  "apps/web/features/input/DiscussionImport.tsx"
+                  },
+                  {
+                      "sha256":  "e3aadb83beb2ef37b98733e85bc2956216187e94d7730276c591cfbf8a21c2a1",
+                      "path":  "apps/web/features/input/DiscussionStructuredInput.tsx"
+                  },
+                  {
+                      "sha256":  "8ebf6e154be1e66334ac6abf1d29aeaa7e9945138b8b2589184ed000da095f54",
+                      "path":  "apps/web/features/input/discussion-import.ts"
+                  },
+                  {
+                      "sha256":  "7e26efe293e1dd2cafbf12c337b2585a572bd74b0320182633e48a7f83a4d299",
+                      "path":  "apps/web/app/discussion.css"
+                  },
+                  {
+                      "sha256":  "bdc651c9f9bfb80b4c9ba5cbc93ac8aa876216dbb637334e9d90b7a28a7acd48",
+                      "path":  "apps/web/scripts/evaluate-discussion-live.mjs"
+                  },
+                  {
+                      "sha256":  "9a5279452eee3bc76329b41fa86341215a5c017c0aa43c1b73929b9a68f6316d",
+                      "path":  "apps/web/tests/discussion-import.test.mjs"
+                  },
+                  {
+                      "sha256":  "54dd2ab4056f949d34648cd4297b7f20cd1c36f0a6ae8a13fa7ca9ee0142b646",
+                      "path":  "apps/web/tests/e2e/discussion-paste.spec.mjs"
+                  },
+                  {
+                      "sha256":  "bba895b664f0fdb5f93d569b39687475a625998fcc8b00ff3b5c35bf17342c37",
+                      "path":  "apps/web/tests/e2e/discussion.spec.mjs"
+                  },
+                  {
+                      "sha256":  "41e7cadea1c05679a68e50798411588a58519d1bbe47ba2fa440196672ab12a0",
+                      "path":  "apps/web/tests/e2e/evidence-layout.spec.mjs"
+                  },
+                  {
+                      "sha256":  "b4d482a73b4107c4c8544b33316c2cf64fdc00b464beab4c369961511affe929",
+                      "path":  "apps/web/tests/integration/discussion-paste.spec.mjs"
+                  },
+                  {
+                      "sha256":  "1fcbbcfb2d688168b185f0b45d4490e558cf421788c8949504e3e140a7dac350",
+                      "path":  "apps/web/tests/integration/discussion.spec.mjs"
+                  },
+                  {
+                      "sha256":  "e5b25fa61d7367ba5d897b23b46827d09355fda952c54d029c1f46eca156c430",
+                      "path":  "apps/web/README.md"
+                  },
+                  {
+                      "sha256":  "2d2ab4092c548fa151160c38895590534c0d54f7b46fef32fe26c1e76b39b269",
+                      "path":  "docs/architecture/discussion-verification-flow.md"
+                  },
+                  {
+                      "sha256":  "89eba0e265be88d09fe79ccf6515132df2d5c261534407f70564c120af49a7a2",
+                      "path":  "docs/product/ui-decisions.md"
+                  },
+                  {
+                      "sha256":  "4f58cf8fcbbdecdbfb6c6080c5ffa70d39be8b371af82c153e1b287c3521cb61",
+                      "path":  "docs/milestones/ms4/MS4_EXECUTION_PLAN.md"
+                  }
+              ]
+}

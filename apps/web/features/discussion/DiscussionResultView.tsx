@@ -16,6 +16,14 @@ import type {
   SourceRecord,
 } from '@/api/discussion-contracts';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
+import EvidenceCoverage from '@/features/evidence/EvidenceCoverage';
+import {
+  CHECK_LABELS,
+  contributionCheckSummary,
+  statementChecks,
+} from '@/features/evidence/coverage';
+import ClassificationTags from './ClassificationTags';
+import { fieldUncertain } from './classification-tags';
 import AuthorAvatar from '@/features/input/AuthorAvatar';
 import StatusBadge from '@/features/input/StatusBadge';
 import ERERelationshipEvidence from '@/features/workspace/ERERelationshipEvidence';
@@ -40,9 +48,13 @@ const SOURCE_STATUS: Record<string, string> = {
 export function SourceDetails({
   record,
   onClaim,
+  onStatement,
+  sources,
 }: {
   record: SourceRecord;
   onClaim: (sourceId: string, claimId: string) => void;
+  onStatement?: (sourceId: string, statementId: string) => void;
+  sources?: SourceRecord[];
 }) {
   const { source, classification, analysis, mentions } = record;
   const extraction = analysis?.argument;
@@ -64,10 +76,18 @@ export function SourceDetails({
           <h3 className="source-card-author">{source.author}</h3>
         </div>
       </div>
+      <p className="source-card-label">
+        {source.reply_to ? 'Original comment' : 'Original main post'}
+      </p>
       <blockquote className="discussion-original">{source.text}</blockquote>
       <div className="row status-badges review-meta">
         {source.reply_to && (
-          <span className="fact-pill">Replies to {source.reply_to}</span>
+          <span className="fact-pill">
+            Replies to{' '}
+            {sources
+              ? discussionSourceLabel(source.reply_to, sources)
+              : source.reply_to}
+          </span>
         )}
         <span
           className={`fact-pill${record.status === 'completed' ? '' : ' is-warning'}`}
@@ -77,69 +97,83 @@ export function SourceDetails({
         </span>
       </div>
 
+      <section className="review-section">
+        <h4 className="review-section-title">How the comment was classified</h4>
+        <ClassificationTags
+          classification={classification}
+          main={
+            sources ? sources[0]?.source.id === source.id : !source.reply_to
+          }
+        />
+        <p className="review-note">
+          Position is relative to the main post. Content labels can overlap;
+          they are not factual verdicts. A language flag can also refer to
+          quoted words.
+        </p>
+      </section>
+
       {/* The verdicts come first. */}
       {analysis && (
         <section className="review-section">
-          <h4 className="review-section-title">Source-scoped factual checks</h4>
+          <h4 className="review-section-title">Factual checks</h4>
           {extraction?.statements.length === 0 && (
             <p className="review-empty">
               No checkable statement was extracted by the verification engine.
             </p>
           )}
           <ul className="discussion-checks review-cards">
-            {(extraction?.statements ?? []).map((statement) => {
-              const execution = analysis.executions?.find(
-                (e) => e.statement_id === statement.id,
-              );
-              const fact = analysis.claim_results.find(
-                (r) => r.claim.claim_id === execution?.result_id,
-              );
-              const bound = mentions.some(
-                (m) =>
-                  m.binding_status === 'bound' &&
-                  m.statement_id === statement.id,
-              );
-              const verdict = bound && fact ? verdictDisplay(fact) : null;
-              return (
-                <li className="review-card" key={statement.id}>
-                  <div className="review-card-head">
-                    <span className="source-id-tag">
-                      {source.id} / {statement.id}
-                    </span>
-                    <span
-                      className={`verdict ${verdict?.tone ?? 'insufficient'}`}
-                    >
-                      {bound
-                        ? (verdict?.label ??
-                          readable(execution?.status ?? 'not_checked'))
-                        : 'Not attached to an attributed proposition'}
-                    </span>
-                  </div>
-                  <p className="review-card-text">{statement.text}</p>
-                  {!fact && execution?.reason && (
-                    <p className="small-label">{execution.reason}</p>
-                  )}
-                  {!bound && (
-                    <p className="small-label">
-                      The verification engine selected this statement, but exact
-                      speaker/mention binding was withheld. Its output does not
-                      establish an attributed factual claim here.
-                    </p>
-                  )}
-                  {fact && (
-                    <button
-                      type="button"
-                      className="text-button review-card-action"
-                      onClick={() => onClaim(source.id, fact.claim.claim_id)}
-                    >
-                      Inspect {source.id} / {statement.id} evidence
-                      {!bound ? ' (unbound engine output)' : ''}
-                      <ArrowRight size={14} />
-                    </button>
-                  )}
-                </li>
-              );
-            })}
+            {statementChecks(analysis, mentions).map(
+              ({ statement, execution, fact, bound, status }) => {
+                const verdict = bound && fact ? verdictDisplay(fact) : null;
+                return (
+                  <li className="review-card" key={statement.id}>
+                    <div className="review-card-head">
+                      <span className="source-id-tag">
+                        {source.id} / {statement.id}
+                      </span>
+                      <span
+                        className={`verdict ${verdict?.tone ?? 'insufficient'}`}
+                      >
+                        {bound
+                          ? (verdict?.label ?? CHECK_LABELS[status])
+                          : 'Not attached to an attributed proposition'}
+                      </span>
+                    </div>
+                    <p className="review-card-text">{statement.text}</p>
+                    {!fact && execution?.reason && (
+                      <p className="small-label">{execution.reason}</p>
+                    )}
+                    {!fact && onStatement && (
+                      <button
+                        type="button"
+                        className="text-button review-card-action"
+                        onClick={() => onStatement(source.id, statement.id)}
+                      >
+                        Inspect unresolved check <ArrowRight size={14} />
+                      </button>
+                    )}
+                    {!bound && (
+                      <p className="small-label">
+                        The verification engine selected this statement, but
+                        exact speaker/mention binding was withheld. Its output
+                        does not establish an attributed factual claim here.
+                      </p>
+                    )}
+                    {fact && (
+                      <button
+                        type="button"
+                        className="text-button review-card-action"
+                        onClick={() => onClaim(source.id, fact.claim.claim_id)}
+                      >
+                        Inspect {source.id} / {statement.id} evidence
+                        {!bound ? ' (unbound engine output)' : ''}
+                        <ArrowRight size={14} />
+                      </button>
+                    )}
+                  </li>
+                );
+              },
+            )}
           </ul>
           {!extraction &&
             analysis.claim_results.map((fact) => (
@@ -218,34 +252,40 @@ export function SourceDetails({
       )}
       {!analysis && (
         <p className="review-empty">
-          Factual analysis is not available for this source. No factual verdict
-          is implied.
+          {contributionCheckSummary(record)}. No factual verdict is implied.
         </p>
       )}
 
       {/* How the contribution was read: available, but not up front. */}
       <div className="input-options review-more">
         <details className="live-disclosure input-option">
-          <summary>
-            Classification{' '}
-            <span>
-              {readable(classification.stance)} ·{' '}
-              {readable(classification.relevance)}
-            </span>
-          </summary>
+          <summary>Classification and uncertainties</summary>
           <dl className="metadata live-metadata">
             <dt>Expressed stance</dt>
-            <dd>{classification.stance} (not a factual verdict)</dd>
+            <dd>
+              {fieldUncertain(classification, 'stance')
+                ? 'Uncertain / unavailable'
+                : classification.stance}{' '}
+              (not a factual verdict)
+            </dd>
             <dt>Relevance</dt>
-            <dd>{classification.relevance}</dd>
+            <dd>
+              {fieldUncertain(classification, 'relevance')
+                ? 'Uncertain / unavailable'
+                : classification.relevance}
+            </dd>
             <dt>Content</dt>
             <dd>
-              {classification.content_types.map(readable).join(', ') ||
-                'Not classified'}
+              {classification.status === 'unavailable'
+                ? 'Not available'
+                : classification.content_types.map(readable).join(', ') ||
+                  'Not classified'}
             </dd>
             <dt>Inflammatory language</dt>
             <dd>
-              {classification.inflammatory_present === null
+              {classification.inflammatory_present === null ||
+              fieldUncertain(classification, 'inflammatory') ||
+              fieldUncertain(classification, 'inflammatory_present')
                 ? 'Uncertain'
                 : classification.inflammatory_present
                   ? 'Present'
@@ -264,7 +304,7 @@ export function SourceDetails({
         </details>
         <details className="live-disclosure input-option">
           <summary>
-            Attributed propositions <span>{mentions.length}</span>
+            Attribution and original spans <span>{mentions.length}</span>
           </summary>
           {mentions.length === 0 ? (
             <p className="demo-note">
@@ -282,6 +322,9 @@ export function SourceDetails({
                       ? ` (${m.attributed_source_id})`
                       : ''}{' '}
                     · {m.endorsement} · Binding: {readable(m.binding_status)}
+                  </p>
+                  <p className="small-label">
+                    Original span: {m.start}–{m.end} (Unicode code points)
                   </p>
                   {m.binding_status !== 'bound' && (
                     <p className="small-label">
@@ -322,6 +365,12 @@ export function SourceDetails({
             </ul>
           </details>
         )}
+        <details className="live-disclosure input-option">
+          <summary>Complete contribution record</summary>
+          <pre className="receipt-record">
+            {JSON.stringify(record, null, 2)}
+          </pre>
+        </details>
       </div>
     </article>
   );
@@ -481,6 +530,7 @@ export default function DiscussionResultView({
     sourceId: string;
     claimId?: string;
     citationId?: string;
+    statementId?: string;
   } | null>(null);
   const result = job.result;
   if (!result)
@@ -503,7 +553,16 @@ export default function DiscussionResultView({
   const selectedResult = selectedSource?.analysis?.claim_results.find(
     (r) => r.claim.claim_id === selection?.claimId,
   );
-  const reviewing = !!selectedSource && !citation && !selectedResult;
+  const selectedCheck =
+    selectedSource &&
+    statementChecks(selectedSource.analysis, selectedSource.mentions).find(
+      (check) =>
+        check.statement.id === selection?.statementId ||
+        (selectedResult &&
+          check.fact?.claim.claim_id === selectedResult.claim.claim_id),
+    );
+  const reviewing =
+    !!selectedSource && !citation && !selectedResult && !selectedCheck;
   function cite(id: string) {
     const c = result!.citations.find((item) => item.id === id);
     if (!c) return;
@@ -573,6 +632,10 @@ export default function DiscussionResultView({
           )}
         </div>
         <h3 className="discussion-original">{s.source.text}</h3>
+        <ClassificationTags
+          classification={s.classification}
+          main={index === 0}
+        />
         {checks.length > 0 ? (
           <ul className="discussion-fact-summary">
             {checks.map((fact) => {
@@ -611,12 +674,9 @@ export default function DiscussionResultView({
             })}
           </ul>
         ) : (
-          <p className="contribution-empty">No factual claim to check</p>
+          <p className="contribution-empty">{contributionCheckSummary(s)}</p>
         )}
         <div className="source-card-foot contribution-foot">
-          {s.classification.inflammatory_present && (
-            <span className="fact-pill is-warning">Inflammatory language</span>
-          )}
           {relationships > 0 && (
             <span className="fact-pill">
               {relationships}{' '}
@@ -639,7 +699,7 @@ export default function DiscussionResultView({
             onClick={() => setSelection({ sourceId: s.source.id })}
             aria-label={`Review contribution ${s.source.id}`}
           >
-            Review <ArrowRight size={14} />
+            Original comment &amp; details <ArrowRight size={14} />
           </button>
         </div>
       </article>
@@ -647,6 +707,7 @@ export default function DiscussionResultView({
   };
   return (
     <div className="discussion-results">
+      {view === 'evidence' && <EvidenceCoverage sources={result.sources} />}
       {(view === 'perspectives' || !targetIsMain) && (
         <section className="panel argument-parent discussion-target source-card is-main">
           <div className="source-card-head">
@@ -672,6 +733,10 @@ export default function DiscussionResultView({
               />
             </div>
           </div>
+          <p className="classification-note">
+            Tags describe each comment&apos;s position and content. Factual
+            verdicts are shown separately.
+          </p>
           <div className="contribution-list">
             {result.sources.slice(0, 1).map((s) => contribution(s, 0))}
             {result.sources.length > 1 && (
@@ -806,7 +871,10 @@ export default function DiscussionResultView({
             <SheetTitle>
               {(citation && citationLabels.get(citation.id)) ??
                 (reviewing
-                  ? 'Contribution review'
+                  ? discussionSourceLabel(
+                      selectedSource!.source.id,
+                      result.sources,
+                    )
                   : `Evidence for ${selection?.sourceId ?? ''}`)}
             </SheetTitle>
             <SheetDescription>
@@ -829,13 +897,44 @@ export default function DiscussionResultView({
                 <blockquote>{selectedSource.source.text}</blockquote>
               </>
             )}
-            {selectedSource && !citation && !selectedResult && (
+            {reviewing && selectedSource && (
               <SourceDetails
                 record={selectedSource}
+                sources={result.sources}
                 onClaim={(sourceId, claimId) =>
                   setSelection({ sourceId, claimId })
                 }
+                onStatement={(sourceId, statementId) =>
+                  setSelection({ sourceId, statementId })
+                }
               />
+            )}
+            {selectedCheck && !selectedResult && selectedSource && (
+              <section className="unresolved-check">
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() =>
+                    setSelection({ sourceId: selectedSource.source.id })
+                  }
+                >
+                  <ArrowLeft size={14} /> Original comment &amp; details
+                </button>
+                <h3>{selectedCheck.statement.text}</h3>
+                <p className="verdict insufficient">
+                  {CHECK_LABELS[selectedCheck.status]}
+                </p>
+                <p>
+                  {selectedCheck.execution?.reason ??
+                    'No completed factual result is available.'}
+                </p>
+                <details className="live-disclosure">
+                  <summary>Execution details</summary>
+                  <pre className="receipt-record">
+                    {JSON.stringify(selectedCheck.execution ?? null, null, 2)}
+                  </pre>
+                </details>
+              </section>
             )}
             {selectedSource?.analysis && selectedResult && (
               <>
@@ -846,8 +945,14 @@ export default function DiscussionResultView({
                     setSelection({ sourceId: selectedSource.source.id })
                   }
                 >
-                  <ArrowLeft size={14} /> Back to contribution
+                  <ArrowLeft size={14} /> Original comment &amp; details
                 </button>
+                {selectedCheck && !selectedCheck.bound && (
+                  <p className="review-note">
+                    Unbound engine output: this result is not attached to an
+                    attributed assertion in this discussion.
+                  </p>
+                )}
                 <LiveClaimReview
                   response={selectedSource.analysis}
                   selectedResult={selectedResult}

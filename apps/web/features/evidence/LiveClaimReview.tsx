@@ -5,11 +5,7 @@ import {
   type Observation,
 } from '@/api/contracts';
 import { Fragment } from 'react';
-import {
-  evidenceSummary,
-  periodLabel,
-  verdictSentence,
-} from './evidence-summary';
+import { evidenceSummary, verdictSentence } from './evidence-summary';
 
 const FRED_NOTICE =
   'This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.';
@@ -153,36 +149,6 @@ export default function LiveClaimReview({
           <p className="demo-note">
             No observations were returned for this claim.
           </p>
-        ) : observations.length === 2 ? (
-          <div className="value-pair">
-            {observations.map((observation, index) => (
-              <Fragment key={observation.observation_id}>
-                {index === 1 && (
-                  <span className="value-arrow" aria-hidden="true">
-                    →
-                  </span>
-                )}
-                <div id={observationAnchor(observation.observation_id)}>
-                  <span>
-                    {observations[0].series_id !== observations[1].series_id
-                      ? `${observation.series_id} · `
-                      : ''}
-                    <time dateTime={observation.date}>
-                      {periodLabel(observation.date, observation.frequency)}
-                    </time>
-                  </span>
-                  <strong>
-                    {observation.value === null
-                      ? 'Missing observation'
-                      : (summary?.points[index].value ?? observation.value)}
-                  </strong>
-                  {observation.value !== null && !summary?.units && (
-                    <small>{observation.units}</small>
-                  )}
-                </div>
-              </Fragment>
-            ))}
-          </div>
         ) : (
           // oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Keyboard users need to focus this horizontal scroll region.
           <section
@@ -234,6 +200,106 @@ export default function LiveClaimReview({
         )}
       </section>
 
+      {calculation ? (
+        <details className="live-disclosure">
+          <summary>How it was checked</summary>
+          <div className="calculation">
+            {plain && <p>{explanation}</p>}
+            <span>Calculation returned by the analysis service</span>
+            <code>
+              {calculation.expression} = {calculation.result} {calculation.unit}
+            </code>
+            <code>Comparison: {calculation.operation}</code>
+            {calculation.interpretation !== explanation && (
+              <p>{calculation.interpretation}</p>
+            )}
+            <div className="live-input-references">
+              <span>Observations used: </span>
+              {calculation.evidence_ids.map((id) => (
+                <a key={id} href={`#${observationAnchor(id)}`}>
+                  {id}
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ) : (
+        <p className="demo-note">No calculation was returned.</p>
+      )}
+
+      <details className="live-disclosure">
+        <summary>Source details</summary>
+        <Metadata
+          rows={[
+            ['Series', series?.series_id ?? claim.series_id],
+            ['Provider', series?.provider],
+            ['Units', series?.units],
+            ['Frequency', series?.frequency],
+            ['Seasonal adjustment', series?.seasonal_adjustment],
+            ['Analysis ID', response.analysis_id],
+            ['Verifier version', response.verifier_version],
+            ['Catalog version', response.catalog_version],
+            ['Parser version', claim.parser_version],
+            [
+              'Grounding method',
+              result.grounding?.implementation.replaceAll('_', ' '),
+            ],
+            ['Grounding version', result.grounding?.version],
+            ['Model version', response.model_version],
+            ['Schema version', response.schema_version],
+            ['Snapshot', response.snapshot_id],
+            [
+              'Retrieval score',
+              series
+                ? `${series.score} (${series.score_type}; ranking score, not confidence)`
+                : null,
+            ],
+            ['Candidate reranking', series?.reranking?.status],
+            ['Reranking model', series?.reranking?.model_version],
+            ['Ranking policy', series?.reranking?.policy_version],
+            [
+              'Candidate position',
+              series?.reranking
+                ? `${series.reranking.original_rank} to ${series.reranking.rank}`
+                : null,
+            ],
+            [
+              'Reranking score',
+              series?.reranking?.score != null
+                ? `${series.reranking.score} (relevance logit, not confidence)`
+                : null,
+            ],
+            ['Embedding revision', series?.embedding_revision],
+          ]}
+        />
+        {observations.map((observation) => (
+          <details className="live-disclosure" key={observation.observation_id}>
+            <summary>
+              {observation.series_id} · {observation.date}
+            </summary>
+            <Metadata
+              rows={[
+                ['Observation ID', observation.observation_id],
+                ['Value', observation.value ?? 'Missing observation'],
+                ['Units', observation.units],
+                ['Provider', observation.provider],
+                ['Source', observation.source],
+                ['Acquired at', observation.acquired_at],
+                ['Realtime start', observation.realtime_start],
+                ['Realtime end', observation.realtime_end],
+                ['Frequency', observation.frequency],
+                ['Seasonal adjustment', observation.seasonal_adjustment],
+                ['Geography', observation.geography],
+                ['Vintage date', observation.vintage_date],
+                ['Snapshot', observation.snapshot_id],
+              ]}
+            />
+            <p>
+              <ObservationSource observation={observation} />
+            </p>
+          </details>
+        ))}
+      </details>
       <details className="live-disclosure">
         <summary>How the claim was interpreted</summary>
         {!interpreted && (
@@ -352,106 +418,6 @@ export default function LiveClaimReview({
         )}
       </details>
 
-      {calculation ? (
-        <details className="live-disclosure">
-          <summary>How it was checked</summary>
-          <div className="calculation">
-            {plain && <p>{explanation}</p>}
-            <span>Calculation returned by the analysis service</span>
-            <code>
-              {calculation.expression} = {calculation.result} {calculation.unit}
-            </code>
-            <code>Comparison: {calculation.operation}</code>
-            {calculation.interpretation !== explanation && (
-              <p>{calculation.interpretation}</p>
-            )}
-            <div className="live-input-references">
-              <span>Observations used: </span>
-              {calculation.evidence_ids.map((id) => (
-                <a key={id} href={`#${observationAnchor(id)}`}>
-                  {id}
-                </a>
-              ))}
-            </div>
-          </div>
-        </details>
-      ) : (
-        <p className="demo-note">No calculation was returned.</p>
-      )}
-
-      <details className="live-disclosure">
-        <summary>Source details</summary>
-        <Metadata
-          rows={[
-            ['Series', series?.series_id ?? claim.series_id],
-            ['Provider', series?.provider],
-            ['Units', series?.units],
-            ['Frequency', series?.frequency],
-            ['Seasonal adjustment', series?.seasonal_adjustment],
-            ['Analysis ID', response.analysis_id],
-            ['Verifier version', response.verifier_version],
-            ['Catalog version', response.catalog_version],
-            ['Parser version', claim.parser_version],
-            [
-              'Grounding method',
-              result.grounding?.implementation.replaceAll('_', ' '),
-            ],
-            ['Grounding version', result.grounding?.version],
-            ['Model version', response.model_version],
-            ['Schema version', response.schema_version],
-            ['Snapshot', response.snapshot_id],
-            [
-              'Retrieval score',
-              series
-                ? `${series.score} (${series.score_type}; ranking score, not confidence)`
-                : null,
-            ],
-            ['Candidate reranking', series?.reranking?.status],
-            ['Reranking model', series?.reranking?.model_version],
-            ['Ranking policy', series?.reranking?.policy_version],
-            [
-              'Candidate position',
-              series?.reranking
-                ? `${series.reranking.original_rank} to ${series.reranking.rank}`
-                : null,
-            ],
-            [
-              'Reranking score',
-              series?.reranking?.score != null
-                ? `${series.reranking.score} (relevance logit, not confidence)`
-                : null,
-            ],
-            ['Embedding revision', series?.embedding_revision],
-          ]}
-        />
-        {observations.map((observation) => (
-          <details className="live-disclosure" key={observation.observation_id}>
-            <summary>
-              {observation.series_id} · {observation.date}
-            </summary>
-            <Metadata
-              rows={[
-                ['Observation ID', observation.observation_id],
-                ['Value', observation.value ?? 'Missing observation'],
-                ['Units', observation.units],
-                ['Provider', observation.provider],
-                ['Source', observation.source],
-                ['Acquired at', observation.acquired_at],
-                ['Realtime start', observation.realtime_start],
-                ['Realtime end', observation.realtime_end],
-                ['Frequency', observation.frequency],
-                ['Seasonal adjustment', observation.seasonal_adjustment],
-                ['Geography', observation.geography],
-                ['Vintage date', observation.vintage_date],
-                ['Snapshot', observation.snapshot_id],
-              ]}
-            />
-            <p>
-              <ObservationSource observation={observation} />
-            </p>
-          </details>
-        ))}
-      </details>
       {response.warnings.length > 0 && (
         <details className="live-disclosure">
           <summary>Notes and limitations</summary>
@@ -462,6 +428,10 @@ export default function LiveClaimReview({
           </ul>
         </details>
       )}
+      <details className="live-disclosure">
+        <summary>Complete factual receipt</summary>
+        <pre className="receipt-record">{JSON.stringify(result, null, 2)}</pre>
+      </details>
       {isFred && <p className="live-attribution">{FRED_NOTICE}</p>}
     </article>
   );

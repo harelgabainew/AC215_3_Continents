@@ -23,6 +23,9 @@ async function open(page, cap = capabilities) {
   );
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Enter separately', exact: true })
+    .click();
   await expect(
     page.getByText(
       cap.enabled

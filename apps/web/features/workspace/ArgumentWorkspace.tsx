@@ -9,6 +9,7 @@ import {
 import { sourceUrl, verdictDisplay } from '@/api/contracts';
 import type { LiveWorkspaceProps } from '@/state/live-types';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
+import EvidenceCoverage from '@/features/evidence/EvidenceCoverage';
 import { evidenceSummary } from '@/features/evidence/evidence-summary';
 import ERERelationshipEvidence from './ERERelationshipEvidence';
 
@@ -187,6 +188,7 @@ export default function ArgumentWorkspace({
         </div>
       </div>
       {stepper}
+      <EvidenceCoverage response={response} />
       <section className="panel argument-parent source-card is-main">
         <div className="source-card-head">
           <span className="source-avatar is-main" aria-hidden="true">

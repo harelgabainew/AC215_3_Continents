@@ -908,6 +908,101 @@
   font-size: 0.95rem;
   line-height: 1.6;
 }
+
+/* Coverage is a statement inventory, separate from argument validity and stance. */
+.evidence-coverage {
+  border: 1px solid #e0e5ec;
+  background: #fafbfc;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 0 0 18px;
+}
+.evidence-coverage .coverage-label {
+  font-size: 0.69rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7b8795;
+  margin: 0 0 8px;
+}
+.evidence-coverage h2 {
+  font-size: 1.31rem;
+  font-weight: 550;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.evidence-coverage p {
+  font-size: 0.81rem;
+  color: #6c7d91;
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+.coverage-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: #65778e;
+}
+.coverage-counts strong {
+  font-size: 1.31rem;
+  font-weight: 550;
+  margin-right: 5px;
+  color: #354c61;
+}
+.classification-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 12px 0 16px;
+  list-style: none;
+}
+.classification-tags .fact-pill {
+  white-space: normal;
+  padding: 3px 9px;
+  background: #f6f8fb;
+  color: #526c86;
+  border-color: #dfe5ed;
+  font-size: 0.69rem;
+  line-height: 1.6;
+}
+.classification-tags .is-warning {
+  background: #fff8ec;
+  border-color: #e8d7b8;
+  color: #826122;
+}
+.classification-note {
+  font-size: 0.75rem;
+  color: #728299;
+  line-height: 1.7;
+  margin: 0 0 15px;
+}
+.receipt-record {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  background: #f6f8fa;
+  border-radius: 7px;
+  padding: 12px;
+}
+.unresolved-check h3 {
+  margin-top: 20px;
+}
+@media (max-width: 600px) {
+  .evidence-coverage {
+    padding: 18px;
+  }
+  .evidence-coverage h2 {
+    font-size: 1.19rem;
+  }
+}
 @media (max-width: 760px) {
   .discussion-results .discussion-cases {
     grid-template-columns: minmax(0, 1fr);

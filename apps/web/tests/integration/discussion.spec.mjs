@@ -5,6 +5,9 @@ test('production discussion routes persist source evidence, complete controlled 
 }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Enter separately', exact: true })
+    .click();
   await expect(
     page.getByText('Live discussion service enabled', { exact: true }),
   ).toBeVisible();
@@ -38,9 +41,7 @@ test('production discussion routes persist source evidence, complete controlled 
   await page
     .getByRole('button', { name: 'Review contribution post', exact: true })
     .click();
-  await expect(page.getByRole('dialog')).toContainText(
-    'Source-scoped factual checks',
-  );
+  await expect(page.getByRole('dialog')).toContainText('Factual checks');
   await page.keyboard.press('Escape');
   await page
     .getByRole('navigation', { name: 'Discussion workflow' })
