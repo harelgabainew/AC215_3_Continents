@@ -1,7 +1,6 @@
 import type {
   EREHistoricalFit,
   RelationshipAssessment,
-  EREMetric,
 } from '@/api/generated/analysis_response';
 import StatusBadge from '@/features/input/StatusBadge';
 
@@ -11,23 +10,21 @@ type ClaimResultLike = {
 };
 
 const HOW_IT_WORKS =
-  'A regression explains the second series from its own recent values, recent values of the first series and several other economic indicators, over the whole period shown rather than only the dates in the claim. Each series is first put in a stable form (its level or its change). An indicator is kept only if it improves the model by more than a penalty for the extra terms (BIC). “Pattern found” means the first series was kept. This is a fit to past data, not a forecast test or proof of cause.';
+  'One regression explains the conclusion’s series from its own recent values, recent values of every premise series together and several other economic indicators, over the whole period shown rather than only the dates in the claim. Each series is first put in a stable form (its level or its change). An indicator is kept only if it improves the model by more than a penalty for the extra terms (BIC). “Pattern found” means that premise series was kept. Its direction is the long-run effect: the sum of its lag coefficients, adjusted for the conclusion series’ own lags. This is a fit to past data, not a forecast test or proof of cause.';
 
 const PLAIN_REASON: Record<string, string> = {
   missing_data:
     'A month is missing from the published data, and gaps are never filled in.',
   singular_design:
-    'The first series moves in step with an indicator already in the model, so their contributions cannot be separated.',
+    'A premise series moves in step with another series in the model, so their contributions cannot be separated.',
+  too_many_predictors:
+    'Statistical context fits at most three premise series at once.',
 };
 
-function metricLabel(metric: EREMetric) {
-  const transformation = {
-    level: 'observed level',
-    monthly_percentage_change: 'percentage change from the previous month',
-    yoy: 'year-over-year percentage change',
-  }[metric.transform];
-  return `${metric.series_id} — ${transformation}`;
-}
+const listed = (names: string[]) =>
+  names.length <= 2
+    ? names.join(' and ')
+    : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
 const monthYear = (iso: string) =>
   new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', {
@@ -37,20 +34,22 @@ const monthYear = (iso: string) =>
   });
 
 /**
- * The plain-language answer shown by default. "Retained" is reported as a
- * pattern in past data: never as causation, a forecast or a significance test.
+ * The plain-language answer shown by default. A relevant series is reported as
+ * a pattern in past data: never as causation, a forecast or a significance test.
  */
 function Verdict({
-  retained,
-  predictor,
+  predictors,
   target,
   frequency,
   lags,
   start,
   end,
 }: {
-  retained: boolean;
-  predictor: string;
+  predictors: {
+    name: string;
+    relevant: boolean;
+    direction: 'positive' | 'negative' | null;
+  }[];
   target: string;
   frequency: 'monthly' | 'quarterly' | 'annual';
   lags: number;
@@ -62,28 +61,47 @@ function Verdict({
   ];
   const window =
     lags === 1 ? `the previous ${unit}` : `the previous ${lags} ${unit}s`;
+  const period = `${monthYear(start)}–${monthYear(end)} (${frequency} data)`;
+  const anyKept = predictors.some((p) => p.relevant);
+  const anyDropped = predictors.some((p) => !p.relevant);
+  const [only] = predictors;
+  const finding = (p: (typeof predictors)[number]) =>
+    !p.relevant
+      ? `Past values of ${p.name} added no clear explanatory value for ${target}.`
+      : p.direction
+        ? `Past values of ${p.name} helped explain ${target}, with a ${p.direction} long-run relationship.`
+        : `Past values of ${p.name} helped explain ${target}; no long-run direction could be determined.`;
   return (
     <>
-      <p className="ere-verdict">
-        <span className={`fact-pill${retained ? ' is-ok' : ''}`}>
-          {retained ? 'Pattern found' : 'No pattern found'}
-        </span>
-        <strong>
-          {retained
-            ? `Past values of ${predictor} helped explain ${target}.`
-            : `Past values of ${predictor} added no clear explanatory value for ${target}.`}
-        </strong>
-      </p>
-      <p>
-        Over {monthYear(start)}–{monthYear(end)} ({frequency} data), adding{' '}
-        {window} of {predictor} {retained ? 'improved' : 'did not improve'} a
-        model of {target} enough to be kept, after considering the recent values
-        of {target} itself and other economic indicators.
-      </p>
+      {predictors.map((predictor) => (
+        <p className="ere-verdict" key={predictor.name}>
+          <span className={`fact-pill${predictor.relevant ? ' is-ok' : ''}`}>
+            {predictor.relevant ? 'Pattern found' : 'No pattern found'}
+          </span>
+          <strong>{finding(predictor)}</strong>
+        </p>
+      ))}
+      {predictors.length === 1 ? (
+        <p>
+          Over {period}, adding {window} of {only.name}{' '}
+          {only.relevant ? 'improved' : 'did not improve'} a model of {target}{' '}
+          enough to be kept, after considering the recent values of {target}{' '}
+          itself and other economic indicators.
+        </p>
+      ) : (
+        <p>
+          Over {period}, {listed(predictors.map((p) => p.name))} entered one
+          model of {target} together, each with {window}, alongside the recent
+          values of {target} itself and other economic indicators. Each was kept
+          only if it improved that model enough.
+        </p>
+      )}
       <p className="small-label">
-        {retained
-          ? 'This is a pattern in past data, not proof that one causes the other, and it does not test the specific dates in the claim.'
-          : 'This does not show that there is no link; this test found no added value.'}
+        {anyKept &&
+          'This is a pattern in past data, not proof that one causes the other, and it does not test the specific dates in the claim.'}
+        {anyKept && anyDropped && ' '}
+        {anyDropped &&
+          'This does not show that there is no link; this test found no added value.'}
       </p>
     </>
   );
@@ -96,79 +114,59 @@ function HistoricalEvidence({
   fit: EREHistoricalFit;
   name: (seriesId: string) => string;
 }) {
-  const { observation, lagUnit } = {
-    MS: { observation: 'monthly', lagUnit: 'month' },
-    QS: { observation: 'quarterly', lagUnit: 'quarter' },
-    YS: { observation: 'annual', lagUnit: 'year' },
-  }[fit.frequency] as {
-    observation: 'monthly' | 'quarterly' | 'annual';
-    lagUnit: string;
-  };
-  const [target, predictor, ...controls] = fit.variables;
-  const retained = new Set<string>(fit.retained_predictors);
-  const describe = (series: (typeof fit.variables)[number]) => {
-    const transform = fit.adf.find(
-      (row) => row.variable === series.variable,
-    )?.transformation;
-    return `${series.series_id} (${transform === 'level' ? 'level' : 'change from previous period (%)'})`;
-  };
+  const observation = (
+    { MS: 'monthly', QS: 'quarterly', YS: 'annual' } as const
+  )[fit.sample.frequency];
+  const effects = fit.explanatory.filter(
+    (item) => item.long_run_effect != null,
+  );
   return (
     <>
       <Verdict
-        retained={fit.claim_predictor_retained}
-        predictor={name(predictor.series_id)}
-        target={name(target.series_id)}
+        predictors={fit.explanatory.map((item) => ({
+          name: name(item.series_id),
+          relevant: item.relevant,
+          direction: item.direction ?? null,
+        }))}
+        target={name(fit.equation.target.series_id)}
         frequency={observation}
-        lags={fit.selected_lags}
+        lags={fit.equation.terms[0].coefficients.length}
         start={fit.sample.start}
         end={fit.sample.end}
       />
       <details className="live-disclosure ere-details">
         <summary>Model details</summary>
         <dl>
-          <dt>Model result</dt>
+          <dt>Final model</dt>
           <dd>
-            Predictor{' '}
-            {fit.claim_predictor_retained ? 'retained' : 'not retained'} in this
-            model.
+            <code className="ere-equation">{fit.equation.text}</code>
           </dd>
+          {effects.length > 0 && (
+            <>
+              <dt>Long-run effect</dt>
+              <dd>
+                {effects
+                  .map(
+                    (item) =>
+                      `${item.series_id}: ${Number(item.long_run_effect).toPrecision(3)}`,
+                  )
+                  .join('; ')}
+              </dd>
+            </>
+          )}
           <dt>Fitted data</dt>
           <dd>
             Fitted on demand: {fit.sample.start} to {fit.sample.end} ·{' '}
-            {fit.sample.nobs} {observation} observations
-          </dd>
-          <dt>Predictor</dt>
-          <dd>{describe(predictor)}</dd>
-          <dt>Target</dt>
-          <dd>{describe(target)}</dd>
-          <dt>Selected lags</dt>
-          <dd>
-            {fit.selected_lags} {lagUnit}
-            {fit.selected_lags === 1 ? '' : 's'}
+            {fit.sample.observations} {observation} observations
           </dd>
           <dt>Data vintage</dt>
           <dd>{fit.data_vintage}</dd>
-          <dt>Method version</dt>
-          <dd>{fit.method_version}</dd>
         </dl>
-        {controls.length > 0 && (
-          <>
-            <h5>Control variables considered</h5>
-            <ul>
-              {controls.map((control) => (
-                <li key={control.variable}>
-                  {describe(control)} ·{' '}
-                  {retained.has(control.variable) ? 'retained' : 'removed'}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
         <p className="small-label">
           This is in-sample model selection across the fitted history: models
-          were compared by BIC on the same observations. Retention is not a
-          significance test, and it does not establish causation or effect
-          direction.
+          were compared by BIC on the same observations. Neither a kept series
+          nor its direction is a significance test, and this does not establish
+          causation.
         </p>
       </details>
     </>
@@ -183,7 +181,6 @@ export default function ERERelationshipEvidence({
   assessment: RelationshipAssessment;
   claimResults?: ReadonlyArray<ClaimResultLike>;
 }) {
-  const result = assessment.ere_response?.result;
   const fit = assessment.ere_live?.response.result;
   const status = assessment.ere_status;
   const titles = new Map(
@@ -203,7 +200,7 @@ export default function ERERelationshipEvidence({
       'Statistical analysis could not be completed. The factual checks remain available.',
     completed: '',
   }[status];
-  const completed = status === 'completed' && (fit || result);
+  const completed = status === 'completed' && fit;
   return (
     <section
       className="ere-context"
@@ -219,107 +216,6 @@ export default function ERERelationshipEvidence({
       </div>
       {status === 'completed' && fit ? (
         <HistoricalEvidence fit={fit} name={name} />
-      ) : status === 'completed' && result ? (
-        <>
-          <Verdict
-            retained={result.predictor_retained}
-            predictor={name(result.predictor.series_id)}
-            target={name(result.target.series_id)}
-            frequency="monthly"
-            lags={result.selected_lags}
-            start={result.sample.start}
-            end={result.sample.end}
-          />
-          <details className="live-disclosure ere-details">
-            <summary>Model details</summary>
-            <dl>
-              <dt>Model result</dt>
-              <dd>
-                Predictor{' '}
-                {result.predictor_retained ? 'retained' : 'not retained'} in
-                this model.
-              </dd>
-              <dt>Predictor</dt>
-              <dd>{metricLabel(result.predictor)}</dd>
-              <dt>Target</dt>
-              <dd>{metricLabel(result.target)}</dd>
-              <dt>Claim window</dt>
-              <dd>
-                {assessment.ere_request?.claim_window.start} to{' '}
-                {assessment.ere_request?.claim_window.end}
-              </dd>
-              <dt>Fitted data window</dt>
-              <dd>
-                {result.sample.start} to {result.sample.end} ·{' '}
-                {result.sample.nobs} monthly observations
-              </dd>
-              <dt>Data vintage</dt>
-              <dd>{result.data_vintage}</dd>
-              <dt>Selected lags</dt>
-              <dd>{result.selected_lags} months</dd>
-              <dt>Final BIC</dt>
-              <dd>{result.bic}</dd>
-              <dt>Evaluation</dt>
-              <dd>In sample; no held-out forecast evaluation</dd>
-            </dl>
-            <h5>Control variables considered</h5>
-            {result.controls.length ? (
-              <ul>
-                {result.controls.map((control) => (
-                  <li key={control.variable}>
-                    {metricLabel(control.metric)} ·{' '}
-                    {result.retained_predictors.includes(control.variable)
-                      ? 'retained'
-                      : 'removed'}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>No additional control variables.</p>
-            )}
-            <h5>Model selection history</h5>
-            <p className="small-label">
-              Lower BIC was preferred among candidate models fitted to the same
-              observations. Retention does not establish causation or the
-              direction of an effect.
-            </p>
-            <ol>
-              {result.selection_history.map((item, index) => (
-                <li key={`${index}-${item.removed}`}>
-                  {index === 0
-                    ? 'Full candidate model'
-                    : `Removed ${item.removed.replaceAll('_', ' ')}`}{' '}
-                  · BIC {item.bic} · {item.nobs} observations
-                </li>
-              ))}
-            </ol>
-            <h5>Limitations</h5>
-            <p className="small-label">
-              This is an in-sample model-selection result from a frozen report,
-              not a test of whether the argument is true. Context only.
-              Causation is not established; effect direction and forecast
-              uncertainty are not assessed.
-            </p>
-            <ul>
-              {result.limitations.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
-            <h5>Reproducibility</h5>
-            <dl className="ere-provenance">
-              <dt>Profile</dt>
-              <dd>{result.profile_id}</dd>
-              <dt>Method version</dt>
-              <dd>{result.method_version}</dd>
-              <dt>Run ID</dt>
-              <dd>{result.run_id}</dd>
-              <dt>Data snapshot</dt>
-              <dd>{result.snapshot_id}</dd>
-              <dt>Report SHA-256</dt>
-              <dd>{result.report_sha256}</dd>
-            </dl>
-          </details>
-        </>
       ) : (
         <>
           <p className="ere-verdict">

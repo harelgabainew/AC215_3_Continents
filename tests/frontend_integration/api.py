@@ -72,14 +72,11 @@ reference_pipeline = app.state.pipeline
 
 class BrowserPipeline:
     def analyze(self, text, **kwargs):
-        # An explicit test-only scenario, using actual API -> ERE HTTP. The
+        # Explicit test-only scenarios, using actual API -> ERE HTTP. The
         # module and controlled sources are absent from both runtime images.
-        ere, ere_text = ere_pipeline(ere_client=EREClient("http://ere:8003"))
-        if text == ere_text:
-            return ere.analyze(text, **kwargs)
         for predictor in ("RSAFS", "PCE"):
             live, live_text = ere_pipeline(
-                ere_client=EREClient("http://ere:8003", on_demand=True),
+                ere_client=EREClient("http://ere:8003"),
                 predictor_id=predictor, inference_kind="unspecified",
             )
             if text == live_text:

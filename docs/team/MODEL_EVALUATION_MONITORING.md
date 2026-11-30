@@ -195,42 +195,40 @@ an out-of-sample forecast score. Removing CPI does not disprove a causal relatio
 
 Under `ml/src/antagonist_ml/ere/`:
 
-- `history.py`: acquisition, bounded requests, raw observation preservation and hashes.
-- `features.py`: monthly continuity, ADF-based transformation policy, finite/nonconstant
+- `live.py`: fresh FRED acquisition at one vintage, model-calendar choice and
+  stock/flow aggregation without gap filling.
+- `history.py`: strict parsing of bounded FRED responses.
+- `features.py`: calendar continuity, ADF-based transformation policy, finite/nonconstant
   inputs and percentage-change validity.
 - `selection.py`: comparable lag candidates on identical rows, BIC-guided block
   removal, retained target lags, singularity and residual-degree-of-freedom checks.
-- `runner.py`: configuration, snapshot/selection execution and provenance.
-- `artifacts.py`: bundle validation and integrity checks.
 
 Tests: `tests/ml/test_ere_history.py`, `test_ere_features.py`,
-`test_ere_selection.py`, `test_ere_runner.py`, `test_ere_artifacts.py`.
-Use the locked scientific extra and commands in `ml/README.md`; the API
-environment intentionally does not install the entire scientific stack.
+`test_ere_selection.py` and `tests/ere/test_live_service.py`.
+Use the locked scientific extra and commands in the
+[test guide](../../tests/README.md#offline-ere-checks); the API environment
+intentionally does not install the entire scientific stack.
 
 ### Model serving, monitoring and integration
 
-- `services/ere/src/antagonist_ere/main.py`: `ere_bundle_loaded` logs profile/run/hash;
-  `ere_bundle_unavailable` reports loading failure; `ere_request_invalid` reports
-  invalid envelopes; `ere_analysis_completed` records analysis/link/profile/status/code.
-- `/api/v1/ready`: validated loaded bundle identity. `/api/v1/capabilities` explicitly
-  states frozen diagnostic mode, no forecasting and no causal identification.
+- `services/ere/src/antagonist_ere/live.py`: `ere_live_analysis_completed` records
+  status, code, target, predictors and elapsed time; `/api/v2/ready` reports whether
+  a FRED key is configured. `main.py` logs `ere_request_invalid` for invalid requests.
 - `services/ere/src/antagonist_ere/logger.py`: correlated request status and timing.
 - `services/api/src/antagonist_api/ere_client.py`: `ere_request_completed`, bounded
   optional-service calls and response validation.
 - `packages/contracts/src/antagonist_contracts/ere_mapping.py` plus
-  `tests/unit/test_ere_adapter.py`: exact supported metric/profile mapping.
+  `tests/unit/test_ere_adapter.py`: claim-to-series mapping.
 - `tests/unit/test_ere_client.py`, `tests/ere/test_service.py`,
   `tests/integration/test_argument_ere.py`: contract, failure and gate behavior.
-- `scripts/smoke_ere.py`: standalone live HTTP service checks.
 - `scripts/smoke_argument_ere.py`: live integrated Jev/RAG/FRED/gate/ERE check.
-- [Stage 3 evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md):
-  separates offline/synthetic tests from a real-provider browser run. It records
-  two supported facts, passed gate and a completed frozen report. Not model accuracy.
+- [Stage 3 evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
+  (historical; frozen-report mode, removed November 30, 2026): a real-provider
+  browser run with two supported facts, a passed gate and a completed report.
 
-The UI exposes sample window, transformations, controls, lags, BIC history and
-run/snapshot/report identities. This lets a reviewer inspect the model output
-and provenance; it does not establish current drift detection or scientific validity.
+The UI exposes the fitted window, model frequency, transformations, controls, lags
+and data vintage. This lets a reviewer inspect the model output; it does not
+establish current drift detection or scientific validity.
 
 ### What is still missing
 

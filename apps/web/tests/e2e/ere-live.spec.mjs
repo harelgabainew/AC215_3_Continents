@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { isLiveAnalysis } from '../../api/contracts.ts';
 
-test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', async ({
+test('opt-in real Jev, RAG, FRED and on-demand ERE fit through the browser proxy', async ({
   page,
 }, testInfo) => {
   test.setTimeout(540_000);
@@ -16,8 +16,9 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible({ timeout: 180_000 });
+  // The default argument; the CPI/UNRATE example currently hits a FRED gap.
   const text =
-    'CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.';
+    'Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.';
   await page.locator('#live-claim').fill(text);
   const pending = page.waitForResponse(
     (response) => response.url().endsWith('/api/v1/analyze'),
@@ -42,26 +43,22 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
   expect(assessment.gate).toBe('passed');
   expect(assessment.assessment_status).toBe('not_assessed');
   expect(assessment.ere_status).toBe('completed');
-  expect(assessment.ere_response.analysis_id).toBe(body.analysis_id);
-  expect(assessment.ere_response.result.evaluation_mode).toBe('in_sample');
-  expect(assessment.ere_response.result.context_only).toBe(true);
-  expect(assessment.ere_response.result.causal_status).toBe('not_established');
+  const { request, response: fit } = assessment.ere_live;
+  expect(request.analysis_id).toBe(body.analysis_id);
+  expect([request.predictors, request.target]).toEqual([['PCE'], 'INDPRO']);
+  expect(fit.result.equation.target.series_id).toBe('INDPRO');
   const context = page.getByRole('region', {
     name: `Statistical context for ${assessment.link_id}`,
   });
-  await expect(context).toContainText('Predictor not retained in this model.');
-  await expect(context).toContainText('Causation is not established');
+  await expect(context).toContainText(/(No pattern|Pattern) found/);
+  expect(fit.result.explanatory[0].series_id).toBe('PCE');
+  await expect(context).toContainText('does not establish causation');
   await expect(
     page.getByText('Relationship: Not assessed.', { exact: true }),
   ).toBeVisible();
   await context.getByText('Model details', { exact: true }).click();
-  await expect(context).toContainText(
-    'CPIAUCSL — percentage change from the previous month',
-  );
-  await expect(context).toContainText('UNRATE — observed level');
-  await expect(context).toContainText(
-    assessment.ere_response.result.snapshot_id,
-  );
+  await expect(context).toContainText('Fitted on demand');
+  await expect(context).toContainText(fit.result.data_vintage);
   await page.screenshot({
     path: testInfo.outputPath('live-ere-argument.png'),
     fullPage: true,
@@ -71,8 +68,8 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
     .getByRole('button', { name: 'View evidence for C2', exact: true })
     .click();
   const evidence = page.getByRole('dialog').locator('.live-review');
-  await expect(evidence).toContainText('Unemployment Rate');
-  await expect(evidence).not.toContainText('Consumer Price Index');
+  await expect(evidence).toContainText('Industrial Production');
+  await expect(evidence).not.toContainText('Personal Consumption Expenditures');
   await page.screenshot({
     path: testInfo.outputPath('live-ere-c2.png'),
     fullPage: true,

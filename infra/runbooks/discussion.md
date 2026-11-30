@@ -20,7 +20,7 @@ just discussion-logs
 `compose.discussion.yaml` enables job submission/dispatch, uses
 `DISCUSSION_DEVELOPMENT_UID=local-user`, and keeps synthesis disabled by default.
 Both startup recipes enable the `discussion` and `ere` profiles. API and worker
-default to `ERE_API_URL=http://ere:8003`, using the existing frozen ERE bundle.
+default to `ERE_API_URL=http://ere:8003`, which fits on demand with `FRED_API_KEY`.
 This Discussion default is independent of the ordinary stack's `ERE_API_URL`.
 For an intentional facts-only diagnostic run, set `DISCUSSION_ERE_API_URL=`
 explicitly empty in `.env`; omitting that override enables the local ERE URL.
@@ -287,7 +287,7 @@ the scheduler if processing is unsafe, preserve completed evidence, and drain or
 cancel compatible jobs deliberately. Restore the previous tested API/worker
 digest and frontend Hosting release. Keep persisted-schema readers compatible
 or perform an explicit versioned migration; never delete the database/queue to
-roll back code. ERE bundle promotion/rollback remains separate.
+roll back code. ERE service rollback remains separate.
 
 Reference behavior: [Cloud Tasks duplicates](https://docs.cloud.google.com/tasks/docs/common-pitfalls),
 [task deadlines and OIDC](https://docs.cloud.google.com/tasks/docs/creating-http-target-tasks),

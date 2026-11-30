@@ -1,11 +1,13 @@
 # ERE routing handoff
 
-**Current behavior.** Jev and its factual gate are unchanged. With on-demand
-ERE enabled, a passed gate for one historical premise and one historical
-conclusion can trigger a fit for their two grounded FRED series. This includes
-an asserted "therefore" link with unspecified inference kind; predictive links
-do not trigger a historical fit. Without the opt-in, only the frozen pilot can
-attach ERE context. Neither a passed gate nor predictor retention is a causal test.
+**Current behavior.** Jev and its factual gate are unchanged. A passed gate for
+jointly asserted historical premises ("A and B therefore C") and one historical
+conclusion can trigger one fit for their grounded FRED series: up to three premise
+series enter together and the result reports which stay in the final model, with
+each kept series' long-run direction and the final equation. This includes an asserted "therefore" link with
+unspecified inference kind; predictive links do not trigger a historical fit.
+On-demand fitting is the only ERE mode; the frozen pilot was removed on
+November 30, 2026. Neither a passed gate nor predictor retention is a causal test.
 
 **Dates.** "Inflation increased in June, therefore unemployment increased" uses
 June for the factual checks where applicable, not as the fitting window. The
@@ -25,4 +27,4 @@ invented factual prerequisites. Pass the outcome and explanatory FRED IDs
 and any explicit relationship window once that is supported. Report predictor retention as in-sample
 statistical context, not proof of causation.
 
-See the [standalone v2 API](../../services/ere/README.md#on-demand-v2).
+See the [ERE service API](../../services/ere/README.md#what-a-request-does).

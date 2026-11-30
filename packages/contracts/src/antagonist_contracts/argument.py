@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .ere import EREHistoricalAssessment, ERERequest, EREResponse
+from .ere import EREHistoricalAssessment
 
 
 class Record(BaseModel):
@@ -141,8 +141,6 @@ class RelationshipAssessment(Record):
     ere_status: Literal["unavailable", "blocked", "unsupported", "completed", "error"]
     ere_code: str | None = None
     ere_message: str | None = None
-    ere_request: ERERequest | None = None
-    ere_response: EREResponse | None = None
     ere_live: EREHistoricalAssessment | None = None
 
     @model_validator(mode="after")
@@ -159,47 +157,17 @@ class RelationshipAssessment(Record):
             raise ValueError("Gate and ERE status disagree")
         if (self.ere_code is None) != (self.ere_message is None):
             raise ValueError("ERE code and message must be provided together")
-        if self.ere_live is not None:
-            request, response = self.ere_live.request, self.ere_live.response
-            if (
-                self.gate != "passed" or self.ere_request is not None or self.ere_response is not None
-                or request.link_id != self.link_id or len(self.required_statement_ids) != 2
-                or set(self.required_statement_ids) != {request.premise_statement_id, request.conclusion_statement_id}
-                or (self.ere_status, self.ere_code, self.ere_message) != (response.status, response.code, response.message)
-            ):
-                raise ValueError("Historical ERE must match the assessed relationship and its factual gate")
+        if self.ere_live is None:
+            if self.ere_status in {"completed", "error"}:
+                raise ValueError("Completed or error ERE status requires its request and response")
             return self
-        if (self.ere_request is None) != (self.ere_response is None):
-            raise ValueError("ERE request and response must be provided together")
-        if self.ere_status in {"completed", "error"} and self.ere_response is None:
-            raise ValueError("Completed or error ERE status requires request and response")
-        if self.ere_request is None:
-            return self
-        if self.gate != "passed":
-            raise ValueError("ERE diagnostics require a passed factual gate")
-        request, response = self.ere_request, self.ere_response
+        request, response = self.ere_live.request, self.ere_live.response
         if (
-            response.status != self.ere_status
-            or response.code != self.ere_code
-            or response.message != self.ere_message
+            self.gate != "passed"
+            or request.link_id != self.link_id
+            or sorted(self.required_statement_ids)
+            != sorted([*request.premise_statement_ids, request.conclusion_statement_id])
+            or (self.ere_status, self.ere_code, self.ere_message) != (response.status, response.code, response.message)
         ):
-            raise ValueError("ERE status, code and message must match its response")
-        if request.link_id != self.link_id or set(self.required_statement_ids) != {
-            request.premise_statement_id, request.conclusion_statement_id
-        } or len(self.required_statement_ids) != 2:
-            raise ValueError("ERE references must match the assessed relationship")
-        for field in (
-            "analysis_id", "link_id", "premise_statement_id",
-            "conclusion_statement_id", "profile_id",
-        ):
-            if getattr(request, field) != getattr(response, field):
-                raise ValueError("ERE response references must match its request")
-        result = response.result
-        if result is not None and (
-            result.target != request.target
-            or result.predictor != request.predictor
-            or result.sample.start > request.claim_window.start
-            or result.sample.end < request.claim_window.end
-        ):
-            raise ValueError("ERE result metrics and sample must cover its request")
+            raise ValueError("Historical ERE must match the assessed relationship and its factual gate")
         return self

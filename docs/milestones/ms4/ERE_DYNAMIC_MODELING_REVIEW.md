@@ -81,7 +81,7 @@ The two routes differ substantially:
 
 The [frozen service](../../../services/ere/src/antagonist_ere/main.py) checks bundle validity at startup. Missing or invalid artifacts make readiness false. The health endpoint only establishes that the process responds. The v2 readiness endpoint checks whether a FRED credential is configured; it does not perform an acquisition or prove that a particular pair can fit.
 
-The [Vertex pipeline](../../../services/ere/vertexpipeline/README.md) runs **snapshot → select → validate**. It produces a new bundle; promotion is separate. The preserved cloud record describes a successful pipeline and bundle loading. That workflow is reproducible model packaging, not held-out evaluation or continuous model learning.
+The [Vertex pipeline](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/services/ere/vertexpipeline/README.md) runs **snapshot → select → validate**. It produces a new bundle; promotion is separate. The preserved cloud record describes a successful pipeline and bundle loading. That workflow is reproducible model packaging, not held-out evaluation or continuous model learning.
 
 ## 4. The statistical model, step by step
 
@@ -185,7 +185,7 @@ Retention means that the predictor remains in this selected model. Removal means
 
 ### 5.1 Data and transformations
 
-The [pilot configuration](../../../configs/ere_pilot.yaml) and [preserved report](../ms3/evidence/ere-stage1-2026-11-06/selection-report.json) define seven monthly histories, with FRED vintage **November 5, 2026**. The modeled observations stop in September 2025; the later vintage describes the revised historical information used, not a longer fitted sample.
+The [pilot configuration](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/configs/ere_pilot.yaml) and [preserved report](../ms3/evidence/ere-stage1-2026-11-06/selection-report.json) define seven monthly histories, with FRED vintage **November 5, 2026**. The modeled observations stop in September 2025; the later vintage describes the revised historical information used, not a longer fitted sample.
 
 | Variable | Series | Level ADF p | Transformation used | Final ADF p | Selected role |
 |---|---|---:|---|---:|---|
@@ -620,16 +620,16 @@ The original report SHA256 is `5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8
 | [README](../../../README.md), [documentation map](../../README.md), [current architecture](../../architecture/current-technical-architecture.md) | Entry points and implementation/planning distinctions |
 | [Argument flow](../../architecture/argument-verification-flow.md), [routing handoff](../../team/ERE_ROUTING_HANDOFF.md) | Factual gates and relationship scope |
 | [Martin's notebook](../../../experiments/martin/predictor_selection_design.ipynb) | Original method and authorship; no production import |
-| [Pilot config](../../../configs/ere_pilot.yaml) | Fixed seven-series profile and selection parameters |
+| [Pilot config](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/configs/ere_pilot.yaml) | Fixed seven-series profile and selection parameters |
 | [Features](../../../ml/src/antagonist_ml/ere/features.py), [selection](../../../ml/src/antagonist_ml/ere/selection.py) | Calendar, transformations, lag/BIC and block-selection implementation |
-| [History](../../../ml/src/antagonist_ml/ere/history.py), [runner](../../../ml/src/antagonist_ml/ere/runner.py), [artifact loader](../../../ml/src/antagonist_ml/ere/artifacts.py) | Acquisition, immutable provenance, replay and serving validation |
+| [History](../../../ml/src/antagonist_ml/ere/history.py), [runner](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/ml/src/antagonist_ml/ere/runner.py), [artifact loader](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/ml/src/antagonist_ml/ere/artifacts.py) | Acquisition, immutable provenance, replay and serving validation |
 | [Live modeling](../../../ml/src/antagonist_ml/ere/live.py), [catalog](../../../ml/src/antagonist_ml/catalog.py) | Pair resolution, frequency, aggregation and pinned metadata |
 | [ERE service guide](../../../services/ere/README.md), [frozen service](../../../services/ere/src/antagonist_ere/main.py), [live service](../../../services/ere/src/antagonist_ere/live.py) | Actual endpoints and service operation |
 | [Mapping](../../../packages/contracts/src/antagonist_contracts/ere_mapping.py), [contracts](../../../packages/contracts/src/antagonist_contracts/ere.py) | Exact metric binding and compact application payload |
 | [API client](../../../services/api/src/antagonist_api/ere_client.py), [adapter](../../../services/api/src/antagonist_api/orchestration/ere_adapter.py) | Optional enrichment, shared budgets and failure isolation |
 | [Frontend ERE component](../../../apps/web/features/workspace/ERERelationshipEvidence.tsx) | What users actually read about the result |
 | [Martin review handoff](../ms3/ERE_MARTIN_REVIEW.md), [stage 1 evidence](../ms3/evidence/ere-stage1-2026-11-06/README.md) | Dated method parity and original numerical evidence |
-| [Vertex pipeline](../../../services/ere/vertexpipeline/README.md), [cloud evidence](../ms3/evidence/cloud-deploy-2026-11-11/README.md) | Historical cloud execution and its limits |
+| [Vertex pipeline](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/services/ere/vertexpipeline/README.md), [cloud evidence](../ms3/evidence/cloud-deploy-2026-11-11/README.md) | Historical cloud execution and its limits |
 | [Existing Dynamic Modeling plan](ERE_DYNAMIC_MODELING_PLAN.md) | Detailed proposed profiles, partitions, metrics, safeguards and integration sequence |
 
 Coursework inspected for the concrete examples lives outside this repository under the shared `HARVARD FINAL/Dynamic Modeling` directory: `assignment8/Assignment08_GH.ipynb`, `assignment8/results/c_oos_summary.csv`, `assignment10/Assignment10_GH.ipynb`, `assignment10/results/summary.json`, and `assignment10/results/residual_diagnostics.csv`. Those are local saved educational artifacts, not published ERE evaluation bundles.

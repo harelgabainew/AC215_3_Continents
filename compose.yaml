@@ -64,7 +64,6 @@ services:
       JEV_API_KEY: ${JEV_API_KEY:?Set JEV_API_KEY in the root .env}
       RAG_API_URL: http://rag_api:8001
       ERE_API_URL: ${ERE_API_URL:-}
-      ERE_ON_DEMAND: ${ERE_ON_DEMAND:-false}
       # Blank keeps the 10-second ERE budget; at most 120.
       ERE_TIMEOUT_SECONDS: ${ERE_TIMEOUT_SECONDS:-}
     depends_on:
@@ -124,14 +123,6 @@ services:
       dockerfile: ml/Dockerfile
       target: ere-tests
 
-  ere-pipeline-tests:
-    profiles: [test]
-    network_mode: none
-    build:
-      context: .
-      dockerfile: ml/Dockerfile
-      target: ere-pipeline-tests
-
   ere:
     profiles: [ere]
     build:
@@ -139,16 +130,12 @@ services:
       dockerfile: services/ere/Dockerfile
       target: runtime
     environment:
-      ERE_ARTIFACT_DIR: /app/ere-bundle
-      FRED_API_KEY: ${FRED_API_KEY:-}
-      ERE_ON_DEMAND: ${ERE_ON_DEMAND:-false}
+      FRED_API_KEY: ${FRED_API_KEY:?Set FRED_API_KEY in the root .env}
       # Blank keeps the 8-second FRED acquisition limit; keep it below ERE_TIMEOUT_SECONDS.
       ERE_ACQUISITION_TIMEOUT_SECONDS: ${ERE_ACQUISITION_TIMEOUT_SECONDS:-}
-    volumes:
-      - ${ERE_BUNDLE_PATH:-./artifacts/ere/martin-pilot-2026-11-06/selection}:/app/ere-bundle:ro
     # Internal diagnostic service; no public/host port.
     healthcheck:
-      test: ["CMD", "python", "-c", "import os; from urllib.request import urlopen; version = 'v2' if os.getenv('ERE_ON_DEMAND', '').lower() == 'true' else 'v1'; urlopen(f'http://127.0.0.1:8003/api/{version}/ready', timeout=3)"]
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8003/api/v2/ready', timeout=3)"]
       interval: 15s
       timeout: 5s
       retries: 3

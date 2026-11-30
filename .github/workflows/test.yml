@@ -63,9 +63,6 @@ jobs:
               - 'scripts/**'
               - '!scripts/archive/**'
               - '!**/*.md'
-            backend-ere-evidence:
-              - 'docs/milestones/ms3/evidence/ere-stage1-2026-11-06/**'
-              - '!**/*.md'
             # Inputs of check_data_integrity.py (data/manifest.json inventory) and
             # discussion_acceptance.py.
             data-dvc:
@@ -177,15 +174,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build locked ERE test environment
         run: docker build --target ere-tests -f ml/Dockerfile -t antagonist-ere-tests .
-      - name: Test snapshot integrity and predictor selection without network
+      - name: Test FRED response parsing and predictor selection without network
         run: docker run --rm --network none antagonist-ere-tests
-      - name: Test Vertex AI pipeline steps without network
-        run: |
-          docker build --target ere-pipeline-tests -f ml/Dockerfile -t antagonist-ere-pipeline-tests .
-          docker run --rm --network none antagonist-ere-pipeline-tests
-      - name: Build lightweight ERE report service tests
+      - name: Build ERE service tests
         run: docker build --target tests -f services/ere/Dockerfile -t antagonist-ere-service-tests .
-      - name: Test report service and API client without network
+      - name: Test ERE service and API client without network
         run: |
           mkdir -p artifacts/backend-coverage
           docker run --rm --network none -e SOURCE_REVISION=${{ github.sha }} -v "$PWD/artifacts/backend-coverage:/app/artifacts/backend-coverage" antagonist-ere-service-tests python scripts/run_backend_coverage.py ere

@@ -1,4 +1,4 @@
-"""On-demand ERE API; the argument adapter opts into the default window."""
+"""On-demand ERE API; the argument adapter uses the default window."""
 
 import asyncio
 import logging
@@ -9,7 +9,7 @@ from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 from starlette.concurrency import run_in_threadpool
 
 LOGGER = logging.getLogger(__name__)
@@ -19,7 +19,8 @@ SeriesID = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_]{1,80}$")]
 class LiveRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     target: SeriesID
-    predictor: SeriesID
+    # Up to three explanatory series; antagonist_ml.ere.live enforces the bound.
+    predictors: list[SeriesID] = Field(min_length=1)
     start: date = date(2000, 1, 1)
     end: date | None = None
 
@@ -72,6 +73,7 @@ def add_live_routes(app, *, api_key=None, transport=None, today=None, acquisitio
             fetch_histories,
             fit_histories,
             resolve_variables,
+            summarize,
         )
 
         fred_tz = ZoneInfo("America/Chicago")
@@ -92,7 +94,7 @@ def add_live_routes(app, *, api_key=None, transport=None, today=None, acquisitio
         def respond(status, code, message, *, result=None, http_status=200):
             LOGGER.info("ere_live_analysis_completed", extra={
                 "status": status, "code": code, "target": request.target,
-                "predictor": request.predictor, "elapsed_ms": round((perf_counter() - started) * 1000, 1),
+                "predictors": request.predictors, "elapsed_ms": round((perf_counter() - started) * 1000, 1),
             })
             envelope = LiveResponse(status=status, code=code, message=message, result=result)
             return JSONResponse(status_code=http_status, content=envelope.model_dump(mode="json"))
@@ -104,7 +106,7 @@ def add_live_routes(app, *, api_key=None, transport=None, today=None, acquisitio
             return respond("unavailable", "busy", "On-demand ERE is at capacity.", http_status=503)
         async with slots:
             try:
-                variables, frequency = resolve_variables(CATALOG["series"], request.target, request.predictor)
+                variables, frequency = resolve_variables(CATALOG["series"], request.target, request.predictors)
                 vintage = today()
                 start, end = complete_window(request.start, request.end, vintage, frequency)
                 histories = await fetch_histories(
@@ -120,13 +122,6 @@ def add_live_routes(app, *, api_key=None, transport=None, today=None, acquisitio
 
         return respond(
             "completed", "diagnostic_completed",
-            "In-sample predictor selection; predictor retention does not establish a causal effect.",
-            result={
-                **report, "frequency": frequency, "data_vintage": vintage.isoformat(),
-                "requested_window": request.model_dump(mode="json", include={"start", "end"}),
-                "acquisition_window": {"start": start.isoformat(), "end": end.isoformat()},
-                "variables": [
-                    {"variable": name, **variable._asdict()} for name, variable in variables.items()
-                ],
-            },
+            "In-sample predictor selection; a relevant series and its direction do not establish a causal effect.",
+            result=summarize(report, variables, frequency=frequency, vintage=vintage),
         )

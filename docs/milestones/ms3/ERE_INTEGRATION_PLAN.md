@@ -1,7 +1,7 @@
 # ERE integration plan — Martin's predictor-selection prototype
 
 **November 12 reconciliation:** the [November 11 cloud record](evidence/cloud-deploy-2026-11-11/README.md)
-adds a successful [Vertex snapshot/selection/validation pipeline](../../../services/ere/vertexpipeline/README.md),
+adds a successful [Vertex snapshot/selection/validation pipeline](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/services/ere/vertexpipeline/README.md),
 GCS bundle publication and deployed Cloud Run ERE bundle loading. Cloud
 deployment is no longer wholly proposed. Stage 4 forecasting/evaluation remains
 unimplemented; stage 5 has partial evidence, not full acceptance: independent

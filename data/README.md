@@ -102,7 +102,7 @@ exist under `golden_dataset/arguments/`, dated Harel experiments and
 historical MS2 data. They are not a fresh independent extraction benchmark.
 The local seven-series ERE snapshot and fitted selection bundle now exist, with
 raw-byte provenance and compact Git evidence. A separate cloud
-snapshot → select → validate pipeline and manual bundle promotion are implemented, with the
-dated cloud evidence above. Independent bulk recovery, publication of the
+snapshot → select → validate pipeline and manual bundle promotion were implemented, with the
+dated cloud evidence above, and removed on November 30, 2026; ERE now fits on demand. Independent bulk recovery, publication of the
 original local/DVC candidates, chronological held-out evaluation and forecasting
 artifacts remain open work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).

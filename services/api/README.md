@@ -8,9 +8,10 @@ remain separate. The detailed component commands below remain authoritative.
 The API accepts one person's argument, extracts its statements with Jev, retrieves
 metadata for each eligible factual claim, compiles native checks, fetches bounded
 FRED observations and runs the existing deterministic verifiers. Relationship
-factual gates are separate from claim verdicts. Passed gates may receive an
-optional ERE predictor-selection diagnostic when their exact metrics match a
-frozen report. This context never changes a factual or causal verdict.
+factual gates are separate from claim verdicts. Passed gates whose statements
+ground to distinct series may receive an optional ERE predictor-selection fit,
+computed on demand.
+This context never changes a factual or causal verdict.
 
 See the [implemented argument flow](../../docs/architecture/argument-verification-flow.md)
 for exact stages, limits, UI behavior and source files.
@@ -169,22 +170,24 @@ can still finish within its timeout. API response timeout is 310 seconds.
 ## Optional ERE statistical context
 
 Set `ERE_API_URL=http://ere:8003` in the root `.env` and start with
-`docker compose --profile ere up --build -d`. The ERE service requires a verified
-selection bundle; see its [setup](../ere/README.md). A blank URL disables attachment
-without preventing factual verification. Deploy the API and frontend together.
+`docker compose --profile ere up --build -d`. The ERE service needs `FRED_API_KEY`;
+see its [setup](../ere/README.md). A blank URL disables attachment without
+preventing factual verification. Deploy the API and frontend together.
 
 `orchestration/ere_adapter.py` runs after factual gates. The shared pure mapper
-accepts one premise expressed as an explicit adjacent-month CPIAUCSL percentage
-change and one UNRATE level comparison, each with a single resolved series.
-Ordinary year-over-year inflation, alternative series and joint multi-premise
-links remain explicit unsupported cases. Reports describe their full fitted
-window; they do not refit or test causation for the user's short period.
+accepts jointly asserted premises and one non-predictive conclusion, each grounded
+to a single series, and sends the conclusion's FRED ID as `target` with up to three
+distinct premise IDs as `predictors` (`POST /api/v2/relationships/analyze`).
+Alternative series, either/or premises and more than three premise series remain
+explicit unsupported cases.
+Fits use the history from January 2000, not the user's short period, and do not
+test causation.
 
-All links share a ten-second ERE budget within the existing 300-second pipeline
-deadline. Identical metric/window requests reuse a validated report within the
-analysis. Timeout, cancellation, unavailable artifacts and invalid service
-responses preserve every completed factual result. `assessment_status` remains
-`not_assessed` even when `ere_status` is `completed`.
+All links share one ERE budget (`ERE_TIMEOUT_SECONDS`, default 10, at most 120)
+within the existing 300-second pipeline deadline. Each link gets its own fit.
+Timeout, cancellation, an unavailable service and invalid responses preserve every
+completed factual result. `assessment_status` remains `not_assessed` even when
+`ere_status` is `completed`.
 
 The RAG service owns embeddings and the trained cross-encoder. Retrieved metadata
 still must match the pinned catalog/chunk/embedding provenance. Candidate scores

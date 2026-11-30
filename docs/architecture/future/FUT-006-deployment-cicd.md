@@ -16,9 +16,9 @@ Pulumi now defines [data/Chroma](../../../services/data/pulumi/README.md),
 [ERE](../../../services/ere/pulumi/README.md),
 [auth](../../../services/auth/pulumi/README.md),
 [API](../../../services/api/pulumi/README.md) and
-[web Hosting](../../../apps/pulumi/README.md). The
-[Vertex ERE pipeline](../../../services/ere/vertexpipeline/README.md) prepares
-a snapshot, fits predictor selection and validates a GCS serving bundle.
+[web Hosting](../../../apps/pulumi/README.md). The Vertex ERE pipeline that
+prepared a snapshot, fitted predictor selection and validated a GCS serving bundle
+was removed on November 30, 2026; ERE now fits on demand.
 
 The [November 11 evidence](../../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 records actual cloud services, ingestion, sign-in, live factual API checks,

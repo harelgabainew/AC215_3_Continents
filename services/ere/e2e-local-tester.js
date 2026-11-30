@@ -22,7 +22,7 @@
 //
 // What this does NOT cover: the API's own EREClient fetching its token from the
 // Cloud Run metadata server. That path runs only inside Cloud Run, on a real
-// analysis whose claim matches the ERE profile.
+// analysis with an eligible two-claim relationship. The fit uses live FRED data.
 
 const { execFileSync } = require("child_process");
 const path = require("path");
@@ -63,21 +63,9 @@ function record(name, ok, detail) {
     console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? ` - ${detail}` : ""}`);
 }
 
-function analyzeRequest(overrides = {}) {
-    return {
-        schema_version: "ere-service-1.0",
-        operation: "predictor_selection",
-        analysis_id: "e2e-local-tester",
-        link_id: "L1",
-        premise_statement_id: "C1",
-        conclusion_statement_id: "C2",
-        profile_id: "martin-monthly-cpi-unrate-diagnostic-v1",
-        target: { series_id: "UNRATE", transform: "level" },
-        predictor: { series_id: "CPIAUCSL", transform: "monthly_percentage_change" },
-        claim_window: { start: "2020-01-01", end: "2021-01-01" },
-        ...overrides,
-    };
-}
+// The body the API sends after a passed factual gate: the grounded series.
+const ANALYZE_PATH = "/api/v2/relationships/analyze";
+const analyzeRequest = (target = "UNRATE", predictors = ["CPIAUCSL", "INDPRO"]) => ({ target, predictors });
 
 async function call(url, { token, requestId, body } = {}) {
     const headers = { Accept: "application/json" };
@@ -131,7 +119,7 @@ async function main() {
     console.log(`X-Request-ID:    ${requestId}\n`);
 
     // 1. Private: no token must be refused by Cloud Run before reaching ERE.
-    const anonymous = await call(`${ereUrl}/api/v1/ready`);
+    const anonymous = await call(`${ereUrl}/api/v2/ready`);
     record("unauthenticated call is refused", [401, 403].includes(anonymous.status), `HTTP ${anonymous.status}`);
 
     // 2. Token as the API runtime service account.
@@ -155,42 +143,43 @@ async function main() {
     }
     record("impersonate the API service account", true);
 
-    // 3. Readiness as the API: proves run.invoker and a validated bundle.
-    const ready = await call(`${ereUrl}/api/v1/ready`, { token: apiToken });
+    // 3. Readiness as the API: proves run.invoker and a configured FRED key
+    //    (readiness does not contact FRED).
+    const ready = await call(`${ereUrl}/api/v2/ready`, { token: apiToken });
     record(
-        "API identity can reach ERE and the bundle is loaded",
+        "API identity can reach ERE and the FRED key is configured",
         ready.status === 200 && ready.json?.ready === true,
-        ready.json?.run_id ? `run_id ${ready.json.run_id.slice(0, 12)}…` : `HTTP ${ready.status} ${JSON.stringify(ready.json)}`,
+        `HTTP ${ready.status} ${JSON.stringify(ready.json)}`,
     );
 
-    // 4. The request the API sends after a passed factual gate.
-    const analyze = await call(`${ereUrl}/api/v1/relationships/analyze`, {
+    // 4. The request the API sends after a passed factual gate: a fresh fit.
+    const analyze = await call(`${ereUrl}${ANALYZE_PATH}`, {
         token: apiToken,
         requestId,
         body: analyzeRequest(),
     });
     record(
-        "matching request returns completed statistical context",
+        "eligible pair returns a completed on-demand fit",
         analyze.status === 200 && analyze.json?.status === "completed" && analyze.json?.code === "diagnostic_completed",
         `HTTP ${analyze.status} ${analyze.json?.status}/${analyze.json?.code}`,
     );
     record("ERE echoes the API's X-Request-ID", analyze.requestId === requestId, analyze.requestId || "missing");
 
-    // 5. The profile refusal the API relies on: year-over-year inflation is not this profile.
-    const yoy = await call(`${ereUrl}/api/v1/relationships/analyze`, {
+    // 5. A typed refusal: daily-only pairs have no supported model calendar yet.
+    const daily = await call(`${ereUrl}${ANALYZE_PATH}`, {
         token: apiToken,
-        requestId: `${requestId}-yoy`,
-        body: analyzeRequest({ predictor: { series_id: "CPIAUCSL", transform: "yoy" } }),
+        requestId: `${requestId}-daily`,
+        body: analyzeRequest("DGS10", ["DGS2"]),
     });
     record(
-        "year-over-year inflation is refused as unsupported",
-        yoy.status === 200 && yoy.json?.status === "unsupported" && yoy.json?.code === "metric_mismatch",
-        `HTTP ${yoy.status} ${yoy.json?.status}/${yoy.json?.code}`,
+        "a daily-only pair is refused as unsupported",
+        daily.status === 200 && daily.json?.status === "unsupported" && daily.json?.code === "unsupported_model_frequency",
+        `HTTP ${daily.status} ${daily.json?.status}/${daily.json?.code}`,
     );
 
     // 6. Traceability: the same ID appears as ERE's correlation_id in Cloud Logging.
     console.log(`\nWaiting up to ${logWaitSeconds}s for ERE log entries…`);
-    const wanted = ["ere_analysis_completed", "request_completed"];
+    const wanted = ["ere_live_analysis_completed", "request_completed"];
     let entries = [];
     try {
         entries = await waitForLogs(requestId, wanted);

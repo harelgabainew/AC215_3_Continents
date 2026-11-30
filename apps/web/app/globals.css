@@ -1782,16 +1782,13 @@ footer {
   margin: 0;
 }
 .ere-details ul,
-.ere-details ol {
-  padding-left: 20px;
-  font-size: 0.875rem;
-}
 .ere-details li {
   margin: 6px 0;
 }
-.ere-provenance dd {
+.ere-equation {
   font-family: var(--font-mono), monospace;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 480px) {
   .ere-details dl {

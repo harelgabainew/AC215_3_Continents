@@ -13,6 +13,7 @@ const render = (body) =>
   renderToStaticMarkup(
     createElement(Evidence, { assessment: body.relationships[0] }),
   );
+const pills = (html) => html.match(/>(No pattern|Pattern) found</g) ?? [];
 
 test('contextual selection preserves two supported claims and an unassessed inference', () => {
   const body = ereReceipt();
@@ -24,30 +25,45 @@ test('contextual selection preserves two supported claims and an unassessed infe
   const html = render(body);
   for (const label of [
     'Statistical context',
-    'Predictor not retained',
+    'No pattern found',
+    'Past values of CPIAUCSL added no clear explanatory value for UNRATE.',
     'in-sample',
-    'Causation is not established',
-    'CPIAUCSL',
-    'UNRATE',
-    'FEDFUNDS',
+    'does not establish causation',
+    'Final model',
+    'UNRATE(t) = 0.1 + 0.5 UNRATE(t-1) - 0.1 UNRATE(t-2) + 0.4 FEDFUNDS(t-1) - 0.35 FEDFUNDS(t-2)',
+    'Fitted on demand',
     '302 monthly observations',
-    'Data snapshot',
-    'Report SHA-256',
   ])
     assert.ok(html.includes(label), label);
+  assert.ok(!html.includes('Long-run effect'));
   assert.ok(!html.includes('Argument refuted'));
+});
+
+test('a relevant series shows its long-run direction and its terms in the final model', () => {
+  const body = ereReceipt('completed', { relevant: ['CPIAUCSL'] });
+  assert.ok(isLiveAnalysis(body));
+  const html = render(body);
+  for (const label of [
+    'Pattern found',
+    'Past values of CPIAUCSL helped explain UNRATE, with a negative long-run relationship.',
+    '- 0.3 CPIAUCSL % change(t-2)',
+    'Long-run effect',
+    'CPIAUCSL: -0.167',
+  ])
+    assert.ok(html.includes(label), label);
 });
 
 test('service failure and unsupported outcomes keep factual results available', () => {
   for (const status of ['unavailable', 'error', 'unsupported']) {
     const body = ereReceipt(status);
     assert.ok(isLiveAnalysis(body), status);
-    assert.ok(render(body).includes('Each claim keeps its own factual result'));
-    assert.ok(!render(body).includes('Predictor not retained'));
+    const html = render(body);
+    assert.ok(html.includes('Each claim keeps its own factual result'));
+    assert.deepEqual(pills(html), []);
   }
 });
 
-test('reject unsafe or mismatched diagnostic envelopes without accepting causal claims', () => {
+test('reject unsafe or mismatched diagnostic records without accepting causal claims', () => {
   const mutations = [
     (b, a) => {
       a.gate = 'failed';
@@ -56,13 +72,25 @@ test('reject unsafe or mismatched diagnostic envelopes without accepting causal 
       a.assessment_status = 'assessed';
     },
     (b, a) => {
-      a.ere_response.analysis_id = 'other-analysis';
+      a.ere_live.request.analysis_id = 'other-analysis';
     },
     (b, a) => {
-      a.ere_response.conclusion_statement_id = 'C1';
+      a.ere_live.request.link_id = 'L2';
     },
     (b, a) => {
-      a.ere_response.profile_id = 'other-profile';
+      a.ere_live.request.conclusion_statement_id = 'C1';
+    },
+    (b, a) => {
+      a.ere_live.request.target = 'PAYEMS';
+    },
+    (b, a) => {
+      [a.ere_live.request.target, a.ere_live.request.predictors] = [
+        a.ere_live.request.predictors[0],
+        [a.ere_live.request.target],
+      ];
+    },
+    (b, a) => {
+      a.ere_live.request.profile_id = 'martin-monthly-cpi-unrate-diagnostic-v1';
     },
     (b, a) => {
       a.ere_message = 'Different';
@@ -71,16 +99,13 @@ test('reject unsafe or mismatched diagnostic envelopes without accepting causal 
       a.ere_code = null;
     },
     (b, a) => {
-      a.ere_request.claim_window.start = '2020-06-01';
+      a.ere_live.response.status = 'error';
     },
     (b, a) => {
-      a.ere_request = null;
+      a.ere_live.response.result = null;
     },
     (b, a) => {
-      a.ere_response = null;
-    },
-    (b, a) => {
-      a.ere_response.result = null;
+      a.ere_live = null;
     },
     (b, a) => {
       a.ere_status = 'blocked';
@@ -89,19 +114,7 @@ test('reject unsafe or mismatched diagnostic envelopes without accepting causal 
       b.claim_results[0].verdict = 'REFUTED';
     },
     (b) => {
-      b.claim_results[0].claim.verification_check.left.transform = 'yoy';
-    },
-    (b) => {
       b.claim_results[0].claim.verification_check.left.series.push('CPIAUCNS');
-    },
-    (b) => {
-      b.claim_results[0].claim.verification_check.periods[0] = '2020-04';
-    },
-    (b) => {
-      b.claim_results[0].claim.verification_check.measure = 'absolute';
-    },
-    (b) => {
-      b.claim_results[0].claim.verification_check.scale = '100';
     },
     (b) => {
       b.claim_results[0].claim.series_id = 'CPIAUCNS';
@@ -110,7 +123,7 @@ test('reject unsafe or mismatched diagnostic envelopes without accepting causal 
       b.claim_results[0].claim.unresolved_fields = ['metric'];
     },
     (b) => {
-      b.claim_results[1].claim.verification_check.kind = 'change';
+      b.argument.links[0].inference_kind = 'predictive';
     },
     (b) => {
       b.schema_version = '0.9.0';
@@ -123,38 +136,20 @@ test('reject unsafe or mismatched diagnostic envelopes without accepting causal 
   }
 });
 
-test('validate every displayed statistical field and model-selection invariant', () => {
+test('validate the sample, equation and explanatory results', () => {
   const mutations = [
     (r) => {
-      r.causal_status = 'established';
+      r.sample.observations = 301;
     },
     (r) => {
-      r.direction_status = 'positive';
-    },
-    (r) => {
-      r.uncertainty_status = 'evaluated';
-    },
-    (r) => {
-      r.context_only = false;
-    },
-    (r) => {
-      r.evaluation_mode = 'held_out';
-    },
-    (r) => {
-      r.predictor_retained = true;
-    },
-    (r) => {
-      r.sample.nobs = 301;
-    },
-    (r) => {
-      r.sample.start = '2020-06-01';
-      r.sample.nobs = 64;
+      r.sample.start = '1999-12-01';
+      r.sample.observations = 310;
     },
     (r) => {
       r.sample.start = '2000-08-02';
     },
     (r) => {
-      r.selected_lags = 0;
+      r.sample.frequency = 'QS';
     },
     (r) => {
       r.data_vintage = '2024-01-01';
@@ -163,52 +158,40 @@ test('validate every displayed statistical field and model-selection invariant',
       r.data_vintage = '2026-02-30';
     },
     (r) => {
-      r.run_id = 'invalid';
+      r.equation.target.series_id = 'PAYEMS';
     },
     (r) => {
-      r.bic = 'NaN';
+      r.equation.terms.reverse();
     },
     (r) => {
-      r.bic = '1e30';
+      r.equation.terms[0].transform = 'yoy';
     },
     (r) => {
-      r.selection_history[1].bic = '103';
+      r.equation.terms[1].coefficients.pop();
     },
     (r) => {
-      r.selection_history[1].nobs = 301;
+      r.equation.terms.push({ ...r.equation.terms[1] });
     },
     (r) => {
-      r.selection_history[1].removed = 'unknown';
+      r.equation.constant = 'NaN';
     },
     (r) => {
-      r.selection_history[0].removed = 'inflation';
+      r.equation.text = '';
     },
     (r) => {
-      r.selection_history.pop();
+      r.explanatory[0].series_id = 'PAYEMS';
     },
     (r) => {
-      r.selection_history.push(r.selection_history[1]);
+      r.explanatory[0].relevant = true;
     },
     (r) => {
-      r.retained_predictors = ['unknown'];
+      r.explanatory[0].direction = 'negative';
     },
     (r) => {
-      r.controls[0].variable = 'inflation';
+      r.explanatory.push({ ...r.explanatory[0], series_id: 'PCE' });
     },
     (r) => {
-      r.controls[0].metric = r.target;
-    },
-    (r) => {
-      r.predictor.transform = 'yoy';
-    },
-    (r) => {
-      r.target_variable = 'inflation';
-    },
-    (r) => {
-      r.limitations = [];
-    },
-    (r) => {
-      r.limitations = [1];
+      r.causal_status = 'established';
     },
     (r) => {
       r.extra_truth_probability = 1;
@@ -216,35 +199,111 @@ test('validate every displayed statistical field and model-selection invariant',
   ];
   for (const mutation of mutations) {
     const body = ereReceipt();
-    mutation(body.relationships[0].ere_response.result);
+    mutation(body.relationships[0].ere_live.response.result);
     assert.equal(isLiveAnalysis(body), false, mutation.toString());
   }
 });
 
-test('compare BIC without rounding away decimal precision', () => {
-  const body = ereReceipt();
-  const result = body.relationships[0].ere_response.result;
-  result.selection_history[0].bic = '100.123456789123456790';
-  assert.ok(isLiveAnalysis(body));
-  result.selection_history[0].bic = '100.123456789123456788';
-  assert.equal(isLiveAnalysis(body), false);
+test('direction must follow the sign of a relevant series long-run effect', () => {
+  const mutations = [
+    (item) => {
+      item.direction = 'positive';
+    },
+    (item) => {
+      item.direction = null;
+    },
+    (item) => {
+      item.long_run_effect = 0;
+    },
+    (item) => {
+      item.long_run_effect = Number.POSITIVE_INFINITY;
+    },
+    (item) => {
+      item.relevant = false;
+    },
+  ];
+  for (const mutation of mutations) {
+    const body = ereReceipt('completed', { relevant: ['CPIAUCSL'] });
+    mutation(body.relationships[0].ere_live.response.result.explanatory[0]);
+    assert.equal(isLiveAnalysis(body), false, mutation.toString());
+  }
+  const unstable = ereReceipt('completed', { relevant: ['CPIAUCSL'] });
+  Object.assign(
+    unstable.relationships[0].ere_live.response.result.explanatory[0],
+    {
+      direction: null,
+      long_run_effect: null,
+    },
+  );
+  assert.ok(isLiveAnalysis(unstable));
+  assert.ok(
+    render(unstable).includes('no long-run direction could be determined'),
+  );
 });
 
-test('stated increase or decrease does not change the mapped economic metric', () => {
+test('jointly asserted premises are judged together and reported one by one', () => {
+  const body = ereReceipt('completed', {
+    premises: ['CPIAUCSL', 'INDPRO'],
+    relevant: ['INDPRO'],
+  });
+  assert.ok(isLiveAnalysis(body));
+  const html = render(body);
+  for (const label of [
+    'Past values of CPIAUCSL added no clear explanatory value for UNRATE.',
+    'Past values of INDPRO helped explain UNRATE, with a negative long-run relationship.',
+    'CPIAUCSL and INDPRO entered one model of UNRATE together',
+    'INDPRO: -0.167',
+  ])
+    assert.ok(html.includes(label), label);
+  assert.equal(pills(html).length, 2);
+});
+
+test('premises checking the same series enter the fit once', () => {
+  const body = ereReceipt('completed', { premises: ['CPIAUCSL', 'CPIAUCSL'] });
+  assert.deepEqual(body.relationships[0].ere_live.request.predictors, [
+    'CPIAUCSL',
+  ]);
+  assert.ok(isLiveAnalysis(body));
+});
+
+test('reject joint records that drop, reorder or add explanatory series', () => {
+  const joint = () =>
+    ereReceipt('completed', {
+      premises: ['CPIAUCSL', 'INDPRO'],
+      relevant: ['CPIAUCSL', 'INDPRO'],
+    });
+  const mutations = [
+    (b, a) => a.ere_live.request.predictors.reverse(),
+    (b, a) => a.ere_live.request.predictors.pop(),
+    (b, a) => a.ere_live.request.predictors.push('PCE'),
+    (b, a) => {
+      a.ere_live.request.premise_statement_ids = ['C1'];
+    },
+    (b) => {
+      b.argument.links[0].premise_combination = 'any_of';
+    },
+    (b, a) => a.ere_live.response.result.explanatory.reverse(),
+    (b, a) => {
+      const terms = a.ere_live.response.result.equation.terms;
+      [terms[0], terms[1]] = [terms[1], terms[0]];
+    },
+  ];
+  for (const mutation of mutations) {
+    const body = joint();
+    mutation(body, body.relationships[0]);
+    assert.equal(isLiveAnalysis(body), false, mutation.toString());
+  }
+});
+
+test('stated direction and transform do not change the mapped series', () => {
   const body = ereReceipt();
   body.claim_results[1].claim.verification_check.direction = -1;
-  assert.ok(
-    isLiveAnalysis(body),
-    'a lower UNRATE comparison still measures its level',
-  );
   body.claim_results[0].claim.verification_check.direction = -1;
-  assert.ok(
-    isLiveAnalysis(body),
-    'a stated CPI decrease still measures monthly percentage change',
-  );
+  body.claim_results[0].claim.verification_check.left.transform = 'yoy';
+  assert.ok(isLiveAnalysis(body));
 });
 
-test('local blocked, unsupported and unavailable assessments need no envelope', () => {
+test('local blocked, unsupported and unavailable assessments need no record', () => {
   for (const [gate, status] of [
     ['passed', 'unsupported'],
     ['passed', 'unavailable'],
@@ -255,12 +314,11 @@ test('local blocked, unsupported and unavailable assessments need no envelope', 
     Object.assign(body.relationships[0], {
       gate,
       ere_status: status,
-      ere_request: null,
-      ere_response: null,
+      ere_live: null,
       ere_code: 'not_available',
       ere_message: 'No applicable diagnostic.',
     });
     assert.ok(isLiveAnalysis(body), `${gate}/${status}`);
-    assert.ok(!render(body).includes('Predictor not retained'));
+    assert.deepEqual(pills(render(body)), []);
   }
 });

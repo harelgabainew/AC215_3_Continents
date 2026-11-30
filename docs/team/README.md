@@ -63,8 +63,8 @@ older notes is not the current runtime inventory.
 - Pam owns cloud configuration/execution; Harel/Martin supply the model/application
   entrypoints, artifact contracts and resource expectations. Diagnose that interface
   early with a small smoke, then distinguish real fitting and release evidence.
-- Current observation fetching remains bounded and on demand. The local ERE pilot
-  freezes seven histories separately; metadata retrieval is not a history store.
+- Current observation fetching remains bounded and on demand, and ERE fetches its
+  histories per fit; metadata retrieval is not a history store.
 - Preserve original results and distinguish completed implementation from unrecorded
   review, independent reproduction or submission.
 

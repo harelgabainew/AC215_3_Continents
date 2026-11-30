@@ -275,10 +275,10 @@ test('eligible ERE remains source-local context and malformed nested statistical
       c.analysis_id = analysis.analysis_id;
   assert.ok(isDiscussionJob(job));
   const html = render(job);
-  assert.match(html, /Predictor not retained/);
+  assert.match(html, /added no clear explanatory value/);
   assert.match(html, /in-sample/);
-  assert.match(html, /Causation is not established/);
-  analysis.relationships[0].ere_request.analysis_id = 'foreign';
+  assert.match(html, /does not establish causation/);
+  analysis.relationships[0].ere_live.request.analysis_id = 'foreign';
   assert.equal(isDiscussionJob(job), false);
 });
 test('live discussion cannot use demo edit state or accept single-claim receipts', () => {

@@ -23,8 +23,8 @@ as passing; require only that check in branch protection. A push on a branch wit
 an open PR gets both a full push run and the filtered PR run. The area paths are
 in the `changes` job of [test.yml](.github/workflows/test.yml). Run `just check-all` (or
 `make check-all`) to repeat the offline CI checks locally: Python lint, the
-test-lane check, every Docker test lane (`api`, `rag`, `ml`, `ml-ere`, `ere`,
-`ere-pipeline`) with the frontend build checks, and the Pulumi program tests.
+test-lane check, every Docker test lane (`api`, `rag`, `ml`, `ml-ere`, `ere`)
+with the frontend build checks, and the Pulumi program tests.
 For Python changes, run `just lint` (or `make lint`), which runs
 `uvx ruff@0.17.6 check .` with the root `ruff.toml`; only linting is enforced,
 not `ruff format`. Pulumi program tests run with `npm test` in each stack
@@ -38,7 +38,7 @@ source-data inventory and DVC pointer bytes without credentials; it does not pro
 cloud availability. Run `python scripts/check_data_integrity.py` locally and see
 the [data guide](data/README.md) before intentionally refreshing its manifest.
 The separate `ere-offline` job installs the optional scientific dependencies and
-tests the offline ERE pilot without network access. Its Docker target and local
+tests ERE fitting and the ERE service without network access. Its Docker targets and local
 equivalent are documented in the [test guide](tests/README.md#offline-ere-checks).
 The separate, path-filtered
 [reranker training workflow](.github/workflows/reranker-training.yml) checks the

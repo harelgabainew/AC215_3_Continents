@@ -55,17 +55,15 @@ def test_module_level_importorskip_matches_the_lane_image():
     for lane in test_lanes.LANES:
         for name in test_lanes.lane_paths(lane, ROOT):
             path = ROOT / name
-            # Test images copy only their own sources; the api image has no
-            # services/ere/vertexpipeline, for example. Check what is present.
+            # Test images copy only their own sources. Check what is present.
             if not path.exists():
                 continue
-            for file in sorted(path.rglob("test_*.py")) if path.is_dir() else [path]:
-                for package in _module_importorskips(file):
-                    lanes = IMAGE_PACKAGES.get(package)
-                    if lanes is None:
-                        errors.append(f"{name}: add {package!r} to IMAGE_PACKAGES")
-                    elif lane not in lanes:
-                        errors.append(f"{name}: skips without {package}, which the {lane} image lacks")
+            for package in _module_importorskips(path):
+                lanes = IMAGE_PACKAGES.get(package)
+                if lanes is None:
+                    errors.append(f"{name}: add {package!r} to IMAGE_PACKAGES")
+                elif lane not in lanes:
+                    errors.append(f"{name}: skips without {package}, which the {lane} image lacks")
     assert errors == []
 
 
@@ -89,12 +87,10 @@ def test_unassigned_and_missing_files_are_reported(tmp_path):
     assert "tests/integration/test_unassigned.py: not in any lane, LIVE_ONLY or NOT_RUN" in errors
     assert "golden_dataset/test_other.py: not in any lane, LIVE_ONLY or NOT_RUN" in errors
     assert "tests/unit/test_fred.py: listed in a lane but missing" in errors
-    # Not copied into this tree at all, like the api image: not reported.
-    assert not any(error.startswith("services/ere/vertexpipeline") for error in errors)
 
 
 def test_double_assignment_is_reported(tmp_path, monkeypatch):
-    _tree(tmp_path, "tests/ml/test_ere_artifacts.py")
-    monkeypatch.setitem(test_lanes.SPECIFIC, "ml-ere", ["tests/ml/test_ere_artifacts.py"])
+    _tree(tmp_path, "tests/ml/test_ere_service_edges.py")
+    monkeypatch.setitem(test_lanes.SPECIFIC, "ml-ere", ["tests/ml/test_ere_service_edges.py"])
     errors = test_lanes.problems(tmp_path)
-    assert "tests/ml/test_ere_artifacts.py: in more than one lane (ere, ml-ere)" in errors
+    assert "tests/ml/test_ere_service_edges.py: in more than one lane (ere, ml-ere)" in errors

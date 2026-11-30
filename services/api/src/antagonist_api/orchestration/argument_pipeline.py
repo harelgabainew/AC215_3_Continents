@@ -55,7 +55,6 @@ class ArgumentPipeline:
         self.verifier = QuantitativeVerifier()
         self.ere_client = ere_client if ere_client is not None else EREClient(
             os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"),
-            on_demand=os.getenv("ERE_ON_DEMAND", "false").lower() == "true",
             timeout=timeout_from_env(os.getenv("ERE_TIMEOUT_SECONDS")),
         )
 

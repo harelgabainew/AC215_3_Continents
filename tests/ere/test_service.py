@@ -1,155 +1,124 @@
-"""HTTP service integration with verified synthetic bundles, never live FRED."""
+"""HTTP service behavior with a synthetic FRED transport, never live FRED."""
 
 import io
 import json
 import logging
 import subprocess
 import sys
-from pathlib import Path
+from datetime import date
 
 import httpx
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from antagonist_contracts import ERERequest, EREResponse
+from antagonist_contracts.ere import EREHistoricalRequest
 from antagonist_ere import main as service
 from antagonist_ere.logger import SafeJsonFormatter
-from antagonist_ml.ere.artifacts import load_bundle
 
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def request_payload(profile):
-    return {
-        "analysis_id": "analysis-1", "link_id": "L1",
-        "premise_statement_id": "C1", "conclusion_statement_id": "C2",
-        "profile_id": profile["profile_id"],
-        "target": {"series_id": "UNRATE", "transform": "level"},
-        "predictor": {"series_id": "CPIAUCSL", "transform": "monthly_percentage_change"},
-        "claim_window": {"start": "2020-01-01", "end": "2021-01-01"},
-    }
+VINTAGE = "2010-01-02"
+SERIES = ("UNRATE", "CPIAUCSL", "INDPRO", "FEDFUNDS", "RSAFS", "BUSLOANS", "MCOILWTICO")
+PAYLOAD = {"target": "UNRATE", "predictors": ["CPIAUCSL"]}
 
 
-def test_real_loader_service_exposes_exact_capability_and_completed_context(synthetic_bundle):
-    directory, profile, report, manifest = synthetic_bundle
-    client = TestClient(service.create_app(artifact_dir=directory))
+def fred_transport():
+    """Ten years of monthly history in which UNRATE follows last month's CPIAUCSL."""
+    rng = np.random.default_rng(815)
+    values = {sid: 50 + rng.normal(size=120) for sid in SERIES}
+    values["UNRATE"][1:] = 50 + 0.8 * (values["CPIAUCSL"][:-1] - 50) + rng.normal(scale=0.25, size=119)
+
+    def fred(request):
+        observations = [
+            {"date": f"{2000 + i // 12:04d}-{i % 12 + 1:02d}-01", "value": str(value),
+             "realtime_start": VINTAGE, "realtime_end": VINTAGE}
+            for i, value in enumerate(values[request.url.params["series_id"]])
+        ]
+        return httpx.Response(200, json={
+            "realtime_start": VINTAGE, "realtime_end": VINTAGE,
+            "offset": 0, "count": len(observations), "observations": observations,
+        })
+
+    return httpx.MockTransport(fred)
+
+
+def app(key="fixture-key"):
+    return service.create_app(
+        fred_api_key=key, fred_transport=fred_transport(), today=lambda: date.fromisoformat(VINTAGE),
+    )
+
+
+def test_health_readiness_and_a_completed_fit():
+    client = TestClient(app())
     assert client.get("/api/v1/health").json() == {"status": "ok", "service": "ere"}
-    ready = client.get("/api/v1/ready")
-    assert ready.status_code == 200
-    assert ready.json()["run_id"] == manifest["run_id"]
-    capabilities = client.get("/api/v1/capabilities").json()
-    assert capabilities["ready"]
-    assert not capabilities["forecast_available"]
-    assert not capabilities["causal_identification_available"]
-    assert len(capabilities["profiles"]) == 1
-    advertised = capabilities["profiles"][0]
-    assert advertised["profile_id"] == profile["profile_id"]
-    assert advertised["target"] == {"series_id": "UNRATE", "transform": "level"}
-    assert advertised["predictor"] == {"series_id": "CPIAUCSL", "transform": "monthly_percentage_change"}
-    assert advertised["experimental"] and advertised["context_only"]
-    response = client.post("/api/v1/relationships/analyze", json=request_payload(profile))
+    assert client.get("/api/v2/ready").json() == {"ready": True, "mode": "on_demand"}
+    response = client.post("/api/v2/relationships/analyze", json=PAYLOAD)
     assert response.status_code == 200
-    parsed = EREResponse.model_validate(response.json())
-    assert parsed.status == "completed"
-    assert parsed.result.run_id == manifest["run_id"]
-    assert parsed.result.snapshot_id == report["snapshot_id"]
-    assert parsed.result.predictor_retained is False
-    assert parsed.result.causal_status == "not_established"
-    assert parsed.result.sample.nobs == 302
+    body = response.json()
+    assert (body["status"], body["code"]) == ("completed", "diagnostic_completed")
+    result = body["result"]
+    assert set(result) == {"explanatory", "equation", "sample", "data_vintage"}
+    [explanatory] = result["explanatory"]
+    assert (explanatory["series_id"], explanatory["relevant"], explanatory["direction"]) == ("CPIAUCSL", True, "positive")
+    assert result["equation"]["target"]["series_id"] == "UNRATE"
+    assert result["equation"]["text"].startswith(f"{result['equation']['terms'][0]['series_id']}")
     assert response.headers["cache-control"] == "no-store"
     assert response.headers["x-request-id"]
 
 
-@pytest.mark.parametrize("failure", ["missing", "tampered"])
-def test_missing_or_corrupt_artifact_keeps_liveness_but_not_readiness(synthetic_bundle, failure):
-    directory, profile, _, _ = synthetic_bundle
-    if failure == "missing":
-        directory = directory / "private-path-must-not-leak"
-    else:
-        (directory / "report.json").write_text('{"secret": "must-not-leak"}')
-    client = TestClient(service.create_app(artifact_dir=directory))
-    assert client.get("/api/v1/health").status_code == 200
-    response = client.get("/api/v1/ready")
-    assert response.status_code == 503
-    assert not response.json()["ready"]
-    assert str(directory) not in response.text
-    capabilities = client.get("/api/v1/capabilities").json()
-    assert capabilities["profiles"] == []
-    response = client.post("/api/v1/relationships/analyze", json=request_payload(profile))
-    parsed = EREResponse.model_validate(response.json())
-    assert response.status_code == 503
-    assert parsed.status == "unavailable"
-    assert parsed.result is None
-    assert parsed.analysis_id == "analysis-1"
-    assert "must-not-leak" not in response.text
+def test_several_explanatory_series_enter_one_fit_and_replace_a_matching_control():
+    client = TestClient(app())
+    response = client.post("/api/v2/relationships/analyze",
+                           json={"target": "UNRATE", "predictors": ["CPIAUCSL", "INDPRO"]})
+    result = response.json()["result"]
+    assert [item["series_id"] for item in result["explanatory"]] == ["CPIAUCSL", "INDPRO"]
+    assert result["explanatory"][0]["relevant"] is True
+    terms = [term["series_id"] for term in result["equation"]["terms"]]
+    assert terms[:2] == ["UNRATE", "CPIAUCSL"] and terms.count("INDPRO") <= 1
+    # Each series' relevance is exactly its presence in the final equation.
+    assert all(item["relevant"] == (item["series_id"] in terms) for item in result["explanatory"])
 
 
-@pytest.mark.parametrize(("mutation", "code"), [
-    ("yoy", "metric_mismatch"),
-    ("reverse", "metric_mismatch"),
-    ("profile", "profile_not_available"),
-    ("before", "period_out_of_scope"),
-    ("after", "period_out_of_scope"),
+@pytest.mark.parametrize(("predictors", "code"), [
+    (["CPIAUCSL", "INDPRO", "FEDFUNDS", "RSAFS"], "too_many_predictors"),
+    (["CPIAUCSL", "UNRATE"], "same_series"),
+    (["CPIAUCSL", "CPIAUCSL"], "same_series"),
 ])
-def test_incompatible_requests_are_typed_unsupported_not_false(synthetic_bundle, mutation, code):
-    directory, profile, _, _ = synthetic_bundle
-    payload = request_payload(profile)
-    if mutation == "yoy":
-        payload["predictor"]["transform"] = "yoy"
-    elif mutation == "reverse":
-        payload["target"], payload["predictor"] = payload["predictor"], payload["target"]
-    elif mutation == "profile":
-        payload["profile_id"] = "unreleased-profile"
-    elif mutation == "before":
-        payload["claim_window"]["start"] = "2000-01-01"
-    else:
-        payload["claim_window"]["end"] = "2026-01-01"
-    response = TestClient(service.create_app(artifact_dir=directory)).post(
-        "/api/v1/relationships/analyze", json=payload
-    )
-    assert response.status_code == 200
-    parsed = EREResponse.model_validate(response.json())
-    assert parsed.status == "unsupported"
-    assert parsed.code == code
-    assert parsed.result is None
-    assert parsed.profile_id == payload["profile_id"]
+def test_invalid_explanatory_sets_are_typed_refusals(predictors, code):
+    response = TestClient(app()).post("/api/v2/relationships/analyze",
+                                      json={"target": "UNRATE", "predictors": predictors})
+    assert (response.status_code, response.json()["status"], response.json()["code"]) == (200, "unsupported", code)
 
 
-def test_invalid_input_is_sanitized_and_body_size_is_bounded(synthetic_bundle):
-    directory, profile, _, _ = synthetic_bundle
-    client = TestClient(service.create_app(artifact_dir=directory))
-    payload = request_payload(profile)
-    payload["private_extra"] = "private-input-marker"
-    response = client.post("/api/v1/relationships/analyze", json=payload)
+def test_without_a_fred_key_the_service_is_live_but_not_ready():
+    client = TestClient(app(key=""))
+    assert client.get("/api/v1/health").status_code == 200
+    ready = client.get("/api/v2/ready")
+    assert (ready.status_code, ready.json()) == (503, {"ready": False, "mode": "on_demand", "code": "fred_unconfigured"})
+    response = client.post("/api/v2/relationships/analyze", json=PAYLOAD)
+    assert (response.status_code, response.json()["code"], response.json()["result"]) == (503, "fred_unconfigured", None)
+
+
+@pytest.mark.parametrize("path", ["/api/v1/ready", "/api/v1/capabilities", "/api/v1/relationships/analyze"])
+def test_the_frozen_report_endpoints_are_gone(path):
+    client = TestClient(app())
+    response = client.post(path, json={}) if path.endswith("analyze") else client.get(path)
+    assert response.status_code == 404
+
+
+def test_invalid_input_is_sanitized_and_body_size_is_bounded():
+    client = TestClient(app())
+    response = client.post("/api/v2/relationships/analyze", json={**PAYLOAD, "private_extra": "private-input-marker"})
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "invalid_request"
     assert "private-input-marker" not in response.text
     response = client.post(
-        "/api/v1/relationships/analyze",
+        "/api/v2/relationships/analyze",
         content=b"private-input-marker" + b"x" * service.MAX_BODY_BYTES,
         headers={"Content-Type": "application/json"},
     )
     assert response.status_code == 413
     assert response.json()["error"]["code"] == "request_too_large"
     assert "private-input-marker" not in response.text
-
-
-def test_loaded_report_is_reused_until_restart_even_if_disk_changes(synthetic_bundle):
-    directory, profile, _, _ = synthetic_bundle
-    loads = []
-
-    def counted_loader(path):
-        loads.append(path)
-        return load_bundle(path)
-
-    client = TestClient(service.create_app(artifact_dir=directory, loader=counted_loader))
-    original = client.post("/api/v1/relationships/analyze", json=request_payload(profile)).json()
-    (directory / "report.json").write_text("corrupt-after-start")
-    repeated = client.post("/api/v1/relationships/analyze", json=request_payload(profile)).json()
-    assert repeated == original
-    assert len(loads) == 1
-    restarted = TestClient(service.create_app(artifact_dir=directory))
-    assert restarted.get("/api/v1/ready").status_code == 503
 
 
 @pytest.fixture
@@ -172,13 +141,11 @@ def lines(stream, message=None):
     return [line for line in parsed if message is None or line["message"] == message]
 
 
-def test_service_logs_caller_request_id_without_body_query_or_paths(synthetic_bundle, logs):
-    directory, profile, _, _ = synthetic_bundle
-    client = TestClient(service.create_app(artifact_dir=directory))
-    payload = request_payload(profile)
-    payload["private_extra"] = "private-body-marker"
+def test_service_logs_caller_request_id_without_body_query_or_credentials(logs):
+    client = TestClient(app())
     response = client.post(
-        "/api/v1/relationships/analyze?token=private-query-marker", json=payload,
+        "/api/v2/relationships/analyze?token=private-query-marker",
+        json={**PAYLOAD, "private_extra": "private-body-marker"},
         headers={"X-Request-ID": "api-request-42", "Authorization": "Bearer private-credential-marker"},
     )
     assert response.status_code == 422
@@ -188,18 +155,17 @@ def test_service_logs_caller_request_id_without_body_query_or_paths(synthetic_bu
     assert (invalid["severity"], invalid["error_count"]) == ("WARNING", 1)
     [request] = lines(logs, "request_completed")
     assert (request["service"], request["severity"], request["levelname"]) == ("ere", "WARNING", "WARNING")
-    assert (request["path"], request["status_code"]) == ("/api/v1/relationships/analyze", 422)
+    assert (request["path"], request["status_code"]) == ("/api/v2/relationships/analyze", 422)
     assert request["duration_ms"] >= 0
     assert invalid["correlation_id"] == request["correlation_id"] == "api-request-42"
-    for marker in ("private-body-marker", "private-query-marker", "private-credential-marker", str(directory)):
+    for marker in ("private-body-marker", "private-query-marker", "private-credential-marker", "fixture-key"):
         assert marker not in logs.getvalue()
 
 
-def test_unsafe_request_id_is_replaced_and_refusals_keep_headers(synthetic_bundle, logs):
-    directory, _, _, _ = synthetic_bundle
-    client = TestClient(service.create_app(artifact_dir=directory))
+def test_unsafe_request_id_is_replaced_and_refusals_keep_headers(logs):
+    client = TestClient(app())
     response = client.post(
-        "/api/v1/relationships/analyze", content=b"x" * (service.MAX_BODY_BYTES + 1),
+        "/api/v2/relationships/analyze", content=b"x" * (service.MAX_BODY_BYTES + 1),
         headers={"Content-Type": "application/json", "X-Request-ID": "not safe!"},
     )
     assert response.status_code == 413
@@ -211,111 +177,73 @@ def test_unsafe_request_id_is_replaced_and_refusals_keep_headers(synthetic_bundl
     assert "not safe!" not in logs.getvalue()
 
 
-def test_bundle_load_and_completed_analysis_are_logged(synthetic_bundle, logs):
-    directory, profile, _, manifest = synthetic_bundle
-    client = TestClient(service.create_app(artifact_dir=directory))
-    [loaded] = lines(logs, "ere_bundle_loaded")
-    assert (loaded["service"], loaded["severity"]) == ("ere", "INFO")
-    assert loaded["profile_id"] == profile["profile_id"]
-    assert loaded["run_id"] == manifest["run_id"]
-    assert loaded["report_sha256"] == client.get("/api/v1/ready").json()["report_sha256"]
-    assert lines(logs, "request_completed")[-1]["severity"] == "DEBUG"
-    client.post("/api/v1/relationships/analyze", json=request_payload(profile),
-                headers={"X-Request-ID": "api-request-43"})
-    [done] = lines(logs, "ere_analysis_completed")
+def test_probes_log_at_debug_and_completed_fits_are_logged(logs):
+    client = TestClient(app())
+    client.get("/api/v2/ready")
+    client.get("/api/v1/health")
+    assert [line["severity"] for line in lines(logs, "request_completed")] == ["DEBUG", "DEBUG"]
+    client.post("/api/v2/relationships/analyze", json=PAYLOAD, headers={"X-Request-ID": "api-request-43"})
+    [done] = lines(logs, "ere_live_analysis_completed")
     assert done == {**done, "severity": "INFO", "correlation_id": "api-request-43",
-                    "analysis_id": "analysis-1", "link_id": "L1", "profile_id": profile["profile_id"],
+                    "target": "UNRATE", "predictors": ["CPIAUCSL"],
                     "status": "completed", "code": "diagnostic_completed"}
-    assert "claim_window" not in done and str(directory) not in logs.getvalue()
+    assert "fixture-key" not in logs.getvalue()
 
 
-@pytest.mark.parametrize(("failure", "code", "severity"), [
-    ("unconfigured", "artifact_unconfigured", "WARNING"),
-    ("missing", None, "ERROR"),
-    ("tampered", None, "ERROR"),
-])
-def test_unavailable_bundle_logs_code_without_artifact_path(synthetic_bundle, logs, failure, code, severity):
-    directory, profile, _, _ = synthetic_bundle
-    if failure == "unconfigured":
-        directory = ""
-    elif failure == "missing":
-        directory = directory / "private-path-must-not-leak"
-    else:
-        (directory / "report.json").write_text('{"secret": "must-not-leak"}')
-    client = TestClient(service.create_app(artifact_dir=directory))
-    [unavailable] = lines(logs, "ere_bundle_unavailable")
-    ready = client.get("/api/v1/ready").json()
-    assert unavailable["severity"] == severity
-    assert unavailable["code"] == ready["code"] == (code or ready["code"])
-    client.post("/api/v1/relationships/analyze", json=request_payload(profile))
-    [done] = lines(logs, "ere_analysis_completed")
-    assert (done["severity"], done["status"], done["code"]) == ("WARNING", "unavailable", ready["code"])
-    encoded = logs.getvalue()
-    assert "must-not-leak" not in encoded
-    if failure != "unconfigured":
-        assert str(directory) not in encoded
-
-
-def test_service_load_needs_no_scientific_or_acquisition_modules(synthetic_bundle):
+def test_service_start_without_a_key_loads_no_scientific_or_acquisition_modules():
     script = """
-import builtins,sys
+import builtins
 original=builtins.__import__
 def guarded(name,*args,**kwargs):
     assert name.split('.')[0] not in {'numpy','pandas','scipy','statsmodels'}, name
-    assert name not in {'antagonist_ml.ere.history','antagonist_ml.ere.runner','antagonist_ml.ere.selection'}, name
+    assert not name.startswith('antagonist_ml.ere'), name
     return original(name,*args,**kwargs)
 builtins.__import__=guarded
 from antagonist_ere.main import create_app
-assert create_app(artifact_dir=sys.argv[1]).state.result is not None
+create_app(fred_api_key='')
 """
-    completed = subprocess.run(
-        [sys.executable, "-I", "-c", script, str(synthetic_bundle[0])],
-        capture_output=True, text=True,
-    )
+    completed = subprocess.run([sys.executable, "-I", "-c", script], capture_output=True, text=True)
     assert completed.returncode == 0, completed.stderr
 
 
-def test_real_service_response_passes_application_client_validation(synthetic_bundle):
+def bridge(server):
+    """Route the API client's HTTP request into the in-process service."""
+    def send(request):
+        assert (request.method, request.url.path) == ("POST", "/api/v2/relationships/analyze")
+        response = server.post(request.url.path, content=request.content, headers={
+            "Content-Type": "application/json", "X-Request-ID": request.headers.get("X-Request-ID", ""),
+        })
+        return httpx.Response(response.status_code, content=response.content, headers=response.headers)
+    return httpx.MockTransport(send)
+
+
+def test_real_service_response_passes_application_client_validation():
     from antagonist_api.ere_client import EREClient
 
-    directory, profile, report, manifest = synthetic_bundle
-    server = TestClient(service.create_app(artifact_dir=directory))
-
-    def bridge(request):
-        assert request.method == "POST"
-        assert request.url.path == "/api/v1/relationships/analyze"
-        response = server.post(request.url.path, content=request.content,
-                               headers={"Content-Type": "application/json"})
-        return httpx.Response(response.status_code, content=response.content, headers=response.headers)
-
-    client = EREClient("http://ere", transport=httpx.MockTransport(bridge))
-    request = ERERequest.model_validate(request_payload(profile))
-    response = client.analyze(request)
-    assert response.status == "completed"
-    assert response.link_id == "L1"
-    assert response.result.run_id == manifest["run_id"]
-    assert response.result.snapshot_id == report["snapshot_id"]
+    request = EREHistoricalRequest(
+        analysis_id="analysis-1", link_id="L1", premise_statement_ids=["C1"],
+        conclusion_statement_id="C2", **PAYLOAD,
+    )
+    response = EREClient("http://ere", transport=bridge(TestClient(app()))).analyze(request)
+    assert (response.status, response.code) == ("completed", "diagnostic_completed")
+    assert response.result.explanatory[0].relevant is True
+    assert response.result.equation.target.series_id == "UNRATE"
 
 
-def test_api_request_id_reaches_service_logs_through_the_client(synthetic_bundle, logs):
+def test_api_request_id_reaches_service_logs_through_the_client(logs):
     from antagonist_api.ere_client import EREClient
     from antagonist_api.logger import correlation_id_ctx
 
-    directory, profile, _, _ = synthetic_bundle
-    server = TestClient(service.create_app(artifact_dir=directory))
-
-    def bridge(request):
-        response = server.post(request.url.path, content=request.content, headers={
-            "Content-Type": "application/json", "X-Request-ID": request.headers["X-Request-ID"],
-        })
-        return httpx.Response(response.status_code, content=response.content, headers=response.headers)
-
-    client = EREClient("http://ere", transport=httpx.MockTransport(bridge))
+    request = EREHistoricalRequest(
+        analysis_id="analysis-1", link_id="L1", premise_statement_ids=["C1"],
+        conclusion_statement_id="C2", **PAYLOAD,
+    )
+    client = EREClient("http://ere", transport=bridge(TestClient(app())))
     token = correlation_id_ctx.set("api-request-44")
     try:
-        assert client.analyze(ERERequest.model_validate(request_payload(profile))).status == "completed"
+        assert client.analyze(request).status == "completed"
     finally:
         correlation_id_ctx.reset(token)
-    [done] = lines(logs, "ere_analysis_completed")
-    [request] = lines(logs, "request_completed")
-    assert done["correlation_id"] == request["correlation_id"] == "api-request-44"
+    [done] = lines(logs, "ere_live_analysis_completed")
+    [served] = lines(logs, "request_completed")
+    assert done["correlation_id"] == served["correlation_id"] == "api-request-44"

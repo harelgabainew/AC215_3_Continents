@@ -10,7 +10,7 @@ COPY configs configs
 COPY services/ere/pyproject.toml services/ere/uv.lock services/ere/
 COPY services/ere/src services/ere/src
 RUN uv sync --project services/ere --locked --no-dev --extra live
-ENV PATH="/app/.venv/bin:$PATH" ERE_ARTIFACT_DIR=/app/ere-bundle
+ENV PATH="/app/.venv/bin:$PATH"
 USER 10001:10001
 EXPOSE 8003
 CMD ["python", "-m", "uvicorn", "antagonist_ere.main:app", "--host", "0.0.0.0", "--port", "8003", "--no-access-log"]
@@ -22,15 +22,6 @@ COPY packages/contracts/schemas packages/contracts/schemas
 COPY tests tests
 COPY services/api/src services/api/src
 COPY pytest.ini pytest.ini
-COPY scripts/smoke_ere.py scripts/smoke_ere.py
 COPY scripts/run_backend_coverage.py scripts/test_lanes.py scripts/
 ENV PYTHONPATH=/app/services/api/src
 CMD ["python", "scripts/test_lanes.py", "run", "ere"]
-
-# Cloud Run image with the frozen bundle baked in (services/ere/pulumi). Build only
-# with the named context: --build-context ere-bundle=<bundle directory>.
-FROM runtime AS cloudrun
-USER root
-COPY --from=ere-bundle . /app/ere-bundle
-RUN chmod -R a+rX,go-w /app/ere-bundle
-USER 10001:10001

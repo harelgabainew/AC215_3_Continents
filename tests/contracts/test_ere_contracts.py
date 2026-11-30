@@ -1,201 +1,224 @@
-"""Standalone diagnostic contracts cannot claim factual or causal conclusions."""
-
-import json
-from copy import deepcopy
-from pathlib import Path
+"""On-demand ERE records cannot claim factual or causal conclusions."""
 
 import pytest
 from pydantic import ValidationError
 
-from antagonist_contracts import ERERequest, EREResponse, ERESelectionResult
+from antagonist_contracts.ere import (
+    EREHistoricalAssessment,
+    EREHistoricalFit,
+    EREHistoricalRequest,
+    EREHistoricalResponse,
+)
 
 
-@pytest.mark.parametrize(("name", "model"), [("ere_request", ERERequest), ("ere_response", EREResponse)])
-def test_service_exported_schemas_match_canonical_models(name, model):
-    root = Path(__file__).resolve().parents[2]
-    assert json.loads((root / f"packages/contracts/schemas/{name}.json").read_text()) == model.model_json_schema()
-
-
-def request_data():
+def request_data(target="UNRATE", predictors=("CPIAUCSL",)):
+    """Premises C1..Cn explain the conclusion C(n+1)."""
+    premises = [f"C{index}" for index in range(1, len(predictors) + 1)]
     return {
         "analysis_id": "analysis-1", "link_id": "L1",
-        "premise_statement_id": "C1", "conclusion_statement_id": "C2",
-        "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
-        "target": {"series_id": "UNRATE", "transform": "level"},
-        "predictor": {"series_id": "CPIAUCSL", "transform": "monthly_percentage_change"},
-        "claim_window": {"start": "2001-01-01", "end": "2002-01-01"},
+        "premise_statement_ids": premises, "conclusion_statement_id": f"C{len(premises) + 1}",
+        "target": target, "predictors": list(predictors),
     }
 
 
-def result_data():
-    request = request_data()
+def fit_data(target="UNRATE", predictors=("CPIAUCSL",), relevant=None):
+    """A monthly fit shaped like the service's summary; `relevant` defaults to every predictor.
+
+    Each relevant series has lag coefficients 0.2 and -0.3 and the target's own
+    lags are 0.5 and -0.1, so its long-run effect is (0.2 - 0.3) / (1 - 0.4) = -1/6.
+    """
+    relevant = predictors if relevant is None else relevant
     return {
-        "profile_id": request["profile_id"],
-        "run_id": "a" * 64, "snapshot_id": "b" * 64,
-        "report_sha256": "c" * 64, "data_vintage": "2020-01-01",
-        "method_version": "monthly-adf-bic-1",
-        "target": request["target"], "predictor": request["predictor"],
-        "target_variable": "unemployment", "predictor_variable": "cpi",
-        "sample": {"start": "2000-01-01", "end": "2009-12-01", "nobs": 120},
-        "selected_lags": 3, "predictor_retained": False,
-        "controls": [{"variable": "policy_rate", "metric": {"series_id": "FEDFUNDS", "transform": "level"}}],
-        "retained_predictors": ["policy_rate"],
-        "selection_history": [
-            {"removed": "start", "bic": "505.4", "nobs": 120},
-            {"removed": "cpi", "bic": "489.2", "nobs": 120},
+        "explanatory": [
+            {"series_id": sid, "relevant": sid in relevant,
+             "direction": "negative" if sid in relevant else None,
+             "long_run_effect": -1 / 6 if sid in relevant else None}
+            for sid in predictors
         ],
-        "bic": "489.2",
-        "limitations": ["Selection uses the fitted sample and does not establish causation."],
+        "equation": {
+            "target": {"series_id": target, "transform": "level"},
+            "constant": 0.1,
+            "terms": [
+                {"series_id": target, "transform": "level", "coefficients": [0.5, -0.1]},
+                *({"series_id": sid, "transform": "monthly_percentage_change", "coefficients": [0.2, -0.3]}
+                  for sid in predictors if sid in relevant),
+                {"series_id": "FEDFUNDS", "transform": "level", "coefficients": [0.4, -0.35]},
+            ],
+            "text": f"{target}(t) = 0.1 + 0.5 {target}(t-1) - 0.1 {target}(t-2) + ...",
+        },
+        "sample": {"start": "2000-08-01", "end": "2025-09-01", "frequency": "MS", "observations": 302},
+        "data_vintage": "2026-11-05",
     }
 
 
-def response_data():
-    request = request_data()
+def response_data(target="UNRATE", predictors=("CPIAUCSL",), relevant=None):
     return {
-        name: request[name] for name in (
-            "analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id", "profile_id"
-        )
-    } | {"status": "completed", "code": "completed", "message": "Diagnostic available.", "result": result_data()}
+        "status": "completed", "code": "diagnostic_completed",
+        "message": "In-sample predictor selection; a relevant series and its direction do not establish a causal effect.",
+        "result": fit_data(target, predictors, relevant),
+    }
 
 
-def test_completed_diagnostic_roundtrips_with_explicit_interpretation_limits():
-    request = ERERequest.model_validate(request_data())
-    assert request.schema_version == "ere-service-1.0"
-    response = EREResponse.model_validate(response_data())
-    assert EREResponse.model_validate_json(response.model_dump_json()) == response
-    result = response.result
-    assert result.evaluation_mode == "in_sample"
-    assert result.causal_status == "not_established"
-    assert result.direction_status == "not_assessed"
-    assert result.uncertainty_status == "not_evaluated"
-    assert result.context_only is True
-    assert result.bic == "489.2"
+def test_completed_fit_roundtrips():
+    assessment = EREHistoricalAssessment(request=request_data(), response=response_data())
+    assert EREHistoricalAssessment.model_validate_json(assessment.model_dump_json()) == assessment
+    [explanatory] = assessment.response.result.explanatory
+    assert (explanatory.series_id, explanatory.relevant, explanatory.direction) == ("CPIAUCSL", True, "negative")
+    assert explanatory.long_run_effect == pytest.approx(-1 / 6)
+
+
+def test_several_explanatory_series_report_relevance_one_by_one():
+    predictors = ("CPIAUCSL", "INDPRO", "PCE")
+    result = EREHistoricalAssessment(
+        request=request_data(predictors=predictors),
+        response=response_data(predictors=predictors, relevant=("INDPRO",)),
+    ).response.result
+    assert [(item.series_id, item.relevant, item.direction) for item in result.explanatory] == [
+        ("CPIAUCSL", False, None), ("INDPRO", True, "negative"), ("PCE", False, None),
+    ]
+    assert [term.series_id for term in result.equation.terms] == ["UNRATE", "INDPRO", "FEDFUNDS"]
+
+
+@pytest.mark.parametrize("extra", ["bic", "lag_scores", "coefficients", "causal_status"])
+def test_the_record_is_closed_to_report_internals(extra):
+    value = fit_data()
+    value[extra] = 1
+    with pytest.raises(ValidationError):
+        EREHistoricalFit.model_validate(value)
+    assert EREHistoricalFit.model_json_schema()["additionalProperties"] is False
 
 
 @pytest.mark.parametrize("status", ["unsupported", "unavailable", "error"])
-def test_noncompleted_status_never_carries_selection_evidence(status):
+def test_noncompleted_status_never_carries_a_fit(status):
     value = response_data()
     value["status"] = status
-    with pytest.raises(ValidationError, match="Only completed"):
-        EREResponse.model_validate(value)
+    with pytest.raises(ValidationError, match="Only a completed"):
+        EREHistoricalResponse.model_validate(value)
     value["result"] = None
-    assert EREResponse.model_validate(value).result is None
+    assert EREHistoricalResponse.model_validate(value).result is None
 
 
-def test_completed_requires_result_and_matching_profile():
+def test_completed_requires_a_fit():
     value = response_data()
     value["result"] = None
-    with pytest.raises(ValidationError, match="Only completed"):
-        EREResponse.model_validate(value)
-    value["result"] = result_data()
-    value["result"]["profile_id"] = "another-profile"
-    with pytest.raises(ValidationError, match="same profile"):
-        EREResponse.model_validate(value)
+    with pytest.raises(ValidationError, match="Only a completed"):
+        EREHistoricalResponse.model_validate(value)
 
 
-@pytest.mark.parametrize("date_window", [
-    {"start": "2002-01-01", "end": "2001-01-01"},
-    {"start": "2001-01-15", "end": "2002-01-01"},
-    {"start": "2001-02-30", "end": "2002-01-01"},
+@pytest.mark.parametrize("predictors", [("UNRATE",), ("CPIAUCSL", "CPIAUCSL"), ("CPIAUCSL", "UNRATE")])
+def test_request_requires_distinct_series(predictors):
+    with pytest.raises(ValidationError, match="distinct series"):
+        EREHistoricalRequest.model_validate(request_data(predictors=predictors))
+
+
+@pytest.mark.parametrize("predictors", [(), ("CPIAUCSL", "INDPRO", "PCE", "RSAFS")])
+def test_request_carries_one_to_three_explanatory_series(predictors):
+    with pytest.raises(ValidationError):
+        EREHistoricalRequest.model_validate(request_data(predictors=predictors))
+
+
+def test_request_requires_distinct_statements():
+    value = request_data(predictors=("CPIAUCSL", "INDPRO"))
+    value["conclusion_statement_id"] = value["premise_statement_ids"][1]
+    with pytest.raises(ValidationError, match="distinct premise and conclusion"):
+        EREHistoricalRequest.model_validate(value)
+
+
+@pytest.mark.parametrize("field", ["profile_id", "predictor", "premise_statement_id"])
+def test_request_has_no_single_predictor_or_frozen_profile_fields(field):
+    with pytest.raises(ValidationError):
+        EREHistoricalRequest.model_validate({**request_data(), field: "C1"})
+
+
+@pytest.mark.parametrize("change", [
+    {"direction": "positive"},
+    {"direction": None},
+    {"long_run_effect": 0.0},
+    {"long_run_effect": float("inf")},
+    {"long_run_effect": float("nan")},
+    {"relevant": False},
+    {"relevant": "yes"},
 ])
-def test_request_requires_real_ordered_months(date_window):
-    value = request_data()
-    value["claim_window"] = date_window
+def test_direction_must_follow_the_sign_of_a_relevant_series_long_run_effect(change):
+    value = fit_data()
+    value["explanatory"][0].update(change)
     with pytest.raises(ValidationError):
-        ERERequest.model_validate(value)
+        EREHistoricalFit.model_validate(value)
 
 
-def test_request_requires_distinct_statement_and_metric_references():
-    value = request_data()
-    value["conclusion_statement_id"] = value["premise_statement_id"]
-    with pytest.raises(ValidationError, match="distinct statement"):
-        ERERequest.model_validate(value)
-    value = request_data()
-    value["target"] = value["predictor"]
-    with pytest.raises(ValidationError, match="different metrics"):
-        ERERequest.model_validate(value)
+def test_a_relevant_series_without_a_defined_long_run_effect_has_no_direction():
+    value = fit_data()
+    value["explanatory"][0].update(long_run_effect=None, direction=None)
+    assert EREHistoricalFit.model_validate(value).explanatory[0].relevant is True
 
 
-def test_well_formed_unknown_profile_or_yoy_reaches_service_eligibility():
-    value = request_data()
-    value["profile_id"] = "unreleased-profile"
-    value["predictor"]["transform"] = "yoy"
-    request = ERERequest.model_validate(value)
-    assert request.profile_id == "unreleased-profile"
-    assert request.predictor.transform == "yoy"
-
-
-@pytest.mark.parametrize("invalid", ["NaN", "Infinity", "-Infinity", "1e100", 489.2])
-def test_statistical_estimates_are_finite_decimal_strings(invalid):
-    value = result_data()
-    value["bic"] = invalid
-    with pytest.raises(ValidationError):
-        ERESelectionResult.model_validate(value)
-
-
-@pytest.mark.parametrize(("field", "invalid"), [
-    ("causal_status", "established"),
-    ("evaluation_mode", "held_out"),
-    ("direction_status", "positive"),
-    ("uncertainty_status", "calibrated"),
-    ("context_only", False),
-    ("verdict", "SUPPORTED"),
+@pytest.mark.parametrize("mutation", [
+    lambda eq: eq["terms"].reverse(),
+    lambda eq: eq["terms"][0].update(transform="monthly_percentage_change"),
+    lambda eq: eq["terms"].append(dict(eq["terms"][-1])),
+    lambda eq: eq["terms"][1]["coefficients"].pop(),
+    lambda eq: eq["terms"][1]["coefficients"].__setitem__(0, float("nan")),
+    lambda eq: eq.update(constant=float("inf")),
+    lambda eq: eq.update(text=""),
 ])
-def test_diagnostic_cannot_impersonate_a_factual_or_causal_assessment(field, invalid):
-    value = result_data()
-    value[field] = invalid
+def test_equation_starts_with_target_lags_and_shares_one_lag_order(mutation):
+    value = fit_data()
+    mutation(value["equation"])
     with pytest.raises(ValidationError):
-        ERESelectionResult.model_validate(value)
+        EREHistoricalFit.model_validate(value)
 
 
-def test_sample_and_selection_history_use_matching_months_and_observations():
-    value = result_data()
-    value["sample"]["nobs"] = 119
-    with pytest.raises(ValidationError, match="contiguous window"):
-        ERESelectionResult.model_validate(value)
-    value = result_data()
-    value["selection_history"][1]["nobs"] = 119
-    with pytest.raises(ValidationError, match="same sample"):
-        ERESelectionResult.model_validate(value)
-
-
-def test_retention_and_removal_history_cannot_disagree():
-    value = result_data()
-    value["predictor_retained"] = True
-    with pytest.raises(ValidationError, match="retention disagrees"):
-        ERESelectionResult.model_validate(value)
-    value = result_data()
-    value["selection_history"][1]["removed"] = "unemployment"
-    with pytest.raises(ValidationError, match="excluded candidate"):
-        ERESelectionResult.model_validate(value)
-    value = result_data()
-    value["retained_predictors"] = ["policy_rate", "policy_rate"]
-    with pytest.raises(ValidationError, match="distinct declared"):
-        ERESelectionResult.model_validate(value)
-
-
-def test_bic_history_requires_improvement_and_matching_final_value():
-    value = result_data()
-    value["selection_history"][1]["bic"] = "505.4"
-    value["bic"] = "505.4"
-    with pytest.raises(ValidationError, match="strictly improve"):
-        ERESelectionResult.model_validate(value)
-    value = result_data()
-    value["bic"] = "1"
-    with pytest.raises(ValidationError, match="Final BIC"):
-        ERESelectionResult.model_validate(value)
-
-
-def test_duplicate_controls_and_invalid_provenance_are_rejected():
-    value = result_data()
-    value["controls"].append(deepcopy(value["controls"][0]))
-    with pytest.raises(ValidationError, match="unique"):
-        ERESelectionResult.model_validate(value)
-    value = result_data()
-    value["run_id"] = "not-a-checksum"
+@pytest.mark.parametrize("mutation", [
+    lambda fit: fit["equation"]["terms"].pop(1),
+    lambda fit: fit["explanatory"].append(dict(fit["explanatory"][0])),
+    lambda fit: fit["explanatory"][0].update(series_id="UNRATE"),
+    lambda fit: fit.update(data_vintage="2025-08-01"),
+])
+def test_explanatory_series_must_match_the_equation(mutation):
+    value = fit_data()
+    mutation(value)
     with pytest.raises(ValidationError):
-        ERESelectionResult.model_validate(value)
-    value = result_data()
-    value["data_vintage"] = "1999-01-01"
-    with pytest.raises(ValidationError, match="cannot precede"):
-        ERESelectionResult.model_validate(value)
+        EREHistoricalFit.model_validate(value)
+
+
+def test_a_series_left_out_of_the_model_cannot_be_reported_relevant():
+    value = fit_data(relevant=())
+    value["explanatory"][0].update(relevant=True)
+    with pytest.raises(ValidationError, match="do not match the equation"):
+        EREHistoricalFit.model_validate(value)
+
+
+@pytest.mark.parametrize("change", [
+    {"observations": 301},
+    {"start": "1999-12-01", "observations": 310},
+    {"frequency": "QS"},
+])
+def test_sample_must_match_its_calendar_window(change):
+    value = fit_data()
+    value["sample"].update(change)
+    with pytest.raises(ValidationError, match="default window"):
+        EREHistoricalFit.model_validate(value)
+
+
+def test_quarterly_fit_counts_quarters():
+    value = fit_data()
+    value["sample"] = {"start": "2000-04-01", "end": "2025-07-01", "frequency": "QS", "observations": 102}
+    assert EREHistoricalFit.model_validate(value).sample.observations == 102
+
+
+@pytest.mark.parametrize("response", [
+    response_data(target="PAYEMS"),
+    response_data("CPIAUCSL", ("UNRATE",)),
+    response_data(predictors=("CPIAUCSL", "INDPRO")),
+])
+def test_assessment_requires_a_fit_for_the_requested_series(response):
+    with pytest.raises(ValidationError, match="requested series"):
+        EREHistoricalAssessment(request=request_data(), response=response)
+
+
+def test_assessment_requires_the_requested_order():
+    with pytest.raises(ValidationError, match="requested series"):
+        EREHistoricalAssessment(
+            request=request_data(predictors=("CPIAUCSL", "INDPRO")),
+            response=response_data(predictors=("INDPRO", "CPIAUCSL")),
+        )

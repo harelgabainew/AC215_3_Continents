@@ -1,4 +1,4 @@
-"""Offline ARDL-style lag and predictor-block selection by BIC.
+"""ARDL-style lag and predictor-block selection by BIC.
 
 Adapted from Martin's predictor_selection_design.ipynb at 6ae860e.
 Retention is an in-sample diagnostic, not causal or factual verification.
@@ -85,23 +85,29 @@ def select_predictors(
     frame,
     *,
     target,
-    claim_predictor,
+    claim_predictors,
     max_lags=6,
     adf_alpha=0.05,
     min_observations=60,
     min_residual_df=10,
     frequency="MS",
 ):
-    """Run the initial in-sample method and return a finite JSON-safe report.
+    """Run the in-sample method and return a finite JSON-safe report.
 
-    Snapshot/semantic profile identity belongs in the caller's immutable run
-    manifest. This function does not infer a forecast or truth verdict.
+    All claim predictors and controls enter together; the report says which
+    survive backward selection. This function does not infer a forecast or
+    truth verdict.
     """
     data, adf = prepare_stationary(
         frame, alpha=adf_alpha, min_observations=min_observations, frequency=frequency,
     )
-    if target == claim_predictor or target not in data or claim_predictor not in data:
-        raise EREDataError("invalid_input", "Target and claim predictor must identify different input series.")
+    claim_predictors = list(claim_predictors) if isinstance(claim_predictors, (list, tuple)) else []
+    if (
+        not claim_predictors or len(set(claim_predictors)) != len(claim_predictors)
+        or target not in data or target in claim_predictors
+        or any(name not in data for name in claim_predictors)
+    ):
+        raise EREDataError("invalid_input", "Target and claim predictors must identify distinct input series.")
     y, X, blocks = build_lagged_sample(
         data, target, max_lags=max_lags, min_residual_df=min_residual_df, frequency=frequency,
     )
@@ -118,8 +124,8 @@ def select_predictors(
         "direction_status": "not_assessed",
         "uncertainty_status": "not_evaluated",
         "target": target,
-        "claim_predictor": claim_predictor,
-        "claim_predictor_retained": claim_predictor in retained,
+        "claim_predictors": claim_predictors,
+        "claim_predictors_retained": [name for name in claim_predictors if name in retained],
         "variables": list(data.columns),
         "retained_predictors": retained,
         "removed_predictors": [name for name in data.columns if name != target and name not in retained],

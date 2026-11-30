@@ -35,12 +35,10 @@ Docker Compose still starts Chroma, one-off ingestion, RAG, API and web using
 healthchecks. The original index and model artifacts are unchanged by argument
 integration. Only Chroma mounts the index volume. API needs both backend secrets,
 `JEV_API_KEY` and `FRED_API_KEY`; no browser credentials or trained model mounts.
-The optional `ere` Compose profile mounts a hash-validated report bundle read-only
-and publishes no host port. `ERE_API_URL=http://ere:8003` enables API calls; leave
-it blank to run factual verification without the service. The frozen mode uses
-no provider key or request-time fitting. The opt-in mode (`ERE_ON_DEMAND=true`)
-uses `FRED_API_KEY`, fetches fresh histories and refits without a bundle. A failed
-or unsupported diagnostic never replaces the factual results.
+The optional `ere` Compose profile publishes no host port and uses `FRED_API_KEY`
+to fetch fresh histories and fit each request. `ERE_API_URL=http://ere:8003`
+enables API calls; leave it blank to run factual verification without the
+service. A failed or unsupported diagnostic never replaces the factual results.
 
 The cross-encoder in RAG performs learned inference at request time; ERE reports
 historical model selection and does not forecast. Jev is an external extraction model. Its use does not
@@ -69,11 +67,10 @@ correlated API/RAG Cloud Logging entries. Cloud RAG had `RERANKER_MODE=off`
 because trained weights were absent; local active-reranker evidence does not
 establish cloud model inference.
 
-The [Vertex ERE pipeline](../../services/ere/vertexpipeline/README.md) runs
-snapshot → select → validate and publishes a frozen serving bundle to GCS.
-Its successful run and ERE bundle-load event are recorded, but no cloud ERE
-diagnostic request is recorded. This workflow is not held-out forecasting or a
-Vertex MiniLM training job. W&B tracking, that training run, dashboards/alerts
+The ERE stack deploys the on-demand service with the FRED secret. The Vertex ERE
+bundle pipeline that previously published frozen serving bundles was removed on
+November 30, 2026; its recorded run remains history. No cloud on-demand ERE request
+is recorded yet. W&B tracking, that training run, dashboards/alerts
 and independent artifact-recovery acceptance remain open. Source build commits
 were not captured in the deployment record; do not infer them from image digests.
 

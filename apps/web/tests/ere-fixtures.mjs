@@ -1,41 +1,69 @@
 import { receipt, observation } from './live-fixtures.mjs';
 
-export const ERE_ARGUMENT =
-  'CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.';
+const CONCLUSION = 'UNRATE fell from May 2020 to June 2020';
+const TITLES = {
+  CPIAUCSL: 'Consumer Price Index',
+  INDPRO: 'Industrial Production',
+  UNRATE: 'Unemployment Rate',
+};
+const premiseText = (series) =>
+  `${series} increased by more than 0.4 percent from May 2020 to June 2020`;
+const argumentText = (premises) =>
+  `${premises.map(premiseText).join(' and ')}; therefore, ${CONCLUSION}.`;
 
-/** Entirely synthetic transport/evidence fixture; never a provider evaluation. */
-export function ereReceipt(status = 'completed') {
-  const texts = ERE_ARGUMENT.slice(0, -1).split('; therefore, ');
-  const body = receipt({}, ERE_ARGUMENT);
+export const ERE_ARGUMENT = argumentText(['CPIAUCSL']);
+export const ERE_JOINT_ARGUMENT = argumentText(['CPIAUCSL', 'INDPRO']);
+
+/**
+ * Entirely synthetic transport/evidence fixture; never a provider evaluation.
+ * `premises` become jointly asserted premises ("A and B; therefore, UNRATE ...");
+ * the series in `relevant` stay in the final model with a negative long-run effect.
+ */
+export function ereReceipt(
+  status = 'completed',
+  { premises = ['CPIAUCSL'], relevant = [] } = {},
+) {
+  const text = argumentText(premises);
+  const texts = [...premises.map(premiseText), CONCLUSION];
+  const series = [...premises, 'UNRATE'];
+  const ids = texts.map((_, index) => `C${index + 1}`);
+  const isPremise = (index) => index < premises.length;
+  const body = receipt({}, text);
   body.warnings = ['Synthetic ERE browser test only.'];
-  body.argument = {
-    schema_version: 'argument-1.0',
-    submitted_text: ERE_ARGUMENT,
-    status: 'complete',
-    statements: texts.map((text, index) => ({
-      id: `C${index + 1}`,
-      text,
-      start: ERE_ARGUMENT.indexOf(text),
-      end: ERE_ARGUMENT.indexOf(text) + text.length,
+  let cursor = 0;
+  const statements = texts.map((statement, index) => {
+    const start = text.indexOf(statement, cursor);
+    cursor = start + statement.length;
+    return {
+      id: ids[index],
+      text: statement,
+      start,
+      end: start + statement.length,
       assertion_mode: 'asserted',
       statement_type: 'historical_numeric',
       negated: false,
       date_context: 'self',
       subject_context: 'self',
-    })),
+    };
+  });
+  body.argument = {
+    schema_version: 'argument-1.0',
+    submitted_text: text,
+    status: 'complete',
+    statements,
     links: [
       {
         id: 'L1',
-        premise_ids: ['C1'],
-        conclusion_id: 'C2',
+        premise_ids: ids.slice(0, -1),
+        conclusion_id: ids.at(-1),
         premise_combination: 'all_of',
         relation: 'asserted_inference',
         inference_kind: 'unspecified',
         polarity: 'positive',
         connective: {
           text: 'therefore',
-          start: ERE_ARGUMENT.indexOf('therefore'),
-          end: ERE_ARGUMENT.indexOf('therefore') + 9,
+          start: text.indexOf('therefore'),
+          end: text.indexOf('therefore') + 9,
         },
         assessment_status: 'not_assessed',
         matched_rule_id: null,
@@ -57,56 +85,56 @@ export function ereReceipt(status = 'completed') {
       compiler_version: 'fixture',
     },
   };
-  body.claim_results = texts.map((text, index) => {
-    const result = receipt({}, text).claim_results[0];
-    const series = index === 0 ? 'CPIAUCSL' : 'UNRATE';
-    const values = index === 0 ? ['100', '100.5'] : ['13.2', '11'];
+  body.claim_results = texts.map((statement, index) => {
+    const result = receipt({}, statement).claim_results[0];
+    const sid = series[index];
+    const premise = isPremise(index);
+    const values = premise ? ['100', '100.5'] : ['13.2', '11'];
     result.claim = {
       ...result.claim,
-      claim_id: `C${index + 1}`,
-      series_id: series,
-      metric: index === 0 ? 'Consumer Price Index' : 'Unemployment Rate',
+      claim_id: ids[index],
+      series_id: sid,
+      metric: TITLES[sid],
       period_a: '2020-05-01',
       period_b: '2020-06-01',
-      operator: index === 0 ? 'more' : 'lower',
-      transformation:
-        index === 0 ? 'relative_percent_change' : 'absolute_change',
-      claimed_quantity: index === 0 ? '0.4' : null,
-      unit: index === 0 ? 'Index' : 'Percent',
-      claimed_quantity_unit: index === 0 ? 'Percent' : null,
+      operator: premise ? 'more' : 'lower',
+      transformation: premise ? 'relative_percent_change' : 'absolute_change',
+      claimed_quantity: premise ? '0.4' : null,
+      unit: premise ? 'Index' : 'Percent',
+      claimed_quantity_unit: premise ? 'Percent' : null,
       verification_check: {
-        kind: index === 0 ? 'change' : 'compare',
+        kind: premise ? 'change' : 'compare',
         left: {
-          series: [series],
+          series: [sid],
           transform: 'level',
           magnitude: false,
           daily: null,
         },
         right: null,
         periods: ['2020-05', '2020-06'],
-        operator: index === 0 ? 'more' : 'lower',
-        quantity: index === 0 ? '0.4' : null,
-        measure: index === 0 ? 'percent' : 'absolute',
+        operator: premise ? 'more' : 'lower',
+        quantity: premise ? '0.4' : null,
+        measure: premise ? 'percent' : 'absolute',
         scale: '1',
         direction: 1,
       },
     };
     result.observations = values.map((value, month) =>
       observation({
-        observation_id: `${series}:2020-0${month + 5}-01`,
-        series_id: series,
+        observation_id: `${sid}:2020-0${month + 5}-01`,
+        series_id: sid,
         date: `2020-0${month + 5}-01`,
         value,
         units: result.claim.unit,
         source: 'Synthetic browser fixture',
-        source_url: `https://fred.stlouisfed.org/series/${series}`,
+        source_url: `https://fred.stlouisfed.org/series/${sid}`,
       }),
     );
     result.calculation = {
-      operation: index === 0 ? '0.5 > 0.4' : '11 < 13.2',
-      expression: index === 0 ? '100 * (100.5 - 100) / 100' : '11 - 13.2',
-      result: index === 0 ? '0.5' : '-2.2',
-      unit: index === 0 ? 'percent' : 'percentage points',
+      operation: premise ? '0.5 > 0.4' : '11 < 13.2',
+      expression: premise ? '100 * (100.5 - 100) / 100' : '11 - 13.2',
+      result: premise ? '0.5' : '-2.2',
+      unit: premise ? 'percent' : 'percentage points',
       evidence_ids: result.observations.map((o) => o.observation_id),
       interpretation: 'Synthetic supported claim.',
     };
@@ -114,7 +142,7 @@ export function ereReceipt(status = 'completed') {
       'The synthetic observations support this individual claim.';
     result.selected_series = {
       ...result.selected_series,
-      series_id: series,
+      series_id: sid,
       title: result.claim.metric,
       units: result.claim.unit,
     };
@@ -124,39 +152,39 @@ export function ereReceipt(status = 'completed') {
     };
     return result;
   });
-  body.executions = texts.map((text, index) => ({
-    statement_id: `C${index + 1}`,
+  body.executions = texts.map((statement, index) => ({
+    statement_id: ids[index],
     status: 'verified',
     reason: 'Synthetic supported claim.',
-    resolved_text: text,
+    resolved_text: statement,
     source_context: {},
-    result_id: `C${index + 1}`,
+    result_id: ids[index],
   }));
-  const target = { series_id: 'UNRATE', transform: 'level' };
-  const predictor = {
-    series_id: 'CPIAUCSL',
-    transform: 'monthly_percentage_change',
-  };
-  const profile_id = 'martin-monthly-cpi-unrate-diagnostic-v1';
+  const predictors = [...new Set(premises)];
   const request = {
-    schema_version: 'ere-service-1.0',
-    operation: 'predictor_selection',
     analysis_id: body.analysis_id,
     link_id: 'L1',
-    premise_statement_id: 'C1',
-    conclusion_statement_id: 'C2',
-    profile_id,
-    target,
-    predictor,
-    claim_window: { start: '2020-05-01', end: '2020-06-01' },
+    premise_statement_ids: ids.slice(0, -1),
+    conclusion_statement_id: ids.at(-1),
+    target: 'UNRATE',
+    predictors,
   };
+  // Relevant series: lags 0.2 and -0.3 against target lags 0.5 and -0.1, so
+  // the long-run effect is (0.2 - 0.3) / (1 - 0.4) = -1/6.
+  const terms = [
+    { series_id: 'UNRATE', transform: 'level', coefficients: [0.5, -0.1] },
+    ...predictors
+      .filter((sid) => relevant.includes(sid))
+      .map((sid) => ({
+        series_id: sid,
+        transform: 'monthly_percentage_change',
+        coefficients: [0.2, -0.3],
+      })),
+    { series_id: 'FEDFUNDS', transform: 'level', coefficients: [0.4, -0.35] },
+  ];
+  const label = (term) =>
+    term.transform === 'level' ? term.series_id : `${term.series_id} % change`;
   const response = {
-    schema_version: 'ere-service-1.0',
-    analysis_id: body.analysis_id,
-    link_id: 'L1',
-    premise_statement_id: 'C1',
-    conclusion_statement_id: 'C2',
-    profile_id,
     status,
     code: status === 'completed' ? 'diagnostic_completed' : 'test_unavailable',
     message:
@@ -166,60 +194,47 @@ export function ereReceipt(status = 'completed') {
     result:
       status === 'completed'
         ? {
-            profile_id,
-            run_id: 'a'.repeat(64),
-            snapshot_id: 'b'.repeat(64),
-            report_sha256: 'c'.repeat(64),
+            explanatory: predictors.map((sid) => ({
+              series_id: sid,
+              relevant: relevant.includes(sid),
+              direction: relevant.includes(sid) ? 'negative' : null,
+              long_run_effect: relevant.includes(sid) ? -1 / 6 : null,
+            })),
+            equation: {
+              target: { series_id: 'UNRATE', transform: 'level' },
+              constant: 0.1,
+              terms,
+              text: `UNRATE(t) = 0.1 ${terms
+                .flatMap((term) =>
+                  term.coefficients.map(
+                    (value, lag) =>
+                      `${value < 0 ? '-' : '+'} ${Math.abs(value)} ${label(term)}(t-${lag + 1})`,
+                  ),
+                )
+                .join(' ')}`,
+            },
+            sample: {
+              start: '2000-08-01',
+              end: '2025-09-01',
+              frequency: 'MS',
+              observations: 302,
+            },
             data_vintage: '2026-11-06',
-            method_version: 'synthetic-bic-v1',
-            target,
-            predictor,
-            target_variable: 'unemployment',
-            predictor_variable: 'inflation',
-            sample: { start: '2000-08-01', end: '2025-09-01', nobs: 302 },
-            selected_lags: 3,
-            predictor_retained: false,
-            controls: [
-              {
-                variable: 'policy_rate',
-                metric: { series_id: 'FEDFUNDS', transform: 'level' },
-              },
-            ],
-            retained_predictors: ['policy_rate'],
-            selection_history: [
-              { removed: 'start', bic: '102.123456789123456789', nobs: 302 },
-              {
-                removed: 'inflation',
-                bic: '100.123456789123456789',
-                nobs: 302,
-              },
-            ],
-            bic: '100.123456789123456789',
-            evaluation_mode: 'in_sample',
-            causal_status: 'not_established',
-            direction_status: 'not_assessed',
-            uncertainty_status: 'not_evaluated',
-            context_only: true,
-            limitations: [
-              'Synthetic model selection for UI validation only.',
-              'No held-out forecast evaluation or causal identification.',
-            ],
           }
         : null,
   };
   body.relationships = [
     {
       link_id: 'L1',
-      required_statement_ids: ['C1', 'C2'],
+      required_statement_ids: ids,
       gate: 'passed',
       reason:
-        'Both required factual claims are supported. The inference is not established.',
+        'All required factual claims are supported. The inference is not established.',
       assessment_status: 'not_assessed',
       ere_status: status,
       ere_code: response.code,
       ere_message: response.message,
-      ere_request: request,
-      ere_response: response,
+      ere_live: { request, response },
     },
   ];
   return body;

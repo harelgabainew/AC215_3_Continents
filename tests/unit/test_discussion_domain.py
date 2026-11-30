@@ -353,12 +353,27 @@ def test_two_decimal_calculation_display_only(prose, accepted):
     assert cited_calculation_displays(prose, set()) == set()
 
 
+def without_frozen_ere_exchange(record):
+    """Drop a recorded job's removed frozen-report ERE exchange (the v1 report service).
+
+    The current contract no longer has those fields; the relationship keeps its
+    gate and becomes 'no statistical context'. The fixture file stays unchanged.
+    """
+    record = deepcopy(record)
+    for source in record["sources"]:
+        for relationship in (source.get("analysis") or {}).get("relationships", []):
+            removed = [relationship.pop(key, None) for key in ("ere_request", "ere_response")]
+            if any(value is not None for value in removed):
+                relationship.update(ere_status="unavailable", ere_code=None, ere_message=None)
+    return record
+
+
 def test_actual_v5_support_numeric_rejection_regression_and_typed_relation():
     from antagonist_contracts.discussion import DiscussionResult
     path = Path(__file__).resolve().parents[1] / "fixtures/discussion/generation-rounding-v5.json"
     fixture = json.loads(path.read_text(encoding="utf-8"))
     assert fixture["original_error_code"] == "uncited_number_rejected"
-    record = DiscussionResult.model_validate(fixture["record"])
+    record = DiscussionResult.model_validate(without_frozen_ere_exchange(fixture["record"]))
     before = record.model_dump(mode="json")
     output = generate_role(record, "support", Generator(fixture["raw"]), Control())
     assert output.status == "completed", output

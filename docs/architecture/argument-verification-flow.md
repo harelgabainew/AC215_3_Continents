@@ -65,8 +65,8 @@ flowchart TD
     B --> J[Unclear or unsupported statements stay visible]
     E --> J
     J --> I
-    H -->|All required facts supported| K[Check eligibility for the configured ERE mode]
-    K -->|Eligible and configured| L[Get in-sample context: frozen report or on-demand fit]
+    H -->|All required facts supported| K[Check ERE eligibility]
+    K -->|Eligible and configured| L[Fit in-sample context on demand]
     K -->|Unsupported or unavailable| M[Explicit context status]
     L --> N[Separate statistical context and limitations]
     L -->|Error or timeout| M
@@ -79,30 +79,26 @@ Passing the gate does not establish that an asserted causal explanation is true.
 
 ## ERE eligibility and interpretation
 
-With `ERE_ON_DEMAND=true`, an asserted historical premise and conclusion with
-passed factual checks and two distinct grounded FRED series can request a
-fresh fit. The service uses its default window (January 2000 through the latest
-complete period, subject to common coverage) rather than the dates in those
-checks. It returns `ere_live` instead of the frozen report envelope.
+Jointly asserted premises ("A and B therefore C") and one non-predictive
+conclusion with passed factual checks, each grounded to a single FRED series,
+request a fresh fit (`ere_live`). The premise series are the explanatory series
+(premises checking the same series count once; at most three) and the conclusion
+series is the target, which no premise may share. All of them enter one model
+together; the result reports which premise series survive selection. Alternative
+series, a right-hand metric and either/or premises are unsupported. The service
+adds five monthly controls and uses its
+default window (January 2000 through the latest complete period, subject to
+common coverage) rather than the dates in the checks; the claims' transforms and
+rise/decline predicates do not change the request.
 
-The initial profile supports one asserted premise and one conclusion. The premise
-must verify an explicit percentage change of `CPIAUCSL` between adjacent months;
-the conclusion must compare `UNRATE` levels between two ordered months. Each check
-must have exactly one series, level input and scale one, with
-no second metric, magnitude conversion or daily qualifier. This maps the CPI
-change to `monthly_percentage_change`; it does not rename ordinary year-over-year
-inflation or infer a different metric from the argument's words. Alternative
-series, multi-premise links and other metric definitions are unsupported. Either
-rise or decline predicates can use this signed metric; ERE still does not assess
-the direction of the asserted relationship.
-
-The request's month-start window includes every period in both checks and must
-fit inside the frozen report's sample. The result describes that **full fitted
-sample**, not a new fit or a test of the requested subperiod. It shows selected
-lags, BIC selection history, controls, retained predictors and run/snapshot/report
-identities. Predictor retention is in-sample model-selection context. Causation
-is not established; effect direction and forecast uncertainty are not assessed.
-Broader coverage, held-out forecasts and causal assessment remain future work.
+The result describes that **full fitted sample**, not a test of the claim's
+period. For each premise series it reports whether it stays in the final model
+and, if so, its long-run direction (the sign of its summed lag coefficients,
+adjusted for the target's own lags), plus the final equation, fitted sample and
+data vintage. This is in-sample model-selection context. Causation is not established; effect
+direction and forecast uncertainty are not assessed. Held-out forecasts and
+causal assessment remain future work. The frozen-report profile (adjacent-month
+CPI change to UNRATE level) was removed on November 30, 2026.
 
 ## UI and contracts
 
@@ -112,19 +108,19 @@ calculation and provenance. The evidence map distinguishes source evidence from
 asserted links. Editing the parent hides its old results and reruns the full
 analysis; canceling an edit restores the unchanged original result.
 
-Each relationship also shows **Statistical context**. A completed diagnostic has
-a separate evidence disclosure for the fitted window, transformations, controls,
-selection history, limitations and reproducibility IDs. Unsupported, unavailable,
-blocked and error states explain why no statistical conclusion is available while
-leaving every individual claim's own factual result visible.
+Each relationship also shows **Statistical context**. A completed fit shows one
+"Pattern found" or "No pattern found" line per premise series, with the long-run
+direction of a kept series, and a disclosure with the final equation, long-run
+effects, fitted window and data vintage. Unsupported, unavailable, blocked and
+error states explain why no statistical conclusion is available while leaving
+every individual claim's own factual result visible.
 
 `AnalysisResponse.argument`, `executions` and `relationships` link stable statement
 IDs to `claim_results`. No-result inputs have empty results, never dummy claims.
 Python validators and frontend guards check IDs, source spans, result ownership
-and factual-gate consistency. Optional `ere_request`/`ere_response` envelopes must
-match the actual claims, graph references, metrics and claim window. Completed
-frozen reports must cover that window. On-demand context is validated against
-the directed pair and its own fitted sample, not against the claim dates.
+and factual-gate consistency. An optional `ere_live` record must match the actual
+claims and graph references; its fit is validated against the directed pair and
+its own fitted sample, not against the claim dates.
 Schema exports and generated frontend types move
 together. Historical one-result and 0.9.0 fixtures remain readable by Python;
 the current browser expects a coordinated 0.10.0 API.
@@ -133,13 +129,13 @@ the current browser expects a coordinated 0.10.0 API.
 
 | Responsibility | Location |
 | --- | --- |
-| Shared graph/result contracts and exact ERE mapping | `packages/contracts/src/antagonist_contracts/{argument,models,ere,ere_mapping}.py` |
+| Shared graph/result contracts and ERE series mapping | `packages/contracts/src/antagonist_contracts/{argument,models,ere,ere_mapping}.py` |
 | Prompts, source extraction/context, typed compilation | `ml/src/antagonist_ml/inference/{argument_extraction,argument_prompts,argument_context,jev_questions,jev_grounding,grounding_compiler}.py` |
 | Source components and explicit IDs | `ml/src/antagonist_ml/inference/{model_extraction,literal_dates,explicit_ids}.py` |
 | Backend provider | `services/api/src/antagonist_api/extraction/jev_client.py` |
 | Orchestration and factual gate | `services/api/src/antagonist_api/orchestration/{argument_pipeline,argument_gate}.py` |
 | Optional ERE adapter and client | `services/api/src/antagonist_api/orchestration/ere_adapter.py`; `services/api/src/antagonist_api/ere_client.py` |
-| Frozen report service and offline selection | `services/ere/`; `ml/src/antagonist_ml/ere/` |
+| On-demand ERE service and fitting | `services/ere/`; `ml/src/antagonist_ml/ere/` |
 | Metadata and numbers | Existing `retrieval.py`, `observations.py`, `verification/` |
 | Browser view | `apps/web/features/workspace/{ArgumentWorkspace,ERERelationshipEvidence}.tsx`; existing `LiveClaimReview.tsx` evidence inspector |
 
@@ -151,11 +147,10 @@ produce an explicit dependency failure. There is **no regex-grounding fallback**
 Harel requested its removal after the initial plan proposed a flag-off fallback.
 
 ERE is optional. Set `ERE_API_URL=http://ere:8003` and start the Compose `ere`
-profile with a valid `ERE_BUNDLE_PATH` for frozen reports, or set
-`ERE_ON_DEMAND=true` with `FRED_API_KEY` for fresh fits. Leaving
-the URL blank preserves factual verification and reports ERE as unavailable for
-compatible requests. The service is internal, uses a read-only report bundle and
-does not fetch FRED or call Jev. See [service setup](../../services/ere/README.md).
+profile; the service needs `FRED_API_KEY`. Leaving the URL blank preserves factual
+verification and reports ERE as unavailable for eligible requests. The service is
+internal, fetches FRED for each fit and never calls Jev. See
+[service setup](../../services/ere/README.md).
 
 The previous grammar, compositional text parser and single-result orchestrator
 were removed from runtime packages. Their reference copies under `tests/reference/`

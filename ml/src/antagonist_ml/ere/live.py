@@ -11,7 +11,6 @@ from .errors import EREDataError
 from .features import PERIODS
 from .history import (
     ENDPOINT,
-    MARTIN_SERIES,
     MAX_OBSERVATIONS,
     MAX_RESPONSE_BYTES,
     SnapshotError,
@@ -19,13 +18,18 @@ from .history import (
 )
 from .selection import select_predictors
 
+# Candidate controls added to every fit unless the claim already uses the series.
 MONTHLY_CONTROLS = {
-    name: series_id for name, series_id in MARTIN_SERIES.items()
-    if name not in {"unemployment", "cpi"}
+    "industrial_production": "INDPRO",
+    "policy_rate": "FEDFUNDS",
+    "retail_sales": "RSAFS",
+    "business_loans": "BUSLOANS",
+    "oil_price": "MCOILWTICO",
 }
 FRED_FREQUENCIES = {"D": 0, "W": 1, "BW": 1, "M": 2, "Q": 3, "SA": 4, "A": 5}
 MODEL_FREQUENCIES = {"M": "MS", "Q": "QS", "A": "YS"}
 NATIVE_PERIODS = {"M": "M", "Q": "Q", "A": "Y"}
+MAX_PREDICTORS = 3
 
 
 class Variable(NamedTuple):
@@ -34,12 +38,23 @@ class Variable(NamedTuple):
     stock_flow: str
 
 
-def resolve_variables(catalog, target, predictor):
-    if target == predictor:
-        raise EREDataError("same_series", "The target and explanatory series must differ.")
+def predictor_names(variables):
+    """The claim's explanatory variables, in request order."""
+    return [name for name in variables if name.startswith("predictor_")]
+
+
+def resolve_variables(catalog, target, predictors):
+    """Name the target, explanatory series (`predictor_1`...) and remaining controls."""
+    predictors = list(predictors)
+    if not 1 <= len(predictors) <= MAX_PREDICTORS:
+        raise EREDataError("too_many_predictors", f"Use one to {MAX_PREDICTORS} explanatory series.")
+    if target in predictors or len(set(predictors)) != len(predictors):
+        raise EREDataError("same_series", "The target and explanatory series must all differ.")
+    claim = {target, *predictors}
     series = {
-        "target": target, "predictor": predictor,
-        **{name: sid for name, sid in MONTHLY_CONTROLS.items() if sid not in (target, predictor)},
+        "target": target,
+        **{f"predictor_{index}": sid for index, sid in enumerate(predictors, 1)},
+        **{name: sid for name, sid in MONTHLY_CONTROLS.items() if sid not in claim},
     }
     variables = {}
     for name, sid in series.items():
@@ -51,11 +66,11 @@ def resolve_variables(catalog, target, predictor):
             raise EREDataError("unclassified_series", f"{sid} has no valid stock/flow label.")
         if frequency not in FRED_FREQUENCIES:
             raise EREDataError("unsupported_frequency", f"{sid} has no supported FRED frequency.")
-        if name not in {"target", "predictor"} and frequency != "M":
+        if sid not in claim and frequency != "M":
             raise EREDataError("invalid_control_frequency", f"The configured control {sid} is not monthly.")
         variables[name] = Variable(sid, frequency, kind)
     coarsest = max(
-        (variables[name].native_frequency for name in ("target", "predictor")),
+        (variables[name].native_frequency for name in ("target", *predictor_names(variables))),
         key=FRED_FREQUENCIES.__getitem__,
     )
     # A semiannual claim can be aggregated to a yearly model; no six-month
@@ -186,4 +201,66 @@ def fit_histories(histories, variables, *, frequency):
         raise EREDataError("insufficient_history", "The series have no common historical periods.")
     # Reindex rather than inner-joining: an interior gap must not compress lags.
     frame = pd.DataFrame(aggregated).reindex(pd.date_range(first, last, freq=frequency))
-    return select_predictors(frame, target="target", claim_predictor="predictor", frequency=frequency)
+    return select_predictors(
+        frame, target="target", claim_predictors=predictor_names(variables), frequency=frequency,
+    )
+
+
+def _label(series_id, transform):
+    return series_id if transform == "level" else f"{series_id} % change"
+
+
+def equation_text(equation):
+    """One readable line, e.g. `INDPRO % change(t) = 0.118 - 0.176 INDPRO % change(t-1) + ...`."""
+    parts = [f"{equation['constant']:.3g}"]
+    for term in equation["terms"]:
+        for lag, value in enumerate(term["coefficients"], 1):
+            sign = "-" if value < 0 else "+"
+            parts.append(f"{sign} {abs(value):.3g} {_label(term['series_id'], term['transform'])}(t-{lag})")
+    target = equation["target"]
+    return f"{_label(target['series_id'], target['transform'])}(t) = " + " ".join(parts)
+
+
+def summarize(report, variables, *, frequency, vintage):
+    """Keep what a reader needs: relevance, long-run direction and the final equation.
+
+    The long-run effect of an explanatory series is the sum of its lag
+    coefficients divided by (1 - the sum of the target's own lag coefficients).
+    It is undefined, and no direction is given, when that denominator is not positive.
+    """
+    coefficients, lags = report["coefficients"], report["selected_lags"]
+    transforms = {row["variable"]: row["transformation"] for row in report["adf"]}
+    in_model = {"target", *report["retained_predictors"]}
+
+    def block(name):
+        return [coefficients[f"{name}_lag{lag}"] for lag in range(1, lags + 1)]
+
+    persistence = 1 - sum(block("target"))
+    explanatory = []
+    for name in predictor_names(variables):
+        relevant = name in in_model
+        effect = sum(block(name)) / persistence if relevant and persistence > 0 else None
+        direction = None if not effect else "positive" if effect > 0 else "negative"
+        explanatory.append({
+            "series_id": variables[name].series_id, "relevant": relevant,
+            "direction": direction, "long_run_effect": effect,
+        })
+    equation = {
+        "target": {"series_id": variables["target"].series_id, "transform": transforms["target"]},
+        "constant": coefficients["const"],
+        "terms": [
+            {"series_id": variables[name].series_id, "transform": transforms[name], "coefficients": block(name)}
+            for name in report["variables"] if name in in_model
+        ],
+    }
+    equation["text"] = equation_text(equation)
+    sample = report["sample"]
+    return {
+        "explanatory": explanatory,
+        "equation": equation,
+        "sample": {
+            "start": sample["start"], "end": sample["end"],
+            "frequency": frequency, "observations": sample["nobs"],
+        },
+        "data_vintage": vintage.isoformat(),
+    }

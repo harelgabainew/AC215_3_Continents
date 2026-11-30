@@ -76,27 +76,39 @@ def test_duplicate_predictor_history_rejects_singular_design():
 def test_report_is_deterministic_serializable_and_explicitly_not_causal():
     frame = synthetic_relationship()
     original = frame.copy(deep=True)
-    first = select_predictors(frame, target="target", claim_predictor="driver")
-    second = select_predictors(frame, target="target", claim_predictor="driver")
+    first = select_predictors(frame, target="target", claim_predictors=["driver"])
+    second = select_predictors(frame, target="target", claim_predictors=["driver"])
     assert first == second
     assert json.loads(json.dumps(first, allow_nan=False)) == first
-    assert first["claim_predictor_retained"] is True
+    assert first["claim_predictors_retained"] == ["driver"]
     assert first["operation"] == "predictor_selection"
     assert first["evaluation_mode"] == "in_sample"
     assert first["causal_status"] == "not_established"
     assert first["direction_status"] == "not_assessed"
     assert first["uncertainty_status"] == "not_evaluated"
     assert first["target"] == "target"
-    assert first["claim_predictor"] == "driver"
+    assert first["claim_predictors"] == ["driver"]
     assert first["sample"]["nobs"] == len(frame) - 6
     assert "forecast" not in first
     assert "verdict" not in first
     pd.testing.assert_frame_equal(frame, original)
 
 
-def test_invalid_direction_cannot_treat_target_as_its_own_claim_predictor():
+def test_several_claim_predictors_enter_together_and_only_survivors_are_reported():
+    frame = synthetic_relationship()
+    report = select_predictors(frame, target="target", claim_predictors=["driver", "irrelevant"])
+    assert report["claim_predictors"] == ["driver", "irrelevant"]
+    assert report["claim_predictors_retained"] == ["driver"]
+    assert report["retained_predictors"] == ["driver"]
+    # Both explanatory blocks were candidates in the starting model.
+    assert report["selection_history"][0]["removed"] == "start"
+    assert [step["removed"] for step in report["selection_history"][1:]] == ["irrelevant"]
+
+
+@pytest.mark.parametrize("claim", [["target"], ["driver", "target"], [], ["driver", "driver"], ["missing"], "driver"])
+def test_claim_predictors_must_be_distinct_existing_non_target_series(claim):
     with pytest.raises(EREDataError) as error:
-        select_predictors(synthetic_relationship(), target="target", claim_predictor="target")
+        select_predictors(synthetic_relationship(), target="target", claim_predictors=claim)
     assert error.value.code == "invalid_input"
 
 

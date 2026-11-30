@@ -16,8 +16,7 @@ provides shortcuts for common local runtime and validation commands.
 | `evaluate_arguments.py` | MS4 graph-aware 12-case development regression: extraction, annotated interpretation, independent compare/value/cross/change arithmetic, explicit coverage gaps and gate/result-reference checks; run as `python -m scripts.evaluate_arguments --output artifacts/NEW-RUN` | Running local proxy/API/RAG/ERE, active reranker and backend Jev/FRED credentials; [protocol](../docs/milestones/ms4/evidence/jev-baseline-2026-11-19/README.md), [evaluator integration](../docs/milestones/ms4/evidence/evaluation-integration-2026-11-19/README.md) |
 | `check_data_integrity.py` | Check Git-versioned data/evidence and DVC pointer bytes against the reviewed registry; `--refresh` explicitly records intentional changes | None; Python standard library and Git. Does not verify cloud objects. See [data versioning](../data/README.md). |
 | `smoke_test.py` | Live one/two/three-claim arguments through the web proxy | Running API/RAG, Jev and FRED |
-| `smoke_ere.py` | Real HTTP readiness/capabilities, matching diagnostic and YoY refusal against the standalone frozen-report service | Reachable ERE service only; no FRED or Jev calls |
-| `smoke_argument_ere.py` | Live two-claim argument through Jev, RAG, FRED, factual gates and the HTTP ERE service; asserts exact metrics and preserved limits | Running web/API/RAG and enabled ERE; backend Jev/FRED credentials |
+| `smoke_argument_ere.py` | Live two-claim argument through Jev, RAG, FRED, factual gates and the on-demand HTTP ERE service; asserts the fitted series pair and preserved limits | Running web/API/RAG and enabled ERE; backend Jev/FRED credentials |
 | `share_preview_gateway.py` | Authenticated, bounded temporary bridge from Sites to the local stack; see [sharing runbook](../infra/runbooks/share-preview.md) | Local stack and separately configured tunnel; token supplied at a hidden prompt |
 | `smoke_arguments.py` | Live production pipeline, including amount, annual-mean and cross-series checks | Jev/FRED credentials and running RAG |
 | `archive/ms2/smoke_grounding_time.py` | Historical regex-grounding diagnostics; current top-level filename exits with migration guidance | Use its original checkout |
@@ -59,23 +58,11 @@ records executed checks separately. No smoke command alone establishes a result.
 Live smoke scripts can save recorded evidence with `--output`. Such files are
 test records, never application fallback data. `export_ms2_evidence.py` is a
 comment-only historical scaffold and does not export anything. New argument smoke
-commands are implemented. The offline ERE snapshot/select entrypoint is a package
-module, `antagonist_ml.ere.runner`, rather than a top-level script; its
-[locked commands](../ml/README.md#offline-ere-pilot) use `--project ml --extra ere`.
-Snapshot acquisition needs FRED access; selection consumes a hash-checked local
-snapshot without network access. Choose fresh output directories for immutable
-runs. Do not use the API environment for these scientific dependencies.
-
-The [ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) still
-describes remaining held-out evaluation and forecasting work. The offline command
-prepares the bundle; the optional report service and application adapter expose
-compatible diagnostics. See the [stage 3 record](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
-for application validation and the earlier stage records for their original scope.
-The implemented [Vertex AI wrapper](../services/ere/vertexpipeline/README.md)
-now runs snapshot → select → validate and writes candidate bundles to Cloud
-Storage; promotion to the report service is a separate `bundleRun` setting.
-November 11 evidence records one successful pipeline and deployment, not
-held-out ERE quality or trained-reranker cloud inference (`RERANKER_MODE=off`).
+commands are implemented. ERE has no offline command: the
+[ERE service](../services/ere/README.md) fits on demand. The offline snapshot/select
+runner and its Vertex AI wrapper were removed on November 30, 2026; the
+[ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) still
+describes remaining held-out evaluation and forecasting work.
 
 The reranker helpers use only Python's standard library. Checkpoint export is a
 separate `antagonist_ml.training.export_reranker` module. See the

@@ -27,7 +27,7 @@ are separate.
 
 ## 1. What we preserved from your method
 
-The [versioned pilot configuration](../../../configs/ere_pilot.yaml) fixes
+The [versioned pilot configuration](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/configs/ere_pilot.yaml) fixes
 `martin-monthly-cpi-unrate-diagnostic-v1` to January 2000–September 2025, with these
 seven monthly series in canonical order:
 
@@ -81,9 +81,9 @@ refutation or proof that an economic effect does not exist.
 | Monthly calendar | Require ordered, unique month-start dates and every interior month before constructing lags. Reject missing values instead of letting `dropna()` compress calendar gaps. Remove only the known leading transformation and lag warmup rows. | [features.py](../../../ml/src/antagonist_ml/ere/features.py) |
 | Transformation eligibility | Reject non-finite or constant series, invalid ADF outcomes, and nonpositive percentage-change denominators. Attempt only the notebook's one permitted transformation. No interpolation, quarterly aggregation or stock/flow aggregation was added. | [features.py](../../../ml/src/antagonist_ml/ere/features.py) |
 | Regression validity | Require at least 60 original observations, at least 10 residual degrees of freedom for candidate designs, full matrix rank, and finite coefficients/BIC. Preserve common samples, target lags and whole-block removal. | [selection.py](../../../ml/src/antagonist_ml/ere/selection.py) |
-| Reproducibility | Validate the exact experimental profile; canonicalize feature order; bind snapshot, source, dependency-lock and output hashes. Write a new directory with its manifest last; refuse overwrites. | [runner.py](../../../ml/src/antagonist_ml/ere/runner.py) |
+| Reproducibility | Validate the exact experimental profile; canonicalize feature order; bind snapshot, source, dependency-lock and output hashes. Write a new directory with its manifest last; refuse overwrites. | [runner.py](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/ml/src/antagonist_ml/ere/runner.py) |
 | Environment | Use a separate Python 3.13 scientific extra with locked NumPy, pandas, SciPy and statsmodels dependencies. The normal API and ERE serving runtime do not install that extra. | [ML environment](../../../ml/pyproject.toml), [lock](../../../ml/uv.lock), [Docker targets](../../../ml/Dockerfile) |
-| Serving | Load and validate a frozen report once. Check identities, file paths/hashes, profile/transform consistency, calendar, coefficients, and lag/BIC history. No request fetches histories or fits a model. | [artifacts.py](../../../ml/src/antagonist_ml/ere/artifacts.py), [ERE application](../../../services/ere/src/antagonist_ere/main.py) |
+| Serving | Load and validate a frozen report once. Check identities, file paths/hashes, profile/transform consistency, calendar, coefficients, and lag/BIC history. No request fetches histories or fits a model. | [artifacts.py](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/ml/src/antagonist_ml/ere/artifacts.py), [ERE application](../../../services/ere/src/antagonist_ere/main.py) |
 
 The runner intentionally accepts only this fixed profile. Changing the YAML to
 arbitrary series is not a supported way to add model coverage. A new profile

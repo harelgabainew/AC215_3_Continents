@@ -23,7 +23,7 @@ SOURCES = {
 # Only offline training/research and infrastructure are omitted. All executable
 # API/RAG/ERE serving files, including unimported Discussion modules, count.
 OMIT = ["*/pulumi/*", "*/.venv/*", "*/ml/src/antagonist_ml/training/*",
-        "*/ml/src/antagonist_ml/ere/selection.py", "*/ml/src/antagonist_ml/ere/runner.py",
+        "*/ml/src/antagonist_ml/ere/selection.py",
         "*/ml/src/antagonist_ml/ere/history.py", "*/ml/src/antagonist_ml/ere/features.py"]
 
 

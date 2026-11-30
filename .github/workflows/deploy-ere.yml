@@ -1,5 +1,5 @@
-# Deploys the ERE pipeline and service; paths mirror the services/ere and ml Dockerfile COPY lines (plus contracts and configs).
-name: Deploy ERE pipeline and service
+# Deploys the ERE service; paths mirror the services/ere Dockerfile COPY lines (plus contracts and configs).
+name: Deploy ERE service
 on:
   push:
     branches: [main]
@@ -8,9 +8,7 @@ on:
       - 'services/ere/pyproject.toml'
       - 'services/ere/uv.lock'
       - 'services/ere/src/**'
-      - 'services/ere/vertexpipeline/**'
       - 'services/ere/pulumi/**'
-      - 'ml/Dockerfile'
       - 'ml/pyproject.toml'
       - 'ml/uv.lock'
       - 'ml/src/**'

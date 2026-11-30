@@ -17,9 +17,9 @@ current access evidence.
 records a separate ERE pipeline bundle in GCS and a serving bundle-load event.
 It does not establish publication or independent restore of the prepared DVC
 index/model/history candidates, or recovery of the original November 6 pilot.
-Cloud ERE promotion/rollback is implemented in the
-[ERE stack guide](../../services/ere/pulumi/README.md#deploy-and-promote);
-it is not the DVC procedure below.
+The ERE bundle pipeline and its promotion were removed on November 30, 2026; see
+the [ERE stack guide](../../services/ere/pulumi/README.md). Neither was the DVC
+procedure below.
 
 ## DVC setup and access
 
@@ -250,9 +250,8 @@ The October 19 rehearsal establishes Chroma snapshot recovery on Martin's
 machine with a warmed encoder cache. Model recovery, cold-machine acceptance and
 full application/FRED checks are separate; they are not established by it.
 
-This runbook restores the metadata index and existing local reranker. The
-[ERE pipeline](../../services/ere/vertexpipeline/README.md) now writes separate
-history snapshots and in-sample selection bundles, with manual cloud revision
-promotion. The DVC index backup contains none of those outputs. Independent
-bulk recovery, held-out forecasting and MiniLM cloud training remain separate
-unfinished work; a successful pipeline run does not establish them.
+This runbook restores the metadata index and existing local reranker. ERE has no
+artifact to restore: it fits on demand from fresh FRED data. The removed ERE
+bundle pipeline's run outputs, if kept, are in its Cloud Storage bucket, not the
+DVC index backup. Independent bulk recovery, held-out forecasting and MiniLM cloud
+training remain separate unfinished work.

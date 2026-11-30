@@ -22,6 +22,7 @@ See the [tracker](../PROJECT_TRACKER.md) and [document authority](../PROJECT_GUI
 | [D20](D20-canonical-frontend.md) | Canonical review workspace and quality gates | Implemented; recorded broader acceptance remains separate |
 | [D21](D21-shadow-series-reranker.md) | Shadow-only cross-encoder integration | Shadow-only/default-off restriction superseded by D22 |
 | [D22](D22-active-reranking-and-model-retirement.md) | Active guarded reranking; classifier retirement | Current model-role decision; original authorization/review limits preserved |
+| [D23](D23-on-demand-multivariable-ere.md) | On-demand ERE only; several explanatory series; lean output | Martin's November 30 decision on the `ERE` branch; teammate review not recorded |
 
 ## Next-step decisions
 

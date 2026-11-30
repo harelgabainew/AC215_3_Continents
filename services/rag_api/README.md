@@ -177,10 +177,8 @@ proposed RAG `/data` endpoint is deferred; `fred.get_data` remains only an
 exploration-notebook helper and is not used by verification or training.
 The root `.env` supplies `FRED_API_KEY` to the analysis API, not to RAG ingestion.
 The argument pipeline reuses this retrieval service for extracted claims.
-The separate [ERE snapshot runner](../../ml/README.md#offline-ere-pilot) now
-acquires numerical histories explicitly; its cloud wrapper is recorded in the
-November 11 evidence above. Neither path turns the metadata index into a
-time-series dataset.
+The separate [ERE service](../ere/README.md) fetches numerical histories from FRED
+for each fit. It does not turn the metadata index into a time-series dataset.
 
 Ingestion writes through the Chroma server, so it no longer needs exclusive
 access to the volume. To pick up new images:

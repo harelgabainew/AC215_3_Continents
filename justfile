@@ -43,21 +43,17 @@ test-ml:
 check-web:
     docker compose build web
 
-# Run the offline ERE snapshot/predictor-selection tests in Docker.
+# Run the offline ERE FRED-parsing/predictor-selection tests in Docker.
 test-ml-ere:
     docker compose --profile test run --build --rm ml-ere-tests
 
-# Run the ERE report service tests in Docker.
+# Run the ERE service tests in Docker.
 test-ere:
     docker compose --profile test run --build --rm ere-tests
 
-# Run the ERE Vertex AI pipeline step tests in Docker.
-test-ere-pipeline:
-    docker compose --profile test run --build --rm ere-pipeline-tests
-
 # Lanes are defined once in scripts/test_lanes.py.
 # Run every offline backend test lane and the frontend build checks.
-test: test-api test-rag test-ml test-ml-ere test-ere test-ere-pipeline check-web
+test: test-api test-rag test-ml test-ml-ere test-ere check-web
 
 # Lint Python with the ruff version pinned in CI (rules in ruff.toml).
 lint:

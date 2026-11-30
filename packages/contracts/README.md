@@ -69,8 +69,8 @@ Discussion Live has an independent `discussion-1.0` schema family in
 authority and package. It preserves the one-person 0.10.0 contract and embeds
 validated live source analyses without flattening their identifiers. Its feature
 gates default off; local implementation and offline tests do not establish cloud
-availability or independent model acceptance. The internal ERE service has its own versioned interface;
-its request/response envelopes can now be attached to an assessed factual gate.
+availability or independent model acceptance. An on-demand ERE request and
+response can be attached to an assessed factual gate as `ere_live`.
 
 Discussion exports are `discussion_request.json`, `discussion_job.json` and
 `discussion_capabilities.json`. The same schema command above exports all of them.
@@ -97,64 +97,31 @@ reads historical 0.9.0 fixtures; this does not authorize mixing a current API wi
 an older browser build.
 
 Each relationship has `ere_status` (`completed`, `unsupported`, `unavailable`,
-`error` or `blocked`) and nullable `ere_code`, `ere_message`, `ere_request` and
-`ere_response`. A local mapping refusal needs no fabricated service exchange.
-When envelopes are present, both are required, their status/code/message must
-match the assessment, and their IDs/profile must agree. Completed and error
-states require envelopes; historical unavailable/blocked/unsupported records can
-omit them. Only a passed factual gate may carry an ERE exchange.
+`error` or `blocked`), nullable `ere_code` and `ere_message`, and an optional
+`ere_live` record. A local mapping refusal needs no fabricated service exchange.
+Completed and error states require `ere_live`; unavailable, blocked and
+unsupported records can omit it. Only a passed factual gate may carry one, and its
+status, code and message must match the assessment.
+
+`ere.py` defines the record: `EREHistoricalRequest` binds the analysis, link and
+statement IDs to the premise's and conclusion's grounded native FRED IDs
+(`predictors` and `target`). `EREHistoricalResponse` carries the fit summary or a
+refusal/error: per explanatory series `relevant`, `direction` and
+`long_run_effect`; the final `equation`; the `sample`; and `data_vintage` (see the
+[ERE service](../../services/ere/README.md#what-a-request-does)). The record is
+closed: any other field is rejected. Validators require a direction to follow the
+sign of a relevant series' long-run effect, relevance to match presence in the
+equation, and the equation to start with the target's own lags.
 
 `ere_mapping.py` is the shared pure mapping authority for the backend and contract
-validator. The current profile accepts one asserted premise and one conclusion:
-an explicit `CPIAUCSL` percentage change between adjacent months, followed by a
-`UNRATE` level comparison between two ordered months. Both checks must use one
-series, level inputs, scale one and no right-hand metric,
-magnitude conversion or daily qualifier. Alternative series are ambiguous; ordinary
-year-over-year inflation and multi-month CPI changes do not match this profile.
-Rise/decline predicate direction does not change the signed metric; either is
-eligible, without implying that ERE assesses the direction of the relationship.
-The request window spans all months used by the two checks. Attached requests
-must equal this mapping of the actual factual claims, not a reinterpretation of
-their prose. Completed reports must match both metrics and contain the whole claim
-window in their fitted sample. The diagnostic remains about that full sample;
-there is no new fit for the requested subperiod.
-
-### On-demand historical context
-
-When `ERE_ON_DEMAND=true`, a passed factual gate can carry `ere_live` instead of
-the legacy `ere_request`/`ere_response` pair. The request binds the premise and
-conclusion to their grounded native FRED IDs. The response contains a validated
-projection of the fresh fit (sample, frequency, vintage, lags, transforms, and
-retention) or a refusal/error. The fitted sample does not have to contain the
-dates checked for the factual statements. `assessment_status` stays
-`not_assessed`, and historical evidence cannot coexist with a v1 exchange.
-
-## Standalone ERE service contract
-
-`ere.py` defines `ERERequest` and `EREResponse` under `ere-service-1.0`. They are
-exported as `schemas/ere_request.json` and
-`schemas/ere_response.json` by the same `scripts/export_contract_schema.py`
-command. The same types are embedded in `AnalysisResponse` 0.10.0 relationship
-records and generated frontend types. The browser validates them before rendering
-the separate statistical-context panel; it does not call the ERE service directly.
-
-Requests bind analysis/link/statement IDs, profile, target and predictor metrics,
-and an inclusive month-start claim window. Metric identities distinguish levels,
-monthly percentage changes and year-over-year transformations. Responses echo
-the correlation fields and carry either a completed diagnostic result or an
-explicit unsupported/unavailable/error state. A completed result includes frozen
-run/snapshot/report identities, the full fitted sample, lag selection and BIC
-removal history, retained predictors and limits. Numeric estimates are finite
-decimal strings; they are not observed numerical facts.
-
-The validators enforce sample/ID consistency, complete removal history,
-monotonically improving accepted BIC removals and status/payload agreement.
-`context_only: true`, `evaluation_mode: in_sample`,
-`causal_status: not_established`, `direction_status: not_assessed` and
-`uncertainty_status: not_evaluated` cannot be promoted to a causal or factual
-verdict. The application establishes the factual gate before calling the service;
-the standalone service cannot infer that gate from caller-supplied correlation IDs.
-
-See the [ERE service commands and endpoints](../../services/ere/README.md),
-[stage 3 evidence](../../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
-and the [integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md).
+validator. It accepts jointly asserted (`all_of`) premises and one non-predictive
+conclusion, each checked against one series with no right-hand metric. Premise
+series become `predictors` in premise order, each once (at most three); the
+conclusion series is the `target` and no premise may share it. Alternative series
+are ambiguous. Transforms and claim dates do not change the
+mapping: the fitted sample does not have to contain the checked dates, and
+`assessment_status` stays `not_assessed`. Attached requests must equal this mapping
+of the actual factual claims. The frozen-report envelopes (`ere_request`,
+`ere_response`, `ere-service-1.0`) were removed on November 30, 2026; a stored
+record that still contains them no longer validates. See the
+[ERE service](../../services/ere/README.md).

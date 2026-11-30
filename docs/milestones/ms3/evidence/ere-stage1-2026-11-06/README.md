@@ -66,7 +66,7 @@ The reusable package is in `ml/src/antagonist_ml/ere/`:
   dependencies and source hashes, then writes a new report bundle with its
   manifest last. Existing snapshots/runs cannot be overwritten.
 
-The [pilot config](../../../../../configs/ere_pilot.yaml) is intentionally limited
+The [pilot config](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/configs/ere_pilot.yaml) is intentionally limited
 to notebook reproduction. It is marked `experimental_not_released`; it does not
 advertise catalog-wide model coverage. Its feature order is canonical so YAML key
 reordering cannot change selection ties. The scientific extra is optional and

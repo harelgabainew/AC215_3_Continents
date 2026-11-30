@@ -1,7 +1,7 @@
 "use strict";
 
 // Calls the deployed ERE service with your gcloud identity token.
-// Usage: node tester.js [path]        (default path: /api/v1/ready)
+// Usage: node tester.js [path]        (default path: /api/v2/ready)
 // The service URL comes from `pulumi stack output url`, or ERE_URL if set.
 //
 // The service is private. Your identity can call it only with roles/run.invoker
@@ -23,7 +23,7 @@ function run(command) {
 }
 
 async function main() {
-    const path = process.argv[2] || "/api/v1/ready";
+    const path = process.argv[2] || "/api/v2/ready";
     const url = process.env.ERE_URL || run("pulumi stack output url");
     const token = run("gcloud auth print-identity-token");
 

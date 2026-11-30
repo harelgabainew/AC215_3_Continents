@@ -4,6 +4,7 @@ These tests establish integration behavior, not Jev accuracy or live FRED result
 The helper is also used by the isolated browser -> Nginx -> API -> ERE suite.
 """
 
+import json
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from threading import Event
@@ -18,7 +19,7 @@ from antagonist_api.main import create_app
 from antagonist_api.orchestration.argument_pipeline import ArgumentPipeline
 from antagonist_contracts import ClaimSpec, Observation, SeriesCandidate
 from antagonist_ml.inference.check_periods import required_observations
-from tests.contracts.test_ere_contracts import result_data
+from tests.contracts.test_ere_contracts import response_data
 
 NOW = datetime(2026, 11, 6, 12, tzinfo=UTC)
 
@@ -32,23 +33,25 @@ class ControlledProvider:
 
 
 def ere_pipeline(
-    *, ere_client, predictor_transform="level", failed=False, missing=False,
-    single=False, multi_premise=False, target_decrease=False, predictor_id="CPIAUCSL",
-    target_id="UNRATE", inference_kind="causal",
+    *, ere_client, failed=False, missing=False, single=False, multi_premise=False,
+    target_decrease=False, predictor_id="CPIAUCSL", target_id="UNRATE", inference_kind="causal",
+    extra_predictor_id="INDPRO",
 ):
-    """Build a fully supported profile-shaped argument using synthetic evidence."""
+    """Build a fully supported argument using synthetic evidence.
+
+    `multi_premise` adds a third statement checking `extra_predictor_id` as a
+    second jointly asserted premise ("A and B therefore C").
+    """
     texts = [
         f"{predictor_id} rose by more than 0.1% from May 2024 to June 2024",
         f"{target_id} rose from May 2024 to June 2024",
     ]
-    if predictor_transform == "yoy":
-        texts[0] = f"{predictor_id} year-over-year inflation rose from May 2024 to June 2024"
     if target_decrease:
         texts[1] = f"{target_id} fell from May 2024 to June 2024"
     if single:
         texts = texts[:1]
     elif multi_premise:
-        texts.append(f"{predictor_id} increased by more than 0.1% from May 2024 to June 2024")
+        texts.append(f"{extra_predictor_id} increased by more than 0.1% from May 2024 to June 2024")
     text = ", therefore ".join(texts) + "."
     statements = []
     for index, statement in enumerate(texts, 1):
@@ -73,7 +76,7 @@ def ere_pipeline(
 
     class Retrieval:
         def retrieve(self, query, top_k=10):
-            sid = predictor_id if query.startswith(predictor_id) else target_id
+            sid = next((p for p in (predictor_id, extra_predictor_id) if query.startswith(p)), target_id)
             meta = CATALOG["series"][sid]
             return [SeriesCandidate(
                 series_id=sid, title=meta["title"], chunk_id=sid, score=0.1,
@@ -84,11 +87,10 @@ def ere_pipeline(
 
     def ground(query, candidates, context, raw, node, resolved, call):
         sid = candidates[0].series_id
-        premise = sid == predictor_id
-        change = premise and predictor_transform == "level"
+        premise = change = sid in (predictor_id, extra_predictor_id)
         check = {
             "kind": "change" if change else "compare",
-            "left": {"series": [sid], "transform": predictor_transform if premise else "level"},
+            "left": {"series": [sid], "transform": "level"},
             "periods": ["2024-05", "2024-06"],
             "operator": "more" if change else "lower" if not premise and target_decrease else "higher",
             "quantity": "0.1" if change else None,
@@ -142,31 +144,23 @@ def ere_pipeline(
 
 
 def completed_response(request):
-    result = result_data()
-    result.update(data_vintage="2026-11-05", sample={
-        "start": "2000-01-01", "end": "2025-12-01", "nobs": 312,
-    })
-    for step in result["selection_history"]:
-        step["nobs"] = 312
-    return {
-        **{key: getattr(request, key) for key in (
-            "analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id", "profile_id",
-        )},
-        "status": "completed", "code": "diagnostic_completed",
-        "message": "Synthetic diagnostic; no causal conclusion.", "result": result,
-    }
+    """A valid completed fit for the request's own series pair."""
+    return response_data(target=request.target, predictors=request.predictors)
+
+
+def serve_fits(seen):
+    """An ERE stand-in that records each wire request and answers with a fit for it."""
+    def serve(incoming):
+        assert incoming.url.path == "/api/v2/relationships/analyze"
+        body = json.loads(incoming.content)
+        seen.append(body)
+        return httpx.Response(200, json=response_data(target=body["target"], predictors=body["predictors"]))
+    return httpx.MockTransport(serve)
 
 
 def test_full_api_attaches_http_context_without_replacing_facts():
     seen = []
-
-    def serve(incoming):
-        from antagonist_contracts import ERERequest
-        request = ERERequest.model_validate_json(incoming.content)
-        seen.append(request)
-        return httpx.Response(200, json=completed_response(request))
-
-    pipeline, text = ere_pipeline(ere_client=EREClient("http://ere", transport=httpx.MockTransport(serve)))
+    pipeline, text = ere_pipeline(ere_client=EREClient("http://ere", transport=serve_fits(seen)))
     response = TestClient(create_app(pipeline)).post("/api/v1/analyze", json={"text": text, "input_type": "single_claim"})
     assert response.status_code == 200, response.text
     body = response.json()
@@ -174,19 +168,21 @@ def test_full_api_attaches_http_context_without_replacing_facts():
     relation = body["relationships"][0]
     assert relation["gate"] == "passed" and relation["ere_status"] == "completed"
     assert relation["assessment_status"] == "not_assessed"
-    assert relation["ere_response"]["result"]["causal_status"] == "not_established"
-    assert relation["ere_response"]["result"]["predictor_retained"] is False
-    assert relation["ere_request"]["predictor"]["transform"] == "monthly_percentage_change"
-    assert len(seen) == 1 and seen[0].analysis_id == body["analysis_id"]
+    live = relation["ere_live"]
+    assert live["response"]["result"]["explanatory"][0]["direction"] == "negative"
+    assert live["response"]["result"]["explanatory"][0]["relevant"] is True
+    assert (live["request"]["predictors"], live["request"]["target"]) == (["CPIAUCSL"], "UNRATE")
+    assert live["request"]["analysis_id"] == body["analysis_id"]
+    assert seen == [{"target": "UNRATE", "predictors": ["CPIAUCSL"]}]
     assert [result["calculation"]["result"] for result in body["claim_results"]] == ["0.333333", "0.2"]
 
 
-def test_live_forecast_link_does_not_route_even_when_facts_pass():
+def test_forecast_link_does_not_route_even_when_facts_pass():
     def forbidden(_):
         pytest.fail("Predictive links must not invoke a historical fit")
 
     pipeline, text = ere_pipeline(
-        ere_client=EREClient("http://ere", transport=httpx.MockTransport(forbidden), on_demand=True),
+        ere_client=EREClient("http://ere", transport=httpx.MockTransport(forbidden)),
         predictor_id="RSAFS", inference_kind="predictive",
     )
     response = pipeline.analyze(text, now=NOW)
@@ -195,19 +191,10 @@ def test_live_forecast_link_does_not_route_even_when_facts_pass():
     assert (relationship.gate, relationship.ere_status, relationship.ere_live) == ("passed", "unsupported", None)
 
 
-def test_falling_unemployment_maps_the_compilers_negative_direction_to_level_context():
-    from antagonist_contracts import ERERequest
-
+def test_falling_target_still_sends_the_same_series_pair():
     seen = []
-
-    def serve(incoming):
-        request = ERERequest.model_validate_json(incoming.content)
-        seen.append(request)
-        return httpx.Response(200, json=completed_response(request))
-
     pipeline, text = ere_pipeline(
-        ere_client=EREClient("http://ere", transport=httpx.MockTransport(serve)),
-        target_decrease=True,
+        ere_client=EREClient("http://ere", transport=serve_fits(seen)), target_decrease=True,
     )
     response = pipeline.analyze(text, now=NOW)
     assert [result.verdict for result in response.claim_results] == ["SUPPORTED", "SUPPORTED"]
@@ -215,18 +202,37 @@ def test_falling_unemployment_maps_the_compilers_negative_direction_to_level_con
     assert target.claim.verification_check.operator == "lower"
     assert target.claim.verification_check.direction == -1
     assert target.calculation.result == "-0.2"
-    assert response.relationships[0].gate == "passed"
-    assert response.relationships[0].ere_status == "completed"
-    assert len(seen) == 1
-    assert seen[0].target.series_id == "UNRATE" and seen[0].target.transform == "level"
-    assert response.relationships[0].ere_response.result.direction_status == "not_assessed"
+    assert (response.relationships[0].gate, response.relationships[0].ere_status) == ("passed", "completed")
+    assert seen == [{"target": "UNRATE", "predictors": ["CPIAUCSL"]}]
+
+
+def test_jointly_asserted_premises_enter_one_fit_together():
+    seen = []
+    pipeline, text = ere_pipeline(ere_client=EREClient("http://ere", transport=serve_fits(seen)), multi_premise=True)
+    response = pipeline.analyze(text, now=NOW)
+    assert [result.verdict for result in response.claim_results] == ["SUPPORTED"] * 3
+    relationship = response.relationships[0]
+    assert (relationship.gate, relationship.ere_status) == ("passed", "completed")
+    assert seen == [{"target": "UNRATE", "predictors": ["CPIAUCSL", "INDPRO"]}]
+    assert relationship.ere_live.request.premise_statement_ids == ["C1", "C3"]
+    result = relationship.ere_live.response.result
+    assert [item.series_id for item in result.explanatory] == ["CPIAUCSL", "INDPRO"]
+
+
+def test_a_failed_premise_blocks_the_joint_fit():
+    def forbidden(_):
+        pytest.fail("A failed premise must not call the service")
+    pipeline, text = ere_pipeline(
+        ere_client=EREClient("http://ere", transport=httpx.MockTransport(forbidden)),
+        multi_premise=True, failed=True,
+    )
+    relationship = pipeline.analyze(text, now=NOW).relationships[0]
+    assert (relationship.gate, relationship.ere_status, relationship.ere_live) == ("failed", "blocked", None)
 
 
 @pytest.mark.parametrize(("options", "gate", "status", "code"), [
-    ({"predictor_transform": "yoy"}, "passed", "unsupported", "metric_mismatch"),
     ({"failed": True}, "failed", "blocked", None),
     ({"missing": True}, "unresolved", "blocked", None),
-    ({"multi_premise": True}, "passed", "unsupported", "unsupported_structure"),
 ])
 def test_ineligible_context_never_contacts_service(options, gate, status, code):
     def forbidden(_):
@@ -237,7 +243,7 @@ def test_ineligible_context_never_contacts_service(options, gate, status, code):
     response = pipeline.analyze(text, now=NOW)
     relationship = response.relationships[0]
     assert (relationship.gate, relationship.ere_status, relationship.ere_code) == (gate, status, code)
-    assert relationship.ere_request is None and relationship.ere_response is None
+    assert relationship.ere_live is None
     assert response.claim_results[1].verdict == "SUPPORTED"
 
 
@@ -266,7 +272,7 @@ def test_service_failures_preserve_completed_factual_evidence(kind):
     assert all(result.observations and result.calculation for result in response.claim_results)
     assert relationship.gate == "passed"
     assert relationship.ere_code == {"missing": "not_configured", "timeout": "timeout", "invalid": "invalid_response", "unexpected": "service_failure"}[kind]
-    assert relationship.ere_response is not None
+    assert relationship.ere_live is not None and relationship.ere_live.response.result is None
     assert "secret" not in response.model_dump_json()
 
 
@@ -274,10 +280,9 @@ def test_cancellation_during_optional_stage_keeps_factual_results():
     cancelled = Event()
 
     def serve(incoming):
-        from antagonist_contracts import ERERequest
-        request = ERERequest.model_validate_json(incoming.content)
+        body = json.loads(incoming.content)
         cancelled.set()
-        return httpx.Response(200, json=completed_response(request))
+        return httpx.Response(200, json=response_data(target=body["target"], predictors=body["predictors"]))
 
     pipeline, text = ere_pipeline(ere_client=EREClient("http://ere", transport=httpx.MockTransport(serve)))
     response = pipeline.analyze(text, now=NOW, cancel_event=cancelled)

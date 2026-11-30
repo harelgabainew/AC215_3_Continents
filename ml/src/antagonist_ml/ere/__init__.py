@@ -1,6 +1,5 @@
-"""Empirical relationship diagnostics and lightweight report artifact validation.
+"""On-demand empirical relationship diagnostics (ERE).
 
-Scientific modules require the optional ERE dependency environment. Import them
+These modules require the optional ``ere`` dependency extra. Import them
 explicitly so ordinary argument extraction does not load pandas or statsmodels.
-The standalone report service imports only the standard-library artifact loader.
 """

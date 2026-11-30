@@ -15,7 +15,6 @@ test:
 	docker compose --profile test run --build --rm ml-tests
 	docker compose --profile test run --build --rm ml-ere-tests
 	docker compose --profile test run --build --rm ere-tests
-	docker compose --profile test run --build --rm ere-pipeline-tests
 	docker compose build web
 
 lint:

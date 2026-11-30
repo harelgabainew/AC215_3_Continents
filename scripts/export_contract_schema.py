@@ -9,16 +9,12 @@ from antagonist_contracts import (
     DiscussionCapabilities,
     DiscussionJob,
     DiscussionRequest,
-    ERERequest,
-    EREResponse,
 )
 
 root = Path(__file__).resolve().parents[1] / "packages/contracts/schemas"
 for name, model in [
     ("analysis_response", AnalysisResponse),
     ("analyze_request", AnalyzeRequest),
-    ("ere_request", ERERequest),
-    ("ere_response", EREResponse),
     ("discussion_request", DiscussionRequest),
     ("discussion_job", DiscussionJob),
     ("discussion_capabilities", DiscussionCapabilities),

@@ -102,16 +102,17 @@ unsupported claims and dependency failures. Empty, overflow and extraction-error
 responses remain editable. The extraction may be partial; the interface keeps
 its uncertainty visible. Each relationship shows its factual gate separately from
 **Relationship: Not assessed**. Passing facts do not prove the inference. A separate
-**Statistical context** panel displays the optional ERE service's diagnostic when
-the factual gate passes and the exact claim metrics match its supported profile.
-The current profile compares monthly CPI percentage change as a predictor of the
-unemployment-rate level. Generic inflation, year-over-year change, ambiguous
-series and multiple premises do not silently map to that profile.
+**Statistical context** panel displays the optional ERE service's on-demand fit
+when the factual gate passes and the premises and conclusion ground to distinct
+FRED series. Jointly asserted premises ("A and B therefore C", up to three
+distinct series) enter one fit together, and the panel shows one "Pattern found"
+or "No pattern found" line per premise series. Ambiguous series, predictive
+conclusions and either/or premises are not sent to ERE.
 
-The panel labels predictor retention as in-sample model selection, with no causal
-or overall argument verdict. Its expandable evidence shows predictor and target
-definitions, control variables, claim and fitted-data windows, sample size, lags,
-BIC removal history, limitations and artifact identifiers. Blocked, unsupported,
+The panel labels a kept series and its long-run direction as in-sample model
+selection, with no causal or overall argument verdict. Its expandable evidence
+shows the final equation, each kept series' long-run effect, the fitted sample
+and the data vintage. Blocked, unsupported,
 unavailable and failed diagnostics are explicit; each claim retains its factual
 result. Editing the parent hides old statistical context along with the old
 claim evidence. Cancellation restores the original result.
@@ -153,7 +154,7 @@ The documented CPI example
 (`CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.`)
 still passes its factual gate, but on-demand ERE returns `missing_data` for it:
 FRED has no October 2025 CPIAUCSL or UNRATE observation, and the fit does not
-fill gaps. The frozen v1 profile is not affected.
+fill gaps.
 
 ## Relative and historical dates
 
@@ -319,9 +320,9 @@ The separate `tests/e2e/ere-live.spec.mjs` uses `LIVE_ERE_SMOKE=1` to test the
 real Jev → RAG → FRED → ERE path through the frontend proxy. Point
 `PLAYWRIGHT_BASE_URL` at a running frontend with ERE enabled, then run
 `npx playwright test tests/e2e/ere-live.spec.mjs --project desktop`. It submits
-an explicit adjacent-month CPI percentage-change premise and UNRATE comparison,
-checks both factual results, validates and opens the statistical context, and
-inspects C2's evidence. It saves the HTTP response and screenshots. This test uses
+the default PCE/industrial-production argument above (the CPI example currently
+returns `missing_data`), checks both factual results, validates and opens the
+statistical context, and inspects C2's evidence. It saves the HTTP response and screenshots. This test uses
 real provider requests; it is skipped by default and does not establish general
 extraction accuracy, forecasting quality or cloud deployment.
 

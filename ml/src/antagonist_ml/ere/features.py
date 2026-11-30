@@ -1,4 +1,4 @@
-"""Calendar-safe feature preparation for the offline and on-demand diagnostics.
+"""Calendar-safe feature preparation for the on-demand diagnostics.
 
 This module deliberately performs no acquisition, interpolation or calendar
 aggregation. The ADF transform policy reproduces Martin's exploratory method;

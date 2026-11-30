@@ -1,63 +1,21 @@
 "use strict";
 
-// The private ERE Cloud Run service. The bundle comes from exactly one source:
-// a pipeline run in this stack's bucket mounted read-only (`bundleRun`), or a
-// local directory baked into the image (`bundlePath`). The loader verifies
-// hashes at startup either way, and readiness gates traffic on it.
+// The private ERE Cloud Run service. It reads FRED_API_KEY from Secret Manager
+// and is ready only when that key is configured.
 
-const crypto = require("crypto");
-const fs = require("fs");
 const path = require("path");
 const pulumi = require("@pulumi/pulumi");
 const gcp = require("@pulumi/gcp");
 const dockerBuild = require("@pulumi/docker-build");
 
-const BUNDLE_FILES = ["manifest.json", "profile.json", "report.json"];
-const BUNDLE_DIR = "/app/ere-bundle";
-
-// The local bundle is gitignored and excluded from the main Docker context, so
-// it is passed as a separate named context. Fail before any cloud change if it
-// is absent; the service would otherwise start with readiness false.
-function checkLocalBundle(bundlePath) {
-    const howTo =
-        "Point `bundlePath` at a directory with manifest.json, profile.json and report.json, " +
-        "or deploy from a pipeline run with `bundleRun` (see services/ere/pulumi/README.md).";
-    if (!fs.existsSync(bundlePath) || !fs.statSync(bundlePath).isDirectory()) {
-        throw new pulumi.RunError(`ERE bundle directory not found: ${bundlePath}. ${howTo}`);
-    }
-    // The loader accepts only regular files; Docker COPY would keep symlinks.
-    const missing = BUNDLE_FILES.filter((name) => {
-        const file = path.join(bundlePath, name);
-        return !fs.existsSync(file) || !fs.lstatSync(file).isFile();
-    });
-    if (missing.length > 0) {
-        throw new pulumi.RunError(`ERE bundle ${bundlePath} lacks regular file(s): ${missing.join(", ")}. ${howTo}`);
-    }
-    // Hash the served files so a changed bundle always rebuilds the image.
-    const hash = crypto.createHash("sha256");
-    for (const name of BUNDLE_FILES) {
-        hash.update(`${name}\0`).update(fs.readFileSync(path.join(bundlePath, name)));
-    }
-    return hash.digest("hex");
-}
-
-function createService({ project, region, repoRoot, apis, registry, bundle, settings, fredSecret }) {
-    const gcsBundle = bundle.kind === "gcs";
-    const bundleSha256 = gcsBundle ? null : checkLocalBundle(bundle.path);
-
+function createService({ project, region, repoRoot, apis, registry, settings }) {
     // ---- Image -----------------------------------------------------------------
-    // GCS mode serves the plain `runtime` target; the mount supplies the bundle.
     const imageName = pulumi.interpolate`${registry.prefix}/ere`;
     const image = new dockerBuild.Image("ere-image", {
-        context: gcsBundle
-            ? { location: repoRoot }
-            : { location: repoRoot, named: { "ere-bundle": { location: bundle.path } } },
+        context: { location: repoRoot },
         dockerfile: { location: path.join(repoRoot, "services", "ere", "Dockerfile") },
-        target: gcsBundle ? "runtime" : "cloudrun",
+        target: "runtime",
         platforms: [dockerBuild.Platform.Linux_amd64],
-        labels: gcsBundle
-            ? { "org.the-antagonist.ere.bundle-source": "gcs-mount" }
-            : { "org.the-antagonist.ere.bundle-sha256": bundleSha256 },
         push: true,
         tags: [pulumi.interpolate`${imageName}:latest`],
         registries: registry.credentials,
@@ -72,29 +30,17 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
         displayName: "The Antagonist ERE (Cloud Run runtime)",
     });
 
-    // Bucket-level read for the mount, so keep that bucket limited to ERE data.
-    const bundleReaders = gcsBundle
-        ? [
-              new gcp.storage.BucketIAMMember("ere-bundle-reader", {
-                  bucket: bundle.bucket,
-                  role: "roles/storage.objectViewer",
-                  member: pulumi.interpolate`serviceAccount:${account.email}`,
-              }),
-          ]
-        : [];
-    const fredReaders = settings.onDemand
-        ? [new gcp.secretmanager.SecretIamMember("ere-runtime-fred-key-access", {
-            project,
-            secretId: fredSecret.secretId,
-            role: "roles/secretmanager.secretAccessor",
-            member: pulumi.interpolate`serviceAccount:${account.email}`,
-        }, { dependsOn: fredSecret.dependsOn })]
-        : [];
+    // Non-authoritative: never removes the API runtime's access to the same secret.
+    const fredReader = new gcp.secretmanager.SecretIamMember("ere-runtime-fred-key-access", {
+        project,
+        secretId: settings.fredSecretId,
+        role: "roles/secretmanager.secretAccessor",
+        member: pulumi.interpolate`serviceAccount:${account.email}`,
+    }, { dependsOn: apis });
 
     // ---- Cloud Run service -------------------------------------------------------
-    // Readiness is false without a validated bundle, so such a revision never
-    // becomes ready and never receives traffic.
-    const readyProbe = { httpGet: { path: "/api/v1/ready", port: 8003 } };
+    // /api/v2/ready checks configuration only; it does not contact FRED.
+    const readyProbe = { httpGet: { path: "/api/v2/ready", port: 8003 } };
     const healthProbe = { httpGet: { path: "/api/v1/health", port: 8003 } };
 
     const service = new gcp.cloudrunv2.Service(
@@ -109,40 +55,22 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
                 serviceAccount: account.email,
                 timeout: settings.requestTimeout,
                 scaling: { minInstanceCount: settings.minInstances, maxInstanceCount: settings.maxInstances },
-                ...(gcsBundle
-                    ? {
-                          // Cloud Storage volume mounts require the second-generation environment.
-                          executionEnvironment: "EXECUTION_ENVIRONMENT_GEN2",
-                          volumes: [
-                              {
-                                  name: "ere-bundle",
-                                  gcs: {
-                                      bucket: bundle.bucket,
-                                      readOnly: true,
-                                      mountOptions: [pulumi.interpolate`only-dir=${bundle.prefix}`],
-                                  },
-                              },
-                          ],
-                      }
-                    : {}),
                 containers: [
                     {
                         image: imageRef,
                         ports: { containerPort: 8003 },
                         resources: { limits: { cpu: settings.cpu, memory: settings.memory } },
                         envs: [
-                            { name: "ERE_ARTIFACT_DIR", value: BUNDLE_DIR },
                             { name: "LOG_LEVEL", value: settings.logLevel },
-                            ...(settings.onDemand ? [{
+                            {
                                 name: "FRED_API_KEY",
-                                valueSource: { secretKeyRef: { secret: fredSecret.secretId, version: "latest" } },
-                            }] : []),
-                            ...(settings.onDemand && settings.acquisitionTimeoutSeconds !== undefined ? [{
+                                valueSource: { secretKeyRef: { secret: settings.fredSecretId, version: "latest" } },
+                            },
+                            ...(settings.acquisitionTimeoutSeconds !== undefined ? [{
                                 name: "ERE_ACQUISITION_TIMEOUT_SECONDS",
                                 value: String(settings.acquisitionTimeoutSeconds),
                             }] : []),
                         ],
-                        ...(gcsBundle ? { volumeMounts: [{ name: "ere-bundle", mountPath: BUNDLE_DIR }] } : {}),
                         startupProbe: {
                             ...readyProbe,
                             initialDelaySeconds: 0,
@@ -160,7 +88,7 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
                 ],
             },
         },
-        { dependsOn: [...apis, ...bundleReaders, ...fredReaders] },
+        { dependsOn: [...apis, fredReader] },
     );
 
     // Invocation access: the API stack adds a non-authoritative

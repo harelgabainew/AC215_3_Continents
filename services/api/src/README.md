@@ -12,8 +12,8 @@ uses `package = false`; Docker and the local development command expose
 | `extraction/jev_client.py` | Backend-only bounded Jev System One requests and validated responses |
 | `orchestration/argument_pipeline.py` | Parent context, Jev extraction, independent per-claim grounding/FRED verification and partial failures |
 | `orchestration/argument_gate.py` | Factual prerequisites for asserted relationships; no ERE/causality verdict |
-| `orchestration/ere_adapter.py` | Exact-profile mapping after passed facts; shared ERE budget, request reuse and context attachment |
-| `ere_client.py` | Internal HTTP report client with bounded reads, cancellation, typed outcomes and validated identities; optional `ERE_AUTH=google-id-token` attaches a cached Cloud Run metadata-server ID token (audience = `ERE_API_URL`) within the same budget; forwards the request's `X-Request-ID` so ERE logs share its `correlation_id` |
+| `orchestration/ere_adapter.py` | Claim-to-series mapping after passed facts; shared ERE budget and context attachment |
+| `ere_client.py` | Internal HTTP client for on-demand ERE fits with bounded reads, cancellation, typed outcomes and validated identities; optional `ERE_AUTH=google-id-token` attaches a cached Cloud Run metadata-server ID token (audience = `ERE_API_URL`) within the same budget; forwards the request's `X-Request-ID` so ERE logs share its `correlation_id` |
 | `retrieval.py` | RAG HTTP adapter, catalog compatibility and indexed exact-ID/phrase supplementation; optional `RAG_AUTH=google-id-token` attaches a Cloud Run ID token (audience = `RAG_API_URL`) |
 | `id_tokens.py` | Metadata-server ID-token validation and refresh rules shared by the ERE and RAG clients, plus the RAG client's thread-safe per-audience cache |
 | `observations.py` | Bounded FRED requests, shared acquisition policy and observation validation |
@@ -30,8 +30,8 @@ establish additional capabilities. Discussion is implemented through the specifi
 modules above; see the [API guide](../README.md),
 [argument flow](../../../docs/architecture/argument-verification-flow.md) and
 [Discussion Live flow](../../../docs/architecture/discussion-verification-flow.md).
-Shared metric mapping lives in `antagonist_contracts.ere_mapping`; the optional
-report service lives in `services/ere`. The
+Shared series mapping lives in `antagonist_contracts.ere_mapping`; the optional
+on-demand ERE service lives in `services/ere`. The
 [November 11 cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 documents API/RAG/ERE deployment, an authenticated factual result and an API/RAG
 log trace, with RAG reranking off. Held-out ERE evaluation, forecasting and

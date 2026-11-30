@@ -151,7 +151,7 @@ The six runs are defined once, in
 [`pipeline.py`](vertexpipeline/pipeline.py) compiles them into the KFP v2 spec
 [`reranker_pipeline.yaml`](vertexpipeline/reranker_pipeline.yaml). That file is
 generated: never edit it by hand. The wiring mirrors the
-[ERE pipeline](../../../services/ere/vertexpipeline/pipeline.py).
+[ERE pipeline](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/services/ere/vertexpipeline/pipeline.py).
 
 | Task | Runs | Machine | Image |
 |---|---|---|---|

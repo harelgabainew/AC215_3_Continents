@@ -256,7 +256,7 @@ Freeze numerical replay tolerances before comparisons, accounting for locked env
 Repository sources used to establish the baseline and extension points:
 
 - [MS4 ERE proposal](PLAN_MS4.md#ere), [status record](STATUS_MS4.md), and [historical method decision](../ms3/ere-method-decision.md).
-- [Feature policy](../../../ml/src/antagonist_ml/ere/features.py), [selection](../../../ml/src/antagonist_ml/ere/selection.py), [runner](../../../ml/src/antagonist_ml/ere/runner.py), [artifact loader](../../../ml/src/antagonist_ml/ere/artifacts.py), and [on-demand acquisition/aggregation](../../../ml/src/antagonist_ml/ere/live.py).
+- [Feature policy](../../../ml/src/antagonist_ml/ere/features.py), [selection](../../../ml/src/antagonist_ml/ere/selection.py), [runner](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/ml/src/antagonist_ml/ere/runner.py), [artifact loader](https://github.com/harelgabainew/AC215_3_Continents/blob/e72a3beee47f585a27e2e23b9f06835e6c294a66/ml/src/antagonist_ml/ere/artifacts.py), and [on-demand acquisition/aggregation](../../../ml/src/antagonist_ml/ere/live.py).
 - [ERE service](../../../services/ere/README.md), [routing handoff](../../team/ERE_ROUTING_HANDOFF.md), [contracts](../../../packages/contracts/src/antagonist_contracts/ere.py), and [frontend evidence component](../../../apps/web/features/workspace/ERERelationshipEvidence.tsx).
 - [Saved pilot report](../../../artifacts/ere/martin-pilot-2026-11-06/selection/report.json) and [history manifest](../../../artifacts/ere/martin-pilot-2026-11-06/history/manifest.json).
 

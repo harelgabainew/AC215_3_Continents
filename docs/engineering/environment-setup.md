@@ -9,8 +9,8 @@ component Dockerfiles for exact pinned image versions/digests.
 **Current implementation · reconciled November 12, 2026.** Dated host/test
 findings below remain historical validation, not tests rerun by this documentation
 pass. Jev runs from the API environment. ERE has a locked scientific extra in
-`ml`, a lightweight serving project in `services/ere`, and an isolated KFP project
-in `services/ere/vertexpipeline`. They are not installed into one shared environment.
+`ml` and a serving project in `services/ere` (its `live` extra installs that
+scientific extra). They are not installed into one shared environment.
 
 The [cloud stack guides](../../infra/README.md#cloud-operations) cover the
 implemented Pulumi deployment, Firebase sign-in, private service identity and
@@ -95,7 +95,7 @@ offline checks CI runs, not the browser, integration, security, data-integrity o
 ## Python environment boundaries and training
 
 Use the component projects: `services/api`, `services/rag_api`, `services/ere`,
-`services/ere/vertexpipeline`, `ml`, and
+`ml`, and
 `experiments/harel/semantic-grounding-2026-10` for the selected reranker's CPU
 training. Each has its own checked-in `uv.lock`; use `uv sync --project <path>
 --locked` or `uv run --project <path> --locked ...`. The empty root

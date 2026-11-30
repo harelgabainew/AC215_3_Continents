@@ -8,10 +8,10 @@ This does not change existing team assignments or the finished MS3 audit.
 The current local application uses Jev argument extraction, typed per-claim
 compilation, independent FRED calculations and relationship factual gates, under
 contract **0.10.0**. Passed gates can receive optional ERE in-sample statistical
-context from the frozen monthly CPI-growth/UNRATE report. Relationship validity
+context, fitted on demand for the grounded premise and conclusion series. Relationship validity
 and causation remain unassessed. RAG retains the trained cross-encoder and separate
-Chroma server. Cloud services, Firebase sign-in/Hosting and the Vertex ERE bundle
-pipeline have [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+Chroma server. Cloud services, Firebase sign-in/Hosting and the since-removed
+Vertex ERE bundle pipeline have [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 That cloud RAG revision disables MiniLM. Held-out ERE forecasting, W&B tracking
 and Vertex MiniLM training remain unfinished.
 

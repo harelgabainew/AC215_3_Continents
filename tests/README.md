@@ -51,7 +51,7 @@ the lane check) and Node 22 (Pulumi tests), and `coverage` needs `uv`.
 
 ```powershell
 just check-all          # or: make check-all. Ruff, lane check, every offline Docker lane, the frontend gate, Pulumi tests
-just test-api           # one lane; also test-rag, test-ml, test-ml-ere, test-ere, test-ere-pipeline
+just test-api           # one lane; also test-rag, test-ml, test-ml-ere, test-ere
 just coverage           # backend coverage for the API, RAG and ERE, with the 50% floor
 make test-web-browser   # browser workflow and visual checks in the pinned Playwright image
 ```
@@ -109,11 +109,10 @@ leave a file out of one copy.
 | `api` (default) | `services/api/Dockerfile` `tests` | `api-tests`, `test-api` | Every `tests/unit`, `tests/contracts` and `tests/discussion` file not claimed below, the API/argument/Discussion integration files, `golden_dataset/test_application.py` |
 | `rag` | `services/rag_api/Dockerfile` `tests` | `rag-tests`, `test-rag` | Listed FRED, cleaning, Chroma, RAG API, reranker, ingest and RAG logging unit tests plus the Chroma, reranker-runtime and retrieval-pipeline integration files |
 | `ml` (default) | `ml/Dockerfile` `tests` | `ml-tests`, `test-ml` | Every `tests/ml` file not claimed by `ml-ere` or `ere` |
-| `ml-ere` | `ml/Dockerfile` `ere-tests` | `ml-ere-tests`, `test-ml-ere` | ERE features, selection, history and runner tests (needs the `ere` extra) |
-| `ere` | `services/ere/Dockerfile` `tests` | `ere-tests`, `test-ere` | `tests/ere/test_*.py`, ERE artifact validation and ERE contract tests |
-| `ere-pipeline` | `ml/Dockerfile` `ere-pipeline-tests` | `ere-pipeline-tests`, `test-ere-pipeline` | The whole `services/ere/vertexpipeline/tests` directory |
+| `ml-ere` | `ml/Dockerfile` `ere-tests` | `ml-ere-tests`, `test-ml-ere` | ERE features, selection and FRED-response parsing tests (needs the `ere` extra) |
+| `ere` | `services/ere/Dockerfile` `tests` | `ere-tests`, `test-ere` | `tests/ere/test_*.py`, service request-body bounds and ERE contract tests |
 
-Specific lanes (`rag`, `ere`, `ml-ere`, `ere-pipeline`) and the `LIVE_ONLY` and
+Specific lanes (`rag`, `ere`, `ml-ere`) and the `LIVE_ONLY` and
 `NOT_RUN` lists claim files first; the default lanes `api` and `ml` take the rest.
 `LIVE_ONLY` holds `tests/e2e/test_*.py`, `tests/smoke/test_*.py` and
 `tests/integration/test_catalog_retrieval.py`, which need the running stack or real
@@ -144,15 +143,15 @@ files report why they skipped instead of passing silently, for example
 |---|---|
 | `lint` | Ruff check as above |
 | `test-lanes` | `scripts/test_lanes.py check` |
-| `test` | The `api`, `rag`, `ml`, `ml-ere`, `ere` and `ere-pipeline` lanes in Docker, then `docker compose build web` (frontend checks) |
+| `test` | The `api`, `rag`, `ml`, `ml-ere` and `ere` lanes in Docker, then `docker compose build web` (frontend checks) |
 | `test-infra` | `npm ci` and `npm run --if-present test` in all seven Pulumi projects |
 | `check-all` | `lint`, `test-lanes`, `test` and `test-infra`: the offline Python, frontend build and Pulumi checks CI runs. It does not run the browser suites, coverage floor, data-integrity or image-scan jobs |
 
 Only the `justfile` has one recipe per lane: `test-api`, `test-rag`, `test-ml`,
-`test-ml-ere`, `test-ere` and `test-ere-pipeline`. Without `just`, run a single lane
+`test-ml-ere` and `test-ere`. Without `just`, run a single lane
 with `docker compose --profile test run --build --rm <service>` using the service
 names in the lane table. Every Compose test service (`api-tests`, `rag-tests`,
-`ml-tests`, `ml-ere-tests`, `ere-tests`, `ere-pipeline-tests`) sets
+`ml-tests`, `ml-ere-tests`, `ere-tests`) sets
 `network_mode: none`, matching CI's `docker run --network none`, so a test that
 reaches the network fails locally instead of only in CI.
 
@@ -289,7 +288,6 @@ docker compose --profile test run --build --rm rag-tests
 docker compose --profile test run --build --rm ml-tests
 docker compose --profile test run --build --rm ml-ere-tests
 docker compose --profile test run --build --rm ere-tests
-docker compose --profile test run --build --rm ere-pipeline-tests
 docker compose build web
 ```
 
@@ -427,11 +425,8 @@ severity, correlation and secret/text exclusion. The
 separately records signed-in Hosting readiness, authenticated FRED-backed
 analysis, API/RAG Cloud Logging correlation and a successful ERE bundle pipeline.
 Its RAG revision had `RERANKER_MODE=off`; this is not trained-reranker cloud
-inference or held-out ERE evaluation. The standalone
-[Vertex pipeline tests](../services/ere/vertexpipeline/README.md) use their own
-locked environment and mocked cloud/runner boundaries. They are the `ere-pipeline`
-lane: the `ere-pipeline-tests` stage of `ml/Dockerfile`, run by the `ere-offline` CI
-job and by `just test`, separate from the API/RAG/ML application suites.
+inference or held-out ERE evaluation. That ERE bundle pipeline and its test lane
+were removed on November 30, 2026.
 
 ## Post-deploy smoke checks
 
@@ -455,7 +450,7 @@ any check failed.
 | `web` | `GET /` serves HTML; `GET /app-config.json` is JSON whose `apiBaseUrl` equals the API URL and whose `firebase.projectId` and `firebase.authDomain` are non-empty. Needs both web and API URLs |
 | `api` | `GET /api/v1/health` is 200; `GET /api/v1/examples` is 401 with no token and with an invalid token; a CORS preflight from the web origin allows that origin and the `authorization` header (skipped without a web URL) |
 | `rag` | `GET /ready` is 200 with a Cloud Run ID token and 401/403 without one |
-| `ere` | `GET /api/v1/health` is 200 with an ID token and 401/403 without one; reported `SKIP` when no ERE URL exists (the stack output is absent until an ERE bundle is promoted) |
+| `ere` | `GET /api/v1/health` is 200 with an ID token and 401/403 without one; reported `SKIP` when no ERE URL exists |
 
 In CI, the reusable [_post-deploy-smoke.yml](../.github/workflows/_post-deploy-smoke.yml)
 reads the stack URLs from Pulumi outputs and, for `rag` and `ere`, obtains an ID token
@@ -484,44 +479,33 @@ this documentation is not one.
 
 ## Offline ERE checks
 
-The standalone [ERE report service](../services/ere/README.md) has additional
-tests in `tests/ere/`, artifact validation in `tests/ml/test_ere_artifacts.py`,
-standalone schemas in `tests/contracts/test_ere_contracts.py` and client failure/
-deadline checks (including mocked Cloud Run ID-token
-authentication and `X-Request-ID` forwarding) in `tests/unit/test_ere_client.py`.
-`tests/ere/test_service.py` also checks the service's JSON log events, request-ID
-correlation and exclusion of bodies, credentials and artifact paths. The `ere-offline` CI job also
-builds `services/ere/Dockerfile --target tests` and runs it without network access,
-and builds and runs the `ere-pipeline-tests` stage of `ml/Dockerfile` the same way.
-This lightweight service image does not install the scientific extra. Real HTTP
-and Docker evidence is recorded in the [stage 2 report](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md).
+The [ERE service](../services/ere/README.md) has its tests in `tests/ere/`
+(readiness, fits through a synthetic FRED transport, typed refusals, JSON log
+events, request-ID correlation and exclusion of bodies and credentials), request-body
+bounds in `tests/ml/test_ere_service_edges.py`, record contracts in
+`tests/contracts/test_ere_contracts.py`, and client failure/deadline checks
+(including mocked Cloud Run ID-token authentication and `X-Request-ID` forwarding)
+in `tests/unit/test_ere_client.py` and `test_ere_client_edges.py`.
 
-The stage 1 ERE tests use synthetic history and mocked provider responses. They
-exercise complete monthly calendars, guarded transformations, common-sample BIC
-selection, whole predictor blocks, acquisition/vintage validation, snapshot hashes
-and immutable report replay. They do not evaluate forecasting accuracy or causal
-truth. Application attachment is covered separately by
-`tests/contracts/test_ere_application.py`, `tests/unit/test_ere_adapter.py` and
-`tests/integration/test_argument_ere.py`, plus frontend guards and browser tests.
-These exercise exact metric mapping, gate blocking, request reuse, shared budgets,
+The `ml-ere` lane checks complete calendars, guarded transformations, common-sample
+BIC selection, whole predictor blocks and strict FRED response parsing with
+synthetic data. None of these tests evaluate forecasting accuracy or causal truth.
+Application attachment is covered by `tests/contracts/test_ere_application.py`,
+`tests/unit/test_ere_adapter.py` and `tests/integration/test_argument_ere.py`, plus
+frontend guards and browser tests: series mapping, gate blocking, shared budgets,
 malformed responses and preservation of facts when ERE fails.
 
-Run in the separate locked scientific environment, from the repository root:
+Both lanes also run locally without Docker, from the repository root:
 
 ```powershell
-uv run --link-mode copy --project ml --extra ere --locked --isolated python -m pytest -q tests/ml/test_ere_features.py tests/ml/test_ere_selection.py tests/ml/test_ere_history.py tests/ml/test_ere_runner.py
-docker build --target ere-tests -f ml/Dockerfile -t antagonist-ere-tests .
-docker run --rm --network none antagonist-ere-tests
+uv run --link-mode copy --project ml --extra ere --locked --isolated python -m pytest -q tests/ml/test_ere_features.py tests/ml/test_ere_selection.py tests/ml/test_ere_history.py
+uv run --link-mode copy --project services/ere --locked --extra live --isolated python -m pytest -q tests/ere tests/ml/test_ere_service_edges.py tests/contracts/test_ere_contracts.py
 ```
 
-The new `ere-offline` CI job builds that target and runs it without network access.
+The `ere-offline` CI job builds `ml/Dockerfile --target ere-tests` and
+`services/ere/Dockerfile --target tests` and runs both without network access.
 The default ML/exporter test image excludes the ERE test files, preserving its
-lightweight dependencies. The [stage 1 evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
-records the initial Windows execution and Docker-engine blocker. The subsequent
-[stage 2 record](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
-records completed local container checks after Docker recovered. Added CI configuration is
-not evidence of a successful GitHub run. Live snapshot acquisition is an explicit
-[runner command](../ml/README.md#offline-ere-pilot), never a default test action.
+lightweight dependencies.
 
 ## Test map
 
@@ -566,7 +550,6 @@ not evidence of a successful GitHub run. Live snapshot acquisition is an explici
 | `ml/test_ere_service_edges.py`, `unit/test_ere_client_edges.py` | Edges of the ERE serving app (needs `antagonist_ere`) and of the bounded ERE client that `ere/test_service.py` and `unit/test_ere_client.py` leave open |
 | Discussion edge files (`unit/test_discussion_classification_validation.py`, `test_discussion_dispatch_edges.py`, `test_discussion_jobs_runtime.py`, `test_discussion_worker_routes.py`, `test_job_storage_edges.py`) | Offline classification bounds and replay validation, Cloud Tasks outbox dispatch/reconcile, stage runner and repository selection, private worker routes and job-store failure/atomicity |
 | Jev and verifier edge files (`unit/test_check_construction_periods.py`, `test_compositional_verifier_edges.py`, `test_explicit_ids_literal_dates.py`, `test_grounding_compiler_branches.py`, `test_model_extraction_decoding.py`) | Branch and failure behavior of check construction, the exact compositional verifier, explicit series IDs and literal dates, the grounding compiler and Jev model-extraction decoding |
-| `../services/ere/vertexpipeline/tests/` | Vertex AI pipeline step tests (lane `ere-pipeline`); the added `test_common_edges.py` and `test_validate_select_edges.py` cover step edge cases |
 | `../*/pulumi/tests/`, `../apps/pulumi/tests/`, `../infra/ci/pulumi/tests/` | Pulumi mock program tests, see [Pulumi program tests](#pulumi-program-tests) |
 
 Live checks require the running stack and valid server-side Jev/FRED keys:

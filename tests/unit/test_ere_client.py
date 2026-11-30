@@ -9,23 +9,21 @@ import httpx
 import pytest
 
 from antagonist_api.ere_client import EREClient
-from antagonist_contracts import ERERequest
+from antagonist_contracts.ere import EREHistoricalRequest
+
+REFUSAL_CODE = "unsupported_model_frequency"
 
 
 def request():
-    return ERERequest(
-        analysis_id="test-analysis", link_id="L1", premise_statement_id="C1",
-        conclusion_statement_id="C2", profile_id="martin-monthly-cpi-unrate-diagnostic-v1",
-        predictor={"series_id": "CPIAUCSL", "transform": "monthly_percentage_change"},
-        target={"series_id": "UNRATE", "transform": "level"},
-        claim_window={"start": "2020-01-01", "end": "2021-01-01"},
+    return EREHistoricalRequest(
+        analysis_id="test-analysis", link_id="L1", premise_statement_ids=["C1"],
+        conclusion_statement_id="C2", predictors=["CPIAUCSL"], target="UNRATE",
     )
 
 
-def refusal(req=None):
-    req = req or request()
-    return {**{k: getattr(req, k) for k in ("analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id", "profile_id")},
-            "status": "unsupported", "code": "metric_mismatch", "message": "The metric profile does not match."}
+def refusal():
+    return {"status": "unsupported", "code": REFUSAL_CODE,
+            "message": "The claim requires a model calendar not yet supported with the monthly controls."}
 
 
 def test_disabled_or_cancelled_client_never_calls_service():
@@ -44,8 +42,9 @@ def test_valid_typed_refusal_is_preserved():
         seen.append(r)
         return httpx.Response(200, json=refusal())
     response = EREClient("http://ere:8003", transport=httpx.MockTransport(serve)).analyze(request())
-    assert response.status == "unsupported" and response.code == "metric_mismatch"
-    assert str(seen[0].url) == "http://ere:8003/api/v1/relationships/analyze"
+    assert response.status == "unsupported" and response.code == REFUSAL_CODE
+    assert str(seen[0].url) == "http://ere:8003/api/v2/relationships/analyze"
+    assert json.loads(seen[0].content) == {"target": "UNRATE", "predictors": ["CPIAUCSL"]}
     assert "cookie" not in seen[0].headers
 
 
@@ -175,8 +174,8 @@ def test_google_id_token_is_fetched_for_the_ere_audience_and_cached():
     token = id_token(time() + 3600)
     transport, calls = authenticated_service([token])
     client = EREClient(ERE_URL + "/", transport=transport, auth="google-id-token")
-    assert client.analyze(request()).code == "metric_mismatch"
-    assert client.analyze(request()).code == "metric_mismatch"
+    assert client.analyze(request()).code == REFUSAL_CODE
+    assert client.analyze(request()).code == REFUSAL_CODE
     assert len(calls["metadata"]) == 1 and len(calls["ere"]) == 2
     metadata = calls["metadata"][0]
     assert metadata.url.path == METADATA_PATH
@@ -235,7 +234,7 @@ def test_unauthenticated_mode_never_contacts_metadata(auth):
         assert r.url.host != "metadata.google.internal"
         seen.append(r)
         return httpx.Response(200, json=refusal())
-    assert EREClient("http://ere:8003", transport=httpx.MockTransport(serve), auth=auth).analyze(request()).code == "metric_mismatch"
+    assert EREClient("http://ere:8003", transport=httpx.MockTransport(serve), auth=auth).analyze(request()).code == REFUSAL_CODE
     assert len(seen) == 1 and "authorization" not in seen[0].headers
 
 
@@ -281,7 +280,7 @@ def test_request_id_is_forwarded_only_when_the_api_request_has_one(caplog):
     assert "x-request-id" not in seen[0].headers
     assert seen[1].headers["X-Request-ID"] == "req-ere-7"
     records = [r for r in caplog.records if r.name == "antagonist_api.ere_client"]
-    assert [(r.reason_code, r.http_status) for r in records] == [("metric_mismatch", 200)] * 2
+    assert [(r.reason_code, r.http_status) for r in records] == [(REFUSAL_CODE, 200)] * 2
 
 
 def test_request_id_never_reaches_the_metadata_server():

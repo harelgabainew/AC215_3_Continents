@@ -43,13 +43,11 @@ observations, not a fresh availability check. Image digests were recorded; their
 source build commits were not.
 
 Cloud RAG used `RERANKER_MODE=off`, not the locally restored MiniLM reranker.
-The Vertex ERE workflow runs snapshot → select → validate, writes GCS bundles
-and supports manual promotion to the private report service. A successful run
-and bundle-load event are recorded, but no cloud ERE diagnostic request is.
-This is in-sample predictor selection, not held-out forecasting or MiniLM
-training. W&B tracking, a Vertex MiniLM training run, dashboards/alerts and
-independent bulk-artifact recovery remain open. Pipeline GCS bundles do not
-establish publication or restore of the separate DVC candidates.
+The Vertex ERE bundle workflow (snapshot → select → validate) recorded then was
+removed on November 30, 2026; the ERE stack now deploys only the on-demand
+service, and no cloud on-demand ERE request is recorded yet. W&B tracking, a
+Vertex MiniLM training run, dashboards/alerts and independent bulk-artifact
+recovery remain open.
 
 Pam owns cloud deployment. Harel and Martin share application/model code,
 contracts and the executable handoff to Pam. The dated recovery evidence does

@@ -122,7 +122,7 @@ def evidence_view(record):
         for relationship in analysis.relationships if analysis else []:
             attached = set(relationship.required_statement_ids) <= bound
             link = links.get(relationship.link_id) if attached else None
-            context = relationship.ere_live or relationship.ere_response
+            context = relationship.ere_live
             relationships.append({"source_id": item.source.id, "link_id": relationship.link_id,
                 "binding_status": "bound" if attached else "withheld",
                 "required_statement_ids": relationship.required_statement_ids,

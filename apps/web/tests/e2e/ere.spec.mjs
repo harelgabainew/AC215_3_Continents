@@ -39,18 +39,18 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   await expect(
     context.getByText('No pattern found', { exact: true }),
   ).toBeVisible();
-  await expect(context).toContainText('Predictor not retained in this model.');
-  await expect(context).toContainText('Causation is not established');
+  await expect(context).toContainText(
+    'added no clear explanatory value for Unemployment Rate.',
+  );
+  await expect(context).toContainText('does not establish causation');
   await expect(
     page.getByText('Relationship: Not assessed.', { exact: true }),
   ).toBeVisible();
   await context.getByText('Model details', { exact: true }).click();
-  await expect(context).toContainText(
-    'CPIAUCSL — percentage change from the previous month',
-  );
-  await expect(context).toContainText('UNRATE — observed level');
+  await expect(context).toContainText('Final model');
+  await expect(context).toContainText('UNRATE(t) = 0.1 + 0.5 UNRATE(t-1)');
   await expect(context).toContainText('302 monthly observations');
-  await expect(context).toContainText('Report SHA-256');
+  await expect(context).toContainText('Fitted on demand');
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -77,7 +77,9 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   await expect(context).toHaveCount(0);
   await expect(page.locator('#argument-C1')).toHaveCount(0);
   await page.getByRole('button', { name: 'Cancel edit', exact: true }).click();
-  await expect(context).toContainText('Predictor not retained in this model.');
+  await expect(context).toContainText(
+    'added no clear explanatory value for Unemployment Rate.',
+  );
   expect(errors).toEqual([]);
 });
 

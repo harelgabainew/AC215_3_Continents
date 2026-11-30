@@ -36,20 +36,17 @@ The current argument contract checks source spans, statement/result ownership
 and link/gate references. Jev model/prompt/compiler versions accompany the
 per-claim grounding; analysis-time observations use a shared acquisition policy.
 
-The optional ERE service validates the immutable profile/report/manifest bundle
-before serving it. The application and browser bind attached results to analysis,
-link, premise and conclusion IDs, exact target/predictor transformations and an
-inclusive month-start window contained in the fitted sample. The pure mapping
-requires explicit adjacent-month CPIAUCSL percentage change and UNRATE level
-checks; it rejects alternate series and ordinary year-over-year inflation. A
-different metric cannot reuse this report just because its series name is similar.
+The optional ERE service fits each request on demand from fresh FRED data. The
+application and browser bind attached results to analysis, link, premise and
+conclusion IDs and to the grounded target and premise series; the fit must list
+the target and then the premise series in order. The pure mapping requires one
+series per check, at most three distinct premise series and a target no premise
+shares; it rejects alternate series and right-hand metrics.
 
-ERE provenance includes profile, method version, run ID, snapshot ID, report hash,
-data vintage and fitted sample. The result retains `context_only: true`,
-`evaluation_mode: in_sample`, `causal_status: not_established`,
-`direction_status: not_assessed` and `uncertainty_status: not_evaluated`.
-These checks establish a compatible frozen diagnostic, not held-out forecasting
-quality, a causal relationship or a live reconstruction of the original data vintage.
+A completed fit carries each premise series' relevance and long-run direction, the
+final equation with transforms, the fitted sample and the data vintage; it is
+closed to any other field. These checks establish a compatible fit, not held-out forecasting quality, a causal
+relationship or a reconstruction of what data were available at past dates.
 Failures preserve factual results and become separate ERE states.
 
 See the [ERE application integration record](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)

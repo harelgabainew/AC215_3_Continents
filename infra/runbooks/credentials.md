@@ -89,10 +89,8 @@ Pam owns cloud credentials and deployment. The API stack now provisions
 Confirm the pinned Jev model and monitor
 per-argument latency, token usage and errors. Never place either key in browser
 build variables. API/frontend contract 0.10.0 must deploy together. The internal
-ERE report service receives no Jev/FRED credentials: it reads a mounted verified
-bundle. Explicit offline history acquisition uses the FRED key. Set the API's
-`ERE_API_URL` to its internal address for Compose, or configure the cloud API's
-`ereStack` to set the URL and identity mode. The ERE pipeline reads the FRED
-secret for explicit snapshot acquisition; report serving does not receive it.
+ERE service receives the FRED key (in Cloud Run, from the API stack's secret) and
+never the Jev key. Set the API's `ERE_API_URL` to its internal address for
+Compose, or configure the cloud API's `ereStack` to set the URL and identity mode.
 See the [November 11 deployment evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 for recorded sign-in/API checks, not a new credential or cloud verification.

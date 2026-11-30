@@ -23,7 +23,7 @@ flowchart TD
   RAG --> Ground[Typed metric, date and unit grounding]
   Ground --> FRED[Live FRED observations + deterministic calculation]
   FRED --> Gate[Independent facts and relationship factual gate]
-  Gate --> ERE[Eligible passed gate: frozen ERE context]
+  Gate --> ERE[Eligible passed gate: on-demand ERE context]
   ERE --> Record[All-source evidence record]
   Gate --> Record
   Jev --> Record

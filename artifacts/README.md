@@ -8,9 +8,8 @@ read-only, not the whole directory. The analysis API does not mount artifacts.
 
 The [November 11 cloud deployment](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 used `RERANKER_MODE=off`: its image contains the embedding model, not the selected
-MiniLM weights. Cloud ERE instead mounts a manually promoted pipeline GCS
-selection bundle; that successful pipeline and bundle-load event do not prove
-independent artifact recovery.
+MiniLM weights. Cloud ERE then served a pipeline-produced GCS selection bundle;
+since November 30, 2026 it fits on demand and uses no artifact.
 
 ```powershell
 uv run --project ml --locked python -m antagonist_ml.training.export_reranker --run experiments/harel/semantic-grounding-2026-10/runs/retrieval
@@ -29,9 +28,9 @@ preserved at `60acff1`; see [retired models](../docs/research/retired-models.md)
 `reranker-validation/` contains local before/after reports and test logs.
 Sanitized release evidence is tracked in
 [MS2 evidence](../docs/milestones/ms2/evidence/README.md). Live factual observation
-requests do not persist histories here. Explicit offline ERE acquisition can write
-seven frozen histories and a fitted selection report under
-`ere/martin-pilot-2026-11-06/`; see the
+requests do not persist histories here, and neither do ERE fits. The removed
+offline ERE runner wrote seven frozen histories and a fitted selection report
+under `ere/martin-pilot-2026-11-06/`; see the
 [data inventory](../docs/data-inventory.md). Those are in-sample pilot artifacts,
 not held-out forecasts or the separate cloud run's bundle. The selected reranker
 inference bundle is distributed

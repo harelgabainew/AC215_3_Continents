@@ -1,15 +1,5 @@
 from .argument import Argument, RelationshipAssessment, StatementExecution
-from .ere import (
-    ERE_SCHEMA_VERSION,
-    EREMetric,
-    ERERequest,
-    EREResponse,
-    ERESample,
-    ERESelectionResult,
-    ERESelectionStep,
-    EREVariable,
-    EREWindow,
-)
+from .ere import EREWindow
 from .models import (
     SCHEMA_VERSION,
     AnalysisResponse,
@@ -56,15 +46,7 @@ __all__ = [
     "DiscussionTarget", "DiscussionCitation", "DiscussionNarrative",
     "DiscussionContribution", "DiscussionRole", "DiscussionRoles", "DiscussionResult",
     "DiscussionStage", "DiscussionJob", "DiscussionLimits", "DiscussionCapabilities",
-    "ERE_SCHEMA_VERSION",
-    "EREMetric",
     "EREWindow",
-    "ERESample",
-    "ERERequest",
-    "EREVariable",
-    "ERESelectionStep",
-    "ERESelectionResult",
-    "EREResponse",
     "Argument",
     "StatementExecution",
     "RelationshipAssessment",

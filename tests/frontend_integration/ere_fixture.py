@@ -1,20 +1,15 @@
-"""Test-only frozen artifact and generated observations for both HTTP versions.
+"""Test-only ERE service backed by generated FRED observations.
 
 The tests image contains this module; runtime images cannot import it.
 """
 
 from datetime import date
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import httpx
 import numpy as np
 
 from antagonist_ere.main import create_app
-from tests.ml.test_ere_artifacts import synthetic_bundle
 
-_temporary = TemporaryDirectory(prefix="antagonist-browser-ere-")
-_directory, *_ = synthetic_bundle.__wrapped__(Path(_temporary.name))
 _vintage = "2010-01-02"
 _series = ("UNRATE", "RSAFS", "INDPRO", "FEDFUNDS", "BUSLOANS", "MCOILWTICO")
 _rng = np.random.default_rng(815)
@@ -40,6 +35,6 @@ def fred(request):
 
 
 app = create_app(
-    artifact_dir=_directory, fred_api_key="fixture-key",
-    fred_transport=httpx.MockTransport(fred), today=lambda: date.fromisoformat(_vintage),
+    fred_api_key="fixture-key", fred_transport=httpx.MockTransport(fred),
+    today=lambda: date.fromisoformat(_vintage),
 )

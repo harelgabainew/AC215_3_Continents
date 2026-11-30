@@ -66,7 +66,7 @@ notebook-to-application changes, evidence and remaining modeling decisions.
 | [Discussion flow](architecture/discussion-verification-flow.md) | Source attribution, durable stages, complete evidence, optional cases/arbiter, partial results and release limits |
 | [Contracts](../packages/contracts/README.md) | Executable schema authority, generated consumers and compatibility |
 | [Frontend](../apps/web/README.md), [API](../services/api/README.md), [RAG](../services/rag_api/README.md), [ML](../ml/README.md) | Component behavior, commands and implementation limits |
-| [Cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md), [web deployment](../apps/pulumi/README.md), [auth](../services/auth/pulumi/README.md), [Vertex pipeline](../services/ere/vertexpipeline/README.md) | Dated deployed resources, access, ERE workflow and remaining training/serving limits |
+| [Cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md), [web deployment](../apps/pulumi/README.md), [auth](../services/auth/pulumi/README.md), [ERE stack](../services/ere/pulumi/README.md) | Dated deployed resources, access, the ERE service and remaining training/serving limits |
 | [Environment](engineering/environment-setup.md) | Per-project locks, toolchains and platform notes |
 | [Startup](../infra/runbooks/startup.md), [troubleshooting](../infra/runbooks/troubleshooting.md), [restore](../infra/runbooks/restore.md), [credentials](../infra/runbooks/credentials.md) | Implemented local procedures |
 | [Discussion operations](../infra/runbooks/discussion.md) | Optional worker/SQLite startup, Vertex credentials, redacted traces, cloud preparation and rollback |

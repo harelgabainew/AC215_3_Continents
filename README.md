@@ -57,6 +57,10 @@ Its output is in-sample model-selection context, not a causal finding or a new
 factual verdict. Held-out forecasting and uncertainty evaluation remain
 unfinished; the later cloud deployment is recorded above.
 
+**November 30 update:** the frozen-report profile above, its offline runner and
+the Vertex AI bundle pipeline were removed. ERE now fits the grounded series on
+demand from fresh FRED data; see the [ERE service](services/ere/README.md).
+
 Martin: start with the [ERE integration review handoff](docs/milestones/ms3/ERE_MARTIN_REVIEW.md)
 for the exact changes to your prototype, reproduction commands and questions
 awaiting your review.
@@ -137,9 +141,10 @@ open the evidence details, explore the evidence map, and edit a claim to run a n
 check. MiniLM helps rank candidate series; numerical verification determines the
 result.
 For eligible passed relationships, the **Statistical context** panel can display
-the frozen ERE report's fitted period, transformations, selected lags, controls,
-predictor retention and reproducibility IDs. It also displays explicit unsupported,
-unavailable or error states; each claim retains its own factual result.
+whether each premise series stays in the on-demand ERE fit's final model and its
+long-run direction, plus the final equation, fitted period and data vintage. It also displays
+explicit unsupported, unavailable or error states; each claim retains its own
+factual result.
 
 ### Current boundaries
 
@@ -160,11 +165,13 @@ unavailable or error states; each claim retains its own factual result.
   The input screen no longer offers the demo tabs.
   The backend's generated examples catalog is also not yet available as a browsable
   frontend feature.
-- **Statistical context has narrow coverage.** The current ERE profile requires
-  one explicit adjacent-month `CPIAUCSL` percentage-change premise and one `UNRATE`
-  level-comparison conclusion, both factually supported. It describes a frozen
-  fitted sample, not a new fit for the claim's period. It establishes neither
-  causation nor effect direction, and provides no evaluated forecast uncertainty.
+- **Statistical context has narrow coverage.** ERE needs jointly asserted premises
+  ("A and B therefore C") and one non-predictive conclusion, each grounded to one
+  FRED series with monthly, quarterly or annual data, all factually supported, and
+  at most three distinct premise series. It fits the history from
+  January 2000, not only the claim's period, with five fixed monthly controls. It
+  establishes neither causation nor effect direction, and provides no evaluated
+  forecast uncertainty.
 
 For the supported interpretation rules and date handling, see the
 [verification flow](docs/architecture/claim-verification-flow.md) and
@@ -176,7 +183,7 @@ For the supported interpretation rules and date handling, see the
 apps/web/           Canonical frontend, demo behavior and browser tests
 services/api/       Analysis orchestration, FRED observations and verification
 services/rag_api/   Ingestion, cleaning, chunking, Chroma client and reranking
-services/ere/       Optional internal frozen ERE report service
+services/ere/       Optional internal on-demand ERE service
 services/agents/    Future agent scaffolding; outside the live path
 packages/contracts/ Shared Python/JSON/TypeScript request and response definitions
 ml/                 Jev prompts/extraction/compiler, period resolution and exporter
@@ -317,9 +324,8 @@ This keeps your saved index and model cache for the next start.
 
 ### Optional: enable statistical context
 
-To fit on demand, set `ERE_ON_DEMAND=true`, `ERE_API_URL=http://ere:8003` and
-`FRED_API_KEY` in the root `.env`. No frozen model bundle is needed for this mode.
-Rebuild the services and browser:
+Set `ERE_API_URL=http://ere:8003` and `FRED_API_KEY` in the root `.env`, then
+rebuild the services and browser:
 
 ```powershell
 docker compose --profile ere up --build -d ere api web
@@ -331,11 +337,9 @@ text is one such argument. **Statistical
 context** shows the actual fitted sample and whether the predictor was retained.
 Dates in the factual statements do not restrict the model's historical window.
 
-To serve the frozen CPI-to-unemployment profile instead, leave `ERE_ON_DEMAND`
-unset and set `ERE_BUNDLE_PATH` to a valid bundle from the
-[ERE service guide](services/ere/README.md). Leave `ERE_API_URL` blank to disable
-ERE. Unsupported pairs and ERE failures do not change factual verdicts. This
-local setup does not publish or update the hosted web app.
+Leave `ERE_API_URL` blank to disable ERE. Unsupported pairs and ERE failures do
+not change factual verdicts. See the [ERE service guide](services/ere/README.md).
+This local setup does not publish or update the hosted web app.
 
 ### Optional: shorter commands with just
 
@@ -355,7 +359,7 @@ Reopen your terminal after installation; restart VS Code if it still cannot find
 | `just up` | Build and start the application, waiting for healthy services |
 | `just status` | Show services and the ingestion job |
 | `just logs` | Show recent service logs |
-| `just test` | Run every offline backend test lane (API, RAG, model export, offline ERE, ERE service and ERE pipeline steps), then the frontend build checks |
+| `just test` | Run every offline backend test lane (API, RAG, model export, ERE fitting and ERE service), then the frontend build checks |
 | `just lint` | Lint Python with ruff; see [Linting, test lanes and coverage](#linting-test-lanes-and-coverage) |
 | `just check-all` | Repeat the offline CI checks locally: lint, lane check, `just test` and the Pulumi tests |
 | `just smoke` | Check the running application against real FRED data; requires uv |
@@ -395,7 +399,6 @@ docker compose --profile test run --build --rm rag-tests
 docker compose --profile test run --build --rm ml-tests
 docker compose --profile test run --build --rm ml-ere-tests
 docker compose --profile test run --build --rm ere-tests
-docker compose --profile test run --build --rm ere-pipeline-tests
 docker compose build web
 ```
 
@@ -406,9 +409,8 @@ docker compose build web
 | API | Claim interpretation, dates and units, FRED response handling, calculations, evidence guards, contracts, golden regressions and structured request logging |
 | RAG | Cleaning, chunking, embedded/HTTP client selection, index reuse/resume, search responses, candidate ordering, fallback and structured logs |
 | Model export | Packaging complete model files, validating hashes and refusing incomplete or conflicting exports |
-| ML ERE | Offline ERE snapshot integrity and predictor selection |
-| ERE service | The frozen ERE report service and its API client |
-| ERE pipeline | The Vertex AI pipeline step code in `services/ere/vertexpipeline` |
+| ML ERE | FRED response parsing and predictor selection |
+| ERE service | The on-demand ERE service and its API client |
 | Frontend build | Shared-contract consistency, formatting, lint, TypeScript, Node unit/render checks and production compilation |
 
 These backend checks use controlled external responses. Chroma storage tests use
@@ -634,8 +636,9 @@ statements and asserted links, then RAG/reranking supplies candidates for each
 statement. Jev selections pass through a typed compiler before the API fetches
 exact FRED observations and verifies each eligible claim independently. The
 response separates those results from factual relationship gates and optional ERE
-statistical context. Only a passed gate with compatible metrics reaches the
-internal frozen-report service; causal validity remains unassessed.
+statistical context. Only a passed gate whose premises and conclusion ground to
+distinct series reaches the internal ERE service, which fits them together on
+demand; causal validity remains unassessed.
 
 ### Preparing the search index
 
@@ -676,7 +679,7 @@ flowchart TD
     Result --> Display
     Result --> Gate["Separate relationship factual gates"]
     Gate --> Display
-    Gate -->|Passed and eligible| ERE["Optional frozen ERE statistical context"]
+    Gate -->|Passed and eligible| ERE["Optional on-demand ERE statistical context"]
     ERE --> Context["Separate evidence, provenance and limitations"]
     Context --> Display
 ```
@@ -751,11 +754,11 @@ The numerical verifier is deterministic; it is not a trained time-series predict
 
 The [MS3 plan](docs/milestones/ms3/PLAN_ms3_v2.md) extends this foundation with
 argument extraction and an **Economic Relationship Engine (ERE)** workflow.
-The implemented ERE step attaches a frozen in-sample predictor-selection report
-for a narrow monthly CPI-growth/UNRATE profile. Historical subclaims retain their
-deterministic checks and verdicts. Held-out forecasting, evaluated uncertainty,
-broader statistical coverage and a separate generated explanation remain planned.
-The existing report does not establish incremental out-of-sample predictive value
+The implemented ERE step attaches an in-sample predictor-selection fit, computed
+on demand for the grounded premise and conclusion series. Historical subclaims retain their
+deterministic checks and verdicts. Held-out forecasting, evaluated uncertainty
+and a separate generated explanation remain planned.
+The fit does not establish incremental out-of-sample predictive value
 or causation; those claims need their own evaluation and design decisions.
 
 ## Data and model versions
@@ -768,8 +771,8 @@ or causation; those claims need their own evaluation and design decisions.
 | Embedding model | Frozen EmbeddingGemma encoder with a pinned revision; not trained by this project |
 | Trained reranker | `cross-encoder-16cd8f0835fdc919`; files validated against a hash manifest |
 | Ranking policy | `preserve-rules-dollar-basis-v2`; exact IDs and reviewed rule matches retain priority |
-| Analysis contract | `0.10.0`; graph-linked factual results/gates and optional typed ERE envelopes; `verification_check` retains typed calculations |
-| ERE service/report | `ere-service-1.0`; profile, method, run/snapshot/report hashes, data vintage and fitted sample accompany the frozen diagnostic |
+| Analysis contract | `0.10.0`; graph-linked factual results/gates and optional typed ERE records (`ere_live`); `verification_check` retains typed calculations |
+| ERE service | On-demand fit; input series, model frequency, data vintage, fitted sample, transforms, lags and retention accompany each result |
 | Live observations | Required FRED points with acquisition and realtime provenance, not a frozen truth dataset |
 
 Default Compose volumes are `the-antagonist_chroma`, mounted only by the Chroma
@@ -810,7 +813,7 @@ a refresh. Generated examples have grounding labels, not assumed truth labels.
 | Statistical context | None | Optional ERE predictor-selection report after a passed gate, served by [services/ere](services/ere/README.md); contract `0.10.0` |
 | Deployment | Local Docker Compose | Google Cloud via Pulumi: API, RAG and ERE on Cloud Run, Chroma on a Compute Engine VM, an ingest Cloud Run job, and the web app on Firebase Hosting |
 | Access | Local only | Firebase Google sign-in with an email allowlist, which includes the teaching staff ([auth stack](services/auth/pulumi/README.md)) |
-| ML pipelines | Local Docker training and scripts | Vertex AI Pipelines: the ERE bundle pipeline (snapshot → select → validate) and the reranker training pipeline (six runs → compare) |
+| ML pipelines | Local Docker training and scripts | Vertex AI Pipelines: the ERE bundle pipeline (snapshot → select → validate; removed November 30, 2026) and the reranker training pipeline (six runs → compare) |
 | Experiment tracking | None; local training output files | W&B tracking for reranker training on Vertex AI, CPU and NVIDIA T4 ([experiment](experiments/pam/reranker-vertex-ai/README.md)) |
 | Monitoring | Local JSON logs | Structured logs in Cloud Logging, with a request ID that links API and RAG entries |
 | Tests | Unit, integration and e2e suites | Added API authentication tests, argument and ERE integration tests, and the reranker pipeline's offline tests ([test guide](tests/README.md)) |
@@ -822,7 +825,7 @@ a refresh. Generated examples have grounding labels, not assumed truth labels.
 | 1. Experiment tracking (W&B) and serverless training on Vertex AI | [experiments/pam/reranker-vertex-ai](experiments/pam/reranker-vertex-ai/README.md) | [Training record with W&B screenshots](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md) |
 | 1. Multi-GPU or distributed training | Not applicable: one T4 trains the ~23M-parameter reranker in about 2 minutes | Same record |
 | 2. Serverless deployment | Pulumi stacks under `services/*/pulumi` and `apps/pulumi` | [Cloud deployment record](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
-| 3. ML workflow on Vertex AI | [ERE pipeline](services/ere/vertexpipeline/README.md), [reranker pipeline](experiments/pam/reranker-vertex-ai/README.md#2-run-the-ml-pipeline) | ERE run `4640159590015565824`; reranker run `3861054446666514432` |
+| 3. ML workflow on Vertex AI | ERE pipeline (removed November 30, 2026), [reranker pipeline](experiments/pam/reranker-vertex-ai/README.md#2-run-the-ml-pipeline) | ERE run `4640159590015565824`; reranker run `3861054446666514432` |
 | 4. Production monitoring | Cloud Logging and Cloud Run metrics | [Monitoring and logs](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#monitoring-and-logs) |
 | 5. Working, documented and tested API | [services/api](services/api/README.md), [tests](tests/README.md) | [Deployed `/analyze` response](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json) |
 
@@ -899,7 +902,7 @@ against the deployed `dev` services for the checks in the last column:
 
 - `web`: the home page serves HTML and `/app-config.json` matches the API URL and has Firebase settings.
 - `api`: `/api/v1/health` responds, `/api/v1/examples` is rejected without a token and with an invalid one, and the CORS preflight allows the web origin.
-- `rag` and `ere`: `/ready` (RAG) or `/api/v1/health` (ERE) succeeds with a Google ID token for the deploy service account and is rejected without one. ERE is skipped when no ERE bundle has been promoted.
+- `rag` and `ere`: `/ready` (RAG) or `/api/v1/health` (ERE) succeeds with a Google ID token for the deploy service account and is rejected without one. ERE is skipped when the ERE stack has no `url` output.
 
 Calls to the API that need a signed-in user are not covered, because CI cannot get
 a Firebase token for an allowlisted Google user. The `rag` and `ere` checks need a
@@ -917,12 +920,10 @@ Stack configuration is read from the committed `Pulumi.dev.yaml` files, so
 commit a configuration change before CI deploys it. A value set only locally
 with `pulumi config set` is reverted by the next CI deploy.
 
-### How to run the ML pipelines
+### How to run the ML pipeline
 
-- **ERE bundle pipeline:** [deploy and start a run](services/ere/pulumi/README.md#deploy-and-promote),
-  then [inspect it](services/ere/pulumi/README.md#start-and-inspect-pipeline-runs).
-  Pipeline code and recompilation are described in [services/ere/vertexpipeline](services/ere/vertexpipeline/README.md).
 - **Reranker training pipeline:** [deploy and run](experiments/pam/reranker-vertex-ai/README.md#deploy-and-run).
+  The ERE bundle pipeline was removed on November 30, 2026; ERE now fits on demand.
 
 ### How to access the API
 
@@ -988,9 +989,9 @@ explicit validated model coverage, concrete files/interfaces, evaluation gates,
 owners and a November 4–12 schedule. Debate agents remain optional.
 
 Argument extraction, per-claim verification and factual-gate UI are implemented
-with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
+with Jev 1.14.0, alongside optional on-demand ERE statistical context under contract
 0.10.0. Cloud services, Firebase sign-in/Hosting, structured Cloud Logging and the
-Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
+since-removed Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
 MiniLM reranker training on Vertex AI with W&B tracking has a
 [recorded run](docs/milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md);
 its weights are not deployed. Held-out ERE evaluation, calibrated forecasts, cloud

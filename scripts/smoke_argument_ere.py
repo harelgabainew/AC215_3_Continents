@@ -12,9 +12,10 @@ from pathlib import Path
 
 from smoke_test import request
 
+# The web app's default argument; the CPI/UNRATE example currently hits a FRED gap.
 EXAMPLE = (
-    "CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; "
-    "therefore, UNRATE fell from May 2020 to June 2020."
+    "Personal consumption expenditures fell by more than 10 percent from March 2020 "
+    "to April 2020; therefore, industrial production fell from March 2020 to April 2020."
 )
 
 
@@ -32,17 +33,15 @@ def run(base_url):
     assert relation["gate"] == "passed", relation
     assert relation["assessment_status"] == "not_assessed", relation
     assert relation["ere_status"] == "completed", relation
-    result = relation["ere_response"]["result"]
-    assert result["predictor"] == {"series_id": "CPIAUCSL", "transform": "monthly_percentage_change"}
-    assert result["target"] == {"series_id": "UNRATE", "transform": "level"}
-    assert result["context_only"] is True
-    assert result["evaluation_mode"] == "in_sample"
-    assert result["causal_status"] == "not_established"
-    assert result["uncertainty_status"] == "not_evaluated"
+    live = relation["ere_live"]
+    assert (live["request"]["predictors"], live["request"]["target"]) == (["PCE"], "INDPRO")
+    result = live["response"]["result"]
+    assert result["equation"]["target"]["series_id"] == "INDPRO"
+    assert [item["series_id"] for item in result["explanatory"]] == ["PCE"]
     return {
         "checked_at": datetime.now(UTC).isoformat(),
         "base_url": base_url,
-        "scope": "Live Jev, RAG, FRED, deterministic verification and HTTP ERE report; no causal validation.",
+        "scope": "Live Jev, RAG, FRED, deterministic verification and on-demand HTTP ERE fit; no causal validation.",
         "response": body,
     }
 

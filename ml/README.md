@@ -1,4 +1,4 @@
-# Jev interpretation, reranker export and offline ERE
+# Jev interpretation, reranker export and ERE fitting
 
 **MS4 publication:** Implemented behavior and remaining original-plan work are
 tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
@@ -7,8 +7,8 @@ remain separate. The detailed component commands below remain authoritative.
 
 Harel and Martin share MS3 implementation; the existing experiment and its
 recorded authorship remain unchanged. The project's fine-tuned neural model is
-the MiniLM cross-encoder in RAG. The ERE pilot separately fits a monthly lagged
-regression offline and serves its frozen selection report. The frozen
+the MiniLM cross-encoder in RAG. ERE separately fits a lagged regression on
+demand for each eligible relationship. The frozen
 EmbeddingGemma encoder remains required for retrieval; it was not trained by
 this project. Neither model makes the deterministic factual verdict.
 
@@ -20,7 +20,7 @@ this project. Neither model makes the deterministic factual verdict.
 | `src/antagonist_ml/inference/time_resolution.py` | One reference clock, relative periods and frequency-aware date validation |
 | `catalog.py`, `periods.py`, `examples.py` under the package | Shared series definitions, required observation dates and generated example claims |
 | `src/antagonist_ml/training/export_reranker.py` | Validate and export the frozen checkpoint; never train on a request |
-| `src/antagonist_ml/ere/` | Offline monthly-history snapshots, guarded features and predictor selection; lightweight artifact loader used by the internal ERE service |
+| `src/antagonist_ml/ere/` | Fresh FRED history acquisition and parsing, calendar aggregation, guarded features and predictor selection used by the internal ERE service |
 | `data/examples/`, `data/evaluation/` | 3,000 templates and 30 grounding development cases; not model accuracy benchmarks |
 
 Runtime scoring and ordering live in `services/rag_api/reranker.py` and
@@ -37,73 +37,27 @@ this narrow addition. See the [tests and live record](../docs/milestones/ms4/evi
 
 The selected model now has a separate [reranker-only CPU training image and uv
 project](../experiments/harel/semantic-grounding-2026-10/TRAINING.md). The ML
-Dockerfile here keeps a lightweight exporter/test environment and adds separate
-optional `ere` and `ere-tests` targets.
-The `ere-pipeline` target adds the
-`services/ere/vertexpipeline/ere_pipeline_steps` package to the scientific image
-for cloud snapshot/select/validate steps; it does not add MiniLM training.
+Dockerfile here keeps a lightweight exporter/test environment and adds a separate
+`ere-tests` target. Default ML installation remains lightweight; the scientific
+dependencies require the explicit locked `ere` extra.
 
-The [ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) separates
-the implemented offline foundation, report serving and optional application
-context from future held-out evaluation and forecasting. Cloud bundle production
-and report serving now have [recorded November 11 evidence](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md);
-that deployment used RAG reranking off and did not train/deploy the MiniLM model.
-Default ML installation remains lightweight; the scientific dependencies require
-the explicit locked `ere` extra.
+## ERE fitting
 
-## Offline ERE pilot
+`src/antagonist_ml/ere/` holds the method behind the [ERE service](../services/ere/README.md):
+`live.py` fetches fresh FRED histories and aligns calendars, `features.py` and
+`selection.py` fit the model, and `history.py` parses FRED responses strictly.
+ADF selects levels or one percentage transformation; BIC selects a common lag
+order and removes whole predictor blocks while preserving target lags. Calendar
+gaps, invalid values and unsuitable designs are explicit errors. This is an
+in-sample diagnostic, with no causal verdict, held-out predictive claim or
+calibrated forecast interval. The method was adapted from Martin's
+`predictor_selection_design.ipynb` at `6ae860e`; production code does not import
+the notebook.
 
-The [standalone report service](../services/ere/README.md) consumes the frozen
-bundle through `ere/artifacts.py`, a standard-library-only validator. It does not
-import these scientific modules. The live argument pipeline can request the
-frozen diagnostic after passed factual gates and exact metric checks; report
-attachment and forecasting evaluation are separate capabilities.
-
-The [pilot profile](../configs/ere_pilot.yaml) reproduces Martin's seven-series
-monthly setup: UNRATE as target, CPIAUCSL as the claim predictor and five controls,
-from January 2000 through September 2025. ADF selects levels or one monthly
-percentage transformation; BIC selects a common lag order and removes whole
-predictor blocks while preserving target lags. Calendar gaps, invalid values and
-unsuitable designs are explicit errors. This is an in-sample diagnostic, with no
-causal verdict, held-out predictive claim or calibrated forecast interval.
-
-Run from the repository root. Replace `my-new-run` with a fresh directory name;
-snapshot and report commands refuse to overwrite an existing output directory.
-Only snapshot acquisition needs `FRED_API_KEY` from `.env`:
-
-```powershell
-uv run --link-mode copy --project ml --extra ere --locked --isolated --env-file .env python -m antagonist_ml.ere.runner snapshot --config configs/ere_pilot.yaml --output artifacts/ere/my-new-run/history
-uv run --link-mode copy --project ml --extra ere --locked --isolated python -m antagonist_ml.ere.runner select --config configs/ere_pilot.yaml --snapshot artifacts/ere/my-new-run/history --output artifacts/ere/my-new-run/selection
-```
-
-The first command freezes observations, acquisition/vintage metadata and hashes.
-The second checks that snapshot and writes a new report bundle with profile,
-coefficients, feature order, selection history, sample dates and dependency/source
-identities. It makes no FRED calls. Use the same snapshot for independent replay;
-a new acquisition can differ because FRED revises observations. The pilot's CPI
-transformation is not the app's year-over-year inflation definition.
-
-For the optional container environment and offline test image:
-
-```powershell
-docker build --target ere -f ml/Dockerfile -t antagonist-ere .
-docker run --rm antagonist-ere
-docker build --target ere-tests -f ml/Dockerfile -t antagonist-ere-tests .
-docker run --rm --network none antagonist-ere-tests
-```
-
-The `ere` image prints runner help by default. See the
-[test guide](../tests/README.md#offline-ere-checks) for local test commands and the
-separate CI job. The [stage 1 evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
-records the initial checks and limitations. The subsequent
-[stage 2 record](../docs/milestones/ms3/evidence/ere-stage2-2026-11-06/README.md)
-records successful scientific-container execution after Docker recovered. Local
-checks do not establish a completed CI run or cloud deployment. The later cloud
-record above documents a Vertex AI snapshot → select → validate run and serving
-of its selected bundle. Promotion is explicit, not automatic after validation.
-It remains in-sample model selection, not held-out forecast or causal evidence.
-Production uses the promoted package rather than importing the notebook;
-serving is handled by the separate service above.
+The offline snapshot/select runner, its pilot profile and the Vertex AI pipeline
+built on them were removed on November 30, 2026. Their stage 1/2 and November 11
+cloud records remain history. See the
+[test guide](../tests/README.md#offline-ere-checks) for local and Docker test commands.
 
 ## Existing reranker export
 

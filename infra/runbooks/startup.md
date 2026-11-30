@@ -31,15 +31,14 @@ health timeout. This does not replace the full API readiness and smoke checks.
 | Canonical frontend | http://127.0.0.1:5175 | 8080 |
 | Analysis API / docs | http://127.0.0.1:8002/docs | 8000 |
 | RAG / docs | http://127.0.0.1:8001/docs | 8001 |
-| Optional ERE report service | Internal only; no host port | 8003 |
+| Optional ERE service | Internal only; no host port | 8003 |
 
-For ERE context, first prepare or restore the verified selection bundle described
-in [the service guide](../../services/ere/README.md). Set
-`ERE_API_URL=http://ere:8003` and the matching `ERE_BUNDLE_PATH` in `.env`, then run
-`docker compose --profile ere up --build -d`. Only exact supported passed gates
-receive the diagnostic. A blank URL disables ERE attachment while factual checks
-continue. `python scripts/smoke_argument_ere.py` is an opt-in live provider check
-for this path; it requires the bundle and enabled service.
+For ERE context, set `ERE_API_URL=http://ere:8003` and `FRED_API_KEY` in `.env`,
+then run `docker compose --profile ere up --build -d`. Only eligible passed gates
+receive a fit; see [the service guide](../../services/ere/README.md). A blank URL
+disables ERE attachment while factual checks continue.
+`python scripts/smoke_argument_ere.py` is an opt-in live provider check for this
+path; it requires the enabled service.
 
 The browser uses same-origin `/api` through Nginx. Web `/healthz` and API
 `/api/v1/health` are liveness checks. Full API `/api/v1/ready` traverses the

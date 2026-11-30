@@ -7,7 +7,7 @@ so a new test file cannot be left out of one copy of a hand-maintained list.
     python scripts/test_lanes.py run api [-- extra pytest args]
     python scripts/test_lanes.py check         # every test file has exactly one home
 
-Specific lanes (``rag``, ``ere``, ``ml-ere``, ``ere-pipeline``) and the
+Specific lanes (``rag``, ``ere``, ``ml-ere``) and the
 ``LIVE_ONLY``/``NOT_RUN`` lists claim files first. The default lanes then take
 everything else they match: ``api`` takes every remaining ``tests/unit``,
 ``tests/contracts`` and ``tests/discussion`` file, and ``ml`` every remaining
@@ -30,8 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SCANNED = ("tests", "golden_dataset")
 PRUNED_PARTS = {"__pycache__", ".venv", "node_modules", ".pytest_cache"}
 
-# Files claimed before the default lanes. Entries are repository-relative files,
-# globs or (for ere-pipeline) a directory passed to pytest as a whole.
+# Files claimed before the default lanes. Entries are repository-relative files
+# or globs.
 SPECIFIC: dict[str, list[str]] = {
     # services/rag_api image: chromadb, sentence-transformers and the RAG service.
     "rag": [
@@ -47,23 +47,19 @@ SPECIFIC: dict[str, list[str]] = {
         "tests/integration/test_reranker_runtime.py",
         "tests/integration/test_retrieval_pipeline.py",
     ],
-    # services/ere image: the frozen report service and its contracts.
+    # services/ere image: the on-demand service and its contracts.
     "ere": [
         "tests/ere/test_*.py",
-        "tests/ml/test_ere_artifacts.py",
         # importorskip("antagonist_ere"): would always skip in the ml image.
         "tests/ml/test_ere_service_edges.py",
         "tests/contracts/test_ere_contracts.py",
     ],
-    # ml image with the `ere` extra: offline snapshot and predictor selection.
+    # ml image with the `ere` extra: FRED response parsing and predictor selection.
     "ml-ere": [
         "tests/ml/test_ere_features.py",
         "tests/ml/test_ere_selection.py",
         "tests/ml/test_ere_history.py",
-        "tests/ml/test_ere_runner.py",
     ],
-    # ml image plus the stdlib-only Vertex pipeline steps; the whole directory runs.
-    "ere-pipeline": ["services/ere/vertexpipeline/tests"],
 }
 
 # Need the running Docker stack, real FRED/model providers or explicit opt-in
@@ -170,8 +166,7 @@ def problems(root: Path = ROOT) -> list[str]:
         if len(lanes) > 1:
             errors.append(f"{path}: in more than one lane ({', '.join(lanes)})")
     for path in discover(root):
-        # ere-pipeline passes a directory; files under it are covered by it.
-        if path not in homes and not any(path.startswith(f"{home}/") for home in homes):
+        if path not in homes:
             errors.append(f"{path}: not in any lane, LIVE_ONLY or NOT_RUN")
     return errors
 

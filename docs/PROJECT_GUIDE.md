@@ -148,11 +148,11 @@ diagnostic request. Cloud RAG disables the trained reranker.
 |---|---|
 | `apps/web` | React/TypeScript review workspace; static export served by local Nginx or Firebase Hosting, with runtime API/auth configuration |
 | `services/api` | FastAPI orchestration, retrieval/observation clients, verifier, factual gates and bounded ERE adapter/client |
-| `services/ere` | Optional read-only frozen-report service with its own lock and Docker image; no provider credentials |
+| `services/ere` | Optional on-demand ERE service with its own lock and Docker image; uses the FRED key |
 | `services/rag_api` | Metadata search, embeddings and optional active MiniLM reranking |
 | `chroma` Compose service | Persistent server with volume at `/data`; no host port |
 | `ingest` Compose job | Same RAG image; waits for Chroma, builds/reuses index, exits |
-| `ml` | Grounding/period logic, reranker exporter and offline ERE snapshot/selection/artifact package; scientific dependencies are optional |
+| `ml` | Grounding/period logic, reranker exporter and the ERE fitting package; scientific dependencies are optional |
 | `packages/contracts` | Executable Python models, JSON schemas and generated consumer types |
 | Separate experiment training project | Locked CPU MiniLM training job; never imported by production |
 
@@ -160,9 +160,9 @@ RAG/ingestion use `CHROMA_URL`. Embedded Chroma remains an alternate local/test
 mode when unset, not the Compose topology. The [architecture guide](architecture/current-technical-architecture.md)
 contains code links, interfaces and current limits. The original plan's
 `services/ere_api/` path was superseded by the implemented `services/ere/`.
-The [Vertex ERE entrypoint](../services/ere/vertexpipeline/README.md) now runs
-snapshot/selection/validation. Forecast evaluation and tracked MiniLM cloud
-training remain unfinished.
+The Vertex ERE entrypoint that ran snapshot/selection/validation was removed on
+November 30, 2026; ERE now fits on demand. Forecast evaluation and tracked MiniLM
+cloud training remain unfinished.
 
 ### 4.4 A compatibility envelope
 
@@ -425,7 +425,7 @@ while required RAG/FRED failures remain operational errors.
 ### 11.4 Configuration and artifacts
 
 Current consumers use `JEV_API_KEY`, `FRED_API_KEY`, `RAG_API_URL`, `CHROMA_URL`,
-`RERANKER_MODE`, `RERANKER_MODEL_PATH`, optional `ERE_API_URL` and `ERE_BUNDLE_PATH`. See `.env.example`, Compose and service
+`RERANKER_MODE`, `RERANKER_MODEL_PATH` and optional `ERE_API_URL`. See `.env.example`, Compose and service
 READMEs for defaults and additional settings. Never put secrets in browser
 bundles. Host/container addresses differ; test actual proxy/service paths.
 
