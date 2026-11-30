@@ -40,7 +40,6 @@ import {
   SheetTitle,
   SheetDescription,
 } from '@/components/ui/sheet';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 
 /** One speaker, one parent argument; selection never changes factual results. */
 export default function ArgumentWorkspace({
@@ -60,7 +59,6 @@ export default function ArgumentWorkspace({
   const [draft, setDraft] = useState(response.submitted_text);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [view, setView] = useState('claims');
   const active = useRef<AbortController | null>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const results = new Map(
@@ -253,107 +251,64 @@ export default function ArgumentWorkspace({
           </output>
         )}
       </section>
-      <Tabs value={view} onValueChange={(value) => setView(String(value))}>
-        <TabsList className="view-tabs">
-          <TabsTrigger value="claims">Claim review</TabsTrigger>
-          <TabsTrigger value="map">Evidence map</TabsTrigger>
-        </TabsList>
-        <TabsContent value="claims">
-          <div className="argument-claims">
-            {graph.statements.map((s) => {
-              const r = results.get(s.id);
-              const e = executions.get(s.id);
-              const verdict = r ? verdictDisplay(r) : null;
-              const data = r ? evidenceSummary(r) : null;
-              return (
-                <article
-                  className="claim-review source-card"
-                  key={s.id}
-                  aria-labelledby={`argument-${s.id}`}
-                >
-                  <div className="source-card-head">
-                    <span
-                      className="source-avatar claim-number"
-                      aria-hidden="true"
-                    >
-                      {s.id}
-                    </span>
-                    <h2 id={`argument-${s.id}`}>
-                      <span className="sr-only">{s.id} — </span>
-                      {s.text}
-                    </h2>
-                    <div className="claim-conclusion">
-                      <span
-                        className={`verdict ${verdict?.tone ?? 'insufficient'}`}
-                      >
-                        {verdict?.label ??
-                          (e?.status === 'provider_error'
-                            ? 'Check unavailable'
-                            : e?.status === 'skipped'
-                              ? 'Not checked'
-                              : 'Needs clarification')}
-                      </span>
-                    </div>
-                  </div>
-                  {e?.resolved_text && e.resolved_text !== s.text && (
-                    <p className="claim-context">
-                      <strong>With inherited context:</strong> {e.resolved_text}
-                    </p>
-                  )}
-                  {data ? (
-                    <ClaimData summary={data} />
-                  ) : (
-                    e?.reason && <p className="claim-reason">{e.reason}</p>
-                  )}
-                  {r && (
-                    <div className="claim-actions">
-                      <button
-                        className="text-button"
-                        onClick={() => setSelected(s.id)}
-                        aria-label={`View evidence for ${s.id}`}
-                      >
-                        View evidence <ArrowRight size={14} />
-                      </button>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        </TabsContent>
-        <TabsContent value="map">
-          <section className="panel">
-            <h2>From argument to evidence</h2>
-            <p>
-              Each claim belongs to the original argument above. Source evidence
-              and asserted relationships are different connections.
-            </p>
-            <ul>
-              {graph.statements.map((s) => (
-                <li key={s.id}>
-                  <strong>{s.id}</strong> — {s.text}
-                  {results.has(s.id) && (
-                    <>
-                      {' '}
-                      ·{' '}
-                      <button
-                        className="secondary"
-                        onClick={() => setSelected(s.id)}
-                      >
-                        Source evidence for {s.id}
-                      </button>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <p>
-              Asserted relationships are listed below. An arrow records the
-              speaker&apos;s reasoning; it does not establish that reasoning.
-            </p>
-          </section>
-        </TabsContent>
-      </Tabs>
+      <section className="argument-claims" aria-label="Claim review">
+        {graph.statements.map((s) => {
+          const r = results.get(s.id);
+          const e = executions.get(s.id);
+          const verdict = r ? verdictDisplay(r) : null;
+          const data = r ? evidenceSummary(r) : null;
+          return (
+            <article
+              className="claim-review source-card"
+              key={s.id}
+              aria-labelledby={`argument-${s.id}`}
+            >
+              <div className="source-card-head">
+                <span className="source-avatar claim-number" aria-hidden="true">
+                  {s.id}
+                </span>
+                <h2 id={`argument-${s.id}`}>
+                  <span className="sr-only">{s.id} — </span>
+                  {s.text}
+                </h2>
+                <div className="claim-conclusion">
+                  <span
+                    className={`verdict ${verdict?.tone ?? 'insufficient'}`}
+                  >
+                    {verdict?.label ??
+                      (e?.status === 'provider_error'
+                        ? 'Check unavailable'
+                        : e?.status === 'skipped'
+                          ? 'Not checked'
+                          : 'Needs clarification')}
+                  </span>
+                </div>
+              </div>
+              {e?.resolved_text && e.resolved_text !== s.text && (
+                <p className="claim-context">
+                  <strong>With inherited context:</strong> {e.resolved_text}
+                </p>
+              )}
+              {data ? (
+                <ClaimData summary={data} />
+              ) : (
+                e?.reason && <p className="claim-reason">{e.reason}</p>
+              )}
+              {r && (
+                <div className="claim-actions">
+                  <button
+                    className="text-button"
+                    onClick={() => setSelected(s.id)}
+                    aria-label={`View evidence for ${s.id}`}
+                  >
+                    View evidence <ArrowRight size={14} />
+                  </button>
+                </div>
+              )}
+            </article>
+          );
+        })}
+      </section>
       {graph.links.length > 0 && (
         <section className="panel argument-relationships source-card">
           <div className="source-card-head">

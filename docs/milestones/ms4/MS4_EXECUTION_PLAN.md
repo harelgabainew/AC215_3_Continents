@@ -1,12 +1,12 @@
 # MS4 execution plan
 
-**Working checklist · November 30, 2026 · application work has not started under this checklist.**
+**Working checklist · November 30, 2026 · Phases 0–1 complete; Harel reviewed Phase 1 and authorized publication to the working branch.**
 
 Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTATION_PLAN.md) for architectural reasoning and the [audit findings](audit/CODE_REVIEW_FINDINGS_2026-11-30.md) for the baseline problems. Do not require another full planning exercise before starting a step.
 
 **Accepted by Harel:** incremental delivery, in his November 30 follow-up. This accepts the principle in D01; it does not approve a particular milestone cutoff, every proposed feature choice, or publishing unfinished work.
 
-**Current position:** all implementation steps below are unchecked. **Start with 0.1, then 1.1.** The first frontend changes need no additional product decision: Harel already requested them. Creating this document does not implement, commit or deploy those changes.
+**Current position:** Phase 1 is implemented, checked and reviewed by Harel on `feat/ms4-frontend-cleanup`; he requested publication to that branch. The local app remains at **http://127.0.0.1:5175**. See the [changes, before/after screenshots and verification](evidence/phase1-2026-11-30/README.md) and [deployment/dependency review](evidence/phase1-2026-11-30/DEPLOYMENT_REVIEW.md). Scope is branch publication; no merge to `main` or cloud deployment. **Next planned step: 2.1**, when Harel authorizes continuing; Phase 2 has not started. The initial local handoff records below are historical; the latest progress entry records the publication decision.
 
 ## How we will work
 
@@ -24,9 +24,9 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 
 ### 0.1 — Isolate the work and record the starting state
 
-- [ ] Check the current branch, remote difference and dirty/untracked files. The starting published commit for this document is `7ba76f152983e7357c1ca2ef734ad0e70efe001e`; refresh that fact when implementation starts.
-- [ ] Create a focused frontend branch or worktree without resetting or deleting the local audit evidence/experiments. Preserve unrelated work.
-- [ ] Use the existing frontend and local-stack instructions; identify the actual running ports before opening the site. Do not start duplicate stacks.
+- [x] Check the current branch, remote difference and dirty/untracked files. Refreshed November 30 with `git fetch origin main`: local and remote `main` both at `e72a3beee47f585a27e2e23b9f06835e6c294a66`, zero ahead/behind, no tracked edits. Four pre-existing untracked audit/experiment directories were recorded.
+- [x] Create a focused frontend branch or worktree without resetting or deleting the local audit evidence/experiments. Created `feat/ms4-frontend-cleanup`; all 1,425 pre-existing audit/experiment files passed the final byte-hash preservation check.
+- [x] Use the existing frontend and local-stack instructions; identify the actual running ports before opening the site. No app containers or listeners on the checked frontend/backend ports existed. The verified build served temporarily at `127.0.0.1:4176` in the named Phase 0 preview container; it was stopped after browser checks/captures. No full provider stack was started.
 
 **Files to read:** `apps/web/README.md`, `docs/engineering/environment-setup.md`, `infra/runbooks/discussion.md`.
 
@@ -34,10 +34,12 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 
 ### 0.2 — Establish the frontend baseline once
 
-- [ ] Run `npm run check` from `apps/web`; save its result. If the earlier Windows shutdown assertion recurs, reproduce using `.node-version`/the locked container path and resolve the environment/build blocker before claiming a passing build.
-- [ ] Capture the input, Claim evidence and Discussion Perspectives screens, including an incomplete result. Reuse the audit captures for comparison rather than creating another visual audit document.
+- [x] Run `npm run check` from `apps/web`; save its result. Native Windows Node 24.3.0 reproduced the existing libuv shutdown assertion (exit `-1073740791`); its 134 tests passed but the overall command failed. The pinned Linux Node 22.23.3 Docker **build target** ran the entire check freshly and passed, including 134 tests and export. Use that documented container command as the reliable build/check path; the Windows crash itself remains unresolved.
+- [x] Capture the input, Claim evidence and Discussion Perspectives screens, including an incomplete result. Saved and visually reviewed 12 current desktop/mobile PNGs, including Claim clarification and unavailable Discussion roles. Existing browser suite: **26 passed, 4 live-provider tests skipped**, using the passing container's frontend with intercepted API responses. Prior audit captures remain linked for comparison.
 
 **Done when:** baseline failures are distinguished from new regressions and there is a reliable way to check each frontend change. Do not rerun every backend lane for each cosmetic edit.
+
+**Phase 0 evidence:** [commands, results and screenshot index](evidence/phase0-2026-11-30/README.md). Local fixture-based frontend baseline only; no new Jev/FRED/Vertex/ERE calls, cloud validation, runtime-image release check or product behavior changes. Commit: none; evidence and this checklist update remain local.
 
 ## Phase 1 — Ship the already-requested frontend cleanup
 
@@ -45,53 +47,65 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 
 ### 1.1 — Simplify the homepage
 
-- [ ] In `apps/web/features/input/InputScreen.tsx`, reduce the repeated large introduction and move the longer explanation below the primary task area.
-- [ ] Keep the brand and clean white style. Use a short economic-scope explanation; remove wording implying automatic whole-thread import or verification of every possible fact before those capabilities exist.
-- [ ] Adjust only the relevant rules in `apps/web/app/composer.css`/`globals.css`. Preserve the mode switch and accessible heading/focus behavior.
+- [x] In `apps/web/features/input/InputScreen.tsx`, reduce the repeated large introduction and move the longer explanation below the primary task area.
+- [x] Keep the brand and clean white style. Use a short economic-scope explanation; remove wording implying automatic whole-thread import or verification of every possible fact before those capabilities exist.
+- [x] Adjust only the relevant rules in `apps/web/app/composer.css`/`globals.css`. Preserve the mode switch and accessible heading/focus behavior.
 
 **Check:** inspect both tabs at desktop and narrow widths; the input remains the obvious primary action and the scope is accurate.
 
 **Done when:** Harel's redundant introductory block is no longer above the task in its current oversized form. No new decision is needed; present the result for normal review.
 
+**Result — November 30:** implemented a compact economic-scope heading and a collapsed explanation below the input. Claim/Discussion desktop and mobile captures inspected; only four homepage screenshot references changed. [Screenshots](evidence/phase1-2026-11-30/README.md#before-and-after-screenshots). Local, uncommitted; Harel's review pending.
+
 ### 1.2 — Add a real Claim “Load example” action
 
-- [ ] Reuse `LIVE_EXAMPLE` from `apps/web/api/client.ts`, already used by `apps/web/state/workflow.ts`; do not duplicate the text in several components.
-- [ ] Add the action to `SingleClaimInput.tsx`, wired through its existing text-update path. Keep the loaded text editable and require the normal Analyze action to submit it.
-- [ ] Preserve the working Discussion example action.
+- [x] Reuse `LIVE_EXAMPLE` from `apps/web/api/client.ts`, already used by `apps/web/state/workflow.ts`; do not duplicate the text in several components.
+- [x] Add the action to `SingleClaimInput.tsx`, wired through its existing text-update path. Keep the loaded text editable and require the normal Analyze action to submit it.
+- [x] Preserve the working Discussion example action.
 
 **Check:** after initial readiness completes, clicking Load example changes the field without issuing another analysis request. Exercise editing and submission in the existing frontend/browser tests.
 
 **Done when:** an empty or previously edited Claim can load the example again without a page reload or automatic paid analysis.
 
+**Result — November 30:** Claim reuses `LIVE_EXAMPLE` through its existing change handler and focuses the editable field. Browser checks passed for empty/edited text, no auto-submission or repeated readiness request, retained reference date, and one explicit submission. Discussion's example still passes. [Browser log](evidence/phase1-2026-11-30/browser-windows-final.log). Local, uncommitted.
+
 ### 1.3 — Remove Claim's Evidence map without losing evidence access
 
-- [ ] Remove the map tab and its unused map-selection UI from `features/workspace/ArgumentWorkspace.tsx`.
-- [ ] Keep every subclaim result, the selected evidence drawer, relationship gates and statistical context reachable from Claim review.
-- [ ] Remove only imports/state made unused by this change. Update affected workflow/render assertions and visual baselines after inspecting the new screenshots.
+- [x] Remove the map tab and its unused map-selection UI from `features/workspace/ArgumentWorkspace.tsx`.
+- [x] Keep every subclaim result, the selected evidence drawer, relationship gates and statistical context reachable from Claim review.
+- [x] Remove only imports/state made unused by this change. Update affected workflow/render assertions and visual baselines after inspecting the new screenshots.
 
 **Check:** open each subclaim and relationship for the PCE → industrial-production example; evidence access still works. Preserve independent factual verdicts.
 
 **Done when:** Claim has one clear evidence view and no missing relationship/source inspection. This removal is already requested.
 
+**Result — November 30:** removed the argument map/tab state and retained the claim cards, evidence drawers and relationship section. One real local PCE → INDPRO run returned two supported factual claims; both drawers and the relationship panel were inspected. The existing frozen ERE profile still reports this pair unsupported, with the relationship not assessed. [Live result](evidence/phase1-2026-11-30/live-claim-summary.json). Local, uncommitted; broader ERE support is later work.
+
 ### 1.4 — Put the arbiter above both cases
 
-- [ ] Reorder the Perspectives markup in `features/discussion/DiscussionResultView.tsx`: arbiter, then supporting/opposing cases.
-- [ ] Preserve the original target and appropriate pending/unavailable states. Change display order only; do not change backend generation dependencies.
+- [x] Reorder the Perspectives markup in `features/discussion/DiscussionResultView.tsx`: arbiter, then supporting/opposing cases.
+- [x] Preserve the original target and appropriate pending/unavailable states. Change display order only; do not change backend generation dependencies.
 
 **Check:** desktop and mobile order, keyboard order, a completed report and a missing-arbiter result.
 
 **Done when:** the assessment leads the page and an unavailable assessment is never displayed as a successful verdict.
 
+**Result — November 30:** arbiter precedes both cases in the DOM and layout. Browser checks passed for keyboard order and completed, pending and unavailable arbiter states on desktop/mobile. These report examples are controlled fixtures, not new live Vertex output. [Browser log](evidence/phase1-2026-11-30/browser-linux-final.log). Local, uncommitted.
+
 ### 1.5 — Make source labels and progress understandable
 
-- [ ] Replace visible registry-ID labels in the `Narrative`/citation rendering with participant and check labels derived from the registry. Keep exact IDs in technical detail.
-- [ ] In `DiscussionLiveWorkspace.tsx` and `features/discussion/status-copy.ts`, map current stages to plain language: understanding input, checking facts, preparing cases, preparing assessment.
-- [ ] Retain detailed processing/provenance behind inspection controls. Preserve errors and partial results; do not disguise stage counts as a time estimate.
-- [ ] Leave existing temporal controls collapsed and connected. Do not remove reference-date/time-zone semantics before Phase 3 provides contextual questions.
+- [x] Replace visible registry-ID labels in the `Narrative`/citation rendering with participant and check labels derived from the registry. Keep exact IDs in technical detail.
+- [x] In `DiscussionLiveWorkspace.tsx` and `features/discussion/status-copy.ts`, map current stages to plain language: understanding input, checking facts, preparing cases, preparing assessment.
+- [x] Retain detailed processing/provenance behind inspection controls. Preserve errors and partial results; do not disguise stage counts as a time estimate.
+- [x] Leave existing temporal controls collapsed and connected. Do not remove reference-date/time-zone semantics before Phase 3 provides contextual questions.
 
 **Check:** source citations open original statements; fact citations open the correct calculation. Pending, failed, cancelled and partial jobs remain distinguishable.
 
+**Result — November 30:** citation labels use author, contribution position and graph check/relationship order; original IDs remain in Citation details. Browser checks open source/fact/relationship citations, and unit checks cover repeated author names and opaque IDs. Progress describes actual running stages, including concurrent work, while terminal/partial messages take precedence. Temporal controls remain connected. [Unit log](evidence/phase1-2026-11-30/unit-tests.log). Local, uncommitted.
+
 **Phase 1 handoff:** run the frontend checks and affected browser flows; show before/after screenshots. Record the remaining gaps plainly: no interactive clarification, paste import or new Claim agent yet. This increment can enter the release checklist independently.
+
+**Phase 1 evidence:** [review index and local handoff](evidence/phase1-2026-11-30/README.md). Complete pinned-container frontend gate passed, including 138 unit/render tests; Windows and Linux browser suites each passed 32 tests with four live-provider skips; nine recorded-provider integration checks passed. One additional real PCE UI request passed. All six local services are healthy and left running. The local reranker is configured active but unavailable (`ValueError`); Phase 1 does not fix its artifact/configuration problem. Interactive clarification, paste import, shortened agent prose, a Claim agent and backend/model improvements remain unchecked later work. Commit: none. Harel's product review and release approval are not implied by these checks.
 
 ## Phase 2 — Make the evidence pages readable
 
@@ -421,4 +435,8 @@ The original audit remains the requirements record. This compact map prevents a 
 When a step finishes, record its ID, change, validation result, commit (if any) and remaining limitation immediately below. Record a decision only when Harel actually gives it.
 
 - **November 30 — Harel:** accepted incremental delivery. No release cutoff or other D02–D14 decision is implied.
-- **Implementation progress:** none recorded yet. Next action: **0.1, then the homepage change in 1.1**.
+- **November 30 — Harel:** authorized Phase 0 only in this execution turn ("ok do phase 0").
+- **0.1–0.2 complete locally:** isolated branch, refreshed remote comparison, 1,425 preserved files, a passing pinned-container frontend gate, 26 passing browser checks and 12 reviewed screenshots. [Evidence and remaining environment limitations](evidence/phase0-2026-11-30/README.md). No commit/push/deployment or application changes at that handoff. The next increment then was **1.1, simplify the homepage**; Phase 1 was still unchecked.
+- **November 30 — Harel:** authorized Phase 1 and requested the local app running so he can review the changes. This does not authorize Phase 2 or a push/deployment.
+- **1.1–1.5 complete locally:** five frontend changes above; 138 unit/render tests, 32 browser checks per OS, nine integration checks and one real PCE UI request passed. Four live-provider checks skipped per browser suite; live Discussion generation was not rerun. [Evidence, screenshots and runtime limits](evidence/phase1-2026-11-30/README.md). All 1,447 pre-existing experiment/audit/Phase 0 files remain unchanged. Local app left running at `http://127.0.0.1:5175`; no commit/push/cloud deployment. Harel's review pending; Phase 2 remains unchecked.
+- **November 30 — Harel, review/publication follow-up:** reviewed Phase 1 and said it looked good; asked about later paste intake and processing-detail improvements, then authorized pushing to `feat/ms4-frontend-cleanup` before Phase 2. Docker runtime rebuilt successfully without its runtime cache; 18 pinned Node/Linux web Pulumi tests passed and the npm audit passed. No Docker/Pulumi/dependency changes are required. [Publication scope and evidence](evidence/phase1-2026-11-30/DEPLOYMENT_REVIEW.md). This authorizes the branch push only; Phase 2 and cloud deployment remain unstarted.

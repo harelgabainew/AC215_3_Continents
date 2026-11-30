@@ -1,0 +1,29 @@
+
+> antagonist-web@0.1.0 test:browser
+> playwright test --retries=0 --reporter=list --grep=visual baseline|refresh resumes --update-snapshots --output=C:/Users/gabai/.codex/tmp/ms4-phase1-win-update
+
+
+Running 4 tests using 2 workers
+
+node.exe : (node:18408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18408) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data Science\the-antagonist\apps\web\tests\e2e\snapshots\desktop\win32\input.png is re-generated, writing actual.
+  ok 1 [desktop] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (3.2s)
+  ok 2 [desktop] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (3.3s)
+(node:12120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data Science\the-antagonist\apps\web\tests\e2e\snapshots\mobile\win32\input.png is re-generated, writing actual.
+  ok 3 [mobile] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (1.5s)
+  ok 4 [mobile] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.9s)
+
+  4 passed (7.2s)

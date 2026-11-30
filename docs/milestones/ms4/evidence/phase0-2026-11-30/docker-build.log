@@ -1,0 +1,989 @@
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:2 char:1
++ docker build --target build -f apps/web/Dockerfile -t antagonist-ms4- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.51kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for 
+docker.io/library/node:22.23.3-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for 
+docker.io/library/node:22.23.3-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#2 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 560B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM 
+docker.io/library/node:22.23.3-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+#5 resolve 
+docker.io/library/node:22.23.3-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 
+0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 2.73MB 2.6s done
+#6 DONE 2.6s
+
+#7 [build 2/8] WORKDIR /app/apps/web
+#7 CACHED
+
+#8 [build 3/8] COPY apps/web/package.json apps/web/package-lock.json ./
+#8 DONE 0.1s
+
+#9 [build 4/8] RUN npm ci --no-audit --no-fund
+#9 13.72 
+#9 13.72 added 294 packages in 13s
+#9 13.72 npm notice
+#9 13.72 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#9 13.72 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 13.72 npm notice To update run: npm install -g npm@12.2.3
+#9 13.72 npm notice
+#9 DONE 14.4s
+
+#10 [build 5/8] COPY apps/web ./
+#10 DONE 0.2s
+
+#11 [build 6/8] COPY tests/fixtures/jev/responses.json /app/tests/fixtures/jev/responses.json
+#11 DONE 0.0s
+
+#12 [build 7/8] COPY packages/contracts/schemas /app/packages/contracts/schemas
+#12 DONE 0.0s
+
+#13 [build 8/8] RUN if [ "full" = full ]; then npm run check;     elif [ "full" = build ]; then npm run build;     
+else echo "WEB_GATE must be full or build" >&2; exit 1; fi
+#13 0.262 
+#13 0.262 > antagonist-web@0.1.0 check
+#13 0.262 > npm run contracts:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm 
+run build
+#13 0.262 
+#13 0.325 
+#13 0.325 > antagonist-web@0.1.0 contracts:check
+#13 0.325 > node scripts/contracts.mjs --check
+#13 0.325 
+#13 0.687 
+#13 0.687 > antagonist-web@0.1.0 format:check
+#13 0.687 > oxfmt --check
+#13 0.687 
+#13 0.846 Checking formatting...
+#13 0.846 
+#13 1.066 All matched files use the correct format.
+#13 1.066 Finished in 341ms on 102 files using 32 threads.
+#13 1.199 
+#13 1.199 > antagonist-web@0.1.0 lint
+#13 1.199 > oxlint --deny-warnings
+#13 1.199 
+#13 1.971 Found 0 warnings and 0 errors.
+#13 1.971 Finished in 738ms on 92 files with 208 rules using 32 threads.
+#13 2.053 
+#13 2.053 > antagonist-web@0.1.0 typecheck
+#13 2.053 > tsc --noEmit
+#13 2.053 
+#13 5.233 
+#13 5.233 > antagonist-web@0.1.0 test
+#13 5.233 > node --experimental-strip-types --test tests/*.test.mjs
+#13 5.233 
+#13 5.286 TAP version 13
+#13 5.369 # Subtest: example deduplicates repeated claims while preserving every source
+#13 5.369 ok 1 - example deduplicates repeated claims while preserving every source
+#13 5.370   ---
+#13 5.370   duration_ms: 2.640892
+#13 5.370   type: 'test'
+#13 5.370   ...
+#13 5.370 # Subtest: unknown and adversarial inputs never borrow fixture evidence
+#13 5.371 ok 2 - unknown and adversarial inputs never borrow fixture evidence
+#13 5.371   ---
+#13 5.371   duration_ms: 0.553364
+#13 5.371   type: 'test'
+#13 5.371   ...
+#13 5.371 # Subtest: edits invalidate previous evidence and calculations
+#13 5.371 ok 3 - edits invalidate previous evidence and calculations
+#13 5.372   ---
+#13 5.372   duration_ms: 0.403169
+#13 5.372   type: 'test'
+#13 5.372   ...
+#13 5.373 # Subtest: percentage points and relative percent changes remain distinct
+#13 5.373 ok 4 - percentage points and relative percent changes remain distinct
+#13 5.374   ---
+#13 5.374   duration_ms: 0.307654
+#13 5.374   type: 'test'
+#13 5.374   ...
+#13 5.374 # Subtest: both cases receive identical evidence and cannot cite excluded evidence
+#13 5.374 ok 5 - both cases receive identical evidence and cannot cite excluded evidence
+#13 5.374   ---
+#13 5.374   duration_ms: 0.687777
+#13 5.374   type: 'test'
+#13 5.374   ...
+#13 5.374 # Subtest: custom propositions do not inherit unrelated scripted advocacy
+#13 5.374 ok 6 - custom propositions do not inherit unrelated scripted advocacy
+#13 5.374   ---
+#13 5.374   duration_ms: 0.193796
+#13 5.374   type: 'test'
+#13 5.374   ...
+#13 5.375 # Subtest: every graph edge has real endpoints and original discussion remains traceable
+#13 5.375 ok 7 - every graph edge has real endpoints and original discussion remains traceable
+#13 5.375   ---
+#13 5.375   duration_ms: 0.78435
+#13 5.375   type: 'test'
+#13 5.375   ...
+#13 5.375 # Subtest: empty, oversized and excluded analyses abstain
+#13 5.375 ok 8 - empty, oversized and excluded analyses abstain
+#13 5.375   ---
+#13 5.375   duration_ms: 1.696349
+#13 5.375   type: 'test'
+#13 5.375   ...
+#13 6.439 # Subtest: all recorded argument responses satisfy the browser contract and render
+#13 6.439 ok 9 - all recorded argument responses satisfy the browser contract and render
+#13 6.439   ---
+#13 6.439   duration_ms: 72.678858
+#13 6.439   type: 'test'
+#13 6.439   ...
+#13 6.439 # Subtest: mixed factual results remain separate from the relationship
+#13 6.439 ok 10 - mixed factual results remain separate from the relationship
+#13 6.440   ---
+#13 6.440   duration_ms: 3.702791
+#13 6.440   type: 'test'
+#13 6.440   ...
+#13 6.440 # Subtest: selected C2 evidence never shows C1 calculation or metric
+#13 6.440 ok 11 - selected C2 evidence never shows C1 calculation or metric
+#13 6.440   ---
+#13 6.440   duration_ms: 4.23544
+#13 6.440   type: 'test'
+#13 6.440   ...
+#13 6.440 # Subtest: zero claims, overflow and an unresolved claim remain usable without dummy results
+#13 6.440 ok 12 - zero claims, overflow and an unresolved claim remain usable without dummy results
+#13 6.440   ---
+#13 6.440   duration_ms: 6.604704
+#13 6.440   type: 'test'
+#13 6.440   ...
+#13 6.440 # Subtest: reject invalid graph spans, references, orphan results and fabricated passed gates
+#13 6.440 ok 13 - reject invalid graph spans, references, orphan results and fabricated passed gates
+#13 6.440   ---
+#13 6.440   duration_ms: 1.346197
+#13 6.440   type: 'test'
+#13 6.440   ...
+#13 6.440 # Subtest: passed gates reject unresolved date or subject context
+#13 6.440 ok 14 - passed gates reject unresolved date or subject context
+#13 6.440   ---
+#13 6.440   duration_ms: 0.521836
+#13 6.440   type: 'test'
+#13 6.440   ...
+#13 6.440 # Subtest: original wording and a safe source remain visible after parent edits
+#13 6.440 ok 15 - original wording and a safe source remain visible after parent edits
+#13 6.440   ---
+#13 6.440   duration_ms: 7.558064
+#13 6.440   type: 'test'
+#13 6.440   ...
+#13 6.440 # Subtest: extraction error is explicit and creates no factual verdict
+#13 6.441 ok 16 - extraction error is explicit and creates no factual verdict
+#13 6.441   ---
+#13 6.441   duration_ms: 2.210834
+#13 6.441   type: 'test'
+#13 6.441   ...
+#13 6.456 # (node:584) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+#13 6.456 # (Use `node --trace-warnings ...` to show where the warning was created)
+#13 6.456 # Subtest: requests stay same-origin until a base URL is configured
+#13 6.456 ok 17 - requests stay same-origin until a base URL is configured
+#13 6.456   ---
+#13 6.456   duration_ms: 28.884335
+#13 6.456   type: 'test'
+#13 6.456   ...
+#13 6.456 # Subtest: the Authorization header is sent only with a token provider
+#13 6.456 ok 18 - the Authorization header is sent only with a token provider
+#13 6.456   ---
+#13 6.456   duration_ms: 1.646894
+#13 6.456   type: 'test'
+#13 6.456   ...
+#13 6.457 # Subtest: readiness also carries the token
+#13 6.457 ok 19 - readiness also carries the token
+#13 6.457   ---
+#13 6.457   duration_ms: 1.636828
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: 401 asks the user to sign in again and notifies the gate
+#13 6.457 ok 20 - 401 asks the user to sign in again and notifies the gate
+#13 6.457   ---
+#13 6.457   duration_ms: 2.203701
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: 403 explains the account is not allowed without ending the session
+#13 6.457 ok 21 - 403 explains the account is not allowed without ending the session
+#13 6.457   ---
+#13 6.457   duration_ms: 1.363854
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: a missing token ends the session before any request is sent
+#13 6.457 ok 22 - a missing token ends the session before any request is sent
+#13 6.457   ---
+#13 6.457   duration_ms: 0.97643
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: a failing token provider is a retryable request error
+#13 6.457 ok 23 - a failing token provider is a retryable request error
+#13 6.457   ---
+#13 6.457   duration_ms: 0.647362
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: cancellation and deadlines still apply while the token is pending
+#13 6.457 ok 24 - cancellation and deadlines still apply while the token is pending
+#13 6.457   ---
+#13 6.457   duration_ms: 1.449605
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: a missing app-config.json keeps same-origin requests without sign-in
+#13 6.457 ok 25 - a missing app-config.json keeps same-origin requests without sign-in
+#13 6.457   ---
+#13 6.457   duration_ms: 1.772927
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: a valid app-config.json sets the API origin and Firebase project
+#13 6.457 ok 26 - a valid app-config.json sets the API origin and Firebase project
+#13 6.457   ---
+#13 6.457   duration_ms: 1.031788
+#13 6.457   type: 'test'
+#13 6.457   ...
+#13 6.457 # Subtest: an existing but invalid app-config.json fails closed
+#13 6.457     # Subtest: 0
+#13 6.457     ok 1 - 0
+#13 6.457       ---
+#13 6.457       duration_ms: 0.619441
+#13 6.457       type: 'test'
+#13 6.457       ...
+#13 6.457     # Subtest: 1
+#13 6.458     ok 2 - 1
+#13 6.458       ---
+#13 6.458       duration_ms: 0.644672
+#13 6.458       type: 'test'
+#13 6.458       ...
+#13 6.458     # Subtest: 2
+#13 6.458     ok 3 - 2
+#13 6.458       ---
+#13 6.458       duration_ms: 0.572158
+#13 6.458       type: 'test'
+#13 6.458       ...
+#13 6.458     # Subtest: 3
+#13 6.458     ok 4 - 3
+#13 6.458       ---
+#13 6.458       duration_ms: 0.532878
+#13 6.458       type: 'test'
+#13 6.458       ...
+#13 6.458     # Subtest: 4
+#13 6.458     ok 5 - 4
+#13 6.458       ---
+#13 6.458       duration_ms: 0.551062
+#13 6.458       type: 'test'
+#13 6.458       ...
+#13 6.458     # Subtest: 5
+#13 6.459     ok 6 - 5
+#13 6.459       ---
+#13 6.459       duration_ms: 0.572642
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     # Subtest: 6
+#13 6.459     ok 7 - 6
+#13 6.459       ---
+#13 6.459       duration_ms: 0.427372
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     # Subtest: 7
+#13 6.459     ok 8 - 7
+#13 6.459       ---
+#13 6.459       duration_ms: 0.319382
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     # Subtest: 8
+#13 6.459     ok 9 - 8
+#13 6.459       ---
+#13 6.459       duration_ms: 0.309929
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     # Subtest: 9
+#13 6.459     ok 10 - 9
+#13 6.459       ---
+#13 6.459       duration_ms: 0.402266
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     # Subtest: 10
+#13 6.459     ok 11 - 10
+#13 6.459       ---
+#13 6.459       duration_ms: 0.199999
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     # Subtest: 11
+#13 6.459     ok 12 - 11
+#13 6.459       ---
+#13 6.459       duration_ms: 0.163429
+#13 6.459       type: 'test'
+#13 6.459       ...
+#13 6.459     1..12
+#13 6.459 ok 27 - an existing but invalid app-config.json fails closed
+#13 6.459   ---
+#13 6.459   duration_ms: 6.538036
+#13 6.459   type: 'test'
+#13 6.459   ...
+#13 6.459 # Subtest: sign-in errors are explained, except when the user closes the popup
+#13 6.459 ok 28 - sign-in errors are explained, except when the user closes the popup
+#13 6.459   ---
+#13 6.459   duration_ms: 0.3143
+#13 6.459   type: 'test'
+#13 6.459   ...
+#13 6.459 # Subtest: the gate renders nothing until configuration loads, then the header is unchanged without sign-in
+#13 6.459 ok 29 - the gate renders nothing until configuration loads, then the header is unchanged without sign-in
+#13 6.459   ---
+#13 6.459   duration_ms: 355.846233
+#13 6.459   type: 'test'
+#13 6.459   ...
+#13 6.459 # Subtest: live browser evaluation cannot forward labels or prior answers from a case file
+#13 6.459 ok 30 - live browser evaluation cannot forward labels or prior answers from a case file
+#13 6.459   ---
+#13 6.459   duration_ms: 1.567621
+#13 6.459   type: 'test'
+#13 6.459   ...
+#13 6.460 # Subtest: live browser evaluation requires an explicit opt-in and rejects remote targets before browser 
+launch
+#13 6.460 ok 31 - live browser evaluation requires an explicit opt-in and rejects remote targets before browser launch
+#13 6.460   ---
+#13 6.460   duration_ms: 2.325822
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: live browser case selection rejects ambiguous identities and forward reply links
+#13 6.460 ok 32 - live browser case selection rejects ambiguous identities and forward reply links
+#13 6.460   ---
+#13 6.460   duration_ms: 0.24439
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: finished jobs never read as still processing
+#13 6.460 ok 33 - finished jobs never read as still processing
+#13 6.460   ---
+#13 6.460   duration_ms: 3.725494
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: a partial job names synthesis being off once, not as skipped steps
+#13 6.460 ok 34 - a partial job names synthesis being off once, not as skipped steps
+#13 6.460   ---
+#13 6.460   duration_ms: 1.598498
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: a partial job with every step done explains the incomplete results
+#13 6.460 ok 35 - a partial job with every step done explains the incomplete results
+#13 6.460   ---
+#13 6.460   duration_ms: 1.036587
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: a partial job without a known cause still says it finished
+#13 6.460 ok 36 - a partial job without a known cause still says it finished
+#13 6.460   ---
+#13 6.460   duration_ms: 1.7556
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: discussion contracts preserve complete sources and accept partial facts or complete role receipts
+#13 6.460 ok 37 - discussion contracts preserve complete sources and accept partial facts or complete role receipts
+#13 6.460   ---
+#13 6.460   duration_ms: 13.193384
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: request validation rejects reply graph defects, excessive input, unknown fields and invalid 
+calendars
+#13 6.460 ok 38 - request validation rejects reply graph defects, excessive input, unknown fields and invalid calendars
+#13 6.460   ---
+#13 6.460   duration_ms: 0.859327
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: browser guard rejects wrong ownership, spans, factual receipts, role provenance and citation 
+claims
+#13 6.460 ok 39 - browser guard rejects wrong ownership, spans, factual receipts, role provenance and citation claims
+#13 6.460   ---
+#13 6.460   duration_ms: 5.225579
+#13 6.460   type: 'test'
+#13 6.460   ...
+#13 6.460 # Subtest: job receipts require all ordered stages and truthful completion and time context
+#13 6.461 ok 40 - job receipts require all ordered stages and truthful completion and time context
+#13 6.461   ---
+#13 6.461   duration_ms: 4.43748
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: Unicode mention offsets are code points and unbound relationships cannot acquire attributed 
+citations
+#13 6.461 ok 41 - Unicode mention offsets are code points and unbound relationships cannot acquire attributed citations
+#13 6.461   ---
+#13 6.461   duration_ms: 21.560664
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: monotonic revision guard cannot install stale, changed-input or cross-job polls
+#13 6.461 ok 42 - monotonic revision guard cannot install stale, changed-input or cross-job polls
+#13 6.461   ---
+#13 6.461   duration_ms: 0.67606
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: progressive source evidence advances until assembly then freezes for role generation
+#13 6.461 ok 43 - progressive source evidence advances until assembly then freezes for role generation
+#13 6.461   ---
+#13 6.461   duration_ms: 0.427689
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: eligible ERE remains source-local context and malformed nested statistical evidence is rejected
+#13 6.461 ok 44 - eligible ERE remains source-local context and malformed nested statistical evidence is rejected
+#13 6.461   ---
+#13 6.461   duration_ms: 10.32097
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: live discussion cannot use demo edit state or accept single-claim receipts
+#13 6.461 ok 45 - live discussion cannot use demo edit state or accept single-claim receipts
+#13 6.461   ---
+#13 6.461   duration_ms: 0.380638
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: render retains every source, distinct facts, all relationships, unavailable synthesis and inert 
+text
+#13 6.461 ok 46 - render retains every source, distinct facts, all relationships, unavailable synthesis and inert text
+#13 6.461   ---
+#13 6.461   duration_ms: 17.078097
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: completed processing retains nested extraction uncertainty without changing factual verdicts
+#13 6.461 ok 47 - completed processing retains nested extraction uncertainty without changing factual verdicts
+#13 6.461   ---
+#13 6.461   duration_ms: 12.815289
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: discussion transport uses authorized job endpoints and preserves source payloads
+#13 6.461 ok 48 - discussion transport uses authorized job endpoints and preserves source payloads
+#13 6.461   ---
+#13 6.461   duration_ms: 15.885047
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: discussion client rejects a foreign job or input and never falls back after HTTP failure
+#13 6.461 ok 49 - discussion client rejects a foreign job or input and never falls back after HTTP failure
+#13 6.461   ---
+#13 6.461   duration_ms: 2.248267
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: contextual selection preserves two supported claims and an unassessed inference
+#13 6.461 ok 50 - contextual selection preserves two supported claims and an unassessed inference
+#13 6.461   ---
+#13 6.461   duration_ms: 28.335478
+#13 6.461   type: 'test'
+#13 6.461   ...
+#13 6.461 # Subtest: service failure and unsupported outcomes keep factual results available
+#13 6.462 ok 51 - service failure and unsupported outcomes keep factual results available
+#13 6.462   ---
+#13 6.462   duration_ms: 4.259123
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: reject unsafe or mismatched diagnostic envelopes without accepting causal claims
+#13 6.462 ok 52 - reject unsafe or mismatched diagnostic envelopes without accepting causal claims
+#13 6.462   ---
+#13 6.462   duration_ms: 9.332257
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: validate every displayed statistical field and model-selection invariant
+#13 6.462 ok 53 - validate every displayed statistical field and model-selection invariant
+#13 6.462   ---
+#13 6.462   duration_ms: 4.408417
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: compare BIC without rounding away decimal precision
+#13 6.462 ok 54 - compare BIC without rounding away decimal precision
+#13 6.462   ---
+#13 6.462   duration_ms: 0.448124
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: stated increase or decrease does not change the mapped economic metric
+#13 6.462 ok 55 - stated increase or decrease does not change the mapped economic metric
+#13 6.462   ---
+#13 6.462   duration_ms: 0.320639
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: local blocked, unsupported and unavailable assessments need no envelope
+#13 6.462 ok 56 - local blocked, unsupported and unavailable assessments need no envelope
+#13 6.462   ---
+#13 6.462   duration_ms: 2.249718
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: digit grouping keeps every digit and the sign
+#13 6.462 ok 57 - digit grouping keeps every digit and the sign
+#13 6.462   ---
+#13 6.462   duration_ms: 1.672742
+#13 6.462   type: 'test'
+#13 6.462   ...
+#13 6.462 # Subtest: period labels follow the series frequency
+#13 6.463 ok 58 - period labels follow the series frequency
+#13 6.463   ---
+#13 6.463   duration_ms: 41.637336
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: two observations of one series give a plain reading; the change only for change checks
+#13 6.463 ok 59 - two observations of one series give a plain reading; the change only for change checks
+#13 6.463   ---
+#13 6.463   duration_ms: 5.081845
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: other shapes fall back to the full evidence
+#13 6.463 ok 60 - other shapes fall back to the full evidence
+#13 6.463   ---
+#13 6.463   duration_ms: 0.277672
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: plain verdict sentences only for decided, calculated checks
+#13 6.463 ok 61 - plain verdict sentences only for decided, calculated checks
+#13 6.463   ---
+#13 6.463   duration_ms: 0.164825
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # (node:626) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+#13 6.463 # (Use `node --trace-warnings ...` to show where the warning was created)
+#13 6.463 # Subtest: historical reference date and time zone travel with the claim
+#13 6.463 ok 62 - historical reference date and time zone travel with the claim
+#13 6.463   ---
+#13 6.463   duration_ms: 35.51824
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: analysis and readiness deadlines abort requests with a distinct retryable error
+#13 6.463     # Subtest: 330000
+#13 6.463     ok 1 - 330000
+#13 6.463       ---
+#13 6.463       duration_ms: 19.220364
+#13 6.463       type: 'test'
+#13 6.463       ...
+#13 6.463     # Subtest: 180000
+#13 6.463     ok 2 - 180000
+#13 6.463       ---
+#13 6.463       duration_ms: 0.59838
+#13 6.463       type: 'test'
+#13 6.463       ...
+#13 6.463     1..2
+#13 6.463 ok 63 - analysis and readiness deadlines abort requests with a distinct retryable error
+#13 6.463   ---
+#13 6.463   duration_ms: 20.514113
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: the deadline also covers a stalled response body
+#13 6.463 ok 64 - the deadline also covers a stalled response body
+#13 6.463   ---
+#13 6.463   duration_ms: 1.04701
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: completed requests release their deadline and cancelled requests never start
+#13 6.463 ok 65 - completed requests release their deadline and cancelled requests never start
+#13 6.463   ---
+#13 6.463   duration_ms: 2.008818
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: submits only one trimmed claim to the same-origin API and preserves the response
+#13 6.463 ok 66 - submits only one trimmed claim to the same-origin API and preserves the response
+#13 6.463   ---
+#13 6.463   duration_ms: 2.117759
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: an unresolved claim is a successful receipt, not a request error or a demo verdict
+#13 6.463 ok 67 - an unresolved claim is a successful receipt, not a request error or a demo verdict
+#13 6.463   ---
+#13 6.463   duration_ms: 1.213673
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: annual analyses retain all observations and decimal strings
+#13 6.463 ok 68 - annual analyses retain all observations and decimal strings
+#13 6.463   ---
+#13 6.463   duration_ms: 1.383373
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.463 # Subtest: empty and oversized claims never leave the browser
+#13 6.463 ok 69 - empty and oversized claims never leave the browser
+#13 6.463   ---
+#13 6.463   duration_ms: 0.452138
+#13 6.463   type: 'test'
+#13 6.463   ...
+#13 6.464 # Subtest: HTTP errors remain request failures and never become fixture analyses
+#13 6.464     # Subtest: 422
+#13 6.464     ok 1 - 422
+#13 6.464       ---
+#13 6.464       duration_ms: 0.757107
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 501
+#13 6.464     ok 2 - 501
+#13 6.464       ---
+#13 6.464       duration_ms: 0.458138
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 503
+#13 6.464     ok 3 - 503
+#13 6.464       ---
+#13 6.464       duration_ms: 0.402075
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 502
+#13 6.464     ok 4 - 502
+#13 6.464       ---
+#13 6.464       duration_ms: 0.685919
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 504
+#13 6.464     ok 5 - 504
+#13 6.464       ---
+#13 6.464       duration_ms: 0.476518
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 500
+#13 6.464     ok 6 - 500
+#13 6.464       ---
+#13 6.464       duration_ms: 0.473225
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     1..6
+#13 6.464 ok 70 - HTTP errors remain request failures and never become fixture analyses
+#13 6.464   ---
+#13 6.464   duration_ms: 3.87814
+#13 6.464   type: 'test'
+#13 6.464   ...
+#13 6.464 # Subtest: a disconnected service produces a retryable request error
+#13 6.464 ok 71 - a disconnected service produces a retryable request error
+#13 6.464   ---
+#13 6.464   duration_ms: 0.438312
+#13 6.464   type: 'test'
+#13 6.464   ...
+#13 6.464 # Subtest: rejects HTML, incompatible contracts, and responses for a different claim
+#13 6.464     # Subtest: 0
+#13 6.464     ok 1 - 0
+#13 6.464       ---
+#13 6.464       duration_ms: 0.63891
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 1
+#13 6.464     ok 2 - 1
+#13 6.464       ---
+#13 6.464       duration_ms: 1.35116
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 2
+#13 6.464     ok 3 - 2
+#13 6.464       ---
+#13 6.464       duration_ms: 0.829109
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 3
+#13 6.464     ok 4 - 3
+#13 6.464       ---
+#13 6.464       duration_ms: 1.57409
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 4
+#13 6.464     ok 5 - 4
+#13 6.464       ---
+#13 6.464       duration_ms: 1.094105
+#13 6.464       type: 'test'
+#13 6.464       ...
+#13 6.464     # Subtest: 5
+#13 6.465     ok 6 - 5
+#13 6.465       ---
+#13 6.465       duration_ms: 0.922224
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 6
+#13 6.465     ok 7 - 6
+#13 6.465       ---
+#13 6.465       duration_ms: 0.489102
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 7
+#13 6.465     ok 8 - 7
+#13 6.465       ---
+#13 6.465       duration_ms: 0.544002
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 8
+#13 6.465     ok 9 - 8
+#13 6.465       ---
+#13 6.465       duration_ms: 0.73343
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 9
+#13 6.465     ok 10 - 9
+#13 6.465       ---
+#13 6.465       duration_ms: 0.92559
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 10
+#13 6.465     ok 11 - 10
+#13 6.465       ---
+#13 6.465       duration_ms: 0.479031
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 11
+#13 6.465     ok 12 - 11
+#13 6.465       ---
+#13 6.465       duration_ms: 0.44313
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     # Subtest: 12
+#13 6.465     ok 13 - 12
+#13 6.465       ---
+#13 6.465       duration_ms: 0.54787
+#13 6.465       type: 'test'
+#13 6.465       ...
+#13 6.465     1..13
+#13 6.465 ok 72 - rejects HTML, incompatible contracts, and responses for a different claim
+#13 6.465   ---
+#13 6.465   duration_ms: 13.138042
+#13 6.465   type: 'test'
+#13 6.465   ...
+#13 6.466 # Subtest: cancellation interrupts a pending request instead of returning an error verdict
+#13 6.466 ok 73 - cancellation interrupts a pending request instead of returning an error verdict
+#13 6.466   ---
+#13 6.466   duration_ms: 0.447772
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: a response that arrives after cancellation cannot become a successful receipt
+#13 6.466 ok 74 - a response that arrives after cancellation cannot become a successful receipt
+#13 6.466   ---
+#13 6.466   duration_ms: 0.336747
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: readiness requires the service to confirm live mode
+#13 6.466     # Subtest: {"ready":true,"mode":"live"}
+#13 6.466     ok 1 - {"ready":true,"mode":"live"}
+#13 6.466       ---
+#13 6.466       duration_ms: 0.349508
+#13 6.466       type: 'test'
+#13 6.466       ...
+#13 6.466     # Subtest: {"ready":false,"mode":"live"}
+#13 6.466     ok 2 - {"ready":false,"mode":"live"}
+#13 6.466       ---
+#13 6.466       duration_ms: 0.399764
+#13 6.466       type: 'test'
+#13 6.466       ...
+#13 6.466     # Subtest: {"ready":true,"mode":"fixture"}
+#13 6.466     ok 3 - {"ready":true,"mode":"fixture"}
+#13 6.466       ---
+#13 6.466       duration_ms: 0.232641
+#13 6.466       type: 'test'
+#13 6.466       ...
+#13 6.466     1..3
+#13 6.466 ok 75 - readiness requires the service to confirm live mode
+#13 6.466   ---
+#13 6.466   duration_ms: 1.424235
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: resolved dates disclose the clock and do not imply historical vintage data
+#13 6.466 ok 76 - resolved dates disclose the clock and do not imply historical vintage data
+#13 6.466   ---
+#13 6.466   duration_ms: 29.922042
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: authoritative outcomes and non-decisions have distinct labels
+#13 6.466 ok 77 - authoritative outcomes and non-decisions have distinct labels
+#13 6.466   ---
+#13 6.466   duration_ms: 0.197769
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: renders deterministic evidence and separate candidate reranking provenance
+#13 6.466 ok 78 - renders deterministic evidence and separate candidate reranking provenance
+#13 6.466   ---
+#13 6.466   duration_ms: 4.382288
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: rejects malformed reranking provenance while accepting explicit fallback
+#13 6.466 ok 79 - rejects malformed reranking provenance while accepting explicit fallback
+#13 6.466   ---
+#13 6.466   duration_ms: 0.449813
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: ambiguous claims show clarification without a fabricated interpretation, evidence or calculation
+#13 6.466 ok 80 - ambiguous claims show clarification without a fabricated interpretation, evidence or calculation
+#13 6.466   ---
+#13 6.466   duration_ms: 1.500083
+#13 6.466   type: 'test'
+#13 6.466   ...
+#13 6.466 # Subtest: opinion wording remains an unresolved backend result instead of becoming an opinion classification
+#13 6.467 ok 81 - opinion wording remains an unresolved backend result instead of becoming an opinion classification
+#13 6.467   ---
+#13 6.467   duration_ms: 1.899805
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: missing values, zero and decimal precision are preserved without recomputing
+#13 6.467 ok 82 - missing values, zero and decimal precision are preserved without recomputing
+#13 6.467   ---
+#13 6.467   duration_ms: 7.897944
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: annual means show all 24 observations and link every calculation input
+#13 6.467 ok 83 - annual means show all 24 observations and link every calculation input
+#13 6.467   ---
+#13 6.467   duration_ms: 25.370205
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: provenance keeps per-observation acquisition and revision metadata
+#13 6.467 ok 84 - provenance keeps per-observation acquisition and revision metadata
+#13 6.467   ---
+#13 6.467   duration_ms: 4.909783
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: source links allow only web URLs and submitted markup is escaped
+#13 6.467 ok 85 - source links allow only web URLs and submitted markup is escaped
+#13 6.467   ---
+#13 6.467   duration_ms: 5.310078
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: extended thresholds disclose their interpretation and reject malformed checks
+#13 6.467 ok 86 - extended thresholds disclose their interpretation and reject malformed checks
+#13 6.467   ---
+#13 6.467   duration_ms: 11.252635
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: two-series evidence identifies both series beside their dates
+#13 6.467 ok 87 - two-series evidence identifies both series beside their dates
+#13 6.467   ---
+#13 6.467   duration_ms: 3.907712
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: live claim review retains the original controls and compact evidence row
+#13 6.467 ok 88 - live claim review retains the original controls and compact evidence row
+#13 6.467   ---
+#13 6.467   duration_ms: 18.749324
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: evidence map renders the original source, claim, evidence/calculation and question layout
+#13 6.467 ok 89 - evidence map renders the original source, claim, evidence/calculation and question layout
+#13 6.467   ---
+#13 6.467   duration_ms: 1.446946
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: graph references actual observations, has no dangling edges and does not invent missing evidence
+#13 6.467 ok 90 - graph references actual observations, has no dangling edges and does not invent missing evidence
+#13 6.467   ---
+#13 6.467   duration_ms: 0.863835
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: filters distinguish a missing conclusion from a refuted claim
+#13 6.467 ok 91 - filters distinguish a missing conclusion from a refuted claim
+#13 6.467   ---
+#13 6.467   duration_ms: 0.124237
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: inclusion changes both selected evidence pools without changing verdict or observations
+#13 6.467 ok 92 - inclusion changes both selected evidence pools without changing verdict or observations
+#13 6.467   ---
+#13 6.467   duration_ms: 4.333696
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: compact summaries retain missing values and annual context without recomputing
+#13 6.467 ok 93 - compact summaries retain missing values and annual context without recomputing
+#13 6.467   ---
+#13 6.467   duration_ms: 0.170696
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: Perspectives stays accessible with its controls and accurate backend gaps
+#13 6.467 ok 94 - Perspectives stays accessible with its controls and accurate backend gaps
+#13 6.467   ---
+#13 6.467   duration_ms: 2.887876
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.467 # Subtest: mode switches discard evidence and reject late live results
+#13 6.467 ok 95 - mode switches discard evidence and reject late live results
+#13 6.467   ---
+#13 6.467   duration_ms: 1.482131
+#13 6.467   type: 'test'
+#13 6.467   ...
+#13 6.468 # Subtest: rechecking preserves original input and inclusion while replacing evidence
+#13 6.468 ok 96 - rechecking preserves original input and inclusion while replacing evidence
+#13 6.468   ---
+#13 6.468   duration_ms: 0.197232
+#13 6.468   type: 'test'
+#13 6.468   ...
+#13 6.468 # Subtest: editing input and starting again cannot retain a previous verdict
+#13 6.468 ok 97 - editing input and starting again cannot retain a previous verdict
+#13 6.468   ---
+#13 6.468   duration_ms: 0.240764
+#13 6.468   type: 'test'
+#13 6.468   ...
+#13 6.468 # Subtest: a submitted claim waits on Claims & evidence until its result arrives
+#13 6.468 ok 98 - a submitted claim waits on Claims & evidence until its result arrives
+#13 6.468   ---
+#13 6.468   duration_ms: 0.268998
+#13 6.468   type: 'test'
+#13 6.468   ...
+#13 6.468 1..98
+#13 6.468 # tests 134
+#13 6.468 # suites 0
+#13 6.468 # pass 134
+#13 6.468 # fail 0
+#13 6.468 # cancelled 0
+#13 6.468 # skipped 0
+#13 6.468 # todo 0
+#13 6.468 # duration_ms 1199.904696
+#13 6.543 
+#13 6.543 > antagonist-web@0.1.0 build
+#13 6.543 > vinext build
+#13 6.543 
+#13 6.784 
+#13 6.784   vinext build  (Vite 8.1.6)
+#13 6.784 
+#13 6.979 [1/5] analyze client references...
+#13 7.012 [2K
+transforming...✓ 216 modules transformed.
+#13 7.405 rendering chunks...
+#13 7.410 ✓ built in 430ms
+#13 7.412 [2/5] analyze server references...
+#13 7.428 [2K
+transforming...✓ 375 modules transformed.
+#13 7.881 rendering chunks...
+#13 7.883 ✓ built in 470ms
+#13 7.884 [3/5] build rsc environment...
+#13 7.898 [2K
+transforming...✓ 213 modules transformed.
+#13 8.225 rendering chunks...
+#13 8.269 computing gzip size...
+#13 8.280 ✓ built in 395ms
+#13 8.282 [4/5] build client environment...
+#13 8.298 [2K
+transforming...✓ 2177 modules transformed.
+#13 9.441 rendering chunks...
+#13 9.487 computing gzip size...
+#13 9.494 ✓ built in 1.21s
+#13 9.496 [5/5] build ssr environment...
+#13 9.510 [2K
+transforming...✓ 378 modules transformed.
+#13 9.803 rendering chunks...
+#13 9.843 computing gzip size...
+#13 9.848 ✓ built in 351ms
+#13 9.850 [0m  Pre-rendering all routes (output: 'export')...
+#13 9.884 [vinext] Production server for prerendering running at http://127.0.0.1:42955
+#13 9.964   Prerendered 2 routes (0 skipped).
+#13 9.966   Discovered 1 CDN warmup path(s).
+#13 9.966 [0m
+#13 9.994   Route (app)
+#13 9.994   ─ ○ /
+#13 9.994 
+#13 9.994   ○ Static
+#13 9.994 
+#13 9.994   ○ Routes marked static were confirmed by speculative prerender (attempted render
+#13 9.994     succeeded without dynamic API usage).
+#13 9.994 
+#13 9.994   Build complete. Run `vinext start` to start the production server.
+#13 9.994 
+#13 DONE 10.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 15.2s done
+#14 exporting manifest sha256:90e173dad741983df60dec31c1864d60aa8f082289cbd341c2c8f66f80c4642f 0.0s done
+#14 exporting config sha256:02d4bd2016d83fc73704fd3ec67fb3078b11b123aaa92862ca286d038c91b419 done
+#14 exporting attestation manifest sha256:e9977064d83fd27b19f04cbbcc8d1ff731ceaf241d7c7ccccfe41e50e9582961 0.0s done
+#14 exporting manifest list sha256:ee97e2dd0887ce703783ef90b755e18b6fe9c4815586e3039ecca8a5cc2c4ccd done
+#14 naming to docker.io/library/antagonist-ms4-phase0-build:e72a3be done
+#14 unpacking to docker.io/library/antagonist-ms4-phase0-build:e72a3be
+#14 unpacking to docker.io/library/antagonist-ms4-phase0-build:e72a3be 5.1s done
+#14 DONE 20.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/9540c56hguordqbmms0u3z364

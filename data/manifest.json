@@ -5910,6 +5910,91 @@
       "bytes": 190860
     },
     {
+      "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/capture-results.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "96afc2a4a8ea384c2ac3421509a98a15c6d0424b23d8e16a11c08abcf3de3b96",
+      "bytes": 3648
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/preservation-check.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "574ead263aab10141ea89a816ff4ff8b18ed7ecac8bf93260768733ef7a4d048",
+      "bytes": 74
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/preserved-files.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "342abf75b9a7d93c047ed634071ba355762694d4b5608d9872d51d2e7dcafa23",
+      "bytes": 313999
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/capture-results.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "3d55321b945a416e6cbf1ed833a696257e960d6463936d685b798e95f2a1f28d",
+      "bytes": 4262
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/live-claim-response.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "e6985eaf379e6b70cfe396d93ff3f3debbfa7b67c3ac84b48abe5b5f74d49360",
+      "bytes": 14428
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/live-claim-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c84de28803dc6ab1e5e429b23141772daabc91374e561ff4423b3a8cfccdf40a",
+      "bytes": 660
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/local-health.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a54f4626ca5559ee2fca5711cc33372c224908c72f35e775e840d0069936e8a7",
+      "bytes": 4125
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/phase0-preserved.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4dc8a5b3917526636334dfeab684cf9ef0814cdc8e3afc25e41d9e7c76562a79",
+      "bytes": 4037,
+      "records": 22
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/preservation-check.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "06b7c8535ea9c24532d2853fca3fd15293daf8709a20075d45404459faecd27c",
+      "bytes": 166
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/replay-live-claim-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f24af6fcd990bf2bbee7fe2fe2735effd4be9fc0ecfe4406b8efe24f0a79f72a",
+      "bytes": 268
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/runtime-image-browser.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "91ef43c173de97ceb9d74d1582dc1391f9751efd78b3dec7dc2dcb23e513b459",
+      "bytes": 171
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase1-2026-11-30/runtime-image-smoke.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bd9a4bbdfccce42d0358f8ec7d2c649bc2c022d4d70fda3911e1465f1400d165",
+      "bytes": 785
+    },
+    {
       "path": "docs/milestones/ms4/evidence/relative-month-integration-2026-11-19/after-container.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",

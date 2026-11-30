@@ -27,6 +27,7 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await analyze(page, ereReceipt());
+  await expect(page.getByRole('tab', { name: 'Evidence map' })).toHaveCount(0);
   await expect(
     page.locator('[aria-labelledby="argument-C1"] .verdict'),
   ).toContainText('Supported');
@@ -70,6 +71,13 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   await expect(
     page.getByRole('dialog').locator('.live-review'),
   ).not.toContainText('Consumer Price Index');
+  await page.keyboard.press('Escape');
+  await page
+    .getByRole('button', { name: 'View evidence for C1', exact: true })
+    .click();
+  await expect(page.getByRole('dialog').locator('.live-review')).toContainText(
+    'Consumer Price Index',
+  );
   await page.keyboard.press('Escape');
   await page
     .getByRole('button', { name: 'Edit argument', exact: true })

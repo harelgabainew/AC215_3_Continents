@@ -1,0 +1,15 @@
+
+> antagonist-web@0.1.0 test:browser
+> playwright test --retries=0 --reporter=list --grep=visual baseline|refresh resumes --update-snapshots
+
+
+Running 4 tests using 2 workers
+
+/app/apps/web/tests/e2e/snapshots/desktop/linux/input.png is re-generated, writing actual.
+  ✓  2 [desktop] › tests/e2e/discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.9s)
+  ✓  1 [desktop] › tests/e2e/workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (2.0s)
+/app/apps/web/tests/e2e/snapshots/mobile/linux/input.png is re-generated, writing actual.
+  ✓  4 [mobile] › tests/e2e/workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (1.3s)
+  ✓  3 [mobile] › tests/e2e/discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.5s)
+
+  4 passed (5.8s)

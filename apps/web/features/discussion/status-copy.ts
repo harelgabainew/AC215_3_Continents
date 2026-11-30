@@ -38,6 +38,25 @@ const sentenceList = (items: string[]) =>
     ? (items[0] ?? '')
     : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
 
+function stageLabel(id: string): string {
+  if (id.startsWith('classify:')) return 'Understanding input';
+  if (id.startsWith('verify:')) return 'Checking facts';
+  if (id === 'assemble') return 'Bringing the evidence together';
+  if (id === 'support' || id === 'oppose') return 'Preparing cases';
+  if (id === 'arbiter') return 'Preparing assessment';
+  return 'Processing the discussion';
+}
+
+/** Describe only stages the server says are running, including concurrent work. */
+function activeStageSummary(stages: readonly Stage[]): string {
+  const labels = [
+    ...new Set(
+      stages.filter((s) => s.status === 'running').map((s) => stageLabel(s.id)),
+    ),
+  ];
+  return labels.length ? labels.join(' · ') : 'Waiting for the next step';
+}
+
 /** What is missing from a job that finished with gaps, most specific first. */
 export function discussionGaps(job: StatusJob): string[] {
   const gaps: string[] = [];
@@ -87,7 +106,7 @@ export function discussionStatusSummary(job: StatusJob): string {
     case 'queued':
       return 'Waiting for the server to start. This page updates automatically.';
     case 'running':
-      return 'Running on the server. Evidence appears below as each step finishes, and this page updates automatically.';
+      return `${activeStageSummary(job.stages)}. Evidence appears below as it becomes available. This page updates automatically.`;
     case 'cancel_requested':
       return 'Stopping the job. Evidence finished so far is kept.';
     case 'completed':

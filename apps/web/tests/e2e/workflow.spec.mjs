@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { receipt, REFERENCE_CLAIM } from '../live-fixtures.mjs';
+import { LIVE_EXAMPLE } from '../../api/client.ts';
 
 // Deterministic browser fixtures; these never enter the application bundle.
 async function prepare(page, respond = (text) => receipt({}, text)) {
@@ -26,6 +27,45 @@ async function analyze(page) {
     page.getByRole('heading', { name: 'What does the evidence say?' }),
   ).toBeVisible();
 }
+
+test('Claim example restores editable input without submitting and preserves the reference date', async ({
+  page,
+}) => {
+  const submitted = [];
+  let readinessCalls = 0;
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/v1/ready')) readinessCalls++;
+  });
+  await prepare(page);
+  await page.route('**/api/v1/analyze', (route) => {
+    const body = route.request().postDataJSON();
+    submitted.push(body);
+    return route.fulfill({ json: receipt({}, body.text) });
+  });
+  await page
+    .getByText('Reference date for a historical claim', { exact: true })
+    .click();
+  await page.getByLabel('Original claim date (optional)').fill('2024-07-15');
+  const readyBefore = readinessCalls;
+  for (const priorText of ['', 'My previous wording']) {
+    await page.locator('#live-claim').fill(priorText);
+    await page
+      .getByRole('button', { name: 'Load example', exact: true })
+      .click();
+    await expect(page.locator('#live-claim')).toHaveValue(LIVE_EXAMPLE);
+    await expect(page.locator('#live-claim')).toBeFocused();
+  }
+  expect(submitted).toEqual([]);
+  expect(readinessCalls).toBe(readyBefore);
+  await expect(page.getByLabel('Original claim date (optional)')).toHaveValue(
+    '2024-07-15',
+  );
+  await page.locator('#live-claim').fill(REFERENCE_CLAIM);
+  await analyze(page);
+  expect(submitted).toHaveLength(1);
+  expect(submitted[0].text).toBe(REFERENCE_CLAIM);
+  expect(submitted[0].reference_date).toBe('2024-07-15');
+});
 
 test('historical reference survives rechecking and resolved dates are inspectable', async ({
   page,

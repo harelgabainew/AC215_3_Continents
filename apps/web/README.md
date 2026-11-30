@@ -85,7 +85,10 @@ silently dropping claims. There is no fixture fallback.
 
 `ArgumentWorkspace.tsx` shows the original parent argument, each subclaim's own
 factual result, inherited context where needed, and separately asserted relationships.
-**Claim review** and **Evidence map** offer two ways to select a subclaim's evidence.
+**Claim review** is the argument's single evidence view. Each subclaim's
+**View evidence** button opens its own calculation; relationship gates and
+statistical context remain below the claims. The argument Evidence map has been
+removed. The historical non-argument compatibility view and demo keep their maps.
 `LiveClaimReview.tsx` displays only the selected result's observations, calculation,
 interpretation and provenance. It leads with the verdict, one plain sentence and
 **What the data shows** (series, the two dated values and the verifier's change);
@@ -143,6 +146,12 @@ retained). That context is in-sample predictor selection, not causal evidence.
 FRED can revise data. Plain "retail sales" is not a good substitute: it matches
 several FRED series and grounding declines it, and its retail-and-food-services
 reading duplicates the `RSAFS` control, which makes the fit singular.
+
+**Load example** restores this editable Claim text without submitting or resetting
+the historical reference date. **Analyze claim** remains the explicit submission
+action. Both input modes share a compact task heading; the longer explanation is
+under **How Antagonist works**, below the input. Reference-date/time-zone controls
+remain connected and collapsed by default.
 
 Statistical context leads with a plain verdict ("Pattern found" or "No pattern
 found") and one sentence naming the series; a "How this works" tooltip explains
@@ -437,7 +446,10 @@ that a worker or generation provider is configured or deployed.
 2. Review the reference date/time zone and source/aggregate limits. Server token
    limits are authoritative; the browser does not guess tokenization or truncate.
 3. Submit with an idempotency key. The browser polls the returned owned job with
-   bounded backoff and displays actual server stages. No simulated progress runs.
+   bounded backoff. The status sentence describes actual running stages as
+   understanding input, checking facts, bringing evidence together, preparing cases
+   or preparing assessment. Detailed stage counts and IDs remain under
+   **Processing details**; counts are not time estimates. No simulated progress runs.
 4. Inspect every contribution, classification uncertainty, quote/endorsement
    attribution, exact mention binding, independent facts and all source-qualified
    relationships. Unbound engine output remains labelled and cannot become
@@ -447,13 +459,16 @@ that a worker or generation provider is configured or deployed.
    relationships, including the verification engine's separate extraction status
    and uncertainties; factual links open the exact calculation. The classification
    table and processing/provenance details are available in disclosures.
-5. Review supporting/opposing roles and arbiter separately. Rejected/unavailable
+5. Read the arbiter assessment first, followed by supporting/opposing cases. Rejected/unavailable
    role prose is not displayed. Generated interpretation carries its semantic
    review status; structural acceptance is not an accuracy measurement.
-   **Perspectives** uses the same case panels and arbiter layout as the existing
-   app. Its workflow navigation returns to evidence without creating a new job.
+   This is display order only: generation dependencies are unchanged. Pending or
+   unavailable arbiter output remains explicitly incomplete. Workflow navigation
+   returns to evidence without creating a new job.
 6. Open citation buttons for the original source or the exact factual/relationship
-   evidence. Source assertions do not become verified observations. Downloading a
+   evidence. Labels identify the supplied author, contribution position and check;
+   exact registry IDs remain under **Citation details** in the drawer. Source
+   assertions do not become verified observations. Downloading a
    receipt is explicit and includes the user's original text.
 
 `api/discussion-client.ts` reuses the existing Firebase-aware HTTP transport.

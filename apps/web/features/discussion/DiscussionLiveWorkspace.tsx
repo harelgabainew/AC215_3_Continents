@@ -174,20 +174,18 @@ export default function DiscussionLiveWorkspace({
               <div className="row spread discussion-status-heading">
                 <div>
                   <h2>{discussionStatusTitle(job.status)}</h2>
-                  {/* "All steps done" already says a completed job finished. */}
                   <output aria-live="polite" className="small-label">
-                    {job.status === 'completed'
-                      ? ''
-                      : discussionStatusSummary(job)}
+                    {discussionStatusSummary(job)}
                   </output>
                 </div>
               </div>
-              <StageProgress stages={job.stages} status={job.status} />
               <details className="live-disclosure input-option discussion-processing-details">
                 <summary>Processing details</summary>
+                <StageProgress stages={job.stages} status={job.status} />
                 <p className="demo-note">
-                  Stage completion records processing. Report acceptance is
-                  shown separately and does not certify semantic correctness.
+                  Step counts describe completed work, not time remaining.
+                  Report acceptance is shown separately and does not certify
+                  semantic correctness.
                 </p>
                 <ol className="discussion-stages">
                   {job.stages.map((s) => {

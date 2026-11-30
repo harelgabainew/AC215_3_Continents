@@ -1,0 +1,60 @@
+
+> antagonist-web@0.1.0 test:browser
+> playwright test --retries=0 --reporter=list --output=C:/Users/gabai/.codex/tmp/ms4-phase1-win-final
+
+
+Running 36 tests using 2 workers
+
+node.exe : (node:20336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:20336) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   1 [desktop] › tests\e2e\argument-live.spec.mjs:4:1 › opt-in real Jev, RAG and FRED argument through the browser proxy
+  ok  2 [desktop] › tests\e2e\discussion.spec.mjs:53:1 › live mode is explicit and disabled capabilities cannot submit or create live jobs (1.8s)
+  ok  4 [desktop] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.7s)
+  ok  5 [desktop] › tests\e2e\discussion.spec.mjs:334:3 › arbiter stays first and honest when its report is pending (633ms)
+  ok  3 [desktop] › tests\e2e\discussion.spec.mjs:74:1 › submit freezes attributed input, shows server stages and partial facts, and cancels the server job (2.9s)
+  ok  6 [desktop] › tests\e2e\discussion.spec.mjs:334:3 › arbiter stays first and honest when its report is unavailable (595ms)
+  ok  8 [desktop] › tests\e2e\discussion.spec.mjs:431:1 › Load example fills editable live input only and submits that exact discussion once (642ms)
+  -   9 [desktop] › tests\e2e\ere-live.spec.mjs:5:1 › opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy
+  ok 10 [desktop] › tests\e2e\ere.spec.mjs:24:1 › contextual model evidence stays separate from factual verdicts and fits the viewport (823ms)
+  ok 11 [desktop] › tests\e2e\ere.spec.mjs:92:1 › unavailable model service leaves factual evidence usable (457ms)
+  ok  7 [desktop] › tests\e2e\discussion.spec.mjs:381:1 › invalid status response cannot replace verified evidence or create generated prose (2.5s)
+  ok 12 [desktop] › tests\e2e\workflow.spec.mjs:31:1 › Claim example restores editable input without submitting and preserves the reference date (482ms)
+  ok 13 [desktop] › tests\e2e\workflow.spec.mjs:70:1 › historical reference survives rechecking and resolved dates are inspectable (645ms)
+  ok 15 [desktop] › tests\e2e\workflow.spec.mjs:152:1 › edit rechecks, preserves original text, and inclusion changes the shared pool (680ms)
+  ok 14 [desktop] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (1.2s)
+  ok 17 [desktop] › tests\e2e\workflow.spec.mjs:234:1 › new investigation stays in live mode and clears the previous result (440ms)
+  ok 16 [desktop] › tests\e2e\workflow.spec.mjs:194:1 › failed edit and cancellation preserve the last verified result (645ms)
+  ok 18 [desktop] › tests\e2e\workflow.spec.mjs:254:1 › unresolved claims have no invented evidence and work with review filters (512ms)
+(node:51084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  20 [mobile] › tests\e2e\argument-live.spec.mjs:4:1 › opt-in real Jev, RAG and FRED argument through the browser proxy
+  ok 19 [mobile] › tests\e2e\discussion.spec.mjs:53:1 › live mode is explicit and disabled capabilities cannot submit or create live jobs (685ms)
+  ok 22 [mobile] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.4s)
+  ok 23 [mobile] › tests\e2e\discussion.spec.mjs:334:3 › arbiter stays first and honest when its report is pending (542ms)
+  ok 24 [mobile] › tests\e2e\discussion.spec.mjs:334:3 › arbiter stays first and honest when its report is unavailable (509ms)
+  ok 21 [mobile] › tests\e2e\discussion.spec.mjs:74:1 › submit freezes attributed input, shows server stages and partial facts, and cancels the server job (2.7s)
+  ok 26 [mobile] › tests\e2e\discussion.spec.mjs:431:1 › Load example fills editable live input only and submits that exact discussion once (522ms)
+  -  27 [mobile] › tests\e2e\ere-live.spec.mjs:5:1 › opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy
+  ok 28 [mobile] › tests\e2e\ere.spec.mjs:24:1 › contextual model evidence stays separate from factual verdicts and fits the viewport (698ms)
+  ok 29 [mobile] › tests\e2e\ere.spec.mjs:92:1 › unavailable model service leaves factual evidence usable (421ms)
+  ok 25 [mobile] › tests\e2e\discussion.spec.mjs:381:1 › invalid status response cannot replace verified evidence or create generated prose (2.3s)
+  ok 30 [mobile] › tests\e2e\workflow.spec.mjs:31:1 › Claim example restores editable input without submitting and preserves the reference date (466ms)
+  ok 31 [mobile] › tests\e2e\workflow.spec.mjs:70:1 › historical reference survives rechecking and resolved dates are inspectable (610ms)
+  ok 32 [mobile] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (911ms)
+  ok 33 [mobile] › tests\e2e\workflow.spec.mjs:152:1 › edit rechecks, preserves original text, and inclusion changes the shared pool (645ms)
+  ok 35 [mobile] › tests\e2e\workflow.spec.mjs:234:1 › new investigation stays in live mode and clears the previous result (429ms)
+  ok 34 [mobile] › tests\e2e\workflow.spec.mjs:194:1 › failed edit and cancellation preserve the last verified result (581ms)
+  ok 36 [mobile] › tests\e2e\workflow.spec.mjs:254:1 › unresolved claims have no invented evidence and work with review filters (442ms)
+
+  4 skipped
+  32 passed (18.7s)

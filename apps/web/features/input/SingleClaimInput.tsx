@@ -1,9 +1,9 @@
 'use client';
 
-import { checkReadiness, MAX_CLAIM_LENGTH } from '@/api/client';
+import { checkReadiness, LIVE_EXAMPLE, MAX_CLAIM_LENGTH } from '@/api/client';
 import StatusBadge from '@/features/input/StatusBadge';
-import { ArrowRight, Quote } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { ArrowRight, Quote, RotateCcw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 type Connection =
   | { kind: 'checking' }
@@ -31,6 +31,7 @@ export default function SingleClaimInput({
     kind: 'checking',
   });
   const [retry, setRetry] = useState(0);
+  const textarea = useRef<HTMLTextAreaElement>(null);
   const canSubmit = !!text.trim() && text.length <= MAX_CLAIM_LENGTH;
 
   useEffect(() => {
@@ -113,8 +114,19 @@ export default function SingleClaimInput({
               Economic claim
             </label>
           </div>
+          <button
+            type="button"
+            className="text-button source-card-action"
+            onClick={() => {
+              updateText(LIVE_EXAMPLE);
+              textarea.current?.focus();
+            }}
+          >
+            <RotateCcw size={13} /> Load example
+          </button>
         </div>
         <textarea
+          ref={textarea}
           id="live-claim"
           className="source-text"
           placeholder="Paste one person’s argument…"

@@ -20,6 +20,10 @@ import AuthorAvatar from '@/features/input/AuthorAvatar';
 import StatusBadge from '@/features/input/StatusBadge';
 import ERERelationshipEvidence from '@/features/workspace/ERERelationshipEvidence';
 import {
+  discussionCitationLabel,
+  discussionSourceLabel,
+} from './citation-labels';
+import {
   Sheet,
   SheetContent,
   SheetDescription,
@@ -326,9 +330,11 @@ export function SourceDetails({
 function Narrative({
   item,
   onCitation,
+  citationLabels,
 }: {
   item: DiscussionNarrative;
   onCitation: (id: string) => void;
+  citationLabels: ReadonlyMap<string, string>;
 }) {
   return (
     <div className="discussion-narrative">
@@ -338,11 +344,12 @@ function Narrative({
           <button
             type="button"
             className="id-link"
-            aria-label={`Inspect ${id}`}
+            aria-label={`View ${citationLabels.get(id) ?? 'cited evidence'}`}
             key={id}
             onClick={() => onCitation(id)}
           >
-            {id.replaceAll(':', ' · ')} <ArrowRight size={12} />
+            {citationLabels.get(id) ?? 'Cited evidence'}{' '}
+            <ArrowRight size={12} />
           </button>
         ))}
       </div>
@@ -353,10 +360,14 @@ function Role({
   role,
   title,
   onCitation,
+  citationLabels,
+  sources,
 }: {
   role: DiscussionRole;
   title: string;
   onCitation: (id: string) => void;
+  citationLabels: ReadonlyMap<string, string>;
+  sources: readonly SourceRecord[];
 }) {
   return (
     <section
@@ -396,21 +407,39 @@ function Role({
       ) : (
         <>
           {role.summary.map((item, i) => (
-            <Narrative key={i} item={item} onCitation={onCitation} />
+            <Narrative
+              key={i}
+              item={item}
+              onCitation={onCitation}
+              citationLabels={citationLabels}
+            />
           ))}
           <details className="live-disclosure input-option">
             <summary>Assessment of every contribution</summary>
             {role.contributions.map((c) => (
               <article key={c.source_id}>
-                <h4>{c.source_id}</h4>
-                <Narrative item={c.summary} onCitation={onCitation} />
-                <Narrative item={c.assessment} onCitation={onCitation} />
+                <h4>{discussionSourceLabel(c.source_id, sources)}</h4>
+                <Narrative
+                  item={c.summary}
+                  onCitation={onCitation}
+                  citationLabels={citationLabels}
+                />
+                <Narrative
+                  item={c.assessment}
+                  onCitation={onCitation}
+                  citationLabels={citationLabels}
+                />
               </article>
             ))}
           </details>
           <h4>Conclusion and limits</h4>
           {role.conclusion.map((item, i) => (
-            <Narrative key={i} item={item} onCitation={onCitation} />
+            <Narrative
+              key={i}
+              item={item}
+              onCitation={onCitation}
+              citationLabels={citationLabels}
+            />
           ))}
         </>
       )}
@@ -465,6 +494,12 @@ export default function DiscussionResultView({
     (s) => s.source.id === selection?.sourceId,
   );
   const citation = result.citations.find((c) => c.id === selection?.citationId);
+  const citationLabels = new Map(
+    result.citations.map((entry) => [
+      entry.id,
+      discussionCitationLabel(entry, result.sources),
+    ]),
+  );
   const selectedResult = selectedSource?.analysis?.claim_results.find(
     (r) => r.claim.claim_id === selection?.claimId,
   );
@@ -649,25 +684,31 @@ export default function DiscussionResultView({
       )}
       {view === 'perspectives' && (
         <>
+          <Role
+            role={result.roles.arbiter}
+            title="Arbiter assessment"
+            onCitation={cite}
+            citationLabels={citationLabels}
+            sources={result.sources}
+          />
           <section aria-label="Cases from the same evidence">
             <div className="cases-grid discussion-cases">
               <Role
                 role={result.roles.support}
                 title="Supporting case"
                 onCitation={cite}
+                citationLabels={citationLabels}
+                sources={result.sources}
               />
               <Role
                 role={result.roles.oppose}
                 title="Opposing case"
                 onCitation={cite}
+                citationLabels={citationLabels}
+                sources={result.sources}
               />
             </div>
           </section>
-          <Role
-            role={result.roles.arbiter}
-            title="Arbiter assessment"
-            onCitation={cite}
-          />
         </>
       )}
       <div className="input-options discussion-more">
@@ -763,7 +804,7 @@ export default function DiscussionResultView({
         >
           <SheetHeader>
             <SheetTitle>
-              {citation?.label ??
+              {(citation && citationLabels.get(citation.id)) ??
                 (reviewing
                   ? 'Contribution review'
                   : `Evidence for ${selection?.sourceId ?? ''}`)}
@@ -780,7 +821,10 @@ export default function DiscussionResultView({
             {selectedSource && (citation || selectedResult) && (
               <>
                 <p className="small-label">
-                  {selectedSource.source.id} · {selectedSource.source.author}
+                  {discussionSourceLabel(
+                    selectedSource.source.id,
+                    result.sources,
+                  )}
                 </p>
                 <blockquote>{selectedSource.source.text}</blockquote>
               </>
@@ -821,9 +865,7 @@ export default function DiscussionResultView({
                 ?.filter((r) => r.link_id === citation.relationship_id)
                 .map((r) => (
                   <div key={r.link_id}>
-                    <h3>
-                      {citation.source_id} / {r.link_id}
-                    </h3>
+                    <h3>{citationLabels.get(citation.id)}</h3>
                     <p>{r.reason}</p>
                     <p>
                       Factual gate: {r.gate}. Relationship validity remains
@@ -835,6 +877,37 @@ export default function DiscussionResultView({
                     />
                   </div>
                 ))}
+            {citation && (
+              <details className="live-disclosure input-option">
+                <summary>Citation details</summary>
+                <dl className="metadata live-metadata">
+                  <dt>Citation ID</dt>
+                  <dd>{citation.id}</dd>
+                  <dt>Source ID</dt>
+                  <dd>{citation.source_id}</dd>
+                  <dt>Registry label</dt>
+                  <dd>{citation.label}</dd>
+                  {citation.statement_id && (
+                    <>
+                      <dt>Statement ID</dt>
+                      <dd>{citation.statement_id}</dd>
+                    </>
+                  )}
+                  {citation.relationship_id && (
+                    <>
+                      <dt>Relationship ID</dt>
+                      <dd>{citation.relationship_id}</dd>
+                    </>
+                  )}
+                  {citation.analysis_id && (
+                    <>
+                      <dt>Analysis ID</dt>
+                      <dd>{citation.analysis_id}</dd>
+                    </>
+                  )}
+                </dl>
+              </details>
+            )}
           </div>
         </SheetContent>
       </Sheet>

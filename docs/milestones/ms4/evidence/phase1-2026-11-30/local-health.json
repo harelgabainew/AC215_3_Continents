@@ -1,0 +1,81 @@
+{
+    "checked_at_utc":  "2026-11-30T14:50:39.2740055Z",
+    "checks":  [
+                   {
+                       "url":  "http://127.0.0.1:5175/",
+                       "status":  200,
+                       "body":  null
+                   },
+                   {
+                       "url":  "http://127.0.0.1:5175/healthz",
+                       "status":  200,
+                       "body":  null
+                   },
+                   {
+                       "url":  "http://127.0.0.1:5175/api/v1/health",
+                       "status":  200,
+                       "body":  {
+                                    "status":  "ok"
+                                }
+                   },
+                   {
+                       "url":  "http://127.0.0.1:5175/api/v1/ready",
+                       "status":  200,
+                       "body":  {
+                                    "ready":  true,
+                                    "mode":  "live",
+                                    "series_count":  1000,
+                                    "natural_language_series":  [
+                                                                    "CPIAUCSL",
+                                                                    "UNRATE",
+                                                                    "DGS30",
+                                                                    "PAYEMS"
+                                                                ]
+                                }
+                   },
+                   {
+                       "url":  "http://127.0.0.1:5175/api/v1/discussions/capabilities",
+                       "status":  200,
+                       "body":  {
+                                    "schema_version":  "discussion-1.0",
+                                    "enabled":  true,
+                                    "synthesis_enabled":  true,
+                                    "limits":  {
+                                                   "max_sources":  5,
+                                                   "max_source_characters":  8000,
+                                                   "max_total_characters":  16000,
+                                                   "max_source_tokens":  240,
+                                                   "max_total_tokens":  600
+                                               },
+                                    "reason":  null
+                                }
+                   },
+                   {
+                       "url":  "http://127.0.0.1:8002/docs",
+                       "status":  200,
+                       "body":  null
+                   },
+                   {
+                       "url":  "http://127.0.0.1:8001/ready",
+                       "status":  200,
+                       "body":  {
+                                    "ready":  true,
+                                    "count":  1000,
+                                    "chunk_count":  1288,
+                                    "document_version":  "sentence-notes120-overlap1-v3",
+                                    "embedding_revision":  "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                                    "catalog_fingerprint":  "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+                                    "reranker":  {
+                                                     "mode":  "active",
+                                                     "available":  false,
+                                                     "model_version":  null,
+                                                     "policy_version":  "preserve-rules-dollar-basis-v2",
+                                                     "error_type":  "ValueError",
+                                                     "counts":  {
+                                                                    "unavailable":  1
+                                                                }
+                                                 }
+                                }
+                   }
+               ]
+}

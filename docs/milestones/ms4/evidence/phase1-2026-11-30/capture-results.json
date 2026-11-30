@@ -1,0 +1,105 @@
+{
+  "baseURL": "http://127.0.0.1:5175",
+  "evidence_class": "local built frontend, intercepted API fixtures; no providers",
+  "screenshots": [
+    {
+      "filename": "screenshots/desktop-claim-input.png",
+      "source": "Current default input; readiness intercepted.",
+      "width": 1280,
+      "height": 955,
+      "sha256": "0b9abb78560f3e559e1315cfc185ce033cea54d1cbc330c8142764b3c2fa13d3"
+    },
+    {
+      "filename": "screenshots/desktop-claim-evidence.png",
+      "source": "ARG-006 frozen recording, 0.10.0 envelope as used by discussion browser fixture.",
+      "width": 1280,
+      "height": 1260,
+      "sha256": "7baf4eb4fe5a71b38e518bec341cfa4b779b2027e7e8106e1b8424727439ec08"
+    },
+    {
+      "filename": "screenshots/desktop-claim-clarification.png",
+      "source": "ARG-019 frozen partial-grounding recording; only transport version updated to 0.10.0.",
+      "width": 1280,
+      "height": 1382,
+      "sha256": "f10239c575118711a403ed9430e3146e049d1ba80c9c3d4f22b1265a1f5300fc"
+    },
+    {
+      "filename": "screenshots/desktop-discussion-input.png",
+      "source": "Existing Discussion Load example, no submission.",
+      "width": 1280,
+      "height": 1732,
+      "sha256": "f011a22e246943b0b165517f85ae45b05d8b4c546cc4869c02884a3bec998c71"
+    },
+    {
+      "filename": "screenshots/desktop-discussion-processing.png",
+      "source": "Running server-job fixture; current verification stage, technical counts collapsed.",
+      "width": 1280,
+      "height": 900,
+      "sha256": "9913699cfa1bc88848c67f663a79a8238fc5d5a460588101bf84c2b096a04ac9"
+    },
+    {
+      "filename": "screenshots/desktop-discussion-completed.png",
+      "source": "completedDiscussion() synthetic role text, recorded factual input.",
+      "width": 1280,
+      "height": 1577,
+      "sha256": "c47a1832c00cb5330d9d7eb82c3544061f604be3595e02eff2d4f4f1099c0316"
+    },
+    {
+      "filename": "screenshots/desktop-discussion-incomplete.png",
+      "source": "discussionJob(): partial result with synthesis-disabled roles; no successful arbiter invented.",
+      "width": 1280,
+      "height": 1123,
+      "sha256": "2774e718c0cd3aa97d63e1886567453c1b630a38472bda2baa0d8331a2a8b0b0"
+    },
+    {
+      "filename": "screenshots/mobile-claim-input.png",
+      "source": "Current default input; readiness intercepted.",
+      "width": 390,
+      "height": 917,
+      "sha256": "b80450735ef83cc070485019e76194ca9aaa41b02059d863314c1a9f7e9f65a6"
+    },
+    {
+      "filename": "screenshots/mobile-claim-evidence.png",
+      "source": "ARG-006 frozen recording, 0.10.0 envelope as used by discussion browser fixture.",
+      "width": 390,
+      "height": 1684,
+      "sha256": "d68507eb3b044194c0aa565b26efe03a134a34dfef6257b4f39d53025b1b09e7"
+    },
+    {
+      "filename": "screenshots/mobile-claim-clarification.png",
+      "source": "ARG-019 frozen partial-grounding recording; only transport version updated to 0.10.0.",
+      "width": 390,
+      "height": 1933,
+      "sha256": "6ebf01fe88e67df3972ff8660590cf91cc4c89142bd65c0391b06bcfa8fddf14"
+    },
+    {
+      "filename": "screenshots/mobile-discussion-input.png",
+      "source": "Existing Discussion Load example, no submission.",
+      "width": 390,
+      "height": 1761,
+      "sha256": "d2954e94f201d82550e527c97957e38e40d1efbd0b24a65f48a3c5ea2f0f1685"
+    },
+    {
+      "filename": "screenshots/mobile-discussion-processing.png",
+      "source": "Running server-job fixture; current verification stage, technical counts collapsed.",
+      "width": 390,
+      "height": 844,
+      "sha256": "235aa56ab6b14d911c479d8a60637e92058d7c8ec6491b7170367560773abad9"
+    },
+    {
+      "filename": "screenshots/mobile-discussion-completed.png",
+      "source": "completedDiscussion() synthetic role text, recorded factual input.",
+      "width": 390,
+      "height": 2222,
+      "sha256": "bc4a9b89fc7e9d1cfa3ffef7abbccf059d30ceb16d0f15c8f714f942d7308e28"
+    },
+    {
+      "filename": "screenshots/mobile-discussion-incomplete.png",
+      "source": "discussionJob(): partial result with synthesis-disabled roles; no successful arbiter invented.",
+      "width": 390,
+      "height": 1544,
+      "sha256": "63384ddc1784e81214f9d4bfcb789dc8f0ee63deccc4a2b312d7d2a7d74d0b38"
+    }
+  ],
+  "errors": []
+}

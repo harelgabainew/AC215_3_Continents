@@ -1,0 +1,10 @@
+
+> antagonist-web@0.1.0 audit:check
+> node scripts/audit.mjs
+
+moderate: fast-uri - https://github.com/advisories/GHSA-w74x-v6f9-j3xg
+low: fast-uri - https://github.com/advisories/GHSA-xhq7-xmqj-769h
+moderate: fast-uri - https://github.com/advisories/GHSA-wjr9-j795-jxcr
+low: fast-uri - https://github.com/advisories/GHSA-333x-w4r6-6crp
+moderate: satori - https://github.com/advisories/GHSA-wx4j-mvgx-mqwp
+Dependency audit complete: 5 advisories, 0 unexcepted high/critical.

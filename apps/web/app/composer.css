@@ -249,17 +249,33 @@
     margin-left: 0;
   }
 }
-/* Input screen hero: brand, explainer and mode switch, centered. */
+/* Compact task heading; the longer explanation follows the input. */
 .step-0 .page-heading.input-hero {
   text-align: center;
 }
+.step-0 .page-heading .input-title {
+  font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
 .step-0 .page-heading.input-hero .input-explainer {
   max-width: 540px;
-  margin: 18px auto 0;
+  margin: 10px auto 0;
   color: #5f646b;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.6;
   text-wrap: pretty;
+}
+.input-about {
+  max-width: 650px;
+  margin: 28px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.input-about p {
+  color: #5f646b;
+  font-size: 0.875rem;
+  line-height: 1.7;
 }
 .input-panel .input-tabs {
   align-self: center;
