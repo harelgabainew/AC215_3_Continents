@@ -1,5 +1,22 @@
 # MS4 — implementation and evidence
 
+**November 30 audit:** [Harel's MS4 audit](audit/audit-harel.md) is Finished,
+with Harel as the sole reviewer and all 38 observations preserved. The
+[code/test findings](audit/CODE_REVIEW_FINDINGS_2026-11-30.md) are ready for his
+review before planning or fixes; unresolved deployment checks and product choices
+are explicit. The completed MS3 audit remains unchanged.
+
+**November 30 plan for review:** [Product and reliability implementation plan](MS4_AUDIT_IMPLEMENTATION_PLAN.md)
+addresses all 38 audit observations with ordered work packages, shared-contract
+dependencies, proposed decisions, acceptance checks, rollout/rollback and explicit
+milestone cutoff options. It is a proposal for Harel, not implementation approval;
+earlier plans and audit evidence remain preserved.
+
+This documentation publication includes the audit narrative/findings and the
+referenced grounding and dynamic-modeling plans. Raw audit receipts and the three
+November 29 experiment directories remain local; links into those paths in the
+preserved reports are evidence locations, not files available on GitHub yet.
+
 **November 26 CI follow-up, published November 28 as pull request #30:** the
 [CI/testing guide](ci-and-testing/README.md) now maps the MS4 requirements to
 actual checks and local commands. The workflow changes run every Tests area on
