@@ -17,11 +17,16 @@ Prepared December 1, 2026 after Harel authorized the readiness fixes.
   [previous deployed release](RELEASE_RECORD.md): offline tests and hosted evidence
   are separate from model-quality acceptance.
 
-The packaging changes no UI/product logic, service names, schema, dependency lock,
-Dockerfile or Pulumi resource. It adds a coherent local Compose profile and
-configuration guard, reconciles instructions and prepares submission artifacts.
-Runtime images rebuild from the existing released code. No new cloud rollout is
-needed solely for these local profile/documentation changes.
+The packaging preserves UI/product logic, service names, schema, Dockerfiles and
+Pulumi resources. It adds a coherent local Compose profile and configuration
+guard, reconciles instructions and prepares submission artifacts. Final CI also
+identified five high/critical advisories in Firebase's transitive Node WebSocket
+dependency. The frontend lock now resolves `websocket-driver` 0.8.3 and its
+required `websocket-extensions` dependency 0.3.0, within existing parent ranges;
+no audit exception or application dependency declaration was changed.
+See the [verification record](../evidence/submission-package-2026-12-01/README.md).
+The hosted release remains the version pinned in the release record; publishing
+this submission branch does not deploy it.
 
 ## Branch and exact revision
 

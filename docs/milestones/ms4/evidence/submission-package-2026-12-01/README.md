@@ -46,3 +46,37 @@ The deck retains the earlier measured cloud-release results and labels them as
 such; this local check is not substituted for the original cloud measurements.
 Raw receipts/screenshots stay under ignored `artifacts/ms4-submission-2026-12-01/`.
 The submission branch and exact full CI identity are recorded in the final handoff.
+
+## Final dependency check
+
+The first full submission CI run, [46740258533](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46740258533),
+failed its frontend dependency audit at `dc651fea00137a868d4b40090d817165240f7895`.
+All other substantive test jobs passed. Five high/critical advisories affected
+`websocket-driver` 0.7.5, reached through Firebase Database and `faye-websocket`.
+The app imports Firebase App/Auth, not Database, but the complete dependency-tree
+security gate remains enforced.
+
+A targeted lockfile update resolves `websocket-driver` 0.8.3 and its required
+`websocket-extensions` 0.3.0, satisfying the existing parent ranges. The
+[upstream release notes](https://github.com/faye/websocket-driver-node/blob/main/CHANGELOG.md)
+document the fixes and the default removal of obsolete draft-protocol support;
+the current RFC 6455 protocol remains supported. See the reviewed advisories for
+[malformed handshakes](https://github.com/advisories/GHSA-c4gv-fww2-jp3r),
+[message parsing](https://github.com/advisories/GHSA-v36f-rjg3-3v46),
+[pong frames](https://github.com/advisories/GHSA-9g4r-f5gq-qjrr),
+[fragment buffering](https://github.com/advisories/GHSA-7487-9gcw-9w8w) and
+[closed-socket buffering](https://github.com/advisories/GHSA-v674-7268-hvqh).
+No security exception was added. The updated audit passes with six remaining
+low/moderate advisories and zero high/critical advisories. This is not a claim of
+zero vulnerabilities or a new cloud deployment. Fresh-container provider checks
+above precede this transitive Node dependency fix; the final exact-revision CI is
+reported separately.
+
+The patched lockfile was installed by the Docker build: all frontend checks,
+including 188 unit tests, passed. The pinned browser environment passed 78 tests
+with four expected opt-in skips; the isolated Nginx/API/ERE HTTP suite passed all
+11 tests. The dependency audit also passed inside the rebuilt image. No browser
+baselines were regenerated. Data integrity passed for all 6,717 registered files
+in the isolated submission snapshot. Running that check in the ordinary working
+directory also detected pre-existing unregistered audit/experiment files; those
+files were preserved and not silently added to this submission or its manifest.
