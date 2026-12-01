@@ -49,4 +49,4 @@ need pre-run ratification. Model evaluation must preserve the existing cumulativ
 spending ledger and use an isolated store; it was not started by this task.
 
 W6/G1 remain partial. After outputs are used for tuning, these cases become exposed
-regressions and a new held-out candidate is needed. See [current MS4 status](../../STATUS_MS4.md).
+regressions and a new held-out candidate is needed. See [current MS4 status](../../documents/STATUS_MS4.md).

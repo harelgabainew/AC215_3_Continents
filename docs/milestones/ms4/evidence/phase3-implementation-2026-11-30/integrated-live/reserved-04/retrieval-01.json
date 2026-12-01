@@ -1,0 +1,225 @@
+{
+  "query": "Real disposable personal income did not fall between January 2021 and February 2021.",
+  "candidates": [
+    {
+      "series_id": "ADPWNUSNERSA",
+      "title": "Total Nonfarm Private Payroll Employment",
+      "units": "Persons",
+      "frequency": "Weekly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "ADPWNUSNERSA#0",
+      "score": 0.27196455,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/ADPWNUSNERSA",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 1,
+        "rank": 1
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "ADPMNUSNERSA",
+      "title": "Total Nonfarm Private Payroll Employment",
+      "units": "Persons",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "ADPMNUSNERSA#0",
+      "score": 0.27448583,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/ADPMNUSNERSA",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 2,
+        "rank": 2
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "DSPIC96",
+      "title": "Real Disposable Personal Income",
+      "units": "Billions of Chained 2017 Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "provider": "FRED",
+      "chunk_id": "DSPIC96#0",
+      "score": 0.27789524,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/DSPIC96",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 3,
+        "rank": 3
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RPI",
+      "title": "Real Personal Income",
+      "units": "Billions of Chained 2017 Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "provider": "FRED",
+      "chunk_id": "RPI#0",
+      "score": 0.27916318,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RPI",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 4,
+        "rank": 4
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MEHOINUSA672N",
+      "title": "Real Median Household Income in the United States",
+      "units": "2025 C-CPI-U Dollars",
+      "frequency": "Annual",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MEHOINUSA672N#0",
+      "score": 0.28143716,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MEHOINUSA672N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 5,
+        "rank": 5
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MEPAINUSA672N",
+      "title": "Real Median Personal Income in the United States",
+      "units": "2025 C-CPI-U Dollars",
+      "frequency": "Annual",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MEPAINUSA672N#0",
+      "score": 0.28352278,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MEPAINUSA672N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 6,
+        "rank": 6
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MEFAINUSA672N",
+      "title": "Real Median Family Income in the United States",
+      "units": "2025 C-CPI-U Dollars",
+      "frequency": "Annual",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MEFAINUSA672N#0",
+      "score": 0.29240507,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MEFAINUSA672N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 7,
+        "rank": 7
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MEHOINUSHIA672N",
+      "title": "Real Median Household Income in Hawaii",
+      "units": "2025 C-CPI-U Dollars",
+      "frequency": "Annual",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MEHOINUSHIA672N#0",
+      "score": 0.29515225,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MEHOINUSHIA672N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 8,
+        "rank": 8
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "PI",
+      "title": "Personal Income",
+      "units": "Billions of Dollars",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+      "provider": "FRED",
+      "chunk_id": "PI#0",
+      "score": 0.29801148,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/PI",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 9,
+        "rank": 9
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MEPAINUSA646N",
+      "title": "Median Personal Income in the United States",
+      "units": "Current Dollars",
+      "frequency": "Annual",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MEPAINUSA646N#0",
+      "score": 0.3049543,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MEPAINUSA646N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 10,
+        "rank": 10
+      },
+      "snapshot_id": null
+    }
+  ]
+}

@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "official-001",
+    "text": "Total nonfarm payroll employment rose by 275,000 in February",
+    "reference_date": "2024-03-08",
+    "source_context": {
+      "title": "The Employment Situation \u2014 February 2024",
+      "text": "United States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+      "release_date": "2024-03-08",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-001.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-002.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-003.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-002",
+    "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+    "reference_date": "2024-03-08",
+    "source_context": {
+      "title": "The Employment Situation \u2014 February 2024",
+      "text": "United States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+      "release_date": "2024-03-08",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-010.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-011.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-012.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-003",
+    "text": "the number of unemployed people increased by 334,000 to 6.5 million.",
+    "reference_date": "2024-03-08",
+    "source_context": {
+      "title": "The Employment Situation \u2014 February 2024",
+      "text": "United States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+      "release_date": "2024-03-08",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "period",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "period"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-019.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-020.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-021.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-004",
+    "text": "In February, the labor force participation rate was 62.5 percent for the third consecutive month",
+    "reference_date": "2024-03-08",
+    "source_context": {
+      "title": "The Employment Situation \u2014 February 2024",
+      "text": "United States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+      "release_date": "2024-03-08",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unsupported_scope",
+      "reason": "continuous",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "continuous"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-028.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-029.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-005",
+    "text": "the employment-population ratio was little changed at 60.1 percent.",
+    "reference_date": "2024-03-08",
+    "source_context": {
+      "title": "The Employment Situation \u2014 February 2024",
+      "text": "United States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+      "release_date": "2024-03-08",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-036.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-037.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-006",
+    "text": "In February, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents to $34.57",
+    "reference_date": "2024-03-08",
+    "source_context": {
+      "title": "The Employment Situation \u2014 February 2024",
+      "text": "United States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+      "release_date": "2024-03-08",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/empsit_03082024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-044.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-045.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-046.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-007",
+    "text": "The Consumer Price Index for All Urban Consumers (CPI-U) declined 0.1 percent on a seasonally adjusted basis",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "period",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "period"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-053.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-054.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-008",
+    "text": "Over the last 12 months, the all items index increased 3.0 percent before seasonal adjustment.",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-061.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-062.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-009",
+    "text": "The index for gasoline fell 3.8 percent in June",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-069.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-070.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-010",
+    "text": "The energy index fell 2.0 percent over the month",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-077.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-078.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-079.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-011",
+    "text": "The index for food increased 0.2 percent in June.",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-086.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-087.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-012",
+    "text": "The index for all items less food and energy rose 0.1 percent in June",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-094.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-095.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-013",
+    "text": "The food index increased 2.2 percent over the last year.",
+    "reference_date": "2024-07-11",
+    "source_context": {
+      "title": "Consumer Price Index \u2014 June 2024",
+      "text": "U.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+      "release_date": "2024-07-11",
+      "urls": [
+        "https://www.bls.gov/news.release/archives/cpi_07112024.htm"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved; p1: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved; p1: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-102.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-103.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-104.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-014",
+    "text": "Personal income increased $50.4 billion (0.2 percent at a monthly rate) in June",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-111.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-112.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-015",
+    "text": "The PCE price index increased 0.1 percent.",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "period",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "period"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-119.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-120.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-016",
+    "text": "Excluding food and energy, the PCE price index increased 0.2 percent (table 5).",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "period",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "period"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-127.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-128.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-017",
+    "text": "Real DPI increased 0.1 percent in June",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "metric",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "metric"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-135.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-136.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-018",
+    "text": "real PCE increased 0.2 percent",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unsupported_scope",
+      "reason": "single",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "single"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-143.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-144.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-019",
+    "text": "Personal saving was $703.0 billion in June",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-151.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-152.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-020",
+    "text": "From the same month one year ago, the PCE price index for June increased 2.5 percent (table 7).",
+    "reference_date": "2024-07-26",
+    "source_context": {
+      "title": "Personal Income and Outlays, June 2024",
+      "text": "United States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+      "release_date": "2024-07-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/personal-income-and-outlays-june-2024"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unresolved_selection",
+      "reason": "p0: source date absent or unresolved; p1: source date absent or unresolved",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "p0: source date absent or unresolved; p1: source date absent or unresolved"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-159.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-160.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-161.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-021",
+    "text": "Real gross domestic product (GDP) increased at an annual rate of 3.0 percent in the second quarter of 2024",
+    "reference_date": "2024-09-26",
+    "source_context": {
+      "title": "GDP Third Estimate, Second Quarter 2024",
+      "text": "United States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+      "release_date": "2024-09-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "constructed",
+      "claim": {
+        "claim_id": "claim-1",
+        "claim_text": "Real gross domestic product (GDP) increased at an annual rate of 3.0 percent in the second quarter of 2024",
+        "metric": "Gross Domestic Product",
+        "series_id": "GDP",
+        "geography": "As defined by the FRED series",
+        "period_a": "2024-04-01",
+        "period_b": "2024-04-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "about",
+        "claimed_quantity": "3.0",
+        "claimed_quantity_unit": "absolute",
+        "unit": "Billions of Dollars",
+        "unresolved_fields": [],
+        "parser_version": "jev-separated-layers-v2-last-month",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "value",
+          "left": {
+            "series": [
+              "GDP"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2024Q2"
+          ],
+          "operator": "about",
+          "quantity": "3.0",
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1
+        }
+      },
+      "weak_fields": [
+        "metric0"
+      ],
+      "calendar_notes": []
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "confidence",
+          "detail": [
+            "metric0"
+          ]
+        },
+        {
+          "kind": "definition",
+          "detail": {
+            "choice": "no",
+            "probability": 0.5
+          }
+        },
+        {
+          "kind": "source_unit",
+          "detail": "Percent/native level mismatch"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-168.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-169.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-022",
+    "text": "Current\u2011dollar GDP increased 5.6 percent at an annual rate, or $392.6 billion, in the second quarter to a level of $29.02 trillion",
+    "reference_date": "2024-09-26",
+    "source_context": {
+      "title": "GDP Third Estimate, Second Quarter 2024",
+      "text": "United States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+      "release_date": "2024-09-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unsupported_scope",
+      "reason": "multiple",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "multiple"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-176.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-177.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-178.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-023",
+    "text": "The personal consumption expenditures (PCE) price index increased 2.5 percent, the same as the previous estimate.",
+    "reference_date": "2024-09-26",
+    "source_context": {
+      "title": "GDP Third Estimate, Second Quarter 2024",
+      "text": "United States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+      "release_date": "2024-09-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unsupported_scope",
+      "reason": "multiple",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "multiple"
+        }
+      ]
+    },
+    "request_count": 3,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-185.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-186.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-187.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  },
+  {
+    "id": "official-024",
+    "text": "Real gross domestic income (GDI) increased 3.4 percent in the second quarter",
+    "reference_date": "2024-09-26",
+    "source_context": {
+      "title": "GDP Third Estimate, Second Quarter 2024",
+      "text": "United States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+      "release_date": "2024-09-26",
+      "urls": [
+        "https://www.bea.gov/news/2024/gross-domestic-product-third-estimate-corporate-profits-revised-estimate-and-gdp-0"
+      ],
+      "provenance": "Existing agent-written release context; excerpt is agency-authored."
+    },
+    "cohort": "official",
+    "evidence_class": "current_code_exact_request_replay_of_historical_live_Jev",
+    "retrieval": "historical lexical catalog control, not live production RAG",
+    "compiled": {
+      "status": "unsupported_scope",
+      "reason": "single",
+      "claim": null
+    },
+    "policy": {
+      "eligible": false,
+      "issues": [
+        {
+          "kind": "no_schema",
+          "detail": "single"
+        }
+      ]
+    },
+    "request_count": 2,
+    "requests_exactly_match": true,
+    "outputs_exactly_match": true,
+    "recorded_calls": [
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-194.json",
+      "experiments/harel/grounding-recovery-2026-11-29/results/official-v1/call-195.json"
+    ],
+    "fresh_jev_calls": 0,
+    "fred_requests": 0
+  }
+]

@@ -26,6 +26,32 @@ test("existing stacks remain unchanged unless resources are explicitly enabled",
     assert.throws(() => readDiscussionSettings(config({ discussionEnabled: true }), context), /require discussionInfrastructure/);
 });
 
+test("preparation requires full dispatch, hosted generation and adequate worker timeout", () => {
+    assert.throws(() => readDiscussionSettings(config({claimPreparationEnabled:true}),context), /require discussionInfrastructure/);
+    const base = {discussionInfrastructure:true, discussionEnabled:true, discussionPreparationEnabled:true, claimPreparationEnabled:true};
+    assert.throws(() => readDiscussionSettings(config(base),context), /dispatch/);
+    const active = {...base, discussionDispatchEnabled:true, discussionReconcilerPaused:false};
+    assert.throws(() => readDiscussionSettings(config(active),context), /provider/);
+    const ready = {...active, discussionGenerationProvider:'vertex',discussionGenerationModel:'reviewed-model'};
+    assert.throws(() => readDiscussionSettings(config({...ready,discussionStageSeconds:100}),context), /discussionStageSeconds/);
+    const settings = readDiscussionSettings(config(ready),context);
+    assert.equal(settings.preparation, true);
+    assert.equal(settings.claimPreparation, true);
+    assert.equal(settings.preparationGenerationCalls, 8);
+});
+
+test("Phase 5 remains opt-in and requires the existing hosted execution prerequisites", () => {
+    assert.throws(() => readDiscussionSettings(config({phase5ReportsEnabled:true}),context), /require discussionInfrastructure/);
+    assert.throws(() => readDiscussionSettings(config({discussionInfrastructure:true, phase5ReportsEnabled:true}),context), /synthesis/);
+    assert.throws(() => readDiscussionSettings(config({discussionInfrastructure:true, claimAssessmentEnabled:true}),context), /claimPreparationEnabled/);
+    const settings = readDiscussionSettings(config({discussionInfrastructure:true, discussionEnabled:true,
+        discussionSynthesisEnabled:true, phase5ReportsEnabled:true, claimPreparationEnabled:true,
+        claimAssessmentEnabled:true, discussionDispatchEnabled:true, discussionReconcilerPaused:false,
+        discussionGenerationProvider:'vertex', discussionGenerationModel:'reviewed-model'}),context);
+    assert.equal(settings.caseReports,true);
+    assert.equal(settings.claimAssessment,true);
+});
+
 test("hosted configuration rejects insecure identity, mutable promotions and invalid limits", () => {
     assert.throws(() => readDiscussionSettings(config({ discussionInfrastructure: true }), { serviceName: "api" }), /requires authStack/);
     for (const value of ["image:latest", "image@sha256:abc", "https://image@sha256:" + "a".repeat(64)]) assert.throws(() => imageDigest(value));
@@ -75,7 +101,7 @@ test("resource graph keeps worker private, persistence protected and identities 
     assert.equal(workerEnvs.find((env) => env.name === "DISCUSSION_SYNTHESIS_ENABLED").value, "false");
     assert.equal(workerEnvs.find((env) => env.name === "DISCUSSION_GENERATION_TIMEOUT").value, "240");
     assert.equal(workerEnvs.find((env) => env.name === "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS").value, "4096");
-    assert.equal(workerEnvs.find((env) => env.name === "DISCUSSION_GENERATION_CONTEXT_TOKENS").value, "65536");
+    assert.equal(workerEnvs.find((env) => env.name === "DISCUSSION_GENERATION_CONTEXT_TOKENS").value, "131072");
     assert.deepEqual(result.alerts, []);
 });
 
@@ -98,4 +124,22 @@ test("operational alerts reuse explicit channels and remain disabled until enabl
     assert.equal(errors.thresholdValue, 2);
     assert.match(errors.filter, /response_code_class="5xx"/);
     assert.ok(!registrations.some((item) => item.type.includes("notificationChannel")));
+});
+
+test("preparation flags and budgets match API and private worker", async () => {
+    const settings = readDiscussionSettings(config({discussionInfrastructure:true, discussionEnabled:true,
+        discussionSynthesisEnabled:true, phase5ReportsEnabled:true, claimAssessmentEnabled:true,
+        discussionPreparationEnabled:true, claimPreparationEnabled:true, discussionDispatchEnabled:true,
+        discussionReconcilerPaused:false, discussionGenerationProvider:'vertex',discussionGenerationModel:'reviewed'}),context);
+    const start = registrations.length;
+    const result = createDiscussion({project:'test-project', region:'us-central1',settings,image:'registry/api@sha256:'+'c'.repeat(64),
+        apiAccount:{email:pulumi.output('api@test-project.iam.gserviceaccount.com')},apis:[],providerSecrets:{},downstream:[],logLevel:'INFO'});
+    await pulumi.all([result.worker.urn,result.scheduler.urn]).promise();
+    const worker = registrations.slice(start).find(r=>r.name==='discussion-worker').inputs;
+    const api = await pulumi.output(result.apiEnvs).promise();
+    for (const [name,value] of [['PHASE5_REPORTS_ENABLED','true'],['CLAIM_ASSESSMENT_ENABLED','true'],['CLAIM_PREPARATION_ENABLED','true'],['DISCUSSION_PREPARATION_ENABLED','true'],['DISCUSSION_PREPARATION_GENERATION_CALLS','8']]) {
+        assert.equal(api.find(e=>e.name===name).value,value);
+        assert.equal(worker.template.containers[0].envs.find(e=>e.name===name).value,value);
+    }
+    assert.equal(registrations.slice(start).find(r=>r.name==='discussion-reconcile').inputs.paused,false);
 });

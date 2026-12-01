@@ -1,0 +1,2886 @@
+{
+  "date": "2026-11-30",
+  "endpoint": "http://127.0.0.1:8001",
+  "evidence_class": "live_local_production_retriever",
+  "top_k": 5,
+  "raw_excerpt_queries": true,
+  "fresh_jev_calls": 0,
+  "fred_requests": 0,
+  "limitation": "Actual argument pipeline retrieves resolved subclaims; these raw excerpt searches isolate candidate availability.",
+  "results": [
+    {
+      "id": "official-001",
+      "query": "Total nonfarm payroll employment rose by 275,000 in February",
+      "candidates": [
+        {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "PAYEMS#0",
+          "score": 0.21196854,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PAYNSA",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PAYNSA#0",
+          "score": 0.21665925,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYNSA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "ADPMNUSNERSA",
+          "title": "Total Nonfarm Private Payroll Employment",
+          "units": "Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "ADPMNUSNERSA#0",
+          "score": 0.22639924,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/ADPMNUSNERSA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "ADPWNUSNERSA",
+          "title": "Total Nonfarm Private Payroll Employment",
+          "units": "Persons",
+          "frequency": "Weekly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "ADPWNUSNERSA#0",
+          "score": 0.22949025,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/ADPWNUSNERSA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "USPRIV",
+          "title": "All Employees, Total Private",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "USPRIV#0",
+          "score": 0.26627958,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/USPRIV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.732
+    },
+    {
+      "id": "official-002",
+      "query": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+      "candidates": [
+        {
+          "series_id": "UNRATE",
+          "title": "Unemployment Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "UNRATE#0",
+          "score": 0.0,
+          "score_type": "reviewed metric alias match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CGBD2534",
+          "title": "Unemployment Rate - College Graduates - Bachelor's Degree, 25 to 34 years",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CGBD2534#0",
+          "score": 0.28470016,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CGBD2534",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "U4RATE",
+          "title": "Total Unemployed Plus Discouraged Workers, as a Percent of the Civilian Labor Force Plus Discouraged Workers (U-4)",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "U4RATE#0",
+          "score": 0.2932744,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/U4RATE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "LNS14027662",
+          "title": "Unemployment Rate - Bachelor's Degree and Higher, 25 Yrs. & over",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "LNS14027662#0",
+          "score": 0.29593155,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/LNS14027662",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "UEMP27OV",
+          "title": "Number Unemployed for 27 Weeks & over",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UEMP27OV#0",
+          "score": 0.29726058,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UEMP27OV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.286
+    },
+    {
+      "id": "official-003",
+      "query": "the number of unemployed people increased by 334,000 to 6.5 million.",
+      "candidates": [
+        {
+          "series_id": "UEMP27OV",
+          "title": "Number Unemployed for 27 Weeks & over",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UEMP27OV#0",
+          "score": 0.2748484,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UEMP27OV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "UEMPLT5",
+          "title": "Number Unemployed for Less Than 5 Weeks",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UEMPLT5#0",
+          "score": 0.2808106,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UEMPLT5",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "UEMP5TO14",
+          "title": "Number Unemployed for 5-14 Weeks",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UEMP5TO14#0",
+          "score": 0.28815114,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UEMP5TO14",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "U6RATE",
+          "title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "U6RATE#0",
+          "score": 0.28991264,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/U6RATE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "UEMP15OV",
+          "title": "Number Unemployed for 15 Weeks & over",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UEMP15OV#0",
+          "score": 0.29258618,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UEMP15OV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "UNEMPLOY",
+          "title": "Unemployment Level",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "UNEMPLOY#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/UNEMPLOY",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.498
+    },
+    {
+      "id": "official-004",
+      "query": "In February, the labor force participation rate was 62.5 percent for the third consecutive month",
+      "candidates": [
+        {
+          "series_id": "CIVPART",
+          "title": "Labor Force Participation Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CIVPART#0",
+          "score": 0.21905324,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CIVPART",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "LNS11300060",
+          "title": "Labor Force Participation Rate - 25-54 Yrs.",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "LNS11300060#0",
+          "score": 0.24972314,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/LNS11300060",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "LNS11300001",
+          "title": "Labor Force Participation Rate - Men",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "LNS11300001#0",
+          "score": 0.25421226,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/LNS11300001",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "LNS11300036",
+          "title": "Labor Force Participation Rate - 20-24 Yrs.",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "LNS11300036#0",
+          "score": 0.2617082,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/LNS11300036",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "U6RATE",
+          "title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "U6RATE#0",
+          "score": 0.26341587,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/U6RATE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.258
+    },
+    {
+      "id": "official-005",
+      "query": "the employment-population ratio was little changed at 60.1 percent.",
+      "candidates": [
+        {
+          "series_id": "EMRATIO",
+          "title": "Employment-Population Ratio",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "EMRATIO#0",
+          "score": 0.24410525,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/EMRATIO",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CE16OV",
+          "title": "Employment Level",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CE16OV#0",
+          "score": 0.27793476,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CE16OV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "U6RATE",
+          "title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6)",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "U6RATE#0",
+          "score": 0.27918452,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/U6RATE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "LNS12026620",
+          "title": "Multiple Jobholders as a Percent of Employed",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "LNS12026620#0",
+          "score": 0.2802608,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/LNS12026620",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "USPRIV",
+          "title": "All Employees, Total Private",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "USPRIV#0",
+          "score": 0.28672385,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/USPRIV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.281
+    },
+    {
+      "id": "official-006",
+      "query": "In February, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents to $34.57",
+      "candidates": [
+        {
+          "series_id": "CES0500000003",
+          "title": "Average Hourly Earnings of All Employees, Total Private",
+          "units": "Dollars per Hour",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CES0500000003#0",
+          "score": 0.22466767,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CES0500000003",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "ADPWNUSNERSA",
+          "title": "Total Nonfarm Private Payroll Employment",
+          "units": "Persons",
+          "frequency": "Weekly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "ADPWNUSNERSA#0",
+          "score": 0.26245004,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/ADPWNUSNERSA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "ADPMNUSNERSA",
+          "title": "Total Nonfarm Private Payroll Employment",
+          "units": "Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "ADPMNUSNERSA#0",
+          "score": 0.26549,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/ADPMNUSNERSA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "PAYEMS#0",
+          "score": 0.26726246,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "AHETPI",
+          "title": "Average Hourly Earnings of Production and Nonsupervisory Employees, Total Private",
+          "units": "Dollars per Hour",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "AHETPI#1",
+          "score": 0.26750588,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/AHETPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.27
+    },
+    {
+      "id": "official-007",
+      "query": "The Consumer Price Index for All Urban Consumers (CPI-U) declined 0.1 percent on a seasonally adjusted basis",
+      "candidates": [
+        {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "CPIAUCSL#0",
+          "score": 0.23478281,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPILFESL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPILFESL#0",
+          "score": 0.2694682,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.27644536,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#0",
+          "score": 0.28152642,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "SUUR0000SA0",
+          "title": "Chained Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index Dec 1999=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "SUUR0000SA0#0",
+          "score": 0.2832439,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/SUUR0000SA0",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIAUCNS",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIAUCNS#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.604
+    },
+    {
+      "id": "official-008",
+      "query": "Over the last 12 months, the all items index increased 3.0 percent before seasonal adjustment.",
+      "candidates": [
+        {
+          "series_id": "IHLIDXUSTPBAFI",
+          "title": "Banking and Finance Job Postings on Indeed in the United States",
+          "units": "Index Feb, 1 2020=100",
+          "frequency": "Daily, 7-Day",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IHLIDXUSTPBAFI#0",
+          "score": 0.27716622,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IHLIDXUSTPBAFI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIAUCSL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "CPIAUCSL#1",
+          "score": 0.27937713,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "IHLIDXUS",
+          "title": "Job Postings on Indeed in the United States",
+          "units": "Index Feb, 1 2020=100",
+          "frequency": "Daily, 7-Day",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IHLIDXUS#0",
+          "score": 0.27983868,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IHLIDXUS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "IHLIDXNEWUS",
+          "title": "New Job Postings on Indeed in the United States",
+          "units": "Index Feb, 1 2020=100",
+          "frequency": "Daily, 7-Day",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IHLIDXNEWUS#0",
+          "score": 0.2825356,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IHLIDXNEWUS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "IHLIDXUSTPSOFTDEVE",
+          "title": "Software Development Job Postings on Indeed in the United States",
+          "units": "Index Feb, 1 2020=100",
+          "frequency": "Daily, 7-Day",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IHLIDXUSTPSOFTDEVE#0",
+          "score": 0.28552675,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IHLIDXUSTPSOFTDEVE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.292
+    },
+    {
+      "id": "official-009",
+      "query": "The index for gasoline fell 3.8 percent in June",
+      "candidates": [
+        {
+          "series_id": "APU000074714",
+          "title": "Average Price: Gasoline, Unleaded Regular (Cost per Gallon/3.785 Liters) in U.S. City Average",
+          "units": "U.S. Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "APU000074714#0",
+          "score": 0.28568727,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/APU000074714",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GASREGW",
+          "title": "US Regular All Formulations Gas Price",
+          "units": "Dollars per Gallon",
+          "frequency": "Weekly, Ending Monday",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "GASREGW#0",
+          "score": 0.29426295,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GASREGW",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "APU00007471A",
+          "title": "Average Price: Gasoline, All Types (Cost per Gallon/3.785 Liters) in U.S. City Average",
+          "units": "U.S. Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "APU00007471A#0",
+          "score": 0.2966742,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/APU00007471A",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CUSR0000SETB01",
+          "title": "Consumer Price Index for All Urban Consumers: Gasoline (All Types) in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CUSR0000SETB01#0",
+          "score": 0.30131924,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CUSR0000SETB01",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GASREGM",
+          "title": "US Regular All Formulations Gas Price",
+          "units": "Dollars per Gallon",
+          "frequency": "Monthly, End of Period",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "GASREGM#0",
+          "score": 0.30227095,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GASREGM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.298
+    },
+    {
+      "id": "official-010",
+      "query": "The energy index fell 2.0 percent over the month",
+      "candidates": [
+        {
+          "series_id": "PNRGINDEXM",
+          "title": "Global price of Energy index",
+          "units": "Index 2016 = 100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PNRGINDEXM#0",
+          "score": 0.26660582,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PNRGINDEXM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#1",
+          "score": 0.30108488,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIENGSL",
+          "title": "Consumer Price Index for All Urban Consumers: Energy in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIENGSL#0",
+          "score": 0.31190664,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIENGSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#0",
+          "score": 0.32437328,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "T20YIEM",
+          "title": "20-year Breakeven Inflation Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "T20YIEM#0",
+          "score": 0.3277685,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/T20YIEM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.283
+    },
+    {
+      "id": "official-011",
+      "query": "The index for food increased 0.2 percent in June.",
+      "candidates": [
+        {
+          "series_id": "PFOODINDEXM",
+          "title": "Global price of Food index",
+          "units": "Index 2016 = 100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PFOODINDEXM#0",
+          "score": 0.25277278,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PFOODINDEXM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIUFDSL",
+          "title": "Consumer Price Index for All Urban Consumers: Food in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIUFDSL#0",
+          "score": 0.27695274,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIUFDSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CUSR0000SAF11",
+          "title": "Consumer Price Index for All Urban Consumers: Food at Home in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CUSR0000SAF11#0",
+          "score": 0.2802308,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CUSR0000SAF11",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIUFDNS",
+          "title": "Consumer Price Index for All Urban Consumers: Food in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIUFDNS#0",
+          "score": 0.28241804,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIUFDNS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIFABSL",
+          "title": "Consumer Price Index for All Urban Consumers: Food and Beverages in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIFABSL#0",
+          "score": 0.2888265,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIFABSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.304
+    },
+    {
+      "id": "official-012",
+      "query": "The index for all items less food and energy rose 0.1 percent in June",
+      "candidates": [
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#1",
+          "score": 0.2503489,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PFOODINDEXM",
+          "title": "Global price of Food index",
+          "units": "Index 2016 = 100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PFOODINDEXM#0",
+          "score": 0.27523428,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PFOODINDEXM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "WPSFD4131",
+          "title": "Producer Price Index by Commodity: Final Demand: Finished Goods Less Foods and Energy",
+          "units": "Index 1982=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "WPSFD4131#0",
+          "score": 0.27825043,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/WPSFD4131",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CORESTICKM159SFRBATL",
+          "title": "Sticky Price Consumer Price Index less Food and Energy",
+          "units": "Percent Change from Year Ago",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CORESTICKM159SFRBATL#0",
+          "score": 0.28085417,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CORESTICKM159SFRBATL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPILFESL",
+          "title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPILFESL#0",
+          "score": 0.28688213,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.297
+    },
+    {
+      "id": "official-013",
+      "query": "The food index increased 2.2 percent over the last year.",
+      "candidates": [
+        {
+          "series_id": "PFOODINDEXM",
+          "title": "Global price of Food index",
+          "units": "Index 2016 = 100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PFOODINDEXM#0",
+          "score": 0.2706994,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PFOODINDEXM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIUFDSL",
+          "title": "Consumer Price Index for All Urban Consumers: Food in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIUFDSL#0",
+          "score": 0.29683748,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIUFDSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCU311311",
+          "title": "Producer Price Index by Industry: Food Manufacturing",
+          "units": "Index Dec 1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCU311311#0",
+          "score": 0.29773962,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCU311311",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "IHLIDXUSTPBAFI",
+          "title": "Banking and Finance Job Postings on Indeed in the United States",
+          "units": "Index Feb, 1 2020=100",
+          "frequency": "Daily, 7-Day",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "IHLIDXUSTPBAFI#0",
+          "score": 0.30165917,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/IHLIDXUSTPBAFI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "CPIUFDNS",
+          "title": "Consumer Price Index for All Urban Consumers: Food in U.S. City Average",
+          "units": "Index 1982-1984=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "CPIUFDNS#0",
+          "score": 0.30225742,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/CPIUFDNS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.282
+    },
+    {
+      "id": "official-014",
+      "query": "Personal income increased $50.4 billion (0.2 percent at a monthly rate) in June",
+      "candidates": [
+        {
+          "series_id": "PI",
+          "title": "Personal Income",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PI#0",
+          "score": 0.26588884,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "RPI",
+          "title": "Real Personal Income",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "RPI#0",
+          "score": 0.2779834,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/RPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.29021618,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "USPRIV",
+          "title": "All Employees, Total Private",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "USPRIV#0",
+          "score": 0.29160637,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/USPRIV",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PAYEMS",
+          "title": "All Employees, Total Nonfarm",
+          "units": "Thousands of Persons",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED / U.S. Bureau of Labor Statistics",
+          "chunk_id": "PAYEMS#1",
+          "score": 0.29621103,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.301
+    },
+    {
+      "id": "official-015",
+      "query": "The PCE price index increased 0.1 percent.",
+      "candidates": [
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.21
+    },
+    {
+      "id": "official-016",
+      "query": "Excluding food and energy, the PCE price index increased 0.2 percent (table 5).",
+      "candidates": [
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#1",
+          "score": 0.1854307,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DPCCRV1Q225SBEA",
+          "title": "Personal Consumption Expenditures (PCE) Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "DPCCRV1Q225SBEA#0",
+          "score": 0.245511,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DPCCRV1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#0",
+          "score": 0.2635079,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM12M159SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change from Year Ago",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM12M159SFRBDAL#1",
+          "score": 0.2722088,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM12M159SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM1M158SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM1M158SFRBDAL#1",
+          "score": 0.27423567,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM1M158SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.505
+    },
+    {
+      "id": "official-017",
+      "query": "Real DPI increased 0.1 percent in June",
+      "candidates": [
+        {
+          "series_id": "RPI",
+          "title": "Real Personal Income",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "RPI#0",
+          "score": 0.2934209,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/RPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "STLENI",
+          "title": "St. Louis Fed Economic News Index: Real GDP Nowcast",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "STLENI#0",
+          "score": 0.2990008,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/STLENI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "RTWEXBGS",
+          "title": "Real Broad Dollar Index",
+          "units": "Index Jan 2006=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "RTWEXBGS#0",
+          "score": 0.30193698,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/RTWEXBGS",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.30506194,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCU334413334413A",
+          "title": "Producer Price Index by Industry: Semiconductor and Related Device Manufacturing: Other Semiconductor Devices, Including Transistors, Diodes, and Semiconductor Parts Such as Wafers",
+          "units": "Index Jun 1981=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCU334413334413A#0",
+          "score": 0.30822432,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCU334413334413A",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.274
+    },
+    {
+      "id": "official-018",
+      "query": "real PCE increased 0.2 percent",
+      "candidates": [
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.2358731,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#0",
+          "score": 0.24858987,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM1M158SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM1M158SFRBDAL#1",
+          "score": 0.2638136,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM1M158SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM12M159SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change from Year Ago",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM12M159SFRBDAL#1",
+          "score": 0.2639162,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM12M159SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "MEDCPIM158SFRBCLE",
+          "title": "Median Consumer Price Index",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "MEDCPIM158SFRBCLE#1",
+          "score": 0.27760398,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/MEDCPIM158SFRBCLE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.473
+    },
+    {
+      "id": "official-019",
+      "query": "Personal saving was $703.0 billion in June",
+      "candidates": [
+        {
+          "series_id": "PSAVERT",
+          "title": "Personal Saving Rate",
+          "units": "Percent",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PSAVERT#0",
+          "score": 0.26047906,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PSAVERT",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PMSAVE",
+          "title": "Personal Saving",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PMSAVE#0",
+          "score": 0.27517682,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PMSAVE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PSAVE",
+          "title": "Personal Saving",
+          "units": "Billions of Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PSAVE#0",
+          "score": 0.28812653,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PSAVE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "REVOLSL",
+          "title": "Revolving Consumer Credit Owned and Securitized",
+          "units": "Millions of U.S. Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "REVOLSL#0",
+          "score": 0.29096782,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/REVOLSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "TOTALSL",
+          "title": "Total Consumer Credit Owned and Securitized",
+          "units": "Millions of U.S. Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "TOTALSL#0",
+          "score": 0.29108134,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/TOTALSL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.259
+    },
+    {
+      "id": "official-020",
+      "query": "From the same month one year ago, the PCE price index for June increased 2.5 percent (table 7).",
+      "candidates": [
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#1",
+          "score": 0.28190845,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.28410915,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM12M159SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change from Year Ago",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM12M159SFRBDAL#1",
+          "score": 0.30733043,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM12M159SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM1M158SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM1M158SFRBDAL#1",
+          "score": 0.3091083,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM1M158SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "MEDCPIM158SFRBCLE",
+          "title": "Median Consumer Price Index",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "MEDCPIM158SFRBCLE#1",
+          "score": 0.3258141,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/MEDCPIM158SFRBCLE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.586
+    },
+    {
+      "id": "official-021",
+      "query": "Real gross domestic product (GDP) increased at an annual rate of 3.0 percent in the second quarter of 2024",
+      "candidates": [
+        {
+          "series_id": "STLENI",
+          "title": "St. Louis Fed Economic News Index: Real GDP Nowcast",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "STLENI#0",
+          "score": 0.2645564,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/STLENI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDPC1",
+          "title": "Real Gross Domestic Product",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "GDPC1#0",
+          "score": 0.26555347,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDPC1",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "A191RL1Q225SBEA",
+          "title": "Real Gross Domestic Product",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "A191RL1Q225SBEA#0",
+          "score": 0.27140623,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDPC1CTM",
+          "title": "FOMC Summary of Economic Projections for the Growth Rate of Real Gross Domestic Product, Central Tendency, Midpoint",
+          "units": "Fourth Quarter to Fourth Quarter Percent Change",
+          "frequency": "Annual",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "GDPC1CTM#0",
+          "score": 0.27905074,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDPC1CTM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDPPOT",
+          "title": "Real Potential Gross Domestic Product",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "GDPPOT#0",
+          "score": 0.28050694,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDPPOT",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDP",
+          "title": "Gross Domestic Product",
+          "units": "Billions of Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "GDP#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDP",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.537
+    },
+    {
+      "id": "official-022",
+      "query": "Current\u2011dollar GDP increased 5.6 percent at an annual rate, or $392.6 billion, in the second quarter to a level of $29.02 trillion",
+      "candidates": [
+        {
+          "series_id": "GDP",
+          "title": "Gross Domestic Product",
+          "units": "Billions of Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "GDP#0",
+          "score": 0.30410925,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDP",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "STLENI",
+          "title": "St. Louis Fed Economic News Index: Real GDP Nowcast",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "STLENI#0",
+          "score": 0.30811754,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/STLENI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDPC1",
+          "title": "Real Gross Domestic Product",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "GDPC1#0",
+          "score": 0.30815047,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDPC1",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "A191RL1Q225SBEA",
+          "title": "Real Gross Domestic Product",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "A191RL1Q225SBEA#0",
+          "score": 0.30868304,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "NYGDPMKTPCDWLD",
+          "title": "Gross Domestic Product for World",
+          "units": "Current U.S. Dollars",
+          "frequency": "Annual",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "NYGDPMKTPCDWLD#0",
+          "score": 0.3129694,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/NYGDPMKTPCDWLD",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.278
+    },
+    {
+      "id": "official-023",
+      "query": "The personal consumption expenditures (PCE) price index increased 2.5 percent, the same as the previous estimate.",
+      "candidates": [
+        {
+          "series_id": "PCEPILFE",
+          "title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPILFE#0",
+          "score": 0.24229085,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPILFE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCEPI",
+          "title": "Personal Consumption Expenditures: Chain-type Price Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCEPI#1",
+          "score": 0.24836856,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCEPI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DPCCRV1Q225SBEA",
+          "title": "Personal Consumption Expenditures (PCE) Excluding Food and Energy (Chain-Type Price Index)",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "DPCCRV1Q225SBEA#0",
+          "score": 0.27892968,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DPCCRV1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "DPCERE1Q156NBEA",
+          "title": "Shares of gross domestic product: Personal consumption expenditures",
+          "units": "Percent",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "DPCERE1Q156NBEA#0",
+          "score": 0.30110553,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/DPCERE1Q156NBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCETRIM1M158SFRBDAL",
+          "title": "Trimmed Mean PCE Inflation Rate",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "PCETRIM1M158SFRBDAL#1",
+          "score": 0.30455062,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCETRIM1M158SFRBDAL",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.0,
+          "score_type": "exact series ID match",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.536
+    },
+    {
+      "id": "official-024",
+      "query": "Real gross domestic income (GDI) increased 3.4 percent in the second quarter",
+      "candidates": [
+        {
+          "series_id": "STLENI",
+          "title": "St. Louis Fed Economic News Index: Real GDP Nowcast",
+          "units": "Percent Change at Annual Rate",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "STLENI#0",
+          "score": 0.25849998,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/STLENI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDI",
+          "title": "Gross Domestic Income",
+          "units": "Billions of Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "GDI#0",
+          "score": 0.26498657,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDI",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 2,
+            "rank": 2
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDPC1CTM",
+          "title": "FOMC Summary of Economic Projections for the Growth Rate of Real Gross Domestic Product, Central Tendency, Midpoint",
+          "units": "Fourth Quarter to Fourth Quarter Percent Change",
+          "frequency": "Annual",
+          "seasonal_adjustment": "Not Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "GDPC1CTM#0",
+          "score": 0.26854712,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDPC1CTM",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 3,
+            "rank": 3
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "GDPC1",
+          "title": "Real Gross Domestic Product",
+          "units": "Billions of Chained 2017 Dollars",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "GDPC1#0",
+          "score": 0.2737974,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/GDPC1",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 4,
+            "rank": 4
+          },
+          "snapshot_id": null
+        },
+        {
+          "series_id": "A191RL1Q225SBEA",
+          "title": "Real Gross Domestic Product",
+          "units": "Percent Change from Preceding Period",
+          "frequency": "Quarterly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "A191RL1Q225SBEA#0",
+          "score": 0.27880126,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/A191RL1Q225SBEA",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        }
+      ],
+      "seconds": 0.265
+    }
+  ]
+}

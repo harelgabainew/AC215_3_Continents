@@ -1,5 +1,16 @@
 # Discussion job execution
 
+For new `discussion-2.0` requests with `evidence_first: true`, the initial sequence
+below runs before optional recovery. After assembly, unresolved factual checks
+pause with `recovery_review=true`; `continue` skips recovery, while `recover`
+resets only selected verify stages and dependent assembly/roles. That round cannot
+repeat. Successful source evidence is retained on failure. See
+[current flow](../../../../../docs/architecture/discussion-preparation-flow.md).
+The per-job output envelope adds one proposal reservation per source (plus optional
+topic inference) to the existing initial/report allowance. Recovery protects the
+remaining role output reservations. Daily counters, input/call bounds and leases
+remain cumulative.
+
 These production modules implement an optional discussion job boundary. They do
 not establish deployed cloud availability or independent model acceptance.
 `DISCUSSION_ENABLED` and `DISCUSSION_SYNTHESIS_ENABLED` default to false.
@@ -101,6 +112,15 @@ require the existing Firebase verifier and allowlist. The CLI healthcheck reads 
 durable heartbeat, including while a provider stage is running. The cloud worker
 entrypoint is `antagonist_api.discussion_worker:app`; reconciliation can also run
 once with `python -m antagonist_api.discussion_worker --reconcile`.
+
+The local worker runs one stage per eligible job per pass and immediately scans
+again after progress. It sleeps one second only when idle or after a store outage.
+The Claim polling worker likewise waits two seconds only after a pass claims no
+work. User clarification/recovery pauses and active leases remain ineligible;
+there is no new parallel execution. Hosted Cloud Tasks dispatch is unchanged.
+`claim_stage_started` / `claim_stage_finished` now complement Discussion stage
+logs with session ID, revision, work, duration, status and cumulative usage.
+They log no submitted text. These durations exclude queue time and user think time.
 
 Validation covers deterministic lifecycle failure injection and mocked cloud
 protocols. Actual Firestore IAM, Cloud Tasks delivery and cloud recovery require

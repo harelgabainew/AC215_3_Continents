@@ -1,0 +1,18 @@
+{
+  "case": "reserved-03",
+  "id": "63844042e700c9f02536e52227a9df4b",
+  "status": "failed",
+  "elapsed_seconds": 95.11397012800444,
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 7372,
+    "output_tokens": 13355
+  },
+  "error": null,
+  "counts": {
+    "jev": 0,
+    "retrieval": 2,
+    "generation": 2,
+    "fred": 0
+  }
+}

@@ -87,10 +87,14 @@
               "$ref": "#/$defs/Argument"
             },
             {
+              "$ref": "#/$defs/PreparedArgument"
+            },
+            {
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "title": "Argument"
         },
         "executions": {
           "items": {
@@ -253,6 +257,130 @@
         "interpretation"
       ],
       "title": "Calculation",
+      "type": "object"
+    },
+    "CaseCoverage": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "case-coverage-1",
+          "default": "case-coverage-1",
+          "title": "Version",
+          "type": "string"
+        },
+        "evidence_revision": {
+          "title": "Evidence Revision",
+          "type": "string"
+        },
+        "main_source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Main Source Id"
+        },
+        "target_origin": {
+          "enum": [
+            "main_post",
+            "selected_comment",
+            "inferred",
+            "user_topic",
+            "facts_only"
+          ],
+          "title": "Target Origin",
+          "type": "string"
+        },
+        "memberships": {
+          "items": {
+            "$ref": "#/$defs/CaseMembership"
+          },
+          "maxItems": 5,
+          "title": "Memberships",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/CoverageMetric"
+          },
+          "title": "Metrics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_revision",
+        "main_source_id",
+        "target_origin",
+        "memberships",
+        "metrics"
+      ],
+      "title": "CaseCoverage",
+      "type": "object"
+    },
+    "CaseMembership": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "is_main_post": {
+          "title": "Is Main Post",
+          "type": "boolean"
+        },
+        "stance": {
+          "enum": [
+            "supports",
+            "refutes",
+            "mixed",
+            "neutral",
+            "unclear",
+            "unavailable"
+          ],
+          "title": "Stance",
+          "type": "string"
+        },
+        "support_mention_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Support Mention Ids",
+          "type": "array"
+        },
+        "oppose_mention_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Oppose Mention Ids",
+          "type": "array"
+        },
+        "sides": {
+          "items": {
+            "enum": [
+              "support",
+              "oppose"
+            ],
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Sides",
+          "type": "array"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "is_main_post",
+        "stance",
+        "reason"
+      ],
+      "title": "CaseMembership",
       "type": "object"
     },
     "ClaimResult": {
@@ -548,6 +676,59 @@
       "title": "ClaimSpec",
       "type": "object"
     },
+    "CoverageMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "comments",
+            "sources",
+            "checks",
+            "relationships"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "member_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Member Ids",
+          "type": "array"
+        },
+        "population_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Population Ids",
+          "type": "array"
+        },
+        "numerator": {
+          "minimum": 0,
+          "title": "Numerator",
+          "type": "integer"
+        },
+        "denominator": {
+          "minimum": 0,
+          "title": "Denominator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "unit",
+        "member_ids",
+        "population_ids",
+        "numerator",
+        "denominator"
+      ],
+      "title": "CoverageMetric",
+      "type": "object"
+    },
     "DiscussionCitation": {
       "additionalProperties": false,
       "properties": {
@@ -731,6 +912,72 @@
       "title": "DiscussionContribution",
       "type": "object"
     },
+    "DiscussionFocus": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "kind": {
+          "default": "unclear",
+          "enum": [
+            "descriptive",
+            "mixed",
+            "normative",
+            "unclear"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DiscussionFocus",
+      "type": "object"
+    },
+    "DiscussionHeadline": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "citation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Citation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text",
+        "citation_ids"
+      ],
+      "title": "DiscussionHeadline",
+      "type": "object"
+    },
     "DiscussionMention": {
       "additionalProperties": false,
       "properties": {
@@ -871,21 +1118,66 @@
       "additionalProperties": false,
       "properties": {
         "schema_version": {
-          "const": "discussion-1.0",
           "default": "discussion-1.0",
+          "enum": [
+            "discussion-1.0",
+            "discussion-2.0"
+          ],
           "title": "Schema Version",
           "type": "string"
         },
         "main_post": {
-          "$ref": "#/$defs/DiscussionSource"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiscussionSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "comments": {
           "items": {
             "$ref": "#/$defs/DiscussionSource"
           },
-          "maxItems": 4,
+          "maxItems": 5,
           "title": "Comments",
           "type": "array"
+        },
+        "focus": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiscussionFocus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "facts_only": {
+          "default": false,
+          "title": "Facts Only",
+          "type": "boolean"
+        },
+        "context": {
+          "items": {
+            "$ref": "#/$defs/PreparationContext"
+          },
+          "maxItems": 40,
+          "title": "Context",
+          "type": "array"
+        },
+        "suggest_focus": {
+          "default": false,
+          "title": "Suggest Focus",
+          "type": "boolean"
+        },
+        "evidence_first": {
+          "default": false,
+          "title": "Evidence First",
+          "type": "boolean"
         },
         "reference_date": {
           "anyOf": [
@@ -905,23 +1197,39 @@
           "type": "string"
         }
       },
-      "required": [
-        "main_post"
-      ],
       "title": "DiscussionRequest",
       "type": "object"
     },
     "DiscussionResult": {
       "additionalProperties": false,
       "properties": {
+        "case_coverage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CaseCoverage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "schema_version": {
-          "const": "discussion-1.0",
           "default": "discussion-1.0",
+          "enum": [
+            "discussion-1.0",
+            "discussion-2.0"
+          ],
           "title": "Schema Version",
           "type": "string"
         },
         "target": {
           "$ref": "#/$defs/DiscussionTarget"
+        },
+        "facts_only": {
+          "default": false,
+          "title": "Facts Only",
+          "type": "boolean"
         },
         "sources": {
           "items": {
@@ -969,6 +1277,27 @@
     "DiscussionRole": {
       "additionalProperties": false,
       "properties": {
+        "report_version": {
+          "default": "legacy-1",
+          "enum": [
+            "legacy-1",
+            "case-2",
+            "case-3"
+          ],
+          "title": "Report Version",
+          "type": "string"
+        },
+        "headline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiscussionHeadline"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "status": {
           "default": "pending",
           "enum": [
@@ -1157,8 +1486,27 @@
           "items": {
             "$ref": "#/$defs/DiscussionMention"
           },
-          "maxItems": 6,
+          "maxItems": 36,
           "title": "Mentions",
+          "type": "array"
+        },
+        "preparation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreparationResult"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reused_statement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Reused Statement Ids",
           "type": "array"
         },
         "analysis": {
@@ -1251,13 +1599,27 @@
       "additionalProperties": false,
       "properties": {
         "source_id": {
-          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
-          "title": "Source Id",
-          "type": "string"
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Id"
         },
         "author": {
-          "title": "Author",
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Author"
         },
         "text": {
           "maxLength": 8000,
@@ -1283,6 +1645,103 @@
         "text"
       ],
       "title": "DiscussionTarget",
+      "type": "object"
+    },
+    "EREEquation": {
+      "additionalProperties": false,
+      "description": "The final model: the target from a constant and lagged terms.",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/ERESeries"
+        },
+        "constant": {
+          "title": "Constant",
+          "type": "number"
+        },
+        "terms": {
+          "items": {
+            "$ref": "#/$defs/ERETerm"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Terms",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "constant",
+        "terms",
+        "text"
+      ],
+      "title": "EREEquation",
+      "type": "object"
+    },
+    "EREExplanatory": {
+      "additionalProperties": false,
+      "description": "Whether one explanatory series is in the final model, and its long-run direction.",
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "relevant": {
+          "title": "Relevant",
+          "type": "boolean"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "positive",
+                "negative"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "long_run_effect": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Long Run Effect"
+        },
+        "direction_reason": {
+          "enum": [
+            "estimated",
+            "not_retained",
+            "zero_effect",
+            "unstable_dynamics",
+            "near_zero_denominator"
+          ],
+          "title": "Direction Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "relevant",
+        "direction_reason"
+      ],
+      "title": "EREExplanatory",
       "type": "object"
     },
     "EREHistoricalAssessment": {
@@ -1600,6 +2059,362 @@
         "transform"
       ],
       "title": "EREMetric",
+      "type": "object"
+    },
+    "EREModelAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "request": {
+          "$ref": "#/$defs/EREModelRequest"
+        },
+        "response": {
+          "$ref": "#/$defs/EREModelResponse"
+        }
+      },
+      "required": [
+        "request",
+        "response"
+      ],
+      "title": "EREModelAssessment",
+      "type": "object"
+    },
+    "EREModelDiagnostics": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_lags": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Selected Lags",
+          "type": "integer"
+        },
+        "bic": {
+          "title": "Bic",
+          "type": "number"
+        },
+        "residual_df": {
+          "minimum": 1,
+          "title": "Residual Df",
+          "type": "integer"
+        },
+        "ar_spectral_radius": {
+          "minimum": 0,
+          "title": "Ar Spectral Radius",
+          "type": "number"
+        },
+        "ar_stable": {
+          "title": "Ar Stable",
+          "type": "boolean"
+        },
+        "effect_denominator": {
+          "title": "Effect Denominator",
+          "type": "number"
+        },
+        "report_json": {
+          "maxLength": 100000,
+          "title": "Report Json",
+          "type": "string"
+        },
+        "report_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Report Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "selected_lags",
+        "bic",
+        "residual_df",
+        "ar_spectral_radius",
+        "ar_stable",
+        "effect_denominator",
+        "report_json",
+        "report_sha256"
+      ],
+      "title": "EREModelDiagnostics",
+      "type": "object"
+    },
+    "EREModelFit": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "ere-model-fit-1",
+          "default": "ere-model-fit-1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "method_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "evaluation_mode": {
+          "const": "in_sample",
+          "default": "in_sample",
+          "title": "Evaluation Mode",
+          "type": "string"
+        },
+        "causal_status": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Causal Status",
+          "type": "string"
+        },
+        "uncertainty_status": {
+          "const": "not_evaluated",
+          "default": "not_evaluated",
+          "title": "Uncertainty Status",
+          "type": "string"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/EREModelDiagnostics"
+        },
+        "explanatory": {
+          "items": {
+            "$ref": "#/$defs/EREExplanatory"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Explanatory",
+          "type": "array"
+        },
+        "equation": {
+          "$ref": "#/$defs/EREEquation"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/EREModelVariable"
+          },
+          "maxItems": 9,
+          "minItems": 2,
+          "title": "Variables",
+          "type": "array"
+        },
+        "sample": {
+          "$ref": "#/$defs/EREModelSample"
+        },
+        "data_vintage": {
+          "format": "date",
+          "title": "Data Vintage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method_version",
+        "diagnostics",
+        "explanatory",
+        "equation",
+        "variables",
+        "sample",
+        "data_vintage"
+      ],
+      "title": "EREModelFit",
+      "type": "object"
+    },
+    "EREModelRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "link_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "premise_statement_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Premise Statement Ids",
+          "type": "array"
+        },
+        "conclusion_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Conclusion Statement Id",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "predictors": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Predictors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "link_id",
+        "premise_statement_ids",
+        "conclusion_statement_id",
+        "target",
+        "predictors"
+      ],
+      "title": "EREModelRequest",
+      "type": "object"
+    },
+    "EREModelResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "ere-service-3.0",
+          "default": "ere-service-3.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "unsupported",
+            "unavailable",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EREModelFit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "code",
+        "message"
+      ],
+      "title": "EREModelResponse",
+      "type": "object"
+    },
+    "EREModelSample": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "frequency": {
+          "enum": [
+            "MS",
+            "QS",
+            "YS"
+          ],
+          "title": "Frequency",
+          "type": "string"
+        },
+        "observations": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Observations",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "frequency",
+        "observations"
+      ],
+      "title": "EREModelSample",
+      "type": "object"
+    },
+    "EREModelVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "variable": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Variable",
+          "type": "string"
+        },
+        "native_frequency": {
+          "enum": [
+            "M",
+            "Q",
+            "A"
+          ],
+          "title": "Native Frequency",
+          "type": "string"
+        },
+        "units": {
+          "maxLength": 500,
+          "title": "Units",
+          "type": "string"
+        },
+        "seasonal_adjustment": {
+          "maxLength": 500,
+          "title": "Seasonal Adjustment",
+          "type": "string"
+        },
+        "aggregation": {
+          "enum": [
+            "native",
+            "mean",
+            "sum",
+            "last"
+          ],
+          "title": "Aggregation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform",
+        "variable",
+        "native_frequency",
+        "units",
+        "seasonal_adjustment",
+        "aggregation"
+      ],
+      "title": "EREModelVariable",
       "type": "object"
     },
     "ERERequest": {
@@ -1961,6 +2776,67 @@
       "title": "ERESelectionStep",
       "type": "object"
     },
+    "ERESeries": {
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform"
+      ],
+      "title": "ERESeries",
+      "type": "object"
+    },
+    "ERETerm": {
+      "additionalProperties": false,
+      "description": "Coefficients for lags 1, 2, ... of one series in the final model.",
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "coefficients": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Coefficients",
+          "type": "array"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform",
+        "coefficients"
+      ],
+      "title": "ERETerm",
+      "type": "object"
+    },
     "EREVariable": {
       "additionalProperties": false,
       "properties": {
@@ -2292,6 +3168,845 @@
       "title": "Observation",
       "type": "object"
     },
+    "PreparationContext": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "supplied_source_context",
+            "user_answer"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "source_id",
+        "origin"
+      ],
+      "title": "PreparationContext",
+      "type": "object"
+    },
+    "PreparationFieldSources": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Metric",
+          "type": "array"
+        },
+        "periods": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Periods",
+          "type": "array"
+        },
+        "quantity": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Quantity",
+          "type": "array"
+        },
+        "operation": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Operation",
+          "type": "array"
+        },
+        "ownership": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Ownership",
+          "type": "array"
+        },
+        "context": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 0,
+          "title": "Context",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric",
+        "periods",
+        "quantity",
+        "operation",
+        "ownership",
+        "context"
+      ],
+      "title": "PreparationFieldSources",
+      "type": "object"
+    },
+    "PreparationInterpretation": {
+      "additionalProperties": false,
+      "description": "Partial semantics, before deterministic compilation and issue assignment.",
+      "properties": {
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "ownership": {
+          "enum": [
+            "asserted",
+            "quoted",
+            "uncertain"
+          ],
+          "title": "Ownership",
+          "type": "string"
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metric"
+        },
+        "operation": {
+          "enum": [
+            "value",
+            "change",
+            "compare",
+            "range_high",
+            "range_low",
+            "path",
+            "annualized",
+            "revision",
+            "unsupported"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "transform": {
+          "default": "level",
+          "enum": [
+            "level",
+            "yoy"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "periods": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "title": "Periods",
+          "type": "array"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "pattern": "^-?\\d+(\\.\\d+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "quantity_quote": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity Quote"
+        },
+        "measure": {
+          "default": "absolute",
+          "enum": [
+            "absolute",
+            "percent",
+            "pp"
+          ],
+          "title": "Measure",
+          "type": "string"
+        },
+        "scale": {
+          "default": "1",
+          "enum": [
+            "1",
+            "1000",
+            "1000000",
+            "1000000000",
+            "1000000000000",
+            "0.01"
+          ],
+          "title": "Scale",
+          "type": "string"
+        },
+        "operator": {
+          "default": "about",
+          "enum": [
+            "about",
+            "equal",
+            "above",
+            "below",
+            "more",
+            "less",
+            "higher",
+            "lower",
+            "same"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "direction": {
+          "default": 1,
+          "enum": [
+            -1,
+            1
+          ],
+          "title": "Direction",
+          "type": "integer"
+        },
+        "range_ties": {
+          "anyOf": [
+            {
+              "enum": [
+                "allowed",
+                "strict"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Range Ties"
+        },
+        "negated": {
+          "default": false,
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "missing": {
+          "items": {
+            "enum": [
+              "metric",
+              "periods",
+              "quantity",
+              "operation",
+              "ownership",
+              "context",
+              "tolerance"
+            ],
+            "type": "string"
+          },
+          "maxItems": 7,
+          "title": "Missing",
+          "type": "array"
+        }
+      },
+      "required": [
+        "description",
+        "ownership",
+        "operation"
+      ],
+      "title": "PreparationInterpretation",
+      "type": "object"
+    },
+    "PreparationIssue": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "missing_context",
+            "ambiguous_meaning",
+            "interpretation_failure",
+            "retrieval_gap",
+            "unsupported_calculation",
+            "unsupported_definition",
+            "data_unavailable",
+            "provider_unavailable",
+            "budget_exhausted"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "enum": [
+                "metric",
+                "periods",
+                "quantity",
+                "operation",
+                "ownership",
+                "context",
+                "tolerance"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "message": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "code",
+        "message"
+      ],
+      "title": "PreparationIssue",
+      "type": "object"
+    },
+    "PreparationQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "predicate_id": {
+          "title": "Predicate Id",
+          "type": "string"
+        },
+        "field": {
+          "enum": [
+            "metric",
+            "periods",
+            "quantity",
+            "operation",
+            "ownership",
+            "context",
+            "tolerance"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "issue_code": {
+          "title": "Issue Code",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Suggestions",
+          "type": "array"
+        },
+        "allow_unknown": {
+          "const": true,
+          "default": true,
+          "title": "Allow Unknown",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "predicate_id",
+        "field",
+        "issue_code",
+        "text"
+      ],
+      "title": "PreparationQuestion",
+      "type": "object"
+    },
+    "PreparationRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "preparation-1.0",
+          "default": "preparation-1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/PreparationSource"
+        },
+        "context": {
+          "items": {
+            "$ref": "#/$defs/PreparationContext"
+          },
+          "maxItems": 8,
+          "title": "Context",
+          "type": "array"
+        },
+        "reference_date": {
+          "format": "date",
+          "title": "Reference Date",
+          "type": "string"
+        },
+        "time_zone": {
+          "default": "UTC",
+          "title": "Time Zone",
+          "type": "string"
+        },
+        "evidence_first": {
+          "default": false,
+          "title": "Evidence First",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "reference_date"
+      ],
+      "title": "PreparationRequest",
+      "type": "object"
+    },
+    "PreparationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "preparation-1.0",
+          "default": "preparation-1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "request": {
+          "$ref": "#/$defs/PreparationRequest"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "needs_input",
+            "partial_ready",
+            "failed",
+            "cancelled",
+            "expired",
+            "not_verifiable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "predicates": {
+          "items": {
+            "$ref": "#/$defs/PreparedPredicate"
+          },
+          "maxItems": 6,
+          "title": "Predicates",
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/PreparationQuestion"
+          },
+          "maxItems": 42,
+          "title": "Questions",
+          "type": "array"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/PreparationIssue"
+          },
+          "maxItems": 20,
+          "title": "Issues",
+          "type": "array"
+        },
+        "argument": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreparedArgument"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "attempts": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "implementation": {
+          "title": "Implementation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "request",
+        "status",
+        "attempts",
+        "implementation"
+      ],
+      "title": "PreparationResult",
+      "type": "object"
+    },
+    "PreparationReview": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "choice": {
+          "enum": [
+            "yes",
+            "no",
+            "uncertain"
+          ],
+          "title": "Choice",
+          "type": "string"
+        },
+        "selected_probability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Selected Probability",
+          "type": "number"
+        },
+        "provider_confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Confidence"
+        }
+      },
+      "required": [
+        "question",
+        "choice",
+        "selected_probability"
+      ],
+      "title": "PreparationReview",
+      "type": "object"
+    },
+    "PreparationSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "PreparationSource",
+      "type": "object"
+    },
+    "PreparedArgument": {
+      "additionalProperties": false,
+      "description": "Separate version for reviewed predicates that can share source words.\n\nLegacy Argument still accepts argument-1.0 only and rejects overlapping spans.\nPhase 4 also carries this version in the prepared Discussion analysis envelope.",
+      "properties": {
+        "schema_version": {
+          "const": "argument-1.1",
+          "default": "argument-1.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "submitted_text": {
+          "maxLength": 8000,
+          "title": "Submitted Text",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "partial",
+            "no_claims",
+            "overflow",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "statements": {
+          "items": {
+            "$ref": "#/$defs/PreparedStatement"
+          },
+          "maxItems": 6,
+          "title": "Statements",
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/Link"
+          },
+          "maxItems": 12,
+          "title": "Links",
+          "type": "array"
+        },
+        "disjunction": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disjunction",
+          "type": "array"
+        },
+        "coverage": {
+          "additionalProperties": true,
+          "title": "Coverage",
+          "type": "object"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainties",
+          "type": "array"
+        },
+        "provenance": {
+          "additionalProperties": true,
+          "title": "Provenance",
+          "type": "object"
+        }
+      },
+      "required": [
+        "submitted_text",
+        "status",
+        "statements",
+        "links",
+        "disjunction",
+        "coverage",
+        "provenance"
+      ],
+      "title": "PreparedArgument",
+      "type": "object"
+    },
+    "PreparedPredicate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Span"
+        },
+        "context_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Context Ids",
+          "type": "array"
+        },
+        "interpretation": {
+          "$ref": "#/$defs/PreparationInterpretation"
+        },
+        "field_sources": {
+          "$ref": "#/$defs/PreparationFieldSources"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "needs_input",
+            "blocked",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/PreparationIssue"
+          },
+          "maxItems": 20,
+          "title": "Issues",
+          "type": "array"
+        },
+        "review": {
+          "items": {
+            "$ref": "#/$defs/PreparationReview"
+          },
+          "maxItems": 14,
+          "title": "Review",
+          "type": "array"
+        },
+        "claim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClaimSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "source_id",
+        "evidence",
+        "interpretation",
+        "field_sources",
+        "status"
+      ],
+      "title": "PreparedPredicate",
+      "type": "object"
+    },
+    "PreparedStatement": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "assertion_mode": {
+          "enum": [
+            "asserted",
+            "hypothetical",
+            "alternative",
+            "uncertain"
+          ],
+          "title": "Assertion Mode",
+          "type": "string"
+        },
+        "statement_type": {
+          "enum": [
+            "historical_numeric",
+            "forecast",
+            "non_quantitative",
+            "unknown"
+          ],
+          "title": "Statement Type",
+          "type": "string"
+        },
+        "negated": {
+          "title": "Negated",
+          "type": "boolean"
+        },
+        "date_context": {
+          "title": "Date Context",
+          "type": "string"
+        },
+        "subject_context": {
+          "title": "Subject Context",
+          "type": "string"
+        },
+        "interpretation_key": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Interpretation Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "start",
+        "end",
+        "id",
+        "assertion_mode",
+        "statement_type",
+        "negated",
+        "date_context",
+        "subject_context",
+        "interpretation_key"
+      ],
+      "title": "PreparedStatement",
+      "type": "object"
+    },
     "Reason": {
       "additionalProperties": false,
       "properties": {
@@ -2407,6 +4122,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/EREHistoricalAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "ere_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EREModelAssessment"
             },
             {
               "type": "null"
@@ -2863,7 +4589,9 @@
             "compare",
             "cross",
             "value",
-            "change"
+            "change",
+            "range_high",
+            "range_low"
           ],
           "title": "Kind",
           "type": "string"
@@ -2944,6 +4672,22 @@
           ],
           "title": "Direction",
           "type": "integer"
+        },
+        "range_ties": {
+          "anyOf": [
+            {
+              "enum": [
+                "allowed",
+                "strict"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Range Ties"
         }
       },
       "required": [
@@ -3004,8 +4748,11 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "discussion-1.0",
       "default": "discussion-1.0",
+      "enum": [
+        "discussion-1.0",
+        "discussion-2.0"
+      ],
       "title": "Schema Version",
       "type": "string"
     },
@@ -3028,6 +4775,7 @@
       "enum": [
         "queued",
         "running",
+        "waiting",
         "completed",
         "partial",
         "failed",
@@ -3104,6 +4852,38 @@
     "status_url": {
       "title": "Status Url",
       "type": "string"
+    },
+    "evidence_revision": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Evidence Revision",
+      "type": "integer"
+    },
+    "preparation_approved": {
+      "default": false,
+      "title": "Preparation Approved",
+      "type": "boolean"
+    },
+    "suggested_focus": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiscussionFocus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "recovery_review": {
+      "default": false,
+      "title": "Recovery Review",
+      "type": "boolean"
+    },
+    "recovery_attempted": {
+      "default": false,
+      "title": "Recovery Attempted",
+      "type": "boolean"
     }
   },
   "required": [

@@ -1,0 +1,31 @@
+{
+  "matched": true,
+  "maximum_coefficient_difference": 0.0,
+  "sample": {
+    "raw_start": "2000-01-01",
+    "raw_end": "2026-10-01",
+    "raw_count": 322,
+    "transformed_start": "2000-02-01",
+    "transformation_warmup_rows": 1,
+    "lag_warmup_rows": 6,
+    "start": "2000-08-01",
+    "end": "2026-10-01",
+    "nobs": 315
+  },
+  "retained_predictors": [
+    "predictor_1",
+    "policy_rate",
+    "retail_sales",
+    "business_loans",
+    "oil_price"
+  ],
+  "selected_lags": 2,
+  "long_run_effect": -0.1034149496755491,
+  "protocol": {
+    "teammate_commit": "8787e1dd495e06fa63675d3421c25e0ad60bbc19",
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "inputs": "Same recorded FRED histories and vintage; monthly PCE -> INDPRO; no tuning",
+    "scope": "Regression coefficients, selected lags, retained predictors, sample and signed estimate. Aggregation changes assessed separately."
+  }
+}

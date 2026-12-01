@@ -1,6 +1,27 @@
 # Documentation index
 
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/STATUS_MS4.md).
+**December 1 Phase 6:** [Implementation and measured limitations](milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md),
+[pinned ERE adoption](milestones/ms4/documents/PHASE6_ERE_BRANCH_REVIEW.md),
+[reranker comparison](milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md), and
+[independent rollout/rollback](../infra/runbooks/phase6-model-rollout.md).
+Local validation and existing-cloud inspection are separate; hosted v3 acceptance
+remains pending deployment. Earlier status notes retain their dated scope.
+
+**December 1 branch preparation:** [Checks, publication scope and deployment handoff](milestones/ms4/documents/PHASE5_BRANCH_READINESS.md). No commit or push yet.
+
+**Latest review candidate:** Harel selected A. [Finding-first implementation and fresh validation](milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) records the redesigned Assessment/Perspectives, prompt changes, preserved workflow and remaining classification limits. Implemented locally; awaiting his review, not pushed or deployed.
+
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md)
+adds source-specific supporting/opposing cases, computed coverage, an arbiter
+comparison and a durable two-sentence Claim assessment. The evidence-first and
+optional recovery flow is preserved. Offline suites and bounded real-provider
+checks passed after documented fixes; uncertain classification and general semantic
+limits remain. Enabled locally for review, default-off for cloud; not pushed or
+deployed. Earlier dated status notes below retain their historical scope.
+
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](milestones/ms4/documents/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
+
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/documents/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.
 This does not change existing team assignments or the finished MS3 audit.
@@ -31,8 +52,8 @@ and interpretation limitations. Earlier failed attempts are preserved. See the
 Cloud state/IAM access, hosted execution and broader model-quality acceptance
 remain open. Existing demos are preserved.
 
-**MS4 planning, November 16:** the [implementation plan](milestones/ms4/PLAN_MS4.md)
-and [collected requirements](milestones/ms4/MS4_NOTES.md) now describe the requested
+**MS4 planning, November 16:** the [implementation plan](milestones/ms4/documents/PLAN_MS4.md)
+and [collected requirements](milestones/ms4/documents/MS4_NOTES.md) now describe the requested
 next milestone. They are proposals and inputs, not changes to the implemented
 architecture or new validation evidence.
 
@@ -56,6 +77,8 @@ logs and a successful Vertex ERE pipeline. Cloud MiniLM reranking is off;
 W&B tracking and Vertex MiniLM training remain open.
 The [Martin review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md) explains the
 notebook-to-application changes, evidence and remaining modeling decisions.
+
+New local candidate: [Claim preparation and clarification](architecture/claim-preparation-flow.md), with [Phase 3 implementation/validation evidence](milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md). Default off; live acceptance is still open.
 
 ## Current implementation and operations
 

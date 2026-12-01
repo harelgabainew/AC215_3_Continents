@@ -1,0 +1,2328 @@
+{
+  "scanner": "Trivy 0.76.0, current downloaded vulnerability DB",
+  "scope": "built candidate runtime images; not a reachability or exploitation assessment",
+  "images": [
+    {
+      "image": "web",
+      "rows": 2,
+      "unique_advisories": 1,
+      "severities": {
+        "HIGH": 2
+      },
+      "with_listed_fix": 2,
+      "raw_scan": {
+        "path": "artifacts/merge-audit-2026-12-01/container-scan.json",
+        "sha256": "29d5059b8e6f748ac17cfa39c3bf9b096a806fd36031f18a9535367ab60ca2a6"
+      },
+      "findings": [
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libcrypto3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "/scan/web-runtime.tar (alpine 3.24.2)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.5.9-r0",
+          "FixedVersion": "3.5.9-r2",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "/scan/web-runtime.tar (alpine 3.24.2)"
+        }
+      ]
+    },
+    {
+      "image": "api",
+      "rows": 66,
+      "unique_advisories": 26,
+      "severities": {
+        "HIGH": 64,
+        "CRITICAL": 2
+      },
+      "with_listed_fix": 13,
+      "raw_scan": {
+        "path": "artifacts/merge-audit-2026-12-01/security-api.json",
+        "sha256": "1939b32188065043129b84fd33133edf103f80f440b347562daa7bdc63827a2c"
+      },
+      "findings": [
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-54369",
+          "PkgName": "libacl1",
+          "InstalledVersion": "2.3.2-2+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54369",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libncursesw6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119373",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119373",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119374",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119374",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119379",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119379",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libsystemd0",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libtinfo6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libudev1",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124851",
+          "PkgName": "libzstd1",
+          "InstalledVersion": "1.5.7+dfsg-1",
+          "FixedVersion": "1.5.7+dfsg-1+deb13u1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-base",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-bin",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-9538",
+          "PkgName": "perl-base",
+          "InstalledVersion": "5.40.1-6+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-api (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-102268",
+          "PkgName": "PyJWT",
+          "InstalledVersion": "2.10.1",
+          "FixedVersion": "2.14.0",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102268",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-102267",
+          "PkgName": "PyJWT",
+          "InstalledVersion": "2.10.1",
+          "FixedVersion": "2.14.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102267",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-102271",
+          "PkgName": "PyJWT",
+          "InstalledVersion": "2.10.1",
+          "FixedVersion": "2.14.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-102271",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-32597",
+          "PkgName": "PyJWT",
+          "InstalledVersion": "2.10.1",
+          "FixedVersion": "2.12.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-32597",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-48526",
+          "PkgName": "PyJWT",
+          "InstalledVersion": "2.10.1",
+          "FixedVersion": "2.13.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-48526",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-pxh4-856f-4h89",
+          "PkgName": "PyJWT",
+          "InstalledVersion": "2.10.1",
+          "FixedVersion": "2.14.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://github.com/advisories/GHSA-pxh4-856f-4h89",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-6q48-6c7w-9gw2",
+          "PkgName": "certifi",
+          "InstalledVersion": "2026.7.22",
+          "FixedVersion": "2026.10.18",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114613",
+          "PkgName": "msgpack",
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.3",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114613",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-6v7p-g79w-8964",
+          "PkgName": "msgpack",
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6v7p-g79w-8964",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-47273",
+          "PkgName": "setuptools",
+          "InstalledVersion": "70.3.0",
+          "FixedVersion": "78.1.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47273",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97687",
+          "PkgName": "urllib3",
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97687",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97689",
+          "PkgName": "urllib3",
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97689",
+          "category": "lang-pkgs",
+          "target": "Python"
+        }
+      ]
+    },
+    {
+      "image": "rag",
+      "rows": 99,
+      "unique_advisories": 57,
+      "severities": {
+        "HIGH": 90,
+        "CRITICAL": 9
+      },
+      "with_listed_fix": 42,
+      "raw_scan": {
+        "path": "artifacts/merge-audit-2026-12-01/security-rag.json",
+        "sha256": "0847832fa5179bbd1694f2e3ef23a7c0a9d2f717c2eda4df028deb9de628cb28"
+      },
+      "findings": [
+        {
+          "VulnerabilityID": "CVE-2026-109518",
+          "PkgName": "apt",
+          "InstalledVersion": "3.0.3",
+          "FixedVersion": "3.0.4",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-54369",
+          "PkgName": "libacl1",
+          "InstalledVersion": "2.3.2-2+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54369",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-109518",
+          "PkgName": "libapt-pkg7.0",
+          "InstalledVersion": "3.0.3",
+          "FixedVersion": "3.0.4",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-109518",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libncursesw6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119373",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119373",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119374",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119374",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119379",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119379",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.7-1~deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.7-1~deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libsystemd0",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libtinfo6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libudev1",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124851",
+          "PkgName": "libzstd1",
+          "InstalledVersion": "1.5.7+dfsg-1",
+          "FixedVersion": "1.5.7+dfsg-1+deb13u1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-base",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-bin",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.7-1~deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.7-1~deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.7-1~deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.7-1~deb13u3",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-9538",
+          "PkgName": "perl-base",
+          "InstalledVersion": "5.40.1-6+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-85091",
+          "PkgName": "zlib1g",
+          "InstalledVersion": "1:1.3.dfsg+really1.3.1-1+b1",
+          "FixedVersion": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-85091",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-rag (debian 13.7)"
+        },
+        {
+          "VulnerabilityID": "GHSA-6q48-6c7w-9gw2",
+          "PkgName": "certifi",
+          "InstalledVersion": "2026.7.22",
+          "FixedVersion": "2026.10.18",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-6q48-6c7w-9gw2",
+          "PkgName": "certifi",
+          "InstalledVersion": "2026.6.17",
+          "FixedVersion": "2026.10.18",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45829",
+          "PkgName": "chromadb",
+          "InstalledVersion": "1.5.9",
+          "FixedVersion": null,
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45829",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45833",
+          "PkgName": "chromadb",
+          "InstalledVersion": "1.5.9",
+          "FixedVersion": null,
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45833",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45830",
+          "PkgName": "chromadb",
+          "InstalledVersion": "1.5.9",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45830",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-45831",
+          "PkgName": "chromadb",
+          "InstalledVersion": "1.5.9",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-45831",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112940",
+          "PkgName": "filelock",
+          "InstalledVersion": "4.2.0",
+          "FixedVersion": "4.2.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112940",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114613",
+          "PkgName": "msgpack",
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.3",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114613",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-6v7p-g79w-8964",
+          "PkgName": "msgpack",
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6v7p-g79w-8964",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-49272",
+          "PkgName": "oauthlib",
+          "InstalledVersion": "4.0.0",
+          "FixedVersion": "4.0.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-49272",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112393",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112393",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112398",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112398",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112403",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112403",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112900",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112900",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96639",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "CRITICAL",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96639",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112390",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112390",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112392",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112392",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112397",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112397",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112399",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112399",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112400",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112400",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112402",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112402",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112404",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112404",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112405",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112405",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112406",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112406",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112892",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112892",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112893",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112893",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112894",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112894",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112895",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112895",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112896",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112896",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112897",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112897",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-112902",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-112902",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-128067",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-128067",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96637",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96637",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96640",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96640",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96642",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96642",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96643",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96643",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96644",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96644",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-96778",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-96778",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-78g4-xqwv-q3g8",
+          "PkgName": "pillow",
+          "InstalledVersion": "12.3.0",
+          "FixedVersion": "13.0.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://github.com/advisories/GHSA-78g4-xqwv-q3g8",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-47273",
+          "PkgName": "setuptools",
+          "InstalledVersion": "70.3.0",
+          "FixedVersion": "78.1.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47273",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97687",
+          "PkgName": "urllib3",
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97687",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97689",
+          "PkgName": "urllib3",
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97689",
+          "category": "lang-pkgs",
+          "target": "Python"
+        }
+      ]
+    },
+    {
+      "image": "ere",
+      "rows": 59,
+      "unique_advisories": 19,
+      "severities": {
+        "HIGH": 59
+      },
+      "with_listed_fix": 6,
+      "raw_scan": {
+        "path": "artifacts/merge-audit-2026-12-01/security-ere.json",
+        "sha256": "360c115b8a4e633c927b88a1a70ae1ab58c63532243c22ab51e0b9902905fd39"
+      },
+      "findings": [
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "bsdutils",
+          "InstalledVersion": "1:2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-54369",
+          "PkgName": "libacl1",
+          "InstalledVersion": "2.3.2-2+b1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-54369",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libblkid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "liblastlog2-2",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libmount1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libncursesw6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libsmartcols1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119373",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119373",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119374",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119374",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-119379",
+          "PkgName": "libsqlite3-0",
+          "InstalledVersion": "3.46.1-7+deb13u2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-119379",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "libssl3t64",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libsystemd0",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "libtinfo6",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-16742",
+          "PkgName": "libudev1",
+          "InstalledVersion": "257.13-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-16742",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "libuuid1",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124851",
+          "PkgName": "libzstd1",
+          "InstalledVersion": "1.5.7+dfsg-1",
+          "FixedVersion": "1.5.7+dfsg-1+deb13u1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "login",
+          "InstalledVersion": "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "mount",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-base",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-69720",
+          "PkgName": "ncurses-bin",
+          "InstalledVersion": "6.5+20250216-2",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-69720",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-107494",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-124709",
+          "PkgName": "openssl-provider-legacy",
+          "InstalledVersion": "3.5.9-1~deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-9538",
+          "PkgName": "perl-base",
+          "InstalledVersion": "5.40.1-6+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-9538",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-76642",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78408",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78408",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78409",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78409",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-78410",
+          "PkgName": "util-linux",
+          "InstalledVersion": "2.41.5-0+deb13u1",
+          "FixedVersion": null,
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-78410",
+          "category": "os-pkgs",
+          "target": "antagonist-mergeaudit-runtime-ere (debian 13.8)"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-114613",
+          "PkgName": "msgpack",
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.3",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-114613",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "GHSA-6v7p-g79w-8964",
+          "PkgName": "msgpack",
+          "InstalledVersion": "1.1.2",
+          "FixedVersion": "1.2.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://github.com/advisories/GHSA-6v7p-g79w-8964",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2025-47273",
+          "PkgName": "setuptools",
+          "InstalledVersion": "70.3.0",
+          "FixedVersion": "78.1.1",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2025-47273",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97687",
+          "PkgName": "urllib3",
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97687",
+          "category": "lang-pkgs",
+          "target": "Python"
+        },
+        {
+          "VulnerabilityID": "CVE-2026-97689",
+          "PkgName": "urllib3",
+          "InstalledVersion": "2.7.0",
+          "FixedVersion": "2.8.0",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-97689",
+          "category": "lang-pkgs",
+          "target": "Python"
+        }
+      ]
+    }
+  ]
+}

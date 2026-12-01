@@ -1,0 +1,55 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "8aa45176698179d9314ffbda519d9989",
+  "revision": 0,
+  "status": "failed",
+  "work": "prepare",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024."
+    },
+    "context": [],
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC"
+  },
+  "preparation": {
+    "schema_version": "preparation-1.0",
+    "id": "8aa45176698179d9314ffbda519d9989",
+    "revision": 0,
+    "request": {
+      "schema_version": "preparation-1.0",
+      "source": {
+        "id": "claim",
+        "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024."
+      },
+      "context": [],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC"
+    },
+    "status": "failed",
+    "predicates": [],
+    "questions": [],
+    "issues": [
+      {
+        "kind": "interpretation_failure",
+        "code": "repair_exhausted",
+        "field": null,
+        "message": "The bounded interpretation repair could not produce a valid plan."
+      }
+    ],
+    "argument": null,
+    "attempts": 2,
+    "implementation": "reviewed-preparation-1"
+  },
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-01T19:39:59.199496+00:00",
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 6838,
+    "output_tokens": 3163
+  }
+}

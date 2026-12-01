@@ -1,5 +1,22 @@
 # API Cloud Run deployment (Pulumi)
 
+**Phase 6 prepared configuration:** `ereModelContext=true` requires an ERE stack
+exporting `modelContextEnabled=true`; it supplies the same flag to API/private
+workers. Default is false. The generation context default and dev candidate
+configuration are 131072; this source change has not been applied. Existing
+resources, secrets and IAM remain. See the
+[ordered rollout/rollback](../../../infra/runbooks/phase6-model-rollout.md).
+
+**December 1 Phase 5 configuration:** optional `phase5ReportsEnabled` and
+`claimAssessmentEnabled` (both false by default) set `PHASE5_REPORTS_ENABLED` and
+`CLAIM_ASSESSMENT_ENABLED` on the API and private workers. The first requires
+Discussion infrastructure, Discussion and synthesis; the second also requires
+Claim preparation and its existing dispatch/provider prerequisites. Configuration
+tests verify matching values and rejected incomplete settings. No stack config
+was changed and no preview/apply was run for Phase 5. Dockerfiles/dependencies are
+unchanged; publish tested API/frontend images together with generated contracts.
+See the [local validation report](../../../docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
+
 Optional Discussion infrastructure is documented in the
 [Discussion operations runbook](../../../infra/runbooks/discussion.md). It is
 disabled by default and adds no resources to existing stacks until explicitly
@@ -179,3 +196,7 @@ works only without `authStack`.
 Stack files (`Pulumi.<stack>.yaml`) contain configuration and encrypted secret
 values. Commit secret values only in their Pulumi-encrypted form.
 `pulumi destroy` removes the service, secrets, service account and repository.
+
+## Phase 4 preparation switches
+
+`discussionPreparationEnabled` and `claimPreparationEnabled` default false. Both use the existing private worker, queue, reconciler and named database. Enabled preparation requires dispatch, an unpaused reconciler and hosted generation configuration, independently of role synthesis. API and worker share flags and preparation budgets. Follow the [preview/activation/rollback runbook](../../../infra/runbooks/preparation-rollout.md); current verification is offline, with no cloud apply.

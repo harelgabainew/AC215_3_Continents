@@ -1,0 +1,20 @@
+{
+  "case": "reserved-05",
+  "round": "first-run",
+  "id": "6d2c8bb7080953ffbe4eefb5368bcccf",
+  "status": "failed",
+  "elapsed_seconds": 46.44644715100003,
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 12036,
+    "output_tokens": 6034,
+    "jev_calls": 1
+  },
+  "error": null,
+  "counts": {
+    "jev": 1,
+    "retrieval": 2,
+    "generation": 2,
+    "fred": 0
+  }
+}

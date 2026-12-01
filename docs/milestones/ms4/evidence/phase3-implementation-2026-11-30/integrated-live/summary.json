@@ -1,0 +1,311 @@
+[
+  {
+    "case": "control-headline",
+    "id": "a05fdd561219a97d97f8f777906e960b",
+    "status": "failed",
+    "elapsed_seconds": 106.12885814199399,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 14721,
+      "output_tokens": 13449,
+      "jev_calls": 1
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "official-002-raw",
+    "id": "ded98c76d92ea6b407200bd2065b29c8",
+    "status": "completed",
+    "elapsed_seconds": 15.125769063000917,
+    "usage": {
+      "generation_calls": 1,
+      "input_tokens": 7138,
+      "output_tokens": 1883,
+      "jev_calls": 1,
+      "fred_requests": 3
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 1,
+      "generation": 1,
+      "fred": 2
+    }
+  },
+  {
+    "case": "control-compound-level",
+    "id": "8aa45176698179d9314ffbda519d9989",
+    "status": "failed",
+    "elapsed_seconds": 24.695470088990987,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 6838,
+      "output_tokens": 3163
+    },
+    "error": null,
+    "counts": {
+      "jev": 0,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "control-false-level",
+    "id": "c8af48febf03681c7fe311b85995e1bc",
+    "status": "completed",
+    "elapsed_seconds": 15.060315419003018,
+    "usage": {
+      "generation_calls": 1,
+      "input_tokens": 5642,
+      "output_tokens": 1805,
+      "jev_calls": 1,
+      "fred_requests": 1
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 1,
+      "generation": 1,
+      "fred": 1
+    }
+  },
+  {
+    "case": "control-revision",
+    "id": "0fa91f6c465688b6829a2ff6cb68372a",
+    "status": "failed",
+    "elapsed_seconds": 34.28198179899482,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 11414,
+      "output_tokens": 4346,
+      "jev_calls": 2
+    },
+    "error": null,
+    "counts": {
+      "jev": 2,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "reserved-01",
+    "id": "a1d65e13dc64559cb3e1256a045b0db9",
+    "status": "failed",
+    "elapsed_seconds": 0.18711153000185732,
+    "usage": {},
+    "error": null,
+    "counts": {
+      "jev": 0,
+      "retrieval": 2,
+      "generation": 0,
+      "fred": 0
+    }
+  },
+  {
+    "case": "reserved-02",
+    "id": "eed9308a5bd77a848c48b534e1715d7a",
+    "status": "failed",
+    "elapsed_seconds": 122.34676685699378,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 12549,
+      "output_tokens": 15177,
+      "jev_calls": 1
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "reserved-03",
+    "id": "63844042e700c9f02536e52227a9df4b",
+    "status": "failed",
+    "elapsed_seconds": 95.11397012800444,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 7372,
+      "output_tokens": 13355
+    },
+    "error": null,
+    "counts": {
+      "jev": 0,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "control-headline",
+    "round": "corrected-candidate",
+    "id": "a05fdd561219a97d97f8f777906e960b",
+    "status": "failed",
+    "elapsed_seconds": 181.9121792310034,
+    "usage": {
+      "generation_calls": 6,
+      "input_tokens": 39852,
+      "output_tokens": 40442,
+      "jev_calls": 2
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 4,
+      "generation": 4,
+      "fred": 0
+    }
+  },
+  {
+    "case": "control-headline",
+    "round": "corrected-candidate",
+    "id": "a05fdd561219a97d97f8f777906e960b",
+    "status": "failed",
+    "elapsed_seconds": 0.4341280039952835,
+    "usage": {
+      "generation_calls": 6,
+      "input_tokens": 39852,
+      "output_tokens": 40442,
+      "jev_calls": 2
+    },
+    "error": null,
+    "counts": {
+      "jev": 0,
+      "retrieval": 2,
+      "generation": 0,
+      "fred": 0
+    }
+  },
+  {
+    "case": "official-002-raw",
+    "round": "corrected-candidate",
+    "id": "ded98c76d92ea6b407200bd2065b29c8",
+    "status": "partial_evidence",
+    "elapsed_seconds": 49.414895070993225,
+    "usage": {
+      "generation_calls": 4,
+      "input_tokens": 29996,
+      "output_tokens": 10908,
+      "jev_calls": 4,
+      "fred_requests": 4
+    },
+    "error": null,
+    "counts": {
+      "jev": 3,
+      "retrieval": 3,
+      "generation": 3,
+      "fred": 1
+    }
+  },
+  {
+    "case": "control-compound-level",
+    "round": "corrected-candidate",
+    "id": "8aa45176698179d9314ffbda519d9989",
+    "status": "completed",
+    "elapsed_seconds": 20.169882521993713,
+    "usage": {
+      "generation_calls": 3,
+      "input_tokens": 14222,
+      "output_tokens": 5713,
+      "jev_calls": 1,
+      "fred_requests": 3
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 1,
+      "generation": 1,
+      "fred": 2
+    }
+  },
+  {
+    "case": "reserved-04",
+    "round": "first-run",
+    "id": "eb6884140954c5114079157daf8a9194",
+    "status": "failed",
+    "elapsed_seconds": 22.38351506300387,
+    "usage": {
+      "generation_calls": 1,
+      "input_tokens": 5420,
+      "output_tokens": 3480,
+      "jev_calls": 1
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 1,
+      "generation": 1,
+      "fred": 0
+    }
+  },
+  {
+    "case": "reserved-05",
+    "round": "first-run",
+    "id": "6d2c8bb7080953ffbe4eefb5368bcccf",
+    "status": "failed",
+    "elapsed_seconds": 46.44644715100003,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 12036,
+      "output_tokens": 6034,
+      "jev_calls": 1
+    },
+    "error": null,
+    "counts": {
+      "jev": 1,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "reserved-06",
+    "round": "first-run",
+    "id": "c03008bcc7fdbf5d804022d591f004e1",
+    "status": "failed",
+    "elapsed_seconds": 72.96327185700648,
+    "usage": {
+      "generation_calls": 2,
+      "input_tokens": 11482,
+      "output_tokens": 10822,
+      "jev_calls": 2
+    },
+    "error": null,
+    "counts": {
+      "jev": 2,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  },
+  {
+    "case": "control-headline",
+    "round": "corrected-candidate",
+    "id": "a05fdd561219a97d97f8f777906e960b",
+    "status": "failed",
+    "elapsed_seconds": 92.35854649099929,
+    "usage": {
+      "generation_calls": 8,
+      "input_tokens": 57559,
+      "output_tokens": 56687,
+      "jev_calls": 4
+    },
+    "error": null,
+    "counts": {
+      "jev": 2,
+      "retrieval": 2,
+      "generation": 2,
+      "fred": 0
+    }
+  }
+]

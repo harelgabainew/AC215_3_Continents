@@ -15,7 +15,12 @@ from pydantic import (
     model_validator,
 )
 
-from .argument import Argument, RelationshipAssessment, StatementExecution
+from .argument import (
+    Argument,
+    PreparedArgument,
+    RelationshipAssessment,
+    StatementExecution,
+)
 
 SCHEMA_VERSION = "0.10.0"
 
@@ -132,7 +137,7 @@ class VerificationMetric(Contract):
 
 
 class VerificationCheck(Contract):
-    kind: Literal["compare", "cross", "value", "change"]
+    kind: Literal["compare", "cross", "value", "change", "range_high", "range_low"]
     left: VerificationMetric
     right: VerificationMetric | None = None
     periods: list[str] = Field(min_length=1, max_length=2)
@@ -143,6 +148,7 @@ class VerificationCheck(Contract):
     measure: Literal["absolute", "percent", "pp", "percent_or_pp"] = "absolute"
     scale: DecimalText = "1"
     direction: Literal[-1, 1] = 1
+    range_ties: Literal["allowed", "strict"] | None = None
 
 
 class ClaimSpec(Contract):
@@ -226,7 +232,7 @@ class AnalysisResponse(Contract):
     verifier_version: str | None = None
     catalog_version: str | None = None
     claim_results: list[ClaimResult]
-    argument: Argument | None = None
+    argument: Argument | PreparedArgument | None = None
     executions: list[StatementExecution] = Field(default_factory=list)
     relationships: list[RelationshipAssessment] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
@@ -307,6 +313,12 @@ class AnalysisResponse(Contract):
                 for sid in required
             ):
                 raise ValueError("Passing gate requires supported factual results")
+            if a.ere_model is not None:
+                from .ere_model_mapping import map_model_request
+                expected = map_model_request(analysis_id=self.analysis_id, link=link,
+                    claims={sid: result.claim for sid, result in results.items()})
+                if a.ere_model.request != expected:
+                    raise ValueError("Model ERE request must match its factual claims and references")
             request = a.ere_live.request if a.ere_live is not None else a.ere_request
             if request is not None:
                 from .ere_mapping import (
@@ -329,3 +341,5 @@ class AnalysisResponse(Contract):
 # Independent discussion envelopes keep the existing analysis schema unchanged.
 # Import only after its reused foundational models have been defined.
 from .discussion import DiscussionCapabilities, DiscussionJob, DiscussionRequest  # noqa: E402,F401
+from .discussion_preparation import DiscussionSourcePreparation  # noqa: E402,F401
+from .preparation import PreparationAnswer, PreparationRequest, PreparationResult  # noqa: E402,F401

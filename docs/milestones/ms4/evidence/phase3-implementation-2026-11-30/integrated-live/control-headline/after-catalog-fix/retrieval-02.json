@@ -1,0 +1,247 @@
+{
+  "query": "US CPI-U year-over-year inflation in September 2024 was the highest since May 2024\nQuestion: Please confirm the observation month or quarter and year. The source does not supply a complete matching date; a model's remembered date is not evidence.\nAnswer: Use US CPI-U all items, not seasonally adjusted (CPIAUCNS). The observation is September 2024. Compare its year-over-year inflation rate with every month from May 2024 through September 2024 inclusive; ties count as highest. The original 3.8% assertion remains unchanged.",
+  "candidates": [
+    {
+      "series_id": "USACPALTT01CTGYM",
+      "title": "Consumer Price Indices (CPIs, HICPs), COICOP 1999: Consumer Price Index: Total for United States",
+      "units": "Contribution to growth rate, over 1 year",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "USACPALTT01CTGYM#0",
+      "score": 0.26884082,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/USACPALTT01CTGYM",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 1,
+        "rank": 1
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "CPIAUCSL",
+      "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+      "units": "Index 1982-1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED / U.S. Bureau of Labor Statistics",
+      "chunk_id": "CPIAUCSL#2",
+      "score": 0.28422517,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 2,
+        "rank": 2
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "SUUR0000SA0",
+      "title": "Chained Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+      "units": "Index Dec 1999=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "SUUR0000SA0#0",
+      "score": 0.28631222,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/SUUR0000SA0",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 3,
+        "rank": 3
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "RUSCPIALLMINMEI",
+      "title": "Consumer Price Indices (CPIs, HICPs), COICOP 1999: Consumer Price Index: Total for Russia",
+      "units": "Index 2015=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "RUSCPIALLMINMEI#0",
+      "score": 0.29807,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/RUSCPIALLMINMEI",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 4,
+        "rank": 4
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "MICH",
+      "title": "University of Michigan: Inflation Expectation",
+      "units": "Percent",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "MICH#0",
+      "score": 0.2997842,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/MICH",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 5,
+        "rank": 5
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "CPALTT01USM657N",
+      "title": "Consumer Price Index: All Items: Total for United States",
+      "units": "Growth rate previous period",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "CPALTT01USM657N#0",
+      "score": 0.30150378,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/CPALTT01USM657N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 6,
+        "rank": 6
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "CPILFESL",
+      "title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
+      "units": "Index 1982-1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "CPILFESL#0",
+      "score": 0.30198693,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFESL",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 7,
+        "rank": 7
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "CPILFENS",
+      "title": "Consumer Price Index for All Urban Consumers: All Items Less Food and Energy in U.S. City Average",
+      "units": "Index 1982-1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "CPILFENS#0",
+      "score": 0.30306712,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/CPILFENS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 8,
+        "rank": 8
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "U4RATE",
+      "title": "Total Unemployed Plus Discouraged Workers, as a Percent of the Civilian Labor Force Plus Discouraged Workers (U-4)",
+      "units": "Percent",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "U4RATE#0",
+      "score": 0.30629116,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/U4RATE",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 9,
+        "rank": 9
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "CPALTT01USQ657N",
+      "title": "Consumer Price Index: All Items: Total for United States",
+      "units": "Growth rate previous period",
+      "frequency": "Quarterly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "CPALTT01USQ657N#0",
+      "score": 0.30635908,
+      "score_type": "cosine distance (lower is closer)",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/CPALTT01USQ657N",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 10,
+        "rank": 10
+      },
+      "snapshot_id": null
+    },
+    {
+      "series_id": "CPIAUCNS",
+      "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+      "units": "Index 1982-1984=100",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Not Seasonally Adjusted",
+      "provider": "FRED",
+      "chunk_id": "CPIAUCNS#0",
+      "score": 0.0,
+      "score_type": "exact series ID match",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+      "reranking": {
+        "status": "unavailable",
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "score": null,
+        "original_rank": 1,
+        "rank": 1
+      },
+      "snapshot_id": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "case": "control-revision",
+  "id": "0fa91f6c465688b6829a2ff6cb68372a",
+  "status": "failed",
+  "elapsed_seconds": 34.28198179899482,
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 11414,
+    "output_tokens": 4346,
+    "jev_calls": 2
+  },
+  "error": null,
+  "counts": {
+    "jev": 2,
+    "retrieval": 2,
+    "generation": 2,
+    "fred": 0
+  }
+}

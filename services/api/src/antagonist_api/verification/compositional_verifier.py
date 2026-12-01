@@ -7,6 +7,7 @@ from itertools import product
 
 from antagonist_contracts import Calculation, ClaimResult, Reason
 from antagonist_ml.inference.check_periods import (
+    range_periods,
     reading_days,
     required_observations,
 )
@@ -99,6 +100,24 @@ def verify_check(claim, evidence):
                 and catalog[left]["seasonal_adjustment"] != catalog[right]["seasonal_adjustment"]):
             continue
         try:
+            if check.kind in {"range_high", "range_low"}:
+                periods = range_periods(check, catalog)
+                values = [read(left, p, check.left) for p in periods]
+                extreme = (max if check.kind == "range_high" else min)(values[:-1])
+                target = values[-1]
+                holds = target >= extreme if check.kind == "range_high" else target <= extreme
+                if check.range_ties == "strict":
+                    holds = holds and target != extreme
+                competing = [p for p, v in zip(periods[:-1], values[:-1]) if v == extreme]
+                outcomes.append(holds)
+                explanations.append(
+                    f"{left} {check.left.transform}: checked all {len(periods)} periods "
+                    f"from {periods[0]} through {periods[-1]} inclusive; target {decimal_text(target)}; "
+                    f"prior {'maximum' if check.kind == 'range_high' else 'minimum'} {decimal_text(extreme)} "
+                    f"at {', '.join(competing)}; ties {check.range_ties}"
+                )
+                displayed_values.append((target, "percent" if check.left.transform == "yoy" else catalog[left]["units"]))
+                continue
             if check.kind == "value":
                 value = read(left, check.periods[0], check.left)
                 if check.measure == "absolute":
@@ -137,7 +156,7 @@ def verify_check(claim, evidence):
                         return stop("ZERO_BASELINE" if a == 0 else "NEGATIVE_BASELINE_UNSUPPORTED", "Relative percent change requires a positive baseline.")
                     change = 100 * (b - a) / a
                 elif measure == "pp":
-                    if catalog[left]["units"] != "Percent":
+                    if catalog[left]["units"] != "Percent" and check.left.transform != "yoy":
                         return stop("UNIT_MISMATCH", "Percentage points require a percentage-valued metric.")
                     change = b - a
                 else:

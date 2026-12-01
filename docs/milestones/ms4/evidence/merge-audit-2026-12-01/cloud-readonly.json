@@ -1,0 +1,69 @@
+[
+  {
+    "service": "antagonist-api",
+    "revision": "antagonist-api-00021-nxk",
+    "url": "https://antagonist-api-dha4u3j3ja-uc.a.run.app",
+    "flags_present": {
+      "DISCUSSION_GENERATION_CONTEXT_TOKENS": "65536"
+    },
+    "probe": "/api/v1/health",
+    "http_status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  {
+    "service": "antagonist-api-discussion",
+    "revision": "antagonist-api-discussion-00001-gfz",
+    "url": "https://antagonist-api-discussion-dha4u3j3ja-uc.a.run.app",
+    "flags_present": {
+      "DISCUSSION_GENERATION_CONTEXT_TOKENS": "65536"
+    },
+    "probe": "/health",
+    "http_status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  {
+    "service": "antagonist-ere",
+    "revision": "antagonist-ere-00008-45z",
+    "url": "https://antagonist-ere-dha4u3j3ja-uc.a.run.app",
+    "flags_present": {},
+    "probe": "/api/v1/ready",
+    "http_status": 200,
+    "body": {
+      "ready": true,
+      "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+      "run_id": "70d49a24e01625f893ff82c8e52e31caa8cc960574d955bc37a5f17baf2ca892",
+      "report_sha256": "88f46775b0faa218a85cf7a7f22a1e8190f59b906a48e53084f31e541fd7db01",
+      "mode": "frozen_diagnostic"
+    }
+  },
+  {
+    "service": "antagonist-rag",
+    "revision": "antagonist-rag-00009-xjv",
+    "url": "https://antagonist-rag-dha4u3j3ja-uc.a.run.app",
+    "flags_present": {
+      "RERANKER_MODE": "off"
+    },
+    "probe": "/ready",
+    "http_status": 200,
+    "body": {
+      "ready": true,
+      "count": 1000,
+      "chunk_count": 1288,
+      "document_version": "sentence-notes120-overlap1-v3",
+      "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+      "catalog_fingerprint": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+      "reranker": {
+        "mode": "off",
+        "available": false,
+        "model_version": null,
+        "policy_version": "preserve-rules-dollar-basis-v2",
+        "error_type": null,
+        "counts": {}
+      }
+    }
+  }
+]

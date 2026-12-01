@@ -1,0 +1,213 @@
+import { test, expect } from '@playwright/test';
+import { discussionJob, capabilities, role } from '../discussion-fixtures.mjs';
+
+function waiting() {
+  const job = discussionJob();
+  job.schema_version = 'discussion-2.0';
+  Object.assign(job.request, {
+    schema_version: 'discussion-2.0',
+    evidence_first: true,
+    focus: {
+      text: job.request.main_post.text,
+      source_id: 'post',
+      kind: 'unclear',
+    },
+    facts_only: false,
+    context: [],
+    suggest_focus: false,
+  });
+  Object.assign(job, {
+    status: 'waiting',
+    evidence_revision: 0,
+    preparation_approved: false,
+    recovery_review: true,
+    recovery_attempted: false,
+    suggested_focus: null,
+  });
+  Object.assign(job.result, {
+    schema_version: 'discussion-2.0',
+    facts_only: false,
+  });
+  const source = job.result.sources[0];
+  source.analysis = null;
+  source.mentions = [];
+  source.status = 'error';
+  source.error_code = 'verification_dependency_unavailable';
+  job.result.citations = job.result.citations.filter(
+    (c) => c.kind === 'source',
+  );
+  for (const name of ['support', 'oppose', 'arbiter']) {
+    job.result.roles[name] = role(name, 'pending');
+    Object.assign(
+      job.stages.find((s) => s.id === name),
+      { status: 'pending', error_code: null },
+    );
+  }
+  return job;
+}
+
+async function defaults(page) {
+  await page.route('**/api/v1/ready', (r) =>
+    r.fulfill({ json: { ready: true, mode: 'live' } }),
+  );
+  await page.route('**/api/v1/preparations/capabilities', (r) =>
+    r.fulfill({ json: { enabled: true, evidence_first: true } }),
+  );
+}
+
+test('modern example submits directly with its known main post and no mandatory review', async ({
+  page,
+}) => {
+  await defaults(page);
+  const sent = [];
+  await page.route('**/api/v1/discussions**', (r) => {
+    if (r.request().url().endsWith('/capabilities'))
+      return r.fulfill({
+        json: { ...capabilities, preparation_enabled: true },
+      });
+    sent.push(r.request().postDataJSON());
+    return r.fulfill({
+      status: 503,
+      json: { detail: 'Controlled submission capture' },
+    });
+  });
+  await page.goto('/');
+  await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
+  const form = page.locator('.discussion-import');
+  await form.getByRole('button', { name: 'Load example', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Review the discussion' }),
+  ).toHaveCount(0);
+  await form
+    .getByRole('button', { name: 'Analyze live discussion', exact: true })
+    .click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0].evidence_first).toBe(true);
+  expect(sent[0].main_post.id).toBe('post');
+  expect(sent[0].comments).toHaveLength(4);
+  expect(sent[0].suggest_focus).toBe(false);
+});
+
+test('Claim starts on the earlier evidence loading screen without a preparation call', async ({
+  page,
+}) => {
+  await defaults(page);
+  let submitted = 0,
+    prepared = 0;
+  await page.route('**/api/v1/analyze', async (r) => {
+    submitted++;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return r.fulfill({ json: discussionJob().result.sources[0].analysis });
+  });
+  await page.route('**/api/v1/preparations', (r) => {
+    prepared++;
+    return r.abort();
+  });
+  await page.goto('/');
+  await page
+    .locator('#live-claim')
+    .fill(discussionJob().request.main_post.text);
+  await page
+    .getByRole('button', { name: 'Analyze claim', exact: true })
+    .click();
+  await expect(page.locator('.live-pending .pending-progress')).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'What does the evidence say?',
+      exact: true,
+    }),
+  ).toBeVisible();
+  expect(submitted).toBe(1);
+  expect(prepared).toBe(0);
+});
+
+test('running discussion stays on evidence, then one recovery leads to perspectives', async ({
+  page,
+}) => {
+  await defaults(page);
+  const paused = waiting();
+  let current = structuredClone(paused);
+  const actions = [];
+  current.status = 'running';
+  current.result = null;
+  current.recovery_review = false;
+  current.stages.forEach((s, i) => {
+    s.status = i === 0 ? 'running' : 'pending';
+    s.error_code = null;
+  });
+  await page.route('**/api/v1/discussions**', (r) => {
+    if (r.request().url().endsWith('/capabilities'))
+      return r.fulfill({
+        json: { ...capabilities, preparation_enabled: true },
+      });
+    if (r.request().method() === 'POST') {
+      const action = r.request().postDataJSON();
+      actions.push(action);
+      current = structuredClone(paused);
+      Object.assign(current, {
+        status: 'partial',
+        revision: 5,
+        evidence_revision: 1,
+        recovery_review: false,
+        recovery_attempted: true,
+      });
+      for (const name of ['support', 'oppose', 'arbiter']) {
+        current.result.roles[name] = role(name);
+        Object.assign(
+          current.stages.find((s) => s.id === name),
+          { status: 'completed' },
+        );
+      }
+    }
+    return r.fulfill({ json: current });
+  });
+  await page.addInitScript(
+    (id) =>
+      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', id),
+    current.job_id,
+  );
+  await page.goto('/');
+  await expect(
+    page.getByRole('heading', {
+      name: 'What does the evidence say?',
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'Analyzing the discussion',
+      exact: true,
+    }),
+  ).toBeVisible();
+  current = paused;
+  await page.reload();
+  await expect(
+    page.getByRole('region', { name: 'Optional recovery' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Compare the cases', exact: true }),
+  ).toBeDisabled();
+  await page
+    .getByLabel('Correction or context for Post author (optional)')
+    .fill('Use the monthly observations for the dates stated.');
+  await page
+    .getByRole('button', { name: 'Try selected comments once', exact: true })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'Compare the cases', exact: true }),
+  ).toBeVisible();
+  expect(actions).toHaveLength(1);
+  expect(actions[0].kind).toBe('recover');
+  await expect(
+    page.getByRole('region', { name: 'Optional recovery' }),
+  ).toHaveCount(0);
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'Compare the cases', exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

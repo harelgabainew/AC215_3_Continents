@@ -1,0 +1,181 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "eed9308a5bd77a848c48b534e1715d7a",
+  "revision": 0,
+  "status": "failed",
+  "work": "prepare",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "The federal funds rate was above the unemployment rate in July 2023."
+    },
+    "context": [],
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC"
+  },
+  "preparation": {
+    "schema_version": "preparation-1.0",
+    "id": "eed9308a5bd77a848c48b534e1715d7a",
+    "revision": 0,
+    "request": {
+      "schema_version": "preparation-1.0",
+      "source": {
+        "id": "claim",
+        "text": "The federal funds rate was above the unemployment rate in July 2023."
+      },
+      "context": [],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC"
+    },
+    "status": "failed",
+    "predicates": [
+      {
+        "id": "C1",
+        "source_id": "claim",
+        "evidence": {
+          "text": "The federal funds rate was above the unemployment rate in July 2023.",
+          "start": 0,
+          "end": 68
+        },
+        "context_ids": [],
+        "interpretation": {
+          "description": "In July 2023, the federal funds rate was above the unemployment rate.",
+          "ownership": "asserted",
+          "metric": null,
+          "operation": "unsupported",
+          "transform": "level",
+          "periods": [
+            "2023-07"
+          ],
+          "quantity": null,
+          "quantity_quote": null,
+          "measure": "absolute",
+          "scale": "1",
+          "operator": "above",
+          "direction": 1,
+          "range_ties": null,
+          "negated": false,
+          "missing": []
+        },
+        "field_sources": {
+          "metric": [
+            "claim"
+          ],
+          "periods": [
+            "claim"
+          ],
+          "quantity": [
+            "claim"
+          ],
+          "operation": [
+            "claim"
+          ],
+          "ownership": [
+            "claim"
+          ],
+          "context": [
+            "claim"
+          ]
+        },
+        "status": "blocked",
+        "issues": [
+          {
+            "kind": "retrieval_gap",
+            "code": "unresolved_metric",
+            "field": "metric",
+            "message": "The system could not resolve metric; it has not established that user context is missing."
+          },
+          {
+            "kind": "unsupported_calculation",
+            "code": "operation_not_supported",
+            "field": "operation",
+            "message": "This predicate is retained, but its calculation is not implemented."
+          }
+        ],
+        "review": [
+          {
+            "question": "C1_metric",
+            "choice": "yes",
+            "selected_probability": 0.86,
+            "provider_confidence": 0.79
+          },
+          {
+            "question": "C1_periods",
+            "choice": "yes",
+            "selected_probability": 0.98,
+            "provider_confidence": 0.97
+          },
+          {
+            "question": "C1_quantity",
+            "choice": "yes",
+            "selected_probability": 0.92,
+            "provider_confidence": 0.88
+          },
+          {
+            "question": "C1_operation",
+            "choice": "yes",
+            "selected_probability": 0.97,
+            "provider_confidence": 0.96
+          },
+          {
+            "question": "C1_ownership",
+            "choice": "yes",
+            "selected_probability": 0.92,
+            "provider_confidence": 0.88
+          },
+          {
+            "question": "C1_context",
+            "choice": "yes",
+            "selected_probability": 0.95,
+            "provider_confidence": 0.92
+          }
+        ],
+        "claim": null
+      }
+    ],
+    "questions": [],
+    "issues": [],
+    "argument": {
+      "schema_version": "argument-1.1",
+      "submitted_text": "The federal funds rate was above the unemployment rate in July 2023.",
+      "status": "complete",
+      "statements": [
+        {
+          "text": "The federal funds rate was above the unemployment rate in July 2023.",
+          "start": 0,
+          "end": 68,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self",
+          "interpretation_key": "62d75e0cda91cc0db425c7d351e69e62657c8b67480e82431abf7ace3e66fc10"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "completeness_certified": false
+      },
+      "uncertainties": [],
+      "provenance": {
+        "adapter": "reviewed-preparation-1"
+      }
+    },
+    "attempts": 2,
+    "implementation": "reviewed-preparation-1"
+  },
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-01T19:41:13.426148+00:00",
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 12549,
+    "output_tokens": 15177,
+    "jev_calls": 1
+  }
+}

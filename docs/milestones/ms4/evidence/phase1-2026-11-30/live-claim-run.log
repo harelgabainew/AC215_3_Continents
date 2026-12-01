@@ -1,0 +1,28 @@
+Submitting the existing PCE example once through the live local app.
+{
+  "baseURL": "http://127.0.0.1:5175",
+  "evidence_class": "real local Jev/RAG/FRED request",
+  "page_errors": [],
+  "input": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+  "http_status": 200,
+  "claims": [
+    {
+      "id": "C1",
+      "series": "PCE",
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "C2",
+      "series": "INDPRO",
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "relationships": [
+    {
+      "gate": "passed",
+      "ere_status": "unsupported",
+      "assessment_status": "not_assessed"
+    }
+  ],
+  "passed": true
+}

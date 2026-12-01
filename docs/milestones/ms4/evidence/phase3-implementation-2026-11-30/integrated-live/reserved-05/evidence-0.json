@@ -1,0 +1,191 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "6d2c8bb7080953ffbe4eefb5368bcccf",
+  "revision": 0,
+  "status": "failed",
+  "work": "prepare",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "The price of eggs in US cities reached $4.00 per dozen in January 2023."
+    },
+    "context": [],
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC"
+  },
+  "preparation": {
+    "schema_version": "preparation-1.0",
+    "id": "6d2c8bb7080953ffbe4eefb5368bcccf",
+    "revision": 0,
+    "request": {
+      "schema_version": "preparation-1.0",
+      "source": {
+        "id": "claim",
+        "text": "The price of eggs in US cities reached $4.00 per dozen in January 2023."
+      },
+      "context": [],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC"
+    },
+    "status": "failed",
+    "predicates": [
+      {
+        "id": "C1",
+        "source_id": "claim",
+        "evidence": {
+          "text": "The price of eggs in US cities reached $4.00 per dozen in January 2023.",
+          "start": 0,
+          "end": 71
+        },
+        "context_ids": [],
+        "interpretation": {
+          "description": "Average price of eggs per dozen in US cities was $4.00 in January 2023.",
+          "ownership": "asserted",
+          "metric": "APU0000708111",
+          "operation": "value",
+          "transform": "level",
+          "periods": [
+            "2023-01"
+          ],
+          "quantity": "4.00",
+          "quantity_quote": "4.00",
+          "measure": "absolute",
+          "scale": "1",
+          "operator": "equal",
+          "direction": 1,
+          "range_ties": null,
+          "negated": false,
+          "missing": []
+        },
+        "field_sources": {
+          "metric": [
+            "claim"
+          ],
+          "periods": [
+            "claim"
+          ],
+          "quantity": [
+            "claim"
+          ],
+          "operation": [
+            "claim"
+          ],
+          "ownership": [
+            "claim"
+          ],
+          "context": []
+        },
+        "status": "blocked",
+        "issues": [
+          {
+            "kind": "interpretation_failure",
+            "code": "review_metric",
+            "field": "metric",
+            "message": "The proposed metric could not be confirmed against the source."
+          },
+          {
+            "kind": "interpretation_failure",
+            "code": "review_quantity",
+            "field": "quantity",
+            "message": "The proposed quantity could not be confirmed against the source."
+          },
+          {
+            "kind": "interpretation_failure",
+            "code": "review_operation",
+            "field": "operation",
+            "message": "The proposed operation could not be confirmed against the source."
+          },
+          {
+            "kind": "interpretation_failure",
+            "code": "review_context",
+            "field": "context",
+            "message": "The proposed context could not be confirmed against the source."
+          }
+        ],
+        "review": [
+          {
+            "question": "C1_metric",
+            "choice": "yes",
+            "selected_probability": 0.63,
+            "provider_confidence": 0.44
+          },
+          {
+            "question": "C1_periods",
+            "choice": "yes",
+            "selected_probability": 0.74,
+            "provider_confidence": 0.61
+          },
+          {
+            "question": "C1_quantity",
+            "choice": "yes",
+            "selected_probability": 0.62,
+            "provider_confidence": 0.43
+          },
+          {
+            "question": "C1_operation",
+            "choice": "yes",
+            "selected_probability": 0.48,
+            "provider_confidence": 0.22
+          },
+          {
+            "question": "C1_ownership",
+            "choice": "yes",
+            "selected_probability": 0.86,
+            "provider_confidence": 0.79
+          },
+          {
+            "question": "C1_context",
+            "choice": "yes",
+            "selected_probability": 0.53,
+            "provider_confidence": 0.3
+          }
+        ],
+        "claim": null
+      }
+    ],
+    "questions": [],
+    "issues": [],
+    "argument": {
+      "schema_version": "argument-1.1",
+      "submitted_text": "The price of eggs in US cities reached $4.00 per dozen in January 2023.",
+      "status": "complete",
+      "statements": [
+        {
+          "text": "The price of eggs in US cities reached $4.00 per dozen in January 2023.",
+          "start": 0,
+          "end": 71,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self",
+          "interpretation_key": "5e621260451aa6c363c5e6d92d9e18e49b3de42af9b008142c57f0dcb3da7341"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "completeness_certified": false
+      },
+      "uncertainties": [],
+      "provenance": {
+        "adapter": "reviewed-preparation-2"
+      }
+    },
+    "attempts": 2,
+    "implementation": "reviewed-preparation-2"
+  },
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-01T20:03:30.062561+00:00",
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 12036,
+    "output_tokens": 6034,
+    "jev_calls": 1
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "stage": "preparation_review",
+  "request": {
+    "state": {
+      "source": {
+        "id": "claim",
+        "text": "The US unemployment rate was 95 percent in April 2020."
+      },
+      "context": [],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "links": [],
+      "predicates": [
+        {
+          "id": "C1",
+          "quote": "The US unemployment rate was 95 percent in April 2020.",
+          "context_ids": [],
+          "interpretation": {
+            "description": "The US unemployment rate was 95 percent in April 2020.",
+            "ownership": "asserted",
+            "metric": "UNRATE",
+            "operation": "value",
+            "transform": "level",
+            "periods": [
+              "2020-04"
+            ],
+            "quantity": "95",
+            "quantity_quote": "95",
+            "measure": "absolute",
+            "scale": "1",
+            "operator": "about",
+            "direction": 1,
+            "range_ties": null,
+            "negated": false,
+            "missing": []
+          },
+          "field_sources": {
+            "metric": [
+              "claim"
+            ],
+            "periods": [
+              "claim"
+            ],
+            "quantity": [
+              "claim"
+            ],
+            "operation": [
+              "claim"
+            ],
+            "ownership": [
+              "claim"
+            ],
+            "context": [
+              "claim"
+            ]
+          },
+          "metadata": {
+            "id": "UNRATE",
+            "title": "Unemployment Rate",
+            "notes": "The unemployment rate represents the number of unemployed as a percentage of the labor force. Labor force data are restricted to people 16 years of age and older, who currently reside in 1 of the 50 states or the District of Columbia, who do not reside in institutions (e.g., penal and mental facilities, homes for the aged), and who are not on active duty in the Armed Forces.\r\n\r\nThis rate is also defined as the U-3 measure of labor underutilization.\r\n\r\nThe series comes from the 'Current Population Survey (Household Survey)'\r\n\r\nThe source code is: LNS14000000",
+            "units": "Percent",
+            "frequency": "Monthly",
+            "frequency_short": "M",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "observation_start": "1948-01-01",
+            "observation_end": "2026-09-01",
+            "last_updated": "2026-10-02 08:24:37-05",
+            "popularity": 96,
+            "stock_flow": "stock",
+            "provider": "FRED / U.S. Bureau of Labor Statistics",
+            "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+            "geography": "United States",
+            "first_period": "1948-01-01",
+            "aggregation": "Exact observation comparison",
+            "operators": [
+              "higher",
+              "lower",
+              "unchanged"
+            ],
+            "difference_unit": "percentage points",
+            "annual_average": true,
+            "aliases": [
+              "U.S. unemployment rate",
+              "US unemployment rate",
+              "United States unemployment rate",
+              "U.S. seasonally adjusted unemployment rate",
+              "unemployment rate",
+              "unemployment"
+            ],
+            "minimum": "0",
+            "maximum": "100",
+            "quantity_units": {
+              "percentage points": "1",
+              "percentage point": "1"
+            }
+          }
+        }
+      ]
+    },
+    "questions": {
+      "links": {
+        "type": "choice",
+        "instructions": "Are ALL explicit reasoning links faithfully retained, with correct premise/conclusion IDs, connective, polarity and combination? No links is correct when the source asserts none. A change plus resulting level is not by itself an inference. Judge structure, never causality or truth.",
+        "criteria": {
+          "yes": "All and only asserted reasoning retained faithfully.",
+          "no": "Reasoning was dropped or invented.",
+          "uncertain": "Structure is uncertain."
+        }
+      },
+      "C1_metric": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its metric faithful to its original source and linked context? The full economic definition, including real/nominal, population, country, frequency, adjustment, index versus inflation. A missing metric may remain unknown; do not substitute another definition. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_periods": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its periods faithful to its original source and linked context? The target and baseline periods, their roles and frequency, using only this source and its explicitly linked context. Do not use publication date as observation date. A missing year may remain missing. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_quantity": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its quantity faithful to its original source and linked context? Every literal amount, unit, scale and quoted precision for this predicate. Table numbers are not quantities. Preserve false or implausible amounts; do not correct facts. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_operation": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its operation faithful to its original source and linked context? The calculation and comparator literally asserted, including annual versus monthly growth, resulting level, range/path/revision and negation. Unsupported operations must remain represented. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_ownership": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its ownership faithful to its original source and linked context? Whether this speaker asserts, merely quotes, or is uncertain about the numerical claim. A quotation is not automatically endorsement. Opinions/questions do not invent numerical assertions. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_context": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its context faithful to its original source and linked context? Self-contained statements need no external context. Empty context is valid. An explicitly monthly change implies the adjacent prior month. Only supplied context explicitly attached to this source is used. Context IDs must justify inherited information and must not add another speaker's assertion. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "instructions": "Do the proposed predicates retain every numerical assertion in the original source without inventing assertions? A change and resulting level are separate predicates; unsupported range/revision claims count as retained. Preserve ownership, opinions and quotations. Do not judge numerical truth.",
+        "criteria": {
+          "yes": "All numerical assertions retained faithfully, or no numerical assertion is present.",
+          "no": "At least one assertion was omitted, duplicated or invented.",
+          "uncertain": "Coverage is uncertain."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "links": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.96,
+        "probabilities": {
+          "yes": 0.97,
+          "no": 0.02,
+          "uncertain": 0.01
+        }
+      },
+      "C1_metric": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.88,
+        "probabilities": {
+          "yes": 0.92,
+          "no": 0.07,
+          "uncertain": 0.01
+        }
+      },
+      "C1_periods": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.89,
+        "probabilities": {
+          "yes": 0.93,
+          "no": 0.05,
+          "uncertain": 0.02
+        }
+      },
+      "C1_quantity": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.79,
+        "probabilities": {
+          "yes": 0.86,
+          "no": 0.13,
+          "uncertain": 0.01
+        }
+      },
+      "C1_operation": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.76,
+        "probabilities": {
+          "yes": 0.84,
+          "no": 0.15,
+          "uncertain": 0.01
+        }
+      },
+      "C1_ownership": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.92,
+        "probabilities": {
+          "yes": 0.95,
+          "no": 0.04,
+          "uncertain": 0.01
+        }
+      },
+      "C1_context": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.74,
+        "probabilities": {
+          "yes": 0.83,
+          "no": 0.16,
+          "uncertain": 0.01
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 1.0,
+        "probabilities": {
+          "yes": 1.0,
+          "no": 0.0,
+          "uncertain": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2267,
+      "output_tokens": 316
+    }
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "ded98c76d92ea6b407200bd2065b29c8",
+  "revision": 1,
+  "status": "needs_input",
+  "work": "prepare",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+    },
+    "context": [],
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC"
+  },
+  "preparation": {
+    "schema_version": "preparation-1.0",
+    "id": "ded98c76d92ea6b407200bd2065b29c8",
+    "revision": 1,
+    "request": {
+      "schema_version": "preparation-1.0",
+      "source": {
+        "id": "claim",
+        "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+      },
+      "context": [],
+      "reference_date": "2024-03-08",
+      "time_zone": "UTC"
+    },
+    "status": "needs_input",
+    "predicates": [
+      {
+        "id": "C1",
+        "source_id": "claim",
+        "evidence": {
+          "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+          "start": 0,
+          "end": 77
+        },
+        "context_ids": [],
+        "interpretation": {
+          "description": "The unemployment rate increased by 0.2 percentage points in February 2024 compared to January 2024.",
+          "ownership": "asserted",
+          "metric": "UNRATE",
+          "operation": "change",
+          "transform": "level",
+          "periods": [
+            "2024-01",
+            "2024-02"
+          ],
+          "quantity": "0.2",
+          "quantity_quote": "0.2",
+          "measure": "pp",
+          "scale": "1",
+          "operator": "equal",
+          "direction": 1,
+          "range_ties": null,
+          "negated": false,
+          "missing": []
+        },
+        "field_sources": {
+          "metric": [
+            "claim"
+          ],
+          "periods": [
+            "claim"
+          ],
+          "quantity": [
+            "claim"
+          ],
+          "operation": [
+            "claim"
+          ],
+          "ownership": [
+            "claim"
+          ],
+          "context": []
+        },
+        "status": "needs_input",
+        "issues": [
+          {
+            "kind": "missing_context",
+            "code": "confirm_observation_period",
+            "field": "periods",
+            "message": "Please confirm the observation month or quarter and year. The source does not supply a complete matching date; a model's remembered date is not evidence."
+          }
+        ],
+        "review": [
+          {
+            "question": "C1_metric",
+            "choice": "yes",
+            "selected_probability": 0.91,
+            "provider_confidence": 0.86
+          },
+          {
+            "question": "C1_periods",
+            "choice": "yes",
+            "selected_probability": 0.74,
+            "provider_confidence": 0.61
+          },
+          {
+            "question": "C1_quantity",
+            "choice": "yes",
+            "selected_probability": 0.89,
+            "provider_confidence": 0.83
+          },
+          {
+            "question": "C1_operation",
+            "choice": "yes",
+            "selected_probability": 0.81,
+            "provider_confidence": 0.72
+          },
+          {
+            "question": "C1_ownership",
+            "choice": "yes",
+            "selected_probability": 0.93,
+            "provider_confidence": 0.89
+          },
+          {
+            "question": "C1_context",
+            "choice": "yes",
+            "selected_probability": 0.94,
+            "provider_confidence": 0.91
+          }
+        ],
+        "claim": null
+      },
+      {
+        "id": "C2",
+        "source_id": "claim",
+        "evidence": {
+          "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+          "start": 0,
+          "end": 77
+        },
+        "context_ids": [],
+        "interpretation": {
+          "description": "The unemployment rate was 3.9 percent in February 2024.",
+          "ownership": "asserted",
+          "metric": "UNRATE",
+          "operation": "value",
+          "transform": "level",
+          "periods": [
+            "2024-02"
+          ],
+          "quantity": "3.9",
+          "quantity_quote": "3.9",
+          "measure": "absolute",
+          "scale": "1",
+          "operator": "equal",
+          "direction": 1,
+          "range_ties": null,
+          "negated": false,
+          "missing": []
+        },
+        "field_sources": {
+          "metric": [
+            "claim"
+          ],
+          "periods": [
+            "claim"
+          ],
+          "quantity": [
+            "claim"
+          ],
+          "operation": [
+            "claim"
+          ],
+          "ownership": [
+            "claim"
+          ],
+          "context": []
+        },
+        "status": "needs_input",
+        "issues": [
+          {
+            "kind": "missing_context",
+            "code": "confirm_observation_period",
+            "field": "periods",
+            "message": "Please confirm the observation month or quarter and year. The source does not supply a complete matching date; a model's remembered date is not evidence."
+          }
+        ],
+        "review": [
+          {
+            "question": "C2_metric",
+            "choice": "yes",
+            "selected_probability": 0.94,
+            "provider_confidence": 0.91
+          },
+          {
+            "question": "C2_periods",
+            "choice": "yes",
+            "selected_probability": 0.85,
+            "provider_confidence": 0.77
+          },
+          {
+            "question": "C2_quantity",
+            "choice": "yes",
+            "selected_probability": 0.96,
+            "provider_confidence": 0.94
+          },
+          {
+            "question": "C2_operation",
+            "choice": "yes",
+            "selected_probability": 0.96,
+            "provider_confidence": 0.94
+          },
+          {
+            "question": "C2_ownership",
+            "choice": "yes",
+            "selected_probability": 0.97,
+            "provider_confidence": 0.96
+          },
+          {
+            "question": "C2_context",
+            "choice": "yes",
+            "selected_probability": 0.96,
+            "provider_confidence": 0.94
+          }
+        ],
+        "claim": null
+      }
+    ],
+    "questions": [
+      {
+        "id": "C1:confirm_observation_period",
+        "predicate_id": "C1",
+        "field": "periods",
+        "issue_code": "confirm_observation_period",
+        "text": "Please confirm the observation month or quarter and year. The source does not supply a complete matching date; a model's remembered date is not evidence.",
+        "suggestions": [],
+        "allow_unknown": true
+      },
+      {
+        "id": "C2:confirm_observation_period",
+        "predicate_id": "C2",
+        "field": "periods",
+        "issue_code": "confirm_observation_period",
+        "text": "Please confirm the observation month or quarter and year. The source does not supply a complete matching date; a model's remembered date is not evidence.",
+        "suggestions": [],
+        "allow_unknown": true
+      }
+    ],
+    "issues": [],
+    "argument": {
+      "schema_version": "argument-1.1",
+      "submitted_text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+      "status": "complete",
+      "statements": [
+        {
+          "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+          "start": 0,
+          "end": 77,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self",
+          "interpretation_key": "e185b7b06c1225f9b4dc47f8674023fcffb307a077820a68efb44ff9482c61af"
+        },
+        {
+          "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February",
+          "start": 0,
+          "end": 77,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self",
+          "interpretation_key": "58057030345a7a003806c213c6447680c6775d8788e046c8b7067829993d8628"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "completeness_certified": false
+      },
+      "uncertainties": [],
+      "provenance": {
+        "adapter": "reviewed-preparation-2"
+      }
+    },
+    "attempts": 1,
+    "implementation": "reviewed-preparation-2"
+  },
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-01T19:39:44.097636+00:00",
+  "usage": {
+    "generation_calls": 2,
+    "input_tokens": 14276,
+    "output_tokens": 3978,
+    "jev_calls": 2,
+    "fred_requests": 3
+  }
+}

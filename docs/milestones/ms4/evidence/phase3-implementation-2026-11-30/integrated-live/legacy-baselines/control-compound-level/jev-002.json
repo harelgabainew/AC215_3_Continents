@@ -1,0 +1,563 @@
+{
+  "stage": "spans",
+  "request": {
+    "state": {
+      "submitted_text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+      "task": "Extract what the speaker states and the relationships the speaker asserts. Never assess factual truth, causal validity or economic plausibility. Do not correct values or invent missing premises. A relation is not an extra atomic statement.",
+      "atomic_count": 2,
+      "source_tokens": [
+        {
+          "id": "T0",
+          "text": "The",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "id": "T1",
+          "text": "US",
+          "start": 4,
+          "end": 6
+        },
+        {
+          "id": "T2",
+          "text": "unemployment",
+          "start": 7,
+          "end": 19
+        },
+        {
+          "id": "T3",
+          "text": "rate",
+          "start": 20,
+          "end": 24
+        },
+        {
+          "id": "T4",
+          "text": "rose",
+          "start": 25,
+          "end": 29
+        },
+        {
+          "id": "T5",
+          "text": "by",
+          "start": 30,
+          "end": 32
+        },
+        {
+          "id": "T6",
+          "text": "0.2",
+          "start": 33,
+          "end": 36
+        },
+        {
+          "id": "T7",
+          "text": "percentage",
+          "start": 37,
+          "end": 47
+        },
+        {
+          "id": "T8",
+          "text": "point",
+          "start": 48,
+          "end": 53
+        },
+        {
+          "id": "T9",
+          "text": "to",
+          "start": 54,
+          "end": 56
+        },
+        {
+          "id": "T10",
+          "text": "3.9",
+          "start": 57,
+          "end": 60
+        },
+        {
+          "id": "T11",
+          "text": "percent",
+          "start": 61,
+          "end": 68
+        },
+        {
+          "id": "T12",
+          "text": "in",
+          "start": 69,
+          "end": 71
+        },
+        {
+          "id": "T13",
+          "text": "February",
+          "start": 72,
+          "end": 80
+        },
+        {
+          "id": "T14",
+          "text": "2024",
+          "start": 81,
+          "end": 85
+        },
+        {
+          "id": "T15",
+          "text": ".",
+          "start": 85,
+          "end": 86
+        }
+      ]
+    },
+    "questions": {
+      "start_1": {
+        "type": "choice",
+        "instructions": "Locate atomic proposition 1 of 2, in SOURCE TEXT order. Return only its verbatim clause: include its subject, negation, quantities and its own dates. Exclude surrounding punctuation, quotation marks and connecting/discourse words such as if, then, therefore, because, either, and I infer this from the fact that. Shared leading dates outside all clauses stay in context. Infinitival clauses such as unemployment to rise are retained verbatim. Which token STARTS this clause? An explicit leading date attached to just this proposition belongs INSIDE its span (In June 2020, X rose). Keep a shared leading date outside only when it governs multiple propositions. Preserve missing subjects as references; do not copy words into the span.",
+        "criteria": {
+          "T0": {
+            "token": "The",
+            "character_start": 0,
+            "character_end": 3
+          },
+          "T1": {
+            "token": "US",
+            "character_start": 4,
+            "character_end": 6
+          },
+          "T2": {
+            "token": "unemployment",
+            "character_start": 7,
+            "character_end": 19
+          },
+          "T3": {
+            "token": "rate",
+            "character_start": 20,
+            "character_end": 24
+          },
+          "T4": {
+            "token": "rose",
+            "character_start": 25,
+            "character_end": 29
+          },
+          "T5": {
+            "token": "by",
+            "character_start": 30,
+            "character_end": 32
+          },
+          "T6": {
+            "token": "0.2",
+            "character_start": 33,
+            "character_end": 36
+          },
+          "T7": {
+            "token": "percentage",
+            "character_start": 37,
+            "character_end": 47
+          },
+          "T8": {
+            "token": "point",
+            "character_start": 48,
+            "character_end": 53
+          },
+          "T9": {
+            "token": "to",
+            "character_start": 54,
+            "character_end": 56
+          },
+          "T10": {
+            "token": "3.9",
+            "character_start": 57,
+            "character_end": 60
+          },
+          "T11": {
+            "token": "percent",
+            "character_start": 61,
+            "character_end": 68
+          },
+          "T12": {
+            "token": "in",
+            "character_start": 69,
+            "character_end": 71
+          },
+          "T13": {
+            "token": "February",
+            "character_start": 72,
+            "character_end": 80
+          },
+          "T14": {
+            "token": "2024",
+            "character_start": 81,
+            "character_end": 85
+          },
+          "T15": {
+            "token": ".",
+            "character_start": 85,
+            "character_end": 86
+          },
+          "unresolved": "Cannot locate this boundary faithfully"
+        }
+      },
+      "end_1": {
+        "type": "choice",
+        "instructions": "Locate atomic proposition 1 of 2, in SOURCE TEXT order. Return only its verbatim clause: include its subject, negation, quantities and its own dates. Exclude surrounding punctuation, quotation marks and connecting/discourse words such as if, then, therefore, because, either, and I infer this from the fact that. Shared leading dates outside all clauses stay in context. Infinitival clauses such as unemployment to rise are retained verbatim. Which token is the LAST token of this clause, inclusive? An explicit leading date attached to just this proposition belongs INSIDE its span (In June 2020, X rose). Keep a shared leading date outside only when it governs multiple propositions. Preserve missing subjects as references; do not copy words into the span.",
+        "criteria": {
+          "T0": {
+            "token": "The",
+            "character_start": 0,
+            "character_end": 3
+          },
+          "T1": {
+            "token": "US",
+            "character_start": 4,
+            "character_end": 6
+          },
+          "T2": {
+            "token": "unemployment",
+            "character_start": 7,
+            "character_end": 19
+          },
+          "T3": {
+            "token": "rate",
+            "character_start": 20,
+            "character_end": 24
+          },
+          "T4": {
+            "token": "rose",
+            "character_start": 25,
+            "character_end": 29
+          },
+          "T5": {
+            "token": "by",
+            "character_start": 30,
+            "character_end": 32
+          },
+          "T6": {
+            "token": "0.2",
+            "character_start": 33,
+            "character_end": 36
+          },
+          "T7": {
+            "token": "percentage",
+            "character_start": 37,
+            "character_end": 47
+          },
+          "T8": {
+            "token": "point",
+            "character_start": 48,
+            "character_end": 53
+          },
+          "T9": {
+            "token": "to",
+            "character_start": 54,
+            "character_end": 56
+          },
+          "T10": {
+            "token": "3.9",
+            "character_start": 57,
+            "character_end": 60
+          },
+          "T11": {
+            "token": "percent",
+            "character_start": 61,
+            "character_end": 68
+          },
+          "T12": {
+            "token": "in",
+            "character_start": 69,
+            "character_end": 71
+          },
+          "T13": {
+            "token": "February",
+            "character_start": 72,
+            "character_end": 80
+          },
+          "T14": {
+            "token": "2024",
+            "character_start": 81,
+            "character_end": 85
+          },
+          "T15": {
+            "token": ".",
+            "character_start": 85,
+            "character_end": 86
+          },
+          "unresolved": "Cannot locate this boundary faithfully"
+        }
+      },
+      "start_2": {
+        "type": "choice",
+        "instructions": "Locate atomic proposition 2 of 2, in SOURCE TEXT order. Return only its verbatim clause: include its subject, negation, quantities and its own dates. Exclude surrounding punctuation, quotation marks and connecting/discourse words such as if, then, therefore, because, either, and I infer this from the fact that. Shared leading dates outside all clauses stay in context. Infinitival clauses such as unemployment to rise are retained verbatim. Which token STARTS this clause? An explicit leading date attached to just this proposition belongs INSIDE its span (In June 2020, X rose). Keep a shared leading date outside only when it governs multiple propositions. Preserve missing subjects as references; do not copy words into the span.",
+        "criteria": {
+          "T0": {
+            "token": "The",
+            "character_start": 0,
+            "character_end": 3
+          },
+          "T1": {
+            "token": "US",
+            "character_start": 4,
+            "character_end": 6
+          },
+          "T2": {
+            "token": "unemployment",
+            "character_start": 7,
+            "character_end": 19
+          },
+          "T3": {
+            "token": "rate",
+            "character_start": 20,
+            "character_end": 24
+          },
+          "T4": {
+            "token": "rose",
+            "character_start": 25,
+            "character_end": 29
+          },
+          "T5": {
+            "token": "by",
+            "character_start": 30,
+            "character_end": 32
+          },
+          "T6": {
+            "token": "0.2",
+            "character_start": 33,
+            "character_end": 36
+          },
+          "T7": {
+            "token": "percentage",
+            "character_start": 37,
+            "character_end": 47
+          },
+          "T8": {
+            "token": "point",
+            "character_start": 48,
+            "character_end": 53
+          },
+          "T9": {
+            "token": "to",
+            "character_start": 54,
+            "character_end": 56
+          },
+          "T10": {
+            "token": "3.9",
+            "character_start": 57,
+            "character_end": 60
+          },
+          "T11": {
+            "token": "percent",
+            "character_start": 61,
+            "character_end": 68
+          },
+          "T12": {
+            "token": "in",
+            "character_start": 69,
+            "character_end": 71
+          },
+          "T13": {
+            "token": "February",
+            "character_start": 72,
+            "character_end": 80
+          },
+          "T14": {
+            "token": "2024",
+            "character_start": 81,
+            "character_end": 85
+          },
+          "T15": {
+            "token": ".",
+            "character_start": 85,
+            "character_end": 86
+          },
+          "unresolved": "Cannot locate this boundary faithfully"
+        }
+      },
+      "end_2": {
+        "type": "choice",
+        "instructions": "Locate atomic proposition 2 of 2, in SOURCE TEXT order. Return only its verbatim clause: include its subject, negation, quantities and its own dates. Exclude surrounding punctuation, quotation marks and connecting/discourse words such as if, then, therefore, because, either, and I infer this from the fact that. Shared leading dates outside all clauses stay in context. Infinitival clauses such as unemployment to rise are retained verbatim. Which token is the LAST token of this clause, inclusive? An explicit leading date attached to just this proposition belongs INSIDE its span (In June 2020, X rose). Keep a shared leading date outside only when it governs multiple propositions. Preserve missing subjects as references; do not copy words into the span.",
+        "criteria": {
+          "T0": {
+            "token": "The",
+            "character_start": 0,
+            "character_end": 3
+          },
+          "T1": {
+            "token": "US",
+            "character_start": 4,
+            "character_end": 6
+          },
+          "T2": {
+            "token": "unemployment",
+            "character_start": 7,
+            "character_end": 19
+          },
+          "T3": {
+            "token": "rate",
+            "character_start": 20,
+            "character_end": 24
+          },
+          "T4": {
+            "token": "rose",
+            "character_start": 25,
+            "character_end": 29
+          },
+          "T5": {
+            "token": "by",
+            "character_start": 30,
+            "character_end": 32
+          },
+          "T6": {
+            "token": "0.2",
+            "character_start": 33,
+            "character_end": 36
+          },
+          "T7": {
+            "token": "percentage",
+            "character_start": 37,
+            "character_end": 47
+          },
+          "T8": {
+            "token": "point",
+            "character_start": 48,
+            "character_end": 53
+          },
+          "T9": {
+            "token": "to",
+            "character_start": 54,
+            "character_end": 56
+          },
+          "T10": {
+            "token": "3.9",
+            "character_start": 57,
+            "character_end": 60
+          },
+          "T11": {
+            "token": "percent",
+            "character_start": 61,
+            "character_end": 68
+          },
+          "T12": {
+            "token": "in",
+            "character_start": 69,
+            "character_end": 71
+          },
+          "T13": {
+            "token": "February",
+            "character_start": 72,
+            "character_end": 80
+          },
+          "T14": {
+            "token": "2024",
+            "character_start": 81,
+            "character_end": 85
+          },
+          "T15": {
+            "token": ".",
+            "character_start": 85,
+            "character_end": 86
+          },
+          "unresolved": "Cannot locate this boundary faithfully"
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "start_1": {
+        "type": "choice",
+        "choice": "T0",
+        "confidence": 0.82,
+        "probabilities": {
+          "T0": 0.83,
+          "T1": 0.02,
+          "T2": 0.04,
+          "T3": 0.01,
+          "T4": 0.06,
+          "T5": 0.0,
+          "T6": 0.0,
+          "T7": 0.0,
+          "T8": 0.0,
+          "T9": 0.0,
+          "T10": 0.0,
+          "T11": 0.0,
+          "T12": 0.0,
+          "T13": 0.0,
+          "T14": 0.0,
+          "T15": 0.0,
+          "unresolved": 0.04
+        }
+      },
+      "end_1": {
+        "type": "choice",
+        "choice": "T8",
+        "confidence": 0.34,
+        "probabilities": {
+          "T0": 0.0,
+          "T1": 0.0,
+          "T2": 0.01,
+          "T3": 0.03,
+          "T4": 0.05,
+          "T5": 0.01,
+          "T6": 0.03,
+          "T7": 0.01,
+          "T8": 0.38,
+          "T9": 0.01,
+          "T10": 0.02,
+          "T11": 0.08,
+          "T12": 0.0,
+          "T13": 0.01,
+          "T14": 0.21,
+          "T15": 0.11,
+          "unresolved": 0.04
+        }
+      },
+      "start_2": {
+        "type": "choice",
+        "choice": "T0",
+        "confidence": 0.37,
+        "probabilities": {
+          "T0": 0.41,
+          "T1": 0.04,
+          "T2": 0.03,
+          "T3": 0.04,
+          "T4": 0.04,
+          "T5": 0.02,
+          "T6": 0.03,
+          "T7": 0.0,
+          "T8": 0.0,
+          "T9": 0.17,
+          "T10": 0.06,
+          "T11": 0.0,
+          "T12": 0.02,
+          "T13": 0.02,
+          "T14": 0.0,
+          "T15": 0.0,
+          "unresolved": 0.12
+        }
+      },
+      "end_2": {
+        "type": "choice",
+        "choice": "T14",
+        "confidence": 0.28,
+        "probabilities": {
+          "T0": 0.0,
+          "T1": 0.0,
+          "T2": 0.0,
+          "T3": 0.02,
+          "T4": 0.01,
+          "T5": 0.0,
+          "T6": 0.04,
+          "T7": 0.0,
+          "T8": 0.03,
+          "T9": 0.01,
+          "T10": 0.05,
+          "T11": 0.17,
+          "T12": 0.01,
+          "T13": 0.01,
+          "T14": 0.32,
+          "T15": 0.26,
+          "unresolved": 0.07
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 3960,
+      "output_tokens": 648
+    }
+  }
+}

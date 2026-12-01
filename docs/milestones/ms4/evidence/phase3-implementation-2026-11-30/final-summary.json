@@ -1,0 +1,29 @@
+{
+  "status": "local implementation; live acceptance open",
+  "tests": {
+    "api_passed": 5388,
+    "frontend_passed": 167,
+    "browser_passed": 46,
+    "browser_skipped": 4,
+    "rag_passed": 113,
+    "rag_skipped": 2
+  },
+  "source_sha256": {
+    "services/api/src/antagonist_api/preparation/repository.py": "03240826eba89d410c93620cb8aed8f271478edd3712ab5eceae4f3817e25f9c",
+    "services/api/src/antagonist_api/preparation/runtime.py": "1e732126cc553f297af568148ee9d43c93feb35d07a26cf260a8ad83a39c9b2a",
+    "services/api/src/antagonist_api/preparation/__init__.py": "4fedbd8df8a70efde58b425297c19faa8c388865099fee15a9632e467aae9762",
+    "services/api/src/antagonist_api/orchestration/preparation.py": "00bfa4711b4485d8b1c8cdeb74656a098445747e46dd05306d8150711c79d953",
+    "services/api/src/antagonist_api/routes/preparations.py": "ee640454124495c1145715aa1ab0302341c0ccc5ef9932076dbb383ee7808fab",
+    "ml/src/antagonist_ml/inference/preparation.py": "245ffcc3c68357833feed22bced60301d37a116bf3db19737069b0cbb70298c1",
+    "ml/src/antagonist_ml/inference/check_periods.py": "0964c2466f82978ea5d9a83d0cbbebcbe52a0fd46128ffb953ca6bac3a97e82f",
+    "services/api/src/antagonist_api/verification/compositional_verifier.py": "590ae48864d68c6de6a9921c6b164f6e073b17c616ba8419f20b9070c7266c56",
+    "packages/contracts/src/antagonist_contracts/preparation.py": "0f1c488395f03050d302ab13f400a638e0f6924edebf986a2ad7c34e8629976d",
+    "apps/web/features/input/PreparationWorkspace.tsx": "7fd744d170ea4be9babfbad032df8e415eefb2e0c7b50f485a39a45c99ede163",
+    "apps/web/state/use-preparation.ts": "cd5ed2e890c776f1efed3ba7fd6c7c5b03de23ce533d00b49e23286415c66436"
+  },
+  "notes": [
+    "No commit, push, cloud deployment or Harel acceptance",
+    "Live model source identities are retained in integrated-live; final source hashes also include later offline-tested runtime ERE integration",
+    "Saved-results browser preview does not start another provider worker"
+  ]
+}

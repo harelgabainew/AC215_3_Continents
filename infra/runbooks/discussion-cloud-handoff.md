@@ -1,5 +1,36 @@
 # Discussion release in the existing team project
 
+**December 1 Phase 6 successor:** use the [model rollout guide](phase6-model-rollout.md)
+for v3 flags, reader/writer ordering, context allowance, current observed cloud
+revisions and independent rollback. Fresh cloud read access was verified; v3 and
+reranker shadow have not been deployed. Existing dated receipts below are retained.
+
+## December 1 candidate: evidence-first recovery and Phase 5
+
+The [branch readiness record](../../docs/milestones/ms4/documents/PHASE5_BRANCH_READINESS.md)
+covers the local candidate, not a cloud deployment. The existing API Pulumi
+program supplies `phase5ReportsEnabled` and `claimAssessmentEnabled` to both
+the API and private worker. Both default to false. Claim assessment also needs
+`claimPreparationEnabled`; case reports need enabled Discussion synthesis.
+Existing hosted provider, dispatch, reconciler and authentication prerequisites
+still apply. Keep `LOCAL_UNLIMITED_DAILY_USAGE` local; hosted runtimes reject it.
+
+Before a later deployment, inspect the existing stack and preview its changes.
+Use one tested API image digest for the API and private worker, and publish the
+matching frontend/contracts from the same candidate. Drain active jobs before
+changing runtime/configuration identity: old stored results remain readable, but
+unfinished work from a different runtime revision is deliberately not resumed.
+Do not delete the Firestore database, queues, saved evidence or state to upgrade.
+Capture current API/worker image digests, Hosting release and feature flags for
+rollback. Revert that complete set if needed, rather than mixing old workers
+with new API contracts. Validate authenticated Claim and Discussion execution on
+the hosted stack after rollout; local fixtures and Pulumi mocks do not establish
+hosted IAM, quota or provider readiness.
+
+The Dockerfiles already include the new Python modules and generated web assets.
+There are no additional dependencies, ports, databases or cloud resources for
+this increment, and no checked-in stack settings were enabled by the review.
+
 **November 29 status:** the API-stack part of this handoff was applied through
 deploy-on-merge (pull request #31) in one step, not in the staged order below. See the
 [deployment record](../../docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).

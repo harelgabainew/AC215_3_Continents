@@ -1,0 +1,1626 @@
+{
+  "schema_version": "discussion-2.0",
+  "job_id": "28680c9633b4b90e3e2e4f6f878decc3",
+  "input_revision": "8cb5c58ee7dd870908b8a94840bfd0383ce36861685424fa2079c6c82dc13ca9",
+  "revision": 82,
+  "status": "partial",
+  "created_at": "2026-11-30T23:40:55.160749Z",
+  "updated_at": "2026-11-30T23:41:28.905917Z",
+  "expires_at": "2026-12-07T23:40:55.160749Z",
+  "deadline_at": "2026-12-01T01:40:55.160749Z",
+  "time_context": {
+    "analyzed_at": "2026-11-30T23:40:55.160749Z",
+    "reference_date": "2026-12-01",
+    "time_zone": "UTC",
+    "reference_source": "user_supplied",
+    "week_starts_on": "Monday",
+    "observation_policy": "exact_periods"
+  },
+  "request": {
+    "schema_version": "discussion-2.0",
+    "main_post": null,
+    "comments": [
+      {
+        "id": "a",
+        "author": "A",
+        "text": "Lower inflation should be the priority.",
+        "reply_to": null
+      },
+      {
+        "id": "b",
+        "author": "B",
+        "text": "Jobs should come first, even when prices rise.",
+        "reply_to": null
+      },
+      {
+        "id": "c",
+        "author": "C",
+        "text": "Only an idiot would put prices before jobs.",
+        "reply_to": null
+      }
+    ],
+    "focus": null,
+    "facts_only": false,
+    "context": [],
+    "suggest_focus": true,
+    "evidence_first": true,
+    "reference_date": "2026-12-01",
+    "time_zone": "UTC"
+  },
+  "stages": [
+    {
+      "id": "focus",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:a",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:a",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:b",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:b",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:c",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:c",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "assemble",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "support",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "oppose",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "arbiter",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    }
+  ],
+  "result": {
+    "case_coverage": {
+      "version": "case-coverage-1",
+      "evidence_revision": "7595589d566a0d0f60f08da27e3402e31940ce67ecd3593e1236c848a59ff00f",
+      "main_source_id": null,
+      "target_origin": "inferred",
+      "memberships": [
+        {
+          "source_id": "a",
+          "is_main_post": false,
+          "stance": "supports",
+          "support_mention_ids": [
+            "a:C1"
+          ],
+          "oppose_mention_ids": [],
+          "sides": [
+            "support"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "b",
+          "is_main_post": false,
+          "stance": "refutes",
+          "support_mention_ids": [],
+          "oppose_mention_ids": [
+            "b:C1"
+          ],
+          "sides": [
+            "oppose"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "c",
+          "is_main_post": false,
+          "stance": "unclear",
+          "support_mention_ids": [],
+          "oppose_mention_ids": [],
+          "sides": [],
+          "reason": "Shared context; no unambiguous side assignment."
+        }
+      ],
+      "metrics": [
+        {
+          "id": "stance.supports",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "stance.refutes",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "stance.mixed",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "stance.neutral",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "stance.unclear",
+          "unit": "comments",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "stance.unavailable",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.sources",
+          "unit": "sources",
+          "member_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 3,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.tone.flagged",
+          "unit": "comments",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "a",
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 2,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 3,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.content.reaction",
+          "unit": "comments",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.sources",
+          "unit": "sources",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "support.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.sources",
+          "unit": "sources",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "oppose.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.sources",
+          "unit": "sources",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "main_post.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.opinion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.sources",
+          "unit": "sources",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "shared.tone.flagged",
+          "unit": "comments",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "shared.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "shared.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "shared.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "shared.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "shared.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "shared.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "shared.content.reaction",
+          "unit": "comments",
+          "member_ids": [
+            "c"
+          ],
+          "population_ids": [
+            "c"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "shared.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        }
+      ]
+    },
+    "schema_version": "discussion-2.0",
+    "target": {
+      "source_id": null,
+      "author": null,
+      "text": "Prioritizing lower inflation versus job creation",
+      "kind": "unclear"
+    },
+    "facts_only": false,
+    "sources": [
+      {
+        "source": {
+          "id": "a",
+          "author": "A",
+          "text": "Lower inflation should be the priority.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "factual_assertion",
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "normative",
+          "uncertainties": [
+            "classification:type_factual_assertion: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "a:C1",
+            "source_id": "a",
+            "text": "Lower inflation should be the priority",
+            "start": 0,
+            "end": 38,
+            "attribution": "self",
+            "attributed_source_id": "a",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "3ab41e4a-7489-5c81-ac1f-1fbffc6407be",
+          "execution_mode": "live",
+          "submitted_text": "Lower inflation should be the priority.",
+          "snapshot_id": null,
+          "model_version": null,
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "Lower inflation should be the priority.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "Lower inflation should be the priority",
+                "start": 0,
+                "end": 38,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": ".",
+                  "start": 38,
+                  "end": 39
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "spans:end_1"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v2-refined",
+              "mode": "raw",
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v2-last-month",
+              "model_calls": 5,
+              "input_tokens": 4902,
+              "output_tokens": 619
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-11-30T23:40:55.160749Z",
+            "reference_date": "2026-12-01",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "partial",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "b",
+          "author": "B",
+          "text": "Jobs should come first, even when prices rise.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "refutes",
+          "relevance": "relevant",
+          "content_types": [
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "classification:type_factual_assertion: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "b:C1",
+            "source_id": "b",
+            "text": "Jobs should come first, even when prices rise",
+            "start": 0,
+            "end": 45,
+            "attribution": "self",
+            "attributed_source_id": "b",
+            "endorsement": "asserted",
+            "stance": "refutes",
+            "binding_status": "unmatched",
+            "statement_id": null
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "3c148c08-ab60-540a-bee3-f66a1c94512e",
+          "execution_mode": "live",
+          "submitted_text": "Jobs should come first, even when prices rise.",
+          "snapshot_id": null,
+          "model_version": null,
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "Jobs should come first, even when prices rise.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "Jobs should come first",
+                "start": 0,
+                "end": 22,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              },
+              {
+                "text": "prices rise",
+                "start": 34,
+                "end": 45,
+                "id": "C2",
+                "assertion_mode": "hypothetical",
+                "statement_type": "forecast",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "incomplete",
+              "outside_statement_spans": [
+                {
+                  "text": ", even when ",
+                  "start": 22,
+                  "end": 34
+                },
+                {
+                  "text": ".",
+                  "start": 45,
+                  "end": 46
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "count:count",
+              "groups:coverage",
+              "joint_relation_C2:marker",
+              "model flagged incomplete/uncertain clause coverage"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v2-refined",
+              "mode": "raw",
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v2-last-month",
+              "model_calls": 7,
+              "input_tokens": 9842,
+              "output_tokens": 1356
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            },
+            {
+              "statement_id": "C2",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-11-30T23:40:55.160749Z",
+            "reference_date": "2026-12-01",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "partial",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "c",
+          "author": "C",
+          "text": "Only an idiot would put prices before jobs.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "refutes",
+          "relevance": "relevant",
+          "content_types": [
+            "opinion",
+            "reaction"
+          ],
+          "inflammatory_present": true,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "classification:stance: low_selected_probability",
+            "spans:start_1: low_selected_probability",
+            "spans:end_1: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "c:C1",
+            "source_id": "c",
+            "text": "put prices before jobs",
+            "start": 20,
+            "end": 42,
+            "attribution": "self",
+            "attributed_source_id": "c",
+            "endorsement": "rejected",
+            "stance": "supports",
+            "binding_status": "withheld",
+            "statement_id": null
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": null,
+        "status": "partial",
+        "error_code": null
+      }
+    ],
+    "citations": [
+      {
+        "id": "source:a",
+        "kind": "source",
+        "source_id": "a",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "A: original contribution"
+      },
+      {
+        "id": "claim:a:C1",
+        "kind": "claim",
+        "source_id": "a",
+        "analysis_id": "3ab41e4a-7489-5c81-ac1f-1fbffc6407be",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "a / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "source:b",
+        "kind": "source",
+        "source_id": "b",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "B: original contribution"
+      },
+      {
+        "id": "source:c",
+        "kind": "source",
+        "source_id": "c",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "C: original contribution"
+      }
+    ],
+    "roles": {
+      "support": {
+        "report_version": "case-2",
+        "status": "completed",
+        "role": "support",
+        "summary": [
+          {
+            "text": "Participant A contends that lowering inflation should be the primary economic priority.",
+            "citation_ids": [
+              "source:a",
+              "claim:a:C1"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "This position stands as an unverified normative assertion without quantitative evidence, while opposing participants argue that job creation must take precedence over rising prices.",
+            "citation_ids": [
+              "claim:a:C1",
+              "source:b"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-7",
+        "error_code": null,
+        "evidence_revision": "7595589d566a0d0f60f08da27e3402e31940ce67ecd3593e1236c848a59ff00f",
+        "input_tokens": 6040,
+        "output_tokens": 930,
+        "semantic_status": "not_evaluated"
+      },
+      "oppose": {
+        "report_version": "legacy-1",
+        "status": "rejected",
+        "role": "oppose",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": "discussion-cases-7",
+        "error_code": "normative_factual_status_rejected",
+        "evidence_revision": "7595589d566a0d0f60f08da27e3402e31940ce67ecd3593e1236c848a59ff00f",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      },
+      "arbiter": {
+        "report_version": "legacy-1",
+        "status": "unavailable",
+        "role": "arbiter",
+        "summary": [],
+        "contributions": [],
+        "conclusion": [],
+        "model": null,
+        "prompt_version": null,
+        "error_code": "case_unavailable",
+        "evidence_revision": null,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    "evidence_revision": "7595589d566a0d0f60f08da27e3402e31940ce67ecd3593e1236c848a59ff00f",
+    "warnings": [
+      "Supplied author labels identify sources, not authenticated people.",
+      "Classification and expressed stance are model interpretations, not factual verdicts.",
+      "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+      "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+      "ERE is optional in-sample statistical context; relationship validity and causation remain unassessed.",
+      "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+    ]
+  },
+  "error_code": null,
+  "warnings": [],
+  "status_url": "/api/v1/discussions/28680c9633b4b90e3e2e4f6f878decc3",
+  "evidence_revision": 0,
+  "preparation_approved": false,
+  "suggested_focus": {
+    "text": "Prioritizing lower inflation versus job creation",
+    "source_id": null,
+    "kind": "unclear"
+  },
+  "recovery_review": false,
+  "recovery_attempted": false
+}

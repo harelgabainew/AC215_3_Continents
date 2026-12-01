@@ -19,6 +19,12 @@ from antagonist_contracts.ere_mapping import (
     map_ere_request,
     map_historical_request,
 )
+from antagonist_contracts.ere_model import (
+    EREModelAssessment,
+    EREModelRequest,
+    EREModelResponse,
+)
+from antagonist_contracts.ere_model_mapping import map_model_request
 
 LOGGER = logging.getLogger(__name__)
 # Fallback for clients without a numeric timeout; EREClient's configured
@@ -38,6 +44,8 @@ def _stage_budget(client):
 
 
 def _failure(request, code, message):
+    if isinstance(request, EREModelRequest):
+        return EREModelResponse(status="error", code=code, message=message)
     if isinstance(request, EREHistoricalRequest):
         return EREHistoricalResponse(status="error", code=code, message=message)
     return EREResponse(
@@ -48,6 +56,9 @@ def _failure(request, code, message):
 
 def _validate_response(response, request):
     """Treat even an injected/replaced client as an untrusted boundary."""
+    if isinstance(request, EREModelRequest):
+        body = response.model_dump() if isinstance(response, EREModelResponse) else response
+        return EREModelAssessment(request=request, response=EREModelResponse.model_validate(body)).response
     if isinstance(request, EREHistoricalRequest):
         body = response.model_dump() if isinstance(response, EREHistoricalResponse) else response
         return EREHistoricalAssessment(
@@ -83,21 +94,27 @@ result or graph node is mutated, including when the optional service fails.
     claims = {result.claim.claim_id: result.claim for result in results}
     cache, enriched = {}, []
     on_demand = getattr(client, "on_demand", False) is True
-    mapper = map_historical_request if on_demand else map_ere_request
+    model_context = getattr(client, "model_context", False) is True
+    mapper = map_model_request if model_context else map_historical_request if on_demand else map_ere_request
     for assessment in assessments:
         if assessment.gate != "passed":
+            LOGGER.info("ere_relationship_skipped", extra={"analysis_id": analysis_id,
+                "link_id": assessment.link_id, "status": assessment.ere_status,
+                "reason_code": "factual_gate_" + assessment.gate})
             enriched.append(assessment)
             continue
         request = mapper(
             analysis_id=analysis_id, link=links[assessment.link_id], claims=claims,
         )
         if isinstance(request, EREMappingUnsupported):
+            LOGGER.info("ere_relationship_skipped", extra={"analysis_id": analysis_id,
+                "link_id": assessment.link_id, "status": "unsupported", "reason_code": request.code})
             enriched.append(RelationshipAssessment.model_validate({
                 **assessment.model_dump(), "ere_status": "unsupported",
                 "ere_code": request.code, "ere_message": request.message,
             }))
             continue
-        cache_key = None if on_demand else request.model_dump_json(exclude={
+        cache_key = None if on_demand or model_context else request.model_dump_json(exclude={
             "analysis_id", "link_id", "premise_statement_id", "conclusion_statement_id",
         })
         if cancel_event is not None and cancel_event.is_set():
@@ -130,6 +147,7 @@ result or graph node is mutated, including when the optional service fails.
             if cache_key is not None:
                 cache[cache_key] = response
         evidence = (
+            {"ere_model": EREModelAssessment(request=request, response=response)} if model_context else
             {"ere_live": EREHistoricalAssessment(request=request, response=response)}
             if on_demand else {"ere_request": request, "ere_response": response}
         )
@@ -141,5 +159,6 @@ result or graph node is mutated, including when the optional service fails.
         LOGGER.info("ere_relationship_completed", extra={
             "analysis_id": analysis_id, "link_id": assessment.link_id,
             "status": response.status, "reason_code": response.code,
+            "route": "v3" if model_context else "v2" if on_demand else "v1",
         })
     return enriched

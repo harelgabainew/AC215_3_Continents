@@ -1,0 +1,450 @@
+{
+  "stage": "preparation_review",
+  "request": {
+    "state": {
+      "source": {
+        "id": "claim",
+        "text": "US inflation hits highest since May after prices climb 3.8% over the last year"
+      },
+      "context": [
+        {
+          "id": "answer_a26a9ab0b8d85ea3",
+          "text": "Question: Please confirm the observation month or quarter and year. The source does not supply a complete matching date; a model's remembered date is not evidence.\nAnswer: Use US CPI-U all items, not seasonally adjusted (CPIAUCNS). The observation is September 2024. Compare its year-over-year inflation rate with every month from May 2024 through September 2024 inclusive; ties count as highest. The original 3.8% assertion remains unchanged.",
+          "source_id": "claim",
+          "origin": "user_answer"
+        }
+      ],
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "links": [],
+      "predicates": [
+        {
+          "id": "C1",
+          "quote": "US inflation hits highest since May",
+          "context_ids": [
+            "answer_a26a9ab0b8d85ea3"
+          ],
+          "interpretation": {
+            "description": "US CPI-U year-over-year inflation in September 2024 was the highest since May 2024",
+            "ownership": "asserted",
+            "metric": "CPIAUCNS",
+            "operation": "range_high",
+            "transform": "yoy",
+            "periods": [
+              "2024-05",
+              "2024-09"
+            ],
+            "quantity": null,
+            "quantity_quote": null,
+            "measure": "absolute",
+            "scale": "1",
+            "operator": "higher",
+            "direction": 1,
+            "range_ties": "allowed",
+            "negated": false,
+            "missing": []
+          },
+          "field_sources": {
+            "metric": [
+              "claim",
+              "answer_a26a9ab0b8d85ea3"
+            ],
+            "periods": [
+              "claim",
+              "answer_a26a9ab0b8d85ea3"
+            ],
+            "quantity": [
+              "claim",
+              "answer_a26a9ab0b8d85ea3"
+            ],
+            "operation": [
+              "claim",
+              "answer_a26a9ab0b8d85ea3"
+            ],
+            "ownership": [
+              "claim"
+            ],
+            "context": [
+              "answer_a26a9ab0b8d85ea3"
+            ]
+          },
+          "metadata": {
+            "id": "CPIAUCNS",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "notes": "Handbook of Methods (https://www.bls.gov/opub/hom/pdf/cpihom.pdf)\nUnderstanding the CPI: Frequently Asked Questions (https://www.bls.gov/cpi/questions-and-answers.htm)",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "frequency_short": "M",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "observation_start": "1913-01-01",
+            "observation_end": "2026-09-01",
+            "last_updated": "2026-10-14 08:08:29-05",
+            "popularity": 81,
+            "stock_flow": "stock",
+            "provider": "FRED",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "geography": "As defined by the FRED series",
+            "first_period": "1913-01-01",
+            "aggregation": "Exact observation comparison",
+            "operators": [
+              "higher",
+              "lower",
+              "unchanged"
+            ],
+            "difference_unit": "Index 1982-1984=100"
+          }
+        },
+        {
+          "id": "C2",
+          "quote": "prices climb 3.8% over the last year",
+          "context_ids": [
+            "answer_a26a9ab0b8d85ea3"
+          ],
+          "interpretation": {
+            "description": "US CPI-U year-over-year inflation in September 2024 was about 3.8%",
+            "ownership": "asserted",
+            "metric": "CPIAUCNS",
+            "operation": "value",
+            "transform": "yoy",
+            "periods": [
+              "2024-09"
+            ],
+            "quantity": "3.8",
+            "quantity_quote": "3.8%",
+            "measure": "absolute",
+            "scale": "1",
+            "operator": "about",
+            "direction": 1,
+            "range_ties": null,
+            "negated": false,
+            "missing": []
+          },
+          "field_sources": {
+            "metric": [
+              "claim",
+              "answer_a26a9ab0b8d85ea3"
+            ],
+            "periods": [
+              "claim",
+              "answer_a26a9ab0b8d85ea3"
+            ],
+            "quantity": [
+              "claim"
+            ],
+            "operation": [
+              "claim"
+            ],
+            "ownership": [
+              "claim"
+            ],
+            "context": [
+              "answer_a26a9ab0b8d85ea3"
+            ]
+          },
+          "metadata": {
+            "id": "CPIAUCNS",
+            "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
+            "notes": "Handbook of Methods (https://www.bls.gov/opub/hom/pdf/cpihom.pdf)\nUnderstanding the CPI: Frequently Asked Questions (https://www.bls.gov/cpi/questions-and-answers.htm)",
+            "units": "Index 1982-1984=100",
+            "frequency": "Monthly",
+            "frequency_short": "M",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "observation_start": "1913-01-01",
+            "observation_end": "2026-09-01",
+            "last_updated": "2026-10-14 08:08:29-05",
+            "popularity": 81,
+            "stock_flow": "stock",
+            "provider": "FRED",
+            "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+            "geography": "As defined by the FRED series",
+            "first_period": "1913-01-01",
+            "aggregation": "Exact observation comparison",
+            "operators": [
+              "higher",
+              "lower",
+              "unchanged"
+            ],
+            "difference_unit": "Index 1982-1984=100"
+          }
+        }
+      ]
+    },
+    "questions": {
+      "links": {
+        "type": "choice",
+        "instructions": "Are ALL explicit reasoning links faithfully retained, with correct premise/conclusion IDs, connective, polarity and combination? No links is correct when the source asserts none. A change plus resulting level is not by itself an inference. Judge structure, never causality or truth.",
+        "criteria": {
+          "yes": "All and only asserted reasoning retained faithfully.",
+          "no": "Reasoning was dropped or invented.",
+          "uncertain": "Structure is uncertain."
+        }
+      },
+      "C1_metric": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its metric faithful to its original source and linked context? The full economic definition, including real/nominal, population, country, frequency, adjustment, index versus inflation. A missing metric may remain unknown; do not substitute another definition. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_periods": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its periods faithful to its original source and linked context? The target and baseline periods, their roles and frequency, using only this source and its explicitly linked context. Do not use publication date as observation date. A missing year may remain missing. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_quantity": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its quantity faithful to its original source and linked context? Every literal amount, unit, scale and quoted precision for this predicate. Table numbers are not quantities. Preserve false or implausible amounts; do not correct facts. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_operation": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its operation faithful to its original source and linked context? The calculation and comparator literally asserted, including annual versus monthly growth, resulting level, range/path/revision and negation. Unsupported operations must remain represented. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_ownership": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its ownership faithful to its original source and linked context? Whether this speaker asserts, merely quotes, or is uncertain about the numerical claim. A quotation is not automatically endorsement. Opinions/questions do not invent numerical assertions. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C1_context": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C1. Is its context faithful to its original source and linked context? Self-contained statements need no external context. Empty context is valid. An explicitly monthly change implies the adjacent prior month. Only supplied context explicitly attached to this source is used. Context IDs must justify inherited information and must not add another speaker's assertion. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C2_metric": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C2. Is its metric faithful to its original source and linked context? The full economic definition, including real/nominal, population, country, frequency, adjustment, index versus inflation. A missing metric may remain unknown; do not substitute another definition. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C2_periods": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C2. Is its periods faithful to its original source and linked context? The target and baseline periods, their roles and frequency, using only this source and its explicitly linked context. Do not use publication date as observation date. A missing year may remain missing. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C2_quantity": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C2. Is its quantity faithful to its original source and linked context? Every literal amount, unit, scale and quoted precision for this predicate. Table numbers are not quantities. Preserve false or implausible amounts; do not correct facts. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C2_operation": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C2. Is its operation faithful to its original source and linked context? The calculation and comparator literally asserted, including annual versus monthly growth, resulting level, range/path/revision and negation. Unsupported operations must remain represented. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C2_ownership": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C2. Is its ownership faithful to its original source and linked context? Whether this speaker asserts, merely quotes, or is uncertain about the numerical claim. A quotation is not automatically endorsement. Opinions/questions do not invent numerical assertions. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "C2_context": {
+        "type": "choice",
+        "instructions": "Review ONLY predicate C2. Is its context faithful to its original source and linked context? Self-contained statements need no external context. Empty context is valid. An explicitly monthly change implies the adjacent prior month. Only supplied context explicitly attached to this source is used. Context IDs must justify inherited information and must not add another speaker's assertion. Missing fields may remain unknown. Judge meaning, never numerical truth.",
+        "criteria": {
+          "yes": "Faithful representation, including explicitly retained uncertainty.",
+          "no": "Changes or invents meaning, attribution or numerical details.",
+          "uncertain": "Cannot reliably judge this interpretation."
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "instructions": "Do the proposed predicates retain every numerical assertion in the original source without inventing assertions? A change and resulting level are separate predicates; unsupported range/revision claims count as retained. Preserve ownership, opinions and quotations. Do not judge numerical truth.",
+        "criteria": {
+          "yes": "All numerical assertions retained faithfully, or no numerical assertion is present.",
+          "no": "At least one assertion was omitted, duplicated or invented.",
+          "uncertain": "Coverage is uncertain."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "links": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.53,
+        "probabilities": {
+          "yes": 0.69,
+          "no": 0.27,
+          "uncertain": 0.04
+        }
+      },
+      "C1_metric": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.79,
+        "probabilities": {
+          "yes": 0.86,
+          "no": 0.11,
+          "uncertain": 0.03
+        }
+      },
+      "C1_periods": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.55,
+        "probabilities": {
+          "yes": 0.7,
+          "no": 0.26,
+          "uncertain": 0.04
+        }
+      },
+      "C1_quantity": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.73,
+        "probabilities": {
+          "yes": 0.82,
+          "no": 0.16,
+          "uncertain": 0.02
+        }
+      },
+      "C1_operation": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.89,
+        "probabilities": {
+          "yes": 0.93,
+          "no": 0.06,
+          "uncertain": 0.01
+        }
+      },
+      "C1_ownership": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.85,
+        "probabilities": {
+          "yes": 0.9,
+          "no": 0.09,
+          "uncertain": 0.01
+        }
+      },
+      "C1_context": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.42,
+        "probabilities": {
+          "yes": 0.61,
+          "no": 0.32,
+          "uncertain": 0.07
+        }
+      },
+      "C2_metric": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.83,
+        "probabilities": {
+          "yes": 0.89,
+          "no": 0.1,
+          "uncertain": 0.01
+        }
+      },
+      "C2_periods": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.52,
+        "probabilities": {
+          "yes": 0.68,
+          "no": 0.23,
+          "uncertain": 0.09
+        }
+      },
+      "C2_quantity": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.94,
+        "probabilities": {
+          "yes": 0.96,
+          "no": 0.03,
+          "uncertain": 0.01
+        }
+      },
+      "C2_operation": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.91,
+        "probabilities": {
+          "yes": 0.94,
+          "no": 0.05,
+          "uncertain": 0.01
+        }
+      },
+      "C2_ownership": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.88,
+        "probabilities": {
+          "yes": 0.92,
+          "no": 0.07,
+          "uncertain": 0.01
+        }
+      },
+      "C2_context": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.62,
+        "probabilities": {
+          "yes": 0.75,
+          "no": 0.21,
+          "uncertain": 0.04
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "choice": "yes",
+        "confidence": 0.79,
+        "probabilities": {
+          "yes": 0.86,
+          "no": 0.13,
+          "uncertain": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 3953,
+      "output_tokens": 555
+    }
+  }
+}

@@ -1,0 +1,144 @@
+docker : Unable to find image 
+'node:22.23.3-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392' locally
+At line:2 char:52
++ ... umi').Path; docker run --rm --mount "type=bind,source=$pulumiSource,t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Unable to find ...978392' locally:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+docker.io/library/node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392: Pulling from 
+library/node
+Digest: sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+Status: Downloaded newer image for node@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security 
+vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be 
+purchased (at exorbitant rates) by contacting i@izs.me
+
+added 174 packages in 4s
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> test
+> node --check index.js && node --check deploy-hosting.mjs && node --test tests/*.test.js
+
+TAP version 13
+# Subtest: requireEnv: every required variable fails closed before any request
+ok 1 - requireEnv: every required variable fails closed before any request
+  ---
+  duration_ms: 275.634649
+  type: 'test'
+  ...
+# Subtest: --keep-release prints the previous release without touching the API
+ok 2 - --keep-release prints the previous release without touching the API
+  ---
+  duration_ms: 100.409495
+  type: 'test'
+  ...
+# Subtest: a dist directory without index.html is rejected before any request
+ok 3 - a dist directory without index.html is rejected before any request
+  ---
+  duration_ms: 29.707675
+  type: 'test'
+  ...
+# Subtest: deploys the walked, gzipped, content-addressed files in the documented order
+ok 4 - deploys the walked, gzipped, content-addressed files in the documented order
+  ---
+  duration_ms: 106.812316
+  type: 'test'
+  ...
+# Subtest: only hashes Hosting asks for are uploaded
+ok 5 - only hashes Hosting asks for are uploaded
+  ---
+  duration_ms: 85.97589
+  type: 'test'
+  ...
+# Subtest: more than 1000 files are populated in batches
+ok 6 - more than 1000 files are populated in batches
+  ---
+  duration_ms: 151.601785
+  type: 'test'
+  ...
+# Subtest: a failed upload abandons the version and releases nothing
+ok 7 - a failed upload abandons the version and releases nothing
+  ---
+  duration_ms: 85.414667
+  type: 'test'
+  ...
+# Subtest: populateFiles hashes without an uploadUrl, or unknown hashes, are errors
+ok 8 - populateFiles hashes without an uploadUrl, or unknown hashes, are errors
+  ---
+  duration_ms: 170.469476
+  type: 'test'
+  ...
+# Subtest: retryable HTTP errors are retried once more, then succeed
+ok 9 - retryable HTTP errors are retried once more, then succeed
+  ---
+  duration_ms: 1088.31053
+  type: 'test'
+  ...
+# Subtest: mocks keep command.local from executing anything
+ok 10 - mocks keep command.local from executing anything
+  ---
+  duration_ms: 256.067603
+  type: 'test'
+  ...
+# Subtest: build and deploy commands, ordering and secret token handling
+ok 11 - build and deploy commands, ordering and secret token handling
+  ---
+  duration_ms: 260.558861
+  type: 'test'
+  ...
+# Subtest: app-config shape: web.app authDomain, API url without trailing slash
+ok 12 - app-config shape: web.app authDomain, API url without trailing slash
+  ---
+  duration_ms: 251.893959
+  type: 'test'
+  ...
+# Subtest: site id defaults to the project and drives the URLs
+ok 13 - site id defaults to the project and drives the URLs
+  ---
+  duration_ms: 493.90459
+  type: 'test'
+  ...
+# Subtest: stack references use the configured fully qualified names
+ok 14 - stack references use the configured fully qualified names
+  ---
+  duration_ms: 234.499128
+  type: 'test'
+  ...
+# Subtest: triggers: rebuild and redeploy only on what changes the served site
+ok 15 - triggers: rebuild and redeploy only on what changes the served site
+  ---
+  duration_ms: 1871.102904
+  type: 'test'
+  ...
+# Subtest: runtime config, site and project changes retrigger the deploy but not the build
+ok 16 - runtime config, site and project changes retrigger the deploy but not the build
+  ---
+  duration_ms: 1061.284572
+  type: 'test'
+  ...
+# Subtest: configuration errors fail before any resource is created
+ok 17 - configuration errors fail before any resource is created
+  ---
+  duration_ms: 989.969247
+  type: 'test'
+  ...
+# Subtest: old Node.js versions only warn
+ok 18 - old Node.js versions only warn
+  ---
+  duration_ms: 979.788973
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6438.771972

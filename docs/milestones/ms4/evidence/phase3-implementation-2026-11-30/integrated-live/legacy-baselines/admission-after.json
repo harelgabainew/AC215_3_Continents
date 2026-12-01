@@ -1,0 +1,203 @@
+{
+  "active": {},
+  "day": "2026-11-30",
+  "daily_jobs": 25,
+  "usage": {
+    "jev_calls": 384,
+    "input_tokens": 1317235,
+    "output_tokens": 336505,
+    "fred_requests": 56,
+    "generation_calls": 49
+  },
+  "validation_allowances": [
+    {
+      "id": "preparation_validation_ms4_20261130_a",
+      "approval": "Harel approved the bounded Phase 3 live batch",
+      "input_hash": "6ee85043ae3957cbc04fa81b9f316b468206ed4188f6f8e6acc27d8334045df1",
+      "cases": [
+        "official-002-raw",
+        "control-compound-level",
+        "control-table-number",
+        "control-false-level",
+        "control-headline"
+      ],
+      "limits": {
+        "jev_calls": 330,
+        "generation_calls": 10,
+        "fred_requests": 32,
+        "input_tokens": 500000,
+        "output_tokens": 80000
+      },
+      "daily_limits": {
+        "jev_calls": 2000,
+        "generation_calls": 30,
+        "fred_requests": 5000,
+        "input_tokens": 1593459,
+        "output_tokens": 271882
+      },
+      "started_at": "2026-11-30T18:50:31.567855+00:00"
+    }
+  ],
+  "preparation_integrated_validation_ms4_20261130_b": {
+    "approval": "Harel approved the bounded integrated batch",
+    "fingerprint": "916a89369e9e43adbd2dbd704956f763a670b17ba779c1fa1e78be37e8a99643",
+    "day": "2026-11-30",
+    "before": {
+      "jev_calls": 358,
+      "input_tokens": 1123954,
+      "output_tokens": 205453,
+      "fred_requests": 47,
+      "generation_calls": 22
+    },
+    "limits": {
+      "jev_calls": 200,
+      "generation_calls": 34,
+      "fred_requests": 80,
+      "input_tokens": 1000000,
+      "output_tokens": 170000
+    },
+    "daily_limits": {
+      "jev_calls": 558,
+      "generation_calls": 56,
+      "fred_requests": 127,
+      "input_tokens": 2123954,
+      "output_tokens": 375453
+    },
+    "max_daily": 25,
+    "sessions": [
+      "a05fdd561219a97d97f8f777906e960b",
+      "ded98c76d92ea6b407200bd2065b29c8",
+      "8aa45176698179d9314ffbda519d9989",
+      "c8af48febf03681c7fe311b85995e1bc",
+      "0fa91f6c465688b6829a2ff6cb68372a",
+      "a1d65e13dc64559cb3e1256a045b0db9",
+      "eed9308a5bd77a848c48b534e1715d7a",
+      "63844042e700c9f02536e52227a9df4b",
+      "eb6884140954c5114079157daf8a9194",
+      "6d2c8bb7080953ffbe4eefb5368bcccf",
+      "c03008bcc7fdbf5d804022d591f004e1"
+    ],
+    "answers": [
+      [
+        "a05fdd561219a97d97f8f777906e960b",
+        "integrated-answer-control-headline"
+      ],
+      [
+        "ded98c76d92ea6b407200bd2065b29c8",
+        "integrated-answer-official-002-raw"
+      ]
+    ],
+    "started_at": "2026-11-30T19:36:20.853747+00:00",
+    "expires_at": "2026-11-30T21:36:20.853747+00:00",
+    "candidate_changes": [
+      {
+        "at": "2026-11-30T19:50:11.919047+00:00",
+        "previous": "6dc404e7ca558c28c2268c9979df36c6a1d2a7bedf9507e327233e002573ea94",
+        "current": "0cddca8a4b1ec3096aa9ba573d998d7ae4ad7b3b2626ea85ff9cc398885d38e8",
+        "reason": "Deterministic date authorization, out-of-catalog metadata and empty context provenance fixes; explicit retries of development cases only. Reserved failures retained without rerun."
+      },
+      {
+        "at": "2026-11-30T20:01:57.621288+00:00",
+        "previous": "0cddca8a4b1ec3096aa9ba573d998d7ae4ad7b3b2626ea85ff9cc398885d38e8",
+        "current": "58c6a7d9d5d2c63ab2e214c37b987de1522f13fb1cfc2180dfdc581ef4937a64",
+        "reason": "Deterministic date authorization, out-of-catalog metadata empty context provenance, contiguous range canonicalization and answer-informed retrieval fixes; explicit retries of development cases only. Reserved failures retained without rerun."
+      },
+      {
+        "at": "2026-11-30T20:06:03.402743+00:00",
+        "previous": "58c6a7d9d5d2c63ab2e214c37b987de1522f13fb1cfc2180dfdc581ef4937a64",
+        "current": "916a89369e9e43adbd2dbd704956f763a670b17ba779c1fa1e78be37e8a99643",
+        "reason": "Deterministic date authorization, out-of-catalog metadata empty context provenance, contiguous range canonicalization and answer-informed retrieval fixes; explicit retries of development cases only. Reserved failures retained without rerun."
+      }
+    ],
+    "legacy_baselines": {
+      "control-compound-level": {
+        "started_at": "2026-11-30T20:10:47.052367+00:00",
+        "calls": {
+          "926e722d-fc46-4a7f-a9e5-f26692b8e495": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 622,
+              "output_tokens": 73
+            },
+            "measured": true
+          },
+          "51307d5b-f73b-4fe7-9529-7364ecafda61": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 3960,
+              "output_tokens": 648
+            },
+            "measured": true
+          }
+        }
+      },
+      "control-false-level": {
+        "started_at": "2026-11-30T20:10:47.550716+00:00",
+        "calls": {
+          "0789ce3c-4a54-488c-91e7-443b8e3eae4a": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 613,
+              "output_tokens": 73
+            },
+            "measured": true
+          },
+          "4409e37e-d601-492f-a229-8be53e66634d": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 1880,
+              "output_tokens": 235
+            },
+            "measured": true
+          },
+          "f846af7a-3425-4890-bbb8-131269b4a473": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 1332,
+              "output_tokens": 235
+            },
+            "measured": true
+          },
+          "479c4016-f25a-4fbd-983f-0aae5bd8bcc3": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 614,
+              "output_tokens": 76
+            },
+            "measured": true
+          },
+          "7c57df16-ff38-4018-91df-7f1350e9e8cd": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 1036,
+              "output_tokens": 65
+            },
+            "measured": true
+          },
+          "2de9784a-3900-4192-b334-9c7da7ab9734": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 8295,
+              "output_tokens": 804
+            },
+            "measured": true
+          },
+          "de7fb097-140a-4edd-a267-5c42759b26cd": {
+            "reservation": {
+              "jev_calls": 1,
+              "input_tokens": 7237,
+              "output_tokens": 516
+            },
+            "measured": true
+          },
+          "a6ae6bc1-b99f-444a-90d8-f537b786692a": {
+            "reservation": {
+              "fred_requests": 1
+            },
+            "measured": false
+          }
+        }
+      }
+    }
+  }
+}

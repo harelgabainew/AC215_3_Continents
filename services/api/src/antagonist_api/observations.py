@@ -16,6 +16,7 @@ from antagonist_ml.periods import observation_groups
 from .catalog import CATALOG, valid_value
 from .errors import DependencyUnavailable
 from .logger import elapsed_ms
+from .observation_transport import get as observation_get
 
 LOGGER = logging.getLogger(__name__)
 # FRED's "today" (St. Louis). A realtime date after it is rejected with HTTP 400,
@@ -75,10 +76,15 @@ class ObservationClient:
         self.request_count += 1
         if self.before_request is not None:
             self.before_request()
-        return httpx.get(
+        # Accounting can itself take time; recompute before opening the socket.
+        remaining = self.deadline - monotonic() if self.deadline is not None else 30
+        if remaining <= 0:
+            raise DependencyUnavailable("The observation acquisition budget was exceeded.")
+        return observation_get(
             "https://api.stlouisfed.org/fred/series/observations",
             params=params,
             timeout=min(30, remaining),
+            cancel_event=self.cancel_event,
         )
 
     def observations(self, claim: ClaimSpec) -> list[Observation]:
@@ -97,6 +103,20 @@ class ObservationClient:
             if claim.verification_check
             else [(claim.series_id, group) for group in observation_groups(claim)]
         )
+        if claim.verification_check and claim.verification_check.kind in {"range_high", "range_low"}:
+            # Fetch contiguous monthly/quarterly runs in one request. Keep a
+            # separate run across a YoY gap, so unrequested dates stay rejected.
+            grouped = []
+            for sid, days in requests:
+                day = days[0]
+                step = 1 if CATALOG["series"][sid]["frequency_short"] == "M" else 3
+                previous = grouped[-1][1][-1] if grouped and grouped[-1][0] == sid else None
+                distance = ((int(day[:4]) - int(previous[:4])) * 12 + int(day[5:7]) - int(previous[5:7])) if previous else None
+                if distance == step:
+                    grouped[-1][1].append(day)
+                else:
+                    grouped.append((sid, [day]))
+            requests = grouped
         acquired = datetime.now(UTC)
         realtime = (
             {"realtime_start": self.vintage, "realtime_end": self.vintage}

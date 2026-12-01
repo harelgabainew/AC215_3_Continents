@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-30",
+  "container": "the-antagonist-rag_api-1",
+  "image_id": "sha256:8dea1b785799953d8ca24fc1ccb1a804fb009e1ed25f4ce73c64cd45520600d6",
+  "runtime_file": "/app/services/rag_api/chroma_store.py",
+  "runtime_file_sha256": "64eba0e0e4da6ead938d9cbbd05f27ed00bd7a709aa1b1c01ad39c4b345ec397",
+  "checkout_file": "services/rag_api/chroma_store.py",
+  "checkout_file_sha256": "64eba0e0e4da6ead938d9cbbd05f27ed00bd7a709aa1b1c01ad39c4b345ec397"
+}

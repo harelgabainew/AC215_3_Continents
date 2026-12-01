@@ -1,5 +1,50 @@
 import { expect, test } from '@playwright/test';
 
+test('versioned model context crosses Nginx, API and ERE without changing facts', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(
+    page.getByText('Live analysis ready', { exact: true }),
+  ).toBeVisible();
+  await page
+    .locator('#live-claim')
+    .fill(
+      'RSAFS rose by more than 0.1% from May 2024 to June 2024, therefore INDPRO rose from May 2024 to June 2024.',
+    );
+  const pending = page.waitForResponse((response) =>
+    response.url().endsWith('/api/v1/analyze'),
+  );
+  await page
+    .getByRole('button', { name: 'Analyze claim', exact: true })
+    .click();
+  const response = await pending;
+  expect(response.status()).toBe(200);
+  const body = await response.json();
+  expect(body.claim_results.map((result) => result.verdict)).toEqual([
+    'SUPPORTED',
+    'SUPPORTED',
+  ]);
+  const relation = body.relationships[0];
+  expect(relation.ere_status).toBe('completed');
+  expect(relation.ere_model.response.schema_version).toBe('ere-service-3.0');
+  expect(relation.ere_model.response.result.evaluation_mode).toBe('in_sample');
+  expect(relation.ere_model.request).toMatchObject({
+    target: 'INDPRO',
+    predictors: ['RSAFS'],
+    premise_statement_ids: ['C1'],
+  });
+  expect(relation.assessment_status).toBe('not_assessed');
+  const context = page.getByRole('region', {
+    name: 'Statistical context for L1',
+  });
+  await expect(context).toContainText('RSAFS');
+  await context.getByText('Model details', { exact: true }).click();
+  await expect(context).toContainText(
+    'In sample; uncertainty and held-out forecasting not evaluated',
+  );
+});
+
 test('passed facts attach HTTP ERE context without changing either verdict', async ({
   page,
 }) => {

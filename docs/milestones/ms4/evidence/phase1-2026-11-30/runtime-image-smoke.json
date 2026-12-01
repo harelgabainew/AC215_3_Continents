@@ -1,0 +1,22 @@
+{
+    "image":  "sha256:b06f07773fe7d89b430eccb2d82ac498c8037efbb63070eb2b7c8e337e908b5f",
+    "image_user":  "101",
+    "checked_at_utc":  "2026-11-30T15:10:32.6704594Z",
+    "checks":  [
+                   {
+                       "url":  "http://127.0.0.1:5177/",
+                       "status":  200,
+                       "phase1_heading":  false
+                   },
+                   {
+                       "url":  "http://127.0.0.1:5177/healthz",
+                       "status":  200,
+                       "phase1_heading":  null
+                   },
+                   {
+                       "url":  "http://127.0.0.1:5177/api/v1/health",
+                       "status":  200,
+                       "phase1_heading":  null
+                   }
+               ]
+}

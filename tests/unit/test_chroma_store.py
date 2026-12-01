@@ -179,6 +179,11 @@ class ChromaStoreTests(unittest.TestCase):
 class IndexCompatibilityTests(unittest.TestCase):
     setUp = ChromaStoreTests.setUp
 
+    def test_pce_price_index_does_not_shortcut_to_spending(self):
+        self.collection.count.return_value = 0
+        self.assertEqual(self.store.search("PCE price index rose 0.3 percent."), [])
+        self.collection.get.assert_not_called()
+
     def test_rejects_incompatible_index(self):
         self.collection.metadata = {"embedding_revision": "old"}
         with self.assertRaisesRegex(RuntimeError, "Incompatible index"):

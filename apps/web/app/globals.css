@@ -347,16 +347,6 @@ fieldset {
   width: 15px;
   height: 15px;
 }
-/* The input screen repeats the brand as its title. */
-.step-0 .page-heading .brand-hero {
-  font-size: 3.4rem;
-  font-weight: 500;
-  letter-spacing: -2.6px;
-  line-height: 1;
-}
-.step-0 .page-heading .brand-hero:focus {
-  outline: none;
-}
 .field-label {
   display: block;
   font-size: 0.875rem;
@@ -1444,10 +1434,6 @@ footer {
   .input-tabs button {
     padding: 6px 14px !important;
     font-size: 0.85rem !important;
-  }
-  .step-0 .page-heading .brand-hero {
-    font-size: 2.8rem;
-    letter-spacing: -2px;
   }
   .panel-title > .small-label {
     max-width: 190px;

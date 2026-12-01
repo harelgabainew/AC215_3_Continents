@@ -1,0 +1,49 @@
+{
+  "stage": "count",
+  "request": {
+    "state": {
+      "submitted_text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+      "task": "Extract what the speaker states and the relationships the speaker asserts. Never assess factual truth, causal validity or economic plausibility. Do not correct values or invent missing premises. A relation is not an extra atomic statement."
+    },
+    "questions": {
+      "count": {
+        "type": "choice",
+        "instructions": "How many separate atomic economic propositions occur? Count hypothetical clauses and disjuncts, and separate claims in chains. A relation such as therefore/because is not an additional proposition. A date range such as January and June belongs to one proposition. Do not count discourse such as I infer this as another claim. Count repeated substantive mentions separately. More than six is overflow. A question, request, greeting, bare series identifier or bare dates alone asserts no proposition: select 0. Count distinct predicates, not numbers, date endpoints or metrics inside one direct comparison. UNRATE above FEDFUNDS in June is ONE proposition. UNRATE rose and PAYEMS fell contains TWO. Do not invent a second assertion to fill a slot.",
+        "criteria": {
+          "0": "0 atomic propositions",
+          "1": "1 atomic propositions",
+          "2": "2 atomic propositions",
+          "3": "3 atomic propositions",
+          "4": "4 atomic propositions",
+          "5": "5 atomic propositions",
+          "6": "6 atomic propositions",
+          "overflow": "More than six atomic propositions"
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "count": {
+        "type": "choice",
+        "choice": "2",
+        "confidence": 0.6,
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.24,
+          "2": 0.65,
+          "3": 0.1,
+          "4": 0.01,
+          "5": 0.0,
+          "6": 0.0,
+          "overflow": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 622,
+      "output_tokens": 73
+    }
+  }
+}

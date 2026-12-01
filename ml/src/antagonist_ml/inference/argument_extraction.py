@@ -5,6 +5,7 @@ from antagonist_contracts.argument import Argument
 from . import argument_prompts as v1
 
 MODEL = v1.MODEL
+ADAPTER = "argument-v3-refined"
 TRIM = ' \t\r\n.,;:"“”‘’'
 
 
@@ -25,12 +26,25 @@ def extract(text, call, *, context=None):
     arm = "refined"
     text = text.strip()
     uncertainties = []
+    inapplicable_decisions = []
 
-    def ask(request, tag):
+    def ask(request, tag, *, incoming_relation=False):
         decisions = v1.picked(call(request, tag), request)
-        uncertainties.extend(
-            (tag + ":" + k for k, d in decisions.items() if d["probability"] < 0.65)
-        )
+        for key, decision in decisions.items():
+            if decision["probability"] >= 0.65:
+                continue
+            # envelope() does not consume a marker when no incoming link exists.
+            # Do not let that unused answer block an unrelated, explicit link.
+            # An uncertain absence, or any actual link, still needs review.
+            if (
+                incoming_relation
+                and key == "marker"
+                and decisions["link"]["choice"] == "none"
+                and decisions["link"]["probability"] >= 0.65
+            ):
+                inapplicable_decisions.append(tag + ":" + key)
+            else:
+                uncertainties.append(tag + ":" + key)
         return decisions
 
     if len(text) > 8000 or len(v1.tokens(text)) > 240:
@@ -117,7 +131,8 @@ def extract(text, call, *, context=None):
         request["questions"]["link"]["instructions"] += (
             " For P or Q; either supports R, both P and Q form the disjunctive premise group. Generic therefore/consequently/reason for concluding describes inference, not causation. A reason to BELIEVE a proposition is not necessarily a CAUSE of the economic event. If the target is a future forecast and the connection is evidential support, choose predictive. Referencing earlier dates (same period) without an explicit argumentative connector is NOT contrast or support. Contrast is only when the text explicitly contrasts the two propositions, not whenever directions differ."
         )
-        links[cid] = ask(request, "joint_relation_" + cid)
+        links[cid] = ask(request, "joint_relation_" + cid, incoming_relation=True)
     result = v1.envelope(text, nodes, attrs, links, uncertainties, "raw")
-    result["provenance"]["adapter"] = "argument-v2-" + arm
+    result["provenance"]["adapter"] = ADAPTER
+    result["provenance"]["inapplicable_decisions"] = inapplicable_decisions
     return result

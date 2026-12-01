@@ -1,0 +1,54 @@
+[
+  {
+    "name": "antagonist-api",
+    "region": "us-central1",
+    "url": "https://antagonist-api-dha4u3j3ja-uc.a.run.app",
+    "ready_revision": "antagonist-api-00021-nxk",
+    "images": [
+      "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:31909b79617d417c2f42b4f8203d9f1268141e6c45c318e96ae4117e63e74122"
+    ],
+    "settings": {
+      "DISCUSSION_ENABLED": "true",
+      "DISCUSSION_SYNTHESIS_ENABLED": "true",
+      "ERE_AUTH": "google-id-token",
+      "ERE_API_URL": "https://antagonist-ere-dha4u3j3ja-uc.a.run.app"
+    }
+  },
+  {
+    "name": "antagonist-api-discussion",
+    "region": "us-central1",
+    "url": "https://antagonist-api-discussion-dha4u3j3ja-uc.a.run.app",
+    "ready_revision": "antagonist-api-discussion-00001-gfz",
+    "images": [
+      "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:31909b79617d417c2f42b4f8203d9f1268141e6c45c318e96ae4117e63e74122"
+    ],
+    "settings": {
+      "DISCUSSION_ENABLED": "true",
+      "DISCUSSION_SYNTHESIS_ENABLED": "true",
+      "ERE_AUTH": "google-id-token",
+      "ERE_API_URL": "https://antagonist-ere-dha4u3j3ja-uc.a.run.app"
+    }
+  },
+  {
+    "name": "antagonist-ere",
+    "region": "us-central1",
+    "url": "https://antagonist-ere-dha4u3j3ja-uc.a.run.app",
+    "ready_revision": "antagonist-ere-00008-45z",
+    "images": [
+      "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-ere/ere@sha256:04f44e2896a4103e7f06c64aade1191f669917a424029baedcaa3ac4030d9bc7"
+    ],
+    "settings": {}
+  },
+  {
+    "name": "antagonist-rag",
+    "region": "us-central1",
+    "url": "https://antagonist-rag-dha4u3j3ja-uc.a.run.app",
+    "ready_revision": "antagonist-rag-00009-xjv",
+    "images": [
+      "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:914487dd2f4742ac59d2ae4eb48ebcd65c50fa1ee542d1cd6eaf4e3702a2e07e"
+    ],
+    "settings": {
+      "RERANKER_MODE": "off"
+    }
+  }
+]

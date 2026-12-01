@@ -1,0 +1,75 @@
+﻿{
+  "day": "2026-11-30",
+  "daily_jobs": 9,
+  "active_jobs": 0,
+  "daily_usage": {
+    "jev_calls": 353,
+    "input_tokens": 1093459,
+    "output_tokens": 191882,
+    "fred_requests": 46,
+    "generation_calls": 19
+  },
+  "daily_limits": {
+    "jev_calls": 2000,
+    "fred_requests": 5000,
+    "generation_calls": 30,
+    "input_tokens": 1500000,
+    "output_tokens": 200000
+  },
+  "job_usage": {
+    "jev_calls": 3,
+    "input_tokens": 10385,
+    "output_tokens": 1691
+  },
+  "job_limits": {
+    "jev_calls": 256,
+    "fred_requests": 512,
+    "generation_calls": 3,
+    "input_tokens": 250000,
+    "output_tokens": 32768
+  },
+  "provider_calls": [
+    {
+      "provider": "jev",
+      "stage": "classify:post",
+      "status": "finished",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8981,
+        "output_tokens": 8192
+      },
+      "actual": {
+        "input_tokens": 2293,
+        "output_tokens": 428
+      }
+    },
+    {
+      "provider": "jev",
+      "stage": "classify:post",
+      "status": "finished",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 12893,
+        "output_tokens": 8192
+      },
+      "actual": {
+        "input_tokens": 5931,
+        "output_tokens": 974
+      }
+    },
+    {
+      "provider": "jev",
+      "stage": "classify:post",
+      "status": "finished",
+      "reserved": {
+        "jev_calls": 1,
+        "input_tokens": 8093,
+        "output_tokens": 8192
+      },
+      "actual": {
+        "input_tokens": 2161,
+        "output_tokens": 289
+      }
+    }
+  ]
+}

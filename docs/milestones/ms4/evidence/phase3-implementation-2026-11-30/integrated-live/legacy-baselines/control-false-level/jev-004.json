@@ -1,0 +1,64 @@
+{
+  "stage": "groups",
+  "request": {
+    "state": {
+      "submitted_text": "The US unemployment rate was 95 percent in April 2020.",
+      "task": "Extract what the speaker states and the relationships the speaker asserts. Never assess factual truth, causal validity or economic plausibility. Do not correct values or invent missing premises. A relation is not an extra atomic statement.",
+      "statements": [
+        {
+          "id": "C1",
+          "text": "The US unemployment rate was 95 percent in April 2020",
+          "start": 0,
+          "end": 53
+        }
+      ]
+    },
+    "questions": {
+      "disjunction": {
+        "type": "choice",
+        "instructions": "Which propositions form the explicit disjunction in the original text? Choose none if no or/either alternative of propositions is stated. Do not confuse an AND conjunction with OR.",
+        "criteria": {
+          "none": "No disjunction of atomic propositions; and in a date range is not disjunction.",
+          "unresolved": "More than one separate disjunction group or ambiguous grouping."
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "instructions": "Do the supplied clauses cover every atomic proposition in the submitted text without merging several propositions or losing substantive information? Shared context can remain outside clause spans. Do not use this answer as a truth verdict.",
+        "criteria": {
+          "complete": "All atomic propositions have distinct faithful clauses.",
+          "incomplete": "Missing, merged or incorrectly bounded propositions remain.",
+          "uncertain": "Cannot establish coverage."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "disjunction": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 1.0,
+        "probabilities": {
+          "none": 1.0,
+          "unresolved": 0.0
+        }
+      },
+      "coverage": {
+        "type": "choice",
+        "choice": "complete",
+        "confidence": 0.97,
+        "probabilities": {
+          "complete": 0.98,
+          "incomplete": 0.02,
+          "uncertain": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 614,
+      "output_tokens": 76
+    }
+  }
+}

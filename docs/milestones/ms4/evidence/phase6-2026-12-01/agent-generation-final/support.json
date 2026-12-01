@@ -1,0 +1,55 @@
+{
+  "report_version": "case-3",
+  "headline": {
+    "text": "Supporters link falling consumer spending and rising unemployment to drops in industrial production.",
+    "citation_ids": [
+      "source:post",
+      "source:a",
+      "source:b"
+    ]
+  },
+  "status": "completed",
+  "role": "support",
+  "summary": [
+    {
+      "text": "The post author and Participant A link a drop of more than 10 percent in personal consumption expenditures to falling industrial production in April 2020. Participant B also connects declining consumer spending and rising unemployment to the reduction in production.",
+      "citation_ids": [
+        "source:post",
+        "claim:post:C1",
+        "claim:post:C2",
+        "source:a",
+        "claim:a:C1",
+        "claim:a:C2",
+        "source:b",
+        "claim:b:C1",
+        "claim:b:C2",
+        "claim:b:C3"
+      ]
+    }
+  ],
+  "contributions": [],
+  "conclusion": [
+    {
+      "text": "Data confirm all cited figures, verifying the drop in consumer spending, the increase in unemployment, and the drop in industrial production. A historical model estimates a negative long-run effect between transformed spending and production changes, though the validity of the participants' reasoning remains unassessed.",
+      "citation_ids": [
+        "claim:post:C1",
+        "claim:post:C2",
+        "relationship:post:L1",
+        "claim:a:C1",
+        "claim:a:C2",
+        "relationship:a:L1",
+        "claim:b:C1",
+        "claim:b:C2",
+        "claim:b:C3",
+        "relationship:b:L1"
+      ]
+    }
+  ],
+  "model": "gemini-3.8-flash",
+  "prompt_version": "discussion-cases-13",
+  "error_code": null,
+  "evidence_revision": "103379ec2dcc48adc6ffcf1e97dad4720474578b0061e7535f0f1e873ad9e864",
+  "input_tokens": 21487,
+  "output_tokens": 2579,
+  "semantic_status": "not_evaluated"
+}

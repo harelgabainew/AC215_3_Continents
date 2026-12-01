@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 import httpx
 import pytest
 
+import antagonist_api.observations as observations
 from antagonist_api.catalog import CATALOG
 from antagonist_api.errors import DependencyUnavailable
 from antagonist_api.observations import ObservationClient
@@ -44,7 +45,7 @@ def test_fetches_only_two_points_and_preserves_provenance(monkeypatch, claim):
         period = kwargs["params"]["observation_start"]
         return response(payload(period, "3.9" if period == claim.period_a else "4.1"))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     rows = ObservationClient("test-secret").observations(claim)
     assert [row.value for row in rows] == ["3.9", "4.1"]
     assert rows[0].acquired_at == rows[1].acquired_at
@@ -66,8 +67,8 @@ def test_fetches_only_two_points_and_preserves_provenance(monkeypatch, claim):
 
 def test_missing_is_not_zero(monkeypatch, claim):
     monkeypatch.setattr(
-        httpx,
-        "get",
+        observations,
+        "observation_get",
         lambda *a, **k: response(payload(k["params"]["observation_start"], ".")),
     )
     assert all(
@@ -77,8 +78,8 @@ def test_missing_is_not_zero(monkeypatch, claim):
 
 def test_no_observation_is_not_an_outage(monkeypatch, claim):
     monkeypatch.setattr(
-        httpx,
-        "get",
+        observations,
+        "observation_get",
         lambda *a, **k: response(
             {**payload(claim.period_a), "count": 0, "observations": []}
         ),
@@ -89,8 +90,8 @@ def test_no_observation_is_not_an_outage(monkeypatch, claim):
 @pytest.mark.parametrize("value", ["NaN", "Infinity", "oops", "-1", "101", 3.9])
 def test_corrupt_unrate_values_are_operational_errors(monkeypatch, claim, value):
     monkeypatch.setattr(
-        httpx,
-        "get",
+        observations,
+        "observation_get",
         lambda *a, **k: response(payload(k["params"]["observation_start"], value)),
     )
     with pytest.raises(DependencyUnavailable):
@@ -105,8 +106,8 @@ def test_other_units_and_negative_spreads_are_preserved(
 ):
     claim.series_id = series_id
     monkeypatch.setattr(
-        httpx,
-        "get",
+        observations,
+        "observation_get",
         lambda *a, **k: response(payload(k["params"]["observation_start"], value)),
     )
     rows = ObservationClient("key").observations(claim)
@@ -120,7 +121,7 @@ def test_provider_failure_redacts_key(monkeypatch, claim):
     def fail(*a, **k):
         raise httpx.ConnectError("https://fred.example/?api_key=VERY_SECRET")
 
-    monkeypatch.setattr(httpx, "get", fail)
+    monkeypatch.setattr(observations, "observation_get", fail)
     with pytest.raises(DependencyUnavailable) as error:
         ObservationClient("VERY_SECRET").observations(claim)
     assert "VERY_SECRET" not in str(error.value) and error.value.__suppress_context__
@@ -128,7 +129,7 @@ def test_provider_failure_redacts_key(monkeypatch, claim):
 
 def test_missing_key_does_not_request(monkeypatch, claim):
     monkeypatch.setattr(
-        httpx, "get", lambda *a, **k: pytest.fail("Network must not run")
+        observations, "observation_get", lambda *a, **k: pytest.fail("Network must not run")
     )
     with pytest.raises(DependencyUnavailable):
         ObservationClient("").observations(claim)
@@ -160,7 +161,7 @@ def test_incomplete_or_inconsistent_payload(monkeypatch, claim, kind):
         body["observations"][0]["date"] = "1900-01-01"
     if kind == "wrong_vintage":
         body["observations"][0]["realtime_start"] = "2020-01-01"
-    monkeypatch.setattr(httpx, "get", lambda *a, **k: response(body))
+    monkeypatch.setattr(observations, "observation_get", lambda *a, **k: response(body))
     with pytest.raises(DependencyUnavailable):
         ObservationClient("key").observations(claim)
 
@@ -177,7 +178,7 @@ def test_second_request_uses_provider_date_not_the_machine_date(monkeypatch, cla
         ] = "2024-12-31"
         return response(body)
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     rows = ObservationClient("key").observations(claim)
     assert calls[1]["realtime_start"] == "2024-12-31"
     assert all(row.realtime_start == "2024-12-31" for row in rows)
@@ -210,7 +211,7 @@ def test_non_archived_series_retry_preserves_the_original_realtime_interval(
             )
         return response(payload(params["observation_start"]))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     rows = ObservationClient("key").observations(claim)
     assert len(calls) == 3
     assert len(rows) == 2
@@ -243,7 +244,7 @@ def test_non_archived_retry_must_not_mix_realtime_intervals(monkeypatch, claim):
             body["observations"][0]["realtime_end"] = "2024-12-31"
         return response(body)
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     with pytest.raises(DependencyUnavailable):
         ObservationClient("key").observations(claim)
     assert len(calls) == 3
@@ -274,7 +275,7 @@ def test_unrelated_provider_failure_is_not_retried_without_a_pin(
             return response(payload(claim.period_a))
         return httpx.Response(status, json=body, request=httpx.Request("GET", url))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     with pytest.raises(DependencyUnavailable):
         ObservationClient("key").observations(claim)
     assert len(calls) == 2
@@ -289,7 +290,7 @@ def test_argument_acquisition_budget_prevents_network(claim, monkeypatch):
     def unexpected(*args, **kwargs):
         pytest.fail("budget exceeded request must not reach FRED")
 
-    monkeypatch.setattr("antagonist_api.observations.httpx.get", unexpected)
+    monkeypatch.setattr("antagonist_api.observations.observation_get", unexpected)
     for client in (
         ObservationClient("test", deadline=monotonic() - 1),
         ObservationClient("test", max_requests=0),
@@ -305,7 +306,7 @@ def test_current_only_retry_consumes_budget(monkeypatch, claim):
         calls.append(kwargs)
         return httpx.Response(400, json=NO_ALFRED, request=httpx.Request("GET", url))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     client = ObservationClient("test", vintage="2026-11-04", max_requests=1)
     with pytest.raises(DependencyUnavailable, match="budget"):
         client.observations(claim)
@@ -330,7 +331,7 @@ def test_cancelled_fetch_does_not_start_next_http_request(
             )
         return response(payload(kwargs["params"]["observation_start"]))
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr(observations, "observation_get", get)
     client = ObservationClient(
         "test",
         vintage=datetime.now(UTC).date().isoformat(),

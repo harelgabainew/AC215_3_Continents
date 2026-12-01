@@ -17,6 +17,7 @@ export interface StatusJob {
 const TITLES: Record<Status, string> = {
   queued: 'Waiting to start',
   running: 'Analyzing the discussion',
+  waiting: 'Ready for your review',
   cancel_requested: 'Cancelling',
   completed: 'Analysis complete',
   partial: 'Analysis finished with gaps',
@@ -37,6 +38,26 @@ const sentenceList = (items: string[]) =>
   items.length < 2
     ? (items[0] ?? '')
     : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+
+function stageLabel(id: string): string {
+  if (id.startsWith('classify:')) return 'Understanding input';
+  if (id.startsWith('verify:')) return 'Checking facts';
+  if (id.startsWith('prepare:')) return 'Preparing the checks';
+  if (id === 'assemble') return 'Bringing the evidence together';
+  if (id === 'support' || id === 'oppose') return 'Preparing cases';
+  if (id === 'arbiter') return 'Preparing assessment';
+  return 'Processing the discussion';
+}
+
+/** Describe only stages the server says are running, including concurrent work. */
+function activeStageSummary(stages: readonly Stage[]): string {
+  const labels = [
+    ...new Set(
+      stages.filter((s) => s.status === 'running').map((s) => stageLabel(s.id)),
+    ),
+  ];
+  return labels.length ? labels.join(' · ') : 'Waiting for the next step';
+}
 
 /** What is missing from a job that finished with gaps, most specific first. */
 export function discussionGaps(job: StatusJob): string[] {
@@ -84,10 +105,12 @@ export function discussionGaps(job: StatusJob): string[] {
 /** One plain sentence on where the job stands and, if it has gaps, why. */
 export function discussionStatusSummary(job: StatusJob): string {
   switch (job.status) {
+    case 'waiting':
+      return 'Review the available checks and any limitations below. Unresolved comments stay marked.';
     case 'queued':
       return 'Waiting for the server to start. This page updates automatically.';
     case 'running':
-      return 'Running on the server. Evidence appears below as each step finishes, and this page updates automatically.';
+      return `${activeStageSummary(job.stages)}. Evidence appears below as it becomes available. This page updates automatically.`;
     case 'cancel_requested':
       return 'Stopping the job. Evidence finished so far is kept.';
     case 'completed':

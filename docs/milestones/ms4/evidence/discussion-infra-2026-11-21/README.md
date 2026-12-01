@@ -87,7 +87,7 @@ After appropriate backend access is available:
    acceptance gates. Infrastructure mocks and this inspection do not close them.
 
 See the [Discussion operations runbook](../../../../../infra/runbooks/discussion.md)
-for implemented commands and the [integration plan](../../DISCUSSION_LIVE_INTEGRATION_PLAN.md)
+for implemented commands and the [integration plan](../../documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md)
 for the complete release/evaluation requirements.
 
 ## Subsequent offline coverage snapshot

@@ -1,0 +1,6 @@
+{
+  "provider": "vertex",
+  "http_status": 400,
+  "provider_status": "INVALID_ARGUMENT",
+  "message": "Unable to submit request because one or more response schemas specified incorrect schema type field. For schema with enum values, schema type should be STRING. Learn more: https://cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output"
+}

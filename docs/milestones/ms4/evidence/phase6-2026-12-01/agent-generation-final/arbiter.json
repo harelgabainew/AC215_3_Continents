@@ -1,0 +1,51 @@
+{
+  "report_version": "case-3",
+  "headline": {
+    "text": "Economic data confirm the reported drops, but their connection remains unassessed.",
+    "citation_ids": [
+      "claim:post:C1",
+      "claim:post:C2",
+      "relationship:post:L1"
+    ]
+  },
+  "status": "completed",
+  "role": "arbiter",
+  "summary": [
+    {
+      "text": "Supporters point to real drops in consumer spending and rising unemployment alongside lower factory production, while no formal opposing case was organized. Other participants contributed an opinion on job priorities or incorrectly asserted that spending increased.",
+      "citation_ids": [
+        "source:post",
+        "source:a",
+        "source:b",
+        "source:c",
+        "source:d",
+        "claim:c:C1"
+      ]
+    }
+  ],
+  "contributions": [],
+  "conclusion": [
+    {
+      "text": "Data confirm that consumer spending and production dropped while unemployment rose, though Participant C's claim that spending rose is refuted. A historical model estimates a negative long-run effect on transformed spending and production figures, but the validity of the participants' reasoning was not assessed.",
+      "citation_ids": [
+        "claim:post:C1",
+        "claim:post:C2",
+        "relationship:post:L1",
+        "claim:a:C1",
+        "claim:a:C2",
+        "claim:b:C1",
+        "claim:b:C2",
+        "claim:b:C3",
+        "claim:c:C1",
+        "claim:c:C2"
+      ]
+    }
+  ],
+  "model": "gemini-3.8-flash",
+  "prompt_version": "discussion-cases-13",
+  "error_code": null,
+  "evidence_revision": "103379ec2dcc48adc6ffcf1e97dad4720474578b0061e7535f0f1e873ad9e864",
+  "input_tokens": 22183,
+  "output_tokens": 1496,
+  "semantic_status": "not_evaluated"
+}

@@ -4,6 +4,9 @@
 # reranker, ingest.py and so on does not re-download it. `runtime` adds all the
 # service code on top of `deps`.
 FROM python:3.14-slim AS deps
+# Refresh distro security fixes; runtime installs use uv, not global pip/setuptools.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip setuptools
 COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv
@@ -15,6 +18,7 @@ FROM deps AS runtime
 COPY services/rag_api/*.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
 COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
+COPY configs/series_identifiers.py configs/metric_phrases.json configs/
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 EXPOSE 8001
@@ -36,6 +40,7 @@ ENV HF_HOME=/app/hf-cache
 COPY services/rag_api/prefetch_model.py services/rag_api/chroma_store.py services/rag_api/catalog.py services/rag_api/chunking.py services/rag_api/cleaning.py services/rag_api/logger.py services/rag_api/
 COPY configs/fred_catalog.json configs/fred_catalog.json
 COPY configs/fred_catalog_schema.py configs/fred_catalog_schema.py
+COPY configs/series_identifiers.py configs/metric_phrases.json configs/
 COPY configs/catalog.yaml configs/catalog.yaml
 COPY configs/chunking_policy.yaml configs/chunking_policy.yaml
 RUN python -m services.rag_api.prefetch_model

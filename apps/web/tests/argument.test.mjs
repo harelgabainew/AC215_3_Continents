@@ -62,6 +62,7 @@ test('mixed factual results remain separate from the relationship', () => {
   ])
     assert.ok(html.includes(label), label);
   assert.ok(!html.includes('Argument true'));
+  assert.ok(!html.includes('Evidence map'));
 });
 
 test('selected C2 evidence never shows C1 calculation or metric', () => {

@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "PreparationContext": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "supplied_source_context",
+            "user_answer"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "source_id",
+        "origin"
+      ],
+      "title": "PreparationContext",
+      "type": "object"
+    },
+    "PreparationSource": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "PreparationSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "preparation-1.0",
+      "default": "preparation-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/PreparationSource"
+    },
+    "context": {
+      "items": {
+        "$ref": "#/$defs/PreparationContext"
+      },
+      "maxItems": 8,
+      "title": "Context",
+      "type": "array"
+    },
+    "reference_date": {
+      "format": "date",
+      "title": "Reference Date",
+      "type": "string"
+    },
+    "time_zone": {
+      "default": "UTC",
+      "title": "Time Zone",
+      "type": "string"
+    },
+    "evidence_first": {
+      "default": false,
+      "title": "Evidence First",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "source",
+    "reference_date"
+  ],
+  "title": "PreparationRequest",
+  "type": "object"
+}

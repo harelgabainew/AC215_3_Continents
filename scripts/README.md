@@ -1,5 +1,13 @@
 # Developer and validation commands
 
+Phase 5 adds `review_phase5_offline.py` for controlled case/coverage review and
+`evaluate_phase5_live.py` for explicitly opted-in, bounded local API/provider
+validation. The latter requires `--allow-live`, a budget ledger and a new output
+directory; it does not replace independent evaluation. Preserve ledger history,
+avoid ordinary workers competing with its operator, and restore them afterward.
+See the [Option A validation record](../docs/milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md)
+for the exact scope, observed failures and remaining limits.
+
 Run commands from the repository root. Python commands that import project
 packages use `uv run --project services/api --locked python scripts/<name>.py`,
 unless a module invocation is specified below. The [justfile](../justfile)
@@ -114,3 +122,30 @@ golden, experiment or credential payloads, and verifies the selected component's
 entrypoint exists. Installed third-party `.venv` files are excluded. CI runs it
 for API, RAG, ERE and ML runtime images. This complements source import-boundary
 tests; neither check certifies model independence or model quality.
+
+## Phase 6 diagnostic reproduction
+
+`evaluate_phase6_live.py --allow-live --case ... --output <record-directory>`
+retains each Jev attempt, bounded to six sessions / 192 calls. Do not repeat the
+exhausted December 1 batch. `evaluate_phase6_reports.py --allow-live --evidence
+<phase6-directory> --output <new-agent-generation-directory> --ledger <existing-ledger>`
+generates Claim/case reports from those records, preserving the existing dollar
+ledger and counting prior agent-generation directories. Both require separately
+authorized remaining allowance; neither is a runtime fallback. See the
+[batch record](../docs/milestones/ms4/documents/PHASE6_LIVE_VALIDATION_BATCH.md).
+
+## Phase 7 worker timing
+
+`benchmark_phase7_workers.py --variant before|after --output <new-directory>`
+uses recorded Phase 6 outcomes with actual API routes, SQLite and durable workers.
+Run in the locked API test image with network disabled; timings isolate worker
+overhead, not live provider speed or browser rendering. The baseline driver
+reproduces the `06bcd20` polling policy; worker-loop regression tests separately
+exercise the actual CLI and Claim polling loop.
+
+`--allow-live --ledger <original-populated-ledger>` enables only the explicitly
+declared [Phase 7 batch](../docs/milestones/ms4/documents/PHASE7_LIVE_VALIDATION_BATCH.md),
+using `live-before` and `live-after` directories under the same evidence root.
+Do not repeat the completed four-session batch. Results, blocked reservations,
+provider usage and failures are retained; this script never changes user sessions
+or production settings. See the [report](../docs/milestones/ms4/documents/PHASE7_LATENCY_REPORT.md).

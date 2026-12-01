@@ -1,0 +1,2314 @@
+{
+  "schema_version": "discussion-2.0",
+  "job_id": "91c6b175a1ad17f95866ab57c7a31844",
+  "input_revision": "cb2c59ae7fd66ff56e39b033a5112295f41a48da5dd0e12104de650d2183ffa7",
+  "revision": 113,
+  "status": "partial",
+  "created_at": "2026-11-30T23:42:42.824796Z",
+  "updated_at": "2026-11-30T23:43:56.717565Z",
+  "expires_at": "2026-12-07T23:42:42.824796Z",
+  "deadline_at": "2026-12-01T01:42:42.824796Z",
+  "time_context": {
+    "analyzed_at": "2026-11-30T23:42:42.824796Z",
+    "reference_date": "2026-12-01",
+    "time_zone": "UTC",
+    "reference_source": "user_supplied",
+    "week_starts_on": "Monday",
+    "observation_policy": "exact_periods"
+  },
+  "request": {
+    "schema_version": "discussion-2.0",
+    "main_post": {
+      "id": "post",
+      "author": "Post author",
+      "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+      "reply_to": null
+    },
+    "comments": [
+      {
+        "id": "a",
+        "author": "A",
+        "text": "Personal consumption expenditures increased from March 2020 to April 2020.",
+        "reply_to": null
+      },
+      {
+        "id": "b",
+        "author": "B",
+        "text": "Only an idiot would ignore how badly industry was hit. Protecting jobs should come first.",
+        "reply_to": null
+      }
+    ],
+    "focus": {
+      "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+      "source_id": "post",
+      "kind": "descriptive"
+    },
+    "facts_only": false,
+    "context": [],
+    "suggest_focus": false,
+    "evidence_first": true,
+    "reference_date": "2026-12-01",
+    "time_zone": "UTC"
+  },
+  "stages": [
+    {
+      "id": "classify:post",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:post",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:a",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:a",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "classify:b",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "verify:b",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "assemble",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "support",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "oppose",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    },
+    {
+      "id": "arbiter",
+      "status": "completed",
+      "attempts": 1,
+      "error_code": null
+    }
+  ],
+  "result": {
+    "case_coverage": {
+      "version": "case-coverage-1",
+      "evidence_revision": "abb3fb76c61c43027a219cfb900fb33d5e2fef8df6fd05ba3d0283586f422ecb",
+      "main_source_id": "post",
+      "target_origin": "main_post",
+      "memberships": [
+        {
+          "source_id": "post",
+          "is_main_post": true,
+          "stance": "supports",
+          "support_mention_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "oppose_mention_ids": [],
+          "sides": [
+            "support"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "a",
+          "is_main_post": false,
+          "stance": "refutes",
+          "support_mention_ids": [],
+          "oppose_mention_ids": [
+            "a:C1"
+          ],
+          "sides": [
+            "oppose"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "b",
+          "is_main_post": false,
+          "stance": "supports",
+          "support_mention_ids": [
+            "b:C1"
+          ],
+          "oppose_mention_ids": [],
+          "sides": [
+            "support"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        }
+      ],
+      "metrics": [
+        {
+          "id": "stance.supports",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "stance.refutes",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "stance.mixed",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "stance.neutral",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "stance.unclear",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "stance.unavailable",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.sources",
+          "unit": "sources",
+          "member_ids": [
+            "a",
+            "b",
+            "post"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "post"
+          ],
+          "numerator": 3,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.tone.flagged",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "a",
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.content.reaction",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "a",
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "discussion.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "population_ids": [
+            "a:C1",
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 2,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [
+            "a:C1"
+          ],
+          "population_ids": [
+            "a:C1",
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1",
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1",
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1",
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "discussion.gates.passed",
+          "unit": "relationships",
+          "member_ids": [
+            "post:L1"
+          ],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "discussion.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "discussion.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "discussion.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "discussion.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "discussion.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.sources",
+          "unit": "sources",
+          "member_ids": [
+            "b",
+            "post"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "post"
+          ],
+          "numerator": 2,
+          "denominator": 3
+        },
+        {
+          "id": "support.tone.flagged",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.content.reaction",
+          "unit": "comments",
+          "member_ids": [
+            "b"
+          ],
+          "population_ids": [
+            "b"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.gates.passed",
+          "unit": "relationships",
+          "member_ids": [
+            "post:L1"
+          ],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "support.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "support.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.sources",
+          "unit": "sources",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "post"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "oppose.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "a"
+          ],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.opinion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "a"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [
+            "a:C1"
+          ],
+          "population_ids": [
+            "a:C1"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "a:C1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "oppose.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.sources",
+          "unit": "sources",
+          "member_ids": [
+            "post"
+          ],
+          "population_ids": [
+            "a",
+            "b",
+            "post"
+          ],
+          "numerator": 1,
+          "denominator": 3
+        },
+        {
+          "id": "main_post.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.opinion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "main_post.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "main_post.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "main_post.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "main_post.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "post:C1",
+            "post:C2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "main_post.gates.passed",
+          "unit": "relationships",
+          "member_ids": [
+            "post:L1"
+          ],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 1,
+          "denominator": 1
+        },
+        {
+          "id": "main_post.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "main_post.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "main_post.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "main_post.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "main_post.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [
+            "post:L1"
+          ],
+          "numerator": 0,
+          "denominator": 1
+        },
+        {
+          "id": "shared.sources",
+          "unit": "sources",
+          "member_ids": [],
+          "population_ids": [
+            "a",
+            "b",
+            "post"
+          ],
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "id": "shared.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.opinion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        }
+      ]
+    },
+    "schema_version": "discussion-2.0",
+    "target": {
+      "source_id": "post",
+      "author": "Post author",
+      "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+      "kind": "descriptive"
+    },
+    "facts_only": false,
+    "sources": [
+      {
+        "source": {
+          "id": "post",
+          "author": "Post author",
+          "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "complete",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "descriptive",
+          "uncertainties": []
+        },
+        "mentions": [
+          {
+            "id": "post:C1",
+            "source_id": "post",
+            "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+            "start": 0,
+            "end": 92,
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          },
+          {
+            "id": "post:C2",
+            "source_id": "post",
+            "text": "industrial production fell from March 2020 to April 2020",
+            "start": 105,
+            "end": 161,
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "bound",
+            "statement_id": "C2"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "7bbdee0c-2b83-54e2-8996-610ad33990ec",
+          "execution_mode": "live",
+          "submitted_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+          "snapshot_id": null,
+          "model_version": null,
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [
+            {
+              "claim": {
+                "claim_id": "C1",
+                "claim_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+                "metric": "Personal Consumption Expenditures",
+                "series_id": "PCE",
+                "geography": "As defined by the FRED series",
+                "period_a": "2020-03-01",
+                "period_b": "2020-04-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "more",
+                "claimed_quantity": "10",
+                "claimed_quantity_unit": "percent",
+                "unit": "Billions of Dollars",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v2-last-month",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "change",
+                  "left": {
+                    "series": [
+                      "PCE"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2020-03",
+                    "2020-04"
+                  ],
+                  "operator": "more",
+                  "quantity": "10",
+                  "measure": "percent",
+                  "scale": "1",
+                  "direction": -1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "SUPPORTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "PCE:2020-03-01",
+                  "series_id": "PCE",
+                  "date": "2020-03-01",
+                  "value": "13812.8",
+                  "units": "Billions of Dollars",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-11-30T23:42:45.905745Z",
+                  "realtime_start": "2026-11-30",
+                  "realtime_end": "2026-11-30",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/PCE",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                },
+                {
+                  "observation_id": "PCE:2020-04-01",
+                  "series_id": "PCE",
+                  "date": "2020-04-01",
+                  "value": "12249.2",
+                  "units": "Billions of Dollars",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-11-30T23:42:45.905745Z",
+                  "realtime_start": "2026-11-30",
+                  "realtime_end": "2026-11-30",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/PCE",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+                "expression": "PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+                "result": "-11.319935",
+                "unit": "percent change",
+                "evidence_ids": [
+                  "PCE:2020-03-01",
+                  "PCE:2020-04-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+              "selected_series": {
+                "series_id": "PCE",
+                "title": "Personal Consumption Expenditures",
+                "units": "Billions of Dollars",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                "provider": "FRED",
+                "chunk_id": "PCE#0",
+                "score": 0.29853767,
+                "score_type": "cosine distance (lower is closer)",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/PCE",
+                "reranking": {
+                  "status": "unavailable",
+                  "model_version": null,
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": null,
+                  "original_rank": 5,
+                  "rank": 5
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v2-last-month"
+              }
+            },
+            {
+              "claim": {
+                "claim_id": "C2",
+                "claim_text": "industrial production fell from March 2020 to April 2020",
+                "metric": "Industrial Production: Total Index",
+                "series_id": "INDPRO",
+                "geography": "As defined by the FRED series",
+                "period_a": "2020-03-01",
+                "period_b": "2020-04-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "lower",
+                "claimed_quantity": null,
+                "claimed_quantity_unit": null,
+                "unit": "Index 2017=100",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v2-last-month",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "compare",
+                  "left": {
+                    "series": [
+                      "INDPRO"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2020-03",
+                    "2020-04"
+                  ],
+                  "operator": "lower",
+                  "quantity": null,
+                  "measure": "absolute",
+                  "scale": "1",
+                  "direction": -1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "SUPPORTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "INDPRO:2020-03-01",
+                  "series_id": "INDPRO",
+                  "date": "2020-03-01",
+                  "value": "96.392",
+                  "units": "Index 2017=100",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-11-30T23:42:48.156620Z",
+                  "realtime_start": "2026-11-30",
+                  "realtime_end": "2026-11-30",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                },
+                {
+                  "observation_id": "INDPRO:2020-04-01",
+                  "series_id": "INDPRO",
+                  "date": "2020-04-01",
+                  "value": "83.6378",
+                  "units": "Index 2017=100",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-11-30T23:42:48.156620Z",
+                  "realtime_start": "2026-11-30",
+                  "realtime_end": "2026-11-30",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+                "expression": "INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+                "result": "-12.7542",
+                "unit": "Index 2017=100",
+                "evidence_ids": [
+                  "INDPRO:2020-03-01",
+                  "INDPRO:2020-04-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+              "selected_series": {
+                "series_id": "INDPRO",
+                "title": "Industrial Production: Total Index",
+                "units": "Index 2017=100",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "provider": "FRED",
+                "chunk_id": "INDPRO#0",
+                "score": 0.26445344,
+                "score_type": "cosine distance (lower is closer)",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+                "reranking": {
+                  "status": "unavailable",
+                  "model_version": null,
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": null,
+                  "original_rank": 1,
+                  "rank": 1
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v2-last-month"
+              }
+            }
+          ],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+                "start": 0,
+                "end": 92,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              },
+              {
+                "text": "industrial production fell from March 2020 to April 2020",
+                "start": 105,
+                "end": 161,
+                "id": "C2",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              }
+            ],
+            "links": [
+              {
+                "id": "L1",
+                "premise_ids": [
+                  "C1"
+                ],
+                "conclusion_id": "C2",
+                "premise_combination": "all_of",
+                "relation": "asserted_inference",
+                "inference_kind": "unspecified",
+                "polarity": "positive",
+                "connective": {
+                  "text": "therefore",
+                  "start": 94,
+                  "end": 103
+                },
+                "assessment_status": "not_assessed",
+                "matched_rule_id": null
+              }
+            ],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": "; therefore, ",
+                  "start": 92,
+                  "end": 105
+                },
+                {
+                  "text": ".",
+                  "start": 161,
+                  "end": 162
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v2-refined",
+              "mode": "raw",
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v2-last-month",
+              "model_calls": 11,
+              "input_tokens": 46696,
+              "output_tokens": 4800
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+              "resolved_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+              "source_context": {},
+              "result_id": "C1"
+            },
+            {
+              "statement_id": "C2",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+              "resolved_text": "industrial production fell from March 2020 to April 2020",
+              "source_context": {},
+              "result_id": "C2"
+            }
+          ],
+          "relationships": [
+            {
+              "link_id": "L1",
+              "required_statement_ids": [
+                "C1",
+                "C2"
+              ],
+              "gate": "passed",
+              "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+              "assessment_status": "not_assessed",
+              "ere_status": "unsupported",
+              "ere_code": "metric_mismatch",
+              "ere_message": "This profile needs an explicit adjacent-month CPIAUCSL percentage change as the premise and a UNRATE level comparison as the conclusion; year-over-year inflation and other transformations are different metrics.",
+              "ere_request": null,
+              "ere_response": null,
+              "ere_live": null
+            }
+          ],
+          "warnings": [
+            "Candidate reranking was unavailable for part of this argument; retrieval order was retained.",
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-11-30T23:42:42.824796Z",
+            "reference_date": "2026-12-01",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "a",
+          "author": "A",
+          "text": "Personal consumption expenditures increased from March 2020 to April 2020.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "complete",
+          "stance": "refutes",
+          "relevance": "relevant",
+          "content_types": [
+            "factual_assertion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": []
+        },
+        "mentions": [
+          {
+            "id": "a:C1",
+            "source_id": "a",
+            "text": "Personal consumption expenditures increased from March 2020 to April 2020",
+            "start": 0,
+            "end": 73,
+            "attribution": "self",
+            "attributed_source_id": "a",
+            "endorsement": "asserted",
+            "stance": "refutes",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "cb0c4139-6c48-5e45-b32a-24617d83b1da",
+          "execution_mode": "live",
+          "submitted_text": "Personal consumption expenditures increased from March 2020 to April 2020.",
+          "snapshot_id": null,
+          "model_version": null,
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [
+            {
+              "claim": {
+                "claim_id": "C1",
+                "claim_text": "Personal consumption expenditures increased from March 2020 to April 2020",
+                "metric": "Personal Consumption Expenditures",
+                "series_id": "PCE",
+                "geography": "As defined by the FRED series",
+                "period_a": "2020-03-01",
+                "period_b": "2020-04-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "higher",
+                "claimed_quantity": null,
+                "claimed_quantity_unit": null,
+                "unit": "Billions of Dollars",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v2-last-month",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "compare",
+                  "left": {
+                    "series": [
+                      "PCE"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2020-03",
+                    "2020-04"
+                  ],
+                  "operator": "higher",
+                  "quantity": null,
+                  "measure": "absolute",
+                  "scale": "1",
+                  "direction": 1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "REFUTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "PCE:2020-03-01",
+                  "series_id": "PCE",
+                  "date": "2020-03-01",
+                  "value": "13812.8",
+                  "units": "Billions of Dollars",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-11-30T23:42:51.889702Z",
+                  "realtime_start": "2026-11-30",
+                  "realtime_end": "2026-11-30",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/PCE",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                },
+                {
+                  "observation_id": "PCE:2020-04-01",
+                  "series_id": "PCE",
+                  "date": "2020-04-01",
+                  "value": "12249.2",
+                  "units": "Billions of Dollars",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-11-30T23:42:51.889702Z",
+                  "realtime_start": "2026-11-30",
+                  "realtime_end": "2026-11-30",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/PCE",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "PCE 2020-03, 2020-04: 12249.2 higher 13812.8 — does not hold",
+                "expression": "PCE 2020-03, 2020-04: 12249.2 higher 13812.8 — does not hold",
+                "result": "-1563.6",
+                "unit": "Billions of Dollars",
+                "evidence_ids": [
+                  "PCE:2020-03-01",
+                  "PCE:2020-04-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is refuted. PCE 2020-03, 2020-04: 12249.2 higher 13812.8 — does not hold The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is refuted. PCE 2020-03, 2020-04: 12249.2 higher 13812.8 — does not hold",
+              "selected_series": {
+                "series_id": "PCE",
+                "title": "Personal Consumption Expenditures",
+                "units": "Billions of Dollars",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                "provider": "FRED",
+                "chunk_id": "PCE#0",
+                "score": 0.28362948,
+                "score_type": "cosine distance (lower is closer)",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/PCE",
+                "reranking": {
+                  "status": "unavailable",
+                  "model_version": null,
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": null,
+                  "original_rank": 4,
+                  "rank": 4
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v2-last-month"
+              }
+            }
+          ],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "Personal consumption expenditures increased from March 2020 to April 2020.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "Personal consumption expenditures increased from March 2020 to April 2020",
+                "start": 0,
+                "end": 73,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": ".",
+                  "start": 73,
+                  "end": 74
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v2-refined",
+              "mode": "raw",
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v2-last-month",
+              "model_calls": 7,
+              "input_tokens": 21008,
+              "output_tokens": 2046
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is refuted. PCE 2020-03, 2020-04: 12249.2 higher 13812.8 — does not hold",
+              "resolved_text": "Personal consumption expenditures increased from March 2020 to April 2020",
+              "source_context": {},
+              "result_id": "C1"
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Candidate reranking was unavailable for part of this argument; retrieval order was retained.",
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-11-30T23:42:42.824796Z",
+            "reference_date": "2026-12-01",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "b",
+          "author": "B",
+          "text": "Only an idiot would ignore how badly industry was hit. Protecting jobs should come first.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "factual_assertion",
+            "opinion",
+            "reaction"
+          ],
+          "inflammatory_present": true,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "spans:start_1: low_selected_probability",
+            "spans:end_1: low_selected_probability",
+            "spans:end_2: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "b:C1",
+            "source_id": "b",
+            "text": "industry was hit",
+            "start": 37,
+            "end": 53,
+            "attribution": "self",
+            "attributed_source_id": "b",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "unmatched",
+            "statement_id": null
+          },
+          {
+            "id": "b:C2",
+            "source_id": "b",
+            "text": "Protecting jobs should come first",
+            "start": 55,
+            "end": 88,
+            "attribution": "self",
+            "attributed_source_id": "b",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "bound",
+            "statement_id": "C2"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "4071c5d0-aa28-5731-bc21-2d58bfa56e2b",
+          "execution_mode": "live",
+          "submitted_text": "Only an idiot would ignore how badly industry was hit. Protecting jobs should come first.",
+          "snapshot_id": null,
+          "model_version": null,
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "Only an idiot would ignore how badly industry was hit. Protecting jobs should come first.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "Only an idiot would ignore how badly industry was hit",
+                "start": 0,
+                "end": 53,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              },
+              {
+                "text": "Protecting jobs should come first",
+                "start": 55,
+                "end": 88,
+                "id": "C2",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": ". ",
+                  "start": 53,
+                  "end": 55
+                },
+                {
+                  "text": ".",
+                  "start": 88,
+                  "end": 89
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "attributes_C2:C2_subject",
+              "spans:end_1",
+              "spans:start_1"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v2-refined",
+              "mode": "raw",
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v2-last-month",
+              "model_calls": 7,
+              "input_tokens": 11315,
+              "output_tokens": 1605
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            },
+            {
+              "statement_id": "C2",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-11-30T23:42:42.824796Z",
+            "reference_date": "2026-12-01",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "partial",
+        "error_code": null
+      }
+    ],
+    "citations": [
+      {
+        "id": "source:post",
+        "kind": "source",
+        "source_id": "post",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Post author: original contribution"
+      },
+      {
+        "id": "claim:post:C1",
+        "kind": "claim",
+        "source_id": "post",
+        "analysis_id": "7bbdee0c-2b83-54e2-8996-610ad33990ec",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "post / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "claim:post:C2",
+        "kind": "claim",
+        "source_id": "post",
+        "analysis_id": "7bbdee0c-2b83-54e2-8996-610ad33990ec",
+        "statement_id": "C2",
+        "relationship_id": null,
+        "label": "post / C2: factual execution (may be unresolved)"
+      },
+      {
+        "id": "relationship:post:L1",
+        "kind": "relationship",
+        "source_id": "post",
+        "analysis_id": "7bbdee0c-2b83-54e2-8996-610ad33990ec",
+        "statement_id": null,
+        "relationship_id": "L1",
+        "label": "post / L1: factual gate and optional statistical context"
+      },
+      {
+        "id": "source:a",
+        "kind": "source",
+        "source_id": "a",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "A: original contribution"
+      },
+      {
+        "id": "claim:a:C1",
+        "kind": "claim",
+        "source_id": "a",
+        "analysis_id": "cb0c4139-6c48-5e45-b32a-24617d83b1da",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "a / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "source:b",
+        "kind": "source",
+        "source_id": "b",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "B: original contribution"
+      },
+      {
+        "id": "claim:b:C2",
+        "kind": "claim",
+        "source_id": "b",
+        "analysis_id": "4071c5d0-aa28-5731-bc21-2d58bfa56e2b",
+        "statement_id": "C2",
+        "relationship_id": null,
+        "label": "b / C2: factual execution (may be unresolved)"
+      }
+    ],
+    "roles": {
+      "support": {
+        "report_version": "case-2",
+        "status": "completed",
+        "role": "support",
+        "summary": [
+          {
+            "text": "The post author infers that industrial production fell from March 2020 to April 2020 from personal consumption expenditures dropping by more than 10 percent, while participant B emphasizes that industry was severely damaged and calls for protecting jobs.",
+            "citation_ids": [
+              "source:post",
+              "relationship:post:L1",
+              "source:b",
+              "claim:b:C2"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "The factual premises that personal consumption expenditures fell by more than 10 percent and industrial production declined are both supported, satisfying the factual gate, while the opposing assertion that expenditures increased is refuted. However, required factual checks passing does not establish inference validity, and the asserted link remains unassessed without statistical context.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1",
+              "source:a",
+              "claim:a:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-8",
+        "error_code": null,
+        "evidence_revision": "abb3fb76c61c43027a219cfb900fb33d5e2fef8df6fd05ba3d0283586f422ecb",
+        "input_tokens": 10441,
+        "output_tokens": 3420,
+        "semantic_status": "not_evaluated"
+      },
+      "oppose": {
+        "report_version": "case-2",
+        "status": "completed",
+        "role": "oppose",
+        "summary": [
+          {
+            "text": "A asserts that personal consumption expenditures increased from March 2020 to April 2020.",
+            "citation_ids": [
+              "source:a"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "This premise is refuted by historical data, which confirm that personal consumption expenditures fell from 13812.8 billion dollars to 12249.2 billion dollars between March and April 2020. Because its sole factual claim fails, the opposing position lacks evidential support.",
+            "citation_ids": [
+              "claim:a:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-8",
+        "error_code": null,
+        "evidence_revision": "abb3fb76c61c43027a219cfb900fb33d5e2fef8df6fd05ba3d0283586f422ecb",
+        "input_tokens": 10440,
+        "output_tokens": 3376,
+        "semantic_status": "not_evaluated"
+      },
+      "arbiter": {
+        "report_version": "case-2",
+        "status": "completed",
+        "role": "arbiter",
+        "summary": [
+          {
+            "text": "The supporting case presents the post author linking a decline in industrial production to a drop in personal consumption expenditures, alongside participant B's emphasis on industrial damage and job protection. Conversely, the opposing case focuses on participant A's assertion that personal consumption expenditures increased from March 2020 to April 2020.",
+            "citation_ids": [
+              "source:post",
+              "relationship:post:L1",
+              "source:b",
+              "claim:b:C2",
+              "source:a"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "Data verify that personal consumption expenditures fell by more than 10 percent and industrial production decreased, directly refuting participant A's claim of an expenditure increase. However, although the post author's required factual checks passed, the validity of the inferred relationship remains unassessed without statistical context.",
+            "citation_ids": [
+              "claim:post:C1",
+              "claim:post:C2",
+              "relationship:post:L1",
+              "claim:a:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-8",
+        "error_code": null,
+        "evidence_revision": "abb3fb76c61c43027a219cfb900fb33d5e2fef8df6fd05ba3d0283586f422ecb",
+        "input_tokens": 11023,
+        "output_tokens": 1515,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    "evidence_revision": "abb3fb76c61c43027a219cfb900fb33d5e2fef8df6fd05ba3d0283586f422ecb",
+    "warnings": [
+      "Supplied author labels identify sources, not authenticated people.",
+      "Classification and expressed stance are model interpretations, not factual verdicts.",
+      "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+      "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+      "ERE is optional in-sample statistical context; relationship validity and causation remain unassessed.",
+      "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+    ]
+  },
+  "error_code": null,
+  "warnings": [],
+  "status_url": "/api/v1/discussions/91c6b175a1ad17f95866ab57c7a31844",
+  "evidence_revision": 0,
+  "preparation_approved": false,
+  "suggested_focus": null,
+  "recovery_review": false,
+  "recovery_attempted": false
+}

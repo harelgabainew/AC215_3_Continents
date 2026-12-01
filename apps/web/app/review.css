@@ -1,5 +1,74 @@
 /* Claims & evidence review. Uses the composer's cards (composer.css); the
    ".argument-workspace" prefix outranks the older rules later in globals.css. */
+/* Durable Claim sessions own navigation separately from the legacy workspace
+   reducer. Evidence must not inherit the input hero's narrow width/large title. */
+.workspace.step-0 .argument-workspace .page-heading {
+  max-width: none;
+  margin: 53px 0 30px;
+}
+.workspace.step-0 .argument-workspace .page-heading h1 {
+  font-size: 2.2rem;
+  letter-spacing: -1.1px;
+}
+.claim-assessment .assessment-report {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 20px;
+}
+.claim-assessment .assessment-report .discussion-narrative p {
+  color: #30353c;
+  line-height: 1.7;
+}
+.claim-assessment .assessment-citations {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.claim-assessment .assessment-evidence {
+  margin: 18px 0;
+}
+.claim-assessment .assessment-evidence > summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #5f656d;
+}
+.claim-assessment .assessment-evidence[open] > summary {
+  margin-bottom: 20px;
+}
+.case-coverage .case-check-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.case-coverage details[open] {
+  display: grid;
+  gap: 12px;
+}
+.case-coverage .review-note,
+.case-coverage .review-section {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .workspace.step-0 .argument-workspace .page-heading {
+    margin: 34px 0 24px;
+  }
+  .workspace.step-0 .argument-workspace .page-heading h1 {
+    font-size: 1.7rem;
+    letter-spacing: -0.7px;
+  }
+  .claim-assessment .assessment-report .source-card-head {
+    flex-wrap: wrap;
+  }
+  .claim-assessment .assessment-report .source-card-who {
+    flex: 1 1 calc(100% - 46px);
+  }
+  .claim-assessment .assessment-report .fact-pill {
+    margin-left: 40px;
+  }
+}
 .fact-pill {
   display: inline-flex;
   align-items: center;
@@ -864,7 +933,6 @@
   background: #fff;
 }
 .discussion-results .discussion-role.arbiter {
-  margin-top: 14px;
   border-color: #dcdfe3;
 }
 .discussion-results .source-card-who .role-title {
@@ -908,6 +976,252 @@
   color: #5f656d;
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+/* Coverage is a statement inventory, separate from argument validity and stance. */
+.preparation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.preparation-actions > .notice,
+.preparation-actions > details,
+.preparation-actions > p {
+  width: 100%;
+}
+.discussion-preparation {
+  display: grid;
+  gap: 20px;
+}
+.discussion-preparation > h2 {
+  font-size: 1.2rem;
+  font-weight: 550;
+}
+.preparation-source {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+.preparation-source h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.preparation-source .notice {
+  margin: 0;
+}
+.preparation-source form {
+  display: grid;
+  gap: 12px;
+}
+.preparation-source .row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.preparation-summary {
+  margin: 12px 0;
+}
+.preparation-summary .review-cards {
+  margin: 12px 0;
+}
+.preparation-summary .review-card {
+  padding: 12px 0;
+}
+.preparation-summary .review-card + .review-card {
+  border-top: 1px solid var(--border);
+}
+.preparation-summary .review-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.preparation-summary .review-card-text {
+  margin-bottom: 6px;
+}
+.preparation-evidence {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+.preparation-evidence > .panel {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.preparation-evidence h2,
+.preparation-flow h2 {
+  font-size: 1.15rem;
+  font-weight: 550;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.preparation-evidence blockquote,
+.preparation-flow blockquote {
+  border-left: 2px solid #d5dde7;
+  padding-left: 14px;
+  color: var(--muted);
+  margin: 12px 0 18px;
+  font-size: 0.9rem;
+}
+.preparation-evidence p,
+.preparation-flow .source-card p {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+.preparation-evidence details h3 {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin: 18px 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.preparation-evidence table {
+  width: 100%;
+  font-size: 0.8rem;
+  border-collapse: collapse;
+}
+.preparation-evidence :is(th, td) {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.preparation-evidence a {
+  color: #526e8d;
+  text-decoration: underline;
+}
+.preparation-flow .row {
+  flex-wrap: wrap;
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .preparation-evidence > .panel {
+    padding: 18px;
+  }
+}
+
+.evidence-coverage {
+  border: 1px solid #e0e5ec;
+  background: #fafbfc;
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin: 0 0 18px;
+}
+.evidence-coverage .coverage-label {
+  font-size: 0.69rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7b8795;
+  margin: 0 0 8px;
+}
+.evidence-coverage h2 {
+  font-size: 1.31rem;
+  font-weight: 550;
+  letter-spacing: -0.4px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.evidence-coverage p {
+  font-size: 0.81rem;
+  color: #6c7d91;
+  line-height: 1.7;
+  margin: 0 0 8px;
+}
+.coverage-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
+  color: #65778e;
+}
+.coverage-counts strong {
+  font-size: 1.31rem;
+  font-weight: 550;
+  margin-right: 5px;
+  color: #354c61;
+}
+.classification-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 12px 0 16px;
+  list-style: none;
+}
+.classification-tags .fact-pill {
+  white-space: normal;
+  padding: 3px 9px;
+  background: #f6f8fb;
+  color: #526c86;
+  border-color: #dfe5ed;
+  font-size: 0.69rem;
+  line-height: 1.6;
+}
+.classification-tags .is-warning {
+  background: #fff8ec;
+  border-color: #e8d7b8;
+  color: #826122;
+}
+.classification-note {
+  font-size: 0.75rem;
+  color: #728299;
+  line-height: 1.7;
+  margin: 0 0 15px;
+}
+.receipt-record {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  background: #f6f8fa;
+  border-radius: 7px;
+  padding: 12px;
+}
+.unresolved-check h3 {
+  margin-top: 20px;
+}
+.recovery-review label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.85rem;
+}
+.claim-recovery-outcome {
+  margin: 20px 0;
+}
+.recovery-review .recovery-selection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recovery-review input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+}
+.recovery-review textarea {
+  min-height: 96px;
+  height: 96px;
+}
+.recovery-review blockquote {
+  margin: 12px 0;
+}
+.recovery-review .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .evidence-coverage {
+    padding: 18px;
+  }
+  .evidence-coverage h2 {
+    font-size: 1.19rem;
+  }
 }
 @media (max-width: 760px) {
   .discussion-results .discussion-cases {

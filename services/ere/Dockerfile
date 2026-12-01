@@ -1,4 +1,7 @@
 FROM python:3.13-slim AS runtime
+# Refresh distro security fixes; runtime installs use uv, not global pip/setuptools.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip setuptools
 COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv

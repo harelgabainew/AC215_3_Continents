@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "enabled": {
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "preparation-1.0",
+      "default": "preparation-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "partial_review": {
+      "default": true,
+      "title": "Partial Review",
+      "type": "boolean"
+    },
+    "evidence_first": {
+      "default": true,
+      "title": "Evidence First",
+      "type": "boolean"
+    },
+    "single_claim_recovery": {
+      "default": true,
+      "title": "Single Claim Recovery",
+      "type": "boolean"
+    },
+    "assessment": {
+      "default": false,
+      "title": "Assessment",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "enabled"
+  ],
+  "title": "PreparationCapabilities",
+  "type": "object"
+}

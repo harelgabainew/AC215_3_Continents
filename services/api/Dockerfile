@@ -1,4 +1,7 @@
 FROM python:3.13-slim AS runtime
+# Refresh distro security fixes; runtime installs use uv, not global pip/setuptools.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip setuptools
 COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv
@@ -21,7 +24,7 @@ COPY packages/contracts/examples packages/contracts/examples
 COPY ml/data/evaluation ml/data/evaluation
 COPY ml/data/examples ml/data/examples
 COPY tests tests
-COPY .github/workflows/test.yml .github/workflows/reranker-training.yml .github/workflows/
+COPY .github/workflows .github/workflows
 COPY pytest.ini pytest.ini
 COPY scripts scripts
 COPY services/rag_api/fred.py services/rag_api/fred.py

@@ -1,0 +1,98 @@
+﻿[
+    {
+        "path":  "apps/web/README.md",
+        "unchanged":  false,
+        "before":  "b0c2db0a4ebc2ab78f084048042ddeee4ec06261e17849b62df5558a72d11113",
+        "after":  "e5b25fa61d7367ba5d897b23b46827d09355fda952c54d029c1f46eca156c430"
+    },
+    {
+        "path":  "apps/web/app/review.css",
+        "unchanged":  true,
+        "before":  "4d46dc4ae352e245702e74414c43bb447c085a016bbc71b55698893059d71005",
+        "after":  "4d46dc4ae352e245702e74414c43bb447c085a016bbc71b55698893059d71005"
+    },
+    {
+        "path":  "apps/web/features/discussion/ClassificationTags.tsx",
+        "unchanged":  true,
+        "before":  "0852e4793bbdcfa7e643e072f0b13bbfb6e44d14b55b042be542b735fc12ee21",
+        "after":  "0852e4793bbdcfa7e643e072f0b13bbfb6e44d14b55b042be542b735fc12ee21"
+    },
+    {
+        "path":  "apps/web/features/discussion/DiscussionResultView.tsx",
+        "unchanged":  true,
+        "before":  "28cd408498966054f46e9e8f85cd9f813f710a452e2153e2d96b1d595336c3f8",
+        "after":  "28cd408498966054f46e9e8f85cd9f813f710a452e2153e2d96b1d595336c3f8"
+    },
+    {
+        "path":  "apps/web/features/discussion/classification-tags.ts",
+        "unchanged":  true,
+        "before":  "2b78df89c89749a8dc7a720af15e03ef233308e932af596c64cf989c6f03a041",
+        "after":  "2b78df89c89749a8dc7a720af15e03ef233308e932af596c64cf989c6f03a041"
+    },
+    {
+        "path":  "apps/web/features/evidence/EvidenceCoverage.tsx",
+        "unchanged":  true,
+        "before":  "1cdd58a52f74f2db8947fe56165029446b5d3e78c13b4748d85a2f189d585892",
+        "after":  "1cdd58a52f74f2db8947fe56165029446b5d3e78c13b4748d85a2f189d585892"
+    },
+    {
+        "path":  "apps/web/features/evidence/LiveClaimReview.tsx",
+        "unchanged":  true,
+        "before":  "8935cd3d39743c1018053c08514da258439dc8703140eef6fa6881fa6d4c004a",
+        "after":  "8935cd3d39743c1018053c08514da258439dc8703140eef6fa6881fa6d4c004a"
+    },
+    {
+        "path":  "apps/web/features/evidence/coverage.ts",
+        "unchanged":  true,
+        "before":  "244c90f8802da58379a824afe0977ae6fb8f8fd90e027a1e38b5b592d7de67c3",
+        "after":  "244c90f8802da58379a824afe0977ae6fb8f8fd90e027a1e38b5b592d7de67c3"
+    },
+    {
+        "path":  "apps/web/features/workspace/ArgumentWorkspace.tsx",
+        "unchanged":  true,
+        "before":  "19ead99776f9c6ee3e39e761991add4cd02be60d21f336347cad10914c2728ee",
+        "after":  "19ead99776f9c6ee3e39e761991add4cd02be60d21f336347cad10914c2728ee"
+    },
+    {
+        "path":  "apps/web/tests/coverage.test.mjs",
+        "unchanged":  true,
+        "before":  "773326d3d65e790082a4db5438419048c7d5f680d02360ebaacc9030ef92553b",
+        "after":  "773326d3d65e790082a4db5438419048c7d5f680d02360ebaacc9030ef92553b"
+    },
+    {
+        "path":  "apps/web/tests/e2e/evidence-layout.spec.mjs",
+        "unchanged":  false,
+        "before":  "b76a14ccab53e5ec7d4829825120ec28acafa5aa23294bb69f6a08edb7aa05df",
+        "after":  "41e7cadea1c05679a68e50798411588a58519d1bbe47ba2fa440196672ab12a0"
+    },
+    {
+        "path":  "apps/web/tests/e2e/snapshots/desktop/linux/evidence-drawer.png",
+        "unchanged":  true,
+        "before":  "1feb557bd30b351739e5b77574797237ce9c9e0041519eebddf01643a90391de",
+        "after":  "1feb557bd30b351739e5b77574797237ce9c9e0041519eebddf01643a90391de"
+    },
+    {
+        "path":  "apps/web/tests/e2e/snapshots/desktop/win32/evidence-drawer.png",
+        "unchanged":  true,
+        "before":  "5df643ba1a6f265da24e408c2485bae73eaa12ddcc1a69372511d83476bf18a3",
+        "after":  "5df643ba1a6f265da24e408c2485bae73eaa12ddcc1a69372511d83476bf18a3"
+    },
+    {
+        "path":  "apps/web/tests/e2e/snapshots/mobile/linux/evidence-drawer.png",
+        "unchanged":  true,
+        "before":  "b543872e78574bf50cc7b5ffa2b8cc98beebb8ad615257b1b3fcfa4e384ea751",
+        "after":  "b543872e78574bf50cc7b5ffa2b8cc98beebb8ad615257b1b3fcfa4e384ea751"
+    },
+    {
+        "path":  "apps/web/tests/e2e/snapshots/mobile/win32/evidence-drawer.png",
+        "unchanged":  true,
+        "before":  "06c7073b18920dbc88a47c4de9e26eb0a403ba0697cf4b374b3ec897b68ec42f",
+        "after":  "06c7073b18920dbc88a47c4de9e26eb0a403ba0697cf4b374b3ec897b68ec42f"
+    },
+    {
+        "path":  "apps/web/tests/integration/discussion.spec.mjs",
+        "unchanged":  false,
+        "before":  "bd72df65bd8915922298476daac356c623afbe37ec8e7fd1555d768c20b32c98",
+        "after":  "1fcbbcfb2d688168b185f0b45d4490e558cf421788c8949504e3e140a7dac350"
+    }
+]

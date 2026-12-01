@@ -1,0 +1,90 @@
+[
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/browser-tests.log",
+    "sha256": "37a99232268b89a69727a4f26c784f2f3d1c17315ea714977fa83fba0f067f97"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/capture-baseline.mjs",
+    "sha256": "eaf299db1e43ccba88324a571e10dd753a7e5b20fb37bc126941aba7405b3a6e"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/capture-complete.log",
+    "sha256": "f8fdd35db97e629eaa9cd24631f20743bacb618a6a49fe401d45393fdd96bcb3"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/capture-results.json",
+    "sha256": "96afc2a4a8ea384c2ac3421509a98a15c6d0424b23d8e16a11c08abcf3de3b96"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/capture.log",
+    "sha256": "cf8f1f5bcd96176136e264e91e3d5fb2662241dc78ac42c64967fd235edfa013"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/docker-build.log",
+    "sha256": "f444d9cf8f8d5d34f0e66b7f30318eb8e4c77beeed8022b382c1e5a17ebdca23"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/preservation-check.json",
+    "sha256": "f02f66ccf1560452e6eaa631e63d0294b9839a715e4008766deaef5d831874f3"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/preserved-files.json",
+    "sha256": "5a976f175d7485f5d6e8eb06239d8a43c2b0099bf0a4a66daa238dedeb3b1a97"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/README.md",
+    "sha256": "bc26e7119436fe19105367ed798288fd7c1eafc926049b5e9984615ab8506adc"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/desktop-claim-clarification.png",
+    "sha256": "e86eb016bd183257a8f6558e3ead9faa7f0b8fa20c5a3dfd9c89b3351823ab36"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/desktop-claim-evidence.png",
+    "sha256": "e18160ca65538374a7d884a8053ec8513cb2868a17b8a22eeedf5a3e14a74818"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/desktop-claim-input.png",
+    "sha256": "4a1888925e76cc5903d4d07200e4b289c454799d9661760d10907e1fff4ff6e8"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/desktop-discussion-completed.png",
+    "sha256": "61bbc99315a22636eb985c077f0761311daad88e76e628d0e16ebad8cfcdb288"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/desktop-discussion-incomplete.png",
+    "sha256": "f5a5226c70dbea6dafe872b50a090a92dd7f0bc2ce9592a4f10ea027ee119f6f"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/desktop-discussion-input.png",
+    "sha256": "872ea828a7206bdeffebc7b60cd5d70475f5eba9c53b732fb48ce97871c97919"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/mobile-claim-clarification.png",
+    "sha256": "a252fc6bfd20594cf13dafc2eef6ce810ae0e67b16a3da5669ab30158090a9f9"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/mobile-claim-evidence.png",
+    "sha256": "935720e7151b7429d60ecaaebf1ee1963d3947ddd6e9c246e7de2e842effa0d6"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/mobile-claim-input.png",
+    "sha256": "7d1bc1377a4760d52d393ce5e3bbadc2c9a4b5002cb2a5ca76a761359d6384f3"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/mobile-discussion-completed.png",
+    "sha256": "7dc02b0b6f1ed150bd1881990e50f4fecc0093cce3236a32ac82d0d0a3f3f268"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/mobile-discussion-incomplete.png",
+    "sha256": "29412b6e104c5d807a9651ba96add7ee4fb707ed7f21c20c44ca7201aff66490"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/screenshots/mobile-discussion-input.png",
+    "sha256": "917bca8794cb5a8966dfe1b7ef017c5523289766ccba7cfae016173cf299555e"
+  },
+  {
+    "path": "docs/milestones/ms4/evidence/phase0-2026-11-30/web-check-windows-node24.log",
+    "sha256": "4d3c5fbc3a4456c0734b659372c2346de6c583c86ec4e4edb3fbdd005a502ebe"
+  }
+]

@@ -1,0 +1,808 @@
+[
+  {
+    "id": "official-001-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Total nonfarm payroll employment rose by 275,000 in February"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-001-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Total nonfarm payroll employment rose by 275,000 in February"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "The Employment Situation \u2014 February 2024\nUnited States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-002-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-002-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "The Employment Situation \u2014 February 2024\nUnited States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-003-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "the number of unemployed people increased by 334,000 to 6.5 million."
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-003-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "the number of unemployed people increased by 334,000 to 6.5 million."
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "The Employment Situation \u2014 February 2024\nUnited States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-004-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "In February, the labor force participation rate was 62.5 percent for the third consecutive month"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-004-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "In February, the labor force participation rate was 62.5 percent for the third consecutive month"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "The Employment Situation \u2014 February 2024\nUnited States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-005-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "the employment-population ratio was little changed at 60.1 percent."
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-005-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "the employment-population ratio was little changed at 60.1 percent."
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "The Employment Situation \u2014 February 2024\nUnited States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-006-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "In February, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents to $34.57"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-006-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "In February, average hourly earnings for all employees on private nonfarm payrolls edged up by 5 cents to $34.57"
+    },
+    "reference_date": "2024-03-08",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "The Employment Situation \u2014 February 2024\nUnited States, February 2024. Household and establishment monthly survey discussion; headline values are seasonally adjusted. Historical release estimates, which may differ from subsequently revised FRED values.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-007-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The Consumer Price Index for All Urban Consumers (CPI-U) declined 0.1 percent on a seasonally adjusted basis"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-007-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The Consumer Price Index for All Urban Consumers (CPI-U) declined 0.1 percent on a seasonally adjusted basis"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-008-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Over the last 12 months, the all items index increased 3.0 percent before seasonal adjustment."
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-008-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Over the last 12 months, the all items index increased 3.0 percent before seasonal adjustment."
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-009-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The index for gasoline fell 3.8 percent in June"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-009-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The index for gasoline fell 3.8 percent in June"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-010-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The energy index fell 2.0 percent over the month"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-010-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The energy index fell 2.0 percent over the month"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-011-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The index for food increased 0.2 percent in June."
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-011-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The index for food increased 0.2 percent in June."
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-012-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The index for all items less food and energy rose 0.1 percent in June"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-012-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The index for all items less food and energy rose 0.1 percent in June"
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-013-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The food index increased 2.2 percent over the last year."
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-013-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The food index increased 2.2 percent over the last year."
+    },
+    "reference_date": "2024-07-11",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Consumer Price Index \u2014 June 2024\nU.S. city average CPI-U, June 2024. Monthly changes are seasonally adjusted; twelve-month changes are not seasonally adjusted. Release was reissued July 11 to remove an unrelated inpatient-hospital value.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-014-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Personal income increased $50.4 billion (0.2 percent at a monthly rate) in June"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-014-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Personal income increased $50.4 billion (0.2 percent at a monthly rate) in June"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-015-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The PCE price index increased 0.1 percent."
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-015-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The PCE price index increased 0.1 percent."
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-016-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Excluding food and energy, the PCE price index increased 0.2 percent (table 5)."
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-016-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Excluding food and energy, the PCE price index increased 0.2 percent (table 5)."
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-017-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real DPI increased 0.1 percent in June"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-017-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real DPI increased 0.1 percent in June"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-018-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "real PCE increased 0.2 percent"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-018-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "real PCE increased 0.2 percent"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-019-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Personal saving was $703.0 billion in June"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-019-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Personal saving was $703.0 billion in June"
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-020-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "From the same month one year ago, the PCE price index for June increased 2.5 percent (table 7)."
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-020-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "From the same month one year ago, the PCE price index for June increased 2.5 percent (table 7)."
+    },
+    "reference_date": "2024-07-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "Personal Income and Outlays, June 2024\nUnited States, June 2024, monthly seasonally adjusted estimates. Dollar income and expenditure levels are annual rates; quoted monthly growth is not annualized. This archived release is superseded by subsequent estimates.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-021-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real gross domestic product (GDP) increased at an annual rate of 3.0 percent in the second quarter of 2024"
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-021-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real gross domestic product (GDP) increased at an annual rate of 3.0 percent in the second quarter of 2024"
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "GDP Third Estimate, Second Quarter 2024\nUnited States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-022-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Current\u2011dollar GDP increased 5.6 percent at an annual rate, or $392.6 billion, in the second quarter to a level of $29.02 trillion"
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-022-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Current\u2011dollar GDP increased 5.6 percent at an annual rate, or $392.6 billion, in the second quarter to a level of $29.02 trillion"
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "GDP Third Estimate, Second Quarter 2024\nUnited States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-023-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The personal consumption expenditures (PCE) price index increased 2.5 percent, the same as the previous estimate."
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-023-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The personal consumption expenditures (PCE) price index increased 2.5 percent, the same as the previous estimate."
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "GDP Third Estimate, Second Quarter 2024\nUnited States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "official-024-raw",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real gross domestic income (GDI) increased 3.4 percent in the second quarter"
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "official-024-context",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real gross domestic income (GDI) increased 3.4 percent in the second quarter"
+    },
+    "reference_date": "2024-09-26",
+    "time_zone": "UTC",
+    "context": [
+      {
+        "id": "release",
+        "text": "GDP Third Estimate, Second Quarter 2024\nUnited States, second quarter 2024 third estimate and annual update. Quarter-to-quarter growth rates are seasonally adjusted and annualized unless specified. Revisions require the September 26, 2024 release vintage.",
+        "source_id": "claim",
+        "origin": "supplied_source_context"
+      }
+    ]
+  },
+  {
+    "id": "control-false-level",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The US unemployment rate was 95 percent in April 2020."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-explicit-conflict",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Real gross domestic product, series id: GDP, rose in the second quarter of 2024."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-table-number",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The PCE price index rose 0.2 percent in June 2024 (table 5)."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-compound-level",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-headline",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "US inflation hits highest since May after prices climb 3.8% over the last year"
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-quotation",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Someone wrote 'US unemployment was 95 percent in April 2020'; I am not endorsing that claim."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-negation",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The US unemployment rate did not rise from May 2020 to June 2020."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-unsupported-revision",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The June 2024 PCE inflation estimate was revised down by 0.1 percentage point."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-vague-tolerance",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "The US unemployment rate was little changed at 3.9 percent in February 2024."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  },
+  {
+    "id": "control-scope-gap",
+    "partition": "development",
+    "source": {
+      "id": "claim",
+      "text": "Unemployment among left-handed musicians in Boston was 12 percent in June 2024."
+    },
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC",
+    "context": []
+  }
+]

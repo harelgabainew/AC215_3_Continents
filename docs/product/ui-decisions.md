@@ -1,5 +1,14 @@
 # Current UI decisions
 
+**November 30 local implementation:** Harel approved the revised MS4 Phase 2 HTML
+and authorized implementation. Claim evidence retains the original argument,
+subclaim cards and relationship panel, with At a glance and organized evidence
+inspection. Discussion evidence adds coverage and per-comment classification tags
+to the existing source cards. There is no new overview page. Perspectives report
+presentation remains unchanged and will be revisited with the agents in Phase 5.
+See [the implementation/checks](../milestones/ms4/evidence/phase2-2026-11-30/README.md).
+This is local work, not a cloud release.
+
 **November 12 deployment reconciliation:** Firebase Google sign-in, account
 controls, runtime API/auth configuration and Firebase Hosting are implemented.
 The [November 11 screenshot/checks](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
@@ -23,16 +32,16 @@ Current work allocation is in the [team map](../team/README.md).
 | Canonical app | `apps/web`; React/TypeScript static export, served by local unprivileged Nginx or Firebase Hosting with runtime API configuration |
 | Hosted access | Firebase Google sign-in/account control, ID tokens and API email allowlist; not saved analyses, persistent profiles or discussion history |
 | Styling | Existing Tailwind/global styles, locally pinned licensed fonts, Base UI primitives and Lucide icons; approved unused layout/template styles removed |
-| Workspace | Input → Claims & evidence → Perspectives, with claim review and evidence-map tabs |
+| Workspace | Input → Claims & evidence → Perspectives. Current arguments have one Claim review view; legacy compatibility/demo views retain their evidence maps. |
 | Live input | Single claim accepts one person’s argument and calls Jev through the backend; a local example fills the input. The backend searchable examples picker is not connected. |
-| Review controls | Parent argument editing/recheck and inclusion, original input, independently selected subclaims, evidence map and evidence sheet |
+| Review controls | Parent argument editing/recheck, full original input, independently selected subclaims, At a glance/Evidence coverage summaries and organized evidence/source sheets. No browser-derived verdict. |
 | Interpretation and calculation | Render authoritative API fields and evidence IDs; no browser recalculation of live truth |
-| Verdicts | Supported, Refuted, Insufficient evidence and eligibility-specific notices; ambiguous input shows Needs clarification. Opinion and Context-dependent remain demo-only classifications. |
+| Verdicts and classification | Supported, Refuted, Insufficient evidence and eligibility-specific notices. Discussion tags separately describe stance, overlapping content types and inflammatory language; uncertain/unavailable fields remain explicit. These tags are not factual verdicts. |
 | Statistical context | Neutral ERE panel after exact metric/gate checks; expandable fitted/claim windows, controls, lags, BIC history, limitations and artifact provenance; errors preserve factual results |
-| Perspectives | Live included evidence and navigation work; generated opposing cases and synthesis show unavailable states until backend support exists |
-| Discussion and screenshot | Explicit demos retain fixture analysis, scripted cases, image preview and manual transcription; no live extraction or automated OCR |
+| Perspectives | Discussion supports optional arbiter/supporting/opposing reports, arbiter first, with evidence citations and explicit unavailable states. Report text/layout is unchanged in Phase 2. Single claim still shows the Discussion-only notice. |
+| Discussion and screenshot | Local November 30 increment: paste the post/comments together, review authors/boundaries/main post and select within existing limits, then submit one attributed batch. Structured entry remains available. Jev classification and per-source verification are unchanged. Clarification, independent comparison focus and no-target mode remain planned; screenshot/demo code is separate and no automated OCR is implemented. |
 | Errors | HTTP/network/validation failures stay distinct from verdicts; no automatic demo fallback. Readiness/analysis browser deadlines are 180/330 seconds with separate cancellation; the API bounds analysis at 310 seconds. |
-| Recovery and persistence | Render boundary offers reload; workspace state is in memory and reload clears it |
+| Recovery and persistence | Claim state is held in memory. Discussion retains an opaque job ID in session storage and can resume its authorized job. There is no account analysis history. |
 | Provenance | Source links, observations, calculation, definitions and separate candidate-reranking provenance remain inspectable; scores are not truth probabilities |
 | Export | JSON export and its unused code were removed at the user's request |
 | Retained optional code | `navigation-menu.tsx` reserved for future use; feature-detected demo WebMCP tools remain |

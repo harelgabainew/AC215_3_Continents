@@ -96,7 +96,7 @@ function createDiscussion({ project, region, settings, image, apiAccount, apis, 
         { name: "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS", value: String(settings.maxOutputTokens) },
         { name: "DISCUSSION_GENERATION_CONTEXT_TOKENS", value: String(settings.contextTokens) },
     ];
-    if (settings.synthesis && settings.provider === "openai_compatible") {
+    if ((settings.synthesis || settings.preparation || settings.claimPreparation) && settings.provider === "openai_compatible") {
         if (!generationKey) throw new Error("Enabled hosted synthesis requires discussionGenerationApiKey as a Pulumi secret.");
         const secret = new gcp.secretmanager.Secret("discussion-generation-key", {
             project, secretId: `${settings.prefix}-generation-key`, replication: { auto: {} },
@@ -110,6 +110,11 @@ function createDiscussion({ project, region, settings, image, apiAccount, apis, 
     const commonEnvs = [
         { name: "DISCUSSION_ENABLED", value: String(settings.enabled) },
         { name: "DISCUSSION_SYNTHESIS_ENABLED", value: String(settings.synthesis) },
+        { name: "DISCUSSION_PREPARATION_ENABLED", value: String(settings.preparation ?? false) },
+        { name: "CLAIM_PREPARATION_ENABLED", value: String(settings.claimPreparation ?? false) },
+        { name: "PHASE5_REPORTS_ENABLED", value: String(settings.caseReports ?? false) },
+        { name: "CLAIM_ASSESSMENT_ENABLED", value: String(settings.claimAssessment ?? false) },
+        { name: "DISCUSSION_PREPARATION_GENERATION_CALLS", value: String(settings.preparationGenerationCalls ?? 8) },
         { name: "DISCUSSION_STORE", value: "firestore" },
         { name: "DISCUSSION_PROJECT_ID", value: project },
         { name: "DISCUSSION_FIRESTORE_DATABASE", value: database.name },

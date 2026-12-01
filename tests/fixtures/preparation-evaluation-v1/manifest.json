@@ -1,0 +1,16 @@
+{
+  "version": "preparation-evaluation-1",
+  "date": "2026-11-30",
+  "official_excerpts": 24,
+  "official_documents": 4,
+  "development_inputs": 58,
+  "reserved_inputs": 6,
+  "independent_review": false,
+  "sha256": {
+    "development-inputs.json": "6ee85043ae3957cbc04fa81b9f316b468206ed4188f6f8e6acc27d8334045df1",
+    "development-expectations.json": "5a401b8dca8f0b6dfd7c80395dbb2bcaad42a2fa74956c7de10a8a88ced7dab8",
+    "reserved-inputs.json": "2104ecf1acc6fc606c1b2aad1c2ea74afdb114b9efcd89e57206f65c7acaabe3"
+  },
+  "policy": "Never load expectations/reserved inputs in production or use them in repair prompts. Freeze code before reserved evaluation.",
+  "baseline_policy": "Separate raw/context, historical replay/fresh providers, and current/release vintage. Do not require every case to be ready."
+}

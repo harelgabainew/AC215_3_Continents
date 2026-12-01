@@ -1,0 +1,13 @@
+
+> test
+> node --check index.js && node --check deploy-hosting.mjs && node --test tests/*.test.js
+
+✔ requireEnv: every required variable fails closed before any request (409.9312ms)
+✔ --keep-release prints the previous release without touching the API (130.156ms)
+✔ a dist directory without index.html is rejected before any request (38.0116ms)
+✔ deploys the walked, gzipped, content-addressed files in the documented order (101.3332ms)
+✔ only hashes Hosting asks for are uploaded (88.6691ms)
+✔ more than 1000 files are populated in batches (826.3416ms)
+✖ a failed upload abandons the version and releases nothing (384.9968ms)
+✖ populateFiles hashes without an uploadUrl, or unknown hashes, are errors (311.7409ms)
+✔ retryable HTTP errors are retried once more, then succeed (1070.576ms)

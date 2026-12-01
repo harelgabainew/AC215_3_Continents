@@ -1,5 +1,17 @@
 # Metadata retrieval
 
+**Phase 6 compatibility and evaluation:** the original v2 checkpoint can now score
+reconstructed genuine v2 chunks while returned/grounded documents stay v3.
+`legacy-v2-nearest-chunk-1` selects a compatible original chunk for each retrieved
+chunk. Hash, tokenizer, catalog and embedding checks remain strict. Actual off /
+shadow / active inference showed improvements and regressions; local review uses
+**shadow**, and cloud remains off. See the
+[comparison](../../docs/milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md).
+Structured `reranker_outcome`, `reranker_shadow`, `reranker_active` and
+`reranker_unavailable` logs distinguish skips, unavailable capacity and actual
+proposed/applied orders without submitted text. Older descriptions below cover
+the existing active policy, not a recommendation to promote it.
+
 **MS4 release status, November 21:** Discussion Live reuses this retrieval service.
 The approved reranker image is published, but the recorded cloud deployment still
 has reranking off. Restoration needs the existing-stack owner and live search

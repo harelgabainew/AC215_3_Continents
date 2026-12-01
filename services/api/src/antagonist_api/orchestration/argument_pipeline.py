@@ -19,6 +19,7 @@ from ..catalog import CATALOG, POLICY
 from ..ere_client import EREClient, timeout_from_env
 from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient, JevSession
+from ..jobs.repository import JobError
 from ..observations import ObservationClient, fred_vintage
 from ..retrieval import SeriesRetriever
 from ..verification.quantitative_verifier import (
@@ -56,6 +57,7 @@ class ArgumentPipeline:
         self.ere_client = ere_client if ere_client is not None else EREClient(
             os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"),
             on_demand=os.getenv("ERE_ON_DEMAND", "false").lower() == "true",
+            model_context=os.getenv("ERE_MODEL_CONTEXT", "false").lower() == "true",
             timeout=timeout_from_env(os.getenv("ERE_TIMEOUT_SECONDS")),
         )
 
@@ -126,11 +128,13 @@ class ArgumentPipeline:
                 ) from None
             raw = graph.model_dump(mode="json")
             for node in raw["statements"]:
-                check_budget()
                 record = dict(
                     statement_id=node["id"], status="needs_clarification", reason=""
                 )
                 try:
+                    # A later deadline must not discard already completed facts.
+                    # Remaining statements receive their own unavailable result.
+                    check_budget()
                     if (
                         node["assertion_mode"] != "asserted"
                         or node["statement_type"] != "historical_numeric"
@@ -173,9 +177,14 @@ class ArgumentPipeline:
                                 kinds = ", ".join(
                                     str(issue["kind"]) for issue in policy["issues"]
                                 )
+                                unsupported = {"unsupported_scope", "unsupported_calculation"} & {
+                                    issue["kind"] for issue in policy["issues"]
+                                }
                                 record["reason"] = (
-                                    "The claim could not be safely grounded ("
-                                    + kinds
+                                    "This statement requires a scope or calculation the verifier does not support ("
+                                    + kinds + "). Additional user context alone cannot enable that calculation."
+                                    if unsupported else
+                                    "The claim could not be safely grounded (" + kinds
                                     + "). Clarify its measure, dates or calculation."
                                 )
                             else:
@@ -212,6 +221,12 @@ class ArgumentPipeline:
                                 )
                 except DependencyUnavailable as exc:
                     record.update(status="provider_error", reason=str(exc))
+                except JobError as exc:
+                    # A provider allowance can stop one subclaim after another
+                    # has completed. Lease loss and cancellation still propagate.
+                    if exc.code not in {"BUDGET_EXHAUSTED", "RECOVERY_REPORT_BUDGET_RESERVED", "REPORT_BUDGET_RESERVED"}:
+                        raise
+                    record.update(status="provider_error", reason="The provider allowance for this analysis is exhausted.")
                 except (ValueError, KeyError, TypeError, IndexError, ValidationError):
                     # Model ambiguity is not a false statement; never expose provider payloads.
                     record.update(
@@ -258,7 +273,7 @@ class ArgumentPipeline:
             )
             + [
                 "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
-                "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+                "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
                 "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases.",
             ],
         )

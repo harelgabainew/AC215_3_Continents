@@ -59,6 +59,7 @@ SPECIFIC: dict[str, list[str]] = {
     "ml-ere": [
         "tests/ml/test_ere_features.py",
         "tests/ml/test_ere_selection.py",
+        "tests/ml/test_ere_multivariate.py",
         "tests/ml/test_ere_history.py",
         "tests/ml/test_ere_runner.py",
     ],

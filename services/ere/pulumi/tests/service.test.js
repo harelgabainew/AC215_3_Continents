@@ -170,3 +170,14 @@ test("on-demand acquisitionTimeoutSeconds is passed to the container", async () 
     const envs = only(registrations.slice(mark), "gcp:cloudrunv2/service:Service")[0].inputs.template.containers[0].envs;
     assert.deepEqual(envs.find((env) => env.name === "ERE_ACQUISITION_TIMEOUT_SECONDS"), { name: "ERE_ACQUISITION_TIMEOUT_SECONDS", value: "25" });
 });
+
+
+test("new model readiness checks v3 while retaining bundle resources and FRED access", async () => {
+    const mark = registrations.length;
+    await settle(onDemandBuild({ modelContext: true }));
+    const made = registrations.slice(mark);
+    const container = only(made, "gcp:cloudrunv2/service:Service")[0].inputs.template.containers[0];
+    assert.equal(container.startupProbe.httpGet.path, "/api/v3/ready");
+    assert.ok(container.envs.some((env) => env.name === "FRED_API_KEY"));
+    assert.ok(only(made, "gcp:storage/bucketIAMMember:BucketIAMMember").length);
+});

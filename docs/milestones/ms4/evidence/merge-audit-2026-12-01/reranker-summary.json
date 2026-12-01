@@ -1,0 +1,50 @@
+{
+  "n": 24,
+  "weights": "16cd8f0835fdc919b524a122e1f21f6a5a22aac4a68bcd8870e50b5defa31bd8",
+  "model_version": "cross-encoder-16cd8f0835fdc919",
+  "document_policy": "legacy-v2-nearest-chunk-1",
+  "labeled": 22,
+  "baseline_top1_correct": 9,
+  "active_top1_correct": 12,
+  "missing_candidates": [
+    "cpi-nsa",
+    "unemployment-rate",
+    "real-long",
+    "rate-not-count"
+  ],
+  "improved": [
+    "pce-real",
+    "employment-nsa",
+    "fed-rate",
+    "negation",
+    "monthly-level"
+  ],
+  "regressed": [
+    "gdp-real",
+    "alias"
+  ],
+  "changed_order": [
+    "cpi-sa",
+    "cpi-nsa",
+    "core-cpi",
+    "pce-price",
+    "core-pce",
+    "pce-nominal",
+    "pce-real",
+    "gdp-nominal",
+    "gdp-real",
+    "employment-sa",
+    "employment-nsa",
+    "unemployment-rate",
+    "industrial",
+    "fed-rate",
+    "alias",
+    "real-long",
+    "nominal-long",
+    "negation",
+    "yoy",
+    "rate-not-count",
+    "missing",
+    "monthly-level"
+  ]
+}

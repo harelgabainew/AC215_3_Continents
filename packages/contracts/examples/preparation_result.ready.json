@@ -1,0 +1,325 @@
+{
+  "schema_version": "preparation-1.0",
+  "id": "test",
+  "revision": 0,
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024."
+    },
+    "context": [],
+    "reference_date": "2026-11-30",
+    "time_zone": "UTC"
+  },
+  "status": "ready",
+  "predicates": [
+    {
+      "id": "C1",
+      "source_id": "claim",
+      "evidence": {
+        "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+        "start": 0,
+        "end": 86
+      },
+      "context_ids": [],
+      "interpretation": {
+        "description": "Unemployment rose by 0.2 percentage points",
+        "ownership": "asserted",
+        "metric": "UNRATE",
+        "operation": "change",
+        "transform": "level",
+        "periods": [
+          "2024-01",
+          "2024-02"
+        ],
+        "quantity": "0.2",
+        "quantity_quote": "0.2 percentage point",
+        "measure": "pp",
+        "scale": "1",
+        "operator": "about",
+        "direction": 1,
+        "range_ties": null,
+        "negated": false,
+        "missing": []
+      },
+      "field_sources": {
+        "metric": [
+          "claim"
+        ],
+        "periods": [
+          "claim"
+        ],
+        "quantity": [
+          "claim"
+        ],
+        "operation": [
+          "claim"
+        ],
+        "ownership": [
+          "claim"
+        ],
+        "context": [
+          "claim"
+        ]
+      },
+      "status": "ready",
+      "issues": [],
+      "review": [
+        {
+          "question": "C1_metric",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C1_periods",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C1_quantity",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C1_operation",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C1_ownership",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C1_context",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        }
+      ],
+      "claim": {
+        "claim_id": "C1",
+        "claim_text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+        "metric": "Unemployment Rate",
+        "series_id": "UNRATE",
+        "geography": "United States",
+        "period_a": "2024-01-01",
+        "period_b": "2024-02-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "about",
+        "claimed_quantity": null,
+        "claimed_quantity_unit": null,
+        "unit": "Percent",
+        "unresolved_fields": [],
+        "parser_version": "reviewed-preparation-2",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "change",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2024-01",
+            "2024-02"
+          ],
+          "operator": "about",
+          "quantity": "0.2",
+          "measure": "pp",
+          "scale": "1",
+          "direction": 1,
+          "range_ties": null
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "source_id": "claim",
+      "evidence": {
+        "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+        "start": 0,
+        "end": 86
+      },
+      "context_ids": [],
+      "interpretation": {
+        "description": "Unemployment was 3.9 percent",
+        "ownership": "asserted",
+        "metric": "UNRATE",
+        "operation": "value",
+        "transform": "level",
+        "periods": [
+          "2024-02"
+        ],
+        "quantity": "3.9",
+        "quantity_quote": "3.9 percent",
+        "measure": "absolute",
+        "scale": "1",
+        "operator": "about",
+        "direction": 1,
+        "range_ties": null,
+        "negated": false,
+        "missing": []
+      },
+      "field_sources": {
+        "metric": [
+          "claim"
+        ],
+        "periods": [
+          "claim"
+        ],
+        "quantity": [
+          "claim"
+        ],
+        "operation": [
+          "claim"
+        ],
+        "ownership": [
+          "claim"
+        ],
+        "context": [
+          "claim"
+        ]
+      },
+      "status": "ready",
+      "issues": [],
+      "review": [
+        {
+          "question": "C2_metric",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C2_periods",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C2_quantity",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C2_operation",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C2_ownership",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        },
+        {
+          "question": "C2_context",
+          "choice": "yes",
+          "selected_probability": 1.0,
+          "provider_confidence": 0.4
+        }
+      ],
+      "claim": {
+        "claim_id": "C2",
+        "claim_text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+        "metric": "Unemployment Rate",
+        "series_id": "UNRATE",
+        "geography": "United States",
+        "period_a": "2024-02-01",
+        "period_b": "2024-02-01",
+        "aggregation": "Exact observation comparison",
+        "transformation": "absolute_change",
+        "comparison_basis": "point",
+        "operator": "about",
+        "claimed_quantity": null,
+        "claimed_quantity_unit": null,
+        "unit": "Percent",
+        "unresolved_fields": [],
+        "parser_version": "reviewed-preparation-2",
+        "resolved_periods": [],
+        "temporal_issue": null,
+        "verification_check": {
+          "kind": "value",
+          "left": {
+            "series": [
+              "UNRATE"
+            ],
+            "transform": "level",
+            "magnitude": false,
+            "daily": null
+          },
+          "right": null,
+          "periods": [
+            "2024-02"
+          ],
+          "operator": "about",
+          "quantity": "3.9",
+          "measure": "absolute",
+          "scale": "1",
+          "direction": 1,
+          "range_ties": null
+        }
+      }
+    }
+  ],
+  "questions": [],
+  "issues": [],
+  "argument": {
+    "schema_version": "argument-1.1",
+    "submitted_text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+    "status": "complete",
+    "statements": [
+      {
+        "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+        "start": 0,
+        "end": 86,
+        "id": "C1",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self",
+        "interpretation_key": "0679092eb9d44146326711cd9eccb5ba6175f174e1e8aeb25aa2f975fab7efb7"
+      },
+      {
+        "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024.",
+        "start": 0,
+        "end": 86,
+        "id": "C2",
+        "assertion_mode": "asserted",
+        "statement_type": "historical_numeric",
+        "negated": false,
+        "date_context": "self",
+        "subject_context": "self",
+        "interpretation_key": "359b0c7745382374d56e7180fc3bf731652401b4bfe491cc22ac39e37bc85f50"
+      }
+    ],
+    "links": [],
+    "disjunction": [],
+    "coverage": {
+      "model_assessment": "complete",
+      "completeness_certified": false
+    },
+    "uncertainties": [],
+    "provenance": {
+      "adapter": "reviewed-preparation-2"
+    }
+  },
+  "attempts": 1,
+  "implementation": "reviewed-preparation-2"
+}

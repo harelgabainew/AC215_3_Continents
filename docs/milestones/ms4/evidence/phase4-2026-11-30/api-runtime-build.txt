@@ -1,0 +1,78 @@
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:2 char:1
++ docker build --target runtime -f services/api/Dockerfile -t antagonis ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.40kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:0.12.16
+#2 DONE 0.8s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 560B done
+#4 DONE 0.0s
+
+#5 [runtime  1/11] FROM
+docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+0.0s done
+#5 DONE 0.0s
+
+#6 FROM ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee
+#6 resolve ghcr.io/astral-sh/uv:0.12.16@sha256:adc68cd785ca65ea25c0611043b0a00b4ea3a22e1b54102fc084406d888082ee 0.0s
+done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 9.68kB 0.0s done
+#7 DONE 0.0s
+
+#8 [runtime  9/11] COPY services/api/pyproject.toml services/api/uv.lock services/api/
+#8 CACHED
+
+#9 [runtime  5/11] COPY packages/contracts/src packages/contracts/src
+#9 CACHED
+
+#10 [runtime  7/11] COPY ml/src ml/src
+#10 CACHED
+
+#11 [runtime  8/11] COPY configs configs
+#11 CACHED
+
+#12 [runtime  4/11] COPY packages/contracts/pyproject.toml packages/contracts/pyproject.toml
+#12 CACHED
+
+#13 [runtime  2/11] COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
+#13 CACHED
+
+#14 [runtime 10/11] COPY services/api/src services/api/src
+#14 CACHED
+
+#15 [runtime  3/11] WORKDIR /app
+#15 CACHED
+
+#16 [runtime  6/11] COPY ml/pyproject.toml ml/uv.lock ml/
+#16 CACHED
+
+#17 [runtime 11/11] RUN uv sync --project services/api --locked --no-dev
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:c4127a022c53171933950879bf01689767dfcde8e00a81d18041638e39a30c41 done
+#18 exporting config sha256:c091fb7d208a8ea0b0573cd770a837b5cb2d9d10dddde2a08cb3af03757b4e2b done
+#18 exporting attestation manifest sha256:2b18144e2511f7458c61f24b683de898531038efe5f59067e0ab27140437dfb7 0.0s done
+#18 exporting manifest list sha256:dda14c27cd7d2e36b87414455a1b664eadfcb7dcc9f7439166cbf0e4a70da0cc done
+#18 naming to docker.io/library/antagonist-api-phase4-runtime:latest done
+#18 unpacking to docker.io/library/antagonist-api-phase4-runtime:latest done
+#18 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ixec6tfvxg6hd0o38n38eeo75

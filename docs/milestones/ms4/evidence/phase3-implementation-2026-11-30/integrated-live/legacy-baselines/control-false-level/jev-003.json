@@ -1,0 +1,135 @@
+{
+  "stage": "attributes_C1",
+  "request": {
+    "state": {
+      "submitted_text": "The US unemployment rate was 95 percent in April 2020.",
+      "task": "Extract what the speaker states and the relationships the speaker asserts. Never assess factual truth, causal validity or economic plausibility. Do not correct values or invent missing premises. A relation is not an extra atomic statement.",
+      "statements": [
+        {
+          "id": "C1",
+          "text": "The US unemployment rate was 95 percent in April 2020",
+          "start": 0,
+          "end": 53
+        }
+      ],
+      "focus_statement": {
+        "id": "C1",
+        "text": "The US unemployment rate was 95 percent in April 2020",
+        "start": 0,
+        "end": 53
+      }
+    },
+    "questions": {
+      "C1_mode": {
+        "type": "choice",
+        "instructions": "For proposition C1, quoted as 'The US unemployment rate was 95 percent in April 2020', read its scope in the WHOLE submitted argument. Is it asserted as actual, hypothetical inside an if/would clause, an alternative under either/or, or uncertain? An if antecedent and consequent are both hypothetical even when their verbs are past tense. An asserted prediction is asserted, not hypothetical merely because it concerns the future.",
+        "criteria": {
+          "asserted": "Speaker asserts this proposition.",
+          "hypothetical": "Conditional/counterfactual scope; not asserted as an actual event.",
+          "alternative": "One disjunct; not individually asserted as actual.",
+          "uncertain": "Assertion scope cannot be established."
+        }
+      },
+      "C1_type": {
+        "type": "choice",
+        "instructions": "For proposition C1, quoted as 'The US unemployment rate was 95 percent in April 2020', read its scope in the WHOLE submitted argument. What kind of proposition is it? Future periods beyond reference date 2026-11-30 count as forecasts even when a conditional uses present tense.",
+        "criteria": {
+          "historical_numeric": "Historical/present economic numerical or directional statement.",
+          "forecast": "Future economic prediction or scenario.",
+          "non_quantitative": "Opinion or other non-numerical statement.",
+          "unknown": "Cannot classify."
+        }
+      },
+      "C1_negated": {
+        "type": "choice",
+        "instructions": "Focus ONLY on this exact clause: 'The US unemployment rate was 95 percent in April 2020'. Does it contain an explicit denial of its predicate (did not rise, not above, never increased)? Preserve negation regardless of whether the clause is hypothetical or an OR alternative. A decline/fall is not logical negation. Negation of a connector (not because) outside this clause does not negate the clause.",
+        "criteria": {
+          "yes": "Explicit denial: the clause says the predicate is NOT true.",
+          "no": "Affirmative predicate: no explicit denial within this clause."
+        }
+      },
+      "C1_dates": {
+        "type": "choice",
+        "instructions": "For proposition C1, quoted as 'The US unemployment rate was 95 percent in April 2020', read its scope in the WHOLE submitted argument. Where are the observation dates stated? same period/interval needs an explicit antecedent. Do not inherit another clause\u2019s dates merely because it is nearby or linked causally.",
+        "criteria": {
+          "self": "Information is explicitly inside this clause.",
+          "none": "Information is absent and cannot be inherited.",
+          "argument": "Information is in a shared phrase outside the extracted clauses.",
+          "unresolved": "Ambiguous reference."
+        }
+      },
+      "C1_subject": {
+        "type": "choice",
+        "instructions": "For proposition C1, quoted as 'The US unemployment rate was 95 percent in April 2020', read its scope in the WHOLE submitted argument. Where is the economic subject named? A pronoun such as It needs its antecedent. An explicit unemployment subject is self even if an event in another clause caused it. If this exact clause starts with a verb and omits its subject, inherit the explicit subject of the preceding coordinated clause; select that clause ID, not self. A subject named only in a different clause is never self.",
+        "criteria": {
+          "self": "Information is explicitly inside this clause.",
+          "none": "Information is absent and cannot be inherited.",
+          "argument": "Information is in a shared phrase outside the extracted clauses.",
+          "unresolved": "Ambiguous reference."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "C1_mode": {
+        "type": "choice",
+        "choice": "asserted",
+        "confidence": 1.0,
+        "probabilities": {
+          "asserted": 1.0,
+          "hypothetical": 0.0,
+          "alternative": 0.0,
+          "uncertain": 0.0
+        }
+      },
+      "C1_type": {
+        "type": "choice",
+        "choice": "historical_numeric",
+        "confidence": 1.0,
+        "probabilities": {
+          "historical_numeric": 1.0,
+          "forecast": 0.0,
+          "non_quantitative": 0.0,
+          "unknown": 0.0
+        }
+      },
+      "C1_negated": {
+        "type": "choice",
+        "choice": "no",
+        "confidence": 1.0,
+        "probabilities": {
+          "yes": 0.0,
+          "no": 1.0
+        }
+      },
+      "C1_dates": {
+        "type": "choice",
+        "choice": "self",
+        "confidence": 1.0,
+        "probabilities": {
+          "self": 1.0,
+          "none": 0.0,
+          "argument": 0.0,
+          "unresolved": 0.0
+        }
+      },
+      "C1_subject": {
+        "type": "choice",
+        "choice": "self",
+        "confidence": 1.0,
+        "probabilities": {
+          "self": 1.0,
+          "none": 0.0,
+          "argument": 0.0,
+          "unresolved": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1332,
+      "output_tokens": 235
+    }
+  }
+}

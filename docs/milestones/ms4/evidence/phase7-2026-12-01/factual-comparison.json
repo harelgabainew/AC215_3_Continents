@@ -1,0 +1,175 @@
+{
+  "comparison_scope": "Same series, typed verification check, verdict, observations excluding acquired_at, and calculation. Original full receipts retained. Empty/absent facts do not establish verification.",
+  "discussion_sources": {
+    "post": {
+      "same_numerical_facts": true,
+      "before_fact_count": 2,
+      "after_fact_count": 2,
+      "same_classification": true,
+      "classification_before": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "descriptive",
+        "uncertainties": [
+          "spans:end_2: low_selected_probability"
+        ]
+      },
+      "classification_after": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "descriptive",
+        "uncertainties": [
+          "spans:end_2: low_selected_probability"
+        ]
+      }
+    },
+    "a": {
+      "same_numerical_facts": true,
+      "before_fact_count": 2,
+      "after_fact_count": 2,
+      "same_classification": true,
+      "classification_before": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "spans:end_2: low_selected_probability"
+        ]
+      },
+      "classification_after": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "spans:end_2: low_selected_probability"
+        ]
+      }
+    },
+    "b": {
+      "same_numerical_facts": true,
+      "before_fact_count": 3,
+      "after_fact_count": 3,
+      "same_classification": false,
+      "classification_before": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "spans:end_1: low_selected_probability",
+          "spans:start_2: low_selected_probability",
+          "spans:end_3: low_selected_probability"
+        ]
+      },
+      "classification_after": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "spans:end_1: low_selected_probability",
+          "spans:end_3: low_selected_probability"
+        ]
+      }
+    },
+    "c": {
+      "same_numerical_facts": true,
+      "before_fact_count": 0,
+      "after_fact_count": 0,
+      "same_classification": true,
+      "classification_before": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "classification:stance: low_selected_probability"
+        ]
+      },
+      "classification_after": {
+        "status": "partial",
+        "stance": "supports",
+        "relevance": "relevant",
+        "content_types": [
+          "argument",
+          "factual_assertion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "classification:stance: low_selected_probability"
+        ]
+      }
+    },
+    "d": {
+      "same_numerical_facts": true,
+      "before_fact_count": 0,
+      "after_fact_count": 0,
+      "same_classification": false,
+      "classification_before": {
+        "status": "complete",
+        "stance": "neutral",
+        "relevance": "irrelevant",
+        "content_types": [
+          "opinion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": []
+      },
+      "classification_after": {
+        "status": "partial",
+        "stance": "neutral",
+        "relevance": "irrelevant",
+        "content_types": [
+          "opinion"
+        ],
+        "inflammatory_present": false,
+        "target_kind": "unclear",
+        "uncertainties": [
+          "classification:count: low_selected_probability"
+        ]
+      }
+    }
+  },
+  "claim_same_numerical_facts": true
+}

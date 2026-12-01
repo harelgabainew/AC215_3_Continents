@@ -1,0 +1,216 @@
+
+> antagonist-web@0.1.0 test:browser
+> playwright test --retries=0 --reporter=list --output=C:/Users/gabai/.codex/tmp/ms4-phase1-win
+
+
+Running 36 tests using 2 workers
+
+node.exe : (node:17076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:17076) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -   1 [desktop] › tests\e2e\argument-live.spec.mjs:4:1 › opt-in real Jev, RAG and FRED argument through the browser proxy
+  ok  2 [desktop] › tests\e2e\discussion.spec.mjs:53:1 › live mode is explicit and disabled capabilities cannot submit or create live jobs (780ms)
+  ok  4 [desktop] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (1.5s)
+  ok  5 [desktop] › tests\e2e\discussion.spec.mjs:335:3 › arbiter stays first and honest when its report is pending (542ms)
+  ok  6 [desktop] › tests\e2e\discussion.spec.mjs:335:3 › arbiter stays first and honest when its report is unavailable (576ms)
+  ok  3 [desktop] › tests\e2e\discussion.spec.mjs:74:1 › submit freezes attributed input, shows server stages and partial facts, and cancels the server job (2.8s)
+  ok  8 [desktop] › tests\e2e\discussion.spec.mjs:432:1 › Load example fills editable live input only and submits that exact discussion once (569ms)
+  -   9 [desktop] › tests\e2e\ere-live.spec.mjs:5:1 › opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy
+  ok 10 [desktop] › tests\e2e\ere.spec.mjs:24:1 › contextual model evidence stays separate from factual verdicts and fits the viewport (765ms)
+  ok 11 [desktop] › tests\e2e\ere.spec.mjs:92:1 › unavailable model service leaves factual evidence usable (442ms)
+  ok  7 [desktop] › tests\e2e\discussion.spec.mjs:382:1 › invalid status response cannot replace verified evidence or create generated prose (2.4s)
+  ok 12 [desktop] › tests\e2e\workflow.spec.mjs:31:1 › Claim example restores editable input without submitting and preserves the reference date (497ms)
+  ok 13 [desktop] › tests\e2e\workflow.spec.mjs:70:1 › historical reference survives rechecking and resolved dates are inspectable (605ms)
+  ok 15 [desktop] › tests\e2e\workflow.spec.mjs:152:1 › edit rechecks, preserves original text, and inclusion changes the shared pool (665ms)
+  x  14 [desktop] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (872ms)
+  ok 16 [desktop] › tests\e2e\workflow.spec.mjs:194:1 › failed edit and cancellation preserve the last verified result (608ms)
+(node:26512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 17 [desktop] › tests\e2e\workflow.spec.mjs:254:1 › unresolved claims have no invented evidence and work with review filters (464ms)
+  ok 18 [desktop] › tests\e2e\workflow.spec.mjs:234:1 › new investigation stays in live mode and clears the previous result (806ms)
+(node:49228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  19 [mobile] › tests\e2e\argument-live.spec.mjs:4:1 › opt-in real Jev, RAG and FRED argument through the browser proxy
+  ok 20 [mobile] › tests\e2e\discussion.spec.mjs:53:1 › live mode is explicit and disabled capabilities cannot submit or create live jobs (481ms)
+  ok 21 [mobile] › tests\e2e\discussion.spec.mjs:74:1 › submit freezes attributed input, shows server stages and partial facts, and cancels the server job (2.7s)
+  ok 23 [mobile] › tests\e2e\discussion.spec.mjs:335:3 › arbiter stays first and honest when its report is pending (493ms)
+  ok 24 [mobile] › tests\e2e\discussion.spec.mjs:335:3 › arbiter stays first and honest when its report is unavailable (495ms)
+  ok 25 [mobile] › tests\e2e\discussion.spec.mjs:382:1 › invalid status response cannot replace verified evidence or create generated prose (2.3s)
+  ok 26 [mobile] › tests\e2e\discussion.spec.mjs:432:1 › Load example fills editable live input only and submits that exact discussion once (505ms)
+  -  27 [mobile] › tests\e2e\ere-live.spec.mjs:5:1 › opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy
+  ok 28 [mobile] › tests\e2e\ere.spec.mjs:24:1 › contextual model evidence stays separate from factual verdicts and fits the viewport (725ms)
+  ok 29 [mobile] › tests\e2e\ere.spec.mjs:92:1 › unavailable model service leaves factual evidence usable (384ms)
+  ok 30 [mobile] › tests\e2e\workflow.spec.mjs:31:1 › Claim example restores editable input without submitting and preserves the reference date (508ms)
+  ok 31 [mobile] › tests\e2e\workflow.spec.mjs:70:1 › historical reference survives rechecking and resolved dates are inspectable (630ms)
+  x  22 [mobile] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable (8.6s)
+(node:46416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  32 [mobile] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives (613ms)
+(node:38272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 33 [mobile] › tests\e2e\workflow.spec.mjs:152:1 › edit rechecks, preserves original text, and inclusion changes the shared pool (756ms)
+  ok 34 [mobile] › tests\e2e\workflow.spec.mjs:234:1 › new investigation stays in live mode and clears the previous result (425ms)
+  ok 36 [mobile] › tests\e2e\workflow.spec.mjs:254:1 › unresolved claims have no invented evidence and work with review filters (510ms)
+  ok 35 [mobile] › tests\e2e\workflow.spec.mjs:194:1 › failed edit and cancellation preserve the last verified result (969ms)
+
+
+  1) [desktop] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives 
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      33233 pixels (ratio 0.03 of all image pixels) are different.
+
+      Snapshot: input.png
+
+    Call log:
+      - Expect "toHaveScreenshot(input.png)" with timeout 8000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - 33233 pixels (ratio 0.03 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - 33233 pixels (ratio 0.03 of all image pixels) are different.
+
+
+      129 | }) => {
+      130 |   await prepare(page);
+    > 131 |   await expect(page).toHaveScreenshot('input.png', { fullPage: true });
+          |                      ^
+      132 |   await page.locator('#live-claim').fill(REFERENCE_CLAIM);
+      133 |   await analyze(page);
+      134 |   await expect(page).toHaveScreenshot('claim-review.png', { fullPage: true });
+        at C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data Science\the-antagonist\apps\web\tests\e2e\workflow.spec.mjs:131:22
+
+    attachment #1: input (image/png) ───────────────────────────────────────────────────────────────
+    Expected: tests\e2e\snapshots\desktop\win32\input.png
+    Received: ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-desktop\input-actual.png
+    Diff:     ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-desktop\input-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-desktop\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-desktop\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-desktop\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-desktop\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [mobile] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('tab', { name: 'Discussion', exact: true })
+    Expected: "true"
+    Timeout: 8000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('tab', { name: 'Discussion', exact: true }) with timeout 8000ms
+      - waiting for getByRole('tab', { name: 'Discussion', exact: true })
+
+
+      194 |   await expect(
+      195 |     page.getByRole('tab', { name: 'Discussion', exact: true }),
+    > 196 |   ).toHaveAttribute('aria-selected', 'true');
+          |     ^
+      197 |   await expect(
+      198 |     page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+      199 |   ).toBeVisible();
+        at C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data Science\the-antagonist\apps\web\tests\e2e\discussion.spec.mjs:196:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\discussion-refresh-resumes-b7b02--narrow-layout-stays-usable-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [mobile] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives 
+
+    Error: expect(page).toHaveScreenshot(expected) failed
+
+      Expected an image 390px by 919px, received 390px by 892px. 30010 pixels (ratio 0.09 of all image pixels) are different.
+
+      Snapshot: input.png
+
+    Call log:
+      - Expect "toHaveScreenshot(input.png)" with timeout 8000ms
+        - verifying given screenshot expectation
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - Expected an image 390px by 919px, received 390px by 892px. 30010 pixels (ratio 0.09 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - taking page screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - captured a stable screenshot
+      - Expected an image 390px by 919px, received 390px by 892px. 30010 pixels (ratio 0.09 of all image pixels) are different.
+
+
+      129 | }) => {
+      130 |   await prepare(page);
+    > 131 |   await expect(page).toHaveScreenshot('input.png', { fullPage: true });
+          |                      ^
+      132 |   await page.locator('#live-claim').fill(REFERENCE_CLAIM);
+      133 |   await analyze(page);
+      134 |   await expect(page).toHaveScreenshot('claim-review.png', { fullPage: true });
+        at C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data Science\the-antagonist\apps\web\tests\e2e\workflow.spec.mjs:131:22
+
+    attachment #1: input (image/png) ───────────────────────────────────────────────────────────────
+    Expected: tests\e2e\snapshots\mobile\win32\input.png
+    Received: ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-mobile\input-actual.png
+    Diff:     ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-mobile\input-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-mobile\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-mobile\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-mobile\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\..\..\..\..\..\..\.codex\tmp\ms4-phase1-win\workflow-visual-baseline-i-f2e48-map-drawer-and-perspectives-mobile\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [desktop] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives 
+    [mobile] › tests\e2e\discussion.spec.mjs:161:1 › refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable 
+    [mobile] › tests\e2e\workflow.spec.mjs:127:1 › visual baseline: input, claim review, evidence map, drawer and perspectives 
+  4 skipped
+  29 passed (22.5s)

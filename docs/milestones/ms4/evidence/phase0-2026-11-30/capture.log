@@ -1,0 +1,84 @@
+Captured screenshots/desktop-claim-input.png
+Captured screenshots/desktop-claim-evidence.png
+Captured screenshots/desktop-claim-clarification.png
+Captured screenshots/desktop-discussion-input.png
+Captured screenshots/desktop-discussion-completed.png
+node : node:internal/modules/run_main:105
+At line:2 char:1
++ node docs/milestones/ms4/evidence/phase0-2026-11-30/capture-baseline. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:105:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toContainText(expected) failed
+
+Locator: getByRole('region', { name: 'Arbiter assessment' })
+Expected substring: "Unavailable"
+Received string:    "Arbiter assessmentunavailableThis report is unavailable. Completed factual evidence remains 
+available in Claims & evidence.Role provenanceModelNot runPromptNot runEvidence revisionNot attachedTokens0 input / 0 
+outputSemantic reviewnot evaluatedService outcomesynthesis_disabled"
+Timeout: 5000ms
+
+Call log:
+  - Expect "toContainText" getByRole('region', { name: 'Arbiter assessment' }) with timeout 5000ms
+  - waiting for getByRole('region', { name: 'Arbiter assessment' })
+    14 × locator resolved to <section aria-label="Arbiter assessment" class="panel discussion-role arbiter">…</section>
+       - unexpected value "Arbiter assessmentunavailableThis report is unavailable. Completed factual evidence remains 
+available in Claims & evidence.Role provenanceModelNot runPromptNot runEvidence revisionNot attachedTokens0 input / 0 
+outputSemantic reviewnot evaluatedService outcomesynthesis_disabled"
+
+    at captureRawStack (C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data 
+Science\the-antagonist\apps\web\node_modules\playwright-core\lib\coreBundle.js:9282:17)
+    at callMatcherAsStep (C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data 
+Science\the-antagonist\apps\web\node_modules\playwright\lib\matchers\expect.js:13316:57)
+    at Object.toContainText (C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data 
+Science\the-antagonist\apps\web\node_modules\playwright\lib\matchers\expect.js:13308:23)
+    at C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data 
+Science\the-antagonist\docs\milestones\ms4\evidence\phase0-2026-11-30\capture-baseline.mjs:109:29 {
+  matcherResult: {
+    name: 'toContainText',
+    expected: 'Unavailable',
+    message: 'expect(locator).toContainText(expected) failed\n' +
+      '\n' +
+      "Locator: getByRole('region', { name: 'Arbiter assessment' })\n" +
+      'Expected substring: "Unavailable"\n' +
+      'Received string:    "Arbiter assessmentunavailableThis report is unavailable. Completed factual evidence 
+remains available in Claims & evidence.Role provenanceModelNot runPromptNot runEvidence revisionNot attachedTokens0 
+input / 0 outputSemantic reviewnot evaluatedService outcomesynthesis_disabled"\n' +
+      'Timeout: 5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toContainText" getByRole('region', { name: 'Arbiter assessment' }) with timeout 5000ms\n` +
+      "  - waiting for getByRole('region', { name: 'Arbiter assessment' })\n" +
+      '    14 × locator resolved to <section aria-label="Arbiter assessment" class="panel discussion-role 
+arbiter">…</section>\n' +
+      '       - unexpected value "Arbiter assessmentunavailableThis report is unavailable. Completed factual evidence 
+remains available in Claims & evidence.Role provenanceModelNot runPromptNot runEvidence revisionNot attachedTokens0 
+input / 0 outputSemantic reviewnot evaluatedService outcomesynthesis_disabled"\n',
+    pass: false,
+    actual: 'Arbiter assessmentunavailableThis report is unavailable. Completed factual evidence remains available in 
+Claims & evidence.Role provenanceModelNot runPromptNot runEvidence revisionNot attachedTokens0 input / 0 
+outputSemantic reviewnot evaluatedService outcomesynthesis_disabled',
+    log: [
+      `  - Expect "toContainText" getByRole('region', { name: 'Arbiter assessment' }) with timeout 5000ms`,
+      "  - waiting for getByRole('region', { name: 'Arbiter assessment' })",
+      '    14 × locator resolved to <section aria-label="Arbiter assessment" class="panel discussion-role 
+arbiter">…</section>',
+      '       - unexpected value "Arbiter assessmentunavailableThis report is unavailable. Completed factual evidence 
+remains available in Claims & evidence.Role provenanceModelNot runPromptNot runEvidence revisionNot attachedTokens0 
+input / 0 outputSemantic reviewnot evaluatedService outcomesynthesis_disabled"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- region "Arbiter assessment":\n' +
+      '  - heading "Arbiter assessment" [level=2]\n' +
+      '  - text: unavailable\n' +
+      '  - paragraph: This report is unavailable. Completed factual evidence remains available in Claims & 
+evidence.\n' +
+      '  - group: Role provenance'
+  }
+}
+
+Node.js v24.3.0

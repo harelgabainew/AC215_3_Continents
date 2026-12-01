@@ -1,0 +1,69 @@
+{
+  "claim": {
+    "claim_id": "C1",
+    "claim_text": "The US unemployment rate was 95 percent in April 2020.",
+    "metric": "Unemployment Rate",
+    "series_id": "UNRATE",
+    "geography": "United States",
+    "period_a": "2020-04-01",
+    "period_b": "2020-04-01",
+    "aggregation": "Exact observation comparison",
+    "transformation": "absolute_change",
+    "comparison_basis": "point",
+    "operator": "about",
+    "claimed_quantity": null,
+    "claimed_quantity_unit": null,
+    "unit": "Percent",
+    "unresolved_fields": [],
+    "parser_version": "reviewed-preparation-1",
+    "resolved_periods": [],
+    "temporal_issue": null,
+    "verification_check": {
+      "kind": "value",
+      "left": {
+        "series": [
+          "UNRATE"
+        ],
+        "transform": "level",
+        "magnitude": false,
+        "daily": null
+      },
+      "right": null,
+      "periods": [
+        "2020-04"
+      ],
+      "operator": "about",
+      "quantity": "95",
+      "measure": "absolute",
+      "scale": "1",
+      "direction": 1,
+      "range_ties": null
+    }
+  },
+  "required": [
+    [
+      "UNRATE",
+      "2020-04-01"
+    ]
+  ],
+  "observations": [
+    {
+      "observation_id": "UNRATE:2020-04-01",
+      "series_id": "UNRATE",
+      "date": "2020-04-01",
+      "value": "14.8",
+      "units": "Percent",
+      "source": "FRED series/observations API",
+      "provider": "FRED / U.S. Bureau of Labor Statistics",
+      "acquired_at": "2026-11-30T19:40:37.749324Z",
+      "realtime_start": "2026-11-30",
+      "realtime_end": "2026-11-30",
+      "frequency": "Monthly",
+      "seasonal_adjustment": "Seasonally Adjusted",
+      "geography": "United States",
+      "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+      "snapshot_id": null,
+      "vintage_date": null
+    }
+  ]
+}

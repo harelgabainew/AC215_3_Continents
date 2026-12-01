@@ -1,0 +1,128 @@
+{
+  "fingerprint": "916a89369e9e43adbd2dbd704956f763a670b17ba779c1fa1e78be37e8a99643",
+  "catalog": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+  "cases": [
+    {
+      "id": "control-headline",
+      "partition": "development",
+      "source": {
+        "id": "claim",
+        "text": "US inflation hits highest since May after prices climb 3.8% over the last year"
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "official-002-raw",
+      "partition": "development",
+      "source": {
+        "id": "claim",
+        "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+      },
+      "reference_date": "2024-03-08",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "control-compound-level",
+      "partition": "development",
+      "source": {
+        "id": "claim",
+        "text": "The US unemployment rate rose by 0.2 percentage point to 3.9 percent in February 2024."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "control-false-level",
+      "partition": "development",
+      "source": {
+        "id": "claim",
+        "text": "The US unemployment rate was 95 percent in April 2020."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "control-revision",
+      "source": {
+        "id": "claim",
+        "text": "The January 2024 unemployment rate was revised down by 0.1 percentage point in the February release."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "reserved-01",
+      "partition": "reserved_authored",
+      "source": {
+        "id": "claim",
+        "text": "Industrial production fell by 0.5 percent to 101.2 in September 2024."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "reserved-02",
+      "partition": "reserved_authored",
+      "source": {
+        "id": "claim",
+        "text": "The federal funds rate was above the unemployment rate in July 2023."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "reserved-03",
+      "partition": "reserved_authored",
+      "source": {
+        "id": "claim",
+        "text": "Retail sales rose 1.2 percent in November, the largest monthly increase since March."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "reserved-04",
+      "partition": "reserved_authored",
+      "source": {
+        "id": "claim",
+        "text": "Real disposable personal income did not fall between January 2021 and February 2021."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "reserved-05",
+      "partition": "reserved_authored",
+      "source": {
+        "id": "claim",
+        "text": "The price of eggs in US cities reached $4.00 per dozen in January 2023."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    },
+    {
+      "id": "reserved-06",
+      "partition": "reserved_authored",
+      "source": {
+        "id": "claim",
+        "text": "Labor force participation among women aged 25 to 54 was 80 percent in June 2024."
+      },
+      "reference_date": "2026-11-30",
+      "time_zone": "UTC",
+      "context": []
+    }
+  ],
+  "evidence_class": "fresh local providers through actual HTTP routes and worker; simulated answers",
+  "baseline": "Prior original-image compound receipt retained separately; no fresh false legacy baseline was run"
+}

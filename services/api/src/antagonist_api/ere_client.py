@@ -14,6 +14,11 @@ from antagonist_contracts.ere import (
     EREHistoricalRequest,
     EREHistoricalResponse,
 )
+from antagonist_contracts.ere_model import (
+    EREModelAssessment,
+    EREModelRequest,
+    EREModelResponse,
+)
 
 from .id_tokens import (
     AUTH_MODES,
@@ -43,6 +48,8 @@ def timeout_from_env(value):
 
 
 def _outcome(request, status, code, message):
+    if isinstance(request, EREModelRequest):
+        return EREModelResponse(status=status, code=code, message=message)
     if isinstance(request, EREHistoricalRequest):
         return EREHistoricalResponse(status=status, code=code, message=message)
     return EREResponse(**{field: getattr(request, field) for field in REFERENCE_FIELDS},
@@ -50,7 +57,7 @@ def _outcome(request, status, code, message):
 
 
 class EREClient:
-    def __init__(self, base_url=None, *, transport=None, timeout=DEFAULT_TIMEOUT_SECONDS, clock=monotonic, auth=None, on_demand=False):
+    def __init__(self, base_url=None, *, transport=None, timeout=DEFAULT_TIMEOUT_SECONDS, clock=monotonic, auth=None, on_demand=False, model_context=False):
         if not 0 < timeout <= MAX_TIMEOUT_SECONDS:
             raise ValueError(f"ERE timeout must be greater than zero and at most {MAX_TIMEOUT_SECONDS} seconds")
         if auth and auth not in AUTH_MODES:
@@ -67,6 +74,7 @@ class EREClient:
         self.transport, self.timeout, self.clock = transport, timeout, clock
         self.auth = auth or None
         self.on_demand = on_demand
+        self.model_context = model_context
         # (token, monotonic refresh time). Replaced as one tuple, so concurrent
         # callers at worst refresh twice; no lock is bound to a single event loop.
         self._token_cache = None
@@ -91,7 +99,7 @@ class EREClient:
         self._token_cache = (token, self.clock() + cache_seconds(token))
         return token
 
-    def analyze(self, request: ERERequest | EREHistoricalRequest, *, deadline=None, cancel_event=None):
+    def analyze(self, request: ERERequest | EREHistoricalRequest | EREModelRequest, *, deadline=None, cancel_event=None):
         """Synchronous pipeline boundary; async callers must use analyze_async."""
         try:
             asyncio.get_running_loop()
@@ -99,13 +107,14 @@ class EREClient:
             return asyncio.run(self.analyze_async(request, deadline=deadline, cancel_event=cancel_event))
         raise RuntimeError("An event loop is running; await EREClient.analyze_async instead")
 
-    async def analyze_async(self, request: ERERequest | EREHistoricalRequest, *, deadline=None, cancel_event=None):
+    async def analyze_async(self, request: ERERequest | EREHistoricalRequest | EREModelRequest, *, deadline=None, cancel_event=None):
         """Apply one wall-clock deadline and interrupt pending reads on cancellation."""
         started = self.clock()
         deadline = min(deadline, started + self.timeout) if deadline is not None else started + self.timeout
-        live = isinstance(request, EREHistoricalRequest)
-        payload = request.model_dump(mode="json", include={"target", "predictor"} if live else None)
-        path = f"/api/{'v2' if live else 'v1'}/relationships/analyze"
+        model_context = isinstance(request, EREModelRequest)
+        live = model_context or isinstance(request, EREHistoricalRequest)
+        payload = request.model_dump(mode="json", include={"target", "predictors"} if model_context else {"target", "predictor"} if live else None)
+        path = f"/api/{'v3' if model_context else 'v2' if live else 'v1'}/relationships/analyze"
 
         def check_budget():
             if cancel_event is not None and cancel_event.is_set():
@@ -155,6 +164,11 @@ class EREClient:
                     failure = check_budget()
                     if failure is not None:
                         return failure
+                    if model_context:
+                        fitted = EREModelResponse.model_validate_json(raw)
+                        if response.status_code != 200 and fitted.status not in ("error", "unavailable"):
+                            raise ValueError("Invalid model ERE failure response")
+                        return EREModelAssessment(request=request, response=fitted).response
                     if isinstance(request, EREHistoricalRequest):
                         historical = EREHistoricalResponse.model_validate_json(raw)
                         if response.status_code != 200 and historical.status not in ("error", "unavailable"):
@@ -220,7 +234,7 @@ class EREClient:
                 "analysis_id": request.analysis_id, "link_id": request.link_id,
                 "status": result.status if result is not None else "error",
                 "reason_code": result.code if result is not None else "internal_error",
-                "http_status": http_status,
+                "http_status": http_status, "route": "v3" if model_context else "v2" if live else "v1",
                 "duration_ms": round((self.clock() - started) * 1000),
             })
         return result

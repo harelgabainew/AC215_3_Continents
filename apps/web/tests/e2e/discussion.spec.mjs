@@ -11,6 +11,7 @@ import {
   discussionJob,
   discussionRequest,
   completedDiscussion,
+  role,
 } from '../discussion-fixtures.mjs';
 
 async function open(page, cap = capabilities) {
@@ -22,6 +23,9 @@ async function open(page, cap = capabilities) {
   );
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Enter separately', exact: true })
+    .click();
   await expect(
     page.getByText(
       cap.enabled
@@ -161,6 +165,10 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   page,
 }) => {
   const job = completedDiscussion();
+  job.result.roles.arbiter.conclusion.push({
+    text: 'The asserted relationship has its own assessment.',
+    citation_ids: ['relationship:post:L1'],
+  });
   job.result.sources[0].analysis.argument.status = 'partial';
   job.result.sources[0].analysis.argument.uncertainties = [
     'groups:coverage',
@@ -186,9 +194,8 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   ).toBeVisible();
   const beforeReload = readinessCalls;
   await page.reload();
-  await expect(
-    page.getByRole('tab', { name: 'Discussion', exact: true }),
-  ).toHaveAttribute('aria-selected', 'true');
+  // The input tabs can disappear before restoration finishes on mobile.
+  // Assert the restored job, not that transient input screen.
   await expect(
     page.getByRole('heading', { name: 'Analysis complete', exact: true }),
   ).toBeVisible();
@@ -236,19 +243,62 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await expect(
     page.getByRole('region', { name: 'Arbiter assessment' }),
   ).toBeVisible();
+  const roleCards = page.locator('.discussion-role');
+  await expect(roleCards).toHaveCount(3);
+  await expect(roleCards.nth(0)).toHaveAttribute(
+    'aria-label',
+    'Arbiter assessment',
+  );
+  await expect(roleCards.nth(1)).toHaveAttribute(
+    'aria-label',
+    'Supporting case',
+  );
+  await expect(roleCards.nth(2)).toHaveAttribute('aria-label', 'Opposing case');
+  const arbiter = page.getByRole('region', { name: 'Arbiter assessment' });
+  const sourceLink = arbiter.getByRole('button', {
+    name: 'View Post author · Main post · Original statement',
+    exact: true,
+  });
+  await sourceLink.focus();
+  await expect(sourceLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(arbiter.locator('summary').first()).toBeFocused();
   await page
-    .getByRole('button', { name: 'Inspect source:post', exact: true })
+    .getByRole('button', {
+      name: 'View Post author · Main post · Original statement',
+      exact: true,
+    })
     .first()
     .click();
   await expect(page.getByRole('dialog')).toContainText(
     'Source assertion: this establishes what the participant said',
   );
+  await page
+    .getByRole('dialog')
+    .getByText('Citation details', { exact: true })
+    .click();
+  await expect(
+    page.getByRole('dialog').getByText('source:post', { exact: true }),
+  ).toBeVisible();
   await page.keyboard.press('Escape');
   await page
-    .getByRole('button', { name: 'Inspect claim:post:C1', exact: true })
+    .getByRole('button', {
+      name: 'View Post author · Main post · Check 1',
+      exact: true,
+    })
     .first()
     .click();
   await expect(page.getByRole('dialog')).toContainText('Consumer Price Index');
+  await page.keyboard.press('Escape');
+  await arbiter
+    .getByRole('button', {
+      name: 'View Post author · Main post · Relationship 1',
+      exact: true,
+    })
+    .click();
+  await expect(page.getByRole('dialog')).toContainText(
+    'Relationship validity remains unassessed',
+  );
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   const dimensions = await page.evaluate(() => ({
@@ -282,6 +332,55 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   );
   expect(submits).toBe(1);
 });
+
+for (const status of ['pending', 'unavailable']) {
+  test(`arbiter stays first and honest when its report is ${status}`, async ({
+    page,
+  }) => {
+    const job = completedDiscussion();
+    job.status = status === 'pending' ? 'running' : 'partial';
+    job.result.roles.arbiter = role('arbiter', status);
+    const stage = job.stages.find((s) => s.id === 'arbiter');
+    stage.status = status === 'pending' ? 'pending' : 'skipped';
+    stage.attempts = 0;
+    stage.error_code = status === 'pending' ? null : 'synthesis_disabled';
+    await page.route('**/api/v1/discussions', (route) =>
+      route.fulfill({ status: 202, json: job }),
+    );
+    await page.route(`**/api/v1/discussions/${job.job_id}`, (route) =>
+      route.fulfill({ json: job }),
+    );
+    await open(page, { ...capabilities, synthesis_enabled: true });
+    await fill(page);
+    await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+    await expect(
+      page.getByRole('heading', {
+        name:
+          status === 'pending'
+            ? 'Analyzing the discussion'
+            : 'Analysis finished with gaps',
+        exact: true,
+      }),
+    ).toBeVisible();
+    await page
+      .getByRole('navigation', { name: 'Discussion workflow' })
+      .getByRole('button', { name: 'Perspectives', exact: true })
+      .click();
+    const first = page.locator('.discussion-role').first();
+    await expect(first).toHaveAttribute('aria-label', 'Arbiter assessment');
+    await expect(first).toContainText(
+      status === 'pending'
+        ? 'No report has been completed'
+        : 'This report is unavailable',
+    );
+    await expect(
+      first.getByText('AI-generated interpretation', { exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole('region', { name: 'Supporting case' }),
+    ).toContainText('Factual results do not establish');
+  });
+}
 test('invalid status response cannot replace verified evidence or create generated prose', async ({
   page,
 }) => {

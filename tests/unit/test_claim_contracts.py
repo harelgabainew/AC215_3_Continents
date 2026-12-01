@@ -975,7 +975,7 @@ def test_published_schema_enum_vocabularies_are_complete():
         ("VerificationCheck", "operator"): {
             "higher", "lower", "same", "above", "below", "equal", "about", "more", "less",
         },
-        ("VerificationCheck", "kind"): {"compare", "cross", "value", "change"},
+        ("VerificationCheck", "kind"): {"compare", "cross", "value", "change", "range_high", "range_low"},
         ("VerificationCheck", "measure"): {"absolute", "percent", "pp", "percent_or_pp"},
         ("VerificationMetric", "transform"): {"level", "yoy"},
         ("RerankingInfo", "status"): {

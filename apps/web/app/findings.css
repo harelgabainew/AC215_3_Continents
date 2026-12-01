@@ -1,0 +1,143 @@
+/* Approved option A. Scoped to report screens; input and evidence retain their layout. */
+.discussion-results .discussion-role.finding-card,
+.claim-assessment .finding-card {
+  display: block;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  margin: 0 0 20px;
+}
+.discussion-results .discussion-role.finding-lead,
+.claim-assessment .finding-lead {
+  border-top: 3px solid #344941;
+}
+.finding-card .finding-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.finding-card .finding-eyebrow {
+  color: #737b84;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.finding-card-heading .finding-eyebrow {
+  margin: 0;
+}
+.finding-card h2.finding-title,
+.finding-card > h2 {
+  color: #25282c;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  margin-bottom: 16px;
+}
+.finding-case h2.finding-title {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.finding-card .finding-copy {
+  color: #535e66;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin: 0 0 12px;
+}
+.finding-card .finding-section-label {
+  margin: 22px 0 8px;
+}
+.finding-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin: 20px 0;
+  color: #66717b;
+  font-size: 0.78rem;
+}
+.finding-metrics strong {
+  color: #303b43;
+  font-weight: 600;
+}
+.finding-card .finding-details {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: 18px;
+  color: #66717b;
+  font-size: 0.8rem;
+}
+.finding-details > summary,
+.finding-original > summary {
+  cursor: pointer;
+}
+.finding-details[open] > summary {
+  margin-bottom: 18px;
+}
+.finding-details .citation-row {
+  margin-top: 14px;
+  gap: 10px 16px;
+}
+.finding-details .finding-provenance {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.finding-provenance p {
+  font-size: 0.78rem;
+  margin-top: 10px;
+}
+.claim-assessment .finding-original,
+.discussion-results .finding-original {
+  padding: 18px 22px;
+  margin: 18px 0;
+  color: #66717b;
+  font-size: 0.85rem;
+}
+.finding-original blockquote {
+  margin: 16px 0 0;
+  color: #303b43;
+  line-height: 1.65;
+}
+.finding-card .case-coverage {
+  margin-top: 18px;
+}
+.discussion-results .discussion-cases:has(.finding-card) {
+  gap: 18px;
+}
+.discussion-results .finding-card {
+  min-width: 0;
+}
+.finding-card .case-check-summary {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-bottom: 18px;
+}
+.finding-card .case-coverage > details {
+  font-size: 0.8rem;
+}
+.finding-card .evidence-coverage {
+  margin: 16px 0;
+}
+@media (max-width: 760px) {
+  .discussion-results .discussion-role.finding-card,
+  .claim-assessment .finding-card {
+    padding: 21px;
+  }
+  .finding-card h2.finding-title,
+  .finding-card > h2 {
+    font-size: 1.3rem;
+  }
+  .finding-case h2.finding-title {
+    font-size: 1.1rem;
+  }
+  .finding-card .finding-card-heading {
+    flex-wrap: wrap;
+  }
+}

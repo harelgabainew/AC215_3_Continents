@@ -35,6 +35,8 @@ def create_app(
     allowed_origins: list[str] | None = None,
     discussion_settings=None,
     discussion_repository=None,
+    preparation_repository=None,
+    preparation_enabled=None,
 ) -> FastAPI:
     app = FastAPI(title="The Antagonist", version="0.1.0")
     app.state.pipeline = pipeline if pipeline is not None else ArgumentPipeline()
@@ -44,6 +46,8 @@ def create_app(
         authenticator if authenticator is not None else Authenticator(AuthSettings.from_env())
     )
     add_request_logging(app, frozenset({"/api/v1/health", "/api/v1/ready"}))
+    from .routes.preparations import install_preparation_routes
+    install_preparation_routes(app, repository=preparation_repository, enabled=preparation_enabled, settings=discussion_settings)
     origins = cors_origins() if allowed_origins is None else allowed_origins
     if origins:
         # Bearer tokens, not cookies, so credentials stay off.

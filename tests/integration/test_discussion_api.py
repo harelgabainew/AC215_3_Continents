@@ -1,3 +1,5 @@
+from datetime import UTC, datetime, timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -17,6 +19,53 @@ def app(tmp_path, **overrides):
 
 def payload():
     return {"main_post": {"id": "post", "author": "A", "text": "Invest in education."}, "comments": [], "time_zone": "UTC"}
+
+
+@pytest.mark.parametrize("version", ["discussion-1.0", "discussion-2.0"])
+def test_daily_limit_is_not_busy_and_rejection_preserves_usage(tmp_path, version):
+    application = app(tmp_path, preparation_enabled=True)
+    repo = application.state.discussion_repository
+    now = datetime(2026, 11, 30, 23, 58, 59, 500000, tzinfo=UTC)
+    repo.clock = lambda: now
+    before = {"active": {}, "day": "2026-11-30", "daily_jobs": 25,
+              "usage": {"generation_calls": 49, "output_tokens": 336505}}
+    repo.documents.transact(["admission"], lambda _: ({"admission": before}, None))
+    client = TestClient(application)
+    request = {**payload(), "schema_version": version}
+    if version == "discussion-2.0":
+        request["facts_only"] = True
+    headers = {"Idempotency-Key": "daily-capacity-test"}
+    response = client.post("/api/v1/discussions", json=request, headers=headers)
+    assert response.status_code == 429
+    assert response.json()["error"]["code"] == "DISCUSSION_DAILY_LIMIT"
+    assert "00:00 UTC" in response.json()["error"]["message"]
+    assert response.headers["Retry-After"] == "61"
+    assert repo.documents.read("admission") == before
+    assert not repo.candidates()
+    # A short wait cannot restore daily admission; the normal UTC day boundary can.
+    now += timedelta(seconds=30)
+    assert client.post("/api/v1/discussions", json=request, headers=headers).status_code == 429
+    assert repo.documents.read("admission") == before
+    now += timedelta(seconds=31)
+    assert client.post("/api/v1/discussions", json=request, headers=headers).status_code == 202
+
+
+def test_open_job_and_global_busy_have_distinct_codes(tmp_path):
+    application = app(tmp_path, max_active_jobs=1)
+    repo = application.state.discussion_repository
+    client = TestClient(application)
+    response = client.post("/api/v1/discussions", json=payload(), headers={"Idempotency-Key": "first-capacity-test"})
+    assert response.status_code == 202
+    response = client.post("/api/v1/discussions", json=payload(), headers={"Idempotency-Key": "second-capacity-test"})
+    assert response.json()["error"]["code"] == "USER_JOB_LIMIT"
+    assert response.headers["Retry-After"] == "30"
+    saved = repo.documents.read("admission")
+    for entry in saved["active"].values():
+        entry["owner"] = "different-user"
+    repo.documents.transact(["admission"], lambda _: ({"admission": saved}, None))
+    response = client.post("/api/v1/discussions", json=payload(), headers={"Idempotency-Key": "third-capacity-test"})
+    assert response.json()["error"]["code"] == "DISCUSSION_CAPACITY"
+    assert repo.documents.read("admission") == saved
 
 
 def test_create_poll_cancel_and_conflict(tmp_path):

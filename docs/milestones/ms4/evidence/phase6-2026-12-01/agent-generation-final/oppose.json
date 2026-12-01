@@ -1,0 +1,47 @@
+{
+  "report_version": "case-3",
+  "headline": {
+    "text": "No opposing case was assigned.",
+    "citation_ids": [
+      "source:post",
+      "source:a",
+      "source:b",
+      "source:c",
+      "source:d"
+    ]
+  },
+  "status": "completed",
+  "role": "oppose",
+  "summary": [
+    {
+      "text": "The current stance assignments do not identify participants for this case. Other views remain available in the original comments.",
+      "citation_ids": [
+        "source:post",
+        "source:a",
+        "source:b",
+        "source:c",
+        "source:d"
+      ]
+    }
+  ],
+  "contributions": [],
+  "conclusion": [
+    {
+      "text": "This does not mean everyone agrees. Uncertain and mixed positions remain visible in the discussion details.",
+      "citation_ids": [
+        "source:post",
+        "source:a",
+        "source:b",
+        "source:c",
+        "source:d"
+      ]
+    }
+  ],
+  "model": "deterministic-coverage",
+  "prompt_version": "discussion-cases-13",
+  "error_code": null,
+  "evidence_revision": "103379ec2dcc48adc6ffcf1e97dad4720474578b0061e7535f0f1e873ad9e864",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "semantic_status": "not_evaluated"
+}

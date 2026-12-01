@@ -161,7 +161,9 @@ def _aggregate(rows, variable, frequency):
         if pd.MultiIndex.from_arrays([native_periods.year, half_year]).has_duplicates:
             raise EREDataError("duplicate_period", f"{variable.series_id} has duplicate semiannual periods.")
     groups = values.groupby(dates.to_period(period))
-    aggregated = groups.last() if variable.stock_flow == "stock" else groups.sum(min_count=1)
+    # last() skips nulls and can silently substitute an older stock observation.
+    # Preserve the actual terminal row, including an explicitly missing value.
+    aggregated = groups.agg(lambda group: group.iloc[-1]) if variable.stock_flow == "stock" else groups.sum(min_count=1)
     expected = {("M", "Q"): 3, ("M", "Y"): 12, ("Q", "Y"): 4, ("SA", "Y"): 2}
     count = expected.get((native, period))
     if count is not None:

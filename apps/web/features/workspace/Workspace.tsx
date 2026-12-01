@@ -9,8 +9,29 @@ import AccountControl from '@/features/auth/AccountControl';
 import InputScreen from '@/features/input/InputScreen';
 import DiscussionLiveWorkspace from '@/features/discussion/DiscussionLiveWorkspace';
 import { useWorkspace } from '@/state/use-workspace';
+import { useEffect, useState } from 'react';
+import { claimWorkflow } from '@/api/preparation-client';
+import PreparationWorkspace from '@/features/input/PreparationWorkspace';
 export default function Workspace() {
   const workspace = useWorkspace();
+  const [preparation, setPreparation] = useState<
+    'legacy' | 'prepared' | 'evidence' | null
+  >(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    claimWorkflow(
+      controller.signal,
+      new URLSearchParams(window.location.search).has('preparation'),
+    ).then(
+      (value) => {
+        if (!controller.signal.aborted) setPreparation(value);
+      },
+      () => {
+        if (!controller.signal.aborted) setPreparation('legacy');
+      },
+    );
+    return () => controller.abort();
+  }, []);
   const {
     mode,
     step,
@@ -89,6 +110,16 @@ export default function Workspace() {
         )}
         {mode === 'discussion_live' ? (
           <DiscussionLiveWorkspace workspace={workspace} />
+        ) : mode === 'claim' && preparation === null ? (
+          <output>Connecting…</output>
+        ) : mode === 'claim' && preparation !== 'legacy' ? (
+          <PreparationWorkspace
+            workspace={workspace}
+            evidenceFirst={preparation === 'evidence'}
+            onExit={() => {
+              if (preparation !== 'evidence') setPreparation('legacy');
+            }}
+          />
         ) : step === 0 ? (
           <InputScreen workspace={workspace} stepper={stepper} />
         ) : mode === 'claim' && liveAnalysis ? (

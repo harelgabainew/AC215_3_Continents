@@ -1,0 +1,11 @@
+{
+  "id": "official-002-raw",
+  "partition": "development",
+  "source": {
+    "id": "claim",
+    "text": "The unemployment rate rose by 0.2 percentage point to 3.9 percent in February"
+  },
+  "reference_date": "2024-03-08",
+  "time_zone": "UTC",
+  "context": []
+}

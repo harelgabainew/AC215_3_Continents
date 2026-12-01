@@ -1,0 +1,16 @@
+# Local Phase 3 opt-in. Use after compose.discussion.yaml (and compose.vertex.yaml
+# plus compose.preparation.vertex.yaml for a Vertex proposer). Cloud stays disabled.
+services:
+  api:
+    environment:
+      CLAIM_PREPARATION_ENABLED: "true"
+  claim_preparation_worker:
+    extends:
+      file: compose.discussion.yaml
+      service: discussion_worker
+    profiles: [preparation]
+    command: ["python", "-m", "antagonist_api.preparation.runtime"]
+    environment:
+      CLAIM_PREPARATION_ENABLED: "true"
+    healthcheck:
+      disable: true

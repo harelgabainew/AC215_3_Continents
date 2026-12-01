@@ -1,0 +1,59 @@
+{
+  "auth-token-probe.log": [
+    {
+      "mode": "timeout",
+      "settledAfter80ms": false,
+      "resultAfterTokenSettled": "ApiTimeoutError",
+      "fetchCalls": 0
+    },
+    {
+      "mode": "cancel",
+      "settledAfter80ms": false,
+      "resultAfterTokenSettled": "AbortError",
+      "fetchCalls": 0
+    }
+  ],
+  "storage-probe.log": {
+    "synthetic_store_delay_seconds": 0.25,
+    "timer_requested_seconds": 0.01,
+    "timer_observed_seconds": 0.2686,
+    "stopped_before_persistence": "AUDIT_STOP"
+  },
+  "aggregation-probe.log": {
+    "input": [
+      {
+        "date": "2020-01-30",
+        "value": 123.0
+      },
+      {
+        "date": "2020-01-31",
+        "value": null
+      }
+    ],
+    "legacy_month_value": 123.0,
+    "model_month_value": 123.0,
+    "missing_final_value_preserved": false
+  },
+  "deadline-probes.log": {
+    "partial_argument": {
+      "internally_completed_verdicts": [
+        "REFUTED"
+      ],
+      "returned_response": false,
+      "error": "DependencyUnavailable"
+    },
+    "slow_observation_response": {
+      "absolute_allowance_seconds": 0.08,
+      "elapsed_seconds": 0.3711,
+      "http_status": 200,
+      "error": null
+    }
+  },
+  "scope": "Fresh controlled negative probes against the fixed candidate. No production edits, cloud writes or paid provider calls. Inherited failure paths remain; these are not passing acceptance checks.",
+  "reproduction_scripts": {
+    "artifacts\\merge-audit-2026-12-01\\auth_probe.mjs": "7f77d4ada882371f85ff1181ee07cacebf1037d8459d8cb067497aa083fdc960",
+    "artifacts\\merge-audit-2026-12-01\\storage_probe.py": "d46ec14fbbf38239ff7da34be0c0ce57d382232b6602fe6209405a5f0399c05f",
+    "artifacts\\merge-audit-2026-12-01\\aggregation_probe.py": "d02ede473a44d243fa388d5e921cd1c9283a42156b852fe50901e8bf526af452",
+    "artifacts\\merge-audit-2026-12-01\\deadline_probes.py": "2061b40d7bca3d04c1d485dd662ece39e808593b89fa668671d74509c6f30082"
+  }
+}

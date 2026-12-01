@@ -1,0 +1,25 @@
+node : node:internal/modules/run_main:105
+At line:2 char:210
++ ... EXITCODE }; node docs/milestones/ms4/evidence/phase1-2026-11-30/captu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:105:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_EMPTY_RESPONSE at http://127.0.0.1:4176/
+Call log:
+[2m  - navigating to "http://127.0.0.1:4176/", waiting until "load"[22m
+
+    at openPage (C:\Users\gabai\OneDrive\Desktop\school\HARVARD FINAL\Practical Data 
+Science\the-antagonist\docs\milestones\ms4\evidence\phase1-2026-11-30\capture-baseline.mjs:43:14)
+    at async file:///C:/Users/gabai/OneDrive/Desktop/school/HARVARD%20FINAL/Practical%20Data%20Science/the-antagonist/d
+ocs/milestones/ms4/evidence/phase1-2026-11-30/capture-baseline.mjs:83:29 {
+  log: [
+    '  - navigating to "http://127.0.0.1:4176/", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.3.0

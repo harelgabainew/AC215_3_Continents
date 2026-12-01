@@ -164,3 +164,27 @@ def test_retrieval_deadline_bounds_each_lookup(monkeypatch):
     )
     with pytest.raises(DependencyUnavailable, match="budget"):
         SeriesRetriever(deadline=monotonic() - 1).retrieve("UNRATE rose")
+
+
+@pytest.mark.parametrize("text,forbidden", [
+    ("PCE price index rose 0.3 percent.", "PCE"),
+    ("Real gross domestic product (GDP) rose.", "GDP"),
+])
+def test_prose_acronyms_do_not_force_conflicting_id_lookup(monkeypatch, text, forbidden):
+    calls = []
+    def search(self, query, top_k):
+        calls.append(query)
+        return []
+    monkeypatch.setattr(SeriesRetriever, "_search", search)
+    SeriesRetriever().retrieve(text)
+    assert calls[0] == text and forbidden not in calls[1:]
+
+
+def test_intentional_id_still_requests_actual_record(monkeypatch):
+    calls = []
+    def search(self, query, top_k):
+        calls.append(query)
+        return []
+    monkeypatch.setattr(SeriesRetriever, "_search", search)
+    SeriesRetriever().retrieve("Real GDP, series id: GDP, increased.")
+    assert "GDP" in calls

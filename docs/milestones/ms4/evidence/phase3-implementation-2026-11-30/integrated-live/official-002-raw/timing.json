@@ -1,0 +1,20 @@
+{
+  "case": "official-002-raw",
+  "id": "ded98c76d92ea6b407200bd2065b29c8",
+  "status": "completed",
+  "elapsed_seconds": 15.125769063000917,
+  "usage": {
+    "generation_calls": 1,
+    "input_tokens": 7138,
+    "output_tokens": 1883,
+    "jev_calls": 1,
+    "fred_requests": 3
+  },
+  "error": null,
+  "counts": {
+    "jev": 1,
+    "retrieval": 1,
+    "generation": 1,
+    "fred": 2
+  }
+}

@@ -225,7 +225,7 @@ def test_annual_fetch_uses_two_bounded_windows(monkeypatch, candidate):
             },
         )
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr("antagonist_api.observations.observation_get", get)
     assert len(ObservationClient("test").observations(claim)) == 24
     assert [(p["observation_start"], p["observation_end"]) for p in calls] == [
         ("2023-01-01", "2023-12-01"),

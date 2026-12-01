@@ -1,0 +1,232 @@
+
+> antagonist-web@0.1.0 check
+> npm run contracts:check && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build
+
+
+> antagonist-web@0.1.0 contracts:check
+> node scripts/contracts.mjs --check
+
+
+> antagonist-web@0.1.0 format:check
+> oxfmt --check
+
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 331ms on 102 files using 32 threads.
+
+> antagonist-web@0.1.0 lint
+> oxlint --deny-warnings
+
+
+> antagonist-web@0.1.0 typecheck
+> tsc --noEmit
+
+
+> antagonist-web@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+✔ example deduplicates repeated claims while preserving every source (6.45ms)
+✔ unknown and adversarial inputs never borrow fixture evidence (0.6649ms)
+✔ edits invalidate previous evidence and calculations (0.4155ms)
+✔ percentage points and relative percent changes remain distinct (0.3504ms)
+✔ both cases receive identical evidence and cannot cite excluded evidence (0.6395ms)
+✔ custom propositions do not inherit unrelated scripted advocacy (0.311ms)
+✔ every graph edge has real endpoints and original discussion remains traceable (0.8687ms)
+✔ empty, oversized and excluded analyses abstain (0.6153ms)
+✔ all recorded argument responses satisfy the browser contract and render (86.3367ms)
+✔ mixed factual results remain separate from the relationship (5.3639ms)
+✔ selected C2 evidence never shows C1 calculation or metric (5.7349ms)
+✔ zero claims, overflow and an unresolved claim remain usable without dummy results (9.3976ms)
+✔ reject invalid graph spans, references, orphan results and fabricated passed gates (1.4331ms)
+✔ passed gates reject unresolved date or subject context (0.5083ms)
+✔ original wording and a safe source remain visible after parent edits (10.7334ms)
+✔ extraction error is explicit and creates no factual verdict (3.4801ms)
+✔ requests stay same-origin until a base URL is configured (44.6944ms)
+✔ the Authorization header is sent only with a token provider (2.158ms)
+✔ readiness also carries the token (0.9484ms)
+✔ 401 asks the user to sign in again and notifies the gate (2.0277ms)
+✔ 403 explains the account is not allowed without ending the session (4.1984ms)
+✔ a missing token ends the session before any request is sent (1.1432ms)
+✔ a failing token provider is a retryable request error (0.8771ms)
+✔ cancellation and deadlines still apply while the token is pending (1.7109ms)
+✔ a missing app-config.json keeps same-origin requests without sign-in (0.9757ms)
+✔ a valid app-config.json sets the API origin and Firebase project (0.9673ms)
+▶ an existing but invalid app-config.json fails closed
+  ✔ 0 (0.7216ms)
+  ✔ 1 (0.4943ms)
+  ✔ 2 (0.5026ms)
+  ✔ 3 (0.4854ms)
+  ✔ 4 (0.401ms)
+  ✔ 5 (0.3235ms)
+  ✔ 6 (0.2218ms)
+  ✔ 7 (0.2187ms)
+  ✔ 8 (0.3731ms)
+  ✔ 9 (0.2695ms)
+  ✔ 10 (0.1796ms)
+  ✔ 11 (0.1494ms)
+✔ an existing but invalid app-config.json fails closed (5.7586ms)
+✔ sign-in errors are explained, except when the user closes the popup (0.2222ms)
+✔ the gate renders nothing until configuration loads, then the header is unchanged without sign-in (433.7498ms)
+✔ live browser evaluation cannot forward labels or prior answers from a case file (2.5775ms)
+✔ live browser evaluation requires an explicit opt-in and rejects remote targets before browser launch (3.3028ms)
+✔ live browser case selection rejects ambiguous identities and forward reply links (0.4169ms)
+✔ finished jobs never read as still processing (5.6357ms)
+✔ a partial job names synthesis being off once, not as skipped steps (1.5185ms)
+✔ a partial job with every step done explains the incomplete results (0.7752ms)
+✔ a partial job without a known cause still says it finished (0.5396ms)
+✔ discussion contracts preserve complete sources and accept partial facts or complete role receipts (18.1731ms)
+✔ request validation rejects reply graph defects, excessive input, unknown fields and invalid calendars (1.0367ms)
+✔ browser guard rejects wrong ownership, spans, factual receipts, role provenance and citation claims (5.5194ms)
+✔ job receipts require all ordered stages and truthful completion and time context (5.3367ms)
+✔ Unicode mention offsets are code points and unbound relationships cannot acquire attributed citations (21.1455ms)
+✔ monotonic revision guard cannot install stale, changed-input or cross-job polls (0.7171ms)
+✔ progressive source evidence advances until assembly then freezes for role generation (0.4386ms)
+✔ eligible ERE remains source-local context and malformed nested statistical evidence is rejected (11.7786ms)
+✔ live discussion cannot use demo edit state or accept single-claim receipts (0.2481ms)
+✔ render retains every source, distinct facts, all relationships, unavailable synthesis and inert text (21.1992ms)
+✔ completed processing retains nested extraction uncertainty without changing factual verdicts (15.5427ms)
+✔ discussion transport uses authorized job endpoints and preserves source payloads (19.0944ms)
+✔ discussion client rejects a foreign job or input and never falls back after HTTP failure (2.2753ms)
+✔ contextual selection preserves two supported claims and an unassessed inference (38.6966ms)
+✔ service failure and unsupported outcomes keep factual results available (3.9746ms)
+✔ reject unsafe or mismatched diagnostic envelopes without accepting causal claims (4.4346ms)
+✔ validate every displayed statistical field and model-selection invariant (8.1113ms)
+✔ compare BIC without rounding away decimal precision (0.5789ms)
+✔ stated increase or decrease does not change the mapped economic metric (0.3522ms)
+✔ local blocked, unsupported and unavailable assessments need no envelope (2.3747ms)
+✔ digit grouping keeps every digit and the sign (1.4502ms)
+✔ period labels follow the series frequency (27.6112ms)
+✔ two observations of one series give a plain reading; the change only for change checks (9.2841ms)
+✔ other shapes fall back to the full evidence (0.4962ms)
+✔ plain verdict sentences only for decided, calculated checks (0.3077ms)
+✔ historical reference date and time zone travel with the claim (35.8276ms)
+▶ analysis and readiness deadlines abort requests with a distinct retryable error
+  ✔ 330000 (31.2395ms)
+  ✔ 180000 (1.3796ms)
+✔ analysis and readiness deadlines abort requests with a distinct retryable error (33.5985ms)
+✔ the deadline also covers a stalled response body (1.1178ms)
+✔ completed requests release their deadline and cancelled requests never start (2.1196ms)
+✔ submits only one trimmed claim to the same-origin API and preserves the response (2.0471ms)
+✔ an unresolved claim is a successful receipt, not a request error or a demo verdict (1.1577ms)
+✔ annual analyses retain all observations and decimal strings (1.6892ms)
+✔ empty and oversized claims never leave the browser (0.513ms)
+▶ HTTP errors remain request failures and never become fixture analyses
+  ✔ 422 (1.0961ms)
+  ✔ 501 (0.5083ms)
+  ✔ 503 (0.4922ms)
+  ✔ 502 (0.535ms)
+  ✔ 504 (0.5819ms)
+  ✔ 500 (0.4512ms)
+✔ HTTP errors remain request failures and never become fixture analyses (4.5766ms)
+✔ a disconnected service produces a retryable request error (0.5459ms)
+▶ rejects HTML, incompatible contracts, and responses for a different claim
+  ✔ 0 (0.7846ms)
+  ✔ 1 (0.8848ms)
+  ✔ 2 (0.8463ms)
+  ✔ 3 (0.8111ms)
+  ✔ 4 (0.6795ms)
+  ✔ 5 (0.7356ms)
+  ✔ 6 (0.558ms)
+  ✔ 7 (0.5538ms)
+  ✔ 8 (0.5768ms)
+  ✔ 9 (0.5019ms)
+  ✔ 10 (0.6504ms)
+  ✔ 11 (0.5699ms)
+  ✔ 12 (0.516ms)
+✔ rejects HTML, incompatible contracts, and responses for a different claim (11.5608ms)
+✔ cancellation interrupts a pending request instead of returning an error verdict (0.5112ms)
+✔ a response that arrives after cancellation cannot become a successful receipt (0.4225ms)
+▶ readiness requires the service to confirm live mode
+  ✔ {"ready":true,"mode":"live"} (0.4862ms)
+  ✔ {"ready":false,"mode":"live"} (0.3296ms)
+  ✔ {"ready":true,"mode":"fixture"} (0.2237ms)
+✔ readiness requires the service to confirm live mode (1.4989ms)
+✔ resolved dates disclose the clock and do not imply historical vintage data (40.1873ms)
+✔ authoritative outcomes and non-decisions have distinct labels (0.2366ms)
+✔ renders deterministic evidence and separate candidate reranking provenance (4.8007ms)
+✔ rejects malformed reranking provenance while accepting explicit fallback (0.4055ms)
+✔ ambiguous claims show clarification without a fabricated interpretation, evidence or calculation (1.9595ms)
+✔ opinion wording remains an unresolved backend result instead of becoming an opinion classification (2.1564ms)
+✔ missing values, zero and decimal precision are preserved without recomputing (9.4539ms)
+✔ annual means show all 24 observations and link every calculation input (36.3087ms)
+✔ provenance keeps per-observation acquisition and revision metadata (6.5469ms)
+✔ source links allow only web URLs and submitted markup is escaped (7.1358ms)
+✔ extended thresholds disclose their interpretation and reject malformed checks (14.3468ms)
+✔ two-series evidence identifies both series beside their dates (5.8332ms)
+✔ live claim review retains the original controls and compact evidence row (20.5625ms)
+✔ evidence map renders the original source, claim, evidence/calculation and question layout (1.8458ms)
+✔ graph references actual observations, has no dangling edges and does not invent missing evidence (1.0438ms)
+✔ filters distinguish a missing conclusion from a refuted claim (0.1462ms)
+✔ inclusion changes both selected evidence pools without changing verdict or observations (5.1266ms)
+✔ compact summaries retain missing values and annual context without recomputing (0.2299ms)
+✔ Perspectives stays accessible with its controls and accurate backend gaps (3.6534ms)
+✔ mode switches discard evidence and reject late live results (1.5626ms)
+✔ rechecking preserves original input and inclusion while replacing evidence (0.3662ms)
+✔ editing input and starting again cannot retain a previous verdict (0.2233ms)
+✔ a submitted claim waits on Claims & evidence until its result arrives (0.337ms)
+ℹ tests 134
+ℹ suites 0
+ℹ pass 134
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1794.0644
+
+> antagonist-web@0.1.0 build
+> vinext build
+
+
+  vinext build  (Vite 8.1.6)
+
+[1/5] analyze client references...
+[2K
+transforming...✓ 216 modules transformed.
+rendering chunks...
+✓ built in 636ms
+[2/5] analyze server references...
+[2K
+transforming...✓ 375 modules transformed.
+rendering chunks...
+✓ built in 472ms
+[3/5] build rsc environment...
+[2K
+transforming...✓ 213 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 362ms
+[4/5] build client environment...
+[2K
+transforming...✓ 2177 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 1.17s
+[5/5] build ssr environment...
+[2K
+transforming...✓ 378 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 382ms
+[0m  Pre-rendering all routes (output: 'export')...
+[vinext] Production server for prerendering running at http://127.0.0.1:63255
+  Prerendered 2 routes (0 skipped).
+  Discovered 1 CDN warmup path(s).
+[0m
+  Route (app)
+  ─ ○ /
+
+  ○ Static
+
+  ○ Routes marked static were confirmed by speculative prerender (attempted render
+    succeeded without dynamic API usage).
+
+  Build complete. Run `vinext start` to start the production server.
+
+node.exe : Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 76
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Assertion faile...sync.c, line 76:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

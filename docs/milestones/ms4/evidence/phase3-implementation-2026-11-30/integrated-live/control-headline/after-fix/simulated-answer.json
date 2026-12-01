@@ -1,0 +1,7 @@
+{
+  "preparation_id": "a05fdd561219a97d97f8f777906e960b",
+  "expected_revision": 1,
+  "question_id": "C1:confirm_observation_period",
+  "text": "Use US CPI-U all items, not seasonally adjusted (CPIAUCNS). The observation is September 2024. Compare its year-over-year inflation rate with every month from May 2024 through September 2024 inclusive; ties count as highest. The original 3.8% assertion remains unchanged.",
+  "unknown": false
+}

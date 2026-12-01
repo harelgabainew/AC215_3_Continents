@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "preparation_id": {
+      "title": "Preparation Id",
+      "type": "string"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "question_id": {
+      "title": "Question Id",
+      "type": "string"
+    },
+    "text": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "unknown": {
+      "default": false,
+      "title": "Unknown",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "preparation_id",
+    "expected_revision",
+    "question_id",
+    "text"
+  ],
+  "title": "PreparationAnswer",
+  "type": "object"
+}

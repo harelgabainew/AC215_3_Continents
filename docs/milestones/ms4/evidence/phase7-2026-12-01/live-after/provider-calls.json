@@ -1,0 +1,962 @@
+[
+  {
+    "provider": "jev",
+    "stage": "classify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2362,
+      "output_tokens": 428
+    },
+    "seconds": 0.3182602839997344
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 6549,
+      "output_tokens": 1082
+    },
+    "seconds": 0.26950692100035667
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2217,
+      "output_tokens": 289
+    },
+    "seconds": 0.27430173699940497
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 642,
+      "output_tokens": 73
+    },
+    "seconds": 0.32849164199978986
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 6296,
+      "output_tokens": 1082
+    },
+    "seconds": 0.27656496500003414
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1557,
+      "output_tokens": 251
+    },
+    "seconds": 0.2549831209998956
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1540,
+      "output_tokens": 251
+    },
+    "seconds": 0.24022503800006234
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 736,
+      "output_tokens": 87
+    },
+    "seconds": 0.25991533399974287
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1642,
+      "output_tokens": 131
+    },
+    "seconds": 0.26998198099954607
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1699,
+      "output_tokens": 147
+    },
+    "seconds": 0.24039937700035807
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 0.19139556200025254
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8757,
+      "output_tokens": 962
+    },
+    "seconds": 0.27955444300005183
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7281,
+      "output_tokens": 520
+    },
+    "seconds": 0.26900305399976787
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 2.196782881999752
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 1.1599814409992177
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 0.14231072600068728
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8771,
+      "output_tokens": 778
+    },
+    "seconds": 0.301476458000252
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:post",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7774,
+      "output_tokens": 518
+    },
+    "seconds": 0.28265027299948997
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 0.7802370579993294
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 0.7262716929999442
+  },
+  {
+    "provider": "ere",
+    "stage": "verify:post",
+    "status": "returned",
+    "seconds": 0.9835337459999209
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2249,
+      "output_tokens": 377
+    },
+    "seconds": 0.3002737810002145
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 6627,
+      "output_tokens": 1082
+    },
+    "seconds": 0.26415834199997335
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2379,
+      "output_tokens": 305
+    },
+    "seconds": 0.2687141420001353
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 642,
+      "output_tokens": 73
+    },
+    "seconds": 0.29293581299953075
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 6296,
+      "output_tokens": 1082
+    },
+    "seconds": 0.25460201899932144
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1557,
+      "output_tokens": 251
+    },
+    "seconds": 0.268951191999804
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1540,
+      "output_tokens": 251
+    },
+    "seconds": 0.24944460799997614
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 736,
+      "output_tokens": 87
+    },
+    "seconds": 0.2568891460005034
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1642,
+      "output_tokens": 131
+    },
+    "seconds": 0.2648759749999954
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1699,
+      "output_tokens": 147
+    },
+    "seconds": 0.24275431400019443
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 0.12199413500002265
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8757,
+      "output_tokens": 962
+    },
+    "seconds": 0.2750533329999598
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7283,
+      "output_tokens": 520
+    },
+    "seconds": 0.2916360680001162
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 0.7557806819995676
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 1.4379062939997311
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 0.15112327099996037
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8771,
+      "output_tokens": 778
+    },
+    "seconds": 0.2685440169998401
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:a",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7773,
+      "output_tokens": 518
+    },
+    "seconds": 0.3069264330006263
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 0.8401179249995039
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 0.759646029000578
+  },
+  {
+    "provider": "ere",
+    "stage": "verify:a",
+    "status": "returned",
+    "seconds": 1.6144637300003524
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2340,
+      "output_tokens": 377
+    },
+    "seconds": 0.3081939820003754
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 10746,
+      "output_tokens": 1945
+    },
+    "seconds": 0.2890238700001646
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 3339,
+      "output_tokens": 480
+    },
+    "seconds": 0.24390124099954846
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 654,
+      "output_tokens": 73
+    },
+    "seconds": 0.3245639040005699
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 10458,
+      "output_tokens": 1945
+    },
+    "seconds": 0.3317746269995041
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1653,
+      "output_tokens": 267
+    },
+    "seconds": 0.25647561099958693
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1655,
+      "output_tokens": 267
+    },
+    "seconds": 0.24257016699993983
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1664,
+      "output_tokens": 267
+    },
+    "seconds": 0.2741104130000167
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 892,
+      "output_tokens": 123
+    },
+    "seconds": 0.23751704000005702
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2560,
+      "output_tokens": 262
+    },
+    "seconds": 0.2746862379999584
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2623,
+      "output_tokens": 272
+    },
+    "seconds": 0.2589390169996477
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2687,
+      "output_tokens": 291
+    },
+    "seconds": 0.24931560400000308
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.11977699199997005
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8352,
+      "output_tokens": 860
+    },
+    "seconds": 0.3036930560001565
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7189,
+      "output_tokens": 518
+    },
+    "seconds": 0.2782744179994552
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 1.1093278680000367
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.8372519489994374
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.12903687400012132
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8293,
+      "output_tokens": 837
+    },
+    "seconds": 0.29751262699937797
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7076,
+      "output_tokens": 516
+    },
+    "seconds": 0.30400016300063726
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.8919720049998432
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.7984318509998047
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.14027970999995887
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8783,
+      "output_tokens": 778
+    },
+    "seconds": 0.27496088600037183
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:b",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7785,
+      "output_tokens": 518
+    },
+    "seconds": 0.26109116899988294
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.7313970929999414
+  },
+  {
+    "provider": "fred",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.8307444510001005
+  },
+  {
+    "provider": "ere",
+    "stage": "verify:b",
+    "status": "returned",
+    "seconds": 0.8890271979998943
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2412,
+      "output_tokens": 377
+    },
+    "seconds": 0.30518313300035516
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 5915,
+      "output_tokens": 901
+    },
+    "seconds": 0.23822549799933768
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2681,
+      "output_tokens": 338
+    },
+    "seconds": 0.2249294960001862
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 635,
+      "output_tokens": 73
+    },
+    "seconds": 0.28184871600024053
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 5374,
+      "output_tokens": 901
+    },
+    "seconds": 0.286781400000109
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1500,
+      "output_tokens": 251
+    },
+    "seconds": 0.23635307299991837
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1510,
+      "output_tokens": 251
+    },
+    "seconds": 0.22845336199952726
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 721,
+      "output_tokens": 87
+    },
+    "seconds": 0.2589243950005766
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1619,
+      "output_tokens": 131
+    },
+    "seconds": 0.222453059000145
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:c",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1683,
+      "output_tokens": 147
+    },
+    "seconds": 0.24267082099959225
+  },
+  {
+    "provider": "rag",
+    "stage": "verify:c",
+    "status": "returned",
+    "seconds": 0.1549044559997128
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2459,
+      "output_tokens": 377
+    },
+    "seconds": 0.3013892859999032
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 2670,
+      "output_tokens": 254
+    },
+    "seconds": 0.2426438539996525
+  },
+  {
+    "provider": "jev",
+    "stage": "classify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1891,
+      "output_tokens": 178
+    },
+    "seconds": 0.25376972800040676
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 610,
+      "output_tokens": 73
+    },
+    "seconds": 0.3049596870005189
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1983,
+      "output_tokens": 253
+    },
+    "seconds": 0.2463828400004786
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1273,
+      "output_tokens": 236
+    },
+    "seconds": 0.23223577699991438
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 603,
+      "output_tokens": 78
+    },
+    "seconds": 0.25561494800058426
+  },
+  {
+    "provider": "jev",
+    "stage": "verify:d",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1021,
+      "output_tokens": 65
+    },
+    "seconds": 0.22881121299997176
+  },
+  {
+    "provider": "vertex",
+    "stage": "support",
+    "status": "failed",
+    "error_type": "JobError",
+    "seconds": 0.615306841000347
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 642,
+      "output_tokens": 73
+    },
+    "seconds": 0.3600291530001414
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 6296,
+      "output_tokens": 1082
+    },
+    "seconds": 0.29451337400041666
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1557,
+      "output_tokens": 251
+    },
+    "seconds": 0.25091317299938964
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1540,
+      "output_tokens": 251
+    },
+    "seconds": 0.21646461799991812
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 736,
+      "output_tokens": 87
+    },
+    "seconds": 0.222492887000044
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1643,
+      "output_tokens": 131
+    },
+    "seconds": 0.5642011469999488
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 1700,
+      "output_tokens": 147
+    },
+    "seconds": 0.2351730870004758
+  },
+  {
+    "provider": "rag",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 0.13787492200026463
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8757,
+      "output_tokens": 962
+    },
+    "seconds": 0.2695617780000248
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7282,
+      "output_tokens": 520
+    },
+    "seconds": 0.2652971340003205
+  },
+  {
+    "provider": "fred",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 1.083289053000044
+  },
+  {
+    "provider": "fred",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 1.152691830000549
+  },
+  {
+    "provider": "rag",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 0.1366458580005201
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 8771,
+      "output_tokens": 778
+    },
+    "seconds": 0.2650195899996106
+  },
+  {
+    "provider": "jev",
+    "stage": "claim.initial",
+    "status": "returned",
+    "usage": {
+      "input_tokens": 7774,
+      "output_tokens": 518
+    },
+    "seconds": 0.2560274859997662
+  },
+  {
+    "provider": "fred",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 0.7612996910002039
+  },
+  {
+    "provider": "fred",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 0.6220437809997748
+  },
+  {
+    "provider": "ere",
+    "stage": "claim.initial",
+    "status": "returned",
+    "seconds": 1.185509173000355
+  },
+  {
+    "provider": "vertex",
+    "stage": "claim.assess",
+    "status": "returned",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 6296,
+      "output_tokens": 1456
+    },
+    "seconds": 30.40437467599986
+  }
+]

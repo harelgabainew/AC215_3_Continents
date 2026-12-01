@@ -1,5 +1,19 @@
 # MS4 application design
 
+**December 1 release deck:** [ms4-application-design-v3.pptx](ms4-application-design-v3.pptx)
+contains 14 editable slides with source notes, covering Phases 1–7, the approved
+evidence-first UI, grounding/recovery, agents, ERE, reranking, durability, tests
+and release safeguards. It uses the previous deck's green palette and
+Cambria/Calibri fonts. All slides were rendered in PowerPoint and checked for
+text overflow. The screen structures are editable diagrams, not claimed screenshots.
+Deployment status and known live-provider limitations are in the
+[release record](../documents/RELEASE_RECORD.md).
+
+The earlier decks and the November 26 architecture record below are preserved as
+history. Rebuild v3 from the repository root with `source/build-v3.ps1` in this
+directory (Windows and installed PowerPoint required); edit `source/v3-slides.json`
+for content and speaker notes. No provider calls or credentials are involved.
+
 **Status:** current implementation, checked November 26, 2026 against `main` at
 `6cbe4cf`, contract 0.10.0. MS4 record for deliverable 1. The authorities are the
 [current architecture](../../../architecture/current-technical-architecture.md), the

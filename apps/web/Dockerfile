@@ -4,7 +4,10 @@ COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY apps/web ./
 COPY tests/fixtures/jev/responses.json /app/tests/fixtures/jev/responses.json
+COPY tests/fixtures/ere-model-analysis.json /app/tests/fixtures/ere-model-analysis.json
 COPY packages/contracts/schemas /app/packages/contracts/schemas
+COPY packages/contracts/examples/preparation_result.*.json /app/packages/contracts/examples/
+COPY packages/contracts/examples/discussion_job.*.json /app/packages/contracts/examples/
 # Local builds (docker compose build web, just check-web) run the whole gate.
 # CI builds this image in three jobs and passes WEB_GATE=build: the
 # frontend-coverage job runs contracts, format, lint, typecheck and unit tests
@@ -18,6 +21,8 @@ RUN if [ "$WEB_GATE" = full ]; then npm run check; \
 FROM mcr.microsoft.com/playwright:v1.64.1-noble@sha256:7852dc5a7d72f5fe458a597d690f6c42fbc8e9e26ddfa95f8e6ef552558d9bbf AS browser-tests
 WORKDIR /app/apps/web
 COPY --from=build /app/apps/web ./
+COPY --from=build /app/packages/contracts/examples /app/packages/contracts/examples
+COPY --from=build /app/tests/fixtures /app/tests/fixtures
 ENV CI=true
 CMD ["npm", "run", "test:browser"]
 
@@ -38,9 +43,11 @@ RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-
     libexpat=2.11.0-r0 \
     libxslt=1.1.43-r4 \
     libxml2=2.13.9-r5 \
+    libcrypto3=3.5.10-r0 \
+    libssl3=3.5.10-r0 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
-    nginx=1.30.8-r0 \
+    nginx=1.30.8-r1 \
     zlib=1.4-r0
 USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf

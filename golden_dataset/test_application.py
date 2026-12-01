@@ -21,6 +21,9 @@ from antagonist_api.main import create_app
 from antagonist_api.observations import ObservationClient
 from antagonist_ml.catalog import CATALOG
 from scripts.evaluate_golden import prediction
+from tests.conftest import (
+    release_completed_test_cycles as release_completed_test_cycles,
+)
 from tests.reference.analysis_pipeline import AnalysisPipeline
 
 HERE = Path(__file__).resolve().parent
@@ -56,7 +59,7 @@ def application(monkeypatch):
         return httpx.Response(200, json=body, request=httpx.Request("GET", url))
 
     monkeypatch.setattr(httpx, "post", search)
-    monkeypatch.setattr(httpx, "get", observations)
+    monkeypatch.setattr("antagonist_api.observations.observation_get", observations)
     return TestClient(create_app(AnalysisPipeline(observations=ObservationClient(api_key="offline-test"))))
 
 

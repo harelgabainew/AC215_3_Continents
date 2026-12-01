@@ -291,6 +291,9 @@ export async function main(argv = process.argv.slice(2)) {
     if (!inspectJob) {
       await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
       await page
+        .getByRole('button', { name: 'Enter separately', exact: true })
+        .click();
+      await page
         .getByText('Live discussion service enabled', { exact: true })
         .waitFor();
       if (values['load-example']) {

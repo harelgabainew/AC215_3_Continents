@@ -12,7 +12,7 @@ authority guard has offline replay evidence only, not a later paid full-job run.
 Work remains on `feat/ms4-discussion-live`; no commit, push or cloud deployment
 was performed. Existing dirty changes and historical experiments were preserved.
 Use the [current workflow](../../../../architecture/discussion-verification-flow.md),
-[implementation checklist](../../DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates)
+[implementation checklist](../../documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates)
 and [operations runbook](../../../../../infra/runbooks/discussion.md).
 
 ## Scope and authority

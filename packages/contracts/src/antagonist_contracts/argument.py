@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .ere import EREHistoricalAssessment, ERERequest, EREResponse
+from .ere_model import EREModelAssessment
 
 
 class Record(BaseModel):
@@ -70,7 +71,7 @@ class Argument(Record):
         previous = 0
         for c in self.statements:
             if (
-                c.start < previous
+                (self.schema_version == "argument-1.0" and c.start < previous)
                 or c.end > len(self.submitted_text)
                 or c.end <= c.start
                 or self.submitted_text[c.start : c.end] != c.text
@@ -119,6 +120,28 @@ class Argument(Record):
         return self
 
 
+class PreparedStatement(Statement):
+    # Supplied by the deterministic preparation adapter, never a model truth label.
+    interpretation_key: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class PreparedArgument(Argument):
+    """Separate version for reviewed predicates that can share source words.
+
+    Legacy Argument still accepts argument-1.0 only and rejects overlapping spans.
+    Phase 4 also carries this version in the prepared Discussion analysis envelope.
+    """
+    schema_version: Literal["argument-1.1"] = "argument-1.1"
+    statements: list[PreparedStatement] = Field(max_length=6)
+
+    @model_validator(mode="after")
+    def distinct_interpretations(self):
+        keys = [s.interpretation_key for s in self.statements]
+        if len(set(keys)) != len(keys):
+            raise ValueError("Duplicate prepared predicate interpretations")
+        return self
+
+
 class SourceContext(Span):
     reference: str
 
@@ -144,6 +167,7 @@ class RelationshipAssessment(Record):
     ere_request: ERERequest | None = None
     ere_response: EREResponse | None = None
     ere_live: EREHistoricalAssessment | None = None
+    ere_model: EREModelAssessment | None = None
 
     @model_validator(mode="after")
     def diagnostic_consistency(self):
@@ -159,6 +183,14 @@ class RelationshipAssessment(Record):
             raise ValueError("Gate and ERE status disagree")
         if (self.ere_code is None) != (self.ere_message is None):
             raise ValueError("ERE code and message must be provided together")
+        if self.ere_model is not None:
+            request, response = self.ere_model.request, self.ere_model.response
+            if (self.gate != "passed" or self.ere_live is not None or self.ere_request is not None or self.ere_response is not None
+                    or request.link_id != self.link_id
+                    or sorted(self.required_statement_ids) != sorted([*request.premise_statement_ids, request.conclusion_statement_id])
+                    or (self.ere_status, self.ere_code, self.ere_message) != (response.status, response.code, response.message)):
+                raise ValueError("Model ERE must match source statements and its passed factual gate")
+            return self
         if self.ere_live is not None:
             request, response = self.ere_live.request, self.ere_live.response
             if (

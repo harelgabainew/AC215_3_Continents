@@ -1,9 +1,33 @@
 # ERE diagnostic service
 
+## Versioned multi-predictor v3 (local candidate)
+
+`POST /api/v3/relationships/analyze` accepts `{"target":"INDPRO","predictors":["PCE"]}`,
+with at most three distinct explanatory series and a different target.
+`GET /api/v3/ready` checks configuration only. V1 and v2 remain available unchanged.
+Enable `ERE_MODEL_CONTEXT=true` on API and both workers, with a configured ERE URL
+and FRED secret on ERE. This flag takes priority over `ERE_ON_DEMAND`.
+
+V3 fetches fresh histories at one vintage, from 2000 through the latest complete
+period. Native monthly/quarterly/annual inputs are aligned without gap filling.
+At coarser frequencies, indexes, percentages/ratios and annualized rates use means;
+other stocks use last and other flows sum. This explicit policy differs from v2.
+ADF transforms, BIC lag selection and backward predictor selection retain full
+receipts, variable units, aggregation and transformed-series labels.
+
+The `ere-service-3.0` envelope contains `ere-model-fit-1`. Retention is selection
+context. A long-run estimate is sum(predictor coefficients) divided by one minus
+sum(target coefficients); unstable AR dynamics or denominator <= 1e-6 withhold
+it. Its sign is not a correlation coefficient, causal proof, significance result
+or forecast validation. No factual verdict changes on failure. Two concurrent
+fits and bounded acquisition protect the service. See
+[validation](../../docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md) and
+[rollout](../../infra/runbooks/phase6-model-rollout.md); v3 is not cloud-deployed.
+
 **MS4 status, November 21:** Discussion Live reuses this frozen diagnostic after
 eligible factual gates; two real-provider local discussion cases reached it.
 No new MS4 temporal/predictive improvement has been trained, evaluated or promoted.
-See [W5 and its remaining scientific work](../../docs/milestones/ms4/STATUS_MS4.md).
+See [W5 and its remaining scientific work](../../docs/milestones/ms4/documents/STATUS_MS4.md).
 
 The existing v1 service loads one hash-verified report produced by the
 [offline ERE runner](../../ml/README.md#offline-ere-pilot), either locally or in

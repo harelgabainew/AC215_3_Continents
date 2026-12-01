@@ -1,0 +1,122 @@
+{
+  "health": {
+    "web": {
+      "status": 200,
+      "body": {
+        "bytes": 7852
+      }
+    },
+    "api": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "rag": {
+      "status": 200,
+      "body": {
+        "ready": true,
+        "count": 1000,
+        "chunk_count": 1288,
+        "document_version": "sentence-notes120-overlap1-v3",
+        "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+        "catalog_fingerprint": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+        "reranker": {
+          "mode": "shadow",
+          "available": true,
+          "model_version": "cross-encoder-16cd8f0835fdc919",
+          "policy_version": "preserve-rules-dollar-basis-v2",
+          "error_type": null,
+          "counts": {},
+          "document_policy": "legacy-v2-nearest-chunk-1",
+          "retrieval_document_version": "sentence-notes120-overlap1-v3",
+          "model_document_version": "sentence-notes120-overlap1-v2"
+        }
+      }
+    },
+    "search": {
+      "status": 200,
+      "series_ids": [
+        "PCEC96",
+        "DPCERE1Q156NBEA",
+        "PCECC96",
+        "LB0000031Q020SBEA",
+        "PCE"
+      ]
+    }
+  },
+  "containers": [
+    {
+      "container": "the-antagonist-api-1",
+      "image": "sha256:190d59539c71f4d6dd1e94c03589388d48012351917b20a1d6871fc844f803fb",
+      "status": "running",
+      "health": "healthy",
+      "environment": {
+        "ERE_ON_DEMAND": "false",
+        "PHASE5_REPORTS_ENABLED": "true",
+        "CLAIM_ASSESSMENT_ENABLED": "true",
+        "ERE_MODEL_CONTEXT": "true",
+        "LOCAL_UNLIMITED_DAILY_USAGE": "true",
+        "ERE_TIMEOUT_SECONDS": "35",
+        "DISCUSSION_GENERATION_CONTEXT_TOKENS": "131072"
+      }
+    },
+    {
+      "container": "the-antagonist-discussion_worker-1",
+      "image": "sha256:190d59539c71f4d6dd1e94c03589388d48012351917b20a1d6871fc844f803fb",
+      "status": "running",
+      "health": "healthy",
+      "environment": {
+        "ERE_TIMEOUT_SECONDS": "35",
+        "DISCUSSION_GENERATION_CONTEXT_TOKENS": "131072",
+        "CLAIM_ASSESSMENT_ENABLED": "true",
+        "ERE_MODEL_CONTEXT": "true",
+        "PHASE5_REPORTS_ENABLED": "true",
+        "ERE_ON_DEMAND": "false",
+        "LOCAL_UNLIMITED_DAILY_USAGE": "true"
+      }
+    },
+    {
+      "container": "the-antagonist-claim_preparation_worker-1",
+      "image": "sha256:190d59539c71f4d6dd1e94c03589388d48012351917b20a1d6871fc844f803fb",
+      "status": "running",
+      "health": null,
+      "environment": {
+        "ERE_TIMEOUT_SECONDS": "35",
+        "ERE_MODEL_CONTEXT": "true",
+        "PHASE5_REPORTS_ENABLED": "true",
+        "ERE_ON_DEMAND": "false",
+        "LOCAL_UNLIMITED_DAILY_USAGE": "true",
+        "CLAIM_ASSESSMENT_ENABLED": "true",
+        "DISCUSSION_GENERATION_CONTEXT_TOKENS": "131072"
+      }
+    },
+    {
+      "container": "the-antagonist-ere-1",
+      "image": "sha256:9710da6b68eeaab550e9e4fd1854f54a40f96d90d304db9f4d3b9ec4f88965aa",
+      "status": "running",
+      "health": "healthy",
+      "environment": {
+        "ERE_ON_DEMAND": "false",
+        "ERE_MODEL_CONTEXT": "true",
+        "ERE_ACQUISITION_TIMEOUT_SECONDS": "25"
+      }
+    },
+    {
+      "container": "the-antagonist-rag_api-1",
+      "image": "sha256:e6c23b8a5cbab213cfc0f21bac91169eda2713827a031e9b23aafd3225d2f295",
+      "status": "running",
+      "health": "healthy",
+      "environment": {
+        "RERANKER_MODE": "shadow"
+      }
+    },
+    {
+      "container": "the-antagonist-web-1",
+      "image": "sha256:7a6a9a290f424f61ec02dc3076212b7ade7a1ced2acba96c7c066270f56216b5",
+      "status": "running",
+      "health": "healthy",
+      "environment": {}
+    }
+  ]
+}

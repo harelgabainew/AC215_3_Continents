@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-01",
+  "scope": "Final local candidate before commit; CI and hosted acceptance tracked separately",
+  "passed": {
+    "api": 5520,
+    "ere": 121,
+    "rag": 115,
+    "ml": 7,
+    "ml_ere": 57,
+    "ere_pipeline": 248,
+    "web_unit": 188,
+    "browser": 78,
+    "http_integration": 11,
+    "pulumi": 96,
+    "real_reranker_parity": 1
+  },
+  "optional_skips": {
+    "rag": 2,
+    "browser": 4
+  },
+  "coverage": {
+    "candidate_revision": "unrecorded",
+    "required_floor": 50.0,
+    "backend": {
+      "covered_lines": 4994,
+      "executable_lines": 5369,
+      "percent": 93.01545911715404
+    },
+    "components": {
+      "api": {
+        "covered_lines": 4180,
+        "executable_lines": 4527,
+        "percent": 92.33487961122157
+      },
+      "rag": {
+        "covered_lines": 483,
+        "executable_lines": 501,
+        "percent": 96.40718562874251
+      },
+      "ere": {
+        "covered_lines": 331,
+        "executable_lines": 341,
+        "percent": 97.0674486803519
+      }
+    },
+    "shared": {
+      "covered_lines": 3318,
+      "executable_lines": 3675,
+      "percent": 90.28571428571429
+    },
+    "extended_runtime": {
+      "covered_lines": 8312,
+      "executable_lines": 9044,
+      "percent": 91.906236178682
+    },
+    "passed": true
+  },
+  "web_container_high_critical_findings": 0,
+  "pulumi_previews": {
+    "api": "3 updates, 48 unchanged",
+    "ere": "1 secret-access grant, 4 updates, 1 pipeline-spec object replacement, 19 unchanged",
+    "web": "2 local-command replacements, 1 unchanged"
+  },
+  "prior_data_entries_unchanged": 6711,
+  "raw_logs": {
+    "api-final-coverage.log": "7214bf70b4ce4b598133fe6047a1a92674f33656496cd52deb651b483ada1676",
+    "browser-full.log": "13e55b7bc1c23615278a78d806630de6059511ba75d5a56d939aa0a31ede4468",
+    "ere-coverage.log": "e3aedb292a3224a52af65a0d8e41e78a9742dd1867ef86a7fc9d5de072a86ab5",
+    "ere-pipeline.log": "fcfd962f9921acede08d29a2151f8400feae427aa042d639e25aa8d9718c6c80",
+    "http-integration.log": "b0ac8323ca474e800887998f0b14bbba6d34c92a4d7928c23963e60f106eba8c",
+    "ml-ere.log": "27e07ad13b54846bf21458caf105861e0892758de80502f63fa004b2f9eb7070",
+    "ml-export.log": "3f896b9f1f33f55bd10a7953daa46b4b1121fa266becd7ce7d1d1ddbcaa65b1e",
+    "rag-coverage.log": "b4a7d88c295495a9699ed64037a9e5c993cada63c60d36b990bae9e6a127aecf",
+    "reranker-weights.log": "cab2ee7b60016233b17a393f8515a01a4dc7d1cc6ff6f5cb718c0f6e0cfd0a97",
+    "web-scan.log": "63a6d59e09a866f4f25fa54d9498d7688e1dd9156da7692ed281200eeb95047e"
+  }
+}

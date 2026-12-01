@@ -1,5 +1,28 @@
 # Discussion Live: implemented workflow
 
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](../milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md)
+adds source-specific supporting/opposing cases, computed coverage, an arbiter
+comparison and a durable two-sentence Claim assessment. The evidence-first and
+optional recovery flow is preserved. Offline suites and bounded real-provider
+checks passed after documented fixes; uncertain classification and general semantic
+limits remain. Enabled locally for review, default-off for cloud; not pushed or
+deployed. Earlier dated status notes below retain their historical scope.
+
+**November 30 Phase 4 local candidate:** [Discussion preparation v2](discussion-preparation-flow.md)
+connects shared Claim preparation, source clarification, partial evidence, independent
+or inferred comparison topics, selective reuse and hosted Claim dispatch definitions.
+It is default off and tested offline; it is not deployed or real-provider accepted.
+The legacy v1 workflow and dated observations below remain useful for old jobs.
+
+**November 30, 2026 · local paste-intake increment, not deployed:** the Discussion
+tab now defaults to a browser-only paste/review step. Users correct source
+boundaries/authors, choose the supplied original main post, and explicitly select
+within the existing five-source/token limits. The reviewed draft becomes the same
+`DiscussionRequest` used by structured entry. No new backend endpoint, model-based
+import, independent target or clarification contract was added. Original raw text
+and draft ranges stay in browser memory; the job retains only submitted sources.
+See the [implementation and validation record](../milestones/ms4/evidence/discussion-paste-2026-11-30/README.md).
+
 **November 29, 2026 · enabled on the `dev` cloud stack; hosted acceptance open.** The
 [deployment record](../milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)
 has the settings and observed cloud state. Statements below about undeployed
@@ -170,4 +193,4 @@ Structured logs connect job, stage, source, attempt and revision IDs with usage,
 latency and safe reason codes. Model quality needs fixed development/held-out
 evaluation plus review; queue health does not measure factual or narrative quality.
 Cloud alerts, broader semantic evaluation, staging recovery and hosted release are
-separate recorded gates in the [integration plan](../milestones/ms4/DISCUSSION_LIVE_INTEGRATION_PLAN.md).
+separate recorded gates in the [integration plan](../milestones/ms4/documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md).

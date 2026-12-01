@@ -1,0 +1,9 @@
+{
+  "evidence_class": "Screenshot replay of saved live-claim-response.json; all API requests intercepted",
+  "screenshots": [
+    "screenshots/recorded-live-evidence-C1.png",
+    "screenshots/recorded-live-evidence-C2.png"
+  ],
+  "page_errors": [],
+  "passed": true
+}

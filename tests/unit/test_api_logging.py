@@ -146,7 +146,7 @@ def test_fred_failure_never_logs_api_key(monkeypatch, claim, logs):
         request = httpx.Request("GET", url, params=kwargs["params"])
         return httpx.Response(500, request=request)
 
-    monkeypatch.setattr(httpx, "get", get)
+    monkeypatch.setattr("antagonist_api.observations.observation_get", get)
     with pytest.raises(DependencyUnavailable):
         ObservationClient("top-secret-key").observations(claim)
     [failed] = lines(logs, "fred_request_failed")

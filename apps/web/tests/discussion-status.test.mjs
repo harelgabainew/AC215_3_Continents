@@ -56,3 +56,43 @@ test('a partial job without a known cause still says it finished', () => {
   assert.deepEqual(discussionGaps(job), []);
   assert.match(discussionStatusSummary(job), /^Finished, but some results/);
 });
+
+test('running copy follows actual server work, not the order of queued stages', () => {
+  const job = discussionJob({ status: 'running' });
+  job.stages = [
+    { id: 'classify:comment_2', status: 'pending' },
+    { id: 'verify:post', status: 'running' },
+  ];
+  assert.match(discussionStatusSummary(job), /^Checking facts\./);
+  for (const [id, label] of [
+    ['classify:post', 'Understanding input'],
+    ['assemble', 'Bringing the evidence together'],
+    ['support', 'Preparing cases'],
+    ['arbiter', 'Preparing assessment'],
+  ]) {
+    job.stages = [{ id, status: 'running' }];
+    assert.ok(discussionStatusSummary(job).startsWith(`${label}.`));
+  }
+  job.stages = [{ id: 'arbiter', status: 'pending' }];
+  assert.match(discussionStatusSummary(job), /^Waiting for the next step\./);
+});
+
+test('concurrent stages are described once per phase and terminal status wins', () => {
+  const job = discussionJob({ status: 'running' });
+  job.stages = [
+    { id: 'classify:comment_2', status: 'running' },
+    { id: 'verify:post', status: 'running' },
+    { id: 'verify:comment_1', status: 'running' },
+  ];
+  assert.match(
+    discussionStatusSummary(job),
+    /^Understanding input · Checking facts\./,
+  );
+  job.status = 'cancel_requested';
+  assert.match(discussionStatusSummary(job), /^Stopping the job\./);
+  job.status = 'failed';
+  assert.match(
+    discussionStatusSummary(job),
+    /^The job stopped with an error\./,
+  );
+});

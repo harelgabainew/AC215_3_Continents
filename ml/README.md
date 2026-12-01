@@ -1,7 +1,7 @@
 # Jev interpretation, reranker export and offline ERE
 
 **MS4 publication:** Implemented behavior and remaining original-plan work are
-tracked in [the November 21 reconciliation](../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+tracked in [the November 21 reconciliation](../docs/milestones/ms4/documents/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
@@ -50,6 +50,8 @@ and report serving now have [recorded November 11 evidence](../docs/milestones/m
 that deployment used RAG reranking off and did not train/deploy the MiniLM model.
 Default ML installation remains lightweight; the scientific dependencies require
 the explicit locked `ere` extra.
+
+The opt-in preparation compiler in `inference/preparation.py` retains exact quotations and typed context, proposes supported checks, and consumes named Jev field/coverage/link reviews. It does not infer factual truth. `check_periods.py` expands full range intervals and yearly lookbacks; a source/context date guard prevents model-invented years. See the [flow and limitations](../docs/architecture/claim-preparation-flow.md).
 
 ## Offline ERE pilot
 

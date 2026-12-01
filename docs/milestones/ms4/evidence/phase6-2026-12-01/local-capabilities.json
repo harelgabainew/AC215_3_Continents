@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "schema_version": "preparation-1.0",
+  "partial_review": true,
+  "evidence_first": true,
+  "single_claim_recovery": true,
+  "assessment": true
+}

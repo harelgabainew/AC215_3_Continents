@@ -1,0 +1,37 @@
+{
+  "candidate_revision": "06bcd20-plus-phase7-audit-snapshot",
+  "required_floor": 50,
+  "backend": {
+    "covered_lines": 4952,
+    "executable_lines": 5324,
+    "percent": 93.01277235161533
+  },
+  "components": {
+    "api": {
+      "covered_lines": 4138,
+      "executable_lines": 4482,
+      "percent": 92.32485497545738
+    },
+    "rag": {
+      "covered_lines": 483,
+      "executable_lines": 501,
+      "percent": 96.40718562874251
+    },
+    "ere": {
+      "covered_lines": 331,
+      "executable_lines": 341,
+      "percent": 97.0674486803519
+    }
+  },
+  "shared": {
+    "covered_lines": 3318,
+    "executable_lines": 3675,
+    "percent": 90.28571428571429
+  },
+  "extended_runtime": {
+    "covered_lines": 8270,
+    "executable_lines": 8999,
+    "percent": 91.89909989998888
+  },
+  "passed": true
+}

@@ -108,3 +108,26 @@ export async function cancelDiscussion(id: string, signal: AbortSignal) {
   );
   return receipt(body, id);
 }
+
+export async function updateDiscussionPreparation(
+  id: string,
+  action: Record<string, unknown>,
+  key: string,
+  signal: AbortSignal,
+) {
+  const { body } = await request(
+    `discussions/${validId(id)}/preparation`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'Idempotency-Key': key,
+      },
+      body: JSON.stringify(action),
+    },
+    signal,
+    DISCUSSION_REQUEST_TIMEOUT_MS,
+  );
+  return receipt(body, id);
+}

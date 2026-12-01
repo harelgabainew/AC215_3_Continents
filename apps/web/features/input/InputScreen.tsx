@@ -11,10 +11,12 @@ import type { WorkspaceState } from '@/state/use-workspace';
 export default function InputScreen({
   workspace,
   discussionContent,
+  claimContent,
   stepper,
 }: {
   workspace: WorkspaceState;
   discussionContent?: ReactNode;
+  claimContent?: ReactNode;
   /** Step navigation, shown under the mode switch. */
   stepper?: ReactNode;
 }) {
@@ -45,15 +47,11 @@ export default function InputScreen({
     <>
       <div className="page-heading input-hero">
         <div>
-          <h1 ref={headingRef} tabIndex={-1} className="brand brand-hero">
-            antagonist<span>.</span>
+          <h1 ref={headingRef} tabIndex={-1} className="input-title">
+            Check the facts behind an argument
           </h1>
           <p className="input-explainer">
-            Antagonist checks the numbers behind economic arguments. Paste one
-            person’s claim or a whole discussion: it pulls out each factual
-            statement, keeps opinions and reasoning apart, tests every fact
-            against published FRED data and shows the evidence behind each
-            verdict.
+            Explore economic claims and the evidence behind them.
           </p>
         </div>
       </div>
@@ -73,9 +71,9 @@ export default function InputScreen({
                     id="input-tab-claim-tip"
                     aria-hidden="true"
                   >
-                    Check one person’s argument. Each factual claim is verified
-                    against FRED data, and any link they draw between claims is
-                    shown separately.
+                    Check one person’s economic argument. Review the available
+                    evidence for each claim and any reasoning that connects
+                    them.
                   </span>
                 </TabsTrigger>
                 <TabsTrigger
@@ -89,8 +87,8 @@ export default function InputScreen({
                     id="input-tab-discussion-tip"
                     aria-hidden="true"
                   >
-                    Analyze a post and its replies. Every contribution keeps its
-                    author, and each factual statement gets its own evidence.
+                    Add a main post and its replies. Review each contribution,
+                    its factual checks and the cases for and against the post.
                   </span>
                 </TabsTrigger>
               </TabsList>
@@ -107,15 +105,17 @@ export default function InputScreen({
                 />
               </TabsContent>
               <TabsContent value="claim">
-                {mode === 'claim' && storageReady && (
-                  <SingleClaimInput
-                    text={liveText}
-                    referenceDate={liveReferenceDate}
-                    onReferenceDate={setLiveReferenceDate}
-                    onChange={setLiveText}
-                    onSubmit={(claim) => void submitLiveClaim(claim)}
-                  />
-                )}
+                {mode === 'claim' &&
+                  storageReady &&
+                  (claimContent ?? (
+                    <SingleClaimInput
+                      text={liveText}
+                      referenceDate={liveReferenceDate}
+                      onReferenceDate={setLiveReferenceDate}
+                      onChange={setLiveText}
+                      onSubmit={(claim) => void submitLiveClaim(claim)}
+                    />
+                  ))}
               </TabsContent>
               <TabsContent value="discussion_live">
                 {mode === 'discussion_live' && discussionContent}
@@ -188,6 +188,16 @@ export default function InputScreen({
             ))}
         </section>
       </div>
+      <details className="input-about input-option">
+        <summary>How Antagonist works</summary>
+        <p>
+          Antagonist separates economic claims from opinions and reasoning, then
+          checks supported measures against published FRED data. You can inspect
+          each calculation and its sources. Missing information or unavailable
+          evidence stays visible. In a discussion, supporting and opposing cases
+          bring the evidence together for an arbiter’s assessment.
+        </p>
+      </details>
     </>
   );
 }

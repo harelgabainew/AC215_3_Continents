@@ -1,0 +1,176 @@
+"""Controlled durable lifecycle tests; no model or provider calls."""
+
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
+
+import pytest
+
+from antagonist_api.jobs.storage import SQLiteDocuments
+from antagonist_api.preparation.repository import (
+    PreparationError,
+    PreparationRepository,
+)
+from antagonist_api.verification.quantitative_verifier import QuantitativeVerifier
+from antagonist_contracts.preparation import PreparationRequest, PreparationResult
+from tests.unit.test_preparation import prepare, proposal, request
+
+POLICY = {
+    k: k + "-v1" for k in ("catalog", "compiler", "verifier", "vintage", "acquisition")
+}
+
+
+def setup(tmp_path):
+    now = [datetime(2026, 11, 30, 12, tzinfo=UTC)]
+    repo = PreparationRepository(
+        SQLiteDocuments(str(tmp_path / "sessions.sqlite")), clock=lambda: now[0]
+    )
+    session = repo.create("harel", request(), "initial-request")
+    return repo, session["id"], now
+
+
+def test_local_claim_owner_has_no_daily_or_personal_history_cap(tmp_path):
+    repo = PreparationRepository(SQLiteDocuments(str(tmp_path / "unlimited.sqlite")), unlimited_daily_owner="harel")
+    before = {"active": {}, "day": repo.clock().date().isoformat(), "daily_jobs": 25,
+              "usage": {"generation_calls": 49, "output_tokens": 336505}}
+    repo.documents.transact(["admission"], lambda _: ({"admission": before}, None))
+    for n in range(22):
+        session = repo.create("harel", request(), f"local-unlimited-{n}")
+        repo.cancel(session["id"], "harel", 0)
+    assert repo.documents.read("admission")["daily_jobs"] == 47
+    assert repo.documents.read("admission")["usage"] == before["usage"]
+    with pytest.raises(PreparationError, match="DAILY_CAPACITY"):
+        repo.create("someone-else", request(), "ordinary-claim-limit")
+    session = repo.create("harel", request(), "local-provider-check")
+    lease = repo.claim(session["id"], "harel", 0)
+    repo.account(session["id"], "harel", 0, lease["token"], {"generation_calls": 1, "output_tokens": 4096}, provider="vertex")
+    assert repo.documents.read("admission")["usage"]["generation_calls"] == 50
+    with pytest.raises(PreparationError, match="BUDGET_EXHAUSTED"):
+        repo.account(session["id"], "harel", 0, lease["token"], {"generation_calls": 8}, provider="vertex")
+    with pytest.raises(PreparationError, match="CAPACITY"):
+        repo.create("harel", request(), "local-concurrency-check")
+
+
+def publish(repo, sid, *, missing=True, changed=False, policy=POLICY):
+    session = repo.get(sid, "harel")
+    raw = proposal()
+    if missing:
+        raw["predicates"][0]["interpretation"].update(periods=[], missing=["periods"])
+    if changed:
+        raw["predicates"][1]["interpretation"]["periods"] = ["2024-03"]
+    result = prepare(
+        raw,
+        source=PreparationRequest.model_validate(session["request"]),
+    )
+    result = PreparationResult.model_validate(
+        {**result.model_dump(), "id": sid, "revision": session["revision"]}
+    )
+    lease = repo.claim(sid, "harel", session["revision"])
+    repo.publish(sid, "harel", session["revision"], lease["token"], result, policy)
+    return result, lease
+
+
+def persist_available(repo, sid, result):
+    repo.queue_execution(sid, "harel", result.revision, allow_partial=True)
+    lease = repo.claim(sid, "harel", result.revision)
+    p = result.predicates[1]
+    # A genuine executor result on deliberately absent test observations.
+    receipt = QuantitativeVerifier().verify(p.claim, [])
+    identity = repo.save_receipt(
+        sid, "harel", result.revision, lease["token"], p.id, receipt
+    )
+    repo.finish_execution(
+        sid, "harel", result.revision, lease["token"], error="later_test_failure"
+    )
+    return identity, receipt, lease
+
+
+def answer(result):
+    return dict(
+        preparation_id=result.id,
+        expected_revision=result.revision,
+        question_id=result.questions[0].id,
+        text="January to February 2024",
+        unknown=False,
+    )
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_answer_preserves_unchanged_receipt_and_invalidates_changed_check(
+    tmp_path, changed
+):
+    repo, sid, _ = setup(tmp_path)
+    result, _ = publish(repo, sid)
+    identity, _, _ = persist_available(repo, sid, result)
+    ack = repo.answer(sid, "harel", answer(result), "answer-one")
+    assert ack["revision"] == 1
+    pending = repo.get(sid, "harel")
+    assert pending["usable_receipts"] == {} and pending["assessments"] is None
+    assert pending["request"]["source"] == pending["original_request"]["source"]
+    assert pending["request"]["context"][0]["origin"] == "user_answer"
+    # A fresh repository object simulates process restart.
+    restarted = PreparationRepository(repo.documents, clock=repo.clock)
+    publish(restarted, sid, missing=False, changed=changed)
+    current = restarted.get(sid, "harel")
+    assert bool(current["usable_receipts"]) is not changed
+    if not changed:
+        assert current["receipts"][current["usable_receipts"]["C2"]]["id"] == identity
+    assert len(current["receipts"]) == 1  # Old evidence remains historical.
+
+
+def test_repeated_answer_and_create_do_not_queue_duplicate_work(tmp_path):
+    repo, sid, _ = setup(tmp_path)
+    assert repo.create("harel", request(), "initial-request")["id"] == sid
+    result, _ = publish(repo, sid)
+    first = repo.answer(sid, "harel", answer(result), "answer-one")
+    assert repo.answer(sid, "harel", answer(result), "answer-one") == first
+    with pytest.raises(PreparationError, match="CONFLICT"):
+        repo.answer(
+            sid, "harel", {**answer(result), "text": "another answer"}, "answer-one"
+        )
+    assert repo.get(sid, "harel")["revision"] == 1
+
+
+def test_owner_revision_expiry_cancellation_and_late_result_guards(tmp_path):
+    repo, sid, now = setup(tmp_path)
+    with pytest.raises(PreparationError, match="NOT_FOUND"):
+        repo.get(sid, "other")
+    result, old = publish(repo, sid)
+    repo.answer(sid, "harel", answer(result), "answer-one")
+    with pytest.raises(PreparationError, match="STALE_REVISION"):
+        repo.publish(sid, "harel", 0, old["token"], result, POLICY)
+    repo.cancel(sid, "harel", 1)
+    with pytest.raises(PreparationError):
+        repo.claim(sid, "harel", 1)
+    now[0] += timedelta(days=2)
+    with pytest.raises(PreparationError, match="EXPIRED"):
+        repo.get(sid, "harel")
+
+
+def test_only_one_worker_can_claim_and_expired_lease_cannot_publish(tmp_path):
+    repo, sid, now = setup(tmp_path)
+
+    def claim():
+        try:
+            return repo.claim(sid, "harel", 0)
+        except PreparationError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        leases = list(pool.map(lambda _: claim(), range(2)))
+    assert sum(x is not None for x in leases) == 1
+    result = prepare().model_dump()
+    result.update(id=sid)
+    now[0] += timedelta(seconds=301)
+    with pytest.raises(PreparationError, match="STALE_LEASE"):
+        repo.publish(
+            sid, "harel", 0, next(x for x in leases if x)["token"], result, POLICY
+        )
+
+
+def test_evidence_policy_change_prevents_reuse(tmp_path):
+    repo, sid, _ = setup(tmp_path)
+    result, _ = publish(repo, sid)
+    persist_available(repo, sid, result)
+    repo.answer(sid, "harel", answer(result), "answer-one")
+    publish(repo, sid, missing=False, policy={**POLICY, "vintage": "different-vintage"})
+    assert repo.get(sid, "harel")["usable_receipts"] == {}

@@ -4,6 +4,114 @@
   gap: 18px;
   min-width: 0;
 }
+.discussion-composer,
+.discussion-paste,
+.discussion-import-rows {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.discussion-composer > [hidden] {
+  display: none;
+}
+.discussion-input-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f5f6f8;
+  width: fit-content;
+}
+.discussion-input-modes button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #646b75;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.discussion-input-modes button[aria-pressed='true'] {
+  background: white;
+  color: #242b34;
+  box-shadow: 0 1px 3px #00000012;
+}
+.discussion-paste-heading,
+.discussion-paste-options,
+.discussion-import-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.discussion-paste-heading {
+  justify-content: space-between;
+}
+.discussion-paste-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.discussion-paste .demo-note {
+  margin: 0;
+}
+.discussion-paste textarea {
+  min-height: 240px;
+  resize: vertical;
+}
+.discussion-paste-options {
+  font-size: 0.82rem;
+  color: #646b75;
+}
+.discussion-live .discussion-paste-options select {
+  width: auto;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+.discussion-import-count {
+  padding: 12px 14px;
+  background: #f5f6f8;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+.discussion-import-controls {
+  margin: 14px 0;
+  font-size: 0.8rem;
+}
+.discussion-import-controls label,
+.discussion-import-confirm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.discussion-live
+  .discussion-import
+  input:is([type='checkbox'], [type='radio']) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: #334155;
+  margin: 0;
+}
+.discussion-import-confirm {
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+.discussion-import .is-excluded {
+  background: #f9fafb;
+  border-style: dashed;
+}
+.discussion-import .import-over-limit {
+  color: #9b3030;
+}
+.discussion-raw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 0.85rem;
+  max-height: 360px;
+  overflow: auto;
+}
 .discussion-live input,
 .discussion-live textarea,
 .discussion-live select {

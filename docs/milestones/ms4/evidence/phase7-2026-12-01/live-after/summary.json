@@ -1,0 +1,93 @@
+{
+  "mode": "live providers; real routes/storage/worker",
+  "variant": "after",
+  "baseline_commit": "06bcd20067226560298e2a92f6a8362593bd65bc",
+  "cases": {
+    "discussion": {
+      "seconds": 48.237961184000596,
+      "first_evidence_seconds": 12.721012470999995,
+      "polling_seconds": 0,
+      "stages": [
+        {
+          "stage": "classify:post",
+          "seconds": 1.250229763999414
+        },
+        {
+          "stage": "verify:post",
+          "seconds": 11.329852625000058
+        },
+        {
+          "stage": "classify:a",
+          "seconds": 1.2221611860004487
+        },
+        {
+          "stage": "verify:a",
+          "seconds": 10.460472601999754
+        },
+        {
+          "stage": "classify:b",
+          "seconds": 1.2183250070002032
+        },
+        {
+          "stage": "verify:b",
+          "seconds": 13.914106964999519
+        },
+        {
+          "stage": "classify:c",
+          "seconds": 1.171494058999997
+        },
+        {
+          "stage": "verify:c",
+          "seconds": 3.1228180980006073
+        },
+        {
+          "stage": "classify:d",
+          "seconds": 1.2371139059996494
+        },
+        {
+          "stage": "verify:d",
+          "seconds": 1.9879518839998127
+        },
+        {
+          "stage": "assemble",
+          "seconds": 0.10640918799981591
+        },
+        {
+          "stage": "support",
+          "seconds": 0.7985464720004529
+        },
+        {
+          "stage": "oppose",
+          "seconds": 0.07771494799999346
+        },
+        {
+          "stage": "arbiter",
+          "seconds": 0.07236063700020168
+        }
+      ],
+      "status": "partial",
+      "usage": {
+        "jev_calls": 64,
+        "input_tokens": 241083,
+        "output_tokens": 28730,
+        "fred_requests": 14
+      },
+      "result_sha256": "2c8ffdc6b3a1939ec1753d464a417d660d216bc0726ff97884d6984f88e7885c"
+    },
+    "claim": {
+      "seconds": 10.167642610999792,
+      "status": "completed",
+      "usage": {
+        "jev_calls": 11,
+        "input_tokens": 52994,
+        "output_tokens": 6256,
+        "fred_requests": 4,
+        "generation_calls": 1
+      },
+      "polling_seconds": 0,
+      "result_sha256": "1cfdb69c1d895acb028fbdb6bd619fa03b367e7b6909d6003e77b9c0bd13f6b6",
+      "assessment_status": "completed",
+      "complete_seconds": 40.689142516000175
+    }
+  }
+}

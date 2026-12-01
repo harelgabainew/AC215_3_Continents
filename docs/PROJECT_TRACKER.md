@@ -1,12 +1,14 @@
 # The Antagonist — living project tracker
 
+**November 30 local Phase 4 candidate:** [Implementation and offline verification](milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md) connects shared preparation to Discussion, clarification/partial evidence, inferred or selected topics, and private Claim dispatch definitions. Harel deferred real-provider validation; cloud acceptance and Phase 3 grounding quality remain open. The branch work is uncommitted/unpublished and default off. This does not change team assignments or historical audit status.
+
 **November 21 evaluation-set follow-up:** a [40-case synthetic acceptance candidate](../golden_dataset/discussions/acceptance-v1/README.md)
 is frozen with separate proposed annotations, two-reviewer/adjudication records,
 lexical overlap screening and offline scoring safeguards. No provider call was
 made; independent human labels, numerical evidence and acceptance execution remain
 open. See [the creation checks](milestones/ms4/evidence/discussion-acceptance-set-2026-11-21/README.md).
 
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/STATUS_MS4.md).
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/documents/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.
 This does not change existing team assignments or the finished MS3 audit.
@@ -25,13 +27,13 @@ preview enables Jev/per-source verification, ERE and three Vertex report roles.
 records five actual jobs with 15/15 completed roles, separate review, residual
 wording/extraction limits and 90.0468% backend coverage. All historical attempts are
 preserved; no general or held-out quality claim is made. The
-[integration checklist](milestones/ms4/DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates)
+[integration checklist](milestones/ms4/documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates)
 and [cloud handoff](../infra/runbooks/discussion-cloud-handoff.md) distinguish
 published artifacts from the hosted deployment blocked by team-state/IAM access.
 Discussion · Demo remains. No new hosted release or teammate acceptance is recorded.
 
-**November 16 MS4 planning:** Harel requested the [full implementation plan](milestones/ms4/PLAN_MS4.md)
-after the [three requirement batches](milestones/ms4/MS4_NOTES.md). Its work-package
+**November 16 MS4 planning:** Harel requested the [full implementation plan](milestones/ms4/documents/PLAN_MS4.md)
+after the [three requirement batches](milestones/ms4/documents/MS4_NOTES.md). Its work-package
 table is the proposed MS4 work map; execution status remains PLANNED until actual
 work and evidence are recorded. The dated MS3 board and acceptance gaps below are
 preserved. This entry does not record new implementation, team sign-off or submission.

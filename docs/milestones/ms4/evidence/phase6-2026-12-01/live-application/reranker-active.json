@@ -1,0 +1,83 @@
+{
+  "case": "reranker-active",
+  "duration_seconds": 1.9266626350000706,
+  "result": {
+    "schema_version": "0.10.0",
+    "analysis_id": "8ba4a7c2-0eea-466f-967b-5a79c1cfbad4",
+    "execution_mode": "live",
+    "submitted_text": "US inflation-adjusted gross domestic product increased in the first quarter of 2024.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "US inflation-adjusted gross domestic product increased in the first quarter of 2024.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "US inflation-adjusted gross domestic product increased in the first quarter of 2024",
+          "start": 0,
+          "end": 83,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": ".",
+            "start": 83,
+            "end": 84
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v3-refined",
+        "mode": "raw",
+        "inapplicable_decisions": [],
+        "prompt_version": "argument-refined-time-2",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 7,
+        "input_tokens": 18840,
+        "output_tokens": 1955
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "needs_clarification",
+        "reason": "The claim could not be safely grounded (no_schema). Clarify its measure, dates or calculation.",
+        "resolved_text": "US inflation-adjusted gross domestic product increased in the first quarter of 2024",
+        "source_context": {},
+        "result_id": null
+      }
+    ],
+    "relationships": [],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-12-01T12:22:00.340655Z",
+      "reference_date": "2026-12-01",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  }
+}

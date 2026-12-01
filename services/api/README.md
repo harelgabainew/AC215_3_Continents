@@ -1,7 +1,48 @@
 # Analysis API
 
+**Phase 6 local candidate:** `ERE_MODEL_CONTEXT=true` routes eligible passed gates
+to v3 (higher priority than `ERE_ON_DEMAND`). Claim, each Discussion source and
+post-evidence recovery use the same adapter. Recovery fits the merged evidence
+once and retains genuinely unchanged facts/model receipts. New optional
+`ere_model` records coexist with legacy readers. Prompts are now
+`discussion-cases-13` / `claim-assessment-5`; report shapes remain `case-3` /
+`claim-assessment-2`. Full fit diagnostics remain stored; agent packets omit only
+the bulky full report and redundant coverage ID arrays. The conservative context
+allowance is 131072, with existing request/output and financial limits preserved.
+See [Phase 6](../../docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md).
+
+**December 1 selected redesign:** [Option A - Finding first](../../docs/milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
+headlines, with short explanations and expandable evidence. Prompts are
+`discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
+regeneration; input, live evidence and optional recovery retain their flow.
+The earlier implementation notes below describe their dated versions. Not pushed
+or deployed.
+
+**December 1 Phase 5:** `PHASE5_REPORTS_ENABLED=true` enables versioned source-side
+case membership, deterministic coverage and compact case/arbiter prompts.
+`CLAIM_ASSESSMENT_ENABLED=true`, with Claim preparation enabled, advertises the
+assessment capability for new sessions. Owner-protected
+`POST /api/v1/preparations/{id}/assessment` accepts `expected_revision` and an
+`Idempotency-Key`, then queues the existing worker with `work=assess`. Completed
+facts survive unavailable/rejected prose; fingerprints prevent stale publication.
+Both flags default off and must match API/private-worker configuration. No new
+runtime dependencies or cloud resources are added. See the
+[implementation and validation report](../../docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
+
+**December 1 local correction:** `discussion-2.0` accepts `evidence_first: true`
+for initial ArgumentPipeline verification, followed by optional one-round recovery
+before role generation. With preparation enabled, `/preparations/capabilities`
+advertises `single_claim_recovery: true`: new Claim sessions run ArgumentPipeline
+first in the existing preparation worker, then allow one optional `/recover`
+action. Completed evidence is retained server-side. Disabled preparation still
+uses `/analyze`; historical sessions remain available. See
+[Single Claim implementation and checks](../../docs/milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
+
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](../../docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
+
 **MS4 publication:** Implemented behavior and remaining original-plan work are
-tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+tracked in [the November 21 reconciliation](../../docs/milestones/ms4/documents/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
@@ -35,6 +76,47 @@ See [local/cloud operations](../../infra/runbooks/discussion.md) and the
 - 422: invalid input. 501: multi-person discussion. 503: extraction or total
   dependency failure. Partial per-claim failures stay visible in a 200 response.
 - A calculated `REFUTED` result is a factual outcome, not an operational failure.
+
+## Opt-in Claim preparation
+
+The local Phase 3 candidate adds `/api/v1/preparations` with a separate durable
+worker. **Default off; acceptance remains open.** See the
+[flow](../../docs/architecture/claim-preparation-flow.md) and
+[validation report](../../docs/milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md).
+The existing `/analyze` and Discussion routes remain available.
+
+Routes under that prefix: `GET /capabilities`, `POST /`, `GET /{id}`,
+`POST /{id}/answers`, `/execute`, `/cancel`, and `/retry`. Create, answer and retry
+use `Idempotency-Key`; mutations use the current `expected_revision`. Execute
+accepts `allow_partial: true` only as an explicit user choice. The browser never
+submits executable ClaimSpecs. Authentication uses the existing Firebase owner,
+or the explicitly configured local SQLite development principal.
+
+`CLAIM_PREPARATION_ENABLED=true` enables the API and separate worker entrypoint:
+`python -m antagonist_api.preparation.runtime`. Both need the same store and
+model/config values. Only the worker needs proposer/Jev/FRED credentials.
+All ordinary usage remains subject to the shared daily allowance and cumulative
+per-session limits. Private evaluation scripts do not change application defaults.
+
+Local Compose, with the existing root `.env` configured:
+
+```sh
+docker compose -f compose.yaml -f compose.discussion.yaml -f compose.preparation.yaml --profile discussion --profile preparation up -d --build api web claim_preparation_worker
+```
+
+For a Vertex proposer, also add `-f compose.vertex.yaml` and
+`-f compose.preparation.vertex.yaml` before the profile/options and configure
+`DISCUSSION_ADC_PATH`. These files mount ADC read-only into the appropriate workers;
+credentials are not copied into images. The original `.env` generation provider,
+model, project, location and limits must already be configured. Compose merge
+and credential mount targets were checked locally; this is not a Pulumi change.
+
+The new worker polls its own namespace; it does not process Discussion jobs.
+Waiting releases processing capacity. Sessions expire after 24 hours. The
+existing local Discussion worker's SQLite purge removes expired store documents;
+without that purge process expiry remains logical. Cloud deployment/TTL for the
+new workflow is not part of this increment. Roll back by removing the preparation
+overlays and disabling the capability; retain stored evidence and usage.
 
 ## Example request and response
 
@@ -210,4 +292,4 @@ Validation: [test guide](../../tests/README.md). Run the opt-in live smoke with
 `uv run --env-file .env --project services/api --locked python scripts/smoke_arguments.py --output <new-directory>`.
 
 Cloud Run deployment code (Pulumi, JavaScript) is in [pulumi/](pulumi/README.md).
-It deploys only this API; the RAG service must already be reachable from Cloud Run.
+It deploys the API and opt-in private Discussion/Claim worker infrastructure; the RAG service must already be reachable from Cloud Run.

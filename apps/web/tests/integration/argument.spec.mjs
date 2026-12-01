@@ -53,9 +53,11 @@ test('parent argument, selected evidence, relationship gate and edit invalidatio
     'Consumer Price Index',
   );
   await page.keyboard.press('Escape');
-  await page.getByRole('tab', { name: 'Evidence map', exact: true }).click();
   await expect(
-    page.getByRole('button', { name: 'Source evidence for C2' }),
+    page.getByRole('tab', { name: 'Evidence map', exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('button', { name: 'View evidence for C2', exact: true }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Edit argument', exact: true })

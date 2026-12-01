@@ -1,0 +1,8 @@
+{
+  "jev_calls": 111,
+  "jev_sessions": 6,
+  "vertex_provider_calls": 7,
+  "vertex_cumulative_accounted_usd": 1.766716,
+  "vertex_cap_usd": 5.0,
+  "billing_scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost."
+}
