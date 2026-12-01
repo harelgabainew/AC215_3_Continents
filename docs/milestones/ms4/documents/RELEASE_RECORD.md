@@ -1,8 +1,8 @@
 # MS4 release record — December 1, 2026
 
-**In progress.** Harel authorized audit fixes, branch publication, merge to main,
-testing and Pulumi deployment. Deployment and hosted acceptance are not yet
-claimed here. The original [merge audit](MERGE_READINESS_AUDIT.md) remains a dated
+**Rollout in progress.** Harel authorized audit fixes, branch publication, merge to main,
+testing and Pulumi deployment. The compatible base release is merged and passing
+CI; feature activation and hosted application acceptance are pending. The original [merge audit](MERGE_READINESS_AUDIT.md) remains a dated
 record of the failing candidate; this document records its follow-up.
 
 ## Fixed in the release candidate
@@ -82,8 +82,25 @@ core TLS/SQLite libraries with an untested source build solely to silence a scan
 
 ## Publication, deployment and rollback
 
-Pending: exact source commits, CI run URLs, previews/applies, immutable image
-digests, hosted examples, Cloud Logging correlation and final smoke results.
+Base release: [PR #33](https://github.com/harelgabainew/AC215_3_Continents/pull/33)
+merged candidate `9737eb47fd3be93aa8e751eaa6d5bd48cf922e6e` into main as
+`2d58e04b88980c08f427dda21143f89b732f3220`. Both the
+[candidate CI](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46704062114)
+and [exact main CI](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515406)
+passed. Pulumi's API and ERE applies and their smoke checks passed. New API and
+worker readers were deployed with preparation/report/model writers still off.
+Direct authenticated cloud ERE v3 fitting completed for PCE to INDPRO; the same
+request without authentication was denied, and a duplicate-target request was
+rejected. Remaining base workflows must finish before activation is merged.
+
+The activation configuration enables Claim/Discussion preparation, case reports,
+Claim assessment and ERE model context together. RAG uses immutable image
+`sha256:7b4aa74d8c6a3c4e7433ee286bd59cbdb6f1f00734bc1105bedf5db6b2d79977`,
+manifest `a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1`
+and original model `cross-encoder-16cd8f0835fdc919`, in **shadow** mode.
+This image was built from the release's RAG sources and validated actual weights.
+It changes no catalog or Chroma documents. Pending: activation apply, hosted
+examples, correlated logs and final revision/image receipts.
 Use the [matched rollout](../../../../infra/runbooks/phase6-model-rollout.md).
 The original bundle, data volumes, Firestore jobs, counters and previous revisions
 remain rollback assets. No service, database or bucket is renamed or retired.

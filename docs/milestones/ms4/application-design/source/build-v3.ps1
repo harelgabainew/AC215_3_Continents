@@ -73,7 +73,7 @@ try {
       $overflow += [pscustomobject]@{slide=$check.slide;text=$check.text;available=$check.height;actual=$shape.TextFrame2.TextRange.BoundHeight}
     }
   }
-  $overflow | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $work 'deck-overflow.json') -Encoding UTF8
+  ConvertTo-Json -InputObject @($overflow) -Depth 3 | Set-Content -LiteralPath (Join-Path $work 'deck-overflow.json') -Encoding UTF8
   Write-Output ('Created {0} slides; {1} text overflows' -f $deck.Slides.Count,$overflow.Count)
   if ($overflow.Count) { throw 'Fix text overflow before publishing this deck.' }
 } finally {
