@@ -8221,6 +8221,13 @@
       "bytes": 47135
     },
     {
+      "path": "docs/milestones/ms4/evidence/submission-package-2026-12-01/verification-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "233ed72261402425b7f47dc295c14179ca527d11f06e34edd89bf9cfa5633d4d",
+      "bytes": 5536
+    },
+    {
       "path": "docs/milestones/ms4/previews/phase2-review-2026-11-30-v2/captures/claim-perspectives.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",

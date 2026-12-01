@@ -1,7 +1,7 @@
 # The Antagonist: current technical architecture
 
 **December 1 MS4 release:** the shared factual-gate adapter now has
-an additive opt-in v3 multi-predictor ERE route. Its typed source-owned receipt
+an additive v3 multi-predictor ERE route, enabled in the reviewed release. Its typed source-owned receipt
 travels through Claim, per-comment Discussion, recovery, case coverage, agent
 context and the existing relationship panel. Recovery merges authoritative facts
 before refreshing affected model context. V1/v2 remain readable. RAG can reconstruct

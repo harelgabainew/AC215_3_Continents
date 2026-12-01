@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01T20:34:59.436032+00:00",
+  "baseline_main_sha": "6313b66bca879524395afeadd2a76761b3c3e2d8",
+  "scope": "Fresh-container operational check of submission packaging, not independent semantic acceptance or a new cloud deployment",
+  "startup": {
+    "command": "just ms4-up",
+    "exit_code": 0,
+    "isolated_checkout": true,
+    "fresh_volumes": true,
+    "provider_keys": "documented prerequisites only",
+    "port_mapping": {
+      "web": 5275,
+      "api": 8102,
+      "rag": 8101
+    },
+    "feature_overrides_beyond_documented_profile": false,
+    "containers": [
+      {
+        "name": "ms4-submission-review-claim_preparation_worker-1",
+        "state": "running",
+        "status": "Up 5 minutes"
+      },
+      {
+        "name": "ms4-submission-review-web-1",
+        "state": "running",
+        "status": "Up 5 minutes (healthy)"
+      },
+      {
+        "name": "ms4-submission-review-discussion_worker-1",
+        "state": "running",
+        "status": "Up 6 minutes (healthy)"
+      },
+      {
+        "name": "ms4-submission-review-api-1",
+        "state": "running",
+        "status": "Up 6 minutes (healthy)"
+      },
+      {
+        "name": "ms4-submission-review-rag_api-1",
+        "state": "running",
+        "status": "Up 6 minutes (healthy)"
+      },
+      {
+        "name": "ms4-submission-review-ingest-1",
+        "state": "exited",
+        "status": "Exited (0) 6 minutes ago"
+      },
+      {
+        "name": "ms4-submission-review-ere-1",
+        "state": "running",
+        "status": "Up 10 minutes (healthy)"
+      },
+      {
+        "name": "ms4-submission-review-chroma-1",
+        "state": "running",
+        "status": "Up 10 minutes (healthy)"
+      }
+    ]
+  },
+  "capabilities": {
+    "preparations": {
+      "enabled": true,
+      "schema_version": "preparation-1.0",
+      "partial_review": true,
+      "evidence_first": true,
+      "single_claim_recovery": true,
+      "assessment": true
+    },
+    "discussions": {
+      "schema_version": "discussion-1.0",
+      "enabled": true,
+      "synthesis_enabled": true,
+      "limits": {
+        "max_sources": 5,
+        "max_source_characters": 8000,
+        "max_total_characters": 16000,
+        "max_source_tokens": 240,
+        "max_total_tokens": 600
+      },
+      "reason": null,
+      "preparation_enabled": true
+    }
+  },
+  "claim": {
+    "status": "completed",
+    "verdicts": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "ere": [
+      "completed"
+    ],
+    "assessment": "completed"
+  },
+  "discussion": {
+    "status": "partial",
+    "sources": 5,
+    "numerical_results": {
+      "SUPPORTED": 4,
+      "REFUTED": 1
+    },
+    "ere": [
+      "completed"
+    ],
+    "reports": {
+      "support": "completed",
+      "oppose": "completed",
+      "arbiter": "completed"
+    },
+    "stage_statuses": {
+      "completed": 14
+    }
+  },
+  "durations": {
+    "claim_evidence_seconds": 9.55,
+    "claim_assessment_seconds": 18.91,
+    "discussion_seconds": 72.52
+  },
+  "provider_calls": {
+    "jev": 63,
+    "fred": 4,
+    "vertex": 4
+  },
+  "vertex_ledger": {
+    "before_usd": 2.095208,
+    "after_usd": 2.168881,
+    "increment_usd": 0.073673,
+    "cap_usd": 5.0,
+    "prior_rows_preserved": true
+  },
+  "browser": {
+    "scope": "Actual HTTP GET results through built Nginx/API; no intercepted responses or new submissions",
+    "observations": [
+      {
+        "width": 1440,
+        "flow": "claim",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "flow": "discussion",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "flow": "claim",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "flow": "discussion",
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "posts": []
+  },
+  "offline_checks": {
+    "compose_contract": "passed",
+    "ruff": "passed",
+    "ci_workflow_regressions": 15,
+    "git_diff_check": "passed"
+  },
+  "presentation": {
+    "slides": 16,
+    "timed_slides": 14,
+    "speaker_notes": 16,
+    "target_seconds": 855,
+    "template_sha256": "c1edb29f593438554f3796e8af5a309a20f5686bb3ae3cd8a294adc97c445426",
+    "deck_sha256": "33dae68b08068a5bc32cffb38556a02fdd6c8beb088ece7c4b41e9de9f929321",
+    "rendered_and_visually_reviewed": 16,
+    "text_fit_issues": 0,
+    "team_rehearsal": "not_attested"
+  },
+  "raw_receipt_hashes": {
+    "claim-final.json": "5d232ccf22738b76f457f988802a57ee621fc51c6857e6e1d315960a854ceef6",
+    "discussion-final.json": "c48cceae3716e828826c302a664c894e308be8328c5d7d7b42abdf6353eda15a",
+    "provider-calls.json": "79c03c294eebd1a3bafa93c27b57dee13fee3609a30da6519e32182747a1926d",
+    "browser-check.json": "ccede74c93eed6436f806d986e0ada4fc290a7f4f7145b886092bf8aac590fbb"
+  },
+  "rag_readiness": {
+    "ready": true,
+    "count": 1000,
+    "chunk_count": 1288,
+    "document_version": "sentence-notes120-overlap1-v3",
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+    "reranker": {
+      "mode": "shadow",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {
+        "compared": 7
+      },
+      "document_policy": "legacy-v2-nearest-chunk-1",
+      "retrieval_document_version": "sentence-notes120-overlap1-v3",
+      "model_document_version": "sentence-notes120-overlap1-v2"
+    }
+  }
+}

@@ -1,5 +1,15 @@
 # Documentation index
 
+**Current release and submission, December 1:** start with the
+[release record](milestones/ms4/documents/RELEASE_RECORD.md),
+[current application design](milestones/ms4/application-design/README.md),
+[MS3-style submission deck and notes](milestones/ms4/presentation/README.md), and
+[full local startup](../infra/runbooks/startup.md). Claim/Discussion preparation,
+reports and ERE v3 were enabled and exercised in the hosted release; reranking is
+shadow. Earlier dated checkpoint notes below describe their original validation
+scope, not the current deployment inventory. Independent semantic acceptance
+and ERE held-out evaluation remain open.
+
 **December 1 Phase 6:** [Implementation and measured limitations](milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md),
 [pinned ERE adoption](milestones/ms4/documents/PHASE6_ERE_BRANCH_REVIEW.md),
 [reranker comparison](milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md), and
