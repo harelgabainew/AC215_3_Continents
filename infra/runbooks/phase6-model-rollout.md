@@ -1,8 +1,10 @@
 # Phase 6 model rollout and rollback
 
-Prepared December 1, 2026. **No cloud deployment, state deletion or main merge has
-been performed.** The local integration report distinguishes executed checks from
-the hosted acceptance steps below.
+Prepared December 1, 2026. The authorized release is now merged; deployment and
+hosted acceptance receipts are in the
+[release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md).
+The sequence below remains the rollout/rollback procedure. No state deletion is
+part of it; the earlier local report remains a dated validation record.
 
 ## Matched application release
 
@@ -64,8 +66,8 @@ keep IDs in logs, not metric labels. Existing dashboards/alert resources remain
 unchanged; new hosted charts and alert-channel review remain rollout work.
 
 The December 1 inspection verified access as `hag046@g.harvard.edu` and existing
-v1 ERE events across API/worker and ERE. It did not verify v3 or reranker execution
-in Cloud Logging: those revisions are not deployed. Observed revisions:
+v1 ERE events across API/worker and ERE. That pre-release inspection did not verify
+v3 or reranker execution in Cloud Logging. Its historical baseline revisions were:
 API `antagonist-api-00021-nxk`, Discussion `antagonist-api-discussion-00001-gfz`,
 ERE `antagonist-ere-00008-45z`, RAG `antagonist-rag-00009-xjv` (reranker off).
 

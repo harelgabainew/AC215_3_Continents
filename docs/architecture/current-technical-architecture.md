@@ -1,13 +1,15 @@
 # The Antagonist: current technical architecture
 
-**December 1 Phase 6 local integration:** the shared factual-gate adapter now has
+**December 1 MS4 release:** the shared factual-gate adapter now has
 an additive opt-in v3 multi-predictor ERE route. Its typed source-owned receipt
 travels through Claim, per-comment Discussion, recovery, case coverage, agent
 context and the existing relationship panel. Recovery merges authoritative facts
 before refreshing affected model context. V1/v2 remain readable. RAG can reconstruct
 the checkpoint's original document representation for scoring; shadow retains
 original ordering. [Evidence and limits](../milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md)
-separate local code from the still-older deployed cloud services.
+describe the implementation; the [release record](../milestones/ms4/documents/RELEASE_RECORD.md)
+identifies actual cloud revisions and hosted checks. The dated status notes below
+preserve their original checkpoints and are not the current deployment inventory.
 
 **December 1 selected redesign:** [Option A - Finding first](../milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
 locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited

@@ -1,6 +1,10 @@
 # Analysis API
 
-**Phase 6 local candidate:** `ERE_MODEL_CONTEXT=true` routes eligible passed gates
+**MS4 release:** deployment revisions, enabled settings and hosted acceptance are
+recorded in the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md).
+The dated Phase 3–6 notes below retain their original checkpoint status.
+
+**Phase 6 implementation:** `ERE_MODEL_CONTEXT=true` routes eligible passed gates
 to v3 (higher priority than `ERE_ON_DEMAND`). Claim, each Discussion source and
 post-evidence recovery use the same adapter. Recovery fits the merged evidence
 once and retains genuinely unchanged facts/model receipts. New optional

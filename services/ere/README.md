@@ -1,6 +1,6 @@
 # ERE diagnostic service
 
-## Versioned multi-predictor v3 (local candidate)
+## Versioned multi-predictor v3
 
 `POST /api/v3/relationships/analyze` accepts `{"target":"INDPRO","predictors":["PCE"]}`,
 with at most three distinct explanatory series and a different target.
@@ -22,7 +22,9 @@ it. Its sign is not a correlation coefficient, causal proof, significance result
 or forecast validation. No factual verdict changes on failure. Two concurrent
 fits and bounded acquisition protect the service. See
 [validation](../../docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md) and
-[rollout](../../infra/runbooks/phase6-model-rollout.md); v3 is not cloud-deployed.
+[rollout](../../infra/runbooks/phase6-model-rollout.md). V3 is deployed; the
+[release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md) records its
+authenticated fit, missing-data refusal, revision and completed application checks.
 
 **MS4 status, November 21:** Discussion Live reuses this frozen diagnostic after
 eligible factual gates; two real-provider local discussion cases reached it.

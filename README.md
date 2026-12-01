@@ -6,6 +6,11 @@ clarify unresolved checks once, then read a concise assessment or the two cases
 and arbiter comparison. Range comparisons, source-owned ERE models, guarded
 reranking and durable workers are implemented. Reranking stays in **shadow** mode.
 
+This release is merged and deployed at [the hosted app](https://the-antagonist-513806.web.app).
+Exact-commit CI and Pulumi deployment checks passed. Real hosted Claim and
+Discussion checks completed, including ERE context and generated reports; comment
+classification uncertainty and cold-start latency remain documented limitations.
+
 The [release record](docs/milestones/ms4/documents/RELEASE_RECORD.md) separates
 local checks, exact-commit CI, deployment and hosted acceptance. See the
 [change summary](docs/milestones/ms4/documents/CHANGE_SUMMARY.md),

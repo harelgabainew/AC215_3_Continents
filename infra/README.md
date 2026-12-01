@@ -1,5 +1,9 @@
 # Runtime, containers and runbooks
 
+**December 1 release:** use the [release record](../docs/milestones/ms4/documents/RELEASE_RECORD.md)
+for current main commits, Pulumi applies, immutable images and hosted acceptance.
+The November checkpoint below is retained as historical evidence.
+
 **MS4 publication:** Implemented behavior and remaining original-plan work are
 tracked in [the November 21 reconciliation](../docs/milestones/ms4/documents/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance

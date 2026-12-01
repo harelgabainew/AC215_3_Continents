@@ -1,7 +1,11 @@
 # What changed since main
 
 Prepared December 1, 2026 for Harel's review. Development is paused. This is a
-summary of the implemented candidate, not approval to merge or deploy it.
+summary of the implemented candidate at the audit checkpoint, not approval to
+merge or deploy it. **Subsequent release:** Harel authorized the fixes and
+deployment; see the [release record](RELEASE_RECORD.md) for merged commits,
+resolved audit defects and actual hosted results. The comparison below stays
+pinned to the original audit baseline.
 
 ## Comparison target
 

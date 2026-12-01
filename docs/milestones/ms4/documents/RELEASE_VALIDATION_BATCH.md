@@ -32,3 +32,12 @@ are retained. Compressed success/ALFRED-error tests and a direct real-FRED reque
 now pass. Repeat the same Discussion and Claim once after this concrete fix,
 raising the local ceiling to 200 Jev / eight Vertex calls (no increase to the
 cumulative $5 ledger). This is covered by Harel's fix-and-test authorization.
+
+**Hosted batch completed:** one Claim and one five-source Discussion used 63 Jev
+and four Vertex calls, within the cloud ceiling. Both saved results reloaded;
+all four requested reports completed. The Discussion remains partial for
+classification uncertainty. The measured Vertex increment was $0.072112 and the
+preserved cumulative ledger is $2.095208. See the
+[cloud receipt](../evidence/release-2026-12-01/cloud-validation-summary.json) for
+timings, logs, provider usage and explicit limits. No remaining reservation in
+this batch authorizes an automatic new session.

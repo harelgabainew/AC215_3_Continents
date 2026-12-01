@@ -8193,6 +8193,13 @@
       "bytes": 84187
     },
     {
+      "path": "docs/milestones/ms4/evidence/release-2026-12-01/cloud-validation-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4c0fc74966f457fa73e750d03dcd54a4feb87462515be3714d5a20dc4507c01b",
+      "bytes": 49278
+    },
+    {
       "path": "docs/milestones/ms4/evidence/release-2026-12-01/local-provider-summary.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
