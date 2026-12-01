@@ -35,9 +35,9 @@ test('claim coverage keeps the original cards, exact evidence and relationship l
     response.submitted_text,
   );
   await expect(page.locator('.argument-claims .claim-review')).toHaveCount(2);
-  await expect(page.locator('.argument-relationships')).toContainText(
-    'Factual checks failed',
-  );
+  await expect(
+    page.getByRole('button', { name: 'Factual checks failed' }),
+  ).toBeVisible();
   await page
     .getByRole('button', { name: 'View evidence for C2', exact: true })
     .click();

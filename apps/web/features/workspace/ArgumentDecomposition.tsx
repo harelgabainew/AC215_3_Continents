@@ -181,11 +181,12 @@ function ClaimData({ result }: { result: ClaimResult }) {
   );
 }
 
-function ClaimVerdict({
+function VerdictIcon({
   label,
   tone,
   symbol,
-}: ReturnType<typeof statementStatus>) {
+  detail,
+}: ReturnType<typeof statementStatus> & { detail?: string }) {
   const [open, setOpen] = useState(false);
   const tooltipId = useId();
   const control = useRef<HTMLDivElement>(null);
@@ -221,9 +222,9 @@ function ClaimVerdict({
     >
       <button
         type="button"
-        className={'argument-claim-verdict ' + tone}
+        className={'argument-verdict-icon ' + tone}
         aria-label={label}
-        aria-describedby={open ? tooltipId : undefined}
+        aria-describedby={detail ? tooltipId : undefined}
         onPointerEnter={(event) => {
           if (event.pointerType === 'mouse') setOpen(true);
         }}
@@ -239,15 +240,10 @@ function ClaimVerdict({
           <span aria-hidden="true">{symbol}</span>
         )}
       </button>
-      {open && (
-        <span
-          className="argument-verdict-tooltip"
-          id={tooltipId}
-          role="tooltip"
-        >
-          {label}
-        </span>
-      )}
+      <span className="argument-verdict-tooltip" role="tooltip" hidden={!open}>
+        {label}
+        {detail && <span id={tooltipId}>{detail}</span>}
+      </span>
     </div>
   );
 }
@@ -280,7 +276,7 @@ function ClaimCard({
         <span className="source-avatar claim-number" aria-hidden="true">
           {statement.id}
         </span>
-        <ClaimVerdict {...status} />
+        <VerdictIcon {...status} />
         {qualifier && <span className="fact-pill">{qualifier}</span>}
       </div>
       <h2 id={'argument-' + statement.id}>
@@ -313,6 +309,12 @@ const relationLabels = {
 
 type RelationshipTone = 'found' | 'not-found' | 'not-evaluated';
 
+const relationshipIcons = {
+  found: { tone: 'supported', symbol: '✓' },
+  'not-found': { tone: 'refuted', symbol: '×' },
+  'not-evaluated': { tone: 'insufficient', symbol: '?' },
+};
+
 const relationshipInterpretation: Record<RelationshipTone, string> = {
   found:
     'At least one input helped explain the outcome in the fitted historical data. See Statistical context for each input’s result.',
@@ -325,6 +327,7 @@ const relationshipInterpretation: Record<RelationshipTone, string> = {
 function relationshipStatus(assessment?: RelationshipAssessment): {
   label: string;
   tone: RelationshipTone;
+  summary?: string;
 } {
   if (!assessment)
     return { label: 'Factual gate unavailable', tone: 'not-evaluated' };
@@ -340,8 +343,11 @@ function relationshipStatus(assessment?: RelationshipAssessment): {
       ).length;
       if (total > 1)
         return {
-          label: `${retained} of ${total} inputs retained`,
+          label: retained
+            ? 'Historical pattern found'
+            : 'No pattern found in this fit',
           tone: retained > 0 ? 'found' : 'not-found',
+          summary: `${retained} of ${total} inputs retained.`,
         };
     }
     const retained =
@@ -385,6 +391,10 @@ function RelationshipCard({
       ? 'Denied inference'
       : 'Denied ' + relation.toLowerCase();
   const status = relationshipStatus(assessment);
+  const tooltipDetail =
+    status.tone === 'not-evaluated'
+      ? undefined
+      : [status.summary, 'No causation implied.'].filter(Boolean).join(' ');
   const operator = contrast
     ? denied
       ? 'Not in contrast with'
@@ -428,9 +438,11 @@ function RelationshipCard({
         {claimAnchor(link.conclusion_id)}
       </div>
       <div className="argument-relationship-status">
-        <span className="relationship-verdict" data-tone={status.tone}>
-          {status.label}
-        </span>
+        <VerdictIcon
+          label={status.label}
+          detail={tooltipDetail}
+          {...relationshipIcons[status.tone]}
+        />
         <ReviewInfo
           label="Relationship details"
           title={'Relationship ' + link.id}

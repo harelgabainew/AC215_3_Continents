@@ -85,7 +85,7 @@ test('claim identifiers and icon-only verdicts are centered and the labels open 
     await page.locator('#claim-card-C1').focus();
     await page.keyboard.press('Tab');
     await expect(
-      page.locator('#claim-card-C1 .argument-claim-verdict'),
+      page.locator('#claim-card-C1 .argument-verdict-icon'),
     ).toBeFocused();
     await expect(
       page.getByRole('tooltip', { name: 'Refuted', exact: true }),
@@ -122,13 +122,11 @@ test('the paired layout follows the extracted direction when the premise appears
     'C2',
     'C1',
   ]);
-  await expect(relationship.locator('.relationship-verdict')).toHaveText(
-    'Factual checks unresolved',
-  );
-  await expect(relationship.locator('.relationship-verdict')).toHaveAttribute(
-    'data-tone',
-    'not-evaluated',
-  );
+  const status = relationship.getByRole('button', {
+    name: 'Factual checks unresolved',
+  });
+  await expect(status).toHaveText('?');
+  await expect(status).toHaveCSS('background-color', 'rgb(149, 80, 24)');
   const first = await page.locator('#claim-card-C1').boundingBox();
   const second = await page.locator('#claim-card-C2').boundingBox();
   const edge = await relationship.boundingBox();

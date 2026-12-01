@@ -32,9 +32,9 @@ test('parent argument, selected evidence, relationship gate and edit invalidatio
   const relationship = page.getByRole('article', {
     name: 'Asserted relationship L1',
   });
-  await expect(relationship.locator('.relationship-verdict')).toHaveText(
-    'Factual checks failed',
-  );
+  await expect(
+    relationship.getByRole('button', { name: 'Factual checks failed' }),
+  ).toBeVisible();
   await expect(
     page.getByRole('region', { name: 'Statistical context for L1' }),
   ).toContainText('The model skipped this relationship');

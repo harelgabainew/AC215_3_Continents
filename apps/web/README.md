@@ -159,12 +159,12 @@ and Insufficient evidence an exclamation mark on amber.
 Needs clarification, Not checked and Check unavailable distinguish interpretation,
 unsupported claims and dependency failures. Empty, overflow and extraction-error
 responses remain editable. The extraction may be partial; the interface keeps
-its uncertainty visible. Each relationship card shows the model finding when
-a fit completes, including the number of retained inputs in a joint fit.
-Green indicates at least one retained input. Red indicates a completed fit that
-retained none. Orange indicates a relationship without a completed fit.
-Otherwise the card shows the factual gate or model availability. Its info
-button provides the original connective, factual gate details and limits on
+its uncertainty visible. The relationship icon shows a green check when the
+historical fit retained an input and a red cross when it retained none.
+An amber question mark shows that no fit was completed. Hover, focus or tap
+the icon for the model finding, including retention counts for joint fits,
+or the factual gate or model status. Completed results include a causation
+note. The info button provides the original connective, factual gate details and limits on
 interpreting the fit. **Statistical context** displays the underlying result
 and expandable model details. In-sample selection describes historical patterns.
 Establishing causation or validating the stated inference requires separate evidence.

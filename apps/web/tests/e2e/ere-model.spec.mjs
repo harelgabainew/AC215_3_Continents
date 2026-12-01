@@ -56,17 +56,16 @@ for (const available of [true, false]) {
     const relationship = page.getByRole('article', {
       name: 'Asserted relationship L1',
     });
-    const result = relationship.locator('.relationship-verdict');
-    await expect(result).toHaveText(
-      available ? 'Historical pattern found' : 'Model unavailable',
-    );
-    await expect(result).toHaveAttribute(
-      'data-tone',
-      available ? 'found' : 'not-evaluated',
-    );
+    const label = available ? 'Historical pattern found' : 'Model unavailable';
+    const result = relationship.getByRole('button', {
+      name: label,
+      exact: true,
+    });
+    await expect(result).toHaveText(available ? '' : '?');
+    await expect(result).toHaveCSS('color', 'rgb(255, 255, 255)');
     await expect(result).toHaveCSS(
-      'color',
-      available ? 'rgb(39, 95, 54)' : 'rgb(138, 67, 20)',
+      'background-color',
+      available ? 'rgb(36, 116, 67)' : 'rgb(149, 80, 24)',
     );
     const card = await relationship.boundingBox();
     for (const part of [relationship.locator('.argument-link-route'), result]) {
@@ -75,6 +74,18 @@ for (const available of [true, false]) {
         Math.abs(box.x + box.width / 2 - (card.x + card.width / 2)),
       ).toBeLessThan(2);
     }
+    const tooltip = relationship.getByRole('tooltip');
+    await expect(tooltip).toBeHidden();
+    if (info.project.use.hasTouch) await result.tap();
+    else await result.hover();
+    await expect(tooltip).toContainText(label);
+    if (available) {
+      await expect(result.locator('.lucide-check')).toBeVisible();
+      await expect(result).toHaveAccessibleDescription('No causation implied.');
+      await expect(tooltip).toContainText('No causation implied.');
+    }
+    await page.keyboard.press('Escape');
+    await expect(tooltip).toBeHidden();
     if (available) {
       const infoButton = relationship.getByRole('button', {
         name: 'Relationship details',

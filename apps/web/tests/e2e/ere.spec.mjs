@@ -62,10 +62,16 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   const relationship = page.getByRole('article', {
     name: 'Asserted relationship L1',
   });
-  const finding = relationship.locator('.relationship-verdict');
-  await expect(finding).toHaveText('No pattern found in this fit');
-  await expect(finding).toHaveAttribute('data-tone', 'not-found');
-  await expect(finding).toHaveCSS('color', 'rgb(143, 48, 43)');
+  const finding = relationship.getByRole('button', {
+    name: 'No pattern found in this fit',
+  });
+  await expect(finding.locator('.lucide-x')).toBeVisible();
+  await expect(finding).toHaveCSS('background-color', 'rgb(179, 40, 50)');
+  await finding.click();
+  await expect(relationship.getByRole('tooltip')).toContainText(
+    'No causation implied.',
+  );
+  await page.keyboard.press('Escape');
   await relationship
     .getByRole('button', { name: 'Relationship details' })
     .click();
