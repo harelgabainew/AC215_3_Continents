@@ -102,7 +102,7 @@ export default function EvidenceCoverage(
         response.argument.status === 'partial' && (
           <p>
             Some wording needs review. See the original argument and its
-            warnings below.
+            extraction status.
           </p>
         )}
       {!!total && (

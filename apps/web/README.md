@@ -129,12 +129,16 @@ statements and 240 source tokens. Overflow requests explain those limits without
 silently dropping claims. There is no fixture fallback.
 
 `ArgumentWorkspace.tsx` shows the original parent argument, each subclaim's own
-factual result, inherited context where needed, and separately asserted relationships.
-**Claim review** is the argument's single evidence view. Each subclaim's
-**View evidence** button opens its own calculation; relationship gates and
-statistical context remain below the claims. The argument Evidence map has been
-removed. The historical non-argument compatibility view and demo keep their maps.
-**At a glance** summarizes existing statement outcomes above the original argument.
+factual result and the extracted links. A single link between two claims sits
+between their cards, with statistical context below that link. Claim ID badges
+and a word such as **Therefore** or **Then** show the relationship direction.
+Larger arguments
+show each claim once and list the links with navigable claim IDs, including
+joint or alternative premises, conditionals, contrasts and denied inferences.
+Narrow screens stack the cards in source order and label the direction of each
+link. **View evidence** opens the selected statement’s calculation and observations
+or explains its unresolved check. **Evidence coverage** opens the **At a glance**
+summary. The historical non-argument compatibility view and demo keep their maps.
 It counts completed numerical checks separately from clarification, insufficient
 evidence, skipped/unavailable checks and unresolved attribution. Supporting facts
 do not establish the asserted relationship; extraction gaps remain explicit.
@@ -149,17 +153,21 @@ verifier's explanation. All values, changes and missing observations come from t
 backend; the browser only groups digits and rounds the displayed change, keeps the
 exact values in the details, and does not calculate a verdict.
 
-Supported, Refuted and Insufficient evidence are factual verifier outcomes.
+Factual verdicts appear as filled status icons with labels on hover, focus
+or tap. Supported uses a white check on green, Refuted a white cross on red,
+and Insufficient evidence an exclamation mark on amber.
 Needs clarification, Not checked and Check unavailable distinguish interpretation,
 unsupported claims and dependency failures. Empty, overflow and extraction-error
 responses remain editable. The extraction may be partial; the interface keeps
-its uncertainty visible. Each relationship shows its factual gate separately from
-**Relationship: Not assessed**. Passing facts do not prove the inference. A separate
-**Statistical context** panel displays the optional ERE service's diagnostic when
-the factual gate passes and the exact claim metrics match its supported profile.
-The current profile compares monthly CPI percentage change as a predictor of the
-unemployment-rate level. Generic inflation, year-over-year change, ambiguous
-series and multiple premises do not silently map to that profile.
+its uncertainty visible. Each relationship card shows the model finding when
+a fit completes, including the number of retained inputs in a joint fit.
+Green indicates at least one retained input. Red indicates a completed fit that
+retained none. Orange indicates a relationship without a completed fit.
+Otherwise the card shows the factual gate or model availability. Its info
+button provides the original connective, factual gate details and limits on
+interpreting the fit. **Statistical context** displays the underlying result
+and expandable model details. In-sample selection describes historical patterns.
+Establishing causation or validating the stated inference requires separate evidence.
 
 The panel labels predictor retention as in-sample model selection, with no causal
 or overall argument verdict. Its expandable evidence shows predictor and target
@@ -177,11 +185,12 @@ local context; the source page is not fetched. Cancellation aborts the browser
 request and lets the API stop subsequent work; an in-flight provider call can
 continue until its bounded timeout.
 
-The Claim Perspectives view says that cases are generated for discussions, not
-single claims. The Discussion · Demo code, including its case comparison and
-related WebMCP tools, remains separate but has no input tab. The Discussion tab has its own job
-and role-result interface described below. Legacy non-argument receipts are rendered by
-an explicit historical compatibility view for regression checks.
+The standard Claim flow ends at **Claims & evidence**. When enabled, the
+evidence-first recovery workflow offers a separate **Assessment** step.
+Discussion provides the case comparison through its job and role-result
+interface described below. The Discussion · Demo code and related WebMCP
+tools have no input tab. The historical compatibility view reads older
+non-argument claim receipts.
 
 The initial text, restored by reloading the page, is:
 
@@ -203,10 +212,12 @@ action. Both input modes share a compact task heading; the longer explanation is
 under **How Antagonist works**, below the input. Reference-date/time-zone controls
 remain connected and collapsed by default.
 
-Statistical context leads with a plain verdict ("Pattern found" or "No pattern
-found") and one sentence naming the series; a "How this works" tooltip explains
-the method, and **Model details** keeps the fitted sample, transforms, lags,
-controls and provenance.
+Statistical context leads with which inputs helped explain the named outcome in
+the fitted history, with a per-input breakdown for multiple inputs. Available
+long-run estimates describe the direction in the model’s actual levels or
+growth rates. The sample and interpretation appear with the finding. The
+info button explains the method, and **Model details** keeps the exact sample,
+transforms, lags, controls and provenance.
 
 The documented CPI example
 (`CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.`)
@@ -230,7 +241,6 @@ describes the retired grammar, not a guarantee of current model coverage.
 | Multiple claims from one person | Live extraction, independent factual results and source tracing                | Fresh independent extraction acceptance evaluation          |
 | Evidence and editing            | Selected claim's evidence; edit/recheck the parent                             | No new endpoint needed                                      |
 | Relationship assessment         | Factual gates and optional contextual ERE selection diagnostic                 | Held-out forecasting, uncertainty and causal assessment     |
-| Perspectives                    | Parent inclusion recorded; generation unavailable                              | Support/Refute/Arbiter agents                               |
 | Discussion · Live               | Attributed input, durable job polling/cancel, source evidence and role reports | Configured worker/provider and separate semantic acceptance |
 | Discussion · Demo               | No input tab; demo code and optional WebMCP tools remain                       | Illustrative only; not live fact checks                     |
 | Source URLs                     | Local context and safe outgoing link                                           | Fetching and source verification                            |
@@ -361,7 +371,11 @@ npm run test:browser
 
 The lint gate covers every remaining source, test and configuration file, including the reserved navigation menu. The unused-template exceptions and import-traversal lint script were removed after the approved cleanup. The redundant `lint:all` alias was removed; use `npm run lint`.
 
-Playwright runs six workflows on desktop and mobile Chromium: the live review/map/drawer/Perspectives journey, edit/recheck and inclusion, failure/cancellation recovery, reset behavior, unresolved filters, and historical-reference preservation across rechecks. Ten screenshots per operating system protect the input, claim review, map, drawer and Perspectives. API interception supplies explicit test responses; these tests do not prove live FRED availability and do not provide any application fallback.
+Playwright covers Claim input, review, map and drawer navigation on desktop and
+mobile Chromium. It also covers rechecks, cancellation, reset, unresolved filters
+and historical reference dates. Eight screenshots per operating system cover input,
+claim review, map and drawer. These browser tests intercept the API with explicit
+test responses.
 
 CI compares Linux screenshots in the pinned Playwright 1.64.1 Noble image, matching the package version. Windows references preserve the original pre-refactor appearance. Run the same container checks locally from the repository root:
 

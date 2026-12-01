@@ -6,7 +6,6 @@ import {
   evidenceSummary,
   liveGraph,
   matchesReviewFilter,
-  perspectivePackage,
 } from '../features/review/model.ts';
 import { annualReceipt, receipt } from './live-fixtures.mjs';
 import { loadComponent } from './render-component.mjs';
@@ -20,19 +19,15 @@ const noop = () => {};
 const url = new URL('../features/workspace/LiveWorkspace.tsx', import.meta.url);
 const Workspace = await loadComponent(url);
 const EvidenceMap = await loadComponent(url, 'LiveEvidenceMap');
-const renderWorkspace = (response, overrides = {}) =>
+const renderWorkspace = (response) =>
   renderToStaticMarkup(
     createElement(Workspace, {
       response,
       context: contextFor(response),
-      included: true,
-      step: 1,
-      onInclude: noop,
       onReplace: noop,
       onNavigate: noop,
       onNew: noop,
       onLockChange: noop,
-      ...overrides,
     }),
   );
 
@@ -47,10 +42,9 @@ test('live claim review retains the original controls and compact evidence row',
     'With evidence',
     'Unresolved',
     'Edit C1',
-    'Include C1 in perspectives',
     'Original comment',
     'Edit input',
-    'Compare the cases',
+    'New claim',
   ])
     assert.ok(html.includes(label), label);
   assert.match(html, /class="evidence-summary"/);
@@ -58,6 +52,7 @@ test('live claim review retains the original controls and compact evidence row',
   assert.match(html, /4.1 Percent/);
   assert.match(html, /Change: 0.2 percentage points/);
   assert.doesNotMatch(html, /Bundled demo fixture|Illustrative fixture/);
+  assert.doesNotMatch(html, /Compare the cases|Include C1 in perspectives/);
 });
 
 test('evidence map renders the original source, claim, evidence/calculation and question layout', () => {
@@ -67,7 +62,6 @@ test('evidence map renders the original source, claim, evidence/calculation and 
     createElement(EvidenceMap, {
       response,
       context,
-      included: true,
       onClaim: noop,
       onEvidence: noop,
     }),
@@ -98,7 +92,7 @@ test('graph references actual observations, has no dangling edges and does not i
       calculation: null,
     }),
   ]) {
-    const graph = liveGraph(response, contextFor(response), true);
+    const graph = liveGraph(response, contextFor(response));
     const ids = new Set(graph.nodes.map((node) => node.id));
     assert.equal(ids.size, graph.nodes.length);
     graph.edges.forEach((edge) => {
@@ -138,22 +132,6 @@ test('filters distinguish a missing conclusion from a refuted claim', () => {
   assert.equal(matchesReviewFilter(ambiguous, 'All'), true);
 });
 
-test('inclusion changes both selected evidence pools without changing verdict or observations', () => {
-  const response = receipt();
-  const before = structuredClone(response);
-  const included = perspectivePackage(response, true);
-  assert.deepEqual(included.support.evidenceIds, included.refute.evidenceIds);
-  assert.equal(included.sharedEvidenceIds.length, 2);
-  const excluded = perspectivePackage(response, false);
-  assert.deepEqual(excluded.support.evidenceIds, []);
-  assert.deepEqual(excluded.refute.evidenceIds, []);
-  assert.deepEqual(response, before);
-  const html = renderWorkspace(response, { included: false });
-  assert.match(html, /0 included in perspectives/);
-  assert.match(html, /Excluded from perspectives/);
-  assert.match(html, /class="verdict supported"/);
-});
-
 test('compact summaries retain missing values and annual context without recomputing', () => {
   const response = receipt();
   response.claim_results[0].observations[0].value = null;
@@ -164,27 +142,4 @@ test('compact summaries retain missing values and annual context without recompu
   assert.match(summary.values, /0.000000 Percent/);
   assert.equal(summary.change, '0.200000 percentage points');
   assert.match(evidenceSummary(annualReceipt()).values, /24 observations/);
-});
-
-test('Perspectives stays accessible with its controls and accurate backend gaps', () => {
-  const html = renderWorkspace(receipt(), { step: 2 });
-  for (const text of [
-    'Supporting case',
-    'Opposing case',
-    'Arbiter synthesis',
-    'Swap sides',
-    'shared sources',
-    'Limitations',
-    'Inspect claim breakdown',
-    'Back to claims',
-    'New discussion',
-  ])
-    assert.ok(html.includes(text), text);
-  assert.match(html, /Support agent is not implemented/);
-  assert.match(html, /Refute agent is not implemented/);
-  assert.match(html, /Synthesis is not connected yet/);
-  assert.doesNotMatch(
-    html,
-    /Higher income in dollars|Less purchasing power|Nominal household income rises/,
-  );
 });

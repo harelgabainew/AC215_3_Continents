@@ -1,24 +1,26 @@
 'use client';
 
-import { checkReadiness, LIVE_EXAMPLE, MAX_CLAIM_LENGTH } from '@/api/client';
+import { LIVE_EXAMPLE, MAX_CLAIM_LENGTH } from '@/api/client';
 import StatusBadge from '@/features/input/StatusBadge';
 import { ArrowRight, Quote, RotateCcw } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import type { ClaimConnection } from '@/state/use-claim-readiness';
+import { useRef } from 'react';
 
-type Connection =
-  | { kind: 'checking' }
-  | { kind: 'ready' }
-  | { kind: 'unavailable'; message: string };
-
-interface SingleClaimInputProps {
-  preparation?: boolean;
+type SingleClaimInputProps = {
   text: string;
   onChange: (text: string) => void;
   /** Starts the request; the workspace owns it and shows its progress. */
   onSubmit: (text: string) => void;
   referenceDate: string;
   onReferenceDate: (value: string) => void;
-}
+} & (
+  | { preparation: true; connection?: never; onRetryConnection?: never }
+  | {
+      preparation?: false;
+      connection: ClaimConnection;
+      onRetryConnection: () => void;
+    }
+);
 
 /** Keeps live requests separate from the existing demo's Analysis state. */
 export default function SingleClaimInput({
@@ -28,36 +30,11 @@ export default function SingleClaimInput({
   referenceDate,
   onReferenceDate,
   preparation = false,
+  connection = { kind: 'ready' },
+  onRetryConnection,
 }: SingleClaimInputProps) {
-  const [connection, setConnection] = useState<Connection>({
-    kind: preparation ? 'ready' : 'checking',
-  });
-  const [retry, setRetry] = useState(0);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const canSubmit = !!text.trim() && text.length <= MAX_CLAIM_LENGTH;
-
-  useEffect(() => {
-    if (preparation) {
-      return;
-    }
-    const controller = new AbortController();
-    checkReadiness(controller.signal).then(
-      () => {
-        if (!controller.signal.aborted) setConnection({ kind: 'ready' });
-      },
-      (error: unknown) => {
-        if (!controller.signal.aborted)
-          setConnection({
-            kind: 'unavailable',
-            message:
-              error instanceof Error
-                ? error.message
-                : 'The service could not be reached.',
-          });
-      },
-    );
-    return () => controller.abort();
-  }, [retry, preparation]);
 
   function updateText(value: string) {
     onChange(value);
@@ -104,10 +81,7 @@ export default function SingleClaimInput({
           <button
             type="button"
             className="text-button"
-            onClick={() => {
-              setConnection({ kind: 'checking' });
-              setRetry((value) => value + 1);
-            }}
+            onClick={onRetryConnection}
           >
             Retry connection
           </button>
@@ -142,7 +116,6 @@ export default function SingleClaimInput({
           value={text}
           onChange={(event) => updateText(event.target.value)}
           maxLength={MAX_CLAIM_LENGTH}
-          aria-describedby="live-claim-count"
           onKeyDown={(event) => {
             if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
               event.preventDefault();
@@ -175,21 +148,6 @@ export default function SingleClaimInput({
         </details>
       </div>
       <div className="input-bottom input-submit">
-        <div className="input-budget">
-          <span id="live-claim-count">
-            {text.length.toLocaleString()} / 8,000 characters
-          </span>
-          <span
-            className={`budget-bar${text.length > MAX_CLAIM_LENGTH ? ' over' : ''}`}
-            aria-hidden="true"
-          >
-            <span
-              style={{
-                width: `${Math.min(100, (text.length / MAX_CLAIM_LENGTH) * 100)}%`,
-              }}
-            />
-          </span>
-        </div>
         <button
           type="button"
           className="primary"

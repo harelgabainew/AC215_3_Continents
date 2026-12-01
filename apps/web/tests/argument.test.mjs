@@ -29,9 +29,6 @@ function render(response, context = {}) {
         sourceUrl: '',
         ...context,
       },
-      step: 1,
-      included: true,
-      onInclude: noop,
       onReplace: noop,
       onNavigate: noop,
       onNew: noop,
@@ -55,8 +52,7 @@ test('mixed factual results remain separate from the relationship', () => {
   for (const label of [
     'Supported',
     'Refuted',
-    'Argument not supported as stated',
-    'Relationship: Not assessed',
+    'Factual checks failed',
     'View evidence for C1',
     'View evidence for C2',
   ])
@@ -77,6 +73,29 @@ test('selected C2 evidence never shows C1 calculation or metric', () => {
   assert.ok(html.includes('6.1'));
   assert.ok(!html.includes('Consumer Price Index'));
   assert.ok(!html.includes('-1.225924'));
+});
+
+test('the evidence drawer preserves inherited context for the selected claim', () => {
+  const response = examples['EDGE-026'];
+  const inherited = response.executions.find(
+    (row) => row.statement_id === 'C2',
+  ).resolved_text;
+  const review = (id) =>
+    renderToStaticMarkup(
+      createElement(Review, {
+        response,
+        selectedResult: response.claim_results.find(
+          (result) => result.claim.claim_id === id,
+        ),
+      }),
+    );
+
+  assert.ok(
+    review('C2').includes(
+      `<dt>With inherited context</dt><dd>${inherited}</dd>`,
+    ),
+  );
+  assert.ok(!review('C1').includes('With inherited context'));
 });
 
 test('zero claims, overflow and an unresolved claim remain usable without dummy results', () => {
@@ -138,7 +157,7 @@ test('original wording and a safe source remain visible after parent edits', () 
   assert.ok(html.includes('Original argument before edits'));
   assert.ok(html.includes('Earlier wording'));
   assert.ok(html.includes('https://example.org/argument'));
-  assert.ok(html.includes('source page was not fetched'));
+  assert.ok(html.includes('Source details'));
   assert.ok(
     !render(examples['ARG-006'], { sourceUrl: 'javascript:alert(1)' }).includes(
       'javascript:',

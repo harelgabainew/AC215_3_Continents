@@ -23,15 +23,20 @@ test('claim coverage keeps the original cards, exact evidence and relationship l
   await page
     .getByRole('button', { name: 'Analyze claim', exact: true })
     .click();
+  const coverage = page.getByRole('button', { name: 'Evidence coverage' });
+  await coverage.focus();
+  await page.keyboard.press('Enter');
   await expect(
     page.getByRole('region', { name: 'At a glance', exact: true }),
   ).toContainText('2 of 2');
+  await page.keyboard.press('Escape');
+  await expect(coverage).toBeFocused();
   await expect(page.locator('.argument-parent blockquote').first()).toHaveText(
     response.submitted_text,
   );
   await expect(page.locator('.argument-claims .claim-review')).toHaveCount(2);
   await expect(page.locator('.argument-relationships')).toContainText(
-    'Relationship: Not assessed',
+    'Factual checks failed',
   );
   await page
     .getByRole('button', { name: 'View evidence for C2', exact: true })
@@ -58,13 +63,14 @@ test('claim coverage keeps the original cards, exact evidence and relationship l
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   ).toBeTruthy();
-  await page
-    .getByRole('button', { name: 'Compare the cases', exact: true })
-    .click();
-  await expect(page.locator('.perspectives-unavailable')).toBeVisible();
   await expect(
-    page.getByRole('region', { name: 'At a glance', exact: true }),
+    page.getByRole('button', { name: 'Compare the cases', exact: true }),
   ).toHaveCount(0);
+  const workflow = page.getByRole('navigation', { name: 'Analysis workflow' });
+  await expect(workflow.getByRole('button')).toHaveCount(2);
+  await expect(
+    workflow.getByRole('button', { name: 'Claims & evidence' }),
+  ).toHaveAttribute('aria-current', 'step');
 });
 
 test('discussion tags stay on original comments and organized drawers preserve source and evidence', async ({

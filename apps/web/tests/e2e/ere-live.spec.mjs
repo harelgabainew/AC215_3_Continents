@@ -52,7 +52,7 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
   await expect(context).toContainText('Predictor not retained in this model.');
   await expect(context).toContainText('Causation is not established');
   await expect(
-    page.getByText('Relationship: Not assessed.', { exact: true }),
+    page.getByText('No pattern found in this fit', { exact: true }),
   ).toBeVisible();
   await context.getByText('Model details', { exact: true }).click();
   await expect(context).toContainText(

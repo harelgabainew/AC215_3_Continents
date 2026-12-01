@@ -1,10 +1,12 @@
 import EREModelEvidence from './EREModelEvidence';
+import EREModelSummary from './EREModelSummary';
 import type {
   EREHistoricalFit,
   RelationshipAssessment,
   EREMetric,
 } from '@/api/generated/analysis_response';
 import StatusBadge from '@/features/input/StatusBadge';
+import ReviewInfo from '@/features/evidence/ReviewInfo';
 
 /** Claim results carry the FRED title of each grounded series. */
 type ClaimResultLike = {
@@ -16,11 +18,11 @@ const HOW_IT_WORKS =
 const MODEL_HOW_IT_WORKS =
   'The regression uses recent values of the target, the proposed indicators and other economic controls over the fitted history. It tests levels and percentage changes, then selects lagged inputs using BIC. A signed long-run estimate is reported only when the fitted dynamics satisfy the stability checks. Retention does not establish significance, correlation or cause.';
 
-const PLAIN_REASON: Record<string, string> = {
+const PLAIN_REASON: Partial<Record<string, string>> = {
   missing_data:
-    'A month is missing from the published data, and gaps are never filled in.',
+    'The published data are missing an observation required by the model.',
   singular_design:
-    'The first series moves in step with an indicator already in the model, so their contributions cannot be separated.',
+    'Some inputs move too closely together for the model to estimate their separate contributions.',
 };
 
 function metricLabel(metric: EREMetric) {
@@ -46,20 +48,35 @@ const monthYear = (iso: string) =>
 function Verdict({
   retained,
   predictor,
+  predictorId,
   target,
   frequency,
   lags,
   start,
   end,
+  observations,
+  compact,
 }: {
   retained: boolean;
   predictor: string;
+  predictorId: string;
   target: string;
   frequency: 'monthly' | 'quarterly' | 'annual';
   lags: number;
   start: string;
   end: string;
+  observations: number;
+  compact: boolean;
 }) {
+  if (compact)
+    return (
+      <EREModelSummary
+        outcome={target}
+        frequency={frequency}
+        sample={{ start, end, observations }}
+        inputs={[{ seriesId: predictorId, name: predictor, retained }]}
+      />
+    );
   const unit = { monthly: 'month', quarterly: 'quarter', annual: 'year' }[
     frequency
   ];
@@ -95,9 +112,11 @@ function Verdict({
 function HistoricalEvidence({
   fit,
   name,
+  compact,
 }: {
   fit: EREHistoricalFit;
   name: (seriesId: string) => string;
+  compact: boolean;
 }) {
   const { observation, lagUnit } = {
     MS: { observation: 'monthly', lagUnit: 'month' },
@@ -118,13 +137,16 @@ function HistoricalEvidence({
   return (
     <>
       <Verdict
+        compact={compact}
         retained={fit.claim_predictor_retained}
         predictor={name(predictor.series_id)}
+        predictorId={predictor.series_id}
         target={name(target.series_id)}
         frequency={observation}
         lags={fit.selected_lags}
         start={fit.sample.start}
         end={fit.sample.end}
+        observations={fit.sample.nobs}
       />
       <details className="live-disclosure ere-details">
         <summary>Model details</summary>
@@ -182,9 +204,11 @@ function HistoricalEvidence({
 export default function ERERelationshipEvidence({
   assessment,
   claimResults = [],
+  compact = false,
 }: {
   assessment: RelationshipAssessment;
   claimResults?: ReadonlyArray<ClaimResultLike>;
+  compact?: boolean;
 }) {
   const result = assessment.ere_response?.result;
   const fit = assessment.ere_live?.response.result;
@@ -208,36 +232,82 @@ export default function ERERelationshipEvidence({
     completed: '',
   }[status];
   const completed = status === 'completed' && (fit || result || modelFit);
+  const statusLabel = {
+    blocked: 'Not run',
+    unsupported: 'Not supported',
+    error: 'Could not complete',
+    unavailable: 'Unavailable',
+    completed: 'Unavailable',
+  }[status];
+  const compactStatus = {
+    blocked:
+      'The model skipped this relationship because it did not pass the required checks.',
+    unsupported:
+      'This relationship is outside what the historical model can test.',
+    error: 'The historical model could not complete the fit.',
+    unavailable: 'The historical model was unavailable for this request.',
+    completed: 'No completed model result is available for this relationship.',
+  }[status];
+  const plainReason = assessment.ere_code && PLAIN_REASON[assessment.ere_code];
+  const reason = plainReason || assessment.ere_message || fallback;
+  const needsSeriesClarification =
+    status === 'unsupported' && assessment.ere_code === 'ambiguous_series';
   return (
     <section
-      className="ere-context"
+      className={compact ? 'ere-context ere-context-compact' : 'ere-context'}
       aria-label={`Statistical context for ${assessment.link_id}`}
     >
       <div className="ere-head">
         <h4>Statistical context</h4>
-        {completed && (
-          <span className="ere-help">
-            <StatusBadge
-              label="How this works"
-              detail={modelFit ? MODEL_HOW_IT_WORKS : HOW_IT_WORKS}
-            />
-          </span>
+        {compact ? (
+          <ReviewInfo
+            label={completed ? 'How this works' : 'Status details'}
+            title={'Statistical context for ' + assessment.link_id}
+          >
+            {completed ? (
+              <>
+                <p>{modelFit ? MODEL_HOW_IT_WORKS : HOW_IT_WORKS}</p>
+                <p>
+                  The model uses all observations in the displayed period.
+                  Causation requires separate evidence. An input left out of
+                  this fit may still be related to the outcome.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>{status === 'blocked' ? assessment.reason : reason}</p>
+                <p>Each claim keeps its own factual result.</p>
+              </>
+            )}
+          </ReviewInfo>
+        ) : (
+          completed && (
+            <span className="ere-help">
+              <StatusBadge
+                label="How this works"
+                detail={modelFit ? MODEL_HOW_IT_WORKS : HOW_IT_WORKS}
+              />
+            </span>
+          )
         )}
       </div>
       {status === 'completed' && modelFit ? (
-        <EREModelEvidence fit={modelFit} name={name} />
+        <EREModelEvidence fit={modelFit} name={name} compact={compact} />
       ) : status === 'completed' && fit ? (
-        <HistoricalEvidence fit={fit} name={name} />
+        <HistoricalEvidence fit={fit} name={name} compact={compact} />
       ) : status === 'completed' && result ? (
         <>
           <Verdict
+            compact={compact}
             retained={result.predictor_retained}
             predictor={name(result.predictor.series_id)}
+            predictorId={result.predictor.series_id}
             target={name(result.target.series_id)}
             frequency="monthly"
             lags={result.selected_lags}
             start={result.sample.start}
             end={result.sample.end}
+            observations={result.sample.nobs}
           />
           <details className="live-disclosure ere-details">
             <summary>Model details</summary>
@@ -329,24 +399,25 @@ export default function ERERelationshipEvidence({
             </dl>
           </details>
         </>
+      ) : compact ? (
+        <div className="ere-model-summary">
+          <div className="ere-model-result" data-tone="not-evaluated">
+            <p className="ere-model-takeaway">
+              {needsSeriesClarification
+                ? 'Clarify the data series to run the model.'
+                : plainReason
+                  ? 'The model could not fit these data.'
+                  : compactStatus}
+            </p>
+            {(needsSeriesClarification || plainReason) && <p>{reason}</p>}
+          </div>
+        </div>
       ) : (
         <>
           <p className="ere-verdict">
             <span className="fact-pill">Not tested</span>
             <span>
-              <strong>
-                {status === 'blocked'
-                  ? 'Not run'
-                  : status === 'unsupported'
-                    ? 'Not supported'
-                    : status === 'error'
-                      ? 'Could not complete'
-                      : 'Unavailable'}
-                .
-              </strong>{' '}
-              {(assessment.ere_code && PLAIN_REASON[assessment.ere_code]) ||
-                assessment.ere_message ||
-                fallback}
+              <strong>{statusLabel}.</strong> {reason}
             </span>
           </p>
           <p className="small-label">

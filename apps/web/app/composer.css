@@ -204,6 +204,9 @@
   margin-top: 4px;
   padding-top: 16px;
 }
+.live-claim .input-submit {
+  justify-content: flex-end;
+}
 .input-budget {
   display: grid;
   gap: 6px;

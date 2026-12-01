@@ -85,7 +85,7 @@ test('passed facts attach HTTP ERE context without changing either verdict', asy
     name: 'Statistical context for L1',
   });
   await expect(
-    context.getByText('No pattern found', { exact: true }),
+    context.getByText(/didn’t improve the model of .* enough to be kept/),
   ).toBeVisible();
   await context.getByText('Model details', { exact: true }).click();
   await expect(
@@ -152,7 +152,7 @@ for (const predictor of ['RSAFS', 'PCE']) {
     if (predictor === 'RSAFS') {
       expect(relationship.ere_status).toBe('completed');
       await expect(
-        context.getByText('Pattern found', { exact: true }),
+        context.getByText(/Past values of .* helped the model explain/),
       ).toBeVisible();
       await context.getByText('Model details', { exact: true }).click();
       await expect(
@@ -164,7 +164,9 @@ for (const predictor of ['RSAFS', 'PCE']) {
     } else {
       expect(relationship.ere_status).toBe('error');
       expect(relationship.ere_code).toBe('provider_failure');
-      await expect(context.getByText('Could not complete.')).toBeVisible();
+      await expect(
+        context.getByText('The historical model could not complete the fit.'),
+      ).toBeVisible();
     }
     await page
       .getByRole('button', { name: 'View evidence for C2', exact: true })

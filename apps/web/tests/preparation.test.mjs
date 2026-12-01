@@ -123,7 +123,6 @@ test('prepared evidence reuses approved argument cards and offers no legacy rean
         sourceUrl: '',
         originalText: p.request.source.text,
       },
-      step: 1,
       onNew() {},
       onLockChange() {},
       preparationControls: {

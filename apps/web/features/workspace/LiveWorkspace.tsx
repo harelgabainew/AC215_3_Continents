@@ -11,7 +11,6 @@ import LiveClaimReview from '@/features/evidence/LiveClaimReview';
 
 import ArgumentWorkspace from './ArgumentWorkspace';
 import LiveClaimsScreen from '@/features/claims/LiveClaimsScreen';
-import LivePerspectivesScreen from '@/features/perspectives/LivePerspectivesScreen';
 import type { LiveWorkspaceProps } from '@/state/live-types';
 import { useLiveWorkspace } from '@/state/use-live-workspace';
 export { default as LiveEvidenceMap } from '@/features/evidence/LiveEvidenceMap';
@@ -23,32 +22,23 @@ export default function LiveWorkspace(props: LiveWorkspaceProps) {
 
 function LegacyResultWorkspace(props: LiveWorkspaceProps) {
   const state = useLiveWorkspace(props);
-  const { evidenceOpen, setEvidenceOpen, response, context, step, headingRef } =
+  const { evidenceOpen, setEvidenceOpen, response, context, headingRef } =
     state;
   return (
     <>
       <div className="page-heading">
         <div>
-          {step !== 1 && (
-            <p className="eyebrow">One question · One shared evidence pool</p>
-          )}
           <h1 ref={headingRef} tabIndex={-1}>
-            {step === 1
-              ? 'What does the evidence say?'
-              : context.question || 'Compare the cases'}
+            What does the evidence say?
           </h1>
-          {step === 1 && context.question && (
+          {context.question && (
             <p className="question-line">{context.question}</p>
           )}
         </div>
       </div>
       {props.stepper}
 
-      {step === 1 ? (
-        <LiveClaimsScreen state={state} />
-      ) : (
-        <LivePerspectivesScreen state={state} />
-      )}
+      <LiveClaimsScreen state={state} />
       <Sheet open={evidenceOpen} onOpenChange={setEvidenceOpen}>
         <SheetContent
           className="evidence-sheet live-evidence-sheet"

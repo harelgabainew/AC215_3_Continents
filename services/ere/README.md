@@ -2,7 +2,7 @@
 
 ## Versioned multi-predictor v3
 
-`POST /api/v3/relationships/analyze` accepts `{"target":"INDPRO","predictors":["PCE"]}`,
+`POST /api/v3/relationships/analyze` accepts `{"target":"INDPRO","predictors":["PCE","RSAFS"]}`,
 with at most three distinct explanatory series and a different target.
 `GET /api/v3/ready` checks configuration only. V1 and v2 remain available unchanged.
 Enable `ERE_MODEL_CONTEXT=true` on API and both workers, with a configured ERE URL

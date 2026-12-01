@@ -28,6 +28,46 @@ async function analyze(page) {
   ).toBeVisible();
 }
 
+test('a pending readiness check survives mode and step changes', async ({
+  page,
+}) => {
+  const release = Promise.withResolvers();
+  const pageErrors = [];
+  let readinessCalls = 0;
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  await page.route('**/api/v1/preparations/capabilities', (route) =>
+    route.fulfill({ json: { enabled: false } }),
+  );
+  await page.route('**/api/v1/discussions/capabilities', (route) =>
+    route.fulfill({ json: { enabled: false } }),
+  );
+  await page.route('**/api/v1/ready', async (route) => {
+    readinessCalls++;
+    await release.promise;
+    await route.fulfill({ json: { ready: true, mode: 'live' } });
+  });
+  await page.route('**/api/v1/analyze', (route) =>
+    route.fulfill({ json: receipt({}, REFERENCE_CLAIM) }),
+  );
+  const started = page.waitForRequest('**/api/v1/ready');
+  try {
+    await page.goto('/');
+    const readiness = await started;
+    await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
+    await page.getByRole('tab', { name: 'Claim', exact: true }).click();
+    await page
+      .getByRole('textbox', { name: 'Economic claim' })
+      .fill(REFERENCE_CLAIM);
+    await analyze(page);
+    release.resolve();
+    expect((await readiness.response())?.ok()).toBe(true);
+    expect(readinessCalls).toBe(1);
+    expect(pageErrors).toEqual([]);
+  } finally {
+    release.resolve();
+  }
+});
+
 test('Claim example restores editable input without submitting and preserves the reference date', async ({
   page,
 }) => {
@@ -37,6 +77,10 @@ test('Claim example restores editable input without submitting and preserves the
     if (request.url().endsWith('/api/v1/ready')) readinessCalls++;
   });
   await prepare(page);
+  await expect(page.getByText(/\/ 8,000 characters/)).toHaveCount(0);
+  await expect(
+    page.getByRole('textbox', { name: 'Economic claim' }),
+  ).toHaveAttribute('maxlength', '8000');
   await page.route('**/api/v1/analyze', (route) => {
     const body = route.request().postDataJSON();
     submitted.push(body);
@@ -124,7 +168,7 @@ test('historical reference survives rechecking and resolved dates are inspectabl
   expect(sent[1].time_zone).toBe('UTC');
 });
 
-test('visual baseline: input, claim review, evidence map, drawer and perspectives', async ({
+test('visual baseline: input, claim review, evidence map and drawer', async ({
   page,
 }) => {
   await prepare(page);
@@ -144,14 +188,12 @@ test('visual baseline: input, claim review, evidence map, drawer and perspective
   await expect(
     page.getByRole('button', { name: /Inspect Unemployment rate/ }),
   ).toBeFocused();
-  await page.getByRole('button', { name: 'Compare the cases' }).click();
-  await expect(page.getByText('Synthesis is not connected yet.')).toBeVisible();
-  await expect(page).toHaveScreenshot('perspectives.png', { fullPage: true });
+  await expect(
+    page.getByRole('button', { name: 'Compare the cases' }),
+  ).toHaveCount(0);
 });
 
-test('edit rechecks, preserves original text, and inclusion changes the shared pool', async ({
-  page,
-}) => {
+test('edit rechecks and preserves the original text', async ({ page }) => {
   await prepare(page, (text) =>
     receipt(
       { verdict: text.includes('decreased') ? 'REFUTED' : 'SUPPORTED' },
@@ -168,7 +210,7 @@ test('edit rechecks, preserves original text, and inclusion changes the shared p
     .locator('#live-edit-claim')
     .fill(original.replace('increased', 'decreased'));
   await expect(
-    page.getByRole('button', { name: 'Compare the cases' }),
+    page.getByRole('button', { name: 'New claim', exact: true }),
   ).toBeDisabled();
   await page.getByRole('button', { name: 'Save claim' }).click();
   await expect(page.locator('.claim-conclusion .verdict')).toHaveText(
@@ -176,19 +218,6 @@ test('edit rechecks, preserves original text, and inclusion changes the shared p
   );
   await page.getByText('Original comment', { exact: true }).click();
   await expect(page.locator('.claim-source')).toContainText(original);
-  await page
-    .getByRole('checkbox', { name: 'Include C1 in perspectives' })
-    .uncheck();
-  await page.getByRole('button', { name: 'Compare the cases' }).click();
-  await expect(page.getByText('0 shared sources')).toBeVisible();
-  await page.getByRole('button', { name: 'Swap sides' }).click();
-  await expect(page.locator('.case-title').first()).toContainText(
-    'Opposing case',
-  );
-  await page.getByRole('button', { name: /Back to claims/ }).click();
-  await expect(page.locator('.claim-conclusion .verdict')).toHaveText(
-    /Refuted/,
-  );
 });
 
 test('failed edit and cancellation preserve the last verified result', async ({
@@ -236,10 +265,7 @@ test('new investigation stays in live mode and clears the previous result', asyn
 }) => {
   await prepare(page);
   await analyze(page);
-  await page.getByRole('button', { name: 'Compare the cases' }).click();
-  await page
-    .getByRole('button', { name: 'New discussion', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'New claim', exact: true }).click();
   await expect(
     page.getByRole('tab', { name: 'Claim', exact: true }),
   ).toHaveAttribute('aria-selected', 'true');

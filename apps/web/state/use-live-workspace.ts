@@ -5,20 +5,14 @@ import {
   MAX_CLAIM_LENGTH,
   submitSingleClaim,
 } from '@/api/client';
-import { sourceUrl, verdictDisplay } from '@/api/contracts';
-import {
-  evidenceSummary,
-  matchesReviewFilter,
-  perspectivePackage,
-  type ReviewFilter,
-} from '@/features/review/model';
+import { sourceUrl } from '@/api/contracts';
+import { evidenceSummary, type ReviewFilter } from '@/features/review/model';
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import type { LiveWorkspaceProps } from './live-types';
 export function useLiveWorkspace(props: LiveWorkspaceProps) {
-  const { response, context, included, onReplace, onNavigate, onLockChange } =
-    props;
+  const { response, context, onReplace, onLockChange } = props;
   const [view, setView] = useState('ledger');
   const [filter, setFilter] = useState<ReviewFilter>('All');
   const [editing, setEditing] = useState(false);
@@ -27,18 +21,12 @@ export function useLiveWorkspace(props: LiveWorkspaceProps) {
   const [error, setError] = useState('');
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const [originalOpen, setOriginalOpen] = useState(false);
-  const [reverse, setReverse] = useState(false);
-  const [breakdownOpen, setBreakdownOpen] = useState(false);
   const active = useRef<AbortController | null>(null);
   const editRef = useRef<HTMLTextAreaElement>(null);
   const claimRef = useRef<HTMLElement>(null);
-  const caseGridRef = useRef<HTMLDivElement>(null);
   const result = response.claim_results[0];
-  const verdict = verdictDisplay(result);
   const summary = evidenceSummary(response);
-  const cases = perspectivePackage(response, included);
   const hasEvidence = result.observations.length > 0;
-  const unresolved = matchesReviewFilter(response, 'Unresolved');
   const source = sourceUrl(context.sourceUrl);
   const claimType =
     result.claim.series_id && result.eligibility === 'in_scope'
@@ -61,7 +49,6 @@ export function useLiveWorkspace(props: LiveWorkspaceProps) {
       setView('ledger');
       setFilter('All');
       setOriginalOpen(showOriginal);
-      onNavigate(1);
     });
     claimRef.current?.focus({ preventScroll: true });
     claimRef.current?.scrollIntoView({
@@ -125,31 +112,6 @@ export function useLiveWorkspace(props: LiveWorkspaceProps) {
     }
   }
 
-  function swapCases() {
-    const nodes = Array.from(
-      caseGridRef.current?.children ?? [],
-    ) as HTMLElement[];
-    const before = new Map(
-      nodes.map((node) => [node.dataset.side, node.getBoundingClientRect()]),
-    );
-    flushSync(() => setReverse((value) => !value));
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    for (const node of nodes) {
-      const previous = before.get(node.dataset.side);
-      if (!previous) continue;
-      const next = node.getBoundingClientRect();
-      node.animate(
-        [
-          {
-            transform: `translate(${previous.left - next.left}px, ${previous.top - next.top}px)`,
-          },
-          { transform: 'translate(0, 0)' },
-        ],
-        { duration: 240, easing: 'cubic-bezier(.2,0,.38,.9)' },
-      );
-    }
-  }
-
   return {
     ...props,
     view,
@@ -168,27 +130,18 @@ export function useLiveWorkspace(props: LiveWorkspaceProps) {
     setEvidenceOpen,
     originalOpen,
     setOriginalOpen,
-    reverse,
-    setReverse,
-    breakdownOpen,
-    setBreakdownOpen,
     active,
     editRef,
     claimRef,
-    caseGridRef,
     result,
-    verdict,
     summary,
-    cases,
     hasEvidence,
-    unresolved,
     source,
     claimType,
     showClaim,
     edit,
     cancelEdit,
     saveEdit,
-    swapCases,
   };
 }
 export type LiveWorkspaceState = ReturnType<typeof useLiveWorkspace>;

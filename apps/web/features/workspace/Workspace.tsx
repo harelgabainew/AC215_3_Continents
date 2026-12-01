@@ -7,8 +7,10 @@ import DemoEvidenceDrawer from '@/demo/DemoEvidenceDrawer';
 import DemoWorkspace from '@/demo/DemoWorkspace';
 import AccountControl from '@/features/auth/AccountControl';
 import InputScreen from '@/features/input/InputScreen';
+import SingleClaimInput from '@/features/input/SingleClaimInput';
 import DiscussionLiveWorkspace from '@/features/discussion/DiscussionLiveWorkspace';
 import { useWorkspace } from '@/state/use-workspace';
+import { useClaimReadiness } from '@/state/use-claim-readiness';
 import { useEffect, useState } from 'react';
 import { claimWorkflow } from '@/api/preparation-client';
 import PreparationWorkspace from '@/features/input/PreparationWorkspace';
@@ -41,8 +43,6 @@ export default function Workspace() {
     editId,
     liveAnalysis,
     liveContext,
-    liveIncluded,
-    setLiveIncluded,
     replaceLiveResult,
     newInvestigation,
     liveEditing,
@@ -54,6 +54,12 @@ export default function Workspace() {
     submitLiveClaim,
     cancelLiveClaim,
   } = workspace;
+  const { connection, retryConnection } = useClaimReadiness(
+    preparation === 'legacy' &&
+      workspace.storageReady &&
+      mode === 'claim' &&
+      step === 0,
+  );
   // On the input screen the steps sit under the Claim/Discussion switch.
   const stepper = (
     <nav className="workflow" aria-label="Analysis workflow">
@@ -121,15 +127,26 @@ export default function Workspace() {
             }}
           />
         ) : step === 0 ? (
-          <InputScreen workspace={workspace} stepper={stepper} />
+          <InputScreen
+            workspace={workspace}
+            stepper={stepper}
+            claimContent={
+              <SingleClaimInput
+                connection={connection}
+                onRetryConnection={retryConnection}
+                text={workspace.liveText}
+                referenceDate={workspace.liveReferenceDate}
+                onReferenceDate={workspace.setLiveReferenceDate}
+                onChange={workspace.setLiveText}
+                onSubmit={(claim) => void submitLiveClaim(claim)}
+              />
+            }
+          />
         ) : mode === 'claim' && liveAnalysis ? (
           <LiveWorkspace
             response={liveAnalysis}
             context={liveContext}
-            included={liveIncluded}
-            step={step}
             headingRef={headingRef}
-            onInclude={setLiveIncluded}
             onReplace={replaceLiveResult}
             onNavigate={go}
             onLockChange={setLiveEditing}
