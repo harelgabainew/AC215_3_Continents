@@ -1,4 +1,5 @@
 import { request, ApiError } from './client.ts';
+import { isLiveAnalysis } from './contracts.ts';
 import { isPreparationResult } from './preparation.ts';
 import schema from './generated/preparation-session-schema.ts';
 import { matchesSchema } from './schema-validation.ts';
@@ -23,6 +24,15 @@ export function isPreparationSession(
   const session = value as PreparationSession;
   const p = session.preparation;
   if (
+    session.analysis &&
+    (!session.request.evidence_first ||
+      !isLiveAnalysis(session.analysis) ||
+      session.analysis.submitted_text !== session.request.source.text)
+  )
+    return false;
+  if (session.recovery_attempted && !session.request.evidence_first)
+    return false;
+  if (
     p &&
     (!isPreparationResult(p) ||
       p.id !== session.id ||
@@ -31,6 +41,43 @@ export function isPreparationSession(
   )
     return false;
   const evidence = session.evidence ?? [];
+  const assessment = session.assessment;
+  if (assessment) {
+    if (assessment.status !== 'completed') {
+      if (assessment.headline || assessment.sentences?.length) return false;
+    } else {
+      if (
+        assessment.sentences?.length !== 2 ||
+        !assessment.model ||
+        !assessment.prompt_version ||
+        assessment.error_code ||
+        (assessment.version === 'claim-assessment-2' && !assessment.headline)
+      )
+        return false;
+      const citations = new Set([
+        'source',
+        ...(session.analysis ? ['analysis'] : []),
+        ...(session.analysis?.claim_results.map(
+          (f) => `fact:${f.claim.claim_id}`,
+        ) ?? []),
+        ...(session.analysis?.relationships?.map(
+          (r) => `relationship:${r.link_id}`,
+        ) ?? []),
+        ...evidence.map((e) => `recovery:${e.predicate_id}`),
+      ]);
+      if (
+        [
+          ...(assessment.headline ? [assessment.headline] : []),
+          ...assessment.sentences,
+        ].some(
+          (n) =>
+            new Set(n.citation_ids).size !== n.citation_ids.length ||
+            n.citation_ids.some((id) => !citations.has(id)),
+        )
+      )
+        return false;
+    }
+  }
   const relationships = session.relationships ?? [];
   if (
     new Set(relationships.map((a) => a.link_id)).size !==
@@ -73,6 +120,7 @@ export function acceptPreparation(
   if (!previous || previous.id !== next.id || next.revision > previous.revision)
     return next;
   if (next.revision < previous.revision) return previous;
+  if (previous.work === 'assess' && next.work !== 'assess') return previous;
   if (previous.work === 'execute' && next.work === 'prepare') return previous;
   if (previous.work === next.work) {
     const rank = (s: string) => (s === 'queued' ? 0 : s === 'running' ? 1 : 2);
@@ -84,7 +132,15 @@ export function acceptPreparation(
 
 export async function preparationEnabled(
   signal: AbortSignal,
+  restore = false,
 ): Promise<boolean> {
+  return (await claimWorkflow(signal, restore)) !== 'legacy';
+}
+
+export async function claimWorkflow(
+  signal: AbortSignal,
+  restore = false,
+): Promise<'legacy' | 'prepared' | 'evidence'> {
   const { body } = await request(
     'preparations/capabilities',
     { method: 'GET' },
@@ -98,7 +154,12 @@ export async function preparationEnabled(
     typeof body.enabled !== 'boolean'
   )
     throw new ApiError('Claim preparation capabilities are unavailable.');
-  return body.enabled;
+  if (!body.enabled) return 'legacy';
+  if ('single_claim_recovery' in body && body.single_claim_recovery === true)
+    return 'evidence';
+  return restore || !('evidence_first' in body && body.evidence_first === true)
+    ? 'prepared'
+    : 'legacy';
 }
 
 export async function preparationRequest(

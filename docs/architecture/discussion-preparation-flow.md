@@ -1,9 +1,39 @@
 # Discussion preparation: opt-in version 2
 
-Implemented locally November 30, 2026; default off, unpublished and not deployed.
+Implemented November 30, 2026 and published to the working branch; default off for cloud rollout and not deployed by this work.
 Harel requested offline validation only. See the [implementation report](../milestones/ms4/PHASE4_IMPLEMENTATION_REPORT.md) and [deployment runbook](../../infra/runbooks/preparation-rollout.md).
 
 ## Contracts and flow
+
+### December 1 local correction: evidence before recovery
+
+New browser requests add `evidence_first: true` to `discussion-2.0`. Pasted
+comments submit directly; author/boundary editing is optional. A missing topic
+is generated during processing and labelled as inferred, without a confirmation
+page or use as factual context. The bundled example preserves its known main post.
+
+Each source first uses the earlier Jev/ArgumentPipeline verification path, with
+visible job progress and incremental evidence. After assembly, unresolved
+extraction, grounding, acquisition or verification triggers `recovery_review`.
+Supported and refuted facts, opinions and questions do not trigger recovery merely
+because they disagree with a participant. Reports have not started at this point.
+
+`POST /{job_id}/preparation` additionally accepts `continue` or `recover` with
+source-owned `corrections`. Recovery is optional and allowed once per parent job;
+it uses one preparation proposal per selected source, then numerical execution.
+Completed facts remain unchanged; recovered facts must match original statement
+spans. Changed relationship assessments are recomputed and stale ERE is discarded.
+Original comments are not rewritten. Failed retry stages retain the old source
+evidence and continue to reports. Remaining role output-token reservations are
+protected from recovery; existing job limits and provider failures still apply.
+
+Owner, revision, idempotency, leases, cancellation and cumulative accounting remain
+authoritative. Refresh cannot grant a second retry. The additive flag defaults to
+false, so historical jobs keep their original flow below. Existing configuration
+fingerprints still prevent old in-flight jobs running with new implementation code.
+See [implementation and validation](../milestones/ms4/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+
+### Historical prepare-before-verify flow (flag absent or false)
 
 Claim keeps `/api/v1/preparations`; Discussion keeps `/api/v1/discussions` and adds
 `POST /{job_id}/preparation`. The latter accepts typed `answer`, `execute` or `focus`
@@ -27,9 +57,13 @@ cannot be resumed by bypassing its fingerprint.
    The shared `PreparationEngine` uses the same proposition/repair/Jev review,
    typed compiler and numerical operation rules as Claim. Other comments and the
    topic never silently fill the source's dates, definitions or quantities.
-4. Pause on the input screen. Questions show their original author/comment.
-   Free text records reviewer-supplied interpretation; `I don't know` leaves an
-   unresolved predicate blocked. Explicit partial review allows other checks.
+4. Pause for explicit review before execution. Genuine clarification questions
+   appear on input with their original author/comment. When no question is
+   answerable, open the evidence screen with available and unavailable checks;
+   system failures do not masquerade as requests for context. The evidence tab
+   navigates without starting verification. Free text records reviewer-supplied
+   interpretation; `I don't know` leaves an unresolved predicate blocked.
+   Explicit partial review starts the available checks.
 5. Verify only ready predicates also bound to classifier-confirmed self-asserted
    mentions. Multiple predicates may share a span; each keeps a separate ID.
    FRED vintage is frozen from job creation; deterministic verification is reused.
@@ -64,6 +98,43 @@ Failed preparation, unknown context, unsupported operations and provider errors
 remain distinct from supported/refuted numerical findings. Interrupted paid work
 is not silently retried. Browser stale polls and server stale actions cannot replace
 newer evidence. Downloaded receipts include private submitted source text.
+
+The local UI restoration reuses the approved evidence cards, coverage and drawers
+for preparation results. Completed/partial Claim executions and terminal outcomes
+reopen on evidence, even with zero numerical receipts. Discussion's input and
+evidence tabs remain independently navigable once a result exists. Clarification
+remains optional when reviewing available evidence; refreshing a completed result
+does not return it to the preparation gate. See the
+[restoration record](../milestones/ms4/PHASE34_UI_FLOW_RESTORATION.md) for local
+validation and remaining grounding limitations. This is not cloud rollout evidence.
+
+## Admission errors and daily limits
+
+Submission is admitted before any Jev, FRED or generation call. An HTTP 429 with
+`DISCUSSION_DAILY_LIMIT` means the application's shared daily submission counter
+has reached its configured allowance (normally 20); it is not a provider quota or
+permission error. Its `Retry-After` reaches the next 00:00 UTC reset. Claim
+preparation reports its equivalent limit as `DAILY_CAPACITY`.
+
+`USER_JOB_LIMIT` means this owner already has an open Discussion, including one
+waiting for clarification. `DISCUSSION_CAPACITY` means all concurrent Discussion
+slots are occupied. These errors retain the short retry hint, but resuming or
+cancelling open work may be necessary. The frontend interprets known error codes,
+does not display raw provider text, and preserves daily retry durations.
+
+Provider call/token limits are separate and are checked before provider work.
+Raising daily admission alone cannot fix exhausted generation/token allowances.
+Neither restarting containers nor cancelling a job resets accumulated daily usage.
+Validation allowances can leave recorded usage above ordinary defaults; their
+expiry does not erase that history. See the [local diagnosis](../milestones/ms4/PHASE4_CAPACITY_DIAGNOSIS.md).
+
+For local developer use only, `LOCAL_UNLIMITED_DAILY_USAGE=true` exempts the
+configured `DISCUSSION_DEVELOPMENT_UID` from ordinary daily admission and aggregate
+provider/token ceilings in both flows, plus Claim's per-owner retained-session
+count. Other identities keep normal limits. Counters still accumulate; per-analysis
+and concurrency bounds remain. The default is false and startup rejects this flag
+in Cloud Run/Functions, Firestore or without a local development identity. Explicit
+finite validation policies still apply. API/worker fingerprints include this setting.
 
 ## Execution and ownership
 

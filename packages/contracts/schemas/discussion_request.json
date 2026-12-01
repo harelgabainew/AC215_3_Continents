@@ -178,6 +178,11 @@
       "title": "Suggest Focus",
       "type": "boolean"
     },
+    "evidence_first": {
+      "default": false,
+      "title": "Evidence First",
+      "type": "boolean"
+    },
     "reference_date": {
       "anyOf": [
         {

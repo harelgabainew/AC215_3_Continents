@@ -252,5 +252,7 @@ async function main() {
 
 main().catch((error) => {
     log(error instanceof DeployError ? error.message : error.stack || String(error));
-    process.exit(1);
+    // Let pending HTTP handles and diagnostic output close normally. Forcing
+    // exit here crashes native Windows Node 24.3.0 during failed-upload cleanup.
+    process.exitCode = 1;
 });

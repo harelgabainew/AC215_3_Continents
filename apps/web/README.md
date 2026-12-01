@@ -1,5 +1,42 @@
 # Antagonist frontend
 
+**Phase 6:** the existing relationship panel reads additive `ere_model` results,
+showing retention and a scoped signed model estimate, with transformations,
+window, equation and diagnostics under Model details. Legacy ERE records still
+render. No input/evidence/recovery/assessment navigation was redesigned. Desktop
+and mobile browser checks include completed/refused model results; the isolated
+HTTP integration suite exercises v3 through Nginx, API and the real ERE service
+with controlled external data. See
+[the report](../../docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md).
+
+**December 1 selected redesign:** [Option A - Finding first](../../docs/milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
+headlines, with short explanations and expandable evidence. Prompts are
+`discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
+regeneration; input, live evidence and optional recovery retain their flow.
+The earlier implementation notes below describe their dated versions. Not pushed
+or deployed.
+
+**December 1 Phase 5:** Discussion Perspectives renders compact `case-2` reports,
+arbiter first, with computed coverage and expandable source evidence. Old reports
+retain their reader. New enabled evidence-first Claim sessions offer a third
+Assessment step with two cited sentences and a deterministic factual summary;
+the capability/session flag controls availability. Reopening results does not
+generate again; recovery invalidates the prior assessment. Citation drawers and
+desktop/mobile flows were tested. See the [implementation report](../../docs/milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md).
+No new frontend dependency, Dockerfile change or build-time feature flag is needed.
+
+**December 1 local flow correction:** New Claim submissions immediately use the
+existing argument verifier and evidence screen. With preparation enabled, a durable
+session now offers optional clarification and one recovery attempt after evidence;
+completed facts remain visible. Disabled preparation still uses `/analyze`.
+See [Single Claim recovery](../../docs/milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
+Modern Discussion paste submits
+directly, checks facts first, and offers one optional recovery round before the
+agents when checks fail. Saved preparation sessions remain readable. See
+[implementation and validation](../../docs/milestones/ms4/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+This correction is local and awaiting Harel's review; it has not been pushed or deployed.
+
 **Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](../../docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
 
 **MS4 publication:** Implemented behavior and remaining original-plan work are
@@ -76,7 +113,7 @@ The host's `node_modules/` is excluded from Docker build inputs. The build stage
 
 The approved dependency cleanup is recorded in the component review. Interface fonts are pinned locally in `public/fonts/`, with licenses and hashes, so builds and browsers do not need Google Fonts access to preserve the validated typography.
 
-The opt-in [Claim preparation flow](../../docs/architecture/claim-preparation-flow.md) now uses `PreparationWorkspace`, `PreparationReview`, `use-preparation` and `api/preparation-client.ts`. Capability discovery preserves the legacy flow when disabled. Answers stay on input; partial review is explicit. Session URLs/sessionStorage contain only a server-owned opaque ID. The API and generated session/result guards validate replies; stale polls cannot replace newer revisions. See the [Phase 3 report](../../docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md) before enabling: live review-policy acceptance remains open.
+The opt-in [Claim preparation flow](../../docs/architecture/claim-preparation-flow.md) uses `PreparationWorkspace`, `use-preparation` and `api/preparation-client.ts`, with the approved `ArgumentWorkspace` evidence presentation. Capability discovery preserves the legacy flow when disabled. Genuine questions stay on input; completed/partial executions and failed outcomes open evidence, including after refresh. Partial execution is explicit; switching tabs only navigates. Discussion likewise exposes prepared/unavailable checks in its existing contribution cards. See the [UI restoration record](../../docs/milestones/ms4/PHASE34_UI_FLOW_RESTORATION.md). Session URLs/sessionStorage contain only a server-owned opaque ID. The API and generated session/result guards validate replies; stale polls cannot replace newer revisions. See the [Phase 3 report](../../docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md) before enabling: live review-policy acceptance remains open.
 
 ## Current integration: one person's argument → Claims & evidence
 

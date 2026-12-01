@@ -1,4 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -59,6 +60,44 @@ def test_global_admission_cancellation_and_retention(repo):
     repo.clock.advance(repo.settings.retention + 1)
     with pytest.raises(JobError, match="NOT_FOUND"):
         repo.get(first.job_id, "u1")
+
+
+def test_local_owner_can_submit_beyond_daily_limits_without_erasing_usage(repo):
+    repo.settings = replace(repo.settings, unlimited_local_daily_usage=True)
+    before = {"day": repo.clock().date().isoformat(), "active": {}, "daily_jobs": 25,
+              "usage": {"generation_calls": 49, "output_tokens": 336505}}
+    repo.documents.transact(["admission"], lambda _: ({"admission": before}, None))
+    for n in range(22):
+        job = create(repo, owner="dev", key=f"unlimited-local-{n}")
+        repo.cancel(job.job_id, "dev")
+    assert repo.documents.read("admission")["daily_jobs"] == 47
+    assert repo.documents.read("admission")["usage"] == before["usage"]
+    with pytest.raises(JobError, match="DISCUSSION_DAILY_LIMIT"):
+        create(repo, owner="ordinary-user", key="ordinary-limited")
+    job = create(repo, owner="dev", key="local-provider-check")
+    claimed = repo.claim(job.job_id)
+    control = StageControl(repo, claimed)
+    control.begin_call("vertex", {"generation_calls": 1, "output_tokens": 4096})
+    assert repo.documents.read("admission")["usage"]["generation_calls"] == 50
+    assert repo.documents.read("admission")["usage"]["output_tokens"] == 340601
+    with pytest.raises(JobError, match="BUDGET_EXHAUSTED"):
+        control.begin_call("vertex", {"generation_calls": 3})
+    with pytest.raises(JobError, match="USER_JOB_LIMIT"):
+        create(repo, owner="dev", key="local-concurrency-check")
+
+
+@pytest.mark.parametrize("extra", [{"K_SERVICE": "hosted"}, {"FUNCTION_TARGET": "hosted"},
+                                  {"DISCUSSION_STORE": "firestore"}, {"DISCUSSION_DEVELOPMENT_UID": ""}])
+def test_unlimited_daily_usage_cannot_be_enabled_without_local_identity(extra):
+    with pytest.raises(ValueError, match="local SQLite"):
+        DiscussionSettings.from_env({"LOCAL_UNLIMITED_DAILY_USAGE": "true", "DISCUSSION_DEVELOPMENT_UID": "dev", **extra})
+
+
+def test_daily_limits_default_on_and_local_flag_parses():
+    assert not DiscussionSettings.from_env({}).unlimited_local_daily_usage
+    settings = DiscussionSettings.from_env({"LOCAL_UNLIMITED_DAILY_USAGE": "true", "DISCUSSION_DEVELOPMENT_UID": "dev"})
+    assert settings.daily_usage_exempt("dev")
+    assert not settings.daily_usage_exempt("someone-else")
 
 
 def test_provider_reservations_survive_crash_and_are_never_blindly_replayed(repo):

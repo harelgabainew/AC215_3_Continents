@@ -199,8 +199,10 @@ export function useDiscussionWorkspace() {
         actionKeys.current.get(signature)!,
         controller.signal,
       );
-      if (!controller.signal.aborted && epoch === generation.current)
+      if (!controller.signal.aborted && epoch === generation.current) {
         setJob(next);
+        return next;
+      }
     } catch (e) {
       if (!controller.signal.aborted && epoch === generation.current)
         setError(

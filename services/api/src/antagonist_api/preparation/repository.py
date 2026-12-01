@@ -6,6 +6,7 @@ only the separate worker holds the lease needed to publish evidence.
 
 import hashlib
 import json
+import os
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
@@ -77,9 +78,14 @@ class PreparationRepository:
         max_daily=20,
         configuration="preparation-worker-1",
         budget_policy=None,
+        unlimited_daily_owner=None,
     ):
         self.documents = documents
         self.budget_policy = budget_policy
+        from ..jobs.storage import SQLiteDocuments
+        if unlimited_daily_owner and not isinstance(documents, SQLiteDocuments):
+            raise ValueError("Unlimited daily usage requires local SQLite")
+        self.unlimited_daily_owner = unlimited_daily_owner
         self.clock = clock or (lambda: datetime.now(UTC))
         if not 3600 <= retention_seconds <= 604800:
             raise ValueError("Invalid preparation retention")
@@ -89,6 +95,9 @@ class PreparationRepository:
             max_daily,
             configuration,
         )
+
+    def _daily_exempt(self, owner):
+        return bool(self.unlimited_daily_owner) and owner == self.unlimited_daily_owner and self.budget_policy is None
 
     def _index(self, value):
         now = self.clock().isoformat()
@@ -138,14 +147,14 @@ class PreparationRepository:
             old = values[key]
             if old:
                 self._owned(old, owner)
-                if old["original_request"] != request:
+                if PreparationRequest.model_validate(old["original_request"]).model_dump(mode="json") != request:
                     raise PreparationError("IDEMPOTENCY_CONFLICT")
                 return {}, old
             now = self.clock()
             index = self._index(values[INDEX])
             if (
                 len(index) >= 512
-                or sum(v["owner"] == owner for v in index.values()) >= 16
+                or (not self._daily_exempt(owner) and sum(v["owner"] == owner for v in index.values()) >= 16)
             ):
                 raise PreparationError("SESSION_LIMIT")
             self._admit(index, sid, owner)
@@ -153,7 +162,7 @@ class PreparationRepository:
             daily_limit = (
                 self.budget_policy.max_daily if self.budget_policy else self.max_daily
             )
-            if ledger["daily_jobs"] >= daily_limit:
+            if not self._daily_exempt(owner) and ledger["daily_jobs"] >= daily_limit:
                 raise PreparationError("DAILY_CAPACITY")
             if self.budget_policy:
                 self.budget_policy.admit(ledger, sid)
@@ -174,7 +183,10 @@ class PreparationRepository:
                 usable_receipts={},
                 answers={},
                 usage={},
+                budget_limits={**LIMITS, "jev_calls": 256 if request.get("evidence_first") else LIMITS["jev_calls"]},
                 calls={},
+                assessment_enabled=os.getenv("CLAIM_ASSESSMENT_ENABLED", "false").lower() == "true",
+                assessment=None,
                 assessments=None,
                 created_at=now.isoformat(),
                 expires_at=(now + timedelta(seconds=self.retention)).isoformat(),
@@ -230,6 +242,97 @@ class PreparationRepository:
 
         return self._edit(sid, owner, revision, change)
 
+    def publish_initial(self, sid, owner, revision, token, analysis):
+        from antagonist_contracts import AnalysisResponse
+
+        from .evidence_first import unresolved
+        analysis = AnalysisResponse.model_validate(analysis).model_dump(mode="json")
+        def change(value):
+            self._lease(value, token)
+            if not value["request"].get("evidence_first") or value.get("recovery_attempted") or analysis["submitted_text"] != value["request"]["source"]["text"]:
+                raise PreparationError("RESULT_IDENTITY_MISMATCH")
+            value.update(initial_analysis=analysis, analysis=analysis, lease=None,
+                status="partial_evidence" if unresolved(analysis) else "completed")
+            return deepcopy(value)
+        return self._edit(sid, owner, revision, change)
+
+    def start_recovery(self, sid, owner, revision, context, idempotency_key):
+        from .evidence_first import unresolved
+        if not isinstance(idempotency_key, str) or not 8 <= len(idempotency_key) <= 128:
+            raise PreparationError("INVALID_IDEMPOTENCY_KEY")
+        signature = digest([revision, context])
+        key = self.key(sid)
+        def change(values):
+            value = self._owned(values[key], owner)
+            prior = value.get("recovery_action")
+            if prior and prior["key"] == idempotency_key:
+                if prior["signature"] != signature:
+                    raise PreparationError("IDEMPOTENCY_CONFLICT")
+                return {}, deepcopy(value)
+            if value["revision"] != revision:
+                raise PreparationError("STALE_REVISION")
+            if (not value["request"].get("evidence_first") or value.get("recovery_attempted")
+                    or value["lease"] or value["status"] not in {"partial_evidence", "failed"}
+                    or not unresolved(value.get("analysis"))):
+                raise PreparationError("RECOVERY_NOT_AVAILABLE")
+            if value["configuration"] != self.configuration:
+                raise PreparationError("CONFIGURATION_CHANGED")
+            index = self._index(values[INDEX])
+            self._admit(index, sid, owner)
+            request = deepcopy(value["request"])
+            if context.strip():
+                request["context"].append(dict(id="recovery_" + digest(sid)[:16],
+                    source_id=request["source"]["id"], origin="user_answer", text=context.strip()))
+            request = PreparationRequest.model_validate(request).model_dump(mode="json")
+            value.update(request=request, revision=revision + 1, recovery_attempted=True,
+                assessment=None, assessment_action=None,
+                recovery_action=dict(key=idempotency_key, signature=signature), status="queued",
+                work="prepare", error=None, outbox={"pending": True, "revision": revision + 1})
+            index[sid] = {k: value[k] for k in ("owner", "status", "revision", "expires_at")}
+            return {key: value, INDEX: index}, deepcopy(value)
+        return self.documents.transact([key, INDEX], change)
+
+    def start_assessment(self, sid, owner, revision, idempotency_key):
+        from .assessment import packet
+        if not isinstance(idempotency_key, str) or not 8 <= len(idempotency_key) <= 128:
+            raise PreparationError("INVALID_IDEMPOTENCY_KEY")
+        def change(value):
+            if not value.get("assessment_enabled") or not value["request"].get("evidence_first"):
+                raise PreparationError("DISABLED")
+            _, fingerprint = packet(value)
+            if value.get("assessment") and value["assessment"]["evidence_fingerprint"] == fingerprint:
+                return deepcopy(value)
+            if value["configuration"] != self.configuration:
+                raise PreparationError("CONFIGURATION_CHANGED")
+            if value["lease"] or value["status"] not in {"completed", "partial_evidence", "failed", "cancelled", "not_verifiable"}:
+                raise PreparationError("NOT_READY")
+            if not value.get("analysis") and not value.get("result"):
+                raise PreparationError("NOT_READY")
+            assessment = dict(status="pending", evidence_fingerprint=fingerprint)
+            if value["usage"].get("generation_calls", 0) >= value.get("budget_limits", LIMITS)["generation_calls"]:
+                assessment.update(status="unavailable", error_code="BUDGET_EXHAUSTED")
+                value["assessment"] = assessment
+                return deepcopy(value)
+            value.update(assessment=assessment, assessment_action=idempotency_key,
+                assessment_return_status=value["status"], status="queued", work="assess", error=None,
+                outbox={"pending": True, "revision": revision})
+            return deepcopy(value)
+        return self._edit(sid, owner, revision, change)
+
+    def publish_assessment(self, sid, owner, revision, token, assessment):
+        from antagonist_contracts.assessment import ClaimAssessment
+
+        from .assessment import packet
+        result = ClaimAssessment.model_validate(assessment).model_dump(mode="json")
+        def change(value):
+            self._lease(value, token)
+            if value["work"] != "assess" or packet(value)[1] != result["evidence_fingerprint"]:
+                raise PreparationError("RESULT_IDENTITY_MISMATCH")
+            value.update(assessment=result, status=value["assessment_return_status"], lease=None,
+                outbox={"pending": False, "revision": revision})
+            return deepcopy(value)
+        return self._edit(sid, owner, revision, change)
+
     def _lease(self, value, token):
         lease = value["lease"]
         if (
@@ -248,7 +351,7 @@ class PreparationRepository:
             if (
                 result.id != sid
                 or result.revision != revision
-                or result.request.model_dump(mode="json") != value["request"]
+                or result.request.model_dump(mode="json") != PreparationRequest.model_validate(value["request"]).model_dump(mode="json")
             ):
                 raise PreparationError("RESULT_IDENTITY_MISMATCH")
             usable = {}
@@ -265,6 +368,8 @@ class PreparationRepository:
                 assessments=None,
                 policy=policy,
             )
+            if value.get("recovery_attempted") and result.status in {"ready", "partial_ready"}:
+                value.update(status="queued", work="execute", outbox={"pending": True, "revision": revision})
             return deepcopy(value)
 
         return self._edit(sid, owner, revision, change)
@@ -280,6 +385,8 @@ class PreparationRepository:
 
         def change(values):
             value = self._owned(values[key], owner)
+            if value["request"].get("evidence_first"):
+                raise PreparationError("RECOVERY_NOT_AVAILABLE")
             index = self._index(values[INDEX])
             prior = value["answers"].get(idempotency_key)
             if prior:
@@ -385,6 +492,8 @@ class PreparationRepository:
 
     def queue_execution(self, sid, owner, revision, *, allow_partial=False):
         def change(value):
+            if value["request"].get("evidence_first"):
+                raise PreparationError("RECOVERY_NOT_AVAILABLE")
             if value["work"] == "execute" and value["status"] in {
                 "queued",
                 "running",
@@ -443,6 +552,8 @@ class PreparationRepository:
 
         def change(values):
             value = self._owned(values[key], owner)
+            if value["request"].get("evidence_first"):
+                raise PreparationError("RECOVERY_NOT_AVAILABLE")
             previous = value.setdefault("retries", {}).get(idempotency_key)
             if previous is not None:
                 if previous != revision:
@@ -482,13 +593,25 @@ class PreparationRepository:
         return self.documents.transact([key, INDEX], change)
 
     def finish_execution(
-        self, sid, owner, revision, token, *, error=None, assessments=None
+        self, sid, owner, revision, token, *, error=None, assessments=None, recovered_analysis=None
     ):
         def change(value):
             self._lease(value, token)
             expected = {
                 p["id"] for p in value["result"]["predicates"] if p["status"] == "ready"
             }
+            if value.get("recovery_attempted"):
+                from .evidence_first import merge_recovery, retained_predicates
+                prepared = PreparationResult.model_validate(value["result"])
+                expected -= retained_predicates(value, prepared)
+                value["analysis"] = merge_recovery(value)
+                if recovered_analysis is not None:
+                    from antagonist_contracts import AnalysisResponse
+                    checked = AnalysisResponse.model_validate(recovered_analysis)
+                    merged = AnalysisResponse.model_validate(value["analysis"])
+                    if checked.model_dump(exclude={"relationships"}) != merged.model_dump(exclude={"relationships"}):
+                        raise PreparationError("RECOVERY_EVIDENCE_MISMATCH")
+                    value["analysis"] = checked.model_dump(mode="json")
             complete = expected <= value["usable_receipts"].keys()
             fully_ready = value["result"]["status"] == "ready"
             value.update(
@@ -507,6 +630,11 @@ class PreparationRepository:
 
     def cancel(self, sid, owner, revision):
         def change(value):
+            if value["work"] == "assess" and value.get("assessment"):
+                value["assessment"].update(status="unavailable", error_code="ASSESSMENT_CANCELLED")
+                value.update(status=value.get("assessment_return_status", "partial_evidence"), lease=None,
+                    outbox={"pending": False, "revision": revision})
+                return deepcopy(value)
             value.update(
                 status="cancelled",
                 lease=None,
@@ -570,6 +698,11 @@ class PreparationRepository:
     def fail(self, sid, owner, revision, token, code):
         def change(value):
             self._lease(value, token)
+            if value["work"] == "assess" and value.get("assessment"):
+                value["assessment"].update(status="unavailable", error_code=code)
+                value.update(status=value.get("assessment_return_status", "partial_evidence"), lease=None,
+                    error=code, outbox={"pending": False, "revision": revision})
+                return
             value.update(
                 status="partial_evidence" if value["usable_receipts"] else "failed",
                 lease=None,
@@ -620,15 +753,19 @@ class PreparationRepository:
                 }:
                     raise PreparationError("INVALID_PROVIDER")
                 delta = daily_delta = amounts
+                if (value.get("assessment_enabled") and value["work"] != "assess"
+                        and value["usage"].get("generation_calls", 0) + amounts.get("generation_calls", 0)
+                        > value.get("budget_limits", LIMITS)["generation_calls"] - 1):
+                    raise PreparationError("BUDGET_EXHAUSTED")
             daily_limits = (
                 self.budget_policy.daily_limits if self.budget_policy else DAILY_BUDGETS
             )
             exceeds = any(
-                value["usage"].get(k, 0) + n > LIMITS[k] for k, n in delta.items()
-            ) or any(
+                value["usage"].get(k, 0) + n > value.get("budget_limits", LIMITS)[k] for k, n in delta.items()
+            ) or (not self._daily_exempt(value["owner"]) and any(
                 ledger["usage"].get(k, 0) + n > daily_limits[k]
                 for k, n in daily_delta.items()
-            )
+            ))
             if (exceeds and not call_id) or value.get("budget_exhausted"):
                 raise PreparationError("BUDGET_EXHAUSTED")
             for k, n in delta.items():

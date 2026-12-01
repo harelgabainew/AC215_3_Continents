@@ -1,5 +1,44 @@
 # Analysis API
 
+**Phase 6 local candidate:** `ERE_MODEL_CONTEXT=true` routes eligible passed gates
+to v3 (higher priority than `ERE_ON_DEMAND`). Claim, each Discussion source and
+post-evidence recovery use the same adapter. Recovery fits the merged evidence
+once and retains genuinely unchanged facts/model receipts. New optional
+`ere_model` records coexist with legacy readers. Prompts are now
+`discussion-cases-13` / `claim-assessment-5`; report shapes remain `case-3` /
+`claim-assessment-2`. Full fit diagnostics remain stored; agent packets omit only
+the bulky full report and redundant coverage ID arrays. The conservative context
+allowance is 131072, with existing request/output and financial limits preserved.
+See [Phase 6](../../docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md).
+
+**December 1 selected redesign:** [Option A - Finding first](../../docs/milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
+headlines, with short explanations and expandable evidence. Prompts are
+`discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
+regeneration; input, live evidence and optional recovery retain their flow.
+The earlier implementation notes below describe their dated versions. Not pushed
+or deployed.
+
+**December 1 Phase 5:** `PHASE5_REPORTS_ENABLED=true` enables versioned source-side
+case membership, deterministic coverage and compact case/arbiter prompts.
+`CLAIM_ASSESSMENT_ENABLED=true`, with Claim preparation enabled, advertises the
+assessment capability for new sessions. Owner-protected
+`POST /api/v1/preparations/{id}/assessment` accepts `expected_revision` and an
+`Idempotency-Key`, then queues the existing worker with `work=assess`. Completed
+facts survive unavailable/rejected prose; fingerprints prevent stale publication.
+Both flags default off and must match API/private-worker configuration. No new
+runtime dependencies or cloud resources are added. See the
+[implementation and validation report](../../docs/milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md).
+
+**December 1 local correction:** `discussion-2.0` accepts `evidence_first: true`
+for initial ArgumentPipeline verification, followed by optional one-round recovery
+before role generation. With preparation enabled, `/preparations/capabilities`
+advertises `single_claim_recovery: true`: new Claim sessions run ArgumentPipeline
+first in the existing preparation worker, then allow one optional `/recover`
+action. Completed evidence is retained server-side. Disabled preparation still
+uses `/analyze`; historical sessions remain available. See
+[Single Claim implementation and checks](../../docs/milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
+
 **Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](../../docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
 
 **MS4 publication:** Implemented behavior and remaining original-plan work are

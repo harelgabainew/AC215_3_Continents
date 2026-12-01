@@ -1,6 +1,8 @@
 # Phase 4 manual-review allowance
 
-**Status: prepared for Harel's review; not activated.** Harel requested a bounded
+**Status: superseded for local manual use.** Harel subsequently explicitly requested removing submission limits for himself. `LOCAL_UNLIMITED_DAILY_USAGE=true` now exempts the configured local SQLite development identity from ordinary daily submission/provider totals; it is rejected in hosted environments. The two-session proposal below was never activated and is preserved as history. Finite automated validation policies still retain their own limits. See [the diagnosis and correction](PHASE4_CAPACITY_DIAGNOSIS.md).
+
+**Earlier proposal:** Harel requested a bounded
 manual-review allowance after the local shared daily allowance was found exhausted.
 This is separate from the six-session Phase 4 validation batch, which remains
 deferred. No provider call, counter reset or allowance extension was made while

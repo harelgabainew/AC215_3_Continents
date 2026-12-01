@@ -1,0 +1,7 @@
+{
+  "teammate_commit": "8787e1dd495e06fa63675d3421c25e0ad60bbc19",
+  "rtol": 1e-10,
+  "atol": 1e-12,
+  "inputs": "Same recorded FRED histories and vintage; monthly PCE -> INDPRO; no tuning",
+  "scope": "Regression coefficients, selected lags, retained predictors, sample and signed estimate. Aggregation changes assessed separately."
+}

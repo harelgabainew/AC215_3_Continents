@@ -33,6 +33,8 @@ if (!ragStackName === !ragApiUrl) {
 // private Cloud Run service. Set to that stack's fully qualified name, e.g.
 // `organization/antagonist-ere/dev`. Leave unset to deploy without ERE.
 const ereStackName = config.get("ereStack");
+const ereModelContext = config.getBoolean("ereModelContext") ?? false;
+if (ereModelContext && !ereStackName) throw new pulumi.RunError("ereModelContext requires ereStack.");
 const ereOnDemand = config.getBoolean("ereOnDemand") ?? false;
 if (ereOnDemand && !ereStackName) {
     throw new pulumi.RunError("ereOnDemand requires ereStack.");
@@ -218,6 +220,12 @@ if (ereStackName) {
                 return "true";
             }),
         });
+    }
+    if (ereModelContext) {
+        ereEnvs.push({name: "ERE_MODEL_CONTEXT", value: ere.requireOutput("modelContextEnabled").apply((enabled) => {
+            if (enabled !== true) throw new pulumi.RunError("Enable modelContext on the ERE stack before enabling ereModelContext.");
+            return "true";
+        })});
     }
     ereInvoker = [invoker];
     discussionDownstream.push({ name: "ere", project: ere.requireOutput("project"), region: ere.requireOutput("region"), serviceName: ere.requireOutput("serviceName"), envs: ereEnvs });

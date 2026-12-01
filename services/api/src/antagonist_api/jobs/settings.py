@@ -40,9 +40,17 @@ class DiscussionSettings:
     lease_seconds: int = 120
     max_active_jobs: int = 2
     max_daily_jobs: int = 20
+    unlimited_local_daily_usage: bool = False
     max_attempts: int = 2
     preparation_enabled: bool = False
     preparation_generation_calls: int = 8
+
+    def __post_init__(self):
+        if self.unlimited_local_daily_usage and (self.store != "sqlite" or not self.development_uid):
+            raise ValueError("Unlimited daily usage requires a local SQLite development identity")
+
+    def daily_usage_exempt(self, owner):
+        return self.unlimited_local_daily_usage and owner == self.development_uid
 
     @classmethod
     def from_env(cls, env=None):
@@ -53,6 +61,9 @@ class DiscussionSettings:
         enabled = flag(env, "DISCUSSION_ENABLED")
         uid = env.get("DISCUSSION_DEVELOPMENT_UID") or None
         cloud = bool(env.get("K_SERVICE") or env.get("FUNCTION_TARGET"))
+        unlimited = flag(env, "LOCAL_UNLIMITED_DAILY_USAGE")
+        if unlimited and (cloud or store != "sqlite" or not uid):
+            raise ValueError("Unlimited daily usage requires a local SQLite development identity")
         if uid and (cloud or store != "sqlite"):
             raise ValueError("Development discussion identity is only allowed with local SQLite")
         if enabled and cloud and store != "firestore":
@@ -76,5 +87,6 @@ class DiscussionSettings:
             lease_seconds=integer(env,"DISCUSSION_LEASE_SECONDS",120,30,300),
             max_active_jobs=integer(env,"DISCUSSION_MAX_ACTIVE_JOBS",2,1,20),
             max_daily_jobs=integer(env,"DISCUSSION_MAX_DAILY_JOBS",20,1,10000),
+            unlimited_local_daily_usage=unlimited,
             max_attempts=integer(env,"DISCUSSION_MAX_ATTEMPTS",2,1,3),
         )

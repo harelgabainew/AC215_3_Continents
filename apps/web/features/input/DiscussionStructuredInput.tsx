@@ -113,6 +113,7 @@ export default function DiscussionStructuredInput({
         ? {
             ...payload,
             schema_version: 'discussion-2.0',
+            evidence_first: true,
             focus: {
               text: payload.main_post!.text,
               source_id: payload.main_post!.id,

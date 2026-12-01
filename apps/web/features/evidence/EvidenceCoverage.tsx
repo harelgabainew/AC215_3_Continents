@@ -1,8 +1,9 @@
-import type { LiveAnalysis } from '@/api/contracts';
+import type { EvidenceView, PreparedCheckDisplay } from './preparation-view';
 import type { SourceRecord } from '@/api/discussion-contracts';
 import {
   evidenceCoverage,
   statementChecks,
+  sourceStatementChecks,
   type CheckStatus,
 } from './coverage';
 
@@ -19,15 +20,27 @@ const labels: Record<CheckStatus, string> = {
 
 export default function EvidenceCoverage(
   props:
-    | { response: LiveAnalysis; sources?: never }
-    | { response?: never; sources: SourceRecord[]; hasMainPost?: boolean },
+    | {
+        response: EvidenceView;
+        sources?: never;
+        preparedChecks?: Record<string, PreparedCheckDisplay>;
+      }
+    | {
+        response?: never;
+        sources: SourceRecord[];
+        hasMainPost?: boolean;
+        preparedChecks?: never;
+      },
 ) {
   const { response, sources } = props;
   const checks = sources
-    ? sources.flatMap((source) =>
-        statementChecks(source.analysis, source.mentions),
-      )
-    : statementChecks(response);
+    ? sources.flatMap(sourceStatementChecks)
+    : statementChecks(response).map((check) => {
+        const display = props.preparedChecks?.[check.statement.id];
+        return display && !check.fact
+          ? { ...check, status: display.status }
+          : check;
+      });
   const { total, numerical, counts } = evidenceCoverage(checks);
   const label = sources ? 'Evidence coverage' : 'At a glance';
   const progress = `${numerical} of ${total} extracted ${total === 1 ? 'statement' : 'statements'} ${numerical === 1 ? 'has' : 'have'} a completed numerical check.`;
@@ -55,7 +68,7 @@ export default function EvidenceCoverage(
     sources?.filter(
       (source) =>
         source.status === 'completed' &&
-        !statementChecks(source.analysis, source.mentions).length &&
+        !sourceStatementChecks(source).length &&
         (!source.analysis?.argument ||
           ['complete', 'no_claims'].includes(source.analysis.argument.status)),
     ).length ?? 0;

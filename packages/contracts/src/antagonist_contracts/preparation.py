@@ -11,7 +11,8 @@ from typing import Literal
 from pydantic import Field, model_validator
 
 from .argument import PreparedArgument, Record, RelationshipAssessment, Span
-from .models import ClaimResult, ClaimSpec, DecimalText
+from .assessment import ClaimAssessment
+from .models import AnalysisResponse, ClaimResult, ClaimSpec, DecimalText
 
 PREPARATION_VERSION = "preparation-1.0"
 PreparationField = Literal[
@@ -57,6 +58,7 @@ class PreparationRequest(Record):
     context: list[PreparationContext] = Field(default_factory=list, max_length=8)
     reference_date: date
     time_zone: str = "UTC"
+    evidence_first: bool = False
 
     @model_validator(mode="after")
     def context_ownership(self):
@@ -399,7 +401,7 @@ class PreparationSession(Record):
         "completed",
         "partial_evidence",
     ]
-    work: Literal["prepare", "execute"]
+    work: Literal["prepare", "execute", "assess"]
     request: PreparationRequest
     preparation: PreparationResult | None
     evidence: list[PreparationEvidence] = Field(default_factory=list, max_length=6)
@@ -409,9 +411,17 @@ class PreparationSession(Record):
     error: str | None = None
     expires_at: str
     usage: dict[str, int] = Field(default_factory=dict)
+    analysis: AnalysisResponse | None = None
+    recovery_attempted: bool = False
+    assessment: ClaimAssessment | None = None
+    assessment_enabled: bool = False
 
     @model_validator(mode="after")
     def identities(self):
+        if self.analysis and (not self.request.evidence_first or self.analysis.submitted_text != self.request.source.text):
+            raise ValueError("Initial evidence must belong to this evidence-first source")
+        if self.recovery_attempted and not self.request.evidence_first:
+            raise ValueError("Recovery requires an evidence-first session")
         if self.preparation and (
             self.preparation.id != self.id
             or self.preparation.revision != self.revision
@@ -466,6 +476,14 @@ class PreparationCapabilities(Record):
     enabled: bool
     schema_version: Literal["preparation-1.0"] = "preparation-1.0"
     partial_review: bool = True
+    evidence_first: bool = True
+    single_claim_recovery: bool = True
+    assessment: bool = False
+
+
+class ClaimRecoveryAction(Record):
+    expected_revision: int = Field(ge=0)
+    context: str = Field(default="", max_length=2000)
 
 
 def validate_field_sources(value, source_id, context_ids):

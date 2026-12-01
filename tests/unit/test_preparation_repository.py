@@ -28,6 +28,28 @@ def setup(tmp_path):
     return repo, session["id"], now
 
 
+def test_local_claim_owner_has_no_daily_or_personal_history_cap(tmp_path):
+    repo = PreparationRepository(SQLiteDocuments(str(tmp_path / "unlimited.sqlite")), unlimited_daily_owner="harel")
+    before = {"active": {}, "day": repo.clock().date().isoformat(), "daily_jobs": 25,
+              "usage": {"generation_calls": 49, "output_tokens": 336505}}
+    repo.documents.transact(["admission"], lambda _: ({"admission": before}, None))
+    for n in range(22):
+        session = repo.create("harel", request(), f"local-unlimited-{n}")
+        repo.cancel(session["id"], "harel", 0)
+    assert repo.documents.read("admission")["daily_jobs"] == 47
+    assert repo.documents.read("admission")["usage"] == before["usage"]
+    with pytest.raises(PreparationError, match="DAILY_CAPACITY"):
+        repo.create("someone-else", request(), "ordinary-claim-limit")
+    session = repo.create("harel", request(), "local-provider-check")
+    lease = repo.claim(session["id"], "harel", 0)
+    repo.account(session["id"], "harel", 0, lease["token"], {"generation_calls": 1, "output_tokens": 4096}, provider="vertex")
+    assert repo.documents.read("admission")["usage"]["generation_calls"] == 50
+    with pytest.raises(PreparationError, match="BUDGET_EXHAUSTED"):
+        repo.account(session["id"], "harel", 0, lease["token"], {"generation_calls": 8}, provider="vertex")
+    with pytest.raises(PreparationError, match="CAPACITY"):
+        repo.create("harel", request(), "local-concurrency-check")
+
+
 def publish(repo, sid, *, missing=True, changed=False, policy=POLICY):
     session = repo.get(sid, "harel")
     raw = proposal()

@@ -28,15 +28,21 @@ from .repository import PreparationError, PreparationRepository
 
 
 def configuration():
+    from antagonist_contracts import assessment as assessment_contracts
     from antagonist_contracts import models
     from antagonist_contracts import preparation as contracts
     from antagonist_ml.inference import check_periods, preparation
 
     from .. import observations
-    from ..orchestration import argument_gate, ere_adapter
+    from ..orchestration import (
+        argument_gate,
+        argument_pipeline,
+        ere_adapter,
+        verification_context,
+    )
     from ..orchestration import preparation as orchestration
     from ..verification import compositional_verifier
-    from . import repository
+    from . import assessment, evidence_first, repository
 
     modules = [
         Path(preparation.__file__),
@@ -50,9 +56,14 @@ def configuration():
                 check_periods,
                 orchestration,
                 argument_gate,
+                argument_pipeline,
+                verification_context,
                 ere_adapter,
                 observations,
                 repository,
+                evidence_first,
+                assessment,
+                assessment_contracts,
             )
         ],
     ]
@@ -70,7 +81,10 @@ def configuration():
                 "DISCUSSION_GENERATION_CONTEXT_TOKENS",
                 "ERE_API_URL",
                 "ERE_ON_DEMAND",
+                "ERE_MODEL_CONTEXT",
                 "ERE_TIMEOUT_SECONDS",
+                "LOCAL_UNLIMITED_DAILY_USAGE",
+                "CLAIM_ASSESSMENT_ENABLED",
             )
         )
     ).encode()
@@ -91,10 +105,14 @@ def repository_from_env():
         max_active=settings.max_active_jobs,
         max_daily=settings.max_daily_jobs,
         configuration=configuration(),
+        unlimited_daily_owner=settings.development_uid if settings.unlimited_local_daily_usage else None,
     )
 
 
 def public(value):
+    assessment = value.get("assessment")
+    if assessment and assessment["status"] == "pending" and value["status"] not in {"queued", "running"}:
+        assessment = {**assessment, "status": "unavailable", "error_code": value.get("error") or "ASSESSMENT_INTERRUPTED"}
     prepared = (
         PreparationResult.model_validate(value["result"]) if value["result"] else None
     )
@@ -126,6 +144,10 @@ def public(value):
         error=value.get("error"),
         expires_at=value["expires_at"],
         usage=value["usage"],
+        analysis=value.get("analysis"),
+        recovery_attempted=value.get("recovery_attempted", False),
+        assessment=assessment,
+        assessment_enabled=value.get("assessment_enabled", False),
     )
 
 
@@ -163,8 +185,10 @@ class Control:
 
 
 class PreparationWorker:
-    def __init__(self, repository, *, engine_factory=None, observations_factory=None, ere_client=None):
+    def __init__(self, repository, *, engine_factory=None, observations_factory=None, ere_client=None, pipeline=None, generator=None):
         self.repo = repository
+        self.pipeline = pipeline
+        self.generator = generator
         self.engine_factory = engine_factory or (
             lambda control: PreparationEngine(control=control, enabled=True)
         )
@@ -172,6 +196,7 @@ class PreparationWorker:
         self.ere_client = ere_client if ere_client is not None else EREClient(
             os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"),
             on_demand=os.getenv("ERE_ON_DEMAND", "false").lower() == "true",
+            model_context=os.getenv("ERE_MODEL_CONTEXT", "false").lower() == "true",
             timeout=timeout_from_env(os.getenv("ERE_TIMEOUT_SECONDS")),
         )
 
@@ -201,6 +226,25 @@ class PreparationWorker:
         watcher = Thread(target=watch, daemon=True)
         watcher.start()
         try:
+            if value["work"] == "assess":
+                from ..discussion.generation import GenerationClient
+                from .assessment import generate
+                result = generate(value, self.generator or GenerationClient.from_env(), control)
+                self.repo.publish_assessment(sid, owner, revision, lease["token"], result)
+                return True
+            if value["request"].get("evidence_first") and not value.get("recovery_attempted"):
+                from antagonist_ml.inference.time_resolution import time_context
+
+                from ..orchestration.argument_pipeline import ArgumentPipeline
+                from ..orchestration.verification_context import VerificationContext
+                request = value["request"]
+                scope = dict(id=sid, input_revision="initial", deadline_at=lease["deadline"],
+                    time_context=time_context(request["reference_date"], request["time_zone"],
+                        datetime.fromisoformat(value["created_at"])).model_dump(mode="json"))
+                analysis = (self.pipeline or ArgumentPipeline()).analyze(request["source"]["text"],
+                    execution_context=VerificationContext(scope, request["source"]["id"], control))
+                self.repo.publish_initial(sid, owner, revision, lease["token"], analysis)
+                return True
             policy = dict(
                 catalog=CATALOG["fingerprint"],
                 compiler=VERSION,
@@ -209,7 +253,10 @@ class PreparationWorker:
                 acquisition="fred-pinned-date-v1",
             )
             if value["work"] == "prepare":
-                prepared = self.engine_factory(control).prepare(value["request"])
+                engine = self.engine_factory(control)
+                if value.get("recovery_attempted"):
+                    engine.max_attempts = 1
+                prepared = engine.prepare(value["request"])
                 prepared = PreparationResult.model_validate(
                     {**prepared.model_dump(), "id": sid, "revision": revision}
                 )
@@ -233,6 +280,10 @@ class PreparationWorker:
                 )
                 for p in prepared.predicates:
                     control.check()
+                    if value.get("recovery_attempted"):
+                        from .evidence_first import retained_predicates
+                        if p.id in retained_predicates(value, prepared):
+                            continue
                     if p.status != "ready" or p.id in value["usable_receipts"]:
                         continue
                     facts = QuantitativeVerifier().verify(
@@ -249,7 +300,8 @@ class PreparationWorker:
                     if prepared.argument
                     else []
                 )
-                if prepared.argument and assessments:
+                recovering_original = value.get("recovery_attempted") and value.get("initial_analysis")
+                if prepared.argument and assessments and not recovering_original:
                     assessments = enrich_relationships(
                         analysis_id=sid, graph=prepared.argument,
                         results=[e.result for e in current.evidence],
@@ -259,12 +311,27 @@ class PreparationWorker:
                         ),
                         cancel_event=control.cancel_event,
                     )
+                recovered_analysis = None
+                if recovering_original:
+                    from ..orchestration.ere_recovery import (
+                        refresh_recovered_relationships,
+                    )
+                    from .evidence_first import merge_recovery
+                    saved = self.repo.get(sid, owner)
+                    merged = merge_recovery(saved)
+                    if merged:
+                        recovered_analysis = refresh_recovered_relationships(saved["initial_analysis"], merged,
+                            client=self.ere_client,
+                            deadline=monotonic() + max(0, (datetime.fromisoformat(lease["deadline"]) - self.repo.clock()).total_seconds()),
+                            cancel_event=control.cancel_event).model_dump(mode="json")
+                    control.check()
                 self.repo.finish_execution(
                     sid,
                     owner,
                     revision,
                     lease["token"],
                     assessments=[a.model_dump(mode="json") for a in assessments],
+                    recovered_analysis=recovered_analysis,
                 )
         except Exception as error:
             code = (

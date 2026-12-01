@@ -10,19 +10,24 @@ import InputScreen from '@/features/input/InputScreen';
 import DiscussionLiveWorkspace from '@/features/discussion/DiscussionLiveWorkspace';
 import { useWorkspace } from '@/state/use-workspace';
 import { useEffect, useState } from 'react';
-import { preparationEnabled } from '@/api/preparation-client';
+import { claimWorkflow } from '@/api/preparation-client';
 import PreparationWorkspace from '@/features/input/PreparationWorkspace';
 export default function Workspace() {
   const workspace = useWorkspace();
-  const [preparation, setPreparation] = useState<boolean | null>(null);
+  const [preparation, setPreparation] = useState<
+    'legacy' | 'prepared' | 'evidence' | null
+  >(null);
   useEffect(() => {
     const controller = new AbortController();
-    preparationEnabled(controller.signal).then(
+    claimWorkflow(
+      controller.signal,
+      new URLSearchParams(window.location.search).has('preparation'),
+    ).then(
       (value) => {
         if (!controller.signal.aborted) setPreparation(value);
       },
       () => {
-        if (!controller.signal.aborted) setPreparation(false);
+        if (!controller.signal.aborted) setPreparation('legacy');
       },
     );
     return () => controller.abort();
@@ -107,8 +112,14 @@ export default function Workspace() {
           <DiscussionLiveWorkspace workspace={workspace} />
         ) : mode === 'claim' && preparation === null ? (
           <output>Connecting…</output>
-        ) : mode === 'claim' && preparation ? (
-          <PreparationWorkspace workspace={workspace} />
+        ) : mode === 'claim' && preparation !== 'legacy' ? (
+          <PreparationWorkspace
+            workspace={workspace}
+            evidenceFirst={preparation === 'evidence'}
+            onExit={() => {
+              if (preparation !== 'evidence') setPreparation('legacy');
+            }}
+          />
         ) : step === 0 ? (
           <InputScreen workspace={workspace} stepper={stepper} />
         ) : mode === 'claim' && liveAnalysis ? (

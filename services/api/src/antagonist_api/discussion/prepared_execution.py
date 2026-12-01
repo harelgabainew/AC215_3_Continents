@@ -90,8 +90,11 @@ def execute_source(engine, job, sid, control):
             executions.append(StatementExecution(statement_id=p.id, status="provider_error",
                 reason="Evidence provider or authorized budget unavailable."))
     assessments = assess_relationships(graph, facts)
-    assessments = enrich_relationships(analysis_id=context.analysis_id, graph=graph, results=facts,
-        assessments=assessments, client=engine.pipeline.ere_client, deadline=context.deadline, cancel_event=context.cancel_event)
+    # Recovery first merges these receipts with the unchanged original facts.
+    # Fit once on that authoritative graph, not on a temporary partial graph.
+    if not (job.get("recovery_originals", {}).get(sid) or {}).get("analysis"):
+        assessments = enrich_relationships(analysis_id=context.analysis_id, graph=graph, results=facts,
+            assessments=assessments, client=engine.pipeline.ere_client, deadline=context.deadline, cancel_event=context.cancel_event)
     record.analysis = AnalysisResponse(analysis_id=context.analysis_id, execution_mode="live", submitted_text=source.text,
         time_context=context.time_context, catalog_version=CATALOG["version"], verifier_version=policy["verifier"],
         argument=graph, executions=executions, claim_results=facts, relationships=assessments,

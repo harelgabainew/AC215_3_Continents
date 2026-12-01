@@ -1,5 +1,24 @@
 # Documentation index
 
+**December 1 Phase 6:** [Implementation and measured limitations](milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md),
+[pinned ERE adoption](milestones/ms4/PHASE6_ERE_BRANCH_REVIEW.md),
+[reranker comparison](milestones/ms4/PHASE6_RERANKER_COMPARISON.md), and
+[independent rollout/rollback](../infra/runbooks/phase6-model-rollout.md).
+Local validation and existing-cloud inspection are separate; hosted v3 acceptance
+remains pending deployment. Earlier status notes retain their dated scope.
+
+**December 1 branch preparation:** [Checks, publication scope and deployment handoff](milestones/ms4/PHASE5_BRANCH_READINESS.md). No commit or push yet.
+
+**Latest review candidate:** Harel selected A. [Finding-first implementation and fresh validation](milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) records the redesigned Assessment/Perspectives, prompt changes, preserved workflow and remaining classification limits. Implemented locally; awaiting his review, not pushed or deployed.
+
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md)
+adds source-specific supporting/opposing cases, computed coverage, an arbiter
+comparison and a durable two-sentence Claim assessment. The evidence-first and
+optional recovery flow is preserved. Offline suites and bounded real-provider
+checks passed after documented fixes; uncertain classification and general semantic
+limits remain. Enabled locally for review, default-off for cloud; not pushed or
+deployed. Earlier dated status notes below retain their historical scope.
+
 **Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](milestones/ms4/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
 
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/STATUS_MS4.md).

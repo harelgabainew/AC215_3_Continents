@@ -73,6 +73,19 @@ test('discussion clarification, partial facts, refresh and selective reuse', asy
       name: 'A little context before we check the facts',
     }),
   ).toBeVisible();
+  // Reviewing a tab must navigate without starting a paid verification action.
+  await page
+    .getByRole('button', { name: 'Claims & evidence', exact: true })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Your input', exact: true }).click();
+  await expect(
+    page.getByRole('heading', {
+      name: 'A little context before we check the facts',
+    }),
+  ).toBeVisible();
   await page
     .getByRole('button', { name: 'Review available evidence', exact: true })
     .click();
@@ -124,6 +137,102 @@ test('discussion clarification, partial facts, refresh and selective reuse', asy
   await expect(
     page.getByRole('heading', { name: 'What does the evidence say?' }),
   ).toHaveCount(0);
+});
+
+test('system failures with no questions open the approved evidence cards', async ({
+  page,
+}) => {
+  const current = await fixture('waiting');
+  for (const source of current.result.sources) {
+    const p = source.preparation;
+    if (!p) continue;
+    p.questions = [];
+    for (const c of p.predicates ?? []) {
+      if (c.status !== 'ready') {
+        c.status = 'blocked';
+        c.issues = [
+          {
+            kind: 'interpretation_failure',
+            code: 'review_operation',
+            field: 'operation',
+            message:
+              'The proposed operation could not be confirmed against the source.',
+          },
+        ];
+      }
+    }
+    p.status = p.predicates.some((c) => c.status === 'ready')
+      ? p.predicates.every((c) => c.status === 'ready')
+        ? 'ready'
+        : 'partial_ready'
+      : 'failed';
+  }
+  let writes = 0;
+  await page.route('**/api/v1/ready', (r) =>
+    r.fulfill({ json: { ready: true, mode: 'live' } }),
+  );
+  await page.route('**/api/v1/preparations/capabilities', (r) =>
+    r.fulfill({ json: { enabled: false } }),
+  );
+  await page.route('**/api/v1/discussions**', (r) => {
+    if (r.request().method() !== 'GET') writes++;
+    return r.fulfill({
+      json: r.request().url().endsWith('/capabilities')
+        ? {
+            enabled: true,
+            schema_version: 'discussion-1.0',
+            synthesis_enabled: false,
+            preparation_enabled: true,
+            reason: null,
+            limits: {
+              max_sources: 5,
+              max_source_characters: 8000,
+              max_total_characters: 16000,
+              max_source_tokens: 240,
+              max_total_tokens: 600,
+            },
+          }
+        : current,
+    });
+  });
+  await page.addInitScript(
+    (id) =>
+      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', id),
+    current.job_id,
+  );
+  await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
+  ).toBeVisible();
+  await expect(
+    page.locator('.discussion-contribution.source-card'),
+  ).toHaveCount(current.result.sources.length);
+  await expect(
+    page
+      .locator('.preparation-summary')
+      .getByText('Check unavailable', { exact: true })
+      .first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', {
+      name: 'A little context before we check the facts',
+    }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('button', {
+      name: 'Review available evidence',
+      exact: true,
+    }),
+  ).toBeEnabled();
+  await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
+  ).toBeVisible();
+  expect(writes).toBe(0);
+  await page.screenshot({
+    path: `test-results/preparation-failure-${test.info().project.name}.png`,
+    fullPage: true,
+  });
 });
 
 test('no supplied main post offers a generated topic without inventing a participant', async ({

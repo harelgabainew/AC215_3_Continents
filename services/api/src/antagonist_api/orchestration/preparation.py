@@ -35,9 +35,12 @@ from ..verification.quantitative_verifier import QuantitativeVerifier, claim_pro
 
 class PreparationEngine:
     def __init__(
-        self, *, control, generator=None, jev=None, retriever=None, enabled=None
+        self, *, control, generator=None, jev=None, retriever=None, enabled=None, max_attempts=2
     ):
         self.control = control
+        if max_attempts not in (1, 2):
+            raise ValueError("Preparation supports one or two attempts")
+        self.max_attempts = max_attempts
         self.generator = (
             generator if generator is not None else GenerationClient.from_env()
         )
@@ -103,7 +106,7 @@ class PreparationEngine:
             check()
             return review_decisions(response, payload)
 
-        for attempt in (1, 2):
+        for attempt in range(1, self.max_attempts + 1):
             try:
                 check()
                 # At most two real searches; never manufacture catalog records.
@@ -170,7 +173,7 @@ class PreparationEngine:
                     ]
                     if i.kind in {"interpretation_failure", "retrieval_gap"}
                 ]
-                if not repairable or attempt == 2:
+                if not repairable or attempt == self.max_attempts:
                     return result
                 feedback = [i.model_dump() for i in repairable]
                 # Description is only a search proposal. Original source/context
@@ -230,7 +233,7 @@ class PreparationEngine:
                         "message": "Repair source spans, duplicate predicates, literal quantities, candidate IDs and executable operation shape. Preserve all original assertions.",
                     }
                 ]
-                if attempt == 2:
+                if attempt == self.max_attempts:
                     failure = issue(
                         "interpretation_failure",
                         "repair_exhausted",

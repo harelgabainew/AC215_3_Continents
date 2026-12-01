@@ -22,7 +22,11 @@ function readDiscussionSettings(config, { authStackName, serviceName }) {
     const synthesis = config.getBoolean("discussionSynthesisEnabled") ?? false;
     const preparation = config.getBoolean("discussionPreparationEnabled") ?? false;
     const claimPreparation = config.getBoolean("claimPreparationEnabled") ?? false;
-    if ((enabled || synthesis || preparation || claimPreparation) && !provision) throw new Error("Discussion flags require discussionInfrastructure=true.");
+    const caseReports = config.getBoolean("phase5ReportsEnabled") ?? false;
+    const claimAssessment = config.getBoolean("claimAssessmentEnabled") ?? false;
+    if ((enabled || synthesis || preparation || claimPreparation || caseReports || claimAssessment) && !provision) throw new Error("Discussion flags require discussionInfrastructure=true.");
+    if (caseReports && (!enabled || !synthesis)) throw new Error("Case reports require enabled Discussion synthesis.");
+    if (claimAssessment && !claimPreparation) throw new Error("Claim assessment requires claimPreparationEnabled.");
     if (!provision) return { provision: false, enabled: false, synthesis: false };
     if (!authStackName) throw new Error("Hosted Discussion requires authStack; development identities are local only.");
     if (preparation && !enabled) throw new Error("Discussion preparation requires discussionEnabled.");
@@ -57,7 +61,7 @@ function readDiscussionSettings(config, { authStackName, serviceName }) {
     }
     if (alertsEnabled && notificationChannels.length === 0) throw new Error("Enabled discussion alerts require an existing notification channel.");
     return {
-        provision, enabled, synthesis, preparation, claimPreparation, prefix, database, provider, baseUrl, model,
+        provision, enabled, synthesis, preparation, claimPreparation, caseReports, claimAssessment, prefix, database, provider, baseUrl, model,
         preparationGenerationCalls: integer(config, "discussionPreparationGenerationCalls", 8, 1, 40),
         alertsEnabled, notificationChannels,
         vertexProject: config.get("discussionVertexProject"),
@@ -74,7 +78,7 @@ function readDiscussionSettings(config, { authStackName, serviceName }) {
         dispatchEnabled: config.getBoolean("discussionDispatchEnabled") ?? false,
         generationSeconds: integer(config, "discussionGenerationSeconds", 240, 10, 600),
         maxOutputTokens: integer(config, "discussionMaxOutputTokens", 4096, 128, 8192),
-        contextTokens: integer(config, "discussionContextTokens", 65536, 8192, 131072),
+        contextTokens: integer(config, "discussionContextTokens", 131072, 8192, 131072),
         reconcilerPaused: config.getBoolean("discussionReconcilerPaused") ?? true,
         cpu: config.get("discussionCpu") || "1",
         memory: config.get("discussionMemory") || "1Gi",

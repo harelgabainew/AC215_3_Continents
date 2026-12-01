@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01",
+  "scope": "Public development examples, actual local API results; no cloud acceptance.",
+  "results": [
+    {
+      "file": "claim-before.json",
+      "sha256": "363870838afb5327f41adead0dd549415560cd1ec7e552282b2393bacc2c0ad4"
+    },
+    {
+      "file": "claim-after.json",
+      "sha256": "506c8cf8ba4a7157a6fdc25f431f0d432f6e11118eee44d09d6953978b782860"
+    },
+    {
+      "file": "mixed-first.json",
+      "sha256": "31b1c61bfb9ee8235e5a40019d21f3fcb4a55cd6ba3eb800657f521ac75d13b3"
+    },
+    {
+      "file": "topic-first.json",
+      "sha256": "9e312cdf1013df17ce8ef89bcbe10f78baa074554e863185eafd70034148b95d"
+    },
+    {
+      "file": "mixed-corrected.json",
+      "sha256": "2b07a4f4e479a2a37841b322a9980324b92a5e738733c4903e24f5a5d90552e0"
+    },
+    {
+      "file": "topic-corrected.json",
+      "sha256": "69badde29c49ce218f76c89cd0094003b4648e485805c8925bbc47a91ec94ac3"
+    }
+  ],
+  "vertex_accounting": {
+    "cap_usd": 5.0,
+    "accounted_usd": 1.523898,
+    "remaining_usd": 3.476102,
+    "scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost."
+  },
+  "prior_calls": 89,
+  "final_calls": 100
+}

@@ -106,7 +106,7 @@ export function discussionGaps(job: StatusJob): string[] {
 export function discussionStatusSummary(job: StatusJob): string {
   switch (job.status) {
     case 'waiting':
-      return 'Add context or review the available evidence. Unresolved comments stay marked.';
+      return 'Review the available checks and any limitations below. Unresolved comments stay marked.';
     case 'queued':
       return 'Waiting for the server to start. This page updates automatically.';
     case 'running':

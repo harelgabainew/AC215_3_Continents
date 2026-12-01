@@ -1,0 +1,56 @@
+[
+  {
+    "number": 1,
+    "status": "measured",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 4663,
+      "output_tokens": 1200
+    }
+  },
+  {
+    "number": 2,
+    "status": "measured",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 11513,
+      "output_tokens": 2212
+    }
+  },
+  {
+    "number": 3,
+    "status": "measured",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 12089,
+      "output_tokens": 1387
+    }
+  },
+  {
+    "number": 4,
+    "status": "measured",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 200,
+      "output_tokens": 174
+    }
+  },
+  {
+    "number": 5,
+    "status": "measured",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 6674,
+      "output_tokens": 1413
+    }
+  },
+  {
+    "number": 6,
+    "status": "measured",
+    "usage": {
+      "model": "gemini-3.8-flash",
+      "input_tokens": 7177,
+      "output_tokens": 990
+    }
+  }
+]

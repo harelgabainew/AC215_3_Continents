@@ -6,6 +6,7 @@ import {
   ANALYSIS_TIMEOUT_MS,
   READINESS_TIMEOUT_MS,
   checkReadiness,
+  request,
   submitSingleClaim,
 } from '../api/client.ts';
 import {
@@ -20,6 +21,60 @@ const json = (body, status = 200) =>
     headers: { 'Content-Type': 'application/json' },
   });
 const signal = () => new AbortController().signal;
+
+test('capacity failures distinguish daily allowance, open jobs and busy slots', async (t) => {
+  const cases = [
+    ['discussions', 'DISCUSSION_DAILY_LIMIT', /daily submission allowance/],
+    ['preparations', 'DAILY_CAPACITY', /daily submission allowance/],
+    ['discussions', 'USER_JOB_LIMIT', /already have an open discussion/],
+    ['discussions', 'DISCUSSION_CAPACITY', /slots are occupied/],
+    ['preparations', 'SESSION_LIMIT', /saved-session limit/],
+    [
+      'preparations',
+      'BUDGET_EXHAUSTED',
+      /analysis allowance has been exhausted/,
+    ],
+    ['discussions', 'UNKNOWN', /service is limiting requests/],
+  ];
+  for (const [path, code, message] of cases) {
+    await t.test(code, async (t) => {
+      const fetch = t.mock.method(
+        globalThis,
+        'fetch',
+        async () =>
+          new Response(
+            JSON.stringify({
+              error: { code, message: 'private provider detail' },
+            }),
+            {
+              status: 429,
+              headers: { 'Retry-After': '7200' },
+            },
+          ),
+      );
+      await assert.rejects(request(path, {}, signal(), 1000), (error) => {
+        assert.match(error.message, message);
+        assert.doesNotMatch(error.message, /private provider detail/);
+        assert.equal(error.status, 429);
+        assert.equal(error.retryAfterMs, 7_200_000);
+        return true;
+      });
+      assert.equal(fetch.mock.callCount(), 1);
+    });
+  }
+});
+
+test('a malformed rate-limit body is not misreported as Discussion congestion', async (t) => {
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new Response('not json', { status: 429 }),
+  );
+  await assert.rejects(
+    request('preparations', {}, signal(), 1000),
+    /service is limiting requests/,
+  );
+});
 
 test('historical reference date and time zone travel with the claim', async (t) => {
   t.mock.method(globalThis, 'fetch', async (_url, options) => {

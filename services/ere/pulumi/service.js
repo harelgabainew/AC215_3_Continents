@@ -94,7 +94,7 @@ function createService({ project, region, repoRoot, apis, registry, bundle, sett
     // ---- Cloud Run service -------------------------------------------------------
     // Readiness is false without a validated bundle, so such a revision never
     // becomes ready and never receives traffic.
-    const readyProbe = { httpGet: { path: "/api/v1/ready", port: 8003 } };
+    const readyProbe = { httpGet: { path: settings.modelContext ? "/api/v3/ready" : settings.onDemand ? "/api/v2/ready" : "/api/v1/ready", port: 8003 } };
     const healthProbe = { httpGet: { path: "/api/v1/health", port: 8003 } };
 
     const service = new gcp.cloudrunv2.Service(

@@ -22,7 +22,7 @@ config:
   antagonist-api:discussionVertexLocation: global
   antagonist-api:discussionGenerationSeconds: 240
   antagonist-api:discussionMaxOutputTokens: 8192
-  antagonist-api:discussionContextTokens: 65536
+  antagonist-api:discussionContextTokens: 131072
   antagonist-api:discussionAlertsEnabled: false
   antagonist-api:discussionNotificationChannels:
     - projects/the-antagonist-513806/notificationChannels/12312799718804857950

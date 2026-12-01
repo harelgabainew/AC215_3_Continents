@@ -1,0 +1,36 @@
+{
+  "report_version": "case-3",
+  "headline": {
+    "text": "Participant A asserts that personal consumption expenditures rose from March to April 2020.",
+    "citation_ids": [
+      "source:a"
+    ]
+  },
+  "status": "completed",
+  "role": "oppose",
+  "summary": [
+    {
+      "text": "Participant A challenges the post by claiming that personal consumption expenditures increased between March 2020 and April 2020.",
+      "citation_ids": [
+        "source:a",
+        "claim:a:C1"
+      ]
+    }
+  ],
+  "contributions": [],
+  "conclusion": [
+    {
+      "text": "Economic records refute this assertion, as personal consumption expenditures fell from 13,812.8 billion dollars in March 2020 to 12,249.2 billion dollars in April 2020. Consequently, the opposition is based on a refuted factual premise.",
+      "citation_ids": [
+        "claim:a:C1"
+      ]
+    }
+  ],
+  "model": "recorded-live-output",
+  "prompt_version": "discussion-cases-10",
+  "error_code": null,
+  "evidence_revision": "ec6f52d6c1f6d9571a0be3781651bec65b3852fca964fdf054823c3102e8c26d",
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "semantic_status": "not_evaluated"
+}

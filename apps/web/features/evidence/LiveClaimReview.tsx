@@ -5,6 +5,7 @@ import {
   type Observation,
 } from '@/api/contracts';
 import { Fragment } from 'react';
+import type { EvidenceView } from './preparation-view';
 import { evidenceSummary, verdictSentence } from './evidence-summary';
 
 const FRED_NOTICE =
@@ -58,7 +59,7 @@ export default function LiveClaimReview({
   selectedResult,
   showClaim = true,
 }: {
-  response: LiveAnalysis;
+  response: EvidenceView;
   selectedResult?: LiveAnalysis['claim_results'][number];
   /** False when the surrounding sheet already shows the claim. */
   showClaim?: boolean;

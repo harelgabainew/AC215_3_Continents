@@ -8,12 +8,13 @@ import antagonist_contracts
 import antagonist_ml
 
 PUBLIC_CONFIG = {
+    "PHASE5_REPORTS_ENABLED": "false",
     "DISCUSSION_GENERATION_PROVIDER": "disabled", "DISCUSSION_GENERATION_MODEL": "",
     "DISCUSSION_GENERATION_BASE_URL": "", "DISCUSSION_VERTEX_PROJECT": "",
     "DISCUSSION_VERTEX_LOCATION": "global", "DISCUSSION_GENERATION_TIMEOUT": "240",
-    "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS": "4096", "DISCUSSION_GENERATION_CONTEXT_TOKENS": "65536",
+    "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS": "4096", "DISCUSSION_GENERATION_CONTEXT_TOKENS": "131072",
     "RAG_API_URL": "http://rag_api:8001", "RAG_AUTH": "", "ERE_API_URL": "", "ERE_AUTH": "",
-    "ERE_ON_DEMAND": "false",
+    "ERE_ON_DEMAND": "false", "ERE_MODEL_CONTEXT": "false",
     "DISCUSSION_RELEASE_ID": "",
 }
 
@@ -36,6 +37,7 @@ def runtime_manifest(settings, env=None):
     config["preparation_enabled"] = settings.preparation_enabled
     config["preparation_generation_calls"] = settings.preparation_generation_calls
     config["max_daily_jobs"] = settings.max_daily_jobs
+    config["unlimited_local_daily_usage"] = settings.unlimited_local_daily_usage
     from ..catalog import CATALOG, POLICY
     manifest = {"source_sha256": sources, "configuration": config,
                 "catalog_fingerprint": CATALOG["fingerprint"], "verifier_policy": POLICY}

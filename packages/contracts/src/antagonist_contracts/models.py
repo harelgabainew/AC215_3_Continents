@@ -313,6 +313,12 @@ class AnalysisResponse(Contract):
                 for sid in required
             ):
                 raise ValueError("Passing gate requires supported factual results")
+            if a.ere_model is not None:
+                from .ere_model_mapping import map_model_request
+                expected = map_model_request(analysis_id=self.analysis_id, link=link,
+                    claims={sid: result.claim for sid, result in results.items()})
+                if a.ere_model.request != expected:
+                    raise ValueError("Model ERE request must match its factual claims and references")
             request = a.ere_live.request if a.ere_live is not None else a.ere_request
             if request is not None:
                 from .ere_mapping import (

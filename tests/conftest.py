@@ -1,3 +1,4 @@
+import gc
 import sys
 from pathlib import Path
 
@@ -11,6 +12,26 @@ for path in (
     ROOT / "ml/src",
 ):
     sys.path.insert(0, str(path))
+
+
+@pytest.fixture(autouse=True)
+def release_completed_test_cycles():
+    """Release test apps retained by the locked FastAPI callable caches.
+
+    These caches hold route closures, and hence entire apps/schema validators.
+    Hundreds of independently constructed test apps otherwise exhaust memory.
+    Production has one app; its caching and collection policy are unchanged.
+    """
+    yield
+    models = sys.modules.get("fastapi.dependencies.models")
+    populated = False
+    for name in ("_is_gen_callable_cached", "_is_async_gen_callable_cached", "_is_coroutine_callable_cached"):
+        cache = getattr(models, name, None)
+        if cache is not None:
+            populated = populated or bool(cache.cache_info().currsize)
+            cache.cache_clear()
+    if populated:
+        gc.collect()
 
 
 @pytest.fixture

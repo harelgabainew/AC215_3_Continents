@@ -725,6 +725,11 @@
           "default": "UTC",
           "title": "Time Zone",
           "type": "string"
+        },
+        "evidence_first": {
+          "default": false,
+          "title": "Evidence First",
+          "type": "boolean"
         }
       },
       "required": [

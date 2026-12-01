@@ -58,11 +58,29 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
-function failure(response: Response, discussion = false): ApiError {
+function failure(
+  response: Response,
+  discussion = false,
+  body?: unknown,
+): ApiError {
   if (response.status === 401) {
     notifySessionExpired();
     return new ApiError(SESSION_EXPIRED_MESSAGE, 401);
   }
+  const code = isRecord(body) && isRecord(body.error) ? body.error.code : null;
+  // Interpret known codes; never display arbitrary provider/server error text.
+  const capacityMessage =
+    code === 'DISCUSSION_DAILY_LIMIT' || code === 'DAILY_CAPACITY'
+      ? 'The app has reached its daily submission allowance. It resets at 00:00 UTC. Retrying now will not help; no analysis was started.'
+      : code === 'USER_JOB_LIMIT'
+        ? 'You already have an open discussion. Resume or cancel it before starting another.'
+        : code === 'DISCUSSION_CAPACITY' || code === 'CAPACITY'
+          ? 'All analysis slots are occupied. Try again after an open analysis finishes or is cancelled.'
+          : code === 'SESSION_LIMIT'
+            ? 'Your saved-session limit has been reached. Wait for older sessions to expire before starting another.'
+            : code === 'BUDGET_EXHAUSTED'
+              ? 'The analysis allowance has been exhausted. Retrying this request will not add more allowance.'
+              : 'The service is limiting requests. Please try again later.';
   const message =
     response.status === 403
       ? ACCOUNT_NOT_ALLOWED_MESSAGE
@@ -75,7 +93,7 @@ function failure(response: Response, discussion = false): ApiError {
           : response.status === 409
             ? 'This submission conflicts with an existing request. Refresh its status before starting again.'
             : response.status === 429
-              ? 'Discussion capacity is busy. Wait before retrying.'
+              ? capacityMessage
               : response.status === 501
                 ? 'This input is not supported by the analysis service.'
                 : response.status === 503
@@ -86,7 +104,7 @@ function failure(response: Response, discussion = false): ApiError {
   const error = new ApiError(message, response.status);
   const retry = response.headers.get('Retry-After');
   if (retry && /^\d+$/.test(retry))
-    error.retryAfterMs = Math.min(Number(retry) * 1000, 60_000);
+    error.retryAfterMs = Math.min(Number(retry) * 1000, 86_400_000);
   return error;
 }
 
@@ -133,7 +151,12 @@ export async function request(
       ...init,
       signal: controller.signal,
     });
-    if (!response.ok) throw failure(response, path.startsWith('discussions'));
+    if (!response.ok)
+      throw failure(
+        response,
+        path.startsWith('discussions'),
+        await readJson(response),
+      );
     const body = await readJson(response);
     controller.signal.throwIfAborted();
     return { response, body };

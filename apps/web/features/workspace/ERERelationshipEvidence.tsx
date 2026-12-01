@@ -1,3 +1,4 @@
+import EREModelEvidence from './EREModelEvidence';
 import type {
   EREHistoricalFit,
   RelationshipAssessment,
@@ -12,6 +13,8 @@ type ClaimResultLike = {
 
 const HOW_IT_WORKS =
   'A regression explains the second series from its own recent values, recent values of the first series and several other economic indicators, over the whole period shown rather than only the dates in the claim. Each series is first put in a stable form (its level or its change). An indicator is kept only if it improves the model by more than a penalty for the extra terms (BIC). “Pattern found” means the first series was kept. This is a fit to past data, not a forecast test or proof of cause.';
+const MODEL_HOW_IT_WORKS =
+  'The regression uses recent values of the target, the proposed indicators and other economic controls over the fitted history. It tests levels and percentage changes, then selects lagged inputs using BIC. A signed long-run estimate is reported only when the fitted dynamics satisfy the stability checks. Retention does not establish significance, correlation or cause.';
 
 const PLAIN_REASON: Record<string, string> = {
   missing_data:
@@ -185,6 +188,7 @@ export default function ERERelationshipEvidence({
 }) {
   const result = assessment.ere_response?.result;
   const fit = assessment.ere_live?.response.result;
+  const modelFit = assessment.ere_model?.response.result;
   const status = assessment.ere_status;
   const titles = new Map(
     claimResults.flatMap((r) =>
@@ -203,7 +207,7 @@ export default function ERERelationshipEvidence({
       'Statistical analysis could not be completed. The factual checks remain available.',
     completed: '',
   }[status];
-  const completed = status === 'completed' && (fit || result);
+  const completed = status === 'completed' && (fit || result || modelFit);
   return (
     <section
       className="ere-context"
@@ -213,11 +217,16 @@ export default function ERERelationshipEvidence({
         <h4>Statistical context</h4>
         {completed && (
           <span className="ere-help">
-            <StatusBadge label="How this works" detail={HOW_IT_WORKS} />
+            <StatusBadge
+              label="How this works"
+              detail={modelFit ? MODEL_HOW_IT_WORKS : HOW_IT_WORKS}
+            />
           </span>
         )}
       </div>
-      {status === 'completed' && fit ? (
+      {status === 'completed' && modelFit ? (
+        <EREModelEvidence fit={modelFit} name={name} />
+      ) : status === 'completed' && fit ? (
         <HistoricalEvidence fit={fit} name={name} />
       ) : status === 'completed' && result ? (
         <>

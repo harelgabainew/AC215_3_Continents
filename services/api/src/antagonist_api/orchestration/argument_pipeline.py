@@ -56,6 +56,7 @@ class ArgumentPipeline:
         self.ere_client = ere_client if ere_client is not None else EREClient(
             os.getenv("ERE_API_URL"), auth=os.getenv("ERE_AUTH"),
             on_demand=os.getenv("ERE_ON_DEMAND", "false").lower() == "true",
+            model_context=os.getenv("ERE_MODEL_CONTEXT", "false").lower() == "true",
             timeout=timeout_from_env(os.getenv("ERE_TIMEOUT_SECONDS")),
         )
 
@@ -263,7 +264,7 @@ class ArgumentPipeline:
             )
             + [
                 "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
-                "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+                "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
                 "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases.",
             ],
         )

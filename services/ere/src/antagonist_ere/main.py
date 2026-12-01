@@ -225,6 +225,8 @@ def create_app(*, artifact_dir=None, loader=load_bundle, fred_api_key=None, fred
         )
 
     add_live_routes(app, api_key=fred_api_key, transport=fred_transport, today=today)
+    from .model import add_model_routes
+    add_model_routes(app, api_key=fred_api_key, transport=fred_transport, today=today)
     return app
 
 

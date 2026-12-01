@@ -1,6 +1,7 @@
 """Transactional lifecycle, admission, cumulative usage, leases and outbox."""
 import hashlib
 import json
+import math
 import re
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
@@ -31,9 +32,10 @@ PUBLIC = tuple(DiscussionJob.model_fields)
 
 
 class JobError(Exception):
-    def __init__(self, code, status=409):
+    def __init__(self, code, status=409, *, retry_after=None):
         super().__init__(code)
         self.code, self.status = code, status
+        self.retry_after = retry_after
 
 
 def utcnow():
@@ -111,9 +113,16 @@ class JobRepository:
             if continuation.get("day") == ledger["day"]:
                 # A persisted validation batch may only tighten API admission.
                 admission_limit = min(admission_limit, continuation["max_daily_jobs"])
+            daily_exempt = self.settings.daily_usage_exempt(owner) and not self.budget_policy and continuation.get("day") != ledger["day"]
+            if not daily_exempt and ledger["daily_jobs"] >= admission_limit:
+                # Daily admission is not temporary worker congestion. No job or
+                # provider work is created, and a 30-second retry cannot help.
+                tomorrow = now.astimezone(UTC).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)
+                raise JobError("DISCUSSION_DAILY_LIMIT", 429,
+                    retry_after=max(1, math.ceil((tomorrow - now).total_seconds())))
             if any(entry["owner"] == owner for entry in ledger["active"].values()):
                 raise JobError("USER_JOB_LIMIT", 429)
-            if len(ledger["active"]) >= self.settings.max_active_jobs or ledger["daily_jobs"] >= admission_limit:
+            if len(ledger["active"]) >= self.settings.max_active_jobs:
                 raise JobError("DISCUSSION_CAPACITY", 429)
             stages = [{"id": f"{kind}:{s.id}", "status": "pending", "attempts": 0, "error_code": None} for s in request.sources for kind in ("classify", "verify")]
             stages += [{"id": s, "status": "pending", "attempts": 0, "error_code": None} for s in ("assemble", "support", "oppose", "arbiter")]
@@ -139,6 +148,15 @@ class JobRepository:
                     preparation_approved=False, source_revisions={}, source_context={}, receipts={}, actions={},
                     preparation_generation_limit=self.settings.preparation_generation_calls,
                     budget_limits={**BUDGETS, "generation_calls": self.settings.preparation_generation_calls + 3})
+                if request.evidence_first:
+                    # The old allowance covers the initial pipeline and reports.
+                    # Add a bounded envelope for one proposal per source plus
+                    # optional topic inference; otherwise an 8192-token recovery
+                    # reservation can never fit beside three 8192-token roles.
+                    proposal_count = min(self.settings.preparation_generation_calls,
+                        len(request.sources) + int(request.suggest_focus))
+                    output_cap = int(self.manifest["configuration"]["DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS"])
+                    job["budget_limits"]["output_tokens"] += proposal_count * output_cap
             ledger["active"][job_id] = {"owner": owner, "deadline_at": job["deadline_at"]}
             ledger["daily_jobs"] += 1
             return {key: job, "admission": ledger}, public(job)
@@ -217,13 +235,21 @@ class JobRepository:
 
     def _schedule(self, job, now):
         pending = next((s for s in job["stages"] if s["status"] == "pending"), None)
+        evidence_first = job["request"].get("evidence_first", False)
+        if evidence_first and job.get("result") and "assemble" in job["checkpoints"] and not job.get("recovery_decided"):
+            from ..discussion.recovery import needs_recovery
+            if any(needs_recovery(s) for s in job["result"]["sources"]):
+                job.update(status="waiting", lease=None, recovery_review=True)
+                job["outbox"]["pending"] = False
+                return
+            job["recovery_decided"] = True
         if (job["schema_version"] == "discussion-2.0" and job["request"].get("suggest_focus")
-                and pending and pending["id"] != "focus"):
+                and not evidence_first and pending and pending["id"] != "focus"):
             job.update(status="waiting", lease=None)
             job["outbox"]["pending"] = False
             return
         if (job["schema_version"] == "discussion-2.0" and pending and pending["id"].startswith("verify:")
-                and not job["preparation_approved"]):
+                and not evidence_first and not job["preparation_approved"]):
             job.update(status="waiting", lease=None)
             job["outbox"]["pending"] = False
             return
@@ -290,6 +316,7 @@ class JobRepository:
             if job.get("validation_budget_policy_sha256") is not None and self.budget_policy is None:
                 raise JobError("VALIDATION_BUDGET_POLICY_REQUIRED")
             daily_limits = self.budget_policy.limits(job) if self.budget_policy is not None else DAILY_BUDGETS
+            daily_exempt = self.settings.daily_usage_exempt(job["owner"]) and self.budget_policy is None
             delta = dict(amounts)
             if finish:
                 call = job["calls"].get(call_id)
@@ -304,16 +331,28 @@ class JobRepository:
             exceeds = False
             if job.get("budget_exhausted") and not finish:
                 raise JobError("BUDGET_EXHAUSTED")
+            if (not finish and job["request"].get("evidence_first")
+                    and lease["stage"].startswith("verify:")
+                    and lease["stage"].split(":", 1)[1] in job.get("recovery_originals", {})
+                    and job["synthesis_enabled"]):
+                # Recovery may use spare output capacity, never the remaining
+                # role reservations. No counters are reset and no limit grows.
+                remaining_roles = sum(s["id"] in {"support", "oppose", "arbiter"}
+                    and s["status"] == "pending" for s in job["stages"])
+                output_cap = int(job["runtime_manifest"]["configuration"]["DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS"])
+                if (job["usage"].get("output_tokens", 0) + delta.get("output_tokens", 0)
+                        + remaining_roles * output_cap > job["budget_limits"]["output_tokens"]):
+                    raise JobError("RECOVERY_REPORT_BUDGET_RESERVED")
             for metric, n in delta.items():
-                if job["usage"].get(metric, 0) + n > job.get("budget_limits", BUDGETS)[metric] or ledger["usage"].get(metric, 0) + daily_delta[metric] > daily_limits[metric]:
+                if job["usage"].get(metric, 0) + n > job.get("budget_limits", BUDGETS)[metric] or (not daily_exempt and ledger["usage"].get(metric, 0) + daily_delta[metric] > daily_limits[metric]):
                     if finish and job["schema_version"] == "discussion-2.0":
                         exceeds = True
                     else:
                         raise JobError("BUDGET_EXHAUSTED")
             if job["schema_version"] == "discussion-2.0" and not finish and amounts.get("generation_calls", 0):
-                preparing = lease["stage"].startswith(("prepare:", "focus"))
+                preparing = lease["stage"].startswith(("prepare:", "focus")) or (job["request"].get("evidence_first") and lease["stage"].startswith("verify:"))
                 spent = sum(c["reserved"].get("generation_calls", 0) for c in job["calls"].values()
-                            if c["stage"].startswith(("prepare:", "focus")) == preparing)
+                            if (c["stage"].startswith(("prepare:", "focus")) or (job["request"].get("evidence_first") and c["stage"].startswith("verify:"))) == preparing)
                 limit = job["preparation_generation_limit"] if preparing else 3
                 if spent + amounts["generation_calls"] > limit:
                     raise JobError("BUDGET_EXHAUSTED")
@@ -353,12 +392,17 @@ class JobRepository:
                 output = None
             stage.update(status="failed" if error_code else "completed", error_code=error_code)
             if error_code:
-                job["checkpoints"][stage["id"]] = {"error_code": error_code}
+                original = job.get("recovery_originals", {}).get(stage["id"].removeprefix("verify:")) if stage["id"].startswith("verify:") else None
+                job["checkpoints"][stage["id"]] = ({**deepcopy(original), "status": "partial", "error_code": "RECOVERY_UNAVAILABLE"}
+                    if original and "source" in original else {"error_code": error_code})
             else:
                 job["checkpoints"][stage["id"]] = output
             if stage["id"] == "focus" and not error_code:
                 from antagonist_contracts.discussion import DiscussionFocus
                 job["suggested_focus"] = DiscussionFocus.model_validate(output).model_dump(mode="json")
+            elif stage["id"] == "focus" and job["request"].get("evidence_first"):
+                job["suggested_focus"] = {"text": "What do the supplied comments establish?", "source_id": None, "kind": "unclear"}
+                job["warnings"].append("Topic generation was unavailable; a general discussion question is used.")
             if stage["id"] == "assemble":
                 if error_code:
                     job.update(status="failed", error_code=error_code)
@@ -385,7 +429,8 @@ class JobRepository:
             self.complete(job_id, attempt, error_code="RESULT_SIZE_LIMIT")
 
     def _project_sources(self, job):
-        request = DiscussionRequest.model_validate(job["request"])
+        from ..discussion.engine import effective_request
+        request = effective_request(job)
         sources = []
         for source in request.sources:
             verified = job["checkpoints"].get("verify:" + source.id)

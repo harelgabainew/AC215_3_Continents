@@ -1,0 +1,516 @@
+{
+  "$defs": {
+    "EREEquation": {
+      "additionalProperties": false,
+      "description": "The final model: the target from a constant and lagged terms.",
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/ERESeries"
+        },
+        "constant": {
+          "title": "Constant",
+          "type": "number"
+        },
+        "terms": {
+          "items": {
+            "$ref": "#/$defs/ERETerm"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Terms",
+          "type": "array"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "constant",
+        "terms",
+        "text"
+      ],
+      "title": "EREEquation",
+      "type": "object"
+    },
+    "EREExplanatory": {
+      "additionalProperties": false,
+      "description": "Whether one explanatory series is in the final model, and its long-run direction.",
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "relevant": {
+          "title": "Relevant",
+          "type": "boolean"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "positive",
+                "negative"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "long_run_effect": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Long Run Effect"
+        },
+        "direction_reason": {
+          "enum": [
+            "estimated",
+            "not_retained",
+            "zero_effect",
+            "unstable_dynamics",
+            "near_zero_denominator"
+          ],
+          "title": "Direction Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "relevant",
+        "direction_reason"
+      ],
+      "title": "EREExplanatory",
+      "type": "object"
+    },
+    "EREModelDiagnostics": {
+      "additionalProperties": false,
+      "properties": {
+        "selected_lags": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Selected Lags",
+          "type": "integer"
+        },
+        "bic": {
+          "title": "Bic",
+          "type": "number"
+        },
+        "residual_df": {
+          "minimum": 1,
+          "title": "Residual Df",
+          "type": "integer"
+        },
+        "ar_spectral_radius": {
+          "minimum": 0,
+          "title": "Ar Spectral Radius",
+          "type": "number"
+        },
+        "ar_stable": {
+          "title": "Ar Stable",
+          "type": "boolean"
+        },
+        "effect_denominator": {
+          "title": "Effect Denominator",
+          "type": "number"
+        },
+        "report_json": {
+          "maxLength": 100000,
+          "title": "Report Json",
+          "type": "string"
+        },
+        "report_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Report Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "selected_lags",
+        "bic",
+        "residual_df",
+        "ar_spectral_radius",
+        "ar_stable",
+        "effect_denominator",
+        "report_json",
+        "report_sha256"
+      ],
+      "title": "EREModelDiagnostics",
+      "type": "object"
+    },
+    "EREModelFit": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "ere-model-fit-1",
+          "default": "ere-model-fit-1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "method_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "evaluation_mode": {
+          "const": "in_sample",
+          "default": "in_sample",
+          "title": "Evaluation Mode",
+          "type": "string"
+        },
+        "causal_status": {
+          "const": "not_established",
+          "default": "not_established",
+          "title": "Causal Status",
+          "type": "string"
+        },
+        "uncertainty_status": {
+          "const": "not_evaluated",
+          "default": "not_evaluated",
+          "title": "Uncertainty Status",
+          "type": "string"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/EREModelDiagnostics"
+        },
+        "explanatory": {
+          "items": {
+            "$ref": "#/$defs/EREExplanatory"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Explanatory",
+          "type": "array"
+        },
+        "equation": {
+          "$ref": "#/$defs/EREEquation"
+        },
+        "variables": {
+          "items": {
+            "$ref": "#/$defs/EREModelVariable"
+          },
+          "maxItems": 9,
+          "minItems": 2,
+          "title": "Variables",
+          "type": "array"
+        },
+        "sample": {
+          "$ref": "#/$defs/EREModelSample"
+        },
+        "data_vintage": {
+          "format": "date",
+          "title": "Data Vintage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method_version",
+        "diagnostics",
+        "explanatory",
+        "equation",
+        "variables",
+        "sample",
+        "data_vintage"
+      ],
+      "title": "EREModelFit",
+      "type": "object"
+    },
+    "EREModelRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "link_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Link Id",
+          "type": "string"
+        },
+        "premise_statement_ids": {
+          "items": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Premise Statement Ids",
+          "type": "array"
+        },
+        "conclusion_statement_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Conclusion Statement Id",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "predictors": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_]{1,80}$",
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Predictors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "analysis_id",
+        "link_id",
+        "premise_statement_ids",
+        "conclusion_statement_id",
+        "target",
+        "predictors"
+      ],
+      "title": "EREModelRequest",
+      "type": "object"
+    },
+    "EREModelResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "ere-service-3.0",
+          "default": "ere-service-3.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "unsupported",
+            "unavailable",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "code": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EREModelFit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "status",
+        "code",
+        "message"
+      ],
+      "title": "EREModelResponse",
+      "type": "object"
+    },
+    "EREModelSample": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "format": "date",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "format": "date",
+          "title": "End",
+          "type": "string"
+        },
+        "frequency": {
+          "enum": [
+            "MS",
+            "QS",
+            "YS"
+          ],
+          "title": "Frequency",
+          "type": "string"
+        },
+        "observations": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Observations",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "frequency",
+        "observations"
+      ],
+      "title": "EREModelSample",
+      "type": "object"
+    },
+    "EREModelVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "variable": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+          "title": "Variable",
+          "type": "string"
+        },
+        "native_frequency": {
+          "enum": [
+            "M",
+            "Q",
+            "A"
+          ],
+          "title": "Native Frequency",
+          "type": "string"
+        },
+        "units": {
+          "maxLength": 500,
+          "title": "Units",
+          "type": "string"
+        },
+        "seasonal_adjustment": {
+          "maxLength": 500,
+          "title": "Seasonal Adjustment",
+          "type": "string"
+        },
+        "aggregation": {
+          "enum": [
+            "native",
+            "mean",
+            "sum",
+            "last"
+          ],
+          "title": "Aggregation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform",
+        "variable",
+        "native_frequency",
+        "units",
+        "seasonal_adjustment",
+        "aggregation"
+      ],
+      "title": "EREModelVariable",
+      "type": "object"
+    },
+    "ERESeries": {
+      "additionalProperties": false,
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform"
+      ],
+      "title": "ERESeries",
+      "type": "object"
+    },
+    "ERETerm": {
+      "additionalProperties": false,
+      "description": "Coefficients for lags 1, 2, ... of one series in the final model.",
+      "properties": {
+        "series_id": {
+          "pattern": "^[A-Za-z0-9_]{1,80}$",
+          "title": "Series Id",
+          "type": "string"
+        },
+        "transform": {
+          "enum": [
+            "level",
+            "monthly_percentage_change",
+            "period_percentage_change"
+          ],
+          "title": "Transform",
+          "type": "string"
+        },
+        "coefficients": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Coefficients",
+          "type": "array"
+        }
+      },
+      "required": [
+        "series_id",
+        "transform",
+        "coefficients"
+      ],
+      "title": "ERETerm",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request": {
+      "$ref": "#/$defs/EREModelRequest"
+    },
+    "response": {
+      "$ref": "#/$defs/EREModelResponse"
+    }
+  },
+  "required": [
+    "request",
+    "response"
+  ],
+  "title": "EREModelAssessment",
+  "type": "object"
+}

@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .ere import EREHistoricalAssessment, ERERequest, EREResponse
+from .ere_model import EREModelAssessment
 
 
 class Record(BaseModel):
@@ -166,6 +167,7 @@ class RelationshipAssessment(Record):
     ere_request: ERERequest | None = None
     ere_response: EREResponse | None = None
     ere_live: EREHistoricalAssessment | None = None
+    ere_model: EREModelAssessment | None = None
 
     @model_validator(mode="after")
     def diagnostic_consistency(self):
@@ -181,6 +183,14 @@ class RelationshipAssessment(Record):
             raise ValueError("Gate and ERE status disagree")
         if (self.ere_code is None) != (self.ere_message is None):
             raise ValueError("ERE code and message must be provided together")
+        if self.ere_model is not None:
+            request, response = self.ere_model.request, self.ere_model.response
+            if (self.gate != "passed" or self.ere_live is not None or self.ere_request is not None or self.ere_response is not None
+                    or request.link_id != self.link_id
+                    or sorted(self.required_statement_ids) != sorted([*request.premise_statement_ids, request.conclusion_statement_id])
+                    or (self.ere_status, self.ere_code, self.ere_message) != (response.status, response.code, response.message)):
+                raise ValueError("Model ERE must match source statements and its passed factual gate")
+            return self
         if self.ere_live is not None:
             request, response = self.ere_live.request, self.ere_live.response
             if (

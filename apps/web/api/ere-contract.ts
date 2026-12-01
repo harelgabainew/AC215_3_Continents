@@ -1,3 +1,4 @@
+import { validModelAssessment } from './ere-model-contract.ts';
 // Runtime checks for contextual diagnostics. No statistics or verdicts are computed here.
 type RecordValue = Record<string, unknown>;
 const record = (v: unknown): v is RecordValue =>
@@ -454,6 +455,10 @@ export function validEREAssessment(
     return false;
   if ((assessment.ere_code == null) !== (assessment.ere_message == null))
     return false;
+  if (assessment.ere_model != null)
+    return validModelAssessment(assessment, link, analysisId, (sid) =>
+      mappedHistoricalSeries(results.get(sid), sid),
+    );
   if (assessment.ere_live != null)
     return validHistoricalAssessment(assessment, link, analysisId, results);
   if (assessment.gate !== 'passed')

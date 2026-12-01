@@ -13,6 +13,11 @@ from time import perf_counter
 from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT
 from services.rag_api.chunking import DOCUMENT_VERSION
 from services.rag_api.ranking_policy import POLICY_VERSION, dollar_mismatch_penalties
+from services.rag_api.reranker_documents import (
+    COMPATIBILITY_POLICY,
+    LEGACY_VERSION,
+    scoring_document,
+)
 
 LOGGER = logging.getLogger("uvicorn.error.reranker")
 PROTECTED = {"exact_id", "reviewed_alias"}
@@ -23,7 +28,7 @@ def validate_artifact(path: Path, embedding_revision: str):
     expected = {
         "artifact_schema": 1, "task": "series_reranker",
         "catalog_fingerprint": RERANKER_CATALOG_FINGERPRINT,
-        "document_version": DOCUMENT_VERSION,
+        "document_version": manifest.get("document_version") if manifest.get("document_version") in {DOCUMENT_VERSION, LEGACY_VERSION} else DOCUMENT_VERSION,
         "embedding_revision": embedding_revision,
         "max_length": 256, "max_candidates": 5,
         "ranking_policy": "preserve-rule-matches-v1",
@@ -53,6 +58,7 @@ class SeriesReranker:
         self.model = model
         self.manifest = manifest
         self.version = manifest["model_version"]
+        self.document_policy = COMPATIBILITY_POLICY if manifest.get("document_version") == LEGACY_VERSION else "retrieved-document-1"
 
     @classmethod
     def load(cls, path: Path, embedding_revision: str):
@@ -72,7 +78,7 @@ class SeriesReranker:
             raise ValueError("Duplicate candidate series")
         if len(selected) < 2:
             return {"original_order": ids, "proposed_order": list(ids), "scores": []}
-        pairs = [[query, record["document"]] for record in selected]
+        pairs = [[query, scoring_document(record) if self.manifest.get("document_version") == LEGACY_VERSION else record["document"]] for record in selected]
         if any(not isinstance(document, str) or not document for _, document in pairs):
             raise ValueError("Missing candidate document")
         scores = self.model.predict(pairs, batch_size=5, show_progress_bar=False).reshape(-1).tolist()
@@ -122,6 +128,9 @@ class CandidateReranker:
                 "model_version": self.scorer.version if self.scorer else None,
                 "policy_version": POLICY_VERSION,
                 "error_type": self.error, "counts": dict(self._counts),
+                "document_policy": getattr(self.scorer, "document_policy", None),
+                "retrieval_document_version": DOCUMENT_VERSION,
+                "model_document_version": self.scorer.manifest.get("document_version") if isinstance(getattr(self.scorer, "manifest", None), dict) else None,
             }
 
     def _count(self, outcome):
@@ -129,27 +138,40 @@ class CandidateReranker:
             self._counts[outcome] += 1
 
     def observe(self, query, records, *, semantic_only=False):
+        started = perf_counter()
+        def fallback(outcome):
+            self._count(outcome)
+            event = {"event":"reranker_outcome", "outcome":outcome, "mode":self.mode,
+                "query_sha256":hashlib.sha256(query.encode("utf-8")).hexdigest(),
+                "candidate_count":len(records), "latency_ms":round((perf_counter()-started)*1000,3),
+                "model_version": self.scorer.version if self.scorer else None,
+                "policy_version": POLICY_VERSION,
+                "document_policy": getattr(self.scorer, "document_policy", None)}
+            LOGGER.info(event["event"],extra=event)
+            return event
         if self.mode == "off":
+            fallback("off")
             return
         if self.scorer is None:
-            self._count("unavailable")
-            return {"outcome": "unavailable"}
+            return fallback("unavailable")
         if semantic_only or len(records) < 2:
-            self._count("skipped")
-            return {"outcome": "skipped"}
+            return fallback("skipped")
         # Active requests wait at most two seconds; shadow work never queues.
         if not self._inference_lock.acquire(timeout=2 if self.mode == "active" else 0):
-            self._count("busy")
-            return {"outcome": "busy"}
+            return fallback("busy")
         started = perf_counter()
         event = {
             "event": f"reranker_{self.mode}", "model_version": self.scorer.version,
+            "document_policy": getattr(self.scorer, "document_policy", None),
+            "retrieval_document_version": DOCUMENT_VERSION,
+            "candidate_count": len(records),
             "policy_version": POLICY_VERSION,
             "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
         }
         try:
             event.update(self.scorer.rank(query, records))
             event["outcome"] = "compared"
+            event["applied_order"] = event["proposed_order"] if self.mode == "active" else event["original_order"]
         except Exception as error:
             event.update(outcome="failed", error_type=type(error).__name__)
         finally:

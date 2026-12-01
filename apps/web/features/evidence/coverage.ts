@@ -1,4 +1,5 @@
-import type { LiveAnalysis } from '@/api/contracts';
+import type { EvidenceView } from './preparation-view.ts';
+import { preparedCheckDisplay } from './preparation-view.ts';
 import type { SourceRecord } from '@/api/discussion-contracts';
 
 export type CheckStatus =
@@ -24,7 +25,7 @@ export const CHECK_LABELS: Record<CheckStatus, string> = {
 
 /** Read execution/result IDs and source bindings; never infer a verdict from stance. */
 export function statementChecks(
-  analysis: LiveAnalysis | null,
+  analysis: EvidenceView | null,
   mentions?: SourceRecord['mentions'],
 ) {
   return (analysis?.argument?.statements ?? []).map((statement) => {
@@ -64,6 +65,33 @@ export function statementChecks(
 }
 export type StatementCheck = ReturnType<typeof statementChecks>[number];
 
+/** Count prepared statements before execution without manufacturing factual results. */
+export function sourceStatementChecks(source: SourceRecord) {
+  const p = source.preparation;
+  const view =
+    source.analysis ??
+    (p?.argument
+      ? {
+          submitted_text: source.source.text,
+          argument: p.argument,
+          claim_results: [],
+          executions: [],
+          relationships: [],
+          warnings: [],
+        }
+      : null);
+  return statementChecks(
+    view,
+    source.analysis ? source.mentions : undefined,
+  ).map((check) =>
+    !check.fact &&
+    check.bound &&
+    p?.predicates?.some((c) => c.id === check.statement.id)
+      ? { ...check, status: preparedCheckDisplay(p, check.statement.id).status }
+      : check,
+  );
+}
+
 export function evidenceCoverage(checks: StatementCheck[]) {
   const counts: Record<CheckStatus, number> = {
     supported: 0,
@@ -85,11 +113,15 @@ export function evidenceCoverage(checks: StatementCheck[]) {
 
 /** A finished reaction, a pending source and failed extraction are distinct states. */
 export function contributionCheckSummary(record: SourceRecord) {
-  const checks = statementChecks(record.analysis, record.mentions);
+  const checks = sourceStatementChecks(record);
   if (checks.length)
     return [...new Set(checks.map((check) => CHECK_LABELS[check.status]))].join(
       ' · ',
     );
+  if (record.preparation?.status === 'failed')
+    return 'Factual analysis unavailable';
+  if (record.preparation?.status === 'not_verifiable')
+    return 'No numerical claim to check';
   if (record.status === 'pending') return 'Not analyzed yet';
   if (
     record.status === 'error' ||

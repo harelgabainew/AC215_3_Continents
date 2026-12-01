@@ -46,10 +46,12 @@ const serviceSettings = {
     requestTimeout: config.get("requestTimeout") || "30s",
     logLevel: config.get("logLevel") || "INFO",
     onDemand: config.getBoolean("onDemand") ?? false,
+    modelContext: config.getBoolean("modelContext") ?? false,
     // Optional on-demand FRED acquisition limit in seconds; unset keeps 8.
     // Keep it below the API stack's ereTimeoutSeconds.
     acquisitionTimeoutSeconds: config.getNumber("acquisitionTimeoutSeconds"),
 };
+if (serviceSettings.modelContext && !serviceSettings.onDemand) throw new pulumi.RunError("modelContext requires onDemand for FRED access.");
 if (serviceSettings.acquisitionTimeoutSeconds !== undefined) {
     const seconds = serviceSettings.acquisitionTimeoutSeconds;
     if (!(seconds > 0 && seconds <= 110)) {
@@ -161,5 +163,6 @@ if (ere) {
     exports.image = ere.imageRef;
     exports.serviceAccount = ere.account.email;
     exports.onDemandEnabled = serviceSettings.onDemand;
+    exports.modelContextEnabled = serviceSettings.modelContext;
     exports.bundleSource = bundleRun ? pulumi.interpolate`gs://${pipeline.bucket.name}/${bundle.prefix}` : bundle.path;
 }

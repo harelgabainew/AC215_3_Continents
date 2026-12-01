@@ -76,6 +76,42 @@
       ],
       "title": "PreparationAnswer",
       "type": "object"
+    },
+    "PreparationContext": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "supplied_source_context",
+            "user_answer"
+          ],
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "source_id",
+        "origin"
+      ],
+      "title": "PreparationContext",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -84,7 +120,9 @@
       "enum": [
         "answer",
         "execute",
-        "focus"
+        "focus",
+        "recover",
+        "continue"
       ],
       "title": "Kind",
       "type": "string"
@@ -138,6 +176,14 @@
       "default": false,
       "title": "Facts Only",
       "type": "boolean"
+    },
+    "corrections": {
+      "items": {
+        "$ref": "#/$defs/PreparationContext"
+      },
+      "maxItems": 5,
+      "title": "Corrections",
+      "type": "array"
     }
   },
   "required": [

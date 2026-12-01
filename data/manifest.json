@@ -7623,6 +7623,311 @@
       "bytes": 176
     },
     {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/completed-and-partial.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "1ae55e939fb9f567826d678b8bf3d9391911c55594b36fa4f5144385f2448312",
+      "bytes": 312796
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/inflammatory-both-sides.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ac7326bc48c79a5ea4df050e845b5de0966d0f9d5ddd0809946f2108d78feb16",
+      "bytes": 312791
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/claim-after.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "506c8cf8ba4a7157a6fdc25f431f0d432f6e11118eee44d09d6953978b782860",
+      "bytes": 17054
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/claim-before.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "363870838afb5327f41adead0dd549415560cd1ec7e552282b2393bacc2c0ad4",
+      "bytes": 16155
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c5f800652f379634670115f9578e4167b54065cd9982c4ff13bbde6fc8d948a3",
+      "bytes": 1190
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/mixed-corrected.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2b07a4f4e479a2a37841b322a9980324b92a5e738733c4903e24f5a5d90552e0",
+      "bytes": 74056
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/mixed-first.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "31b1c61bfb9ee8235e5a40019d21f3fcb4a55cd6ba3eb800657f521ac75d13b3",
+      "bytes": 74484
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/topic-corrected.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "69badde29c49ce218f76c89cd0094003b4648e485805c8925bbc47a91ec94ac3",
+      "bytes": 45529
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/live/topic-first.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9e312cdf1013df17ce8ef89bcbe10f78baa074554e863185eafd70034148b95d",
+      "bytes": 43961
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/mixed-points.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "bf4a76915a915b76b79c8ce22e5a9453c00658a3a8fe7b8c9c33c78fe4758dcd",
+      "bytes": 313046
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/no-main-post-topic.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9c2b5c9c1bce40e6a3b6d113e808047f07411327cf6b7aef13b86666645fd409",
+      "bytes": 312425
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/no-opposing-position.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "cbe76b171c7e42191be684817226727843f0a64d79e316bce343a6112d25cfd5",
+      "bytes": 312688
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/opinion-with-facts.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0394c01652459906e96334d66a1bc1e1e074f9c75cd18cc9eedc7b7beffd21bb",
+      "bytes": 312941
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/provider-failure.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c0602ded13e391c0ef2c2c5768f4067ed546d0fa653461cadd751ee342021868",
+      "bytes": 258976
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/unavailable-statistics.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "928b0c12d64d18e2943b4ede707f78c1dd08c53136e0ad8541ae4ea2a2bd35bc",
+      "bytes": 312797
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/unknown-classification.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "296d928ffc959d50186de1a8fed47a4a75a8082d711c95a6da636c16a1839948",
+      "bytes": 312644
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-2026-12-01/withheld-binding.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2be6919a97c4a29cbbee0015753c10a3761b485de128a77774e8a47803299520",
+      "bytes": 274469
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-option-a-2026-12-01/budget-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5445dd90964c1518ad457f4f580a8af278161ce9eda387b532500aa89779cecf",
+      "bytes": 476
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-option-a-2026-12-01/calls.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "85ba78a875bdc3a5ca5c5f0e01a46ce0046e5469d80ca70241f6d425d7f6f44d",
+      "bytes": 985,
+      "records": 6
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-option-a-2026-12-01/claim-after.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "543b9f9e404d008368faa7a9c7f443c745935432858478ba54ed46c5d03465c8",
+      "bytes": 17216
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-option-a-2026-12-01/inferred-opinions.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b0f85b4cf1eecc59f3613cb919bcb98d4c4c2d32f054d7aee6fbab14661af838",
+      "bytes": 45976
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-option-a-2026-12-01/mixed-evidence.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "741b29c31e691c6cab872545f33b31621ad3b85f572a90192228c5cb1390bfdb",
+      "bytes": 77262
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase5-option-a-2026-12-01/numeric-replay.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "6f9b4ffaa8d9c119cc857b15af458ba9860e5d0579dc56ca8ffad6ff473c4d0b",
+      "bytes": 1139
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/agent-generation-final/arbiter.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "534ccc093abe25c1c7c592ca28432672f2857296a1d56d66ba406967bdbf7aeb",
+      "bytes": 1702
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/agent-generation-final/claim-assessment.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "db894926553dd2c41956cd0e1ebd52c8c89b382f15e10559916a58559df5457b",
+      "bytes": 1065
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/agent-generation-final/oppose.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "27872ccd393adfe22352c6cfcefcc11df6a8fe1cf50226700f14803c5cfa3c23",
+      "bytes": 1168
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/agent-generation-final/support.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "92c69e549f121192f9754256025f8dcfe8e3ed6940a76356900fd0e8aa9a603a",
+      "bytes": 1822
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/cloud-services-current.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8da9e856a697bbde4654fb8dabdf47bec53bb0ac0c2bd4c9916533a0d053db73",
+      "bytes": 1926,
+      "records": 4
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/live-application/claim-pce-corrected.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "4916149883d5c3a9b740c245273134ba40fbf26a0fb4e763c9f76228f70541e1",
+      "bytes": 26939
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/live-application/discussion-combined.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "0212a279c6ae295e84627b9f765c1e38e5dacc1bc91f1bc940028dd2854d1456",
+      "bytes": 153699
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/live-application/reranker-active.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "6807f0e21bbfed6fc761e8a929003fee32b7644142c5956f85a31dc15b0910a1",
+      "bytes": 3105
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/live-application/reranker-off-receipt.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b98a5a8de81f035fb3841394eca9bfd2125c93de5a752964242606fd3a04480e",
+      "bytes": 3131
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/local-capabilities.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a482bee201a494546659fba87aebeb8d2ce65cfe89e4b1afb000271b48de71b2",
+      "bytes": 168
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/local-reranker-events.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "7c0fa56375103cfc3de135b45efcf9ea14ff350d37d2473b005465219a71962f",
+      "bytes": 2333,
+      "records": 2
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/local-runtime.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "c54766f4e6cd883b8216cc824a0124b3715332db0e44157d5c96cad6e92e26b8",
+      "bytes": 3697
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/manifest.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "215870a5458bfadedc6b2f17a2b9ef2c199a8e94ca441a8669ff1e89a9c798a2",
+      "bytes": 5421
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/numerical-comparison/comparison.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5c493cfb51d86cb62a09b553d5c2d8be31c0dcdfd34e6f4c87cc4ae5712b2f5e",
+      "bytes": 888
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/numerical-comparison/protocol.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "2c53c156a59383ccded8f99fe8a71ac036ac650f539631646dae3f80ebedf30d",
+      "bytes": 335
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/reranker-cases.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "cd1f288077aa0e45db00a95805615f31c5178b8d78b967332ef4854d762795ce",
+      "bytes": 9184,
+      "records": 24
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/reranker-measurements.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "9f9087c0ecabce5f64a5a80b3d6a3697a68f11580c04b8abaf960cd88c06d90f",
+      "bytes": 222029
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/session-preservation.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "b2d153366d13c5f3433df2a78863a77227df241c7118174b6730da96783acf23",
+      "bytes": 63
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/usage-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "349a422ec86c20e7f24b16a2f44b5cae2fd6a33480b4c0afe188edcd00822153",
+      "bytes": 263
+    },
+    {
+      "path": "docs/milestones/ms4/evidence/phase6-2026-12-01/verification-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "5693dbab3dd0844bfadb928d8bd358faf2cb12b33290f2df9c595b0c0de79070",
+      "bytes": 722
+    },
+    {
       "path": "docs/milestones/ms4/evidence/relative-month-integration-2026-11-19/after-container.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
@@ -46514,6 +46819,13 @@
       "bytes": 58416
     },
     {
+      "path": "tests/fixtures/ere-model-analysis.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "506895d731ec86342253b7f6c1259f32fb79e05d9f2bf0cf7de6ecaa91f55e83",
+      "bytes": 25746
+    },
+    {
       "path": "tests/fixtures/jev/fred.json.gz",
       "role": "test-or-contract-fixture",
       "hash_mode": "raw",
@@ -46555,6 +46867,13 @@
       "hash_mode": "lf-normalized",
       "sha256": "81d0ccd73e4bf71c996ff6377d92631e0908c47783eaf511830b1f7b1afc57cf",
       "bytes": 151618
+    },
+    {
+      "path": "tests/fixtures/phase6-discussion-record.json",
+      "role": "test-or-contract-fixture",
+      "hash_mode": "lf-normalized",
+      "sha256": "582ce1c395873669f446eb9d10a4b7a5a60fc7a87e220f8a80dbad1cb731f224",
+      "bytes": 145555
     },
     {
       "path": "tests/fixtures/preparation-evaluation-v1/development-expectations.json",

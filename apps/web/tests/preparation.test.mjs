@@ -6,6 +6,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { isPreparationResult } from '../api/preparation.ts';
 import schema from '../api/generated/preparation-schema.ts';
 import { loadComponent } from './render-component.mjs';
+import {
+  preparationView,
+  defaultPreparationView,
+} from '../features/evidence/preparation-view.ts';
 
 const component = await loadComponent(
   new URL('../features/input/PreparationReview.tsx', import.meta.url),
@@ -21,6 +25,121 @@ const fixture = async (state) =>
       'utf8',
     ),
   );
+
+test('preparation uses original receipts without inventing analysis provenance or failure verdicts', async () => {
+  const p = await fixture('partial_ready');
+  const ready = p.predicates.find((c) => c.status === 'ready');
+  const blocked = p.predicates.find((c) => c.status !== 'ready');
+  p.questions = [];
+  blocked.status = 'blocked';
+  blocked.issues = [
+    {
+      kind: 'interpretation_failure',
+      code: 'review_operation',
+      field: 'operation',
+      message: 'The operation could not be confirmed.',
+    },
+  ];
+  const result = {
+    claim: ready.claim,
+    eligibility: 'in_scope',
+    verdict: 'INSUFFICIENT_EVIDENCE',
+    observations: [],
+    calculation: null,
+    reasons: [],
+    explanation: 'No observations.',
+  };
+  const session = {
+    id: p.id,
+    revision: 0,
+    preparation: p,
+    request: p.request,
+    status: 'partial_evidence',
+    work: 'execute',
+    evidence: [
+      {
+        predicate_id: ready.id,
+        receipt_id: 'original-receipt',
+        result,
+        reused: true,
+      },
+    ],
+    relationships: [],
+  };
+  const before = structuredClone(session);
+  const { response, checks } = preparationView(session);
+  assert.strictEqual(response.claim_results[0], result);
+  assert.deepEqual(session, before);
+  assert.equal(response.claim_results.length, 1);
+  assert.equal(checks[blocked.id].label, 'Check unavailable');
+  assert.equal(checks[blocked.id].status, 'unavailable');
+  assert.equal(checks[ready.id].reused, true);
+  assert.equal(response.analysis_id, undefined);
+  assert.equal(response.model_version, undefined);
+  assert.equal(response.schema_version, undefined);
+  assert.equal(defaultPreparationView(session), 'evidence');
+  for (const status of ['failed', 'cancelled', 'expired', 'not_verifiable'])
+    assert.equal(
+      defaultPreparationView({
+        ...session,
+        work: 'prepare',
+        status,
+        evidence: [],
+      }),
+      'evidence',
+    );
+  const asking = await fixture('needs_input');
+  assert.equal(
+    defaultPreparationView({
+      ...session,
+      work: 'prepare',
+      status: 'needs_input',
+      preparation: asking,
+    }),
+    'input',
+  );
+});
+
+test('prepared evidence reuses approved argument cards and offers no legacy reanalysis action', async () => {
+  const p = await fixture('failed');
+  const { response, checks } = preparationView({
+    id: p.id,
+    revision: 0,
+    preparation: p,
+    request: p.request,
+    status: 'failed',
+    work: 'prepare',
+    evidence: [],
+    relationships: [],
+  });
+  const Argument = await loadComponent(
+    new URL('../features/workspace/ArgumentWorkspace.tsx', import.meta.url),
+  );
+  const html = renderToStaticMarkup(
+    React.createElement(Argument, {
+      response,
+      context: {
+        question: '',
+        sourceUrl: '',
+        originalText: p.request.source.text,
+      },
+      step: 1,
+      onNew() {},
+      onLockChange() {},
+      preparationControls: {
+        checks,
+        busy: false,
+        actions: null,
+        onEdit() {},
+        emptyMessage: 'No factual result is available.',
+      },
+    }),
+  );
+  assert.match(html, /argument-workspace/);
+  assert.match(html, /argument-parent source-card/);
+  assert.match(html, /No factual result is available/);
+  assert.doesNotMatch(html, /Compare the cases/);
+});
 
 for (const state of [
   'ready',

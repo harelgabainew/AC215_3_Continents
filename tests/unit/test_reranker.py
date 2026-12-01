@@ -26,8 +26,16 @@ from services.rag_api.reranker import (
 
 
 def records(count=5):
-    return [{"id": f"S{i}", "document": f"Original chunk {i}", "chunk_id": f"S{i}#0",
-             "match_type": "semantic", "distance": i / 10} for i in range(count)]
+    return [
+        {
+            "id": f"S{i}",
+            "document": f"Original chunk {i}",
+            "chunk_id": f"S{i}#0",
+            "match_type": "semantic",
+            "distance": i / 10,
+        }
+        for i in range(count)
+    ]
 
 
 def scorer(scores):
@@ -38,15 +46,28 @@ def scorer(scores):
 
 @pytest.fixture
 def artifact(tmp_path):
-    names = ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"]
+    names = [
+        "config.json",
+        "model.safetensors",
+        "tokenizer.json",
+        "tokenizer_config.json",
+    ]
     for name in names:
         (tmp_path / name).write_bytes(b"fixture")
-    files = {name: hashlib.sha256((tmp_path / name).read_bytes()).hexdigest() for name in names}
+    files = {
+        name: hashlib.sha256((tmp_path / name).read_bytes()).hexdigest()
+        for name in names
+    }
     manifest = {
-        "artifact_schema": 1, "task": "series_reranker", "files": files,
+        "artifact_schema": 1,
+        "task": "series_reranker",
+        "files": files,
         "model_version": f"cross-encoder-{files['model.safetensors'][:16]}",
-        "catalog_fingerprint": RERANKER_CATALOG_FINGERPRINT, "embedding_revision": "encoder",
-        "document_version": DOCUMENT_VERSION, "max_length": 256, "max_candidates": 5,
+        "catalog_fingerprint": RERANKER_CATALOG_FINGERPRINT,
+        "embedding_revision": "encoder",
+        "document_version": DOCUMENT_VERSION,
+        "max_length": 256,
+        "max_candidates": 5,
         "ranking_policy": "preserve-rule-matches-v1",
     }
     (tmp_path / "manifest.json").write_text(json.dumps(manifest))
@@ -72,18 +93,28 @@ def test_stock_flow_edit_does_not_invalidate_reranker_but_title_edit_does(artifa
     ):
         assert validate_artifact(path, "encoder") == manifest
     row["title"] += " (revised)"
-    with patch(
-        "services.rag_api.reranker.RERANKER_CATALOG_FINGERPRINT",
-        reranker_catalog_fingerprint(snapshot),
-    ), pytest.raises(ValueError, match="Incompatible"):
+    with (
+        patch(
+            "services.rag_api.reranker.RERANKER_CATALOG_FINGERPRINT",
+            reranker_catalog_fingerprint(snapshot),
+        ),
+        pytest.raises(ValueError, match="Incompatible"),
+    ):
         validate_artifact(path, "encoder")
 
 
-@pytest.mark.parametrize("field,value", [
-    ("catalog_fingerprint", "old"), ("document_version", "old"),
-    ("embedding_revision", "old"), ("max_length", 128), ("max_candidates", 20),
-    ("model_version", "wrong"), ("ranking_policy", "unrestricted"),
-])
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("catalog_fingerprint", "old"),
+        ("document_version", "old"),
+        ("embedding_revision", "old"),
+        ("max_length", 128),
+        ("max_candidates", 20),
+        ("model_version", "wrong"),
+        ("ranking_policy", "unrestricted"),
+    ],
+)
 def test_incompatible_manifest_is_rejected(artifact, field, value):
     path, manifest = artifact
     manifest[field] = value
@@ -113,14 +144,18 @@ def test_scoring_preserves_records_rule_priority_ties_and_tail():
     assert rows == original
     assert set(result["proposed_order"]) == set(result["original_order"])
     ranker.model.predict.assert_called_once_with(
-        [["claim", row["document"]] for row in rows[:5]], batch_size=5, show_progress_bar=False
+        [["claim", row["document"]] for row in rows[:5]],
+        batch_size=5,
+        show_progress_bar=False,
     )
 
 
 @pytest.mark.parametrize("count", [0, 1])
 def test_empty_and_single_candidates_skip_scoring(count):
     ranker = scorer([])
-    assert ranker.rank("claim", records(count))["proposed_order"] == [f"S{i}" for i in range(count)]
+    assert ranker.rank("claim", records(count))["proposed_order"] == [
+        f"S{i}" for i in range(count)
+    ]
     ranker.model.predict.assert_not_called()
 
 
@@ -140,14 +175,19 @@ def test_duplicate_or_missing_documents_rejected():
 
 
 def test_off_does_not_load_a_model():
-    with patch.dict("os.environ", {"RERANKER_MODE": "off"}), patch.object(SeriesReranker, "load") as load:
+    with (
+        patch.dict("os.environ", {"RERANKER_MODE": "off"}),
+        patch.object(SeriesReranker, "load") as load,
+    ):
         shadow = CandidateReranker.from_env("encoder")
     load.assert_not_called()
     assert shadow.status()["mode"] == "off"
 
 
 def test_load_failure_is_visible_but_optional(caplog):
-    with patch.dict("os.environ", {"RERANKER_MODE": "shadow", "RERANKER_MODEL_PATH": "/missing"}):
+    with patch.dict(
+        "os.environ", {"RERANKER_MODE": "shadow", "RERANKER_MODEL_PATH": "/missing"}
+    ):
         shadow = CandidateReranker.from_env("encoder")
     assert shadow.status()["available"] is False
     assert shadow.status()["error_type"] == "FileNotFoundError"
@@ -204,17 +244,20 @@ def test_overlapping_requests_do_not_queue_shadow_inference():
     assert shadow.status()["counts"] == {"busy": 1, "compared": 1}
 
 
-@pytest.mark.parametrize("query,expected", [
-    ("output in chained 2017 billions", "real"),
-    ("retail sales in 1982-84 CPI-adjusted dollars", "real"),
-    ("inflation-adjusted consumption", "real"),
-    ("income at current prices", "nominal"),
-    ("output not adjusted for inflation", "nominal"),
-    ("real versus nominal GDP", None),
-    ("nominal GDP instead of real GDP", None),
-    ("not real GDP", None),
-    ("quarterly GDP", None),
-])
+@pytest.mark.parametrize(
+    "query,expected",
+    [
+        ("output in chained 2017 billions", "real"),
+        ("retail sales in 1982-84 CPI-adjusted dollars", "real"),
+        ("inflation-adjusted consumption", "real"),
+        ("income at current prices", "nominal"),
+        ("output not adjusted for inflation", "nominal"),
+        ("real versus nominal GDP", None),
+        ("nominal GDP instead of real GDP", None),
+        ("not real GDP", None),
+        ("quarterly GDP", None),
+    ],
+)
 def test_explicit_dollar_basis_is_conservative(query, expected):
     assert dollar_basis(query) == expected
 
@@ -225,8 +268,16 @@ def test_units_guard_repairs_nominal_swap_without_overriding_rules():
     rows[1]["metadata"] = {"units": "Billions of Dollars"}
     rows[2]["metadata"] = {"units": "Percent"}
     ranker = scorer([1, 10, 0])
-    assert ranker.rank("real economic output", rows)["proposed_order"] == ["S0", "S2", "S1"]
-    assert ranker.rank("nominal economic output", rows)["proposed_order"] == ["S1", "S2", "S0"]
+    assert ranker.rank("real economic output", rows)["proposed_order"] == [
+        "S0",
+        "S2",
+        "S1",
+    ]
+    assert ranker.rank("nominal economic output", rows)["proposed_order"] == [
+        "S1",
+        "S2",
+        "S0",
+    ]
     assert ranker.rank("economic output", rows)["proposed_order"] == ["S1", "S0", "S2"]
     rows[1]["match_type"] = "reviewed_alias"
     assert ranker.rank("real economic output", rows)["proposed_order"][0] == "S1"
@@ -237,7 +288,10 @@ def test_units_guard_does_not_guess_from_notes_or_percent_units():
     rows[0]["metadata"] = {"units": "Percent"}
     rows[1]["document"] = "This discusses real and nominal dollars."
     assert dollar_mismatch_penalties("real Treasury yields", rows) == [0, 0]
-    assert scorer([0, 1]).rank("real Treasury yields", rows)["proposed_order"] == ["S1", "S0"]
+    assert scorer([0, 1]).rank("real Treasury yields", rows)["proposed_order"] == [
+        "S1",
+        "S0",
+    ]
 
 
 def test_active_order_keeps_distances_documents_and_tail_and_records_provenance():
@@ -268,7 +322,9 @@ def test_active_fallback_preserves_candidates_and_discloses_reason(outcome):
     else:
         ranker.scorer = None
     actual = ranker.apply("claim", rows)
-    assert [{k: v for k, v in row.items() if k != "reranking"} for row in actual] == rows
+    assert [
+        {k: v for k, v in row.items() if k != "reranking"} for row in actual
+    ] == rows
     assert all(row["reranking"]["status"] == outcome for row in actual)
     assert all(row["reranking"]["score"] is None for row in actual)
 
@@ -284,10 +340,12 @@ def test_active_singleton_and_raw_evaluation_never_score():
 def test_active_overlap_waits_for_scoring_instead_of_skipping():
     started, release = Event(), Event()
     model = scorer([0, 1])
+
     def predict(*args, **kwargs):
         started.set()
         assert release.wait(5)
         return np.array([0, 1])
+
     model.model.predict.side_effect = predict
     ranker = CandidateReranker("active", model)
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -297,3 +355,50 @@ def test_active_overlap_waits_for_scoring_instead_of_skipping():
         release.set()
         assert first.result()[0]["id"] == second.result()[0]["id"] == "S1"
     assert ranker.status()["counts"] == {"compared": 2}
+
+
+def test_legacy_checkpoint_receives_original_representation_without_mutating_hits(
+    artifact,
+):
+    from services.rag_api.catalog import RECORDS
+    from services.rag_api.chunking import build_chunks
+    from services.rag_api.reranker_documents import (
+        DOCUMENTS,
+        LEGACY_VERSION,
+        scoring_document,
+    )
+
+    path, manifest = artifact
+    manifest["document_version"] = LEGACY_VERSION
+    (path / "manifest.json").write_text(json.dumps(manifest))
+    assert validate_artifact(path, "encoder")["document_version"] == LEGACY_VERSION
+    changed = next(row for row in RECORDS if build_chunks(row) != DOCUMENTS[row["id"]])
+    row = {"id": changed["id"], "document": build_chunks(changed)[0]}
+    original = deepcopy(row)
+    assert scoring_document(row) in DOCUMENTS[row["id"]]
+    assert row == original
+    second = next(r for r in RECORDS if r["id"] != changed["id"])
+    rows = [row, {"id": second["id"], "document": build_chunks(second)[0]}]
+    model = Mock()
+    model.predict.return_value = np.array([1, 2])
+    ranker = SeriesReranker(model, manifest)
+    ranker.rank("real spending", rows)
+    actual = model.predict.call_args.args[0]
+    assert all(
+        document in DOCUMENTS[item["id"]]
+        for (_, document), item in zip(actual, rows, strict=True)
+    )
+    assert ranker.document_policy == "legacy-v2-nearest-chunk-1"
+    with pytest.raises(ValueError, match="pinned"):
+        scoring_document({"id": "NOT_IN_CATALOG", "document": "private"})
+
+
+def test_every_fallback_logs_hash_without_query(caplog):
+    with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
+        CandidateReranker("off").observe("private query", records())
+        CandidateReranker("active").observe("private query", records())
+        CandidateReranker("shadow", scorer([])).observe("private query", records(1))
+    events = [r for r in caplog.records if r.message == "reranker_outcome"]
+    assert [r.outcome for r in events] == ["off", "unavailable", "skipped"]
+    assert all(len(r.query_sha256) == 64 for r in events)
+    assert "private query" not in caplog.text

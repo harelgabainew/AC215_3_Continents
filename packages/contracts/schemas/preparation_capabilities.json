@@ -15,6 +15,21 @@
       "default": true,
       "title": "Partial Review",
       "type": "boolean"
+    },
+    "evidence_first": {
+      "default": true,
+      "title": "Evidence First",
+      "type": "boolean"
+    },
+    "single_claim_recovery": {
+      "default": true,
+      "title": "Single Claim Recovery",
+      "type": "boolean"
+    },
+    "assessment": {
+      "default": false,
+      "title": "Assessment",
+      "type": "boolean"
     }
   },
   "required": [

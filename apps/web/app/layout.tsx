@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from 'next';
 import './globals.css';
+import './findings.css';
 
 export const metadata: Metadata = {
   title: 'Antagonist — Every side of the evidence',

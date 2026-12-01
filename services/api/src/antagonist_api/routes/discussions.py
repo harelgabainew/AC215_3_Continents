@@ -59,7 +59,13 @@ def install_discussion_routes(app, *, settings=None, repository=None):
 
     @app.exception_handler(JobError)
     async def job_error(_request, exc):
-        return JSONResponse(status_code=exc.status, content={"error": {"code": exc.code, "message": "The discussion request could not be completed."}}, headers={"Retry-After": "30"} if exc.status == 429 else None)
+        message = {
+            "DISCUSSION_DAILY_LIMIT": "The application's daily submission allowance is exhausted. It resets at 00:00 UTC. No provider call was started.",
+            "USER_JOB_LIMIT": "You already have an open discussion. Resume or cancel it before starting another.",
+            "DISCUSSION_CAPACITY": "All discussion slots are occupied. Try again after an open discussion finishes or is cancelled.",
+        }.get(exc.code, "The discussion request could not be completed.")
+        return JSONResponse(status_code=exc.status, content={"error": {"code": exc.code, "message": message}},
+            headers={"Retry-After": str(exc.retry_after if exc.retry_after is not None else 30)} if exc.status == 429 else None)
 
     @app.exception_handler(StoreUnavailable)
     async def store_error(_request, _exc):

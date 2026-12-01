@@ -1,5 +1,7 @@
 # Phase 4 publication and local handoff
 
+Subsequent local correction: Harel requested removal of daily submission limits for his development identity. See [diagnosis and correction](PHASE4_CAPACITY_DIAGNOSIS.md); the exhausted-allowance paragraph below describes the publication checkpoint.
+
 November 30, 2026. Implementation commit **210ff446ec274d3142bda2fd13f7b3b4660b8c6f**
 is published to `feat/ms4-frontend-cleanup` in `harelgabainew/AC215_3_Continents`.
 

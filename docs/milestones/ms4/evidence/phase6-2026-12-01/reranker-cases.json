@@ -1,0 +1,238 @@
+[
+  {
+    "id": "cpi-sa",
+    "query": "The seasonally adjusted US all-items consumer price index rose between May and June 2020.",
+    "acceptable_series": [
+      "CPIAUCSL"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "cpi-nsa",
+    "query": "The US all-items consumer price index without seasonal adjustment rose between May and June 2020.",
+    "acceptable_series": [
+      "CPIAUCNS"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "core-cpi",
+    "query": "Consumer prices excluding food and energy, seasonally adjusted, increased in June 2020.",
+    "acceptable_series": [
+      "CPILFESL"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "pce-price",
+    "query": "The personal consumption expenditures price index rose in June 2020.",
+    "acceptable_series": [
+      "PCEPI"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "core-pce",
+    "query": "The PCE price index excluding food and energy rose in June 2020.",
+    "acceptable_series": [
+      "PCEPILFE"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "pce-nominal",
+    "query": "Nominal personal consumption expenditures fell from March to April 2020.",
+    "acceptable_series": [
+      "PCE"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "pce-real",
+    "query": "Real personal consumption expenditures fell from March to April 2020.",
+    "acceptable_series": [
+      "PCEC96"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "gdp-nominal",
+    "query": "US gross domestic product in current dollars increased in the first quarter of 2024.",
+    "acceptable_series": [
+      "GDP"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "gdp-real",
+    "query": "US inflation-adjusted gross domestic product increased in the first quarter of 2024.",
+    "acceptable_series": [
+      "GDPC1"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "employment-sa",
+    "query": "Total US nonfarm payroll employment, seasonally adjusted, fell in April 2020.",
+    "acceptable_series": [
+      "PAYEMS"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "employment-nsa",
+    "query": "Total US nonfarm payroll employment, without seasonal adjustment, fell in April 2020.",
+    "acceptable_series": [
+      "PAYNSA"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "unemployment-rate",
+    "query": "The seasonally adjusted civilian unemployment rate fell in June 2020.",
+    "acceptable_series": [
+      "UNRATE"
+    ],
+    "partition": "development",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "industrial",
+    "query": "Total industrial production in the United States fell from March to April 2020.",
+    "acceptable_series": [
+      "INDPRO"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "fed-rate",
+    "query": "The effective federal funds rate decreased in March 2020.",
+    "acceptable_series": [
+      "FEDFUNDS"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "explicit-id",
+    "query": "CPIAUCSL increased from May 2020 to June 2020.",
+    "acceptable_series": [
+      "CPIAUCSL"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "alias",
+    "query": "Industrial production decreased in April 2020.",
+    "acceptable_series": [
+      "INDPRO"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "real-long",
+    "query": "After taking inflation out, the amount US households spent on personal consumption declined from March 2020 to April 2020.",
+    "acceptable_series": [
+      "PCEC96"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "nominal-long",
+    "query": "Measured in current dollars and not adjusted for inflation, US household personal consumption spending fell from March 2020 to April 2020.",
+    "acceptable_series": [
+      "PCE"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "negation",
+    "query": "Real personal consumption expenditures did not rise from March to April 2020.",
+    "acceptable_series": [
+      "PCEC96"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "yoy",
+    "query": "The seasonally adjusted US all-items consumer price index was higher in June 2020 than in June 2019.",
+    "acceptable_series": [
+      "CPIAUCSL"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "rate-not-count",
+    "query": "The percentage of the civilian labor force that was unemployed declined in June 2020.",
+    "acceptable_series": [
+      "UNRATE"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "inflation-ambiguous",
+    "query": "US inflation hits highest since May after prices climb 3.8% over the last year.",
+    "acceptable_series": [],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "missing",
+    "query": "Consumer prices in a fictional Martian city doubled last year.",
+    "acceptable_series": [],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  },
+  {
+    "id": "monthly-level",
+    "query": "Seasonally adjusted personal consumption expenditures measured in billions of dollars rose in May 2020.",
+    "acceptable_series": [
+      "PCE"
+    ],
+    "partition": "reserved",
+    "source": "Purpose-written diagnostic; not independent acceptance",
+    "metric_scope": "Metadata series match only; transforms and truth require grounding/observations"
+  }
+]

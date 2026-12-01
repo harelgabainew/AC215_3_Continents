@@ -41,7 +41,7 @@ class PreparationTask(BaseModel):
     model_config = ConfigDict(extra="forbid")
     session_id: str = Field(pattern=r"^[a-f0-9]{32}$")
     revision: int = Field(ge=0)
-    work: Literal["prepare", "execute"]
+    work: Literal["prepare", "execute", "assess"]
     configuration: str = Field(min_length=1, max_length=128)
 
 

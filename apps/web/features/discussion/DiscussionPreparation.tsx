@@ -15,6 +15,8 @@ export default function DiscussionPreparation({
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [topic, setTopic] = useState<string | null>(null);
+  const hasQuestions =
+    job.result?.sources.some((s) => s.preparation?.questions?.length) ?? false;
   const waiting =
     job.status === 'waiting' ||
     job.status === 'partial' ||
@@ -89,17 +91,23 @@ export default function DiscussionPreparation({
     >
       <h2>
         {waiting
-          ? 'A little context before we check the facts'
+          ? hasQuestions
+            ? 'A little context before we check the facts'
+            : 'Your discussion'
           : 'Understanding each contribution'}
       </h2>
       <p>
-        Each comment keeps its own meaning and evidence. Your answers clarify an
-        interpretation; they do not confirm what the original author intended.
+        {hasQuestions
+          ? 'Answer only the questions you can clarify. Other comments keep their own results.'
+          : 'No clarification is needed from you here. Review the available checks and any limitations on the evidence screen.'}
       </p>
       {job.result?.sources.map((source) => {
         const p = source.preparation;
         return (
-          <article className="panel" key={source.source.id}>
+          <article
+            className="source-card preparation-source"
+            key={source.source.id}
+          >
             <h3>{source.source.author}</h3>
             <blockquote>{source.source.text}</blockquote>
             {!p ? (
@@ -111,7 +119,14 @@ export default function DiscussionPreparation({
             ) : (
               <>
                 <p>
-                  {p.status.replaceAll('_', ' ')} ·{' '}
+                  {p.status === 'not_verifiable'
+                    ? 'No numerical claim to check'
+                    : p.status === 'failed'
+                      ? 'Check unavailable'
+                      : p.questions?.length
+                        ? 'Needs clarification'
+                        : 'Preparation complete'}{' '}
+                  ·{' '}
                   {p.predicates?.filter((x) => x.status === 'ready').length ??
                     0}{' '}
                   checks ready
@@ -123,7 +138,12 @@ export default function DiscussionPreparation({
                       {predicate.id}: {predicate.interpretation.description} ·{' '}
                       {predicate.interpretation.periods?.join(' → ') ||
                         'Period unresolved'}{' '}
-                      · {predicate.status.replaceAll('_', ' ')}
+                      ·{' '}
+                      {predicate.status === 'ready'
+                        ? 'Ready to check'
+                        : predicate.status === 'needs_input'
+                          ? 'Needs clarification'
+                          : 'Not available for checking'}
                     </p>
                   ))}
                 </details>

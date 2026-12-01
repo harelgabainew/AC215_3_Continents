@@ -1,0 +1,455 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "ada4331147d8620d87bd3ccc1c28c77e",
+  "revision": 0,
+  "status": "completed",
+  "work": "assess",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020."
+    },
+    "context": [],
+    "reference_date": "2026-12-01",
+    "time_zone": "UTC",
+    "evidence_first": true
+  },
+  "preparation": null,
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-02T11:16:41.227771+00:00",
+  "usage": {
+    "jev_calls": 11,
+    "input_tokens": 51360,
+    "output_tokens": 6000,
+    "fred_requests": 4,
+    "generation_calls": 1
+  },
+  "analysis": {
+    "schema_version": "0.10.0",
+    "analysis_id": "4f2c7f4f-4e18-56e4-833b-6876cfeaf94b",
+    "execution_mode": "live",
+    "submitted_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+          "metric": "Personal Consumption Expenditures",
+          "series_id": "PCE",
+          "geography": "As defined by the FRED series",
+          "period_a": "2020-03-01",
+          "period_b": "2020-04-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "more",
+          "claimed_quantity": "10",
+          "claimed_quantity_unit": "percent",
+          "unit": "Billions of Dollars",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v2-last-month",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "change",
+            "left": {
+              "series": [
+                "PCE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-03",
+              "2020-04"
+            ],
+            "operator": "more",
+            "quantity": "10",
+            "measure": "percent",
+            "scale": "1",
+            "direction": -1,
+            "range_ties": null
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "PCE:2020-03-01",
+            "series_id": "PCE",
+            "date": "2020-03-01",
+            "value": "13812.8",
+            "units": "Billions of Dollars",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T11:16:43.623039Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/PCE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "PCE:2020-04-01",
+            "series_id": "PCE",
+            "date": "2020-04-01",
+            "value": "12249.2",
+            "units": "Billions of Dollars",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T11:16:43.623039Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/PCE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+          "expression": "PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+          "result": "-11.319935",
+          "unit": "percent change",
+          "evidence_ids": [
+            "PCE:2020-03-01",
+            "PCE:2020-04-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+        "selected_series": {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.29853767,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 5,
+            "rank": 5
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-time-2",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v2-last-month"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "industrial production fell from March 2020 to April 2020",
+          "metric": "Industrial Production: Total Index",
+          "series_id": "INDPRO",
+          "geography": "As defined by the FRED series",
+          "period_a": "2020-03-01",
+          "period_b": "2020-04-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 2017=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v2-last-month",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "INDPRO"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-03",
+              "2020-04"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": -1,
+            "range_ties": null
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "INDPRO:2020-03-01",
+            "series_id": "INDPRO",
+            "date": "2020-03-01",
+            "value": "96.392",
+            "units": "Index 2017=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T11:16:46.240376Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "INDPRO:2020-04-01",
+            "series_id": "INDPRO",
+            "date": "2020-04-01",
+            "value": "83.6378",
+            "units": "Index 2017=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T11:16:46.240376Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+          "expression": "INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+          "result": "-12.7542",
+          "unit": "Index 2017=100",
+          "evidence_ids": [
+            "INDPRO:2020-03-01",
+            "INDPRO:2020-04-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+        "selected_series": {
+          "series_id": "INDPRO",
+          "title": "Industrial Production: Total Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "INDPRO#0",
+          "score": 0.26445344,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+          "reranking": {
+            "status": "unavailable",
+            "model_version": null,
+            "policy_version": "preserve-rules-dollar-basis-v2",
+            "score": null,
+            "original_rank": 1,
+            "rank": 1
+          },
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-time-2",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v2-last-month"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+          "start": 0,
+          "end": 92,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "industrial production fell from March 2020 to April 2020",
+          "start": 105,
+          "end": 161,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1"
+          ],
+          "conclusion_id": "C2",
+          "premise_combination": "all_of",
+          "relation": "asserted_inference",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": {
+            "text": "therefore",
+            "start": 94,
+            "end": 103
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": "; therefore, ",
+            "start": 92,
+            "end": 105
+          },
+          {
+            "text": ".",
+            "start": 161,
+            "end": 162
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v2-refined",
+        "mode": "raw",
+        "prompt_version": "argument-refined-time-2",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 11,
+        "input_tokens": 46697,
+        "output_tokens": 4800
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 — holds",
+        "resolved_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 — holds",
+        "resolved_text": "industrial production fell from March 2020 to April 2020",
+        "source_context": {},
+        "result_id": "C2"
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "passed",
+        "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+        "assessment_status": "not_assessed",
+        "ere_status": "unsupported",
+        "ere_code": "metric_mismatch",
+        "ere_message": "This profile needs an explicit adjacent-month CPIAUCSL percentage change as the premise and a UNRATE level comparison as the conclusion; year-over-year inflation and other transformations are different metrics.",
+        "ere_request": null,
+        "ere_response": null,
+        "ere_live": null
+      }
+    ],
+    "warnings": [
+      "Candidate reranking was unavailable for part of this argument; retrieval order was retained.",
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-12-01T11:16:41.227771Z",
+      "reference_date": "2026-12-01",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "recovery_attempted": false,
+  "assessment": {
+    "version": "claim-assessment-2",
+    "headline": {
+      "text": "The data support both declines, but their connection has not been assessed.",
+      "citation_ids": [
+        "fact:C1",
+        "fact:C2",
+        "relationship:L1"
+      ]
+    },
+    "status": "completed",
+    "evidence_fingerprint": "800e617fae7e6e0dc89c756e6b99e2eba518b14366fe6223f45acfb16f18f252",
+    "sentences": [
+      {
+        "text": "Records confirm that personal consumption expenditures fell by more than 10 percent and industrial production also declined from March to April 2020.",
+        "citation_ids": [
+          "fact:C1",
+          "fact:C2"
+        ]
+      },
+      {
+        "text": "Even though both individual statements are accurate, the argument's reasoning linking the two events was not assessed.",
+        "citation_ids": [
+          "relationship:L1"
+        ]
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "prompt_version": "claim-assessment-3",
+    "error_code": null,
+    "input_tokens": 4663,
+    "output_tokens": 1200
+  },
+  "assessment_enabled": true
+}

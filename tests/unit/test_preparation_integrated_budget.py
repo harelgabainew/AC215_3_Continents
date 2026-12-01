@@ -11,7 +11,8 @@ from scripts.preparation_integrated_budget import APPROVAL, KEY, IntegratedBudge
 from tests.unit.test_preparation import request
 
 
-def test_integrated_allowance_retains_counters_caps_and_expiry(tmp_path):
+@pytest.mark.parametrize("local_owner", [None, "existing-owner"])
+def test_integrated_allowance_retains_counters_caps_and_expiry(tmp_path, local_owner):
     now = datetime(2026, 11, 30, 18, tzinfo=UTC)
     docs = SQLiteDocuments(str(tmp_path / "ledger.sqlite"))
     docs.transact(
@@ -31,7 +32,7 @@ def test_integrated_allowance_retains_counters_caps_and_expiry(tmp_path):
     policy = IntegratedBudget.authorize(
         docs, now, approval=APPROVAL, fingerprint="frozen"
     )
-    repo = PreparationRepository(docs, clock=lambda: now, budget_policy=policy)
+    repo = PreparationRepository(docs, clock=lambda: now, budget_policy=policy, unlimited_daily_owner=local_owner)
     value = repo.create("existing-owner", request(), "integrated-case-one")
     lease = repo.claim(value["id"], "existing-owner", 0)
     call = repo.account(

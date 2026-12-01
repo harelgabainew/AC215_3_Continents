@@ -1,5 +1,16 @@
 # MS4 execution plan
 
+**December 1 corrective increment:** Harel approved restoring the initial
+verification flow and simplifying Discussion input before continuing Phase 5.
+New submissions show evidence/progress immediately; unresolved Discussion checks
+offer one optional recovery round before the agents. This is local, awaiting his
+review, and not a publication. See [implementation and checks](PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+
+**Single Claim follow-up:** Harel requested closing the recovery gap for Claim too.
+The [local implementation record](SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md) covers
+initial verification, one optional post-evidence recovery, preserved completed
+facts, and current verification limits. This does not start Phase 5 or publish changes.
+
 **Branch publication update — November 30:** Harel explicitly requested publishing
 the completed Phase 2 and Discussion paste increment to `feat/ms4-frontend-cleanup`.
 The branch change set includes implementation, tests, approved previews and dated
@@ -12,7 +23,7 @@ Use this file to implement the work. Use the [system plan](MS4_AUDIT_IMPLEMENTAT
 
 **Accepted by Harel:** incremental delivery, in his November 30 follow-up. This accepts the principle in D01; it does not approve a particular milestone cutoff, every proposed feature choice, or publishing unfinished work.
 
-**Current position:** Phases 0-4 and the early Discussion paste increment are published to `feat/ms4-frontend-cleanup`; Phase 3/4 implementation commit `210ff44` passed both GitHub workflows. [Publication, local runtime and CI handoff](PHASE4_PUBLICATION_HANDOFF.md). Review the UI at **http://127.0.0.1:5175**; new analysis is currently limited by the exhausted local daily allowance. The [manual-review allowance](PHASE4_MANUAL_REVIEW_ALLOWANCE.md) is prepared, not activated. Claim and Discussion preparation are enabled locally but remain default-off for cloud rollout; no cloud deployment or live acceptance is implied. [Phase 3 report](PHASE3_IMPLEMENTATION_REPORT.md), [Phase 4 report](PHASE4_IMPLEMENTATION_REPORT.md) and [grounding limitations](PHASE3_GROUNDING_FAILURE_REGISTER.md) retain their evidence and open gates. [Phase 5 detailed plan](PHASE5_IMPLEMENTATION_PLAN.md) is ready for review, not implementation approval. Earlier handoff/preview records below are historical.
+**Current position:** Phases 0-4 and the early Discussion paste increment are published to `feat/ms4-frontend-cleanup`; Phase 3/4 implementation commit `210ff44` passed both GitHub workflows. [Publication, local runtime and CI handoff](PHASE4_PUBLICATION_HANDOFF.md). Review the UI at **http://127.0.0.1:5175**; Harel subsequently authorized removing ordinary daily limits for his local development identity. See the [capacity correction](PHASE4_CAPACITY_DIAGNOSIS.md). The earlier [manual-review proposal](PHASE4_MANUAL_REVIEW_ALLOWANCE.md) is preserved as superseded history. Claim and Discussion preparation are enabled locally but remain default-off for cloud rollout; no cloud deployment or live acceptance is implied. [Phase 3 report](PHASE3_IMPLEMENTATION_REPORT.md), [Phase 4 report](PHASE4_IMPLEMENTATION_REPORT.md) and [grounding limitations](PHASE3_GROUNDING_FAILURE_REGISTER.md) retain their evidence and open gates. [Phase 5 is now implemented and validated locally](PHASE5_IMPLEMENTATION_REPORT.md) under Harel's subsequent end-to-end authorization; his product review, branch publication and cloud activation remain separate. Earlier handoff/preview records below are historical.
 
 ## How we will work
 
@@ -472,69 +483,160 @@ limitations; implementation/testing, branch publication and cloud deployment
 remain separate decisions. ERE/reranker redesign and concurrency optimization
 stay in Phases 6–7.
 
-## Phase 5 — Improve the agents, then finish Claim's Assessment step
+## Phase 5 — Build each side's case and the arbiter assessment, then finish Claim
 
 **Dependency:** stable evidence/revision contracts from Phases 3–4. Reuse the active `services/api/src/antagonist_api/discussion/generation.py`; do not revive retired agent scaffolds.
 
-**Detailed sequence:** [Phase 5 implementation plan](PHASE5_IMPLEMENTATION_PLAN.md) adds the offline agent trace audit, HTML approval checkpoints, versioned report migration, durable invalidation and enabled Claim preparation path. Follow that order; the checklist below summarizes scope. No paid validation is authorized by this plan.
+**December 1 direction from Harel:** supporting and opposing agents must build cases
+from their side's actual comments, including inflammatory comments and opinions,
+with the factual verification, relationship gates and recorded ERE results. The
+arbiter compares both cases against the original evidence. Tone and stance remain
+independent; generated prose cannot change factual results.
 
-### 5.1 — Freeze the actual evidence packet and shorten the output contract
+**Detailed sequence:** [Phase 5 implementation plan](PHASE5_IMPLEMENTATION_PLAN.md)
+now orders the offline trace audit, tested case membership/counting, HTML approval,
+versioned report migration, durable invalidation and enabled Claim assessment path.
+The checklist below records the local implementation. Harel subsequently
+authorized end-to-end implementation and tests, superseding the preview pauses.
+The [implementation report](PHASE5_IMPLEMENTATION_REPORT.md) separates passing
+regression/live checks from unresolved semantic limits; cloud flags remain off.
+No publication or deployment is claimed.
 
-- [ ] Update `evidence_view`, `messages_for`, `ReportText` and the shared role contract to produce one distinct short explanation per role, its essential limitation and citations. Keep structured source coverage/details without repeating every source in summary and conclusion.
-- [ ] Give support and oppose the complete same evidence; give the arbiter that evidence plus both accepted cases. Preserve normative/uncertain positions and source-local authority.
-- [ ] Update `DiscussionResultView.tsx` for the new role shape while retaining readers for old stored reports. Keep arbiter-first ordering.
-- [ ] Revisit Perspectives presentation alongside the agents, as Harel requested in the Phase 2 review. Show the proposed summaries, conclusion visibility and source-detail arrangement before applying them; the earlier Phase 2 prototype is not approval for those changes.
+### 5.1 — Audit inputs, compute case coverage, then build useful case reports
 
-**Decision here:** show two actual short outputs and ask whether the length/content is informative enough. Start with a few sentences, as Harel requested; do not ask for a word-count policy before there is something to read.
+- [x] Trace `evidence_view`, `messages_for`, `ReportText` and the shared role contract against original sources, actual subclaim receipts, gates and ERE results. Record missing/withheld preparation and recovery evidence before redesigning prompts.
+- [x] Build explicit primary-source/point assignments for each side. Keep inflammatory and opinion contributions in their assigned case; preserve mixed, neutral, unclear and unavailable classifications without forcing a side.
+- [x] Compute counts/optional percentages in the backend with explicit units, denominators and IDs. Keep comment stance/tone, factual-check outcomes and relationship/statistical coverage separate. Do not equate untested with no correlation or label an entire comment false because one subclaim failed.
+- [x] Give support and oppose the same authoritative evidence, with different primary assignments and labelled counterevidence. Give the arbiter that evidence, computed summaries and both accepted cases. Preserve source-local authority and target provenance.
+- [x] Version prompts and case/arbiter contracts together: each case explains its talking points, evidence strengths and weaknesses; proposed arbiter output has one comparison paragraph and one assessment/limitations paragraph. Keep full coverage in details rather than repeat every source three times.
+- [x] Update `DiscussionResultView.tsx` for the new role shape while retaining readers for old stored reports. Keep arbiter-first ordering.
+- [x] Revisit Perspectives presentation alongside the agents, as Harel requested in the Phase 2 review. Show the proposed summaries, conclusion visibility and source-detail arrangement before applying them; the earlier Phase 2 prototype is not approval for those changes.
+
+**Review artifact (completed; Harel review pending):** source-grounded illustrative case/arbiter outputs and computed
+counts are in the [HTML preview](PHASE5_REPORT_PREVIEW.html), distinguished from real model output. Harel can review the two-paragraph arbiter, case length, mixed/unknown handling and counting
+rules using those examples. Include a neutral-topic/no-opposition example.
 
 **Done when:** the revised prompts/schema and visible output are a matched implementation, not a display-only truncation.
 
 ### 5.2 — Test meaning, attribution and failure behavior
 
-- [ ] Extend `tests/unit/test_discussion_domain.py` and relevant evaluation tests with the audit's accepted negation reversal plus new paraphrases, swapped ownership, unsupported causal language, borrowed corroboration and unresolved-to-verified upgrades.
-- [ ] Render factual quantities/status from typed evidence where possible. Retain citation/ownership checks; do not label schema acceptance as semantic certification.
-- [ ] Review existing real-output receipts and controlled cases against original text and evidence. A fresh bounded live batch needs separate approval. Record critical errors and coverage. Keep any optional second-model critic as a separate measured experiment, not an automatic new retry loop.
-- [ ] Test a failed case, rejected output and missing arbiter; completed facts must remain available.
+- [x] Extend `tests/unit/test_discussion_domain.py` and relevant evaluation tests with the audit's accepted negation reversal plus new paraphrases, swapped ownership, unsupported causal language, borrowed corroboration and unresolved-to-verified upgrades.
+- [x] Render factual quantities/status from typed evidence where possible. Retain citation/ownership checks; do not label schema acceptance as semantic certification.
+- [x] Test inflammatory comments on both sides, mixed stance, opinion plus facts, unknown labels, denominator/overlap mistakes, reused receipts, zero eligible checks, unavailable ERE, and no genuine opposition. Verify all submitted comments remain accounted for.
+- [x] Review existing real-output receipts and controlled cases against original text and evidence. The subsequent end-to-end testing authorization covered the documented bounded live batch. Record critical errors and coverage. Keep any optional second-model critic as a separate measured experiment, not an automatic new retry loop.
+- [x] Test a failed case, rejected output and missing arbiter; completed facts must remain available.
+- [x] Freeze roles only after the evidence/recovery choice. Classification, target or evidence changes invalidate membership/counts/cases/arbiter together. Preserve the approved direct-input and evidence-first navigation.
 
-**Done when:** the declared release set has no observed critical authority/attribution error and Harel can understand the short outputs. This is bounded release evidence, not a general zero-error claim.
+**Validation boundary:** final live development examples were reviewed against
+their sources; schema/causal-wording failures were fixed and regression-tested.
+Arbitrary negation reversal remains an explicitly reproduced guard limitation,
+and inferred-topic stance can remain uncertain. These are not solved by schema
+acceptance. Broad semantic acceptance and Harel's readability review remain open;
+default-off cloud activation is unchanged.
 
 ### 5.3 — Add the two-sentence Claim assessment
 
-- [ ] Add a bounded Claim task using the same provider transport and validated evidence builder, with its own contract field and session budget. Input consists of the checks/gates/statistical limits, not fabricated opposing cases.
-- [ ] Connect the enabled `PreparationWorkspace.tsx` / `use-preparation.ts` Claim path, including its durable assessment action, worker and revision/budget rules. Keep the legacy `ArgumentWorkspace.tsx` path compatible; changing only its notice would miss the enabled workflow.
-- [ ] Keep a deterministic factual summary plus an honest generation-unavailable state when synthesis fails. Generated prose cannot change a factual verdict.
+- [x] Add a bounded Claim task using the same provider transport and validated evidence builder, with its own contract field and session budget. Input consists of the checks/gates/statistical limits, not fabricated opposing cases.
+- [x] Connect the enabled `PreparationWorkspace.tsx` / `ClaimRecoveryWorkspace.tsx` / `use-preparation.ts` Claim path, including its durable assessment action, worker and revision/budget rules. Include the authoritative initial analysis and attributed recovery evidence; not every completed Claim has a preparation proposal. Keep the legacy `ArgumentWorkspace.tsx` path compatible.
+- [x] Keep a deterministic factual summary plus an honest generation-unavailable state when synthesis fails. Generated prose cannot change a factual verdict.
 
-**Decision here:** show the same result with the assessment on its own third step and above the evidence; ask which location Harel wants. Recommend retaining the third step named **Assessment**. Do not decide this by renaming the current empty page early.
+**Implemented for review:** the optional third step is **Assessment**, with a factual summary and cited two-sentence explanation. Harel's later product review can revise its location; earlier preview pauses were superseded by his implementation instruction.
 
-**Phase 5 handoff:** demonstrate both modes' useful final output, partial evidence, a failed-generation fallback and correct citations. Stale prose must never render against revised facts.
+**Phase 5 handoff:** demonstrate side-specific cases, a two-part arbiter comparison,
+traceable counts/tone summaries, useful Claim output, partial evidence, a failed-generation
+fallback and correct citations. Stale prose or counts must never render against revised facts.
 
-## Phase 6 — Repair and validate optional ERE/reranker behavior
+## Phase 6 - Integrate and validate ERE/reranker end to end
 
-**Dependency:** the core flow works. Artifact/config diagnosis may happen earlier without blocking frontend tasks; promotion stays separate.
+**December 1 planning revision requested by Harel:** expand this phase beyond
+configuration repairs to include full diagnosis, small confirmed bug fixes,
+Martin's ERE branch integration, numerical execution, agent/UI context and actual
+cloud observability. **Harel subsequently authorized implementation.** See the [Phase 6 report](PHASE6_IMPLEMENTATION_REPORT.md) for local completion evidence and remaining hosted release checks.
 
-### 6.1 — Verify the real ERE route and fix the profile/configuration mismatch
+**Detailed sequence and acceptance gates:** [Phase 6 implementation plan](PHASE6_IMPLEMENTATION_PLAN.md).
+The pinned teammate target is `origin/ERE` at
+`8787e1dd495e06fa63675d3421c25e0ad60bbc19`, not an automatically moving branch tip.
+It changes 143 files, introduces joint predictors/direction/equations, breaks older
+ERE result readers and removes cloud pipeline resources. Integrate in reviewed
+increments; do not merge the whole change into the dirty Phase 5 working tree.
 
-- [ ] After working authentication is available, read actual API/worker/ERE revisions and flags. Reproduce the PCE/INDPRO request; distinguish a frozen-profile refusal from a service/data failure.
-- [ ] Inspect/fix `services/api/src/antagonist_api/orchestration/ere_adapter.py`, `packages/contracts/src/antagonist_contracts/ere_mapping.py` and `services/ere/src/antagonist_ere/live.py` only as the reproduction requires. Test on-demand capability before enabling the API flag.
-- [ ] Run the real broader service path with PCE/INDPRO and an eligible CPI/UNRATE control, plus timeout/unavailable cases. Keep independent fact results unchanged.
-- [ ] Update `ERERelationshipEvidence.tsx` to distinguish claim period, model history, predictor selection and unassessed causality/direction.
+**Dependency:** preserve the full [Phase 5 candidate](PHASE5_BRANCH_READINESS.md),
+including uncommitted evidence-first/recovery/UI work. Start with reproduced
+failure traces and a branch impact review. Define logging at the outset; implement
+it alongside each component and verify it in Cloud Logging before cloud acceptance.
 
-**Done when:** the selected route is verified through the actual service and its result/limitation is explained honestly. No “correlation threshold” is inferred from ADF/BIC.
+### 6.1 - Diagnose and carefully integrate ERE
 
-### 6.2 — Repair the real reranker artifact, then compare modes
+- [x] **6.1.1 Baseline and branch review:** trace Claim and Discussion through Jev,
+  grounding, factual gates, mapping, service execution, validation, storage,
+  agents and every relationship UI surface. Reproduce PCE/INDPRO and CPI/UNRATE;
+  identify each failure boundary and fix confirmed small bugs with regressions.
+  Compare Martin's commit against both our committed and uncommitted work.
+- [x] **6.1.2 Numerical correctness and compatibility:** test the old/new fitting
+  cores on identical observations; audit transformations, aggregation, lag/control
+  selection, equation coefficients, effect arithmetic, stability and failure cases.
+  Recommend versioned new results with legacy readers and preserved research
+  artifacts; keep infrastructure retirement separate. Review the concrete tradeoffs
+  with Harel at this step, rather than accepting all branch deletions in advance.
+- [x] **6.1.3 Contract and pipeline integration:** update all Python/schema/TypeScript
+  producers and consumers together, including preparation/recovery and Phase 5.
+  Verify multi-premise Jev extraction, shared per-comment execution, ownership,
+  evidence preservation, dependent invalidation, timeouts and saved-result reads.
+- [x] **6.1.4 Agent and UI integration:** provide the actual scoped ERE result to
+  Claim/support/oppose/arbiter. Preview targeted relationship-panel changes before
+  applying them. Preserve the current input -> live evidence -> optional recovery
+  -> agent flow. Show factual prerequisites, model result and inference limits
+  separately; no new page or workflow redesign is implied.
 
-- [ ] Reproduce the v2/v3 manifest incompatibility with the actual weights. Rebuild/export a genuinely compatible artifact or restore the validated representation pair; never change only the manifest label.
-- [ ] Run actual-checkpoint tests and final image loading, then compare off/shadow/active through retrieval → grounding → factual checking on the same declared cases.
-- [ ] Preserve exact-ID/reviewed-alias priority and fallback. Record correct metric selection, incorrect confident interpretation, abstention, final results, latency and versions.
+**Done when:** actual numerical output is independently checked and visible in
+both flows and agent context, with compatible stored results and precise failure
+explanations. `Relationship: Not assessed` is not automatically an ERE failure;
+a completed in-sample model does not establish causality or logical validity.
+Predictor retention is not correlation, and a model-effect sign must retain its
+transformation/window/assumption limits.
 
-**Done when:** a compatible artifact loads and there is measured end-to-end evidence for promotion. Enabling a flag alone does not complete this step.
+### 6.2 - Verify the reranker and measure its effect
 
-### 6.3 — Release optional models independently
+- [x] **6.2.1 Artifact/runtime diagnosis:** inspect current weights, manifest,
+  tokenizer, catalog, embedding and document representation locally and in the
+  deployed target. Reproduce any mismatch instead of assuming the old v2/v3 issue
+  still exists. Restore/export a compatible pair; never relabel only the manifest.
+- [ ] **6.2.2 Paired evaluation:** compare off/shadow/active on fixed candidates and
+  full Claim/Discussion/recovery requests. Measure ranking, consumed candidates,
+  correct grounding, unsafe grounding, abstention, final facts, latency and resource
+  use. Preserve exact-ID/alias priority and fallback; distinguish missing-candidate
+  problems and model variation from reranking effects.
+- [ ] Show the measured comparison and recommended deployment mode to Harel.
+  Keep off/shadow if no defensible benefit is demonstrated; retraining is not an
+  automatic part of repairing artifact loading.
 
-- [ ] Pin model/manifest/image identities and verify API/worker capability consistency.
-- [ ] Use the release checklist for ERE and reranking separately; test disabling each while factual analysis remains available.
+**Done when:** real checkpoint/image inference works and its downstream effect is
+measured, including negative outcomes. A changed score or enabled flag is not proof
+of better verification.
 
-**Ask only if the comparison exposes a real tradeoff:** present measured correctness/coverage/latency differences and a recommendation, then ask Harel which behavior to ship. Do not ask him to decide from raw neural ranking scores.
+### 6.3 - Prove observability and release independently
+
+- [ ] **6.3.1 Traceable execution:** log both executed and skipped outcomes, sanitized
+  reasons, model/config identities and stage durations. Preserve request/job/source/
+  link IDs across workers, ERE and RAG. Verify actual successful and unsuccessful
+  Cloud Logging traces against saved API evidence, with reproducible queries.
+- [ ] **6.3.2 Independent release:** verify Docker/Pulumi configuration, dependencies,
+  secrets/IAM, capacity, API/worker parity and independent disable/rollback behavior.
+  Preserve stored evidence and historical artifacts. Review resource retirement
+  separately; no blind state deletion or coordinated breaking deployment.
+- [ ] Run the complete integration/regression checks and exact-commit hosted CI.
+  Prepare a concrete rollout and rollback; actual deployment/main merge remains a
+  separate decision. Mark cloud checks pending if access or rollout is deferred.
+
+**Local evidence:** see the implementation report for the measured 24-case reranker
+comparison and paired GDP grounding failure. Broader repeated downstream retrieval
+evaluation, hosted v3/reranker execution, new dashboards and exact-commit CI remain
+open. Local UI implementation is complete; Harel's review of copy remains pending.
+
+**Phase 6 handoff:** numerical and integration evidence, branch adoption record,
+reranker comparison, agent/UI parity, cloud log receipts for the environment
+accepted, independent rollback and known limitations. Give Phase 7 measured stage
+timings; do not infer readiness for main solely from optional-model completion.
 
 ## Phase 7 — Reduce measured latency
 
@@ -658,3 +760,17 @@ When a step finishes, record its ID, change, validation result, commit (if any) 
 - **November 30 - Harel, continue Phase 3:** keep recovery bounded and continue the remaining plan. Implemented the durable repository and selective receipt reuse foundation for 3.5; public worker/routes/budget integration and live clarification remain open. See [implementation progress](PHASE3_IMPLEMENTATION_PROGRESS.md).
 
 - **November 30 - Harel, complete Phase 3 authorization:** authorized the remaining implementation, approved partial evidence review and the bounded 11-session integrated batch while retaining the cumulative $5 Vertex cap. Local API/worker/UI/range implementation and validation are recorded in [the report](PHASE3_IMPLEMENTATION_REPORT.md). Live acceptance remains open; Harel has not accepted the candidate or authorized publication/deployment in this step.
+
+- **December 1 - Harel, Phase 5 planning revision:** requested side-specific cases
+  that include inflammatory/opinion comments, factual subclaim checks and available
+  relationship/ERE evidence, followed by an arbiter comparison and assessment.
+  Updated [the detailed plan](PHASE5_IMPLEMENTATION_PLAN.md) and Phase 5 checklist.
+  Proposed counting rules, mixed/unclear treatment and two-paragraph arbiter remain
+  reviewable at the preview checkpoint. This request authorizes planning, not
+  Phase 5 implementation, publication or new paid validation.
+
+- **December 1 - Harel, Phase 5 execution:** authorized implementation and testing
+  end to end, including regression fixes. Cases/coverage, arbiter and durable Claim
+  assessment are implemented locally. The [report](PHASE5_IMPLEMENTATION_REPORT.md)
+  records actual test/live outcomes and remaining semantic/classification limits.
+  No commit, push or cloud deployment occurred for this increment.

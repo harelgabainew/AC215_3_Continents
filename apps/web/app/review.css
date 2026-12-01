@@ -1,5 +1,74 @@
 /* Claims & evidence review. Uses the composer's cards (composer.css); the
    ".argument-workspace" prefix outranks the older rules later in globals.css. */
+/* Durable Claim sessions own navigation separately from the legacy workspace
+   reducer. Evidence must not inherit the input hero's narrow width/large title. */
+.workspace.step-0 .argument-workspace .page-heading {
+  max-width: none;
+  margin: 53px 0 30px;
+}
+.workspace.step-0 .argument-workspace .page-heading h1 {
+  font-size: 2.2rem;
+  letter-spacing: -1.1px;
+}
+.claim-assessment .assessment-report {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 20px;
+}
+.claim-assessment .assessment-report .discussion-narrative p {
+  color: #30353c;
+  line-height: 1.7;
+}
+.claim-assessment .assessment-citations {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.claim-assessment .assessment-evidence {
+  margin: 18px 0;
+}
+.claim-assessment .assessment-evidence > summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: #5f656d;
+}
+.claim-assessment .assessment-evidence[open] > summary {
+  margin-bottom: 20px;
+}
+.case-coverage .case-check-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+.case-coverage details[open] {
+  display: grid;
+  gap: 12px;
+}
+.case-coverage .review-note,
+.case-coverage .review-section {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .workspace.step-0 .argument-workspace .page-heading {
+    margin: 34px 0 24px;
+  }
+  .workspace.step-0 .argument-workspace .page-heading h1 {
+    font-size: 1.7rem;
+    letter-spacing: -0.7px;
+  }
+  .claim-assessment .assessment-report .source-card-head {
+    flex-wrap: wrap;
+  }
+  .claim-assessment .assessment-report .source-card-who {
+    flex: 1 1 calc(100% - 46px);
+  }
+  .claim-assessment .assessment-report .fact-pill {
+    margin-left: 40px;
+  }
+}
 .fact-pill {
   display: inline-flex;
   align-items: center;
@@ -910,6 +979,68 @@
 }
 
 /* Coverage is a statement inventory, separate from argument validity and stance. */
+.preparation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.preparation-actions > .notice,
+.preparation-actions > details,
+.preparation-actions > p {
+  width: 100%;
+}
+.discussion-preparation {
+  display: grid;
+  gap: 20px;
+}
+.discussion-preparation > h2 {
+  font-size: 1.2rem;
+  font-weight: 550;
+}
+.preparation-source {
+  padding: 22px;
+  display: grid;
+  gap: 14px;
+}
+.preparation-source h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.preparation-source .notice {
+  margin: 0;
+}
+.preparation-source form {
+  display: grid;
+  gap: 12px;
+}
+.preparation-source .row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.preparation-summary {
+  margin: 12px 0;
+}
+.preparation-summary .review-cards {
+  margin: 12px 0;
+}
+.preparation-summary .review-card {
+  padding: 12px 0;
+}
+.preparation-summary .review-card + .review-card {
+  border-top: 1px solid var(--border);
+}
+.preparation-summary .review-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.preparation-summary .review-card-text {
+  margin-bottom: 6px;
+}
 .preparation-evidence {
   max-width: 960px;
   margin: 0 auto;
@@ -1056,6 +1187,33 @@
 }
 .unresolved-check h3 {
   margin-top: 20px;
+}
+.recovery-review label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.85rem;
+}
+.claim-recovery-outcome {
+  margin: 20px 0;
+}
+.recovery-review .recovery-selection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recovery-review input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+}
+.recovery-review textarea {
+  min-height: 96px;
+  height: 96px;
+}
+.recovery-review blockquote {
+  margin: 12px 0;
+}
+.recovery-review .row {
+  flex-wrap: wrap;
 }
 @media (max-width: 600px) {
   .evidence-coverage {

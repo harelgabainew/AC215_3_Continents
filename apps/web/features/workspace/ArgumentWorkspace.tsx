@@ -1,6 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type {
+  EvidenceView,
+  PreparedCheckDisplay,
+} from '@/features/evidence/preparation-view';
 import {
   MAX_CLAIM_LENGTH,
   submitSingleClaim,
@@ -42,6 +46,17 @@ import {
   SheetDescription,
 } from '@/components/ui/sheet';
 
+type ArgumentProps = Omit<LiveWorkspaceProps, 'response'> & {
+  response: EvidenceView;
+  preparationControls?: {
+    onEdit: () => void;
+    busy: boolean;
+    actions: ReactNode;
+    checks: Record<string, PreparedCheckDisplay>;
+    emptyMessage?: string;
+    onAssessment?: () => void;
+  };
+};
 /** One speaker, one parent argument; selection never changes factual results. */
 export default function ArgumentWorkspace({
   response,
@@ -53,8 +68,14 @@ export default function ArgumentWorkspace({
   onNew,
   onLockChange,
   stepper,
-}: LiveWorkspaceProps) {
-  const graph = response.argument!;
+  preparationControls,
+}: ArgumentProps) {
+  const graph = response.argument ?? {
+    statements: [],
+    links: [],
+    status: 'error',
+    uncertainties: [],
+  };
   const [selected, setSelected] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(response.submitted_text);
@@ -82,6 +103,10 @@ export default function ArgumentWorkspace({
     if (editing) textarea.current?.focus();
   }, [editing]);
   function edit() {
+    if (preparationControls) {
+      preparationControls.onEdit();
+      return;
+    }
     setDraft(response.submitted_text);
     setSelected(null);
     setEditing(true);
@@ -188,7 +213,10 @@ export default function ArgumentWorkspace({
         </div>
       </div>
       {stepper}
-      <EvidenceCoverage response={response} />
+      <EvidenceCoverage
+        response={response}
+        preparedChecks={preparationControls?.checks}
+      />
       <section className="panel argument-parent source-card is-main">
         <div className="source-card-head">
           <span className="source-avatar is-main" aria-hidden="true">
@@ -197,10 +225,18 @@ export default function ArgumentWorkspace({
           <div className="source-card-who">
             <p className="source-card-label">One person&apos;s argument</p>
           </div>
-          <button className="text-button source-card-action" onClick={edit}>
+          <button
+            className="text-button source-card-action"
+            disabled={preparationControls?.busy}
+            onClick={edit}
+          >
             <Pencil size={13} /> Edit argument
           </button>
-          <button className="text-button source-card-action" onClick={onNew}>
+          <button
+            className="text-button source-card-action"
+            disabled={preparationControls?.busy}
+            onClick={onNew}
+          >
             <Plus size={14} /> New argument
           </button>
         </div>
@@ -230,7 +266,9 @@ export default function ArgumentWorkspace({
             {graph.links.length === 1 ? 'relationship' : 'relationships'}
           </span>
         </div>
-        {graph.status === 'error' ? (
+        {preparationControls?.emptyMessage ? (
+          <output>{preparationControls.emptyMessage}</output>
+        ) : graph.status === 'error' ? (
           <output>
             Argument extraction could not be completed. Edit the wording or try
             again; no factual verdict was produced.
@@ -258,6 +296,7 @@ export default function ArgumentWorkspace({
           const r = results.get(s.id);
           const e = executions.get(s.id);
           const verdict = r ? verdictDisplay(r) : null;
+          const prepared = preparationControls?.checks[s.id];
           const data = r ? evidenceSummary(r) : null;
           return (
             <article
@@ -278,6 +317,7 @@ export default function ArgumentWorkspace({
                     className={`verdict ${verdict?.tone ?? 'insufficient'}`}
                   >
                     {verdict?.label ??
+                      prepared?.label ??
                       (e?.status === 'provider_error'
                         ? 'Check unavailable'
                         : e?.status === 'skipped'
@@ -294,7 +334,14 @@ export default function ArgumentWorkspace({
               {data ? (
                 <ClaimData summary={data} />
               ) : (
-                e?.reason && <p className="claim-reason">{e.reason}</p>
+                (prepared?.reason || e?.reason) && (
+                  <p className="claim-reason">
+                    {prepared?.reason || e?.reason}
+                  </p>
+                )
+              )}
+              {prepared?.reused && (
+                <p className="small-label">Earlier evidence retained</p>
               )}
               {r && (
                 <div className="claim-actions">
@@ -363,11 +410,19 @@ export default function ArgumentWorkspace({
           })}
         </section>
       )}
-      <section className="argument-perspectives input-bottom">
-        <button className="secondary" onClick={() => onNavigate(2)}>
-          Compare the cases <ArrowRight size={15} />
-        </button>
-      </section>
+      {preparationControls?.actions}
+      {(!preparationControls || preparationControls.onAssessment) && (
+        <section className="argument-perspectives input-bottom">
+          <button
+            className="secondary"
+            disabled={preparationControls?.busy}
+            onClick={preparationControls?.onAssessment ?? (() => onNavigate(2))}
+          >
+            {preparationControls ? 'View assessment' : 'Compare the cases'}{' '}
+            <ArrowRight size={15} />
+          </button>
+        </section>
+      )}
       <Sheet
         open={selected !== null}
         onOpenChange={(open) => {

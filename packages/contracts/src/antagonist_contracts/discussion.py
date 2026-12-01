@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import AwareDatetime, Field, StringConstraints, model_validator
 
+from .cases import CaseCoverage
 from .models import AnalysisResponse, AnalyzeRequest, Contract, TimeContext
 from .preparation import PreparationAnswer, PreparationContext, PreparationResult
 
@@ -39,16 +40,22 @@ class DiscussionFocus(Contract):
 
 
 class DiscussionPreparationAction(Contract):
-    kind: Literal["answer", "execute", "focus"]
+    kind: Literal["answer", "execute", "focus", "recover", "continue"]
     expected_revision: int = Field(ge=0, strict=True)
     source_id: SourceID | None = None
     answer: PreparationAnswer | None = None
     allow_partial: bool = False
     focus: DiscussionFocus | None = None
     facts_only: bool = False
+    corrections: list[PreparationContext] = Field(default_factory=list, max_length=5)
 
     @model_validator(mode="after")
     def action_shape(self):
+        if self.kind == "recover":
+            if not self.corrections or len({c.source_id for c in self.corrections}) != len(self.corrections):
+                raise ValueError("Provide one correction per selected source")
+        elif self.corrections:
+            raise ValueError("Corrections require recovery")
         if self.kind == "answer":
             if self.source_id is None or self.answer is None:
                 raise ValueError("Answer needs its source and question reference")
@@ -69,11 +76,14 @@ class DiscussionRequest(Contract):
     facts_only: bool = False
     context: list[PreparationContext] = Field(default_factory=list, max_length=40)
     suggest_focus: bool = False
+    evidence_first: bool = False
     reference_date: str | None = None
     time_zone: str = "UTC"
 
     @model_validator(mode="after")
     def valid_input(self):
+        if self.evidence_first and self.schema_version != "discussion-2.0":
+            raise ValueError("Evidence-first requires version 2")
         if not self.sources or len(self.sources) > 5:
             raise ValueError("Supply one to five actual sources")
         if self.schema_version == "discussion-1.0" and (self.main_post is None or self.focus or self.facts_only or self.context or self.suggest_focus):
@@ -205,6 +215,10 @@ class DiscussionNarrative(Contract):
     citation_ids: list[str] = Field(min_length=1, max_length=64)
 
 
+class DiscussionHeadline(DiscussionNarrative):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=180)]
+
+
 class DiscussionContribution(Contract):
     source_id: SourceID
     summary: DiscussionNarrative
@@ -212,6 +226,8 @@ class DiscussionContribution(Contract):
 
 
 class DiscussionRole(Contract):
+    report_version: Literal["legacy-1", "case-2", "case-3"] = "legacy-1"
+    headline: DiscussionHeadline | None = None
     status: Literal["pending", "completed", "rejected", "unavailable"] = "pending"
     role: RoleName
     summary: list[DiscussionNarrative] = Field(default_factory=list, max_length=12)
@@ -228,9 +244,13 @@ class DiscussionRole(Contract):
     @model_validator(mode="after")
     def accepted_output(self):
         if self.status == "completed":
-            if not self.summary or not self.conclusion or not self.contributions or not self.model or not self.prompt_version or not self.evidence_revision or self.error_code:
+            if not self.summary or not self.conclusion or (self.report_version == "legacy-1" and not self.contributions) or not self.model or not self.prompt_version or not self.evidence_revision or self.error_code:
                 raise ValueError("Completed role requires a complete attributed report and provenance")
-        elif self.summary or self.contributions or self.conclusion:
+            if self.report_version in {"case-2", "case-3"} and (len(self.summary) != 1 or len(self.conclusion) != 1 or self.contributions):
+                raise ValueError("Compact cases have two narratives; source detail belongs to coverage")
+            if self.report_version == "case-3" and self.headline is None:
+                raise ValueError("Finding-first reports require an attributed headline")
+        elif self.summary or self.contributions or self.conclusion or self.headline:
             raise ValueError("Unaccepted model text cannot be exposed as a report")
         return self
 
@@ -242,6 +262,7 @@ class DiscussionRoles(Contract):
 
 
 class DiscussionResult(Contract):
+    case_coverage: CaseCoverage | None = None
     schema_version: Literal["discussion-1.0", "discussion-2.0"] = DISCUSSION_SCHEMA_VERSION
     target: DiscussionTarget
     facts_only: bool = False
@@ -254,6 +275,9 @@ class DiscussionResult(Contract):
     @model_validator(mode="after")
     def references(self):
         by = {s.source.id: s for s in self.sources}
+        if self.case_coverage and (self.case_coverage.evidence_revision != self.evidence_revision
+                or {m.source_id for m in self.case_coverage.memberships} != set(by)):
+            raise ValueError("Coverage must account for this evidence revision and every source")
         if len(by) != len(self.sources):
             raise ValueError("Duplicate source identity")
         first = self.sources[0].source
@@ -301,13 +325,15 @@ class DiscussionResult(Contract):
                 continue
             if role.evidence_revision != self.evidence_revision:
                 raise ValueError("Report must use the frozen evidence revision")
-            if len(role.contributions) != len(by) or {c.source_id for c in role.contributions} != set(by):
+            if role.report_version in {"case-2", "case-3"} and self.case_coverage is None:
+                raise ValueError("Compact reports require computed coverage")
+            if role.report_version == "legacy-1" and (len(role.contributions) != len(by) or {c.source_id for c in role.contributions} != set(by)):
                 raise ValueError("Report must retain every source exactly once")
             for contribution in role.contributions:
                 for item in (contribution.summary, contribution.assessment):
                     if any(cid not in registry or registry[cid].source_id != contribution.source_id for cid in item.citation_ids):
                         raise ValueError("Contribution citation must belong to its source")
-            for item in [*role.summary, *role.conclusion, *(n for c in role.contributions for n in (c.summary, c.assessment))]:
+            for item in [*([role.headline] if role.headline else []), *role.summary, *role.conclusion, *(n for c in role.contributions for n in (c.summary, c.assessment))]:
                 if len(set(item.citation_ids)) != len(item.citation_ids) or any(cid not in registry for cid in item.citation_ids):
                     raise ValueError("Unknown or duplicate report citation")
         return self
@@ -340,6 +366,8 @@ class DiscussionJob(Contract):
     evidence_revision: int = Field(default=0, ge=0)
     preparation_approved: bool = False
     suggested_focus: DiscussionFocus | None = None
+    recovery_review: bool = False
+    recovery_attempted: bool = False
 
     @model_validator(mode="after")
     def consistent_job(self):
@@ -351,6 +379,8 @@ class DiscussionJob(Contract):
         expected = ([f"{kind}:{source.id}" for source in self.request.sources for kind in ("classify", "prepare")]
                     + [f"verify:{source.id}" for source in self.request.sources] if modern else
                     [f"{kind}:{source.id}" for source in self.request.sources for kind in ("classify", "verify")])
+        if self.request.evidence_first:
+            expected = [f"{kind}:{source.id}" for source in self.request.sources for kind in ("classify", "verify")]
         expected.extend(("assemble",) if modern and self.request.facts_only else ("assemble", "support", "oppose", "arbiter"))
         if modern and self.request.suggest_focus:
             expected.insert(0, "focus")

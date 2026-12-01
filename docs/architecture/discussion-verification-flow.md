@@ -1,5 +1,13 @@
 # Discussion Live: implemented workflow
 
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](../milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md)
+adds source-specific supporting/opposing cases, computed coverage, an arbiter
+comparison and a durable two-sentence Claim assessment. The evidence-first and
+optional recovery flow is preserved. Offline suites and bounded real-provider
+checks passed after documented fixes; uncertain classification and general semantic
+limits remain. Enabled locally for review, default-off for cloud; not pushed or
+deployed. Earlier dated status notes below retain their historical scope.
+
 **November 30 Phase 4 local candidate:** [Discussion preparation v2](discussion-preparation-flow.md)
 connects shared Claim preparation, source clarification, partial evidence, independent
 or inferred comparison topics, selective reuse and hosted Claim dispatch definitions.

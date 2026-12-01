@@ -1,30 +1,54 @@
 'use client';
 import { useState } from 'react';
+import ArgumentWorkspace from '@/features/workspace/ArgumentWorkspace';
+import {
+  defaultPreparationView,
+  preparationView,
+} from '@/features/evidence/preparation-view';
 import type { WorkspaceState } from '@/state/use-workspace';
 import { usePreparation } from '@/state/use-preparation';
 import SingleClaimInput from './SingleClaimInput';
 import InputScreen from './InputScreen';
+import ClaimRecoveryWorkspace from './ClaimRecoveryWorkspace';
 
 export default function PreparationWorkspace({
   workspace,
+  onExit,
+  evidenceFirst = false,
 }: {
   workspace: WorkspaceState;
+  onExit?: () => void;
+  evidenceFirst?: boolean;
 }) {
   const state = usePreparation();
   const { session, busy, error } = state;
   const [answer, setAnswer] = useState('');
-  const [view, setView] = useState<'input' | 'evidence'>('input');
+  const [choice, setChoice] = useState<{
+    key: string;
+    view: 'input' | 'evidence';
+  } | null>(null);
+  const viewKey = session
+    ? `${session.id}:${session.revision}:${session.work}`
+    : '';
+  const view =
+    choice?.key === viewKey ? choice.view : defaultPreparationView(session);
+  const setView = (view: 'input' | 'evidence') =>
+    setChoice({ key: viewKey, view });
   const p = session?.preparation;
   const working = session?.status === 'queued' || session?.status === 'running';
   const evidence = session?.evidence ?? [];
   const question = p?.questions?.[0];
   const partial = session?.status === 'partial_ready';
+  const canReview = !!session && (!!p || !working);
+  const canExecute =
+    !working && ['ready', 'partial_ready'].includes(session?.status ?? '');
   const hasEvidence = evidence.length > 0;
-  const showEvidence = view === 'evidence' && hasEvidence;
+  const showEvidence = view === 'evidence' && canReview;
   const stepper = (
     <nav className="workflow" aria-label="Analysis workflow">
       <button
         className={`workflow-step ${!showEvidence ? 'current' : ''}`}
+        aria-current={!showEvidence ? 'step' : undefined}
         onClick={() => setView('input')}
       >
         <span>1</span>
@@ -32,7 +56,8 @@ export default function PreparationWorkspace({
       </button>
       <button
         className={`workflow-step ${showEvidence ? 'current' : ''}`}
-        disabled={!hasEvidence}
+        aria-current={showEvidence ? 'step' : undefined}
+        disabled={!canReview}
         onClick={() => setView('evidence')}
       >
         <span>2</span>
@@ -60,9 +85,12 @@ export default function PreparationWorkspace({
   );
   const reset = () => {
     state.reset();
-    setView('input');
+    setChoice(null);
     setAnswer('');
+    onExit?.();
   };
+  if (session ? session.request.evidence_first : evidenceFirst)
+    return <ClaimRecoveryWorkspace workspace={workspace} state={state} />;
   const content = (
     <div className="live-claim preparation-flow">
       {notices}
@@ -208,7 +236,10 @@ export default function PreparationWorkspace({
                   <button
                     className="primary"
                     disabled={busy}
-                    onClick={() => void state.execute()}
+                    onClick={() => {
+                      setChoice(null);
+                      void state.execute();
+                    }}
                   >
                     Check the evidence
                   </button>
@@ -223,7 +254,10 @@ export default function PreparationWorkspace({
                   <button
                     className="primary"
                     disabled={busy}
-                    onClick={() => void state.execute(true)}
+                    onClick={() => {
+                      setChoice(null);
+                      void state.execute(true);
+                    }}
                   >
                     Review available evidence
                   </button>
@@ -265,139 +299,113 @@ export default function PreparationWorkspace({
         claimContent={<fieldset disabled={busy}>{content}</fieldset>}
       />
     );
-  const decided = evidence.filter((e) =>
-    ['SUPPORTED', 'REFUTED'].includes(e.result.verdict ?? ''),
-  ).length;
-  return (
-    <div className="preparation-evidence">
-      <div className="page-heading">
-        <h1>Claim & evidence</h1>
-        <button className="text-button" onClick={() => setView('input')}>
-          Back to clarification
-        </button>
-      </div>
-      {stepper}
+  if (!session) return null;
+  const { response, checks } = preparationView(session);
+  const actions = (
+    <section className="preparation-actions" aria-label="Review actions">
       {notices}
-      <section className="panel evidence-coverage">
-        <h2>At a glance</h2>
-        <p>
-          {decided} checks have enough evidence for a verdict.{' '}
-          {(p?.predicates?.length ?? 0) - decided} remain unresolved or lack
-          evidence.
-        </p>
-        <p>
-          Each result concerns its own statement. These checks do not establish
-          the reasoning or a causal relationship between statements.
-        </p>
-      </section>
-      {p?.predicates?.map((c) => {
-        const receipt = evidence.find((e) => e.predicate_id === c.id);
-        const r = receipt?.result;
-        return (
-          <section className="panel" key={c.id}>
-            <h2>{c.interpretation.description}</h2>
-            <blockquote>{c.evidence.text}</blockquote>
-            <p>
-              <strong>
-                {r
-                  ? (r.verdict ?? 'NOT ASSESSED').replaceAll('_', ' ')
-                  : c.status === 'ready'
-                    ? 'Not yet checked'
-                    : 'Needs review'}
-              </strong>
-              {receipt?.reused ? ' · Earlier evidence retained' : ''}
-            </p>
-            <p>{r?.explanation ?? c.issues?.map((i) => i.message).join(' ')}</p>
-            {r && (
-              <details className="context-options">
-                <summary>View evidence</summary>
-                <h3>What was checked</h3>
-                <p>
-                  {c.interpretation.metric} ·{' '}
-                  {c.interpretation.periods?.join(' to ')} ·{' '}
-                  {c.interpretation.transform === 'yoy'
-                    ? 'Year-over-year rate'
-                    : 'Published levels'}
-                </p>
-                {r.calculation && (
-                  <>
-                    <h3>Calculation</h3>
-                    <p>{r.calculation.expression}</p>
-                    <p>
-                      {r.calculation.result} {r.calculation.unit}
-                    </p>
-                  </>
-                )}
-                <h3>Published observations</h3>
-                <div style={{ overflowX: 'auto' }}>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Series</th>
-                        <th>Date</th>
-                        <th>Value</th>
-                        <th>Units</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {r.observations?.map((o) => (
-                        <tr key={o.observation_id}>
-                          <td>{o.series_id}</td>
-                          <td>{o.date}</td>
-                          <td>{o.value ?? 'Missing'}</td>
-                          <td>{o.units}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <h3>Sources & retrieval</h3>
-                {[...new Set(r.observations?.map((o) => o.series_id))].map(
-                  (sid) => (
-                    <p key={sid}>
-                      <a
-                        href={`https://fred.stlouisfed.org/series/${encodeURIComponent(sid)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        FRED: {sid}
-                      </a>
-                    </p>
-                  ),
-                )}
-                <p>
-                  Retrieved{' '}
-                  {r.observations?.[0]?.acquired_at ??
-                    'No observations returned'}
-                  . Vintage{' '}
-                  {r.observations?.[0]?.realtime_start ?? 'unavailable'}.
-                </p>
-              </details>
-            )}
-          </section>
-        );
-      })}
-      {!!session?.relationships?.length && (
-        <section className="panel">
-          <h2>Relationship assessment</h2>
-          {session.relationships.map((a) => (
-            <div key={a.link_id}>
-              <p>
-                <b>{a.required_statement_ids.join(' → ')}</b>
-              </p>
-              <p>{a.reason}</p>
-              <p>
-                Statistical context:{' '}
-                {a.ere_message ?? 'Not assessed in this preparation flow.'}
-              </p>
-            </div>
-          ))}
-        </section>
+      {working ? (
+        <output>Checking the available claims against published data...</output>
+      ) : null}
+      {canExecute && (
+        <div className="notice">
+          <p>
+            {partial
+              ? 'Some statements could not be prepared. Check the available statements; the others will remain marked as unavailable.'
+              : 'The statements are ready for numerical checking.'}
+          </p>
+          <button
+            className="primary"
+            disabled={busy}
+            onClick={() => {
+              setChoice(null);
+              void state.execute(partial);
+            }}
+          >
+            {partial ? 'Review available evidence' : 'Check the evidence'}
+          </button>
+        </div>
       )}
-      <p className="small-label">
-        This product uses the FRED API but is not endorsed or certified by the
-        Federal Reserve Bank of St. Louis.
-      </p>
-    </div>
+      {!!p?.questions?.length && (
+        <button
+          className="secondary"
+          disabled={busy || working}
+          onClick={() => setView('input')}
+        >
+          Clarify unresolved claims
+        </button>
+      )}
+      {!working && session.status === 'failed' && (
+        <button
+          className="secondary"
+          disabled={busy}
+          onClick={() => {
+            setChoice(null);
+            void state.retry();
+          }}
+        >
+          Retry preparation
+        </button>
+      )}
+      {working && (
+        <button
+          className="text-button"
+          disabled={busy}
+          onClick={() => void state.cancel()}
+        >
+          Cancel
+        </button>
+      )}
+      {(p?.issues?.length ?? 0) > 0 && (
+        <details className="live-disclosure input-option">
+          <summary>Why some checks are unavailable</summary>
+          {p?.issues?.map((issue, i) => (
+            <p key={i}>{issue.message}</p>
+          ))}
+        </details>
+      )}
+      {!!session.request.context?.length && (
+        <details className="live-disclosure input-option">
+          <summary>Your clarifications</summary>
+          {session.request.context.map((c) => (
+            <p key={c.id}>{c.text}</p>
+          ))}
+        </details>
+      )}
+    </section>
+  );
+  const emptyMessage = !p?.argument?.statements.length
+    ? session.status === 'not_verifiable'
+      ? 'No independently testable numerical assertion was identified. This is not a false verdict.'
+      : 'No factual result is available. The system could not complete this check; your original argument is preserved.'
+    : undefined;
+  return (
+    <ArgumentWorkspace
+      key={`${session.id}:${session.revision}`}
+      response={response}
+      context={{
+        question: '',
+        sourceUrl: '',
+        originalText: session.request.source.text,
+      }}
+      step={1}
+      included
+      onInclude={() => {}}
+      onReplace={() => {}}
+      onLockChange={() => {}}
+      onNavigate={() => setView('input')}
+      onNew={reset}
+      stepper={stepper}
+      preparationControls={{
+        checks,
+        actions,
+        emptyMessage,
+        busy: busy || working,
+        onEdit: () => {
+          workspace.setLiveText(session.request.source.text);
+          reset();
+        },
+      }}
+    />
   );
 }

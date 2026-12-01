@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
   statementChecks,
+  sourceStatementChecks,
   evidenceCoverage,
   contributionCheckSummary,
 } from '../features/evidence/coverage.ts';
@@ -23,6 +24,30 @@ const examples = JSON.parse(
   ),
 );
 const render = (props) => renderToStaticMarkup(createElement(Coverage, props));
+
+test('discussion preparation contributes unresolved statements, never numerical verdicts', () => {
+  const job = JSON.parse(
+    readFileSync(
+      new URL(
+        '../../../packages/contracts/examples/discussion_job.waiting.json',
+        import.meta.url,
+      ),
+    ),
+  );
+  const before = structuredClone(job);
+  const checks = job.result.sources.flatMap(sourceStatementChecks);
+  const coverage = evidenceCoverage(checks);
+  assert.ok(coverage.total > 0);
+  assert.equal(coverage.numerical, 0);
+  assert.equal(coverage.counts.supported, 0);
+  assert.ok(coverage.counts.clarification > 0);
+  assert.ok(coverage.counts.not_checked > 0);
+  assert.doesNotMatch(
+    render({ sources: job.result.sources }),
+    /No extracted statements are available/,
+  );
+  assert.deepEqual(job, before);
+});
 
 test('coverage counts statement results, not the whole argument, and preserves its input', () => {
   const response = structuredClone(examples['ARG-006']);

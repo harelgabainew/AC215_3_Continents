@@ -24,8 +24,12 @@ export type DiscussionRequest = Omit<
   | 'facts_only'
   | 'context'
   | 'suggest_focus'
+  | 'evidence_first'
 > &
-  Pick<WireRequest, 'focus' | 'facts_only' | 'context' | 'suggest_focus'> & {
+  Pick<
+    WireRequest,
+    'focus' | 'facts_only' | 'context' | 'suggest_focus' | 'evidence_first'
+  > & {
     main_post: DiscussionSource | null;
     comments: DiscussionSource[];
   };
@@ -36,7 +40,11 @@ export type DiscussionCapabilities = Omit<
   Pick<WireCapabilities, 'preparation_enabled'> & {
     limits: Required<NonNullable<WireCapabilities['limits']>>;
   };
-export type DiscussionRole = Required<WireRole>;
+export type DiscussionRole = Omit<
+  Required<WireRole>,
+  'report_version' | 'headline'
+> &
+  Pick<WireRole, 'report_version' | 'headline'>;
 export type SourceRecord = Omit<
   Required<DiscussionSourceRecord>,
   | 'analysis'
@@ -58,15 +66,16 @@ export type SourceRecord = Omit<
   };
 export type DiscussionResult = Omit<
   Required<WireResult>,
-  'sources' | 'roles'
-> & {
-  sources: SourceRecord[];
-  roles: {
-    support: DiscussionRole;
-    oppose: DiscussionRole;
-    arbiter: DiscussionRole;
+  'sources' | 'roles' | 'case_coverage'
+> &
+  Pick<WireResult, 'case_coverage'> & {
+    sources: SourceRecord[];
+    roles: {
+      support: DiscussionRole;
+      oppose: DiscussionRole;
+      arbiter: DiscussionRole;
+    };
   };
-};
 export type DiscussionJob = Omit<
   Required<WireJob>,
   | 'request'
@@ -74,10 +83,16 @@ export type DiscussionJob = Omit<
   | 'evidence_revision'
   | 'preparation_approved'
   | 'suggested_focus'
+  | 'recovery_review'
+  | 'recovery_attempted'
 > &
   Pick<
     WireJob,
-    'evidence_revision' | 'preparation_approved' | 'suggested_focus'
+    | 'evidence_revision'
+    | 'preparation_approved'
+    | 'suggested_focus'
+    | 'recovery_review'
+    | 'recovery_attempted'
   > & {
     request: DiscussionRequest;
     result: DiscussionResult | null;
@@ -161,6 +176,7 @@ export const sameDiscussionRequest = (
     : a.main_post === b.main_post) &&
   JSON.stringify(a.focus ?? null) === JSON.stringify(b.focus ?? null) &&
   !!a.suggest_focus === !!b.suggest_focus &&
+  !!a.evidence_first === !!b.evidence_first &&
   !!a.facts_only === !!b.facts_only &&
   JSON.stringify(a.context ?? []) === JSON.stringify(b.context ?? []) &&
   a.comments.length === b.comments.length &&
@@ -179,7 +195,7 @@ export function isDiscussionRequest(v: unknown): v is DiscussionRequest {
         'reference_date',
         'time_zone',
       ],
-      ['focus', 'facts_only', 'context', 'suggest_focus'],
+      ['focus', 'facts_only', 'context', 'suggest_focus', 'evidence_first'],
     ) ||
     !one(v.schema_version, ['discussion-1.0', 'discussion-2.0']) ||
     !Array.isArray(v.comments) ||
@@ -194,6 +210,7 @@ export function isDiscussionRequest(v: unknown): v is DiscussionRequest {
       v.focus ||
       v.facts_only ||
       v.suggest_focus ||
+      v.evidence_first ||
       (Array.isArray(v.context) && v.context.length))
   )
     return false;
@@ -438,7 +455,7 @@ function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
         'evidence_revision',
         'warnings',
       ],
-      ['facts_only'],
+      ['facts_only', 'case_coverage'],
     ) ||
     v.schema_version !== request.schema_version ||
     !str(v.evidence_revision, 1, 100) ||
@@ -541,6 +558,35 @@ function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
       return false;
     registry.set(c.id, c);
   }
+  if (v.case_coverage != null) {
+    const coverage = v.case_coverage;
+    if (
+      !object(coverage) ||
+      coverage.evidence_revision !== v.evidence_revision ||
+      !Array.isArray(coverage.memberships) ||
+      coverage.memberships.length !== sources.size ||
+      new Set(coverage.memberships.map((m) => (object(m) ? m.source_id : null)))
+        .size !== sources.size ||
+      !coverage.memberships.every(
+        (m) => object(m) && sources.has(m.source_id as string),
+      ) ||
+      !Array.isArray(coverage.metrics) ||
+      !coverage.metrics.every(
+        (m) =>
+          object(m) &&
+          Array.isArray(m.member_ids) &&
+          Array.isArray(m.population_ids) &&
+          new Set(m.member_ids).size === m.member_ids.length &&
+          new Set(m.population_ids).size === m.population_ids.length &&
+          m.numerator === m.member_ids.length &&
+          m.denominator === m.population_ids.length &&
+          m.member_ids.every((id) =>
+            (m.population_ids as unknown[]).includes(id),
+          ),
+      )
+    )
+      return false;
+  }
   if (!object(v.roles) || !keys(v.roles, ['support', 'oppose', 'arbiter']))
     return false;
   const narrative = (n: unknown, owner?: string) =>
@@ -558,20 +604,24 @@ function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
     const role = v.roles[name];
     if (
       !object(role) ||
-      !keys(role, [
-        'status',
-        'role',
-        'summary',
-        'contributions',
-        'conclusion',
-        'model',
-        'prompt_version',
-        'error_code',
-        'evidence_revision',
-        'input_tokens',
-        'output_tokens',
-        'semantic_status',
-      ]) ||
+      !keys(
+        role,
+        [
+          'status',
+          'role',
+          'summary',
+          'contributions',
+          'conclusion',
+          'model',
+          'prompt_version',
+          'error_code',
+          'evidence_revision',
+          'input_tokens',
+          'output_tokens',
+          'semantic_status',
+        ],
+        ['report_version', 'headline'],
+      ) ||
       role.role !== name ||
       !one(role.status, ['pending', 'completed', 'rejected', 'unavailable']) ||
       !Array.isArray(role.summary) ||
@@ -593,7 +643,8 @@ function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
       if (
         role.summary.length ||
         role.conclusion.length ||
-        role.contributions.length
+        role.contributions.length ||
+        role.headline != null
       )
         return false;
       continue;
@@ -607,7 +658,14 @@ function result(v: unknown, request: DiscussionRequest): v is DiscussionResult {
       !role.conclusion.length ||
       !role.summary.every((n) => narrative(n)) ||
       !role.conclusion.every((n) => narrative(n)) ||
-      role.contributions.length !== sources.size
+      (role.headline != null && !narrative(role.headline)) ||
+      (role.report_version === 'case-3' && !role.headline) ||
+      (role.report_version === 'case-2' || role.report_version === 'case-3'
+        ? !v.case_coverage ||
+          role.summary.length !== 1 ||
+          role.conclusion.length !== 1 ||
+          role.contributions.length !== 0
+        : role.contributions.length !== sources.size)
     )
       return false;
     const contributionIds = new Set<string>();
@@ -652,7 +710,13 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
         'warnings',
         'status_url',
       ],
-      ['evidence_revision', 'preparation_approved', 'suggested_focus'],
+      [
+        'evidence_revision',
+        'preparation_approved',
+        'suggested_focus',
+        'recovery_review',
+        'recovery_attempted',
+      ],
     ) ||
     !one(v.schema_version, ['discussion-1.0', 'discussion-2.0']) ||
     !str(v.job_id) ||
@@ -717,13 +781,16 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
         typeof v.preparation_approved !== 'boolean'))
   )
     return false;
+  const evidenceFirst = !!v.request.evidence_first;
   const expectedStages = [
     ...(modern && v.request.suggest_focus ? ['focus'] : []),
     ...items.flatMap((s) => [
       `classify:${s.id}`,
-      `${modern ? 'prepare' : 'verify'}:${s.id}`,
+      `${modern && !evidenceFirst ? 'prepare' : 'verify'}:${s.id}`,
     ]),
-    ...(modern ? items.map((s) => `verify:${s.id}`) : []),
+    ...(modern && !v.request.evidence_first
+      ? items.map((s) => `verify:${s.id}`)
+      : []),
     'assemble',
     ...(modern && v.request.facts_only ? [] : ['support', 'oppose', 'arbiter']),
   ];
@@ -747,7 +814,19 @@ export function isDiscussionJob(v: unknown): v is DiscussionJob {
     )
       return false;
   }
-  if (v.result !== null && !result(v.result, v.request)) return false;
+  const resultRequest =
+    v.request.evidence_first &&
+    v.request.suggest_focus &&
+    object(v.suggested_focus)
+      ? {
+          ...v.request,
+          suggest_focus: false,
+          focus: v.suggested_focus as unknown as NonNullable<
+            DiscussionRequest['focus']
+          >,
+        }
+      : v.request;
+  if (v.result !== null && !result(v.result, resultRequest)) return false;
   if (object(v.result) && Array.isArray(v.result.sources)) {
     for (const s of v.result.sources) {
       const p = s.preparation;

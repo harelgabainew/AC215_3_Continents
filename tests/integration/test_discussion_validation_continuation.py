@@ -78,8 +78,11 @@ def test_extension_rejects_stale_start_without_mutating_ledger(continuation, def
     assert api.documents.read("admission") == before
 
 
-def test_exact_five_job_envelope_and_all_usage_accumulate(continuation):
+@pytest.mark.parametrize("local_exemption", [False, True])
+def test_exact_five_job_envelope_and_all_usage_accumulate(continuation, local_exemption):
     api, worker, policy, _, _ = continuation
+    api.settings = replace(api.settings, unlimited_local_daily_usage=local_exemption)
+    worker.settings = replace(worker.settings, unlimited_local_daily_usage=local_exemption)
     policy.install(worker)
     for number in range(5):
         job = submit(api, number)
@@ -97,11 +100,11 @@ def test_exact_five_job_envelope_and_all_usage_accumulate(continuation):
     assert ledger["daily_jobs"] == 17
     assert ledger["usage"] == {"jev_calls": 439, "fred_requests": 18, "generation_calls": 45,
                                "input_tokens": 2447691, "output_tokens": 348795}
-    with pytest.raises(JobError, match="DISCUSSION_CAPACITY"):
+    with pytest.raises(JobError, match="DISCUSSION_DAILY_LIMIT"):
         submit(api, 6)
     # Even a mismatched API with a looser setting cannot admit a sixth grant job.
     loose_api = JobRepository(api.documents, replace(api.settings, max_daily_jobs=20), clock=api.clock)
-    with pytest.raises(JobError, match="DISCUSSION_CAPACITY"):
+    with pytest.raises(JobError, match="DISCUSSION_DAILY_LIMIT"):
         submit(loose_api, 7)
     assert policy.install(worker)["sha256"] == policy.sha256
     assert api.documents.read("admission")["usage"] == ledger["usage"]
@@ -204,7 +207,7 @@ def test_explicit_supersession_keeps_history_counters_and_finite_new_envelope(co
     final = api.documents.read("admission")
     assert final["daily_jobs"] == 19
     assert final["usage"] == {key: before["usage"][key] + 5 * amount for key, amount in BUDGETS.items()}
-    with pytest.raises(JobError, match="DISCUSSION_CAPACITY"):
+    with pytest.raises(JobError, match="DISCUSSION_DAILY_LIMIT"):
         submit(api, 6)
 
 

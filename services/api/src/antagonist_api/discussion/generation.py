@@ -20,12 +20,14 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from antagonist_contracts.discussion import (
     DiscussionContribution,
+    DiscussionHeadline,
     DiscussionNarrative,
     DiscussionResult,
     DiscussionRole,
 )
 
 from ..bounded_http import HTTPInterrupted, HTTPStatusFailure, exchange
+from ..ere_context import agent_context
 
 PROMPT_VERSION = "discussion-grounded-roles-6"
 MAX_RESPONSE_BYTES = 2_000_000
@@ -60,6 +62,17 @@ class ReportText(BaseModel):
     summary: list[DiscussionNarrative] = Field(min_length=1, max_length=3)
     contributions: list[DiscussionContribution] = Field(min_length=1, max_length=5)
     conclusion: list[DiscussionNarrative] = Field(min_length=1, max_length=3)
+
+
+class CaseParagraph(DiscussionNarrative):
+    text: str = Field(min_length=1, max_length=650)
+
+
+class CaseText(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    headline: DiscussionHeadline
+    summary: CaseParagraph
+    conclusion: CaseParagraph
 
 
 def parse_json(text):
@@ -122,7 +135,7 @@ def evidence_view(record):
         for relationship in analysis.relationships if analysis else []:
             attached = set(relationship.required_statement_ids) <= bound
             link = links.get(relationship.link_id) if attached else None
-            context = relationship.ere_live or relationship.ere_response
+            context = relationship.ere_model or relationship.ere_live or relationship.ere_response
             relationships.append({"source_id": item.source.id, "link_id": relationship.link_id,
                 "binding_status": "bound" if attached else "withheld",
                 "required_statement_ids": relationship.required_statement_ids,
@@ -135,7 +148,7 @@ def evidence_view(record):
                 "assessment_status": relationship.assessment_status if attached else "withheld",
                 "ere_status": relationship.ere_status if attached else "withheld",
                 "reason": relationship.reason if attached else "Required statement not exactly bound to an attributed mention.",
-                "statistical_context": context.model_dump(mode="json") if attached and context else None})
+                "statistical_context": agent_context(context.model_dump(mode="json")) if attached and context else None})
         sources.append({"source": item.source.model_dump(mode="json"),
             "classification": item.classification.model_dump(mode="json"),
             "writing_scope": {
@@ -146,6 +159,14 @@ def evidence_view(record):
                     or any("stance" in issue for issue in item.classification.uncertainties) else item.classification.stance,
             },
             "status": item.status, "error_code": item.error_code, "mentions": mentions,
+            **({"preparation_status": item.preparation.status if item.preparation else None,
+                "withheld_checks": [dict(statement_id=e.statement_id, status=e.status, reason=e.reason,
+                    authority="Not attributed; do not use as this participant's verified evidence.")
+                    for e in analysis.executions if e.statement_id not in bound] if analysis else [],
+                "preparation_issues": [i.model_dump(mode="json") for i in item.preparation.issues] if item.preparation else [],
+                "unresolved_predicates": [dict(id=p.id, status=p.status, interpretation=p.interpretation.model_dump(mode="json"),
+                    issues=[i.model_dump(mode="json") for i in p.issues]) for p in item.preparation.predicates if p.status != "ready"]
+                    if item.preparation else []} if record.case_coverage else {}),
             "relationships": relationships,
             "unbound_engine_statements": [s.model_dump(mode="json") for s in analysis.argument.statements
                 if s.id not in bound] if analysis and analysis.argument else []})
@@ -156,18 +177,32 @@ def evidence_view(record):
 
 
 def messages_for(record, role):
+    from .case_prompt import SYSTEM as CASE_SYSTEM
     view = evidence_view(record)
     payload = {"role": role, "task": ROLE_TASK[role], "evidence": view}
+    if record.case_coverage:
+        coverage = record.case_coverage
+        payload["case_membership"] = [m.model_dump(mode="json") for m in coverage.memberships]
+        payload["assigned_primary_sources"] = [m.source_id for m in coverage.memberships if role in m.sides]
+        payload["computed_coverage"] = [m.model_dump(mode="json", exclude={"member_ids", "population_ids"}) for m in coverage.metrics]
+        payload["target_origin"] = coverage.target_origin
+        payload["task"] = {"support": "Build the supporting participants' case.",
+            "oppose": "Build the opposing participants' case.",
+            "arbiter": "Compare both cases, then assess them against original evidence."}[role]
     if role == "arbiter":
         payload["case_outputs"] = {name: getattr(record.roles, name).model_dump(mode="json") for name in ("support", "oppose")}
-    return [{"role": "system", "content": SYSTEM},
+    return [{"role": "system", "content": CASE_SYSTEM if record.case_coverage else SYSTEM},
             {"role": "user", "content": json.dumps(payload, ensure_ascii=False, separators=(",", ":"))}]
 
 
 def output_schema(record):
-    schema = ReportText.model_json_schema()
-    schema["$defs"]["DiscussionNarrative"]["properties"]["citation_ids"]["items"] = {
-        "type": "string", "enum": [c.id for c in record.citations]}
+    schema = (CaseText if record.case_coverage else ReportText).model_json_schema()
+    for definition in schema["$defs"].values():
+        if "citation_ids" in definition.get("properties", {}):
+            definition["properties"]["citation_ids"]["items"] = {
+                "type": "string", "enum": [c.id for c in record.citations]}
+    if record.case_coverage:
+        return schema
     schema["$defs"]["DiscussionContribution"]["properties"]["source_id"] = {
         "type": "string", "enum": [s.source.id for s in record.sources]}
     schema["properties"]["contributions"].update(minItems=len(record.sources), maxItems=len(record.sources))
@@ -283,7 +318,7 @@ class GenerationClient:
     location: str = "global"
     timeout: float = 240
     max_output_tokens: int = 4096
-    context_tokens: int = 65536
+    context_tokens: int = 131072
     transport: object = None
     token_provider: object = None
     auth_transport: object = None
@@ -302,7 +337,7 @@ class GenerationClient:
                    location=os.getenv("DISCUSSION_VERTEX_LOCATION", "global"),
                    timeout=float(os.getenv("DISCUSSION_GENERATION_TIMEOUT", "240")),
                    max_output_tokens=int(os.getenv("DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS", "4096")),
-                   context_tokens=int(os.getenv("DISCUSSION_GENERATION_CONTEXT_TOKENS", "65536")))
+                   context_tokens=int(os.getenv("DISCUSSION_GENERATION_CONTEXT_TOKENS", "131072")))
 
     def generate(self, messages, schema, control):
         if self.provider == "disabled":
@@ -448,6 +483,10 @@ NUMBER = r"(?<!\w)[+-]?\d+(?:\.\d+)?"
 
 def numeric_values(text):
     """Compare numeric values, so harmless decimal formatting is not fabrication."""
+    # Treat well-formed English thousands grouping as the same cited value.
+    # Do not strip arbitrary commas (malformed groups must not acquire authority).
+    text = re.sub(r"(?<![\w.,])[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d.,])",
+                  lambda match: match.group().replace(",", ""), text)
     return {Decimal(value) for value in re.findall(NUMBER, text)}
 
 
@@ -521,10 +560,22 @@ def semantic_safeguards(record, role):
     """Narrow observable checks; this does not certify semantic correctness."""
     sources = {s.source.id: s for s in record.sources}
     registry = {c.id: c for c in record.citations}
-    narratives = [*role.summary, *role.conclusion,
+    headline = getattr(role, "headline", None)
+    narratives = [*([headline] if headline else []), *role.summary, *role.conclusion,
                   *(n for c in role.contributions for n in (c.summary, c.assessment))]
     assessments = {id(n) for n in [*role.conclusion, *(c.assessment for c in role.contributions)]}
     for narrative in narratives:
+        if getattr(role, "report_version", "legacy-1") in {"case-2", "case-3"}:
+            cited_sources = {registry[cid].source_id for cid in narrative.citation_ids}
+            links = [link for sid in cited_sources for link in
+                (sources[sid].analysis.argument.links if sources[sid].analysis and sources[sid].analysis.argument else [])]
+            if links and all(link.inference_kind != "causal" for link in links) and re.search(
+                r"\b(?:led to|caused|asserted causal (?:relationship|link)|claims? (?:that )?.{0,50}caus(?:es|ed))\b", narrative.text, re.I):
+                raise GenerationError("inference_kind_upgrade_rejected")
+        if getattr(role, "report_version", "legacy-1") in {"case-2", "case-3"} and re.search(
+            r"\b(?:\d+(?:\.\d+)?\s*(?:%|percent)\s+of\s+(?:the\s+)?(?:comments|people|participants|checks)|\d+\s+(?:of\s+\d+\s+)?(?:comments|commenters|participants|checks))\b",
+            narrative.text, re.I):
+            raise GenerationError("aggregate_prose_rejected")
         # Observed regression: a value criterion was treated as a failed fact.
         # This narrow wording gate is not a general semantic correctness judge.
         if re.search(r"\bunverified\s+(?:normative|value)\s+(?:preference|evaluation|judg(?:e)?ment|position|opinion)\b", narrative.text, re.I):
@@ -607,11 +658,25 @@ def semantic_safeguards(record, role):
 
 
 def generate_role(record, role, generator, control):
+    from .case_prompt import VERSION
+    version = VERSION if record.case_coverage else PROMPT_VERSION
+    if record.case_coverage and role in {"support", "oppose"} and not any(role in m.sides for m in record.case_coverage.memberships):
+        citations = [c.id for c in record.citations if c.kind == "source"]
+        direction = "supporting" if role == "support" else "opposing"
+        return DiscussionRole(role=role, status="completed", report_version="case-3",
+            headline=dict(text=f"No {direction} case was assigned.", citation_ids=citations),
+            summary=[dict(text="The current stance assignments do not identify participants for this case. Other views remain available in the original comments.", citation_ids=citations)],
+            conclusion=[dict(text="This does not mean everyone agrees. Uncertain and mixed positions remain visible in the discussion details.", citation_ids=citations)],
+            model="deterministic-coverage", prompt_version=version, evidence_revision=record.evidence_revision)
     try:
         raw, receipt = generator.generate(messages_for(record, role), output_schema(record), control)
-        text = ReportText.model_validate(raw)
-        result = DiscussionRole(role=role, status="completed", **text.model_dump(mode="json"),
-            model=receipt["model"], prompt_version=PROMPT_VERSION, evidence_revision=record.evidence_revision,
+        text = (CaseText if record.case_coverage else ReportText).model_validate(raw)
+        fields = text.model_dump(mode="json")
+        if record.case_coverage:
+            fields = {key: value if key == "headline" else [value] for key, value in fields.items()}
+        result = DiscussionRole(role=role, status="completed", **fields,
+            report_version="case-3" if record.case_coverage else "legacy-1",
+            model=receipt["model"], prompt_version=version, evidence_revision=record.evidence_revision,
             input_tokens=receipt["input_tokens"], output_tokens=receipt["output_tokens"])
         candidate = record.model_copy(deep=True)
         setattr(candidate.roles, role, result)
@@ -624,7 +689,9 @@ def generate_role(record, role, generator, control):
             "generation_disabled", "vertex_credentials_unavailable", "generation_configuration_invalid",
             "vertex_configuration_invalid", "vertex_credentials_unsupported",
             "generation_cancelled", "generation_deadline_exceeded"} else "rejected", error_code=code,
-            prompt_version=PROMPT_VERSION, evidence_revision=record.evidence_revision)
+            report_version="case-3" if record.case_coverage else "legacy-1",
+            prompt_version=version, evidence_revision=record.evidence_revision)
     except (ValueError, KeyError, TypeError, ValidationError):
         return DiscussionRole(role=role, status="rejected", error_code="generation_validation_failed",
-                              prompt_version=PROMPT_VERSION, evidence_revision=record.evidence_revision)
+                              report_version="case-3" if record.case_coverage else "legacy-1",
+                              prompt_version=version, evidence_revision=record.evidence_revision)

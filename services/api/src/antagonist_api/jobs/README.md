@@ -1,5 +1,16 @@
 # Discussion job execution
 
+For new `discussion-2.0` requests with `evidence_first: true`, the initial sequence
+below runs before optional recovery. After assembly, unresolved factual checks
+pause with `recovery_review=true`; `continue` skips recovery, while `recover`
+resets only selected verify stages and dependent assembly/roles. That round cannot
+repeat. Successful source evidence is retained on failure. See
+[current flow](../../../../../docs/architecture/discussion-preparation-flow.md).
+The per-job output envelope adds one proposal reservation per source (plus optional
+topic inference) to the existing initial/report allowance. Recovery protects the
+remaining role output reservations. Daily counters, input/call bounds and leases
+remain cumulative.
+
 These production modules implement an optional discussion job boundary. They do
 not establish deployed cloud availability or independent model acceptance.
 `DISCUSSION_ENABLED` and `DISCUSSION_SYNTHESIS_ENABLED` default to false.

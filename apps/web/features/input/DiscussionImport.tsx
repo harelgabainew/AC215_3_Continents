@@ -64,13 +64,16 @@ export default function DiscussionImport({
     (sum, row) => sum + Array.from(row.text.trim()).length,
     0,
   );
-  function inputRequest() {
-    if (!modern) return reviewedRequest(rows, mainId, reference, timeZone);
+  function inputRequest(sourceRows = rows) {
+    const selected = sourceRows.filter((row) => row.included);
+    if (!modern)
+      return reviewedRequest(sourceRows, mainId, reference, timeZone);
     if (focusMode === 'main') {
-      const legacy = reviewedRequest(rows, mainId, reference, timeZone);
+      const legacy = reviewedRequest(sourceRows, mainId, reference, timeZone);
       return {
         ...legacy,
         schema_version: 'discussion-2.0' as const,
+        evidence_first: true,
         facts_only: false,
         suggest_focus: false,
         context: [],
@@ -83,6 +86,7 @@ export default function DiscussionImport({
     }
     return {
       schema_version: 'discussion-2.0' as const,
+      evidence_first: true,
       main_post: null,
       comments: selected.map((row) => ({
         id: row.id,
@@ -149,20 +153,66 @@ export default function DiscussionImport({
     }
   }
   function loadExample() {
-    setRaw(
-      [DISCUSSION_EXAMPLE.main_post!, ...DISCUSSION_EXAMPLE.comments]
-        .map((source) => `${source.author}: ${source.text}`)
-        .join('\n\n'),
-    );
+    const sources = [
+      DISCUSSION_EXAMPLE.main_post!,
+      ...DISCUSSION_EXAMPLE.comments,
+    ];
+    const text = sources
+      .map((source) => `${source.author}: ${source.text}`)
+      .join('\n\n');
+    setRaw(text);
     setFormat('auto');
+    setFocusMode('main');
+    setMainId('post');
     setReference(DISCUSSION_EXAMPLE.reference_date ?? '');
     setTimeZone(DISCUSSION_EXAMPLE.time_zone);
     setReviewing(false);
-    change([]);
+    change(
+      sources.map((source) => ({ ...source, included: true, origins: [] })),
+    );
+    parsedFrom.current = { raw: text, format: 'auto' };
+  }
+  async function analyzeDirect() {
+    if (busy || !capabilities?.enabled) return;
+    try {
+      const parsed =
+        parsedFrom.current?.raw === raw &&
+        parsedFrom.current?.format === format &&
+        rows.length
+          ? rows
+          : parseDiscussion(raw, format);
+      const chosen = parsed.filter((row) => row.included);
+      const issue =
+        chosen.length > maxSources
+          ? `Select at most ${maxSources} contributions. Your full paste is preserved.`
+          : tokenProblem(chosen, tokenLimits);
+      if (issue) {
+        setRows(parsed);
+        parsedFrom.current = { raw, format };
+        setReviewing(true);
+        setError(issue);
+        return;
+      }
+      const payload = inputRequest(parsed);
+      if (!isDiscussionRequest(payload))
+        throw new Error(
+          'Check the comment boundaries, authors and size limits using Edit comments.',
+        );
+      setError('');
+      await onSubmit(payload);
+    } catch (failure) {
+      setError((failure as Error).message);
+    }
   }
   async function submit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!reviewing || !confirmed || problem || busy || !capabilities?.enabled)
+    if (
+      !reviewing ||
+      (!modern && !confirmed) ||
+      problem ||
+      busy ||
+      !capabilities?.enabled
+    )
       return;
     await onSubmit(inputRequest());
   }
@@ -197,6 +247,7 @@ export default function DiscussionImport({
               value={raw}
               onChange={(event) => {
                 setRaw(event.target.value);
+                setFocusMode('infer');
                 setError('');
                 setConfirmed(false);
               }}
@@ -205,23 +256,26 @@ export default function DiscussionImport({
               }
               rows={10}
             />
-            <div className="discussion-paste-options">
-              <label htmlFor="discussion-paste-format">
-                Separate contributions by
-              </label>
-              <select
-                id="discussion-paste-format"
-                value={format}
-                onChange={(event) => {
-                  setFormat(event.target.value as ImportFormat);
-                  setConfirmed(false);
-                }}
-              >
-                <option value="auto">Author labels, or blank lines</option>
-                <option value="paragraphs">Blank lines</option>
-                <option value="lines">Every line</option>
-              </select>
-            </div>
+            <details className="live-disclosure input-option">
+              <summary>Adjust comment boundaries (optional)</summary>
+              <div className="discussion-paste-options">
+                <label htmlFor="discussion-paste-format">
+                  Separate contributions by
+                </label>
+                <select
+                  id="discussion-paste-format"
+                  value={format}
+                  onChange={(event) => {
+                    setFormat(event.target.value as ImportFormat);
+                    setConfirmed(false);
+                  }}
+                >
+                  <option value="auto">Author labels, or blank lines</option>
+                  <option value="paragraphs">Blank lines</option>
+                  <option value="lines">Every line</option>
+                </select>
+              </div>
+            </details>
             <p className="demo-note">
               {modern
                 ? `Analyze up to ${maxSources} selected comments at a time. A main post is optional.`
@@ -241,13 +295,24 @@ export default function DiscussionImport({
               </p>
             )}
             <div className="input-bottom">
+              {modern && (
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={!raw.trim() || !!rawProblem(raw) || busy}
+                  onClick={() => void analyzeDirect()}
+                >
+                  Analyze live discussion <ArrowRight size={17} />
+                </button>
+              )}
               <button
                 type="button"
-                className="primary"
+                className={modern ? 'text-button' : 'primary'}
                 disabled={!raw.trim() || !!rawProblem(raw)}
                 onClick={review}
               >
-                Review comments <ArrowRight size={17} />
+                {modern ? 'Edit comments (optional)' : 'Review comments'}{' '}
+                <ArrowRight size={17} />
               </button>
             </div>
           </section>
@@ -567,21 +632,23 @@ export default function DiscussionImport({
                 {problem}
               </p>
             )}
-            <label className="discussion-import-confirm">
-              <input
-                type="checkbox"
-                checked={confirmed}
-                onChange={(event) => setConfirmed(event.target.checked)}
-              />{' '}
-              {modern
-                ? 'I reviewed the authors and comment boundaries.'
-                : 'I reviewed the main post, authors and comment boundaries.'}
-            </label>
+            {!modern && (
+              <label className="discussion-import-confirm">
+                <input
+                  type="checkbox"
+                  checked={confirmed}
+                  onChange={(event) => setConfirmed(event.target.checked)}
+                />{' '}
+                {modern
+                  ? 'I reviewed the authors and comment boundaries.'
+                  : 'I reviewed the main post, authors and comment boundaries.'}
+              </label>
+            )}
             <div className="input-bottom">
               <button
                 type="submit"
                 className="primary"
-                disabled={!confirmed || !!problem || busy}
+                disabled={(!modern && !confirmed) || !!problem || busy}
               >
                 {busy ? 'Submitting discussion…' : 'Analyze live discussion'}{' '}
                 <ArrowRight size={17} />

@@ -1,5 +1,37 @@
 # MS4 — implementation and evidence
 
+**Phase 6 local integration:** [Report](PHASE6_IMPLEMENTATION_REPORT.md),
+[pinned branch review](PHASE6_ERE_BRANCH_REVIEW.md),
+[reranker comparison](PHASE6_RERANKER_COMPARISON.md) and
+[evidence](evidence/phase6-2026-12-01/README.md). Cloud rollout/acceptance and an
+exact-commit CI run remain separate from this local candidate.
+
+**Phase 6 planning:** [ERE branch integration, numerical validation, reranker impact and cloud observability](PHASE6_IMPLEMENTATION_PLAN.md). Includes Martin's pinned `8787e1dd` change; proposed only, no runtime integration or cloud migration performed.
+
+**December 1 branch preparation:** [Checks, publication scope and deployment handoff](PHASE5_BRANCH_READINESS.md). No commit or push yet.
+
+**Latest review candidate:** Harel selected A. [Finding-first implementation and fresh validation](PHASE5_OPTION_A_IMPLEMENTATION.md) records the redesigned Assessment/Perspectives, prompt changes, preserved workflow and remaining classification limits. Implemented locally; awaiting his review, not pushed or deployed.
+
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](PHASE5_IMPLEMENTATION_REPORT.md)
+adds source-specific supporting/opposing cases, computed coverage, an arbiter
+comparison and a durable two-sentence Claim assessment. The evidence-first and
+optional recovery flow is preserved. Offline suites and bounded real-provider
+checks passed after documented fixes; uncertain classification and general semantic
+limits remain. Enabled locally for review, default-off for cloud; not pushed or
+deployed. Earlier dated status notes below retain their historical scope.
+
+**December 1 flow correction:** [Evidence before optional recovery](PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md)
+records the restored initial Claim executor, direct Discussion submission and
+one optional recovery round before agents. The subsequent
+[Single Claim recovery increment](SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md) adds
+the same optional post-evidence opportunity to Claim. Local implementation awaits Harel's review.
+
+**UI restoration for review:** [Phase 3/4 navigation and presentation repair](PHASE34_UI_FLOW_RESTORATION.md)
+records the local restoration of approved evidence views after Harel reported
+blocked navigation. The [diagnosis](PHASE34_UI_FLOW_REGRESSION_DIAGNOSIS.md)
+preserves the before-state findings. Backend grounding limitations remain open;
+these local changes are not yet published or deployed.
+
 **Start implementation here:** [MS4 execution checklist](MS4_EXECUTION_PLAN.md)
 turns the audit/system plan into ordered coding steps with files, checks and
 completion criteria. Harel accepted incremental delivery; remaining product
@@ -7,7 +39,7 @@ questions are raised at their relevant step, not as an upfront questionnaire.
 Phases 0–2 and the early Discussion paste increment are implemented; the checklist
 records their evidence and publication. Phase 3 now has a connected local implementation, but live acceptance remains open. The [implementation and validation report](PHASE3_IMPLEMENTATION_REPORT.md) records real clarification, the full range executor, selective evidence reuse, completed checks and the remaining review-policy blocker. It remains opt-in; its implementation is now published to the working branch (see the publication handoff below); the preserved [earlier checkpoint](PHASE3_IMPLEMENTATION_PROGRESS.md) is historical.
 
-**November 30 publication:** [Phase 4 branch/local handoff](PHASE4_PUBLICATION_HANDOFF.md) records commit `210ff44`, passing CI and the running local UI. New analyses remain subject to the exhausted local allowance; the [bounded manual-review proposal](PHASE4_MANUAL_REVIEW_ALLOWANCE.md) is prepared but inactive. [Phase 5 detailed implementation plan](PHASE5_IMPLEMENTATION_PLAN.md) is ready for Harel to review. No cloud deployment or new real-provider validation occurred.
+**November 30 publication:** [Phase 4 branch/local handoff](PHASE4_PUBLICATION_HANDOFF.md) records commit `210ff44`, passing CI and the running local UI. Harel subsequently requested removal of local daily limits; see the [capacity correction](PHASE4_CAPACITY_DIAGNOSIS.md). The earlier [bounded manual-review proposal](PHASE4_MANUAL_REVIEW_ALLOWANCE.md) is superseded for local manual use. [Phase 5 detailed implementation plan](PHASE5_IMPLEMENTATION_PLAN.md) is ready for Harel to review. No cloud deployment or new real-provider validation occurred.
 
 **November 30 Phase 4 start:** Harel authorized local integration with Phase 3
 quality limitations retained. The revised [Phase 4 plan](MS4_EXECUTION_PLAN.md#phase-4--share-preparation-across-claim-and-discussion-then-prepare-cloud-execution)

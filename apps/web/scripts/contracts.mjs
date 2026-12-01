@@ -6,6 +6,7 @@ import { compile } from 'json-schema-to-typescript';
 for (const name of [
   'analyze_request',
   'analysis_response',
+  'ere_model_assessment',
   'discussion_request',
   'discussion_capabilities',
   'discussion_job',
@@ -15,6 +16,7 @@ for (const name of [
   'preparation_result',
   'preparation_answer',
   'preparation_session',
+  'claim_recovery_action',
   'preparation_capabilities',
   'preparation_action',
 ]) {
@@ -45,6 +47,7 @@ for (const name of [
   // The preparation guard reads the same constraints as Python, with no new
   // runtime dependency. Cross-field invariants are checked by preparation.ts.
   if (
+    name === 'ere_model_assessment' ||
     name === 'preparation_result' ||
     name === 'preparation_session' ||
     name === 'discussion_source_preparation' ||

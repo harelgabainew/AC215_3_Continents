@@ -7,6 +7,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from antagonist_contracts.preparation import (
+    ClaimRecoveryAction,
     PreparationAction,
     PreparationAnswer,
     PreparationCapabilities,
@@ -99,6 +100,7 @@ def install_preparation_routes(app, *, repository=None, enabled=None, settings=N
         if request.app.state.authenticator.enabled:
             request.app.state.authenticator.check(request.headers.get("authorization"))
         return PreparationCapabilities(
+            assessment=enabled and os.getenv("CLAIM_ASSESSMENT_ENABLED", "false").lower() == "true",
             enabled=enabled
             and bool(
                 request.app.state.authenticator.enabled
@@ -130,6 +132,20 @@ def install_preparation_routes(app, *, repository=None, enabled=None, settings=N
             sid, uid, parsed.model_dump(), request.headers.get("Idempotency-Key")
         )
         return public(repo().get(sid, uid))
+
+    @router.post("/{sid}/recover", response_model=PreparationSession, status_code=202)
+    async def recover_claim(sid: str, request: Request):
+        uid = owner(request)
+        parsed = await body(request, ClaimRecoveryAction)
+        return public(repo().start_recovery(sid, uid, parsed.expected_revision,
+            parsed.context, request.headers.get("Idempotency-Key")))
+
+    @router.post("/{sid}/assessment", response_model=PreparationSession, status_code=202)
+    async def assessment(sid: str, request: Request):
+        uid = owner(request)
+        parsed = await body(request, PreparationAction)
+        return public(repo().start_assessment(sid, uid, parsed.expected_revision,
+            request.headers.get("Idempotency-Key")))
 
     @router.post("/{sid}/execute", response_model=PreparationSession, status_code=202)
     async def execute(sid: str, request: Request):

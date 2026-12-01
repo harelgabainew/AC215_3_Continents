@@ -77,6 +77,12 @@ class BrowserPipeline:
         ere, ere_text = ere_pipeline(ere_client=EREClient("http://ere:8003"))
         if text == ere_text:
             return ere.analyze(text, **kwargs)
+        model, model_text = ere_pipeline(
+            ere_client=EREClient("http://ere:8003", model_context=True),
+            predictor_id="RSAFS", target_id="INDPRO", inference_kind="unspecified",
+        )
+        if text == model_text:
+            return model.analyze(text, **kwargs)
         for predictor in ("RSAFS", "PCE"):
             live, live_text = ere_pipeline(
                 ere_client=EREClient("http://ere:8003", on_demand=True),

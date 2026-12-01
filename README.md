@@ -1,5 +1,35 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**December 1 Phase 6 local candidate:** additive on-demand ERE now handles up to
+three source-owned predictors after passed factual gates, with validated model
+quantities, saved diagnostics and agent/UI context. Legacy results and the approved
+evidence-first workflow remain intact. Reranker compatibility is repaired;
+measured results support shadow mode, not active promotion. See the
+[implementation report](docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md) and
+[cloud rollout](infra/runbooks/phase6-model-rollout.md). Not pushed or deployed.
+
+**December 1 selected redesign:** [Option A - Finding first](docs/milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
+headlines, with short explanations and expandable evidence. Prompts are
+`discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
+regeneration; input, live evidence and optional recovery retain their flow.
+The earlier implementation notes below describe their dated versions. Not pushed
+or deployed.
+
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](docs/milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md)
+adds source-specific supporting/opposing cases, computed coverage, an arbiter
+comparison and a durable two-sentence Claim assessment. The evidence-first and
+optional recovery flow is preserved. Offline suites and bounded real-provider
+checks passed after documented fixes; uncertain classification and general semantic
+limits remain. Enabled locally for review, default-off for cloud; not pushed or
+deployed. Earlier dated status notes below retain their historical scope.
+
+**December 1 local correction:** New Claim submissions use the earlier verification
+pipeline immediately, with [optional Single Claim recovery](docs/milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md)
+after evidence when preparation is enabled. Modern Discussion submits directly, shows evidence/progress,
+and offers one optional recovery round before agents. See [implementation and validation](docs/milestones/ms4/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+Awaiting Harel's review; not pushed or deployed. Earlier candidate records below are historical.
+
 **Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](docs/milestones/ms4/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
 
 **November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](docs/milestones/ms4/STATUS_MS4.md).

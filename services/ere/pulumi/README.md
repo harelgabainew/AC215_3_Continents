@@ -1,5 +1,11 @@
 # ERE Google Cloud deployment (Pulumi)
 
+**Phase 6 prepared configuration:** `modelContext=true` requires `onDemand=true`
+for FRED access, exports `modelContextEnabled` and selects `/api/v3/ready` as the
+startup probe. Existing bundle/pipeline resources remain in state. This is a
+source/configuration change, not a deployed capability. Follow the
+[ordered rollout/rollback](../../../infra/runbooks/phase6-model-rollout.md).
+
 ### Optional on-demand web rollout (not deployed)
 
 Keep the existing promoted bundle and v1 startup probe so the frozen path

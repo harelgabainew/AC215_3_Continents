@@ -13,9 +13,11 @@ from .repository import JobError, digest, iso
 
 def initial_stages(request):
     names = [f"{kind}:{s.id}" for s in request.sources for kind in ("classify", "prepare")]
+    if request.evidence_first:
+        names = [f"{kind}:{s.id}" for s in request.sources for kind in ("classify", "verify")]
     if request.suggest_focus:
         names.insert(0, "focus")
-    names += [f"verify:{s.id}" for s in request.sources] + ["assemble"]
+    names += ([] if request.evidence_first else [f"verify:{s.id}" for s in request.sources]) + ["assemble"]
     if not request.facts_only:
         names += ["support", "oppose", "arbiter"]
     return [dict(id=name, status="pending", attempts=0, error_code=None) for name in names]
@@ -42,10 +44,13 @@ def apply_action(repo, job, ledger, now, owner, action, key):
     if len(job["actions"]) >= 24:
         raise JobError("ACTION_LIMIT")
     kind = action.get("kind")
-    allowed = {"kind", "expected_revision", "source_id", "answer", "allow_partial", "focus", "facts_only"}
+    allowed = {"kind", "expected_revision", "source_id", "answer", "allow_partial", "focus", "facts_only", "corrections"}
     if set(action) - allowed:
         raise JobError("INVALID_ACTION", 422)
-    if kind == "execute":
+    if job["request"].get("evidence_first"):
+        from ..discussion.recovery import apply_recovery_action
+        apply_recovery_action(repo, job, action)
+    elif kind == "execute":
         prepared = [v["preparation"] for k, v in job["checkpoints"].items() if k.startswith("prepare:") and "preparation" in v]
         if not action.get("allow_partial") and (len(prepared) != len(DiscussionRequest.model_validate(job["request"]).sources)
                 or any(p["status"] != "ready" for p in prepared)):
@@ -114,7 +119,9 @@ def apply_action(repo, job, ledger, now, owner, action, key):
     else:
         raise JobError("INVALID_ACTION", 422)
     active = {k: v for k, v in ledger["active"].items() if k != job["job_id"]}
-    if len(active) >= repo.settings.max_active_jobs or any(v["owner"] == owner for v in active.values()):
+    if any(v["owner"] == owner for v in active.values()):
+        raise JobError("USER_JOB_LIMIT", 429)
+    if len(active) >= repo.settings.max_active_jobs:
         raise JobError("DISCUSSION_CAPACITY", 429)
     ledger["active"][job["job_id"]] = {"owner": owner, "deadline_at": job["deadline_at"]}
     job["actions"][key] = signature

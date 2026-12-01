@@ -99,25 +99,23 @@ test('clarification stays on input, partial evidence and refreshed answers retai
   await page
     .getByRole('button', { name: 'Review available evidence', exact: true })
     .click();
-  await page
-    .getByRole('button', { name: 'View available evidence', exact: true })
-    .click();
+  await expect(page.getByRole('region', { name: 'At a glance' })).toBeVisible();
   await expect(
-    page.getByRole('heading', { name: 'At a glance' }),
+    page.getByText('Needs clarification', { exact: true }),
   ).toBeVisible();
-  await expect(page.getByText('Needs review', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to clarification' }).click();
+  await page.getByRole('button', { name: 'Clarify unresolved claims' }).click();
   await page.reload();
+  await expect(
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
+  ).toBeVisible();
+  await page.getByRole('button', { name: 'Clarify unresolved claims' }).click();
   await page.locator('#claim-answer').fill('January to February 2024');
   await page.getByRole('button', { name: 'Continue with this answer' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Ready to check' }),
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Check the evidence', exact: true })
-    .click();
-  await page
-    .getByRole('button', { name: 'View available evidence', exact: true })
     .click();
   await expect(page.getByText(/Earlier evidence retained/)).toBeVisible();
   expect(answers).toBe(1);
@@ -126,3 +124,54 @@ test('clarification stays on input, partial evidence and refreshed answers retai
     fullPage: true,
   });
 });
+
+for (const status of ['failed', 'not_verifiable', 'cancelled', 'expired']) {
+  test(`zero-evidence ${status} remains reviewable without provider calls`, async ({
+    page,
+  }) => {
+    const p = await fixture(status);
+    // Shareable URLs use the same opaque 32-hex identity as the real API.
+    p.id = '0123456789abcdef0123456789abcdef';
+    const session = {
+      schema_version: 'claim-preparation-session-1',
+      id: p.id,
+      revision: p.revision,
+      status,
+      work: 'prepare',
+      request: p.request,
+      preparation: p,
+      evidence: [],
+      relationships: [],
+      error: null,
+      expires_at: '2026-12-02T00:00:00Z',
+      usage: {},
+    };
+    let writes = 0;
+    await page.route('**/api/v1/ready', (r) =>
+      r.fulfill({ json: { ready: true, mode: 'live' } }),
+    );
+    await page.route('**/api/v1/preparations**', (r) => {
+      if (r.request().method() !== 'GET') writes++;
+      return r.fulfill({
+        json: r.request().url().endsWith('/capabilities')
+          ? { enabled: true }
+          : session,
+      });
+    });
+    await page.goto(`/?preparation=${p.id}`);
+    await expect(
+      page.getByRole('heading', { name: 'What does the evidence say?' }),
+    ).toBeVisible();
+    await expect(page.locator('.argument-parent')).toContainText(
+      p.request.source.text,
+    );
+    await expect(
+      page.getByRole('button', { name: '2 Claim & evidence' }),
+    ).toBeEnabled();
+    await page.reload();
+    await expect(
+      page.getByRole('heading', { name: 'What does the evidence say?' }),
+    ).toBeVisible();
+    expect(writes).toBe(0);
+  });
+}

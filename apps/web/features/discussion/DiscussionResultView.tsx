@@ -16,6 +16,7 @@ import type {
   SourceRecord,
 } from '@/api/discussion-contracts';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
+import PreparationSummary from '@/features/evidence/PreparationSummary';
 import EvidenceCoverage from '@/features/evidence/EvidenceCoverage';
 import {
   CHECK_LABELS,
@@ -26,6 +27,8 @@ import ClassificationTags from './ClassificationTags';
 import { fieldUncertain } from './classification-tags';
 import AuthorAvatar from '@/features/input/AuthorAvatar';
 import StatusBadge from '@/features/input/StatusBadge';
+import CaseCoverage from './CaseCoverage';
+import FindingCase from './FindingCase';
 import ERERelationshipEvidence from '@/features/workspace/ERERelationshipEvidence';
 import {
   discussionCitationLabel,
@@ -265,6 +268,12 @@ export function SourceDetails({
           {contributionCheckSummary(record)}. No factual verdict is implied.
         </p>
       )}
+      {record.preparation && !analysis && (
+        <PreparationSummary
+          preparation={record.preparation}
+          analyzed={!!analysis}
+        />
+      )}
 
       {/* How the contribution was read: available, but not up front. */}
       <div className="input-options review-more">
@@ -416,6 +425,7 @@ function Narrative({
   );
 }
 function Role({
+  coverage,
   role,
   title,
   onCitation,
@@ -423,6 +433,7 @@ function Role({
   sources,
   mainSourceId,
 }: {
+  coverage?: NonNullable<DiscussionJob['result']>['case_coverage'];
   role: DiscussionRole;
   title: string;
   onCitation: (id: string) => void;
@@ -430,6 +441,17 @@ function Role({
   sources: readonly SourceRecord[];
   mainSourceId: string | null;
 }) {
+  if (coverage)
+    return (
+      <FindingCase
+        role={role}
+        title={title}
+        coverage={coverage}
+        sources={[...sources]}
+        citationLabels={citationLabels}
+        onCitation={onCitation}
+      />
+    );
   return (
     <section
       className={`panel discussion-role ${role.role === 'arbiter' ? 'arbiter' : `case-panel ${role.role === 'support' ? 'support' : 'refute'}`}`}
@@ -455,7 +477,9 @@ function Role({
           className={`fact-pill${role.status === 'completed' ? '' : ' is-warning'}`}
         >
           {role.status === 'completed'
-            ? 'AI-generated interpretation'
+            ? role.model === 'deterministic-coverage'
+              ? 'Computed coverage'
+              : 'AI-generated interpretation'
             : readable(role.status)}
         </span>
       </div>
@@ -475,27 +499,38 @@ function Role({
               citationLabels={citationLabels}
             />
           ))}
-          <details className="live-disclosure input-option">
-            <summary>Assessment of every contribution</summary>
-            {role.contributions.map((c) => (
-              <article key={c.source_id}>
-                <h4>
-                  {discussionSourceLabel(c.source_id, sources, mainSourceId)}
-                </h4>
-                <Narrative
-                  item={c.summary}
-                  onCitation={onCitation}
-                  citationLabels={citationLabels}
-                />
-                <Narrative
-                  item={c.assessment}
-                  onCitation={onCitation}
-                  citationLabels={citationLabels}
-                />
-              </article>
-            ))}
-          </details>
-          <h4>Conclusion and limits</h4>
+          {role.report_version !== 'case-2' &&
+            role.report_version !== 'case-3' && (
+              <details className="live-disclosure input-option">
+                <summary>Assessment of every contribution</summary>
+                {role.contributions.map((c) => (
+                  <article key={c.source_id}>
+                    <h4>
+                      {discussionSourceLabel(
+                        c.source_id,
+                        sources,
+                        mainSourceId,
+                      )}
+                    </h4>
+                    <Narrative
+                      item={c.summary}
+                      onCitation={onCitation}
+                      citationLabels={citationLabels}
+                    />
+                    <Narrative
+                      item={c.assessment}
+                      onCitation={onCitation}
+                      citationLabels={citationLabels}
+                    />
+                  </article>
+                ))}
+              </details>
+            )}
+          <h4>
+            {role.report_version === 'case-2'
+              ? 'Assessment and limits'
+              : 'Conclusion and limits'}
+          </h4>
           {role.conclusion.map((item, i) => (
             <Narrative
               key={i}
@@ -505,6 +540,14 @@ function Role({
             />
           ))}
         </>
+      )}
+      {coverage && (
+        <CaseCoverage
+          coverage={coverage}
+          side={role.role}
+          sources={[...sources]}
+          onCitation={onCitation}
+        />
       )}
       <details className="live-disclosure input-option">
         <summary>Role provenance</summary>
@@ -647,7 +690,17 @@ export default function DiscussionResultView({
           {s.status !== 'completed' && (
             <StatusBadge
               tone="off"
-              label={SOURCE_STATUS[s.status] ?? readable(s.status)}
+              label={
+                !s.analysis && s.preparation
+                  ? s.preparation.status === 'failed'
+                    ? 'Check unavailable'
+                    : s.preparation.status === 'not_verifiable'
+                      ? 'No numerical claim'
+                      : s.preparation.questions?.length
+                        ? 'Needs clarification'
+                        : 'Ready for review'
+                  : (SOURCE_STATUS[s.status] ?? readable(s.status))
+              }
               detail="This contribution was not fully analyzed. Completed checks are shown; missing ones are not verdicts."
             />
           )}
@@ -696,8 +749,14 @@ export default function DiscussionResultView({
               );
             })}
           </ul>
-        ) : (
+        ) : !s.preparation ? (
           <p className="contribution-empty">{contributionCheckSummary(s)}</p>
+        ) : null}
+        {s.preparation && (
+          <PreparationSummary
+            preparation={s.preparation}
+            analyzed={!!s.analysis}
+          />
         )}
         <div className="source-card-foot contribution-foot">
           {relationships > 0 && (
@@ -736,31 +795,52 @@ export default function DiscussionResultView({
           hasMainPost={!!mainSourceId}
         />
       )}
-      {(view === 'perspectives' || !targetIsMain) && (
-        <section className="panel argument-parent discussion-target source-card is-main">
-          <div className="source-card-head">
-            {result.target.author && (
-              <AuthorAvatar name={result.target.author} main />
-            )}
-            <div className="source-card-who">
-              <h2 className="source-card-label">
-                {result.schema_version === 'discussion-1.0'
-                  ? 'Original main target'
-                  : result.facts_only
-                    ? 'Facts-only review'
-                    : result.target.source_id
-                      ? 'Selected comparison focus'
-                      : job.suggested_focus?.text === result.target.text
-                        ? 'Inferred comparison topic'
-                        : 'Your comparison topic'}
-              </h2>
-              <span className="source-card-author">{result.target.author}</span>
+      {view === 'perspectives' && result.case_coverage ? (
+        <details className="source-card finding-original">
+          <summary>
+            {job.suggested_focus?.text === result.target.text
+              ? 'Inferred comparison topic'
+              : 'Original comparison focus'}
+          </summary>
+          {result.target.author && (
+            <p className="small-label">{result.target.author}</p>
+          )}
+          <blockquote>{result.target.text}</blockquote>
+          {!result.target.source_id && (
+            <p className="small-label">
+              This topic is not a statement attributed to a participant.
+            </p>
+          )}
+        </details>
+      ) : (
+        (view === 'perspectives' || !targetIsMain) && (
+          <section className="panel argument-parent discussion-target source-card is-main">
+            <div className="source-card-head">
+              {result.target.author && (
+                <AuthorAvatar name={result.target.author} main />
+              )}
+              <div className="source-card-who">
+                <h2 className="source-card-label">
+                  {result.schema_version === 'discussion-1.0'
+                    ? 'Original main target'
+                    : result.facts_only
+                      ? 'Facts-only review'
+                      : result.target.source_id
+                        ? 'Selected comparison focus'
+                        : job.suggested_focus?.text === result.target.text
+                          ? 'Inferred comparison topic'
+                          : 'Your comparison topic'}
+                </h2>
+                <span className="source-card-author">
+                  {result.target.author}
+                </span>
+              </div>
             </div>
-          </div>
-          <blockquote className="discussion-original">
-            {result.target.text}
-          </blockquote>
-        </section>
+            <blockquote className="discussion-original">
+              {result.target.text}
+            </blockquote>
+          </section>
+        )
       )}
       {view === 'evidence' && (
         <section aria-label="All contributions">
@@ -794,6 +874,7 @@ export default function DiscussionResultView({
       {view === 'perspectives' && (
         <>
           <Role
+            coverage={result.case_coverage}
             role={result.roles.arbiter}
             title="Arbiter assessment"
             onCitation={cite}
@@ -804,6 +885,7 @@ export default function DiscussionResultView({
           <section aria-label="Cases from the same evidence">
             <div className="cases-grid discussion-cases">
               <Role
+                coverage={result.case_coverage}
                 role={result.roles.support}
                 title="Supporting case"
                 onCitation={cite}
@@ -812,6 +894,7 @@ export default function DiscussionResultView({
                 mainSourceId={mainSourceId}
               />
               <Role
+                coverage={result.case_coverage}
                 role={result.roles.oppose}
                 title="Opposing case"
                 onCitation={cite}

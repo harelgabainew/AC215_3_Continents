@@ -109,7 +109,7 @@ export function usePreparation() {
     error,
     restoring: !!id && !session,
     reconnect: () => setRefresh((n) => n + 1),
-    start: (text: string, referenceDate: string) =>
+    start: (text: string, referenceDate: string, evidenceFirst = false) =>
       send(
         '',
         {
@@ -117,7 +117,22 @@ export function usePreparation() {
           reference_date:
             referenceDate || new Date().toLocaleDateString('en-CA'),
           time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          ...(evidenceFirst ? { evidence_first: true } : {}),
         },
+        true,
+      ),
+    recover: (context: string) =>
+      session &&
+      send(
+        `/${session.id}/recover`,
+        { expected_revision: session.revision, context },
+        true,
+      ),
+    assess: () =>
+      session &&
+      send(
+        `/${session.id}/assessment`,
+        { expected_revision: session.revision },
         true,
       ),
     answer: (questionId: string, text: string, unknown = false) =>

@@ -1,0 +1,86 @@
+[
+  {
+    "asctime": "2026-12-01 12:58:29,384",
+    "levelname": "INFO",
+    "name": "services.rag_api.api",
+    "message": "startup_completed",
+    "collection": "fred_series_bd24b432f27fdb5b_1eb589dd86810c40",
+    "chunk_count": 1288,
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "reranker": {
+      "mode": "shadow",
+      "available": true,
+      "model_version": "cross-encoder-16cd8f0835fdc919",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {},
+      "document_policy": "legacy-v2-nearest-chunk-1",
+      "retrieval_document_version": "sentence-notes120-overlap1-v3",
+      "model_document_version": "sentence-notes120-overlap1-v2"
+    },
+    "duration_ms": 5318.3,
+    "severity": "INFO",
+    "service": "rag_api"
+  },
+  {
+    "asctime": "2026-12-01 12:59:23,069",
+    "levelname": "INFO",
+    "name": "uvicorn.error.reranker",
+    "message": "reranker_shadow",
+    "event": "reranker_shadow",
+    "model_version": "cross-encoder-16cd8f0835fdc919",
+    "document_policy": "legacy-v2-nearest-chunk-1",
+    "retrieval_document_version": "sentence-notes120-overlap1-v3",
+    "candidate_count": 5,
+    "policy_version": "preserve-rules-dollar-basis-v2",
+    "query_sha256": "3c91a49d9a580b0a20fc90c7bbac193d234284ce8ccf33d06bda19c3cb86ba4f",
+    "original_order": [
+      "PCEC96",
+      "DPCERE1Q156NBEA",
+      "PCECC96",
+      "LB0000031Q020SBEA",
+      "PCE"
+    ],
+    "proposed_order": [
+      "PCECC96",
+      "PCEC96",
+      "DPCERE1Q156NBEA",
+      "LB0000031Q020SBEA",
+      "PCE"
+    ],
+    "scores": [
+      {
+        "series_id": "PCEC96",
+        "score": 6.526795864105225
+      },
+      {
+        "series_id": "DPCERE1Q156NBEA",
+        "score": -5.552151203155518
+      },
+      {
+        "series_id": "PCECC96",
+        "score": 6.890636444091797
+      },
+      {
+        "series_id": "LB0000031Q020SBEA",
+        "score": -11.043984413146973
+      },
+      {
+        "series_id": "PCE",
+        "score": -2.7222023010253906
+      }
+    ],
+    "outcome": "compared",
+    "applied_order": [
+      "PCEC96",
+      "DPCERE1Q156NBEA",
+      "PCECC96",
+      "LB0000031Q020SBEA",
+      "PCE"
+    ],
+    "latency_ms": 260.66,
+    "severity": "INFO",
+    "service": "rag_api",
+    "correlation_id": "phase6-local-reranker-review"
+  }
+]

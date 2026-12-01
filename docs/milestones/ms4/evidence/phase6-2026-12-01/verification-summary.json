@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "api": {
+    "passed": 5484,
+    "exit_code": 0,
+    "offline": true
+  },
+  "ere": {
+    "passed": 121,
+    "offline": true
+  },
+  "ml_ere": {
+    "passed": 55,
+    "offline": true
+  },
+  "ml": {
+    "passed": 7,
+    "offline": true
+  },
+  "rag": {
+    "passed": 116,
+    "skipped": 1,
+    "real_checkpoint": true
+  },
+  "frontend": {
+    "passed": 188
+  },
+  "browser": {
+    "passed": 78,
+    "skipped": 4,
+    "intercepted_api": true
+  },
+  "production_http": {
+    "passed": 11,
+    "controlled_external_providers": true
+  },
+  "pulumi": {
+    "api_passed": 7,
+    "ere_passed": 27,
+    "applied": false
+  },
+  "github_ci": "not run: no new commit/push",
+  "cloud_phase6": "not deployed"
+}

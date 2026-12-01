@@ -1,0 +1,55 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "analysis_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "link_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Link Id",
+      "type": "string"
+    },
+    "premise_statement_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+        "type": "string"
+      },
+      "maxItems": 6,
+      "minItems": 1,
+      "title": "Premise Statement Ids",
+      "type": "array"
+    },
+    "conclusion_statement_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$",
+      "title": "Conclusion Statement Id",
+      "type": "string"
+    },
+    "target": {
+      "pattern": "^[A-Za-z0-9_]{1,80}$",
+      "title": "Target",
+      "type": "string"
+    },
+    "predictors": {
+      "items": {
+        "pattern": "^[A-Za-z0-9_]{1,80}$",
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Predictors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "analysis_id",
+    "link_id",
+    "premise_statement_ids",
+    "conclusion_statement_id",
+    "target",
+    "predictors"
+  ],
+  "title": "EREModelRequest",
+  "type": "object"
+}
