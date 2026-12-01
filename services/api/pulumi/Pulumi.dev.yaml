@@ -23,6 +23,13 @@ config:
   antagonist-api:discussionGenerationSeconds: 240
   antagonist-api:discussionMaxOutputTokens: 8192
   antagonist-api:discussionContextTokens: 131072
+  # MS4 activation follows the compatible API/worker, ERE and web rollout.
+  antagonist-api:discussionPreparationEnabled: true
+  antagonist-api:claimPreparationEnabled: true
+  antagonist-api:phase5ReportsEnabled: true
+  antagonist-api:claimAssessmentEnabled: true
+  antagonist-api:ereModelContext: true
+  antagonist-api:ereTimeoutSeconds: 35
   antagonist-api:discussionAlertsEnabled: false
   antagonist-api:discussionNotificationChannels:
     - projects/the-antagonist-513806/notificationChannels/12312799718804857950
