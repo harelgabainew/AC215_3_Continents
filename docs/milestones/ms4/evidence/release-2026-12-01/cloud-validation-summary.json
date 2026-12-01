@@ -1,0 +1,1188 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01T18:23:29.511486+00:00",
+  "scope": "Bounded real hosted operational acceptance; not independent semantic or load evaluation",
+  "base_main_sha": "2d58e04b88980c08f427dda21143f89b732f3220",
+  "activation_main_sha": "5e96dad2aff81a74db856d7caa2c0bf6ed8b8413",
+  "website": "https://the-antagonist-513806.web.app",
+  "github_runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 46709458369,
+      "headSha": "5e96dad2aff81a74db856d7caa2c0bf6ed8b8413",
+      "name": "Deploy RAG API",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46709458369"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46709458486,
+      "headSha": "5e96dad2aff81a74db856d7caa2c0bf6ed8b8413",
+      "name": "Deploy API",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46709458486"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46709458448,
+      "headSha": "5e96dad2aff81a74db856d7caa2c0bf6ed8b8413",
+      "name": "Tests",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46709458448"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515742,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Reranker training environment",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515742"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515735,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Deploy ERE pipeline and service",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515735"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515646,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Deploy web (Firebase Hosting)",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515646"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515696,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Deploy API",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515696"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515406,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Tests",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515406"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515759,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Deploy RAG API",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515759"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515629,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Deploy auth and refresh API allowlist",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515629"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46705515648,
+      "headSha": "2d58e04b88980c08f427dda21143f89b732f3220",
+      "name": "Deploy data (Chroma + ingest) and RAG",
+      "status": "completed",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46705515648"
+    }
+  ],
+  "services": [
+    {
+      "name": "antagonist-api",
+      "url": "https://antagonist-api-dha4u3j3ja-uc.a.run.app",
+      "ready_revision": "antagonist-api-00024-l2c",
+      "latest_revision": "antagonist-api-00024-l2c",
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T18:07:45.100674Z",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T18:07:36.538495Z",
+          "status": "True",
+          "type": "ConfigurationsReady"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T18:07:45.066665Z",
+          "status": "True",
+          "type": "RoutesReady"
+        }
+      ],
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:15422e3d6a327ea517a1e23c174aeaa53e80d65ee6c86938f2360f6b2980e547"
+      ],
+      "settings": {
+        "ERE_MODEL_CONTEXT": "true",
+        "ERE_TIMEOUT_SECONDS": "35",
+        "DISCUSSION_ENABLED": "true",
+        "CLAIM_PREPARATION_ENABLED": "true",
+        "DISCUSSION_PREPARATION_ENABLED": "true",
+        "CLAIM_ASSESSMENT_ENABLED": "true",
+        "PHASE5_REPORTS_ENABLED": "true"
+      }
+    },
+    {
+      "name": "antagonist-api-discussion",
+      "url": "https://antagonist-api-discussion-dha4u3j3ja-uc.a.run.app",
+      "ready_revision": "antagonist-api-discussion-00004-2nz",
+      "latest_revision": "antagonist-api-discussion-00004-2nz",
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T18:07:24.692809Z",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T18:07:09.109528Z",
+          "status": "True",
+          "type": "ConfigurationsReady"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T18:07:24.655818Z",
+          "status": "True",
+          "type": "RoutesReady"
+        }
+      ],
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:15422e3d6a327ea517a1e23c174aeaa53e80d65ee6c86938f2360f6b2980e547"
+      ],
+      "settings": {
+        "ERE_MODEL_CONTEXT": "true",
+        "ERE_TIMEOUT_SECONDS": "35",
+        "DISCUSSION_ENABLED": "true",
+        "CLAIM_PREPARATION_ENABLED": "true",
+        "DISCUSSION_PREPARATION_ENABLED": "true",
+        "CLAIM_ASSESSMENT_ENABLED": "true",
+        "PHASE5_REPORTS_ENABLED": "true"
+      }
+    },
+    {
+      "name": "antagonist-ere",
+      "url": "https://antagonist-ere-dha4u3j3ja-uc.a.run.app",
+      "ready_revision": "antagonist-ere-00009-b2s",
+      "latest_revision": "antagonist-ere-00009-b2s",
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T17:47:57.191416Z",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T17:47:33.739427Z",
+          "status": "True",
+          "type": "ConfigurationsReady"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T17:47:57.157269Z",
+          "status": "True",
+          "type": "RoutesReady"
+        }
+      ],
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-ere/ere@sha256:faed6d2facbb10c749f16d0a7e5c70773722b80b1f11b5605ebf402efd17e8db"
+      ],
+      "settings": {}
+    },
+    {
+      "name": "antagonist-rag",
+      "url": "https://antagonist-rag-dha4u3j3ja-uc.a.run.app",
+      "ready_revision": "antagonist-rag-00011-dkg",
+      "latest_revision": "antagonist-rag-00011-dkg",
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T18:08:06.209938Z",
+          "status": "True",
+          "type": "Ready"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T18:07:14.201333Z",
+          "status": "True",
+          "type": "ConfigurationsReady"
+        },
+        {
+          "lastTransitionTime": "2026-12-01T18:08:06.163884Z",
+          "status": "True",
+          "type": "RoutesReady"
+        }
+      ],
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:7b4aa74d8c6a3c4e7433ee286bd59cbdb6f1f00734bc1105bedf5db6b2d79977"
+      ],
+      "settings": {
+        "RERANKER_MODE": "shadow"
+      }
+    }
+  ],
+  "private_services": {
+    "ere": {
+      "ready_http": 200,
+      "unauthenticated_http": 403,
+      "pce_indpro_fit_http": 200,
+      "pce_indpro_fit_status": "completed",
+      "duplicate_target_http": 422,
+      "fit": {
+        "schema_version": "ere-model-fit-1",
+        "method_version": "monthly-adf-bic-1",
+        "evaluation_mode": "in_sample",
+        "causal_status": "not_established",
+        "uncertainty_status": "not_evaluated",
+        "diagnostics": {
+          "selected_lags": 2,
+          "bic": 898.981640153562,
+          "residual_df": 302,
+          "ar_spectral_radius": 0.32123405717215286,
+          "ar_stable": true,
+          "effect_denominator": 1.1288016409105674,
+          "report_json": "{\"adf\":[{\"flagged\":false,\"p_final\":1.552920032518744e-25,\"p_level\":0.2711761909788729,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"target\"},{\"flagged\":false,\"p_final\":1.3743563514255753e-05,\"p_level\":1.0,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"predictor_1\"},{\"flagged\":false,\"p_final\":0.005127289928572014,\"p_level\":0.005127289928572014,\"percentage_change\":false,\"transformation\":\"level\",\"variable\":\"policy_rate\"},{\"flagged\":false,\"p_final\":0.00018100424321000684,\"p_level\":0.9961630991272397,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"retail_sales\"},{\"flagged\":false,\"p_final\":1.9927706710739776e-09,\"p_level\":0.9787811748442401,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"business_loans\"},{\"flagged\":false,\"p_final\":0.030827396943340232,\"p_level\":0.030827396943340232,\"percentage_change\":false,\"transformation\":\"level\",\"variable\":\"oil_price\"}],\"aggregation_policy\":\"metadata-period-aggregation-1\",\"bic\":898.981640153562,\"causal_status\":\"not_established\",\"claim_predictors\":[\"predictor_1\"],\"claim_predictors_retained\":[\"predictor_1\"],\"coefficients\":{\"business_loans_lag1\":-0.2688432165614339,\"business_loans_lag2\":0.22953438372107335,\"const\":0.11796466923340083,\"oil_price_lag1\":0.03326918978946309,\"oil_price_lag2\":-0.033789931946475844,\"policy_rate_lag1\":1.1432232081559544,\"policy_rate_lag2\":-1.156169087910823,\"predictor_1_lag1\":0.4920820635065055,\"predictor_1_lag2\":-0.6088170283949486,\"retail_sales_lag1\":-0.12958507890103135,\"retail_sales_lag2\":0.27334358801277325,\"target_lag1\":-0.17558808686356872,\"target_lag2\":0.04678644595300139},\"data_vintage\":\"2026-12-01\",\"diagnostics\":{\"adf_alpha\":0.05,\"adf_autolag\":\"AIC\",\"adf_regression\":\"c\",\"condition_number\":870.1373534262403,\"lag_tie_rule\":\"lowest_lag\",\"max_lags\":6,\"min_observations\":60,\"min_residual_df\":10,\"removal_tie_rule\":\"declared_variable_order\",\"residual_variance\":0.8359142558630462},\"direction_status\":\"not_assessed\",\"evaluation_mode\":\"in_sample\",\"feature_order\":[\"const\",\"target_lag1\",\"target_lag2\",\"predictor_1_lag1\",\"predictor_1_lag2\",\"policy_rate_lag1\",\"policy_rate_lag2\",\"retail_sales_lag1\",\"retail_sales_lag2\",\"business_loans_lag1\",\"business_loans_lag2\",\"oil_price_lag1\",\"oil_price_lag2\"],\"input_sha256\":\"b705615fca0eea6d94c13ad3f1e6196127d0771235cd67c1ebf2cebda3fe6332\",\"lag_scores\":[{\"bic\":925.8851830135715,\"lags\":1,\"nobs\":315},{\"bic\":898.981640153562,\"lags\":2,\"nobs\":315},{\"bic\":906.3003452470803,\"lags\":3,\"nobs\":315},{\"bic\":932.2567000347389,\"lags\":4,\"nobs\":315},{\"bic\":950.6772292525557,\"lags\":5,\"nobs\":315},{\"bic\":959.6428825950544,\"lags\":6,\"nobs\":315}],\"method_version\":\"monthly-adf-bic-1\",\"operation\":\"predictor_selection\",\"removed_predictors\":[],\"residual_df\":302,\"retained_predictors\":[\"predictor_1\",\"policy_rate\",\"retail_sales\",\"business_loans\",\"oil_price\"],\"sample\":{\"end\":\"2026-10-01\",\"lag_warmup_rows\":6,\"nobs\":315,\"raw_count\":322,\"raw_end\":\"2026-10-01\",\"raw_start\":\"2000-01-01\",\"start\":\"2000-08-01\",\"transformation_warmup_rows\":1,\"transformed_start\":\"2000-02-01\"},\"schema_version\":\"ere-selection-1.0\",\"selected_lags\":2,\"selection_history\":[{\"bic\":898.981640153562,\"nobs\":315,\"removed\":\"start\"}],\"series\":{\"business_loans\":{\"aggregation\":\"last\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"BUSLOANS\",\"stock_flow\":\"stock\",\"units\":\"Billions of U.S. Dollars\"},\"oil_price\":{\"aggregation\":\"last\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Not Seasonally Adjusted\",\"series_id\":\"MCOILWTICO\",\"stock_flow\":\"stock\",\"units\":\"Dollars per Barrel\"},\"policy_rate\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Not Seasonally Adjusted\",\"series_id\":\"FEDFUNDS\",\"stock_flow\":\"stock\",\"units\":\"Percent\"},\"predictor_1\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted Annual Rate\",\"series_id\":\"PCE\",\"stock_flow\":\"flow\",\"units\":\"Billions of Dollars\"},\"retail_sales\":{\"aggregation\":\"sum\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"RSAFS\",\"stock_flow\":\"flow\",\"units\":\"Millions of Dollars\"},\"target\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"INDPRO\",\"stock_flow\":\"flow\",\"units\":\"Index 2017=100\"}},\"status\":\"completed\",\"target\":\"target\",\"uncertainty_status\":\"not_evaluated\",\"variables\":[\"target\",\"predictor_1\",\"policy_rate\",\"retail_sales\",\"business_loans\",\"oil_price\"]}",
+          "report_sha256": "3979572f66c076bb11fcb16ce78f816963b141bd66c74e83db2d7147f81e4398"
+        },
+        "explanatory": [
+          {
+            "series_id": "PCE",
+            "relevant": true,
+            "direction": "negative",
+            "long_run_effect": -0.10341494967554862,
+            "direction_reason": "estimated"
+          }
+        ],
+        "equation": {
+          "target": {
+            "series_id": "INDPRO",
+            "transform": "monthly_percentage_change"
+          },
+          "constant": 0.11796466923340083,
+          "terms": [
+            {
+              "series_id": "INDPRO",
+              "transform": "monthly_percentage_change",
+              "coefficients": [
+                -0.17558808686356872,
+                0.04678644595300139
+              ]
+            },
+            {
+              "series_id": "PCE",
+              "transform": "monthly_percentage_change",
+              "coefficients": [
+                0.4920820635065055,
+                -0.6088170283949486
+              ]
+            },
+            {
+              "series_id": "FEDFUNDS",
+              "transform": "level",
+              "coefficients": [
+                1.1432232081559544,
+                -1.156169087910823
+              ]
+            },
+            {
+              "series_id": "RSAFS",
+              "transform": "monthly_percentage_change",
+              "coefficients": [
+                -0.12958507890103135,
+                0.27334358801277325
+              ]
+            },
+            {
+              "series_id": "BUSLOANS",
+              "transform": "monthly_percentage_change",
+              "coefficients": [
+                -0.2688432165614339,
+                0.22953438372107335
+              ]
+            },
+            {
+              "series_id": "MCOILWTICO",
+              "transform": "level",
+              "coefficients": [
+                0.03326918978946309,
+                -0.033789931946475844
+              ]
+            }
+          ],
+          "text": "INDPRO % change(t) = 0.118 - 0.176 INDPRO % change(t-1) + 0.0468 INDPRO % change(t-2) + 0.492 PCE % change(t-1) - 0.609 PCE % change(t-2) + 1.14 FEDFUNDS(t-1) - 1.16 FEDFUNDS(t-2) - 0.13 RSAFS % change(t-1) + 0.273 RSAFS % change(t-2) - 0.269 BUSLOANS % change(t-1) + 0.23 BUSLOANS % change(t-2) + 0.0333 MCOILWTICO(t-1) - 0.0338 MCOILWTICO(t-2)"
+        },
+        "variables": [
+          {
+            "series_id": "INDPRO",
+            "transform": "monthly_percentage_change",
+            "variable": "target",
+            "native_frequency": "M",
+            "units": "Index 2017=100",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "aggregation": "native"
+          },
+          {
+            "series_id": "PCE",
+            "transform": "monthly_percentage_change",
+            "variable": "predictor_1",
+            "native_frequency": "M",
+            "units": "Billions of Dollars",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "aggregation": "native"
+          },
+          {
+            "series_id": "FEDFUNDS",
+            "transform": "level",
+            "variable": "policy_rate",
+            "native_frequency": "M",
+            "units": "Percent",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "aggregation": "native"
+          },
+          {
+            "series_id": "RSAFS",
+            "transform": "monthly_percentage_change",
+            "variable": "retail_sales",
+            "native_frequency": "M",
+            "units": "Millions of Dollars",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "aggregation": "native"
+          },
+          {
+            "series_id": "BUSLOANS",
+            "transform": "monthly_percentage_change",
+            "variable": "business_loans",
+            "native_frequency": "M",
+            "units": "Billions of U.S. Dollars",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "aggregation": "native"
+          },
+          {
+            "series_id": "MCOILWTICO",
+            "transform": "level",
+            "variable": "oil_price",
+            "native_frequency": "M",
+            "units": "Dollars per Barrel",
+            "seasonal_adjustment": "Not Seasonally Adjusted",
+            "aggregation": "native"
+          }
+        ],
+        "sample": {
+          "start": "2000-08-01",
+          "end": "2026-10-01",
+          "frequency": "MS",
+          "observations": 315
+        },
+        "data_vintage": "2026-12-01"
+      },
+      "cpi_unrate": {
+        "http_status": 200,
+        "seconds": 0.91,
+        "body": {
+          "schema_version": "ere-service-3.0",
+          "status": "unsupported",
+          "code": "missing_data",
+          "message": "History contains missing observations; no filling is permitted.",
+          "result": null
+        }
+      }
+    },
+    "rag": {
+      "ready_http": 200,
+      "unauthenticated_http": 403,
+      "search_http": 200,
+      "search_seconds": 1.508,
+      "mode": "shadow",
+      "actual_shadow_inference_confirmed": true,
+      "applied_order_retained": true
+    }
+  },
+  "hosted_claim": {
+    "input": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+    "status": "completed",
+    "factual_verdicts": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "passed",
+        "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+        "assessment_status": "not_assessed",
+        "ere_status": "completed",
+        "ere_code": "diagnostic_completed",
+        "ere_message": "In-sample model context; signed quantities concern transformed model inputs, not causal effects or correlation.",
+        "ere_request": null,
+        "ere_response": null,
+        "ere_live": null,
+        "ere_model": {
+          "request": {
+            "analysis_id": "8d562572-f720-5263-8527-2b2fd4759ace",
+            "link_id": "L1",
+            "premise_statement_ids": [
+              "C1"
+            ],
+            "conclusion_statement_id": "C2",
+            "target": "INDPRO",
+            "predictors": [
+              "PCE"
+            ]
+          },
+          "response": {
+            "schema_version": "ere-service-3.0",
+            "status": "completed",
+            "code": "diagnostic_completed",
+            "message": "In-sample model context; signed quantities concern transformed model inputs, not causal effects or correlation.",
+            "result": {
+              "schema_version": "ere-model-fit-1",
+              "method_version": "monthly-adf-bic-1",
+              "evaluation_mode": "in_sample",
+              "causal_status": "not_established",
+              "uncertainty_status": "not_evaluated",
+              "diagnostics": {
+                "selected_lags": 2,
+                "bic": 898.981640153562,
+                "residual_df": 302,
+                "ar_spectral_radius": 0.32123405717215286,
+                "ar_stable": true,
+                "effect_denominator": 1.1288016409105674,
+                "report_json": "{\"adf\":[{\"flagged\":false,\"p_final\":1.552920032518744e-25,\"p_level\":0.2711761909788729,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"target\"},{\"flagged\":false,\"p_final\":1.3743563514255753e-05,\"p_level\":1.0,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"predictor_1\"},{\"flagged\":false,\"p_final\":0.005127289928572014,\"p_level\":0.005127289928572014,\"percentage_change\":false,\"transformation\":\"level\",\"variable\":\"policy_rate\"},{\"flagged\":false,\"p_final\":0.00018100424321000684,\"p_level\":0.9961630991272397,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"retail_sales\"},{\"flagged\":false,\"p_final\":1.9927706710739776e-09,\"p_level\":0.9787811748442401,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"business_loans\"},{\"flagged\":false,\"p_final\":0.030827396943340232,\"p_level\":0.030827396943340232,\"percentage_change\":false,\"transformation\":\"level\",\"variable\":\"oil_price\"}],\"aggregation_policy\":\"metadata-period-aggregation-1\",\"bic\":898.981640153562,\"causal_status\":\"not_established\",\"claim_predictors\":[\"predictor_1\"],\"claim_predictors_retained\":[\"predictor_1\"],\"coefficients\":{\"business_loans_lag1\":-0.2688432165614339,\"business_loans_lag2\":0.22953438372107335,\"const\":0.11796466923340083,\"oil_price_lag1\":0.03326918978946309,\"oil_price_lag2\":-0.033789931946475844,\"policy_rate_lag1\":1.1432232081559544,\"policy_rate_lag2\":-1.156169087910823,\"predictor_1_lag1\":0.4920820635065055,\"predictor_1_lag2\":-0.6088170283949486,\"retail_sales_lag1\":-0.12958507890103135,\"retail_sales_lag2\":0.27334358801277325,\"target_lag1\":-0.17558808686356872,\"target_lag2\":0.04678644595300139},\"data_vintage\":\"2026-12-01\",\"diagnostics\":{\"adf_alpha\":0.05,\"adf_autolag\":\"AIC\",\"adf_regression\":\"c\",\"condition_number\":870.1373534262403,\"lag_tie_rule\":\"lowest_lag\",\"max_lags\":6,\"min_observations\":60,\"min_residual_df\":10,\"removal_tie_rule\":\"declared_variable_order\",\"residual_variance\":0.8359142558630462},\"direction_status\":\"not_assessed\",\"evaluation_mode\":\"in_sample\",\"feature_order\":[\"const\",\"target_lag1\",\"target_lag2\",\"predictor_1_lag1\",\"predictor_1_lag2\",\"policy_rate_lag1\",\"policy_rate_lag2\",\"retail_sales_lag1\",\"retail_sales_lag2\",\"business_loans_lag1\",\"business_loans_lag2\",\"oil_price_lag1\",\"oil_price_lag2\"],\"input_sha256\":\"b705615fca0eea6d94c13ad3f1e6196127d0771235cd67c1ebf2cebda3fe6332\",\"lag_scores\":[{\"bic\":925.8851830135715,\"lags\":1,\"nobs\":315},{\"bic\":898.981640153562,\"lags\":2,\"nobs\":315},{\"bic\":906.3003452470803,\"lags\":3,\"nobs\":315},{\"bic\":932.2567000347389,\"lags\":4,\"nobs\":315},{\"bic\":950.6772292525557,\"lags\":5,\"nobs\":315},{\"bic\":959.6428825950544,\"lags\":6,\"nobs\":315}],\"method_version\":\"monthly-adf-bic-1\",\"operation\":\"predictor_selection\",\"removed_predictors\":[],\"residual_df\":302,\"retained_predictors\":[\"predictor_1\",\"policy_rate\",\"retail_sales\",\"business_loans\",\"oil_price\"],\"sample\":{\"end\":\"2026-10-01\",\"lag_warmup_rows\":6,\"nobs\":315,\"raw_count\":322,\"raw_end\":\"2026-10-01\",\"raw_start\":\"2000-01-01\",\"start\":\"2000-08-01\",\"transformation_warmup_rows\":1,\"transformed_start\":\"2000-02-01\"},\"schema_version\":\"ere-selection-1.0\",\"selected_lags\":2,\"selection_history\":[{\"bic\":898.981640153562,\"nobs\":315,\"removed\":\"start\"}],\"series\":{\"business_loans\":{\"aggregation\":\"last\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"BUSLOANS\",\"stock_flow\":\"stock\",\"units\":\"Billions of U.S. Dollars\"},\"oil_price\":{\"aggregation\":\"last\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Not Seasonally Adjusted\",\"series_id\":\"MCOILWTICO\",\"stock_flow\":\"stock\",\"units\":\"Dollars per Barrel\"},\"policy_rate\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Not Seasonally Adjusted\",\"series_id\":\"FEDFUNDS\",\"stock_flow\":\"stock\",\"units\":\"Percent\"},\"predictor_1\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted Annual Rate\",\"series_id\":\"PCE\",\"stock_flow\":\"flow\",\"units\":\"Billions of Dollars\"},\"retail_sales\":{\"aggregation\":\"sum\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"RSAFS\",\"stock_flow\":\"flow\",\"units\":\"Millions of Dollars\"},\"target\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"INDPRO\",\"stock_flow\":\"flow\",\"units\":\"Index 2017=100\"}},\"status\":\"completed\",\"target\":\"target\",\"uncertainty_status\":\"not_evaluated\",\"variables\":[\"target\",\"predictor_1\",\"policy_rate\",\"retail_sales\",\"business_loans\",\"oil_price\"]}",
+                "report_sha256": "3979572f66c076bb11fcb16ce78f816963b141bd66c74e83db2d7147f81e4398"
+              },
+              "explanatory": [
+                {
+                  "series_id": "PCE",
+                  "relevant": true,
+                  "direction": "negative",
+                  "long_run_effect": -0.10341494967554862,
+                  "direction_reason": "estimated"
+                }
+              ],
+              "equation": {
+                "target": {
+                  "series_id": "INDPRO",
+                  "transform": "monthly_percentage_change"
+                },
+                "constant": 0.11796466923340083,
+                "terms": [
+                  {
+                    "series_id": "INDPRO",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      -0.17558808686356872,
+                      0.04678644595300139
+                    ]
+                  },
+                  {
+                    "series_id": "PCE",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      0.4920820635065055,
+                      -0.6088170283949486
+                    ]
+                  },
+                  {
+                    "series_id": "FEDFUNDS",
+                    "transform": "level",
+                    "coefficients": [
+                      1.1432232081559544,
+                      -1.156169087910823
+                    ]
+                  },
+                  {
+                    "series_id": "RSAFS",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      -0.12958507890103135,
+                      0.27334358801277325
+                    ]
+                  },
+                  {
+                    "series_id": "BUSLOANS",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      -0.2688432165614339,
+                      0.22953438372107335
+                    ]
+                  },
+                  {
+                    "series_id": "MCOILWTICO",
+                    "transform": "level",
+                    "coefficients": [
+                      0.03326918978946309,
+                      -0.033789931946475844
+                    ]
+                  }
+                ],
+                "text": "INDPRO % change(t) = 0.118 - 0.176 INDPRO % change(t-1) + 0.0468 INDPRO % change(t-2) + 0.492 PCE % change(t-1) - 0.609 PCE % change(t-2) + 1.14 FEDFUNDS(t-1) - 1.16 FEDFUNDS(t-2) - 0.13 RSAFS % change(t-1) + 0.273 RSAFS % change(t-2) - 0.269 BUSLOANS % change(t-1) + 0.23 BUSLOANS % change(t-2) + 0.0333 MCOILWTICO(t-1) - 0.0338 MCOILWTICO(t-2)"
+              },
+              "variables": [
+                {
+                  "series_id": "INDPRO",
+                  "transform": "monthly_percentage_change",
+                  "variable": "target",
+                  "native_frequency": "M",
+                  "units": "Index 2017=100",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "PCE",
+                  "transform": "monthly_percentage_change",
+                  "variable": "predictor_1",
+                  "native_frequency": "M",
+                  "units": "Billions of Dollars",
+                  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "FEDFUNDS",
+                  "transform": "level",
+                  "variable": "policy_rate",
+                  "native_frequency": "M",
+                  "units": "Percent",
+                  "seasonal_adjustment": "Not Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "RSAFS",
+                  "transform": "monthly_percentage_change",
+                  "variable": "retail_sales",
+                  "native_frequency": "M",
+                  "units": "Millions of Dollars",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "BUSLOANS",
+                  "transform": "monthly_percentage_change",
+                  "variable": "business_loans",
+                  "native_frequency": "M",
+                  "units": "Billions of U.S. Dollars",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "MCOILWTICO",
+                  "transform": "level",
+                  "variable": "oil_price",
+                  "native_frequency": "M",
+                  "units": "Dollars per Barrel",
+                  "seasonal_adjustment": "Not Seasonally Adjusted",
+                  "aggregation": "native"
+                }
+              ],
+              "sample": {
+                "start": "2000-08-01",
+                "end": "2026-10-01",
+                "frequency": "MS",
+                "observations": 315
+              },
+              "data_vintage": "2026-12-01"
+            }
+          }
+        }
+      }
+    ],
+    "assessment_status": "completed",
+    "headline": {
+      "text": "Both spending and production fell, but the author's inference remains unassessed.",
+      "citation_ids": [
+        "fact:C1",
+        "fact:C2",
+        "relationship:L1"
+      ]
+    },
+    "evidence_seconds": 96.36,
+    "assessment_seconds": 25.27,
+    "saved_receipt_reloaded": true
+  },
+  "hosted_discussion": {
+    "sources": 5,
+    "status": "partial",
+    "metrics": [
+      {
+        "id": "stance.supports",
+        "unit": "comments",
+        "numerator": 0,
+        "denominator": 4
+      },
+      {
+        "id": "stance.refutes",
+        "unit": "comments",
+        "numerator": 1,
+        "denominator": 4
+      },
+      {
+        "id": "stance.mixed",
+        "unit": "comments",
+        "numerator": 0,
+        "denominator": 4
+      },
+      {
+        "id": "stance.neutral",
+        "unit": "comments",
+        "numerator": 1,
+        "denominator": 4
+      },
+      {
+        "id": "stance.unclear",
+        "unit": "comments",
+        "numerator": 2,
+        "denominator": 4
+      },
+      {
+        "id": "stance.unavailable",
+        "unit": "comments",
+        "numerator": 0,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.sources",
+        "unit": "sources",
+        "numerator": 5,
+        "denominator": 5
+      },
+      {
+        "id": "discussion.tone.flagged",
+        "unit": "comments",
+        "numerator": 1,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.tone.not_flagged",
+        "unit": "comments",
+        "numerator": 3,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.tone.unknown",
+        "unit": "comments",
+        "numerator": 0,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.content.argument",
+        "unit": "comments",
+        "numerator": 0,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.content.factual_assertion",
+        "unit": "comments",
+        "numerator": 3,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.content.opinion",
+        "unit": "comments",
+        "numerator": 1,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.content.question",
+        "unit": "comments",
+        "numerator": 0,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.content.reaction",
+        "unit": "comments",
+        "numerator": 2,
+        "denominator": 4
+      },
+      {
+        "id": "discussion.checks.SUPPORTED",
+        "unit": "checks",
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "id": "discussion.checks.REFUTED",
+        "unit": "checks",
+        "numerator": 1,
+        "denominator": 5
+      },
+      {
+        "id": "discussion.checks.INSUFFICIENT_EVIDENCE",
+        "unit": "checks",
+        "numerator": 0,
+        "denominator": 5
+      },
+      {
+        "id": "discussion.checks.unexecuted",
+        "unit": "checks",
+        "numerator": 0,
+        "denominator": 5
+      },
+      {
+        "id": "discussion.checks.withheld",
+        "unit": "checks",
+        "numerator": 0,
+        "denominator": 5
+      },
+      {
+        "id": "discussion.gates.passed",
+        "unit": "relationships",
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "id": "discussion.gates.failed",
+        "unit": "relationships",
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "id": "discussion.gates.unresolved",
+        "unit": "relationships",
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "id": "discussion.gates.unsupported",
+        "unit": "relationships",
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "id": "discussion.gates.withheld",
+        "unit": "relationships",
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "id": "discussion.statistical_context",
+        "unit": "relationships",
+        "numerator": 1,
+        "denominator": 1
+      }
+    ],
+    "classifications": [
+      {
+        "source": "post",
+        "classification": {
+          "status": "complete",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "descriptive",
+          "uncertainties": []
+        }
+      },
+      {
+        "source": "support",
+        "classification": {
+          "status": "partial",
+          "stance": "neutral",
+          "relevance": "relevant",
+          "content_types": [
+            "factual_assertion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "classification:stance: low_selected_probability"
+          ]
+        }
+      },
+      {
+        "source": "oppose",
+        "classification": {
+          "status": "partial",
+          "stance": "refutes",
+          "relevance": "relevant",
+          "content_types": [
+            "factual_assertion",
+            "reaction"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "spans:slot_1: invalid_source_boundary",
+            "claims: initial_count_retained_mismatch",
+            "classification:count: low_selected_probability",
+            "spans:start_1: low_selected_probability",
+            "spans:end_1: low_selected_probability"
+          ]
+        }
+      },
+      {
+        "source": "tone",
+        "classification": {
+          "status": "partial",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "factual_assertion",
+            "reaction"
+          ],
+          "inflammatory_present": true,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "classification:stance: low_selected_probability",
+            "spans:end_1: low_selected_probability"
+          ]
+        }
+      },
+      {
+        "source": "opinion",
+        "classification": {
+          "status": "partial",
+          "stance": "neutral",
+          "relevance": "irrelevant",
+          "content_types": [
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "spans:end_1: low_selected_probability"
+          ]
+        }
+      }
+    ],
+    "roles": {
+      "support": "completed",
+      "oppose": "completed",
+      "arbiter": "completed"
+    },
+    "elapsed_seconds": 196.63,
+    "saved_receipt_reloaded": true
+  },
+  "browser": {
+    "scope": "Hosted UI with the user-authorized Firebase session restored in an isolated browser; live API responses, no mocked backend and no new analysis submissions",
+    "javascript_errors": [],
+    "observed_api_statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "mobile_layout": {
+      "viewport": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390
+    },
+    "views": [
+      "home",
+      "claim evidence",
+      "claim assessment",
+      "discussion evidence",
+      "discussion perspectives desktop/mobile"
+    ],
+    "fresh_google_popup_tested": false
+  },
+  "correlated_logs": {
+    "entries": 465,
+    "events": {
+      "ere_model_completed": 2,
+      "reranker_shadow": 7,
+      "discussion_stage_started": 14,
+      "discussion_stage_finished": 14,
+      "jev_stage_completed": 63,
+      "argument_completed": 6
+    },
+    "internal_worker_503_responses": 4,
+    "all_discussion_stages_finished": true,
+    "transient_503_cause": "Not established by bounded request logs; task delivery recovered",
+    "revisions": {
+      "antagonist-api-00024-l2c": 317,
+      "antagonist-api-discussion-00004-2nz": 123,
+      "antagonist-rag-00011-dkg": 21,
+      "antagonist-ere-00009-b2s": 4
+    }
+  },
+  "provider_accounting": {
+    "claim": {
+      "status": "completed",
+      "usage": {
+        "jev_calls": 11,
+        "input_tokens": 52996,
+        "output_tokens": 6223,
+        "fred_requests": 4,
+        "generation_calls": 1
+      },
+      "call_counts": {
+        "jev": 11,
+        "fred": 4,
+        "vertex": 1
+      }
+    },
+    "discussion": {
+      "status": "partial",
+      "usage": {
+        "jev_calls": 52,
+        "input_tokens": 198575,
+        "output_tokens": 25192,
+        "fred_requests": 10,
+        "generation_calls": 3
+      },
+      "call_counts": {
+        "jev": 52,
+        "vertex": 3
+      }
+    },
+    "vertex_calls": [
+      {
+        "status": "measured",
+        "reserved": {
+          "generation_calls": 1,
+          "input_tokens": 21637,
+          "output_tokens": 8192
+        },
+        "actual": {
+          "input_tokens": 6298,
+          "output_tokens": 1423
+        }
+      },
+      {
+        "status": "finished",
+        "reserved": {
+          "generation_calls": 1,
+          "input_tokens": 53896,
+          "output_tokens": 8192
+        },
+        "actual": {
+          "input_tokens": 14139,
+          "output_tokens": 4441
+        }
+      },
+      {
+        "status": "finished",
+        "reserved": {
+          "generation_calls": 1,
+          "input_tokens": 53895,
+          "output_tokens": 8192
+        },
+        "actual": {
+          "input_tokens": 14141,
+          "output_tokens": 1957
+        }
+      },
+      {
+        "status": "finished",
+        "reserved": {
+          "generation_calls": 1,
+          "input_tokens": 56274,
+          "output_tokens": 8192
+        },
+        "actual": {
+          "input_tokens": 14766,
+          "output_tokens": 1540
+        }
+      }
+    ]
+  },
+  "vertex_cost": {
+    "incremental_usd": 0.072112,
+    "cumulative_usd": 2.095208,
+    "cap_usd": 5.0,
+    "scope": "Vertex text generation validation only; not final billing, Jev charges or cloud resource cost.",
+    "prior_ledger_preserved": true
+  },
+  "admission_after": {
+    "checked_at": "2026-12-01T18:19:41.498615+00:00",
+    "daily_jobs": 2,
+    "usage": {
+      "jev_calls": 63,
+      "input_tokens": 251571,
+      "output_tokens": 31415,
+      "fred_requests": 14,
+      "generation_calls": 4
+    },
+    "unexpired_active_jobs": {}
+  },
+  "deployed_image_scans": {
+    "api": {
+      "high_critical": 53,
+      "with_available_fixed_version": 0,
+      "raw_receipt": "scan-deployed-api.json"
+    },
+    "ere": {
+      "high_critical": 53,
+      "with_available_fixed_version": 0,
+      "raw_receipt": "scan-deployed-ere.json"
+    },
+    "rag": {
+      "high_critical": 57,
+      "with_available_fixed_version": 0,
+      "raw_receipt": "scan-rag-cloud.json"
+    }
+  },
+  "limitations": [
+    "Discussion classification is partial; some supportive factual content is shared context due uncertain stance.",
+    "Model prose may say long-run effect; fitted conditional association is not causal proof.",
+    "Existing scheduler/cold startup contributes to observed latency; no latency SLA established.",
+    "Private worker returned four transient 503 responses and recovered; exact cause remains unconfirmed.",
+    "Unfixed upstream security advisories remain visible.",
+    "Reranker remains shadow; no active ranking promotion."
+  ],
+  "raw_artifacts": [
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-admission-173607.json",
+      "sha256": "377e11f661e9e4a0c6c01b4c29e405f43c39c841a3d9df47a4b447dbda4e9be1"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-admission-173822.json",
+      "sha256": "fe25339c85e537ff030f049785fc559456e16184b43da311a6b7e9c54b1cfaa2"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-admission-175125.json",
+      "sha256": "846b0bdf787e0279d5db93a6683c3455f1c0d505d80ad3c431ccf926557869c9"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-admission-175810.json",
+      "sha256": "9e1a1cd18c172f70f5c3dfcd69ca1d305f7acdbaa2470c4e187b65baa1033164"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-admission-181941.json",
+      "sha256": "f888e3c49e58cd03fa7a8c484fe0d7803c595475c23f21418d25289e6b83bf6c"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-admission-before.json",
+      "sha256": "6cd498a73cc63325b61f91a7bcce86ef378ec17bcafcf3191294f3a1c6123fce"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-browser-result.json",
+      "sha256": "204e3af69192776518c3674d8b2b72db13d180e93154a6b7ebcfd8b91e1d7ff8"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-budget-after-reservation.json",
+      "sha256": "7d02dc284dcea81b31d9bb4a1e2250921d0e92aad5cfbff2032d3004943486e1"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim-progress.json",
+      "sha256": "1a9440d7b94b58e5d7e8ce5043709b007da52dcdc0fbee24d3005b5ae77948dc"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim-reloaded.json",
+      "sha256": "20143d72a1d2fc881c1f58a8117ca852f8b5ad52a7d24bc562022ccaaa15dcde"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim-with-assessment-progress.json",
+      "sha256": "e7cf197eef0e9e7947c702fd292833d72042a5de70e44296741f5d092f56e1dd"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim-with-assessment.json",
+      "sha256": "20143d72a1d2fc881c1f58a8117ca852f8b5ad52a7d24bc562022ccaaa15dcde"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim.json",
+      "sha256": "f53e96b6a6146a6653244d562bba2967e04fefe5f611ef115b4c9afa11b34409"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-discussion-evidence-progress.json",
+      "sha256": "2d0293c21694db452c900af2d540cedcb6018682c5aa75f315508788db555243"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-discussion-evidence.json",
+      "sha256": "4795ae75fb2f2758d6eef57be463cc5006bdedc6797cc06410e8de3c0eec6218"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-discussion-reloaded.json",
+      "sha256": "4795ae75fb2f2758d6eef57be463cc5006bdedc6797cc06410e8de3c0eec6218"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-ere-174835.json",
+      "sha256": "2c95fb55cad3ea3346401873420933d48e92ae5db1eb3176dfd641d1a4668eb9"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-ere-cpi-unrate.json",
+      "sha256": "f2058381781398ae648f1b2a4fcb67e4409cc8996f85af08a09e7d1267e8383d"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-ere-logs.json",
+      "sha256": "6de610668702a2c259a42905365ff5b96c52a374b2a57349eaf5c221b628f781"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-final-services.json",
+      "sha256": "bb2481dd8326f71fd2c10a43fe0b1eb6ae273e3f36a0d06ca6cdbce916b5123f"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-hosted-correlated-logs.json",
+      "sha256": "7b980903b3e375870508797eb6c8a01514035685df18cad4ccf37ca84625d830"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-mobile-layout.json",
+      "sha256": "fc26677e4fa42739c75a330263787e7059155f417918c4aca7e9b1fe5cd138d2"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-provider-accounting.json",
+      "sha256": "321ea2de2d77cdd5fa40d3f0f522d81b1a9d3672688c3be4d9d11ceb020bd397"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-rag-180929.json",
+      "sha256": "3f6830175686f6ac885d596a5786359baf9a1dfe6ea811b0a2864cf7fe0727d5"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-reranker-logs.json",
+      "sha256": "785e931b1c99c0f6d816144a44a3292840f06f0be5992ed952d03c96fa6cece3"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-services-174655.json",
+      "sha256": "206cc355d5bcfc20a8baf582126dd245e34db2eda43b0cb0b2cfe4dfd52276da"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-services-181941.json",
+      "sha256": "bb2481dd8326f71fd2c10a43fe0b1eb6ae273e3f36a0d06ca6cdbce916b5123f"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-validation-reservation.json",
+      "sha256": "962083fb77096522113b450317818c352851d07682984f816d0d9f0966812ad2"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim-assessment.png",
+      "sha256": "2b64eefa8e8910093cc7eec49168f388b6e3c71c5dd21b5d793950ab9f7e5c5e"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-claim-desktop.png",
+      "sha256": "6d5acdd709ec489c214024980ac470fae847e5c137e6c711a3b4fce83eaa837a"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-discussion-desktop.png",
+      "sha256": "5476e4e4f1b6577c25b8cd8cd74cbe59838343be842da32db26ffe90099fb3f7"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-home-desktop.png",
+      "sha256": "c71cf17483e2e93ead77ae299aea46f749f1ac5b23e59b6d0744c9811752a83f"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-perspectives-desktop.png",
+      "sha256": "1600ef97a2915b0faad20bf81004a56badfa3843ff374e39afb9f64dcfb41272"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-perspectives-mobile-viewport.png",
+      "sha256": "5a7eb7c11b1b94273226fa7b649b0fb50dcfd951ec03abbda9fc7214d30649a8"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/cloud-perspectives-mobile.png",
+      "sha256": "6cdf3a2a3cb2e88662959e32cb3a4f8556ce3092ea1bb4831bb465346d0855b7"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/scan-deployed-api.json",
+      "sha256": "fd9739df42ffeeb9821a0b2f1fc5f604cde88e2c1b969616d8f2ea8c50092b5a"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/scan-deployed-ere.json",
+      "sha256": "fc37510a95fde23f2ec462945b30e1c94655fc2065f9d030d37058452aba63b6"
+    },
+    {
+      "local_path": "artifacts/release-2026-12-01/scan-rag-cloud.json",
+      "sha256": "db642433c260dcaf81653c5c8d75114a9dc9f2ab73943a1f2e330d80abe4a9cd"
+    }
+  ]
+}

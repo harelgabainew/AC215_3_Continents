@@ -1,8 +1,10 @@
 # Claim and Discussion preparation rollout
 
-November 30 local deployment preparation. **Nothing in this runbook has been
-applied to the cloud.** Harel chose offline validation; the six-session provider
-batch is deferred. Do not activate provider checks as part of a local build.
+Originally prepared November 30 for local deployment. Harel chose offline
+validation for that checkpoint; its six-session provider batch remains deferred.
+The separately authorized December 1 release and hosted checks are recorded in
+the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md).
+Do not activate provider checks as part of an ordinary local build.
 See [architecture](../../docs/architecture/discussion-preparation-flow.md) and
 [verification](../../docs/milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md).
 

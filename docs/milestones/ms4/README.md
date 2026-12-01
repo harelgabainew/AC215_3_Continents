@@ -1,7 +1,8 @@
 # Milestone 4
 
 Harel authorized the audit fixes, merge and Pulumi release on December 1, 2026.
-The release record distinguishes completed checks from pending cloud acceptance.
+The release is merged and deployed. The release record separates local tests,
+exact-commit CI and the bounded hosted checks from remaining quality limitations.
 
 - [Change summary: main versus our candidate](documents/CHANGE_SUMMARY.md)
 - [Release fixes, validation and deployment](documents/RELEASE_RECORD.md)
@@ -11,6 +12,7 @@ The release record distinguishes completed checks from pending cloud acceptance.
 - [Execution plan](documents/MS4_EXECUTION_PLAN.md)
 - [Harel's completed audit](audit/audit-harel.md)
 - [Validation evidence](evidence/merge-audit-2026-12-01/README.md)
+- [Corrected release and hosted validation](evidence/release-2026-12-01/README.md)
 
 All 45 previously loose Markdown documents are now in `documents/`, with their
 original names. The former root README is retained there as the chronological

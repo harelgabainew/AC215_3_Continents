@@ -1,5 +1,9 @@
 # Antagonist frontend
 
+**MS4 release:** the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md)
+identifies the merged source, hosted deployment and actual browser checks.
+The dated implementation notes below preserve their original checkpoint status.
+
 **Phase 6:** the existing relationship panel reads additive `ere_model` results,
 showing retention and a scoped signed model estimate, with transformations,
 window, equation and diagnostics under Model details. Legacy ERE records still

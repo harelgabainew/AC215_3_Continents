@@ -5,7 +5,8 @@ reconstructed genuine v2 chunks while returned/grounded documents stay v3.
 `legacy-v2-nearest-chunk-1` selects a compatible original chunk for each retrieved
 chunk. Hash, tokenizer, catalog and embedding checks remain strict. Actual off /
 shadow / active inference showed improvements and regressions; local review uses
-**shadow**, and cloud remains off. See the
+**shadow**. Cloud image/configuration and actual search verification are recorded
+in the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md). See the
 [comparison](../../docs/milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md).
 Structured `reranker_outcome`, `reranker_shadow`, `reranker_active` and
 `reranker_unavailable` logs distinguish skips, unavailable capacity and actual

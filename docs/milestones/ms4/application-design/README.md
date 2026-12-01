@@ -14,7 +14,7 @@ history. Rebuild v3 from the repository root with `source/build-v3.ps1` in this
 directory (Windows and installed PowerPoint required); edit `source/v3-slides.json`
 for content and speaker notes. No provider calls or credentials are involved.
 
-**Status:** current implementation, checked November 26, 2026 against `main` at
+**Historical status:** implementation checked November 26, 2026 against `main` at
 `6cbe4cf`, contract 0.10.0. MS4 record for deliverable 1. The authorities are the
 [current architecture](../../../architecture/current-technical-architecture.md), the
 [argument flow](../../../architecture/argument-verification-flow.md), the
