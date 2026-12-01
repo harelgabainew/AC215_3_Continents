@@ -1,7 +1,7 @@
 # Phase 6 evidence, December 1
 
 Local diagnostics and existing-cloud inspection, not hosted Phase 6 acceptance
-or independent evaluation. [Report](../../PHASE6_IMPLEMENTATION_REPORT.md).
+or independent evaluation. [Report](../../documents/PHASE6_IMPLEMENTATION_REPORT.md).
 
 - [Numerical comparison](numerical-comparison/comparison.json) and [tolerances](numerical-comparison/protocol.json).
 - [Real Claim](live-application/claim-pce-corrected.json) and [Discussion](live-application/discussion-combined.json).

@@ -136,3 +136,18 @@ def test_period_aggregation_preserves_index_and_annualized_units():
         assert variables[name].aggregation == "mean"
         assert aggregate_model(rows, variables[name], "QS").tolist() == [2, 5]
     assert aggregate_model(rows[:-1], variables["predictor_1"], "QS").isna().iloc[-1]
+
+
+@pytest.mark.parametrize("frequency", ["D", "W"])
+def test_stock_aggregation_preserves_a_missing_terminal_value(frequency):
+    from antagonist_ml.ere.live import _aggregate
+    from antagonist_ml.ere.multivariate import ModelVariable, aggregate_model
+
+    rows = [{"date": "2020-01-24", "value": 123}, {"date": "2020-01-31", "value": None}]
+    legacy = Variable("SYNTHETIC", frequency, "stock")
+    modern = ModelVariable("SYNTHETIC", frequency, "stock", "last", "Units", "Not Seasonally Adjusted")
+    assert pd.isna(_aggregate(rows, legacy, "MS").iloc[0])
+    assert pd.isna(aggregate_model(rows, modern, "MS").iloc[0])
+    rows[-1]["value"] = 124
+    assert _aggregate(rows, legacy, "MS").iloc[0] == 124
+    assert aggregate_model(rows, modern, "MS").iloc[0] == 124

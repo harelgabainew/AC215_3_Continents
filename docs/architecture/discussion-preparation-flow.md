@@ -1,7 +1,7 @@
 # Discussion preparation: opt-in version 2
 
 Implemented November 30, 2026 and published to the working branch; default off for cloud rollout and not deployed by this work.
-Harel requested offline validation only. See the [implementation report](../milestones/ms4/PHASE4_IMPLEMENTATION_REPORT.md) and [deployment runbook](../../infra/runbooks/preparation-rollout.md).
+Harel requested offline validation only. See the [implementation report](../milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md) and [deployment runbook](../../infra/runbooks/preparation-rollout.md).
 
 ## Contracts and flow
 
@@ -31,7 +31,7 @@ Owner, revision, idempotency, leases, cancellation and cumulative accounting rem
 authoritative. Refresh cannot grant a second retry. The additive flag defaults to
 false, so historical jobs keep their original flow below. Existing configuration
 fingerprints still prevent old in-flight jobs running with new implementation code.
-See [implementation and validation](../milestones/ms4/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+See [implementation and validation](../milestones/ms4/documents/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
 
 ### Historical prepare-before-verify flow (flag absent or false)
 
@@ -105,7 +105,7 @@ reopen on evidence, even with zero numerical receipts. Discussion's input and
 evidence tabs remain independently navigable once a result exists. Clarification
 remains optional when reviewing available evidence; refreshing a completed result
 does not return it to the preparation gate. See the
-[restoration record](../milestones/ms4/PHASE34_UI_FLOW_RESTORATION.md) for local
+[restoration record](../milestones/ms4/documents/PHASE34_UI_FLOW_RESTORATION.md) for local
 validation and remaining grounding limitations. This is not cloud rollout evidence.
 
 ## Admission errors and daily limits
@@ -126,7 +126,7 @@ Provider call/token limits are separate and are checked before provider work.
 Raising daily admission alone cannot fix exhausted generation/token allowances.
 Neither restarting containers nor cancelling a job resets accumulated daily usage.
 Validation allowances can leave recorded usage above ordinary defaults; their
-expiry does not erase that history. See the [local diagnosis](../milestones/ms4/PHASE4_CAPACITY_DIAGNOSIS.md).
+expiry does not erase that history. See the [local diagnosis](../milestones/ms4/documents/PHASE4_CAPACITY_DIAGNOSIS.md).
 
 For local developer use only, `LOCAL_UNLIMITED_DAILY_USAGE=true` exempts the
 configured `DISCUSSION_DEVELOPMENT_UID` from ordinary daily admission and aggregate

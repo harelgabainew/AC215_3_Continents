@@ -6,10 +6,10 @@ checks to at most three distinct predictors. The outer AnalysisResponse remains
 0.10.0 with a mutually exclusive optional `ere_model` attachment. V1/v2 readers
 remain. Numerical invariants, source/link references and report hash/summary
 consistency are validated; generated schemas/types and frontend runtime guards
-must ship with the API. See the [integration report](../../docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md).
+must ship with the API. See the [integration report](../../docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md).
 
 **MS4 publication:** Implemented behavior and remaining original-plan work are
-tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+tracked in [the November 21 reconciliation](../../docs/milestones/ms4/documents/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 

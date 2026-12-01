@@ -167,6 +167,43 @@ def test_recovery_reserves_role_output_budget_without_resetting_usage(tmp_path):
     assert not repo.get(jid).get('budget_exhausted')
 
 
+def test_new_job_source_envelope_preserves_report_input_and_existing_usage(tmp_path):
+    repo, jid, _, _ = create(tmp_path)
+    job = repo.claim(jid)
+    attempt = job['lease']['attempt_id']
+    cap = int(job['runtime_manifest']['configuration']['DISCUSSION_GENERATION_CONTEXT_TOKENS'])
+    assert job['budget_limits']['input_tokens'] == 350000 + 3 * cap
+    # The observed five-source failure at 250k is no longer the per-job limit.
+    # Even at the non-report cap, no provider can consume a report's reservation.
+    repo.account(jid, attempt, {'input_tokens': 350000})
+    with pytest.raises(JobError, match='REPORT_BUDGET_RESERVED'):
+        repo.account(jid, attempt, {'input_tokens': 1})
+    assert repo.get(jid)['usage']['input_tokens'] == 350000
+    assert repo.documents.read('admission')['usage']['input_tokens'] == 350000
+    repo.complete(jid, attempt, {'classification': {'status': 'complete'}, 'mentions': []})
+    assert repo.get(jid)['usage']['input_tokens'] == 350000
+
+
+def test_source_envelope_does_not_rewrite_old_jobs_or_bypass_daily_limits(tmp_path):
+    from antagonist_api.jobs.repository import DAILY_BUDGETS
+    repo, jid, _, _ = create(tmp_path)
+    stored = repo.get(jid)
+    old_limits = dict(stored['budget_limits'])
+    # Existing persisted jobs are read as recorded; policy changes apply at admission.
+    stored.pop('budget_policy_version')
+    stored['budget_limits']['input_tokens'] = 250000
+    repo.documents.transact([repo.key(jid)], lambda _: ({repo.key(jid): stored}, None))
+    assert repo.get(jid)['budget_limits']['input_tokens'] == 250000
+    assert old_limits['input_tokens'] > 250000
+    job = repo.claim(jid)
+    ledger = repo.documents.read('admission')
+    ledger['usage']['input_tokens'] = DAILY_BUDGETS['input_tokens']
+    repo.documents.transact(['admission'], lambda _: ({'admission': ledger}, None))
+    with pytest.raises(JobError, match='BUDGET_EXHAUSTED'):
+        repo.account(jid, job['lease']['attempt_id'], {'input_tokens': 1})
+    assert repo.documents.read('admission')['usage']['input_tokens'] == DAILY_BUDGETS['input_tokens']
+
+
 def test_initial_engine_uses_original_argument_pipeline_without_preparation(tmp_path):
     from antagonist_api.discussion.engine import DiscussionEngine
     repo,jid,_,_=create(tmp_path)

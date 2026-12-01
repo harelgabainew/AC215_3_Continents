@@ -6,6 +6,7 @@ from threading import Lock
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
+from starlette.concurrency import run_in_threadpool
 
 from antagonist_contracts import (
     DiscussionCapabilities,
@@ -83,7 +84,7 @@ def install_discussion_routes(app, *, settings=None, repository=None):
 
     @router.post("", response_model=DiscussionJob, status_code=202)
     async def create(request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         declared = request.headers.get("content-length")
         if declared is not None:
             try:
@@ -103,7 +104,7 @@ def install_discussion_routes(app, *, settings=None, repository=None):
         except (ValueError, ValidationError, UnicodeDecodeError, RecursionError):
             raise JobError("INVALID_DISCUSSION", 422) from None
         # Outbox persists atomically with creation. The dispatcher may be temporarily offline.
-        job = repo().create(uid, parsed, request.headers.get("Idempotency-Key"))
+        job = await run_in_threadpool(lambda: repo().create(uid, parsed, request.headers.get("Idempotency-Key")))
         LOGGER.info("discussion_submission_accepted", extra={"job_id": job.job_id, "input_revision": job.input_revision, "status": job.status, "source_count": len(parsed.sources)})
         return job
 
@@ -119,7 +120,7 @@ def install_discussion_routes(app, *, settings=None, repository=None):
 
     @router.post("/{job_id}/preparation", response_model=DiscussionJob, status_code=202)
     async def preparation(job_id: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         if not settings.preparation_enabled:
             raise JobError("DISCUSSION_PREPARATION_DISABLED", 503)
         data = bytearray()
@@ -132,7 +133,7 @@ def install_discussion_routes(app, *, settings=None, repository=None):
         except (ValueError, TypeError, RecursionError):
             raise JobError("INVALID_ACTION", 422) from None
         try:
-            return repo().preparation_action(job_id, uid, action.model_dump(mode="json"), request.headers.get("Idempotency-Key"))
+            return await run_in_threadpool(lambda: repo().preparation_action(job_id, uid, action.model_dump(mode="json"), request.headers.get("Idempotency-Key")))
         except ValidationError:
             raise JobError("INVALID_ACTION_CONTEXT", 422) from None
 

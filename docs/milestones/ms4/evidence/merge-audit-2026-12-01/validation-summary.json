@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-01",
+  "main": "e72a3beee47f585a27e2e23b9f06835e6c294a66",
+  "branch_head": "06bcd20067226560298e2a92f6a8362593bd65bc",
+  "candidate": "head plus captured local Phase 7 files; no production edits during audit",
+  "source_receipt": {
+    "path": "artifacts/merge-audit-2026-12-01/source-before.json",
+    "sha256": "02ea9cf91fda0b85496e92586ed6c762e2e29ec7de66c7123dc733d66b9078dd"
+  },
+  "main_diff": {
+    "path": "artifacts/merge-audit-2026-12-01/diff-main-before.patch",
+    "sha256": "4f9b495d2c374433843e9dfbc3aaba5383e105a3338d6467d299f8fe0571ee3c"
+  },
+  "fresh_functional_pass_total": 6413,
+  "functional_results": [
+    {
+      "lane": "API",
+      "passed": 5494,
+      "skipped": 0,
+      "command": "docker run --network none --memory=3g antagonist-mergeaudit-api python scripts/run_backend_coverage.py api",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/api-tests.log",
+        "sha256": "ed12f5bd9d1bd8af689b9042b6c3d56294b160589e656d7d790a7de4e07bc758"
+      }
+    },
+    {
+      "lane": "ERE",
+      "passed": 121,
+      "skipped": 0,
+      "command": "docker run --network none antagonist-mergeaudit-ere python scripts/run_backend_coverage.py ere",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/ere-tests.log",
+        "sha256": "923848aa310b25cf1e48aed4b3a573c6e7dc67e135ae63d330538b73d3dd738c"
+      }
+    },
+    {
+      "lane": "RAG",
+      "passed": 115,
+      "skipped": 2,
+      "command": "docker run --network none antagonist-mergeaudit-rag python scripts/run_backend_coverage.py rag",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/rag-tests.log",
+        "sha256": "3639d0a828f35b96dce936740d45be4e22b820e6400e71b1d82a4d7a1bfd9b53"
+      }
+    },
+    {
+      "lane": "ML",
+      "passed": 7,
+      "skipped": 0,
+      "command": "ml/Dockerfile target tests",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/ml-tests.log",
+        "sha256": "a4d5c7bcdc87c2beb3218c7251487051382d8f05eadafb91b3acd3de3aec02a7"
+      }
+    },
+    {
+      "lane": "ML ERE",
+      "passed": 55,
+      "skipped": 0,
+      "command": "ml/Dockerfile target ere-tests",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/ml-ere-tests.log",
+        "sha256": "3a2131df12f7117d4a2ae142ff14806f6342eeba09e5b3ad4259d0a4873a1e70"
+      }
+    },
+    {
+      "lane": "ERE Vertex pipeline",
+      "passed": 248,
+      "skipped": 0,
+      "command": "ml/Dockerfile target ere-pipeline-tests",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/ere-pipeline-tests.log",
+        "sha256": "8c501337e0655978fdd29c888d5248b80616fbd836a27aeabdfc84a7984f54a2"
+      }
+    },
+    {
+      "lane": "Frontend full gate",
+      "passed": 188,
+      "skipped": 0,
+      "command": "docker build --target browser-tests -f apps/web/Dockerfile . (WEB_GATE=full)",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/web-build.log",
+        "sha256": "6576adb837ed3c730c52d069de37dd0015a383e11c274d1c13b182a808921f0b"
+      }
+    },
+    {
+      "lane": "Browser",
+      "passed": 78,
+      "skipped": 4,
+      "command": "docker run --init --ipc=host antagonist-mergeaudit-browser",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/browser-tests.log",
+        "sha256": "022a81eb3304ee0fb381b1526b4924bf12efee880c7b1c2ee9b9e7d1a7a1c71e"
+      }
+    },
+    {
+      "lane": "Production HTTP",
+      "passed": 11,
+      "skipped": 0,
+      "command": "docker compose -p antagonist-mergeaudit-http -f tests/frontend_integration/compose.yaml up --build --abort-on-container-exit --exit-code-from browser",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/http-integration.log",
+        "sha256": "865c2c75d8bc11c86dd21733ae8ea920dcc539c6393509c5c0208f15664440a8"
+      }
+    },
+    {
+      "lane": "Pulumi services-api",
+      "passed": 7,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-services-api.log",
+        "sha256": "fc786259e750f0627b11d4200f3dab5fdb1c50a06815d357067e9c56e59e3670"
+      }
+    },
+    {
+      "lane": "Pulumi services-rag_api",
+      "passed": 4,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-services-rag_api.log",
+        "sha256": "6021d4dda4aa465fafa29d311f9fff5dc92cf68aede967e8393459ec7a802ac8"
+      }
+    },
+    {
+      "lane": "Pulumi services-data",
+      "passed": 17,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-services-data.log",
+        "sha256": "0b868444997c54203fa78953f52fe7adc8e8eee5d4a675004f9f63a61955a0d4"
+      }
+    },
+    {
+      "lane": "Pulumi services-auth",
+      "passed": 11,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-fast-services-auth.log",
+        "sha256": "50e5b9328775f3b0e765bf8d8c6ffb1d817759cc90135861ddd930cf5290790d"
+      }
+    },
+    {
+      "lane": "Pulumi services-ere",
+      "passed": 27,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-fast-services-ere.log",
+        "sha256": "5c56fbb74f6687edc4bb4ba40c934d795ae3abdb30d2791bf8c780c931a0d4f0"
+      }
+    },
+    {
+      "lane": "Pulumi apps",
+      "passed": 18,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-fast-apps.log",
+        "sha256": "be1299443aba4bd89bc4680e9750d8fa6f680e5145487402a88eac8ef88f978f"
+      }
+    },
+    {
+      "lane": "Pulumi infra-ci",
+      "passed": 12,
+      "skipped": 0,
+      "command": "Node 22; component npm ci --ignore-scripts --no-audit --no-fund && npm test",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-fast-infra-ci.log",
+        "sha256": "ed8baa6dbd3c79e8ad1abbf558dea6e410a0af55ad518e5d6f3a43b69d417230"
+      }
+    }
+  ],
+  "old_main_assertions": {
+    "passed": 5300,
+    "failed": 7,
+    "log": {
+      "path": "artifacts/merge-audit-2026-12-01/main-tests-on-candidate-corrected.log",
+      "sha256": "812f22d8c0bcb1d0f8459920e635519c38f7e65b290c7f56ce9c6e90eae07610"
+    },
+    "classification": "see audit table; no original assertions modified"
+  },
+  "real_reranker": {
+    "numerical_parity": "passed",
+    "external_dataset_test": "operator supplied incompatible dataset; failed, not counted as passed",
+    "mode_comparison_cases": 24,
+    "logs": [
+      {
+        "path": "artifacts/merge-audit-2026-12-01/reranker-real.log",
+        "sha256": "27ce6e008fffbb8a7f5094af4cb371321824b517be592a654910759bbebb647f"
+      },
+      {
+        "path": "artifacts/merge-audit-2026-12-01/reranker-24-comparison.log",
+        "sha256": "5a79bd7021ca6f35e3b745f5383f4ab500f8fc6114aab712ae4cb910302b7f65"
+      }
+    ]
+  },
+  "security": "FAILED: see security-findings.json; no package updates during audit",
+  "other_passes": {
+    "ruff.log": {
+      "path": "artifacts/merge-audit-2026-12-01/ruff.log",
+      "sha256": "af352a86840ad0af3d37ea0d9197f868363a6dac6b1c2ef5d2722f6b41d2d9af"
+    },
+    "frontend-format-after-docs.log": {
+      "path": "artifacts/merge-audit-2026-12-01/frontend-format-after-docs.log",
+      "sha256": "88e53d0038e264a8fdff05b9981e6558f7671a5eed6e67658d5969646a3991f2"
+    },
+    "frontend-dependencies.log": {
+      "path": "artifacts/merge-audit-2026-12-01/frontend-dependencies.log",
+      "sha256": "bf9d256d95dce70305db411778e830829fd7d47be8cf4d386653038ad54d282f"
+    },
+    "coverage-summary.log": {
+      "path": "artifacts/merge-audit-2026-12-01/coverage-summary.log",
+      "sha256": "25ca1041576b8618fe09dad4176384418a7cb4a4fb1f991d92968d8bc52f9276"
+    },
+    "runtime-api-audit.log": {
+      "path": "artifacts/merge-audit-2026-12-01/runtime-api-audit.log",
+      "sha256": "f1196320f636a2775641e21f6ad121ef31a1c122ebfb9143f55f2a813ade9d63"
+    },
+    "runtime-rag-audit.log": {
+      "path": "artifacts/merge-audit-2026-12-01/runtime-rag-audit.log",
+      "sha256": "4371ed1738e27f55d0fa38c96f6ed27ecc17c753d887d3a20befddfcbd52488a"
+    },
+    "runtime-ere-audit.log": {
+      "path": "artifacts/merge-audit-2026-12-01/runtime-ere-audit.log",
+      "sha256": "25c4485a2526ad0c19b7021c6f882662deeb9ec2371032b916359304b228f40e"
+    },
+    "runtime-ml-audit.log": {
+      "path": "artifacts/merge-audit-2026-12-01/runtime-ml-audit.log",
+      "sha256": "773c1f0ea74d3b6b3863ef6792a300efeb6cd99626fc26391430e958581bd3e6"
+    },
+    "rag-cloud-build.log": {
+      "path": "artifacts/merge-audit-2026-12-01/rag-cloud-build.log",
+      "sha256": "31192b6e3eff7f826cefefd7fded5003fabd0eb3a8756d6d7d9449f8e801d5e4"
+    },
+    "ere-cloud-build.log": {
+      "path": "artifacts/merge-audit-2026-12-01/ere-cloud-build.log",
+      "sha256": "45491e6ed9ae99975cede735d789d6a17820856d1d3595ccec49bfd588c6268a"
+    }
+  },
+  "pulumi_previews": {
+    "mode": "preview --diff --non-interactive --refresh=false --suppress-outputs; current stored config, no apply",
+    "api": {
+      "updates": 3,
+      "unchanged": 48,
+      "replace": 0,
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-api-preview.log",
+        "sha256": "c8778029cafcbc21f170dbb8f8b9d524eed173fc986f7c7fde36fb8787a84d15"
+      }
+    },
+    "ere": {
+      "updates": 4,
+      "unchanged": 19,
+      "replace": 1,
+      "replacement": "pipeline-spec bucket object",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-ere-preview-retry.log",
+        "sha256": "df6bc93a97b650ec7b18e7a3c4de1fdcb588dd6f76338dd5f06b9c2b2c420985"
+      }
+    },
+    "web": {
+      "unchanged": 1,
+      "replace": 2,
+      "replacement": "local build and deploy commands",
+      "log": {
+        "path": "artifacts/merge-audit-2026-12-01/pulumi-web-preview.log",
+        "sha256": "197da455e8e8f688e38cbe830c4181d7fa7f1c14fe19a3f3e3258ff2a40f4fd7"
+      }
+    }
+  },
+  "audit_setup_failures_retained": [
+    "baseline harness mounted at filesystem root; corrected before test collection",
+    "wrong external reranker evaluation schema; separate original 24-case diagnostic subsequently executed",
+    "ERE preview initially lacked local SDK; installed component lockfile and reran successfully",
+    "initial RAG probe used text instead of query; 422 retained, corrected probe succeeded",
+    "initial Ruff invocation accidentally used 0.12.1; actual CI pin 0.17.6 subsequently passed without code changes",
+    "documentation backup hit Windows long path during first attempt; original backups used to resume, immutable experiment files restored",
+    "First storage probe tried direct route lookup against the current nested router representation; corrected to actual ASGI HTTP, without code changes."
+  ],
+  "paid_provider_validation": "No new Jev or Vertex calls; original same-candidate Phase 7 receipts remain authoritative for known durable budget failure.",
+  "negative_probes": {
+    "confirmed_failure_modes": 5,
+    "receipt": "targeted-probes.json",
+    "counting": "Excluded from passing functional total."
+  }
+}

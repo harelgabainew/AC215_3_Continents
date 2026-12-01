@@ -73,7 +73,7 @@ def fred_get(url, *, params, **kwargs):
 
 
 def replay_pipeline(case, monkeypatch):
-    monkeypatch.setattr("antagonist_api.observations.httpx.get", fred_get)
+    monkeypatch.setattr("antagonist_api.observations.observation_get", fred_get)
     provider = RecordedProvider(case)
     pipeline = ArgumentPipeline(
         retriever=RecordedRetrieval(case),

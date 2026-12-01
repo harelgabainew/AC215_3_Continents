@@ -116,8 +116,9 @@ type RequestOptions = Omit<RequestInit, 'headers'> & {
 async function withToken(
   options: RequestOptions,
   getToken: TokenProvider,
+  signal: AbortSignal,
 ): Promise<RequestOptions> {
-  const token = await getToken();
+  const token = await abortable(getToken(), signal);
   if (!token) {
     notifySessionExpired();
     throw new ApiError(SESSION_EXPIRED_MESSAGE, 401);
@@ -126,6 +127,27 @@ async function withToken(
     ...options,
     headers: { ...options.headers, Authorization: `Bearer ${token}` },
   };
+}
+
+async function abortable<T>(
+  pending: Promise<T>,
+  signal: AbortSignal,
+): Promise<T> {
+  if (signal.aborted) {
+    // A provider may abort synchronously while returning a rejected promise.
+    void pending.catch(() => {});
+    signal.throwIfAborted();
+  }
+  let cancel = () => {};
+  const cancelled = new Promise<never>((_, reject) => {
+    cancel = () => reject(signal.reason);
+    signal.addEventListener('abort', cancel, { once: true });
+  });
+  try {
+    return await Promise.race([pending, cancelled]);
+  } finally {
+    signal.removeEventListener('abort', cancel);
+  }
 }
 
 export async function request(
@@ -145,7 +167,9 @@ export async function request(
   try {
     // Without a sign-in gate the request starts synchronously, as before.
     const getToken = getTokenProvider();
-    const init = getToken ? await withToken(options, getToken) : options;
+    const init = getToken
+      ? await withToken(options, getToken, controller.signal)
+      : options;
     controller.signal.throwIfAborted();
     const response = await fetch(apiUrl(path), {
       ...init,

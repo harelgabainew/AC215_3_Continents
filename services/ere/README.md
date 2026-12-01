@@ -21,13 +21,13 @@ sum(target coefficients); unstable AR dynamics or denominator <= 1e-6 withhold
 it. Its sign is not a correlation coefficient, causal proof, significance result
 or forecast validation. No factual verdict changes on failure. Two concurrent
 fits and bounded acquisition protect the service. See
-[validation](../../docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md) and
+[validation](../../docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md) and
 [rollout](../../infra/runbooks/phase6-model-rollout.md); v3 is not cloud-deployed.
 
 **MS4 status, November 21:** Discussion Live reuses this frozen diagnostic after
 eligible factual gates; two real-provider local discussion cases reached it.
 No new MS4 temporal/predictive improvement has been trained, evaluated or promoted.
-See [W5 and its remaining scientific work](../../docs/milestones/ms4/STATUS_MS4.md).
+See [W5 and its remaining scientific work](../../docs/milestones/ms4/documents/STATUS_MS4.md).
 
 The existing v1 service loads one hash-verified report produced by the
 [offline ERE runner](../../ml/README.md#offline-ere-pilot), either locally or in

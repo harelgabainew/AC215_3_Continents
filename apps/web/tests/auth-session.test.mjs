@@ -183,14 +183,15 @@ test('cancellation and deadlines still apply while the token is pending', async 
   const controller = new AbortController();
   const cancelled = submitSingleClaim(REFERENCE_CLAIM, controller.signal);
   controller.abort();
-  release();
   await assert.rejects(cancelled, { name: 'AbortError' });
+  release();
 
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const timedOut = checkReadiness(signal());
   t.mock.timers.tick(READINESS_TIMEOUT_MS);
-  release();
   await assert.rejects(timedOut, ApiTimeoutError);
+  release();
+  await Promise.resolve();
   assert.equal(fetchMock.mock.callCount(), 0);
 });
 

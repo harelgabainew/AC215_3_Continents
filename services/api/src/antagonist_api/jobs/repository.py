@@ -148,6 +148,15 @@ class JobRepository:
                     preparation_approved=False, source_revisions={}, source_context={}, receipts={}, actions={},
                     preparation_generation_limit=self.settings.preparation_generation_calls,
                     budget_limits={**BUDGETS, "generation_calls": self.settings.preparation_generation_calls + 3})
+                # Bound new jobs by their actual source count, then protect the
+                # three report prompts. The old flat 250k envelope was exhausted
+                # by a normal five-source run before its cases could be written.
+                # Persist the policy; old jobs and every daily counter stay intact.
+                report_cap = int(self.manifest["configuration"]["DISCUSSION_GENERATION_CONTEXT_TOKENS"])
+                job["budget_policy_version"] = "source-and-reports-1"
+                job["budget_limits"]["input_tokens"] += (len(request.sources) - 1) * 100000
+                if self.settings.synthesis_enabled and not request.facts_only:
+                    job["budget_limits"]["input_tokens"] += 3 * report_cap
                 if request.evidence_first:
                     # The old allowance covers the initial pipeline and reports.
                     # Add a bounded envelope for one proposal per source plus
@@ -331,6 +340,17 @@ class JobRepository:
             exceeds = False
             if job.get("budget_exhausted") and not finish:
                 raise JobError("BUDGET_EXHAUSTED")
+            if (not finish and job.get("budget_policy_version") == "source-and-reports-1"
+                    and lease["stage"] not in {"support", "oppose", "arbiter"}
+                    and job["synthesis_enabled"] and not job["request"].get("facts_only")):
+                remaining_roles = sum(s["id"] in {"support", "oppose", "arbiter"}
+                    and s["status"] == "pending" for s in job["stages"])
+                config = job["runtime_manifest"]["configuration"]
+                for metric, cap in (("input_tokens", int(config["DISCUSSION_GENERATION_CONTEXT_TOKENS"])),
+                        ("output_tokens", int(config["DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS"]))):
+                    if job["usage"].get(metric, 0) + delta.get(metric, 0) + remaining_roles * cap > job["budget_limits"][metric]:
+                        recovery = lease["stage"].removeprefix("verify:") in job.get("recovery_originals", {})
+                        raise JobError("RECOVERY_REPORT_BUDGET_RESERVED" if recovery else "REPORT_BUDGET_RESERVED")
             if (not finish and job["request"].get("evidence_first")
                     and lease["stage"].startswith("verify:")
                     and lease["stage"].split(":", 1)[1] in job.get("recovery_originals", {})

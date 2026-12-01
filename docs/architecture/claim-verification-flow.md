@@ -1,6 +1,6 @@
 # Claim and argument verification
 
-**November 30 opt-in local addition:** [Claim preparation and clarification](claim-preparation-flow.md) adds a separate durable input/answer/execute path. Its [live acceptance remains open](../milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md); the default legacy flow and prior cloud observations below are unchanged.
+**November 30 opt-in local addition:** [Claim preparation and clarification](claim-preparation-flow.md) adds a separate durable input/answer/execute path. Its [live acceptance remains open](../milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md); the default legacy flow and prior cloud observations below are unchanged.
 
 The current flow is documented in [Argument verification](argument-verification-flow.md):
 one person's submission → Jev statements/context/links → per-claim RAG and typed

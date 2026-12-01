@@ -1,6 +1,6 @@
 # Phase 3 local evidence
 
-Start with the [implementation and validation report](../../PHASE3_IMPLEMENTATION_REPORT.md).
+Start with the [implementation and validation report](../../documents/PHASE3_IMPLEMENTATION_REPORT.md).
 This directory does not establish acceptance or publication.
 
 | Artifact | Meaning |

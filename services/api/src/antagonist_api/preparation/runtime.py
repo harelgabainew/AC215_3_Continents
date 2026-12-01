@@ -1,6 +1,7 @@
 """Separate durable Claim worker. Waiting for a user occupies no worker lease."""
 
 import hashlib
+import logging
 import os
 from datetime import datetime
 from pathlib import Path
@@ -18,13 +19,16 @@ from antagonist_ml.inference.preparation import VERSION
 from ..catalog import CATALOG
 from ..ere_client import EREClient, timeout_from_env
 from ..jobs.settings import DiscussionSettings
-from ..jobs.storage import FirestoreDocuments, SQLiteDocuments
+from ..jobs.storage import FirestoreDocuments, SQLiteDocuments, StoreUnavailable
+from ..logger import correlation_id_ctx, setup_logging
 from ..observations import ObservationClient, fred_vintage
 from ..orchestration.argument_gate import assess_relationships
 from ..orchestration.ere_adapter import enrich_relationships
 from ..orchestration.preparation import PreparationEngine
 from ..verification.quantitative_verifier import QuantitativeVerifier
 from .repository import PreparationError, PreparationRepository
+
+LOGGER = logging.getLogger(__name__)
 
 
 def configuration():
@@ -213,6 +217,11 @@ class PreparationWorker:
         except PreparationError:
             return False
         control = Control(self.repo, value, lease)
+        started = monotonic()
+        context_token = correlation_id_ctx.set(sid)
+        log_fields = dict(session_id=sid, revision=revision, work=value["work"],
+                          recovery_attempted=value.get("recovery_attempted", False))
+        LOGGER.info("claim_stage_started", extra=log_fields)
         stop = Event()
 
         def watch():
@@ -349,19 +358,35 @@ class PreparationWorker:
         finally:
             stop.set()
             watcher.join(timeout=2)
+            try:
+                current = self.repo.get(sid, owner)
+                LOGGER.info("claim_stage_finished", extra={**log_fields,
+                    "status": current["status"], "reason_code": current.get("error"),
+                    "usage": current["usage"], "duration_ms": round((monotonic()-started)*1000)})
+            except (PreparationError, StoreUnavailable):
+                LOGGER.warning("claim_stage_status_unavailable", extra=log_fields)
+            finally:
+                correlation_id_ctx.reset(context_token)
         return True
+
+
+def run_local(repo, worker, stop):
+    """One pass per queued session, sleeping only after no work was claimed."""
+    while not stop.is_set():
+        processed = 0
+        for sid, entry in repo.pending().items():
+            if entry["status"] in {"queued", "running"}:
+                processed += int(worker.run(sid, entry["owner"]))
+        if not processed:
+            stop.wait(2)
 
 
 def main():
     if os.getenv("CLAIM_PREPARATION_ENABLED", "false").lower() != "true":
         raise SystemExit("Claim preparation is disabled")
+    setup_logging("claim-worker")
     repo = repository_from_env()
-    worker = PreparationWorker(repo)
-    stop = Event()
-    while not stop.wait(2):
-        for sid, entry in repo.pending().items():
-            if entry["status"] in {"queued", "running"}:
-                worker.run(sid, entry["owner"])
+    run_local(repo, PreparationWorker(repo), Event())
 
 
 if __name__ == "__main__":

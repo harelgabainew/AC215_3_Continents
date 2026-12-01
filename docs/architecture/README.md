@@ -1,6 +1,6 @@
 # Architecture guides
 
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](../milestones/ms4/STATUS_MS4.md).
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](../milestones/ms4/documents/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.
 This does not change existing team assignments or the finished MS3 audit.
@@ -18,7 +18,7 @@ and Vertex MiniLM training remain unfinished.
 The November 21 local implementation adds a separate opt-in Discussion Live
 workflow under `discussion-1.0`, with durable jobs and source-owned nested
 argument results. Generated reports, hosted execution and operational acceptance
-have separate [release gates](../milestones/ms4/DISCUSSION_LIVE_INTEGRATION_PLAN.md).
+have separate [release gates](../milestones/ms4/documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md).
 
 | Guide | What it explains |
 |---|---|

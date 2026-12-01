@@ -1,0 +1,30 @@
+{
+  "saved_sessions": 49,
+  "retained_unchanged": 49,
+  "current_sessions": 49,
+  "services": {
+    "the-antagonist-api-1": {
+      "status": "running",
+      "health": "healthy",
+      "image": "sha256:ec0ada5c69c4f2ded335383bdadf5512193a6a22d9f5981db07466f450114bf8",
+      "runtime_sha256": "24cf89d09859e1e120a41014cecae5d7c54291fc65ed257050d830c1785149d2"
+    },
+    "the-antagonist-discussion_worker-1": {
+      "status": "running",
+      "health": "healthy",
+      "image": "sha256:ec0ada5c69c4f2ded335383bdadf5512193a6a22d9f5981db07466f450114bf8",
+      "runtime_sha256": "24cf89d09859e1e120a41014cecae5d7c54291fc65ed257050d830c1785149d2"
+    },
+    "the-antagonist-claim_preparation_worker-1": {
+      "status": "running",
+      "health": "no healthcheck",
+      "image": "sha256:ec0ada5c69c4f2ded335383bdadf5512193a6a22d9f5981db07466f450114bf8",
+      "runtime_sha256": "24cf89d09859e1e120a41014cecae5d7c54291fc65ed257050d830c1785149d2"
+    }
+  },
+  "http": {
+    "http://127.0.0.1:8002/api/v1/health": 200,
+    "http://127.0.0.1:8002/api/v1/preparations/capabilities": 200,
+    "http://127.0.0.1:5175": 200
+  }
+}

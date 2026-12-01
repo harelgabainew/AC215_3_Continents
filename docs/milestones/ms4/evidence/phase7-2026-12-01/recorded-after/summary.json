@@ -1,0 +1,86 @@
+{
+  "mode": "recorded outcomes; real routes/storage/worker",
+  "variant": "after",
+  "baseline_commit": "06bcd20067226560298e2a92f6a8362593bd65bc",
+  "cases": {
+    "discussion": {
+      "seconds": 1.5834477539992804,
+      "first_evidence_seconds": 0.24471952399926522,
+      "polling_seconds": 0,
+      "stages": [
+        {
+          "stage": "classify:post",
+          "seconds": 0.043876605999685125
+        },
+        {
+          "stage": "verify:post",
+          "seconds": 0.03690814899982797
+        },
+        {
+          "stage": "classify:a",
+          "seconds": 0.046553162000236625
+        },
+        {
+          "stage": "verify:a",
+          "seconds": 0.047125806000622106
+        },
+        {
+          "stage": "classify:b",
+          "seconds": 0.06343740899956174
+        },
+        {
+          "stage": "verify:b",
+          "seconds": 0.08469302699995751
+        },
+        {
+          "stage": "classify:c",
+          "seconds": 0.07992263699998148
+        },
+        {
+          "stage": "verify:c",
+          "seconds": 0.08811474800040742
+        },
+        {
+          "stage": "classify:d",
+          "seconds": 0.0893349110001509
+        },
+        {
+          "stage": "verify:d",
+          "seconds": 0.09108348300014768
+        },
+        {
+          "stage": "assemble",
+          "seconds": 0.18323104199953377
+        },
+        {
+          "stage": "support",
+          "seconds": 0.14865178099989862
+        },
+        {
+          "stage": "oppose",
+          "seconds": 0.15819063100025232
+        },
+        {
+          "stage": "arbiter",
+          "seconds": 0.14047573400057445
+        }
+      ],
+      "status": "partial",
+      "usage": {
+        "jev_calls": 14,
+        "output_tokens": 70
+      },
+      "result_sha256": "0ea34cf5d81f21ab7938efb4e0a479d0be9a6d024456771cfdafc55298cb010a"
+    },
+    "claim": {
+      "seconds": 0.0946206490007171,
+      "status": "completed",
+      "usage": {
+        "jev_calls": 1,
+        "output_tokens": 5
+      },
+      "polling_seconds": 0,
+      "result_sha256": "f4819e4272fc8ba58baa5bfafa3ab9ebe638957415afd0920a544a97a6eda527"
+    }
+  }
+}

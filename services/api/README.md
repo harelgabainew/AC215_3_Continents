@@ -9,9 +9,9 @@ once and retains genuinely unchanged facts/model receipts. New optional
 `claim-assessment-2`. Full fit diagnostics remain stored; agent packets omit only
 the bulky full report and redundant coverage ID arrays. The conservative context
 allowance is 131072, with existing request/output and financial limits preserved.
-See [Phase 6](../../docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md).
+See [Phase 6](../../docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md).
 
-**December 1 selected redesign:** [Option A - Finding first](../../docs/milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+**December 1 selected redesign:** [Option A - Finding first](../../docs/milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
 locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
 headlines, with short explanations and expandable evidence. Prompts are
 `discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
@@ -28,7 +28,7 @@ assessment capability for new sessions. Owner-protected
 facts survive unavailable/rejected prose; fingerprints prevent stale publication.
 Both flags default off and must match API/private-worker configuration. No new
 runtime dependencies or cloud resources are added. See the
-[implementation and validation report](../../docs/milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md).
+[implementation and validation report](../../docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
 
 **December 1 local correction:** `discussion-2.0` accepts `evidence_first: true`
 for initial ArgumentPipeline verification, followed by optional one-round recovery
@@ -37,12 +37,12 @@ advertises `single_claim_recovery: true`: new Claim sessions run ArgumentPipelin
 first in the existing preparation worker, then allow one optional `/recover`
 action. Completed evidence is retained server-side. Disabled preparation still
 uses `/analyze`; historical sessions remain available. See
-[Single Claim implementation and checks](../../docs/milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
+[Single Claim implementation and checks](../../docs/milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
 
 **Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](../../docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
 
 **MS4 publication:** Implemented behavior and remaining original-plan work are
-tracked in [the November 21 reconciliation](../../docs/milestones/ms4/STATUS_MS4.md). Published application `56a0c2d`
+tracked in [the November 21 reconciliation](../../docs/milestones/ms4/documents/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
@@ -82,7 +82,7 @@ See [local/cloud operations](../../infra/runbooks/discussion.md) and the
 The local Phase 3 candidate adds `/api/v1/preparations` with a separate durable
 worker. **Default off; acceptance remains open.** See the
 [flow](../../docs/architecture/claim-preparation-flow.md) and
-[validation report](../../docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md).
+[validation report](../../docs/milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md).
 The existing `/analyze` and Discussion routes remain available.
 
 Routes under that prefix: `GET /capabilities`, `POST /`, `GET /{id}`,

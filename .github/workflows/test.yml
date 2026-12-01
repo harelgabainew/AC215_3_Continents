@@ -193,6 +193,8 @@ jobs:
         run: |
           docker build --target runtime -f services/ere/Dockerfile -t antagonist-ere-runtime .
           docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-ere-runtime python /runtime-audit.py --component ere > artifacts/backend-coverage/runtime-audit-ere.json
+      - name: Scan ERE runtime and block fixable HIGH or CRITICAL vulnerabilities
+        run: python scripts/check_runtime_security.py antagonist-ere-runtime artifacts/backend-coverage/security-ere.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -246,6 +248,11 @@ jobs:
           docker run --rm --network none antagonist-ml-tests
           docker build --target runtime -f ml/Dockerfile -t antagonist-ml-runtime .
           docker run --rm --network none -v "$PWD/scripts/audit_runtime_artifacts.py:/runtime-audit.py:ro" antagonist-ml-runtime python /runtime-audit.py --component ml > artifacts/backend-coverage/runtime-audit-ml.json
+      - name: Scan runtime dependencies and block fixable HIGH or CRITICAL vulnerabilities
+        run: |
+          python scripts/check_runtime_security.py antagonist-api-runtime artifacts/backend-coverage/security-api.json
+          python scripts/check_runtime_security.py antagonist-rag-runtime artifacts/backend-coverage/security-rag.json
+          python scripts/check_runtime_security.py antagonist-ml-runtime artifacts/backend-coverage/security-ml.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

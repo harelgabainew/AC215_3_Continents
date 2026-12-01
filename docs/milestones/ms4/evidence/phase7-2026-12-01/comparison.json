@@ -1,0 +1,116 @@
+{
+  "live-before": {
+    "discussion:jev": {
+      "calls": 64,
+      "seconds": 18.32332111100459,
+      "failed": 0
+    },
+    "discussion:rag": {
+      "calls": 8,
+      "seconds": 1.0849060889986504,
+      "failed": 0
+    },
+    "discussion:fred": {
+      "calls": 14,
+      "seconds": 11.431012430997725,
+      "failed": 0
+    },
+    "discussion:ere": {
+      "calls": 3,
+      "seconds": 3.4985142509995057,
+      "failed": 0
+    },
+    "discussion:vertex": {
+      "calls": 1,
+      "seconds": 0.8048986900003001,
+      "failed": 1
+    },
+    "claim:jev": {
+      "calls": 11,
+      "seconds": 3.3046984590000648,
+      "failed": 0
+    },
+    "claim:rag": {
+      "calls": 2,
+      "seconds": 0.25020385599964357,
+      "failed": 0
+    },
+    "claim:fred": {
+      "calls": 4,
+      "seconds": 3.0337362049995136,
+      "failed": 0
+    },
+    "claim:ere": {
+      "calls": 1,
+      "seconds": 1.0135563880003247,
+      "failed": 0
+    },
+    "claim:vertex": {
+      "calls": 1,
+      "seconds": 19.723640116999377,
+      "failed": 0
+    }
+  },
+  "live-after": {
+    "discussion:jev": {
+      "calls": 64,
+      "seconds": 17.27330812999935,
+      "failed": 0
+    },
+    "discussion:rag": {
+      "calls": 8,
+      "seconds": 1.1508217260006859,
+      "failed": 0
+    },
+    "discussion:fred": {
+      "calls": 14,
+      "seconds": 13.855849220996788,
+      "failed": 0
+    },
+    "discussion:ere": {
+      "calls": 3,
+      "seconds": 3.4870246740001676,
+      "failed": 0
+    },
+    "discussion:vertex": {
+      "calls": 1,
+      "seconds": 0.615306841000347,
+      "failed": 1
+    },
+    "claim:jev": {
+      "calls": 11,
+      "seconds": 3.1996934270000565,
+      "failed": 0
+    },
+    "claim:rag": {
+      "calls": 2,
+      "seconds": 0.2745207800007847,
+      "failed": 0
+    },
+    "claim:fred": {
+      "calls": 4,
+      "seconds": 3.619324355000572,
+      "failed": 0
+    },
+    "claim:ere": {
+      "calls": 1,
+      "seconds": 1.185509173000355,
+      "failed": 0
+    },
+    "claim:vertex": {
+      "calls": 1,
+      "seconds": 30.40437467599986,
+      "failed": 0
+    }
+  },
+  "usage": {
+    "jev_calls": 150,
+    "vertex_attempts": 4,
+    "vertex_completed_provider_calls": 2,
+    "vertex_pre_network_job_budget_rejections": 2,
+    "vertex_cumulative_accounted_usd": 1.954713,
+    "vertex_remaining_usd": 3.045287,
+    "vertex_cap_usd": 5.0,
+    "accounting_note": "Includes conservative reservations for two calls blocked by the job before inference; not final billing or Jev cost."
+  }
+}

@@ -6,10 +6,10 @@ travels through Claim, per-comment Discussion, recovery, case coverage, agent
 context and the existing relationship panel. Recovery merges authoritative facts
 before refreshing affected model context. V1/v2 remain readable. RAG can reconstruct
 the checkpoint's original document representation for scoring; shadow retains
-original ordering. [Evidence and limits](../milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md)
+original ordering. [Evidence and limits](../milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md)
 separate local code from the still-older deployed cloud services.
 
-**December 1 selected redesign:** [Option A - Finding first](../milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+**December 1 selected redesign:** [Option A - Finding first](../milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
 locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
 headlines, with short explanations and expandable evidence. Prompts are
 `discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
@@ -17,7 +17,7 @@ regeneration; input, live evidence and optional recovery retain their flow.
 The earlier implementation notes below describe their dated versions. Not pushed
 or deployed.
 
-**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](../milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md)
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](../milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md)
 adds source-specific supporting/opposing cases, computed coverage, an arbiter
 comparison and a durable two-sentence Claim assessment. The evidence-first and
 optional recovery flow is preserved. Offline suites and bounded real-provider
@@ -28,15 +28,15 @@ deployed. Earlier dated status notes below retain their historical scope.
 **December 1 local flow correction:** With preparation enabled, new Claims run the
 existing ArgumentPipeline first inside a durable preparation session, then offer
 one optional recovery round. Disabled preparation uses `/analyze`. See
-[Single Claim recovery](../milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
+[Single Claim recovery](../milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
 Modern Discussion adds `evidence_first: true`: optional topic inference, original
 per-source verification, evidence assembly, optional one-round recovery, then roles.
-Historical jobs retain their old flow and runtime fingerprint. See [the correction record](../milestones/ms4/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+Historical jobs retain their old flow and runtime fingerprint. See [the correction record](../milestones/ms4/documents/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
 This local change has not been pushed or deployed.
 
 **Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. No deployment or publication is implied.
 
-**November 30 opt-in local addition:** [Claim preparation and clarification](claim-preparation-flow.md) adds a separate durable input/answer/execute path. Its [live acceptance remains open](../milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md); the default legacy flow and prior cloud observations below are unchanged.
+**November 30 opt-in local addition:** [Claim preparation and clarification](claim-preparation-flow.md) adds a separate durable input/answer/execute path. Its [live acceptance remains open](../milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md); the default legacy flow and prior cloud observations below are unchanged.
 
 **Implemented · reconciled November 12, 2026 · contract 0.10.0.** Cloud observations
 below are from November 11, not a new deployment or health check. See the

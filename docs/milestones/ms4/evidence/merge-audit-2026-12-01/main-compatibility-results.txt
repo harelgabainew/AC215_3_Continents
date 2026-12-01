@@ -1,0 +1,97 @@
+=================================== FAILURES ===================================
+_____________ test_published_schema_enum_vocabularies_are_complete _____________
+tests/unit/test_claim_contracts.py:991: in test_published_schema_enum_vocabularies_are_complete
+    assert set(schema_enum(definition, field)) == values, (definition, field)
+E   AssertionError: ('VerificationCheck', 'kind')
+E   assert {'change', 'c...low', 'value'} == {'change', 'c...oss', 'value'}
+E     
+E     Extra items in the left set:
+E     'range_low'
+E     'range_high'
+E     Use -v to get more diff
+__________ test_source_classification_keeps_emoji_and_does_not_verify __________
+tests/unit/test_discussion_domain.py:267: in test_source_classification_keeps_emoji_and_does_not_verify
+    item = classify_source(body, 2, choose)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ml/src/antagonist_ml/inference/discussion_classification.py:395: in classify_source
+    validate_input(discussion)
+ml/src/antagonist_ml/inference/discussion_classification.py:44: in validate_input
+    raise ValueError("Discussion requires only main_post, comments, reference_date, time_zone")
+E   ValueError: Discussion requires only main_post, comments, reference_date, time_zone
+_ test_unsupported_scope_or_form_is_reported_without_a_claim[decisions2-single] _
+tests/unit/test_grounding_compiler_branches.py:240: in test_unsupported_scope_or_form_is_reported_without_a_claim
+    assert compiled_for(decisions=decisions) == {
+E   AssertionError: assert {'claim': Non..._calculation'} == {'claim': Non...ported_scope'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'reason': 'calculation_not_supported'} != {'reason': 'single'}
+E     {'status': 'unsupported_calculation'} != {'status': 'unsupported_scope'}
+E     Use -v to get more diff
+_ test_clean_selection_is_eligible_and_a_non_constructed_one_reports_its_reason _
+tests/unit/test_grounding_compiler_branches.py:577: in test_clean_selection_is_eligible_and_a_non_constructed_one_reports_its_reason
+    assert issues(eligibility(scope, frame, request)) == [("no_schema", "unsupported_scope")]
+E   AssertionError: assert [('unsupporte...orted_scope')] == [('no_schema'...orted_scope')]
+E     
+E     At index 0 diff: ('unsupported_scope', 'unsupported_scope') != ('no_schema', 'unsupported_scope')
+E     Use -v to get more diff
+_____________ test_every_test_file_is_in_exactly_one_lane_or_list ______________
+tests/unit/test_test_lanes.py:14: in test_every_test_file_is_in_exactly_one_lane_or_list
+    assert test_lanes.problems(ROOT) == []
+E   AssertionError: assert ['tests/ml/te... but missing'] == []
+E     
+E     Left contains one more item: 'tests/ml/test_ere_multivariate.py: listed in a lane but missing'
+E     Use -v to get more diff
+____________ test_exact_five_job_envelope_and_all_usage_accumulate _____________
+tests/integration/test_discussion_validation_continuation.py:101: in test_exact_five_job_envelope_and_all_usage_accumulate
+    submit(api, 6)
+tests/integration/test_discussion_validation_continuation.py:45: in submit
+    return api.create("evaluation", DiscussionRequest(main_post={"id": "post", "author": "A", "text": "A policy preference."}), f"release-case-{number}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/jobs/repository.py:163: in create
+    return self.documents.transact([key, "admission"], change)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/jobs/storage.py:80: in transact
+    writes, result = change(deepcopy(values))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/jobs/repository.py:121: in change
+    raise JobError("DISCUSSION_DAILY_LIMIT", 429,
+E   antagonist_api.jobs.repository.JobError: DISCUSSION_DAILY_LIMIT
+
+During handling of the above exception, another exception occurred:
+tests/integration/test_discussion_validation_continuation.py:100: in test_exact_five_job_envelope_and_all_usage_accumulate
+    with pytest.raises(JobError, match="DISCUSSION_CAPACITY"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'DISCUSSION_CAPACITY'
+E    Input: 'DISCUSSION_DAILY_LIMIT'
+__ test_explicit_supersession_keeps_history_counters_and_finite_new_envelope ___
+tests/integration/test_discussion_validation_continuation.py:208: in test_explicit_supersession_keeps_history_counters_and_finite_new_envelope
+    submit(api, 6)
+tests/integration/test_discussion_validation_continuation.py:45: in submit
+    return api.create("evaluation", DiscussionRequest(main_post={"id": "post", "author": "A", "text": "A policy preference."}), f"release-case-{number}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/jobs/repository.py:163: in create
+    return self.documents.transact([key, "admission"], change)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/jobs/storage.py:80: in transact
+    writes, result = change(deepcopy(values))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+services/api/src/antagonist_api/jobs/repository.py:121: in change
+    raise JobError("DISCUSSION_DAILY_LIMIT", 429,
+E   antagonist_api.jobs.repository.JobError: DISCUSSION_DAILY_LIMIT
+
+During handling of the above exception, another exception occurred:
+tests/integration/test_discussion_validation_continuation.py:207: in test_explicit_supersession_keeps_history_counters_and_finite_new_envelope
+    with pytest.raises(JobError, match="DISCUSSION_CAPACITY"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E    Regex: 'DISCUSSION_CAPACITY'
+E    Input: 'DISCUSSION_DAILY_LIMIT'
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /app/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+7 failed, 5300 passed, 1 warning in 116.79s (0:01:56)

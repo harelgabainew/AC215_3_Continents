@@ -16,6 +16,7 @@ from antagonist_ml.periods import observation_groups
 from .catalog import CATALOG, valid_value
 from .errors import DependencyUnavailable
 from .logger import elapsed_ms
+from .observation_transport import get as observation_get
 
 LOGGER = logging.getLogger(__name__)
 # FRED's "today" (St. Louis). A realtime date after it is rejected with HTTP 400,
@@ -75,10 +76,15 @@ class ObservationClient:
         self.request_count += 1
         if self.before_request is not None:
             self.before_request()
-        return httpx.get(
+        # Accounting can itself take time; recompute before opening the socket.
+        remaining = self.deadline - monotonic() if self.deadline is not None else 30
+        if remaining <= 0:
+            raise DependencyUnavailable("The observation acquisition budget was exceeded.")
+        return observation_get(
             "https://api.stlouisfed.org/fred/series/observations",
             params=params,
             timeout=min(30, remaining),
+            cancel_event=self.cancel_event,
         )
 
     def observations(self, claim: ClaimSpec) -> list[Observation]:

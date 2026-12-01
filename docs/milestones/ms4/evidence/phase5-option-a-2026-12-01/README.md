@@ -16,4 +16,4 @@ receipts are retained locally under `artifacts/option-a-live-verified/` and
 `artifacts/option-a-visual/`. The original cumulative ledger was preserved;
 `budget-summary.json` reports its accounting, not final provider billing.
 
-See [implementation and limits](../../PHASE5_OPTION_A_IMPLEMENTATION.md).
+See [implementation and limits](../../documents/PHASE5_OPTION_A_IMPLEMENTATION.md).

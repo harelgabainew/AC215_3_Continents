@@ -15,7 +15,7 @@ Claim preparation and its existing dispatch/provider prerequisites. Configuratio
 tests verify matching values and rejected incomplete settings. No stack config
 was changed and no preview/apply was run for Phase 5. Dockerfiles/dependencies are
 unchanged; publish tested API/frontend images together with generated contracts.
-See the [local validation report](../../../docs/milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md).
+See the [local validation report](../../../docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
 
 Optional Discussion infrastructure is documented in the
 [Discussion operations runbook](../../../infra/runbooks/discussion.md). It is

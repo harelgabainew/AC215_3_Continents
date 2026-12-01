@@ -4,6 +4,9 @@
 # reranker, ingest.py and so on does not re-download it. `runtime` adds all the
 # service code on top of `deps`.
 FROM python:3.14-slim AS deps
+# Refresh distro security fixes; runtime installs use uv, not global pip/setuptools.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && python -m pip uninstall -y pip setuptools
 COPY --from=ghcr.io/astral-sh/uv:0.12.16 /uv /bin/uv
 WORKDIR /app
 ENV UV_PROJECT_ENVIRONMENT=/app/.venv

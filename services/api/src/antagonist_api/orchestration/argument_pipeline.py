@@ -19,6 +19,7 @@ from ..catalog import CATALOG, POLICY
 from ..ere_client import EREClient, timeout_from_env
 from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient, JevSession
+from ..jobs.repository import JobError
 from ..observations import ObservationClient, fred_vintage
 from ..retrieval import SeriesRetriever
 from ..verification.quantitative_verifier import (
@@ -127,11 +128,13 @@ class ArgumentPipeline:
                 ) from None
             raw = graph.model_dump(mode="json")
             for node in raw["statements"]:
-                check_budget()
                 record = dict(
                     statement_id=node["id"], status="needs_clarification", reason=""
                 )
                 try:
+                    # A later deadline must not discard already completed facts.
+                    # Remaining statements receive their own unavailable result.
+                    check_budget()
                     if (
                         node["assertion_mode"] != "asserted"
                         or node["statement_type"] != "historical_numeric"
@@ -218,6 +221,12 @@ class ArgumentPipeline:
                                 )
                 except DependencyUnavailable as exc:
                     record.update(status="provider_error", reason=str(exc))
+                except JobError as exc:
+                    # A provider allowance can stop one subclaim after another
+                    # has completed. Lease loss and cancellation still propagate.
+                    if exc.code not in {"BUDGET_EXHAUSTED", "RECOVERY_REPORT_BUDGET_RESERVED", "REPORT_BUDGET_RESERVED"}:
+                        raise
+                    record.update(status="provider_error", reason="The provider allowance for this analysis is exhausted.")
                 except (ValueError, KeyError, TypeError, IndexError, ValidationError):
                     # Model ambiguity is not a false statement; never expose provider payloads.
                     record.update(

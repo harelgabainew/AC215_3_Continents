@@ -41,7 +41,7 @@ services:
         condition: service_completed_successfully
     environment:
       CHROMA_URL: http://chroma:8000
-      RERANKER_MODE: ${RERANKER_MODE:-active}
+      RERANKER_MODE: ${RERANKER_MODE:-shadow}
       RERANKER_MODEL_PATH: ${RERANKER_MODEL_PATH:-/app/artifacts/series-reranker-v1}
     volumes:
       - hf-cache:/root/.cache/huggingface

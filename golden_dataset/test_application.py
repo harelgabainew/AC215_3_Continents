@@ -59,7 +59,7 @@ def application(monkeypatch):
         return httpx.Response(200, json=body, request=httpx.Request("GET", url))
 
     monkeypatch.setattr(httpx, "post", search)
-    monkeypatch.setattr(httpx, "get", observations)
+    monkeypatch.setattr("antagonist_api.observations.observation_get", observations)
     return TestClient(create_app(AnalysisPipeline(observations=ObservationClient(api_key="offline-test"))))
 
 

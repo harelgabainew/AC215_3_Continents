@@ -7,7 +7,7 @@ reranker shadow have not been deployed. Existing dated receipts below are retain
 
 ## December 1 candidate: evidence-first recovery and Phase 5
 
-The [branch readiness record](../../docs/milestones/ms4/PHASE5_BRANCH_READINESS.md)
+The [branch readiness record](../../docs/milestones/ms4/documents/PHASE5_BRANCH_READINESS.md)
 covers the local candidate, not a cloud deployment. The existing API Pulumi
 program supplies `phase5ReportsEnabled` and `claimAssessmentEnabled` to both
 the API and private worker. Both default to false. Claim assessment also needs

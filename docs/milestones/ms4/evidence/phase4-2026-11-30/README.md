@@ -3,7 +3,7 @@
 Local candidate; no publication, cloud apply or live-provider validation. Harel
 requested offline validation. Test providers are controlled; these screenshots
 show the real application rendering repository/worker snapshots, not live model
-answers. See [implementation and limitations](../../PHASE4_IMPLEMENTATION_REPORT.md).
+answers. See [implementation and limitations](../../documents/PHASE4_IMPLEMENTATION_REPORT.md).
 
 | Gate | Final result | Record |
 |---|---|---|

@@ -7,7 +7,7 @@ dependencies = [
     "chromadb==1.5.9",
     "fastapi==0.142.2",
     # pillow and torchvision: imported by the EmbeddingGemma 2 loader, even for text only.
-    "pillow==12.3.0",
+    "pillow==13.0.0",
     "sentence-transformers==6.1.0",
     "torch==2.13.0",
     "torchvision",  # the version matching torch 2.13 is pinned in uv.lock

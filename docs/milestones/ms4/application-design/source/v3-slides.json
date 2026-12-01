@@ -1,0 +1,278 @@
+[
+  {
+    "title": "Application design",
+    "subtitle": "The Antagonist | MS4 release",
+    "kind": "cover",
+    "body": "From noisy economic arguments to inspectable facts, two evidence-grounded cases and a careful assessment.",
+    "cards": [
+      [
+        "01-02",
+        "Clearer input and evidence"
+      ],
+      [
+        "03-05",
+        "Grounding, recovery and cases"
+      ],
+      [
+        "06-07",
+        "Model context and durable execution"
+      ]
+    ],
+    "notes": "New December 1 deck. Earlier decks are preserved. This deck covers the implemented branch and release hardening. Hosted activation is tracked separately in RELEASE_RECORD.md. Sources: docs/milestones/ms4/documents/CHANGE_SUMMARY.md; MS4_EXECUTION_PLAN.md."
+  },
+  {
+    "title": "One front door, two flows",
+    "subtitle": "1 | User interface and interaction",
+    "cards": [
+      [
+        "Your input",
+        "Claim: paste one argument.\nDiscussion: paste up to five contributions.\nLoad an editable example."
+      ],
+      [
+        "Claims & evidence",
+        "Start analysis immediately.\nShow progress and independent facts.\nExpand organized evidence."
+      ],
+      [
+        "Assessment",
+        "Claim: a concise finding.\nDiscussion: arbiter first, then the two cases.\nInspect cited sources."
+      ]
+    ],
+    "notes": "Editable screen-structure diagrams, not screenshots. The approved white workspace and evidence-first navigation remain. No mandatory pre-analysis review page. Sources: apps/web/features/workspace; PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md; PHASE5_OPTION_A_IMPLEMENTATION.md."
+  },
+  {
+    "title": "Evidence stays visible",
+    "subtitle": "1 | Recovery happens after the first analysis",
+    "cards": [
+      [
+        "Completed checks",
+        "Keep supported and refuted results.\nKeep exact observations and provenance.\nA failed neighbor does not erase a fact."
+      ],
+      [
+        "Unresolved checks",
+        "Explain the specific missing context or failure.\nOffer one optional recovery round.\nContinue with available evidence."
+      ]
+    ],
+    "footer": "A clarification changes an interpretation; it does not rewrite the original author's intent.",
+    "notes": "New late-deadline and provider-budget regression tests preserve completed facts. Ownership/lease cancellation still stops execution. Source: services/api/src/antagonist_api/orchestration/argument_pipeline.py; tests/integration/test_argument_pipeline.py; SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md."
+  },
+  {
+    "title": "A shared verification pipeline",
+    "subtitle": "2 | Solution architecture",
+    "kind": "flow",
+    "cards": [
+      [
+        "1 | Extract",
+        "Jev identifies source-owned statements and asserted links."
+      ],
+      [
+        "2 | Retrieve",
+        "RAG ranks FRED metadata; exact IDs and reviewed aliases retain priority."
+      ],
+      [
+        "3 | Ground",
+        "Typed checks validate measure, operation, dates and units."
+      ],
+      [
+        "4 | Verify",
+        "Fetch exact FRED observations; calculate each factual result."
+      ],
+      [
+        "5 | Explain",
+        "Factual gates | eligible ERE context | cited assessments."
+      ]
+    ],
+    "footer": "Claim and each Discussion comment use the same factual boundaries; their API lifecycles remain separate.",
+    "notes": "Sources: docs/architecture/argument-verification-flow.md; discussion-verification-flow.md; packages/contracts/README.md. Production does not import experiments or golden answer specifications. Ranking scores are not truth probabilities."
+  },
+  {
+    "title": "Cloud services with clear boundaries",
+    "subtitle": "3 | Technical architecture and deployment",
+    "cards": [
+      [
+        "Browser + Firebase",
+        "Static web delivery.\nGoogle sign-in and API allowlist.\nNo provider keys in the browser."
+      ],
+      [
+        "API + durable worker",
+        "Claim and Discussion endpoints.\nFirestore, Cloud Tasks and leases.\nPrivate worker; preserved receipts."
+      ],
+      [
+        "Evidence services",
+        "Private RAG + Chroma metadata.\nFRED observations on demand.\nPrivate ERE; Vertex for prose."
+      ]
+    ],
+    "footer": "Pulumi manages the existing services, identities, queue and stores. No database or service rename.",
+    "notes": "Jev uses its configured API key; Vertex uses the Google project identity. These are separate provider accounts. Chroma VM has no public IP and admits tagged workloads. Sources: services/api/pulumi; services/data/pulumi; services/ere/pulumi; apps/pulumi; current-technical-architecture.md."
+  },
+  {
+    "title": "Grounding asks for the right context",
+    "subtitle": "4 | Components and contracts",
+    "cards": [
+      [
+        "Improve what the system can resolve",
+        "Typed compiler stays synchronized with Jev outputs.\nBounded retrieval/proposal recovery.\nFull-interval highest/lowest operations."
+      ],
+      [
+        "Ask only when context is missing",
+        "Missing date or intended measure.\nAmbiguous interpretation.\nSeparate unsupported calculations, missing data and outages."
+      ]
+    ],
+    "footer": "A better prompt cannot replace a missing numerical operation or missing observations.",
+    "notes": "The inflation headline contains two separate checks: year-over-year change and highest-since range. Range checks inspect the full required interval. Sources: PHASE3_IMPLEMENTATION_REPORT.md; PHASE3_GROUNDING_FAILURE_REGISTER.md; packages/contracts/src/antagonist_contracts/preparation.py."
+  },
+  {
+    "title": "Relationships get model context",
+    "subtitle": "4 | ERE integration",
+    "cards": [
+      [
+        "Fit the eligible relationship",
+        "Passed factual prerequisites.\nUp to three source-owned predictors.\nLevels/changes, lag selection and controls."
+      ],
+      [
+        "Expose inspectable results",
+        "Model equations and diagnostics.\nValidated long-run estimates.\nFitted periods and reproducibility IDs."
+      ]
+    ],
+    "footer": "In-sample predictor selection is neither proof of causation nor a validated forecast.",
+    "notes": "Teammate comparison target: 8787e1dd495e06fa63675d3421c25e0ad60bbc19. Integration preserves legacy v1/v2 readers and frozen bundle resources. Missing terminal stock observations remain missing. Sources: PHASE6_IMPLEMENTATION_REPORT.md; ml/src/antagonist_ml/ere/multivariate.py; tests/ml/test_ere_multivariate.py."
+  },
+  {
+    "title": "Reranking remains a measured experiment",
+    "subtitle": "4 | Retrieval quality and observability",
+    "cards": [
+      [
+        "9 / 22",
+        "Baseline top-1 on the scored subset."
+      ],
+      [
+        "12 / 22",
+        "Active reranking top-1 in the same diagnostic."
+      ],
+      [
+        "5 gains | 2 losses",
+        "The mixed result supports shadow operation and further evaluation."
+      ]
+    ],
+    "footer": "24-case diagnostic, with 22 scored examples. This is not independent acceptance or a truth score.",
+    "notes": "Actual exported weights and runtime compatibility were tested. Preserve metadata identity and exact-ID/alias priority. Shadow mode records proposed order without applying it. Sources: PHASE6_IMPLEMENTATION_REPORT.md; MERGE_READINESS_AUDIT.md A06; evidence/merge-audit-2026-12-01/reranker-summary.json. The result does not justify active promotion."
+  },
+  {
+    "title": "Cases carry the facts and their limits",
+    "subtitle": "4 | Supporting case, opposing case and arbiter",
+    "cards": [
+      [
+        "Supporting / opposing",
+        "Receive their source-owned arguments.\nInclude factual failures and unresolved checks.\nUse eligible ERE context with its limits."
+      ],
+      [
+        "Arbiter assessment",
+        "Compare both cases with the evidence.\nExplain common ground and disagreements.\nKeep citations and avoid a forced winner."
+      ]
+    ],
+    "footer": "Stance, opinion and inflammatory tone are separate labels. A hostile comment can still contain a checkable fact.",
+    "notes": "Computed coverage has explicit denominators. Generated prose is constrained by schema, citations and semantic guards. A rejected model answer stays rejected; it is not silently presented as verified. Sources: PHASE5_IMPLEMENTATION_REPORT.md; services/api/src/antagonist_api/discussion/generation.py; packages/contracts/src/antagonist_contracts/discussion.py."
+  },
+  {
+    "title": "Durable work without lost evidence",
+    "subtitle": "5 | Execution, latency and failure handling",
+    "cards": [
+      [
+        "Work survives navigation",
+        "Persisted sessions and stage checkpoints.\nOwner-scoped reads and continuation.\nIdempotency and lease protection."
+      ],
+      [
+        "Bounded, responsive processing",
+        "Remove avoidable local polling delay.\nOffload blocking request storage.\nHonor token and FRED deadlines."
+      ],
+      [
+        "Protect completed work",
+        "Source-sized job allowances.\nReserve room for all three reports.\nPreserve counters and earlier facts."
+      ]
+    ],
+    "notes": "Phase 7 reduces avoidable worker waits; provider latency and model quality are separate. No unbounded submission concurrency or cloud spending bypass. Sources: PHASE7_LATENCY_REPORT.md; jobs/repository.py; test_worker_latency.py; RELEASE_RECORD.md."
+  },
+  {
+    "title": "Regression checks cover the stack",
+    "subtitle": "6 | Testing and evaluation",
+    "cards": [
+      [
+        "5,520 API checks",
+        "Contracts, grounding, verification, jobs and recorded end-to-end cases."
+      ],
+      [
+        "78 browser checks",
+        "Desktop and mobile flows; four explicit opt-in skips."
+      ],
+      [
+        "121 ERE | 115 RAG",
+        "Model/service tests and retrieval. Real weights checked separately."
+      ]
+    ],
+    "footer": "Counts identify local runs. Full final-source CI and hosted receipts are recorded in the release record.",
+    "notes": "The final API run includes the gzip and release-security regression tests. Do not treat fixture checks as real-provider or cloud execution. Corrected live Claim verified both PCE/INDPRO facts and assessment; full Discussion exposed a transient FRED failure and a rejected arbiter wording. Every failed attempt remains in raw evidence. Source: RELEASE_RECORD.md."
+  },
+  {
+    "title": "Deploy the tested revision",
+    "subtitle": "6 | Release safeguards",
+    "kind": "flow",
+    "cards": [
+      [
+        "1 | Validate",
+        "Full Tests on the exact current-main commit."
+      ],
+      [
+        "2 | Prepare",
+        "Preview Pulumi. Drain active old-version work."
+      ],
+      [
+        "3 | Deploy",
+        "Compatible ERE, API, worker and web; then activate new flags."
+      ],
+      [
+        "4 | Verify",
+        "Hosted Claim/Discussion, private services, digests and correlated logs."
+      ]
+    ],
+    "footer": "A successful deploy job is not proof that the user-facing analysis works.",
+    "notes": "Exact-SHA CI gate rejects stale main, failed/cancelled runs and scoped PR checks. Existing volumes, Firestore counters, bundle and previous revisions are rollback assets. Reranker activation is independent and remains shadow. Sources: scripts/require_release_ci.py; infra/runbooks/phase6-model-rollout.md; RELEASE_RECORD.md."
+  },
+  {
+    "title": "A maintainable, reviewable repository",
+    "subtitle": "7 | Organization and reproducibility",
+    "cards": [
+      [
+        "Documentation",
+        "MS4 Markdown collected under documents/.\nRoot index and a change summary.\nDated audits and earlier decks preserved."
+      ],
+      [
+        "Shared boundaries",
+        "Shared contracts generate schemas and browser types.\nRuntime guards match.\nComponent locks and container builds."
+      ],
+      [
+        "Security and logging",
+        "Apply available dependency fixes.\nGate fixable backend vulnerabilities.\nRetain unfixed findings for review."
+      ]
+    ],
+    "footer": "No fabricated completion, silent golden-label changes or production imports from experiments.",
+    "notes": "User requested the README structure be preserved. The original audit remains immutable history, superseded by the follow-up release record. Unfixed distro/Chroma findings remain documented; they are not a clean-scan claim. Sources: documents/DOCUMENT_REGISTER.md; scripts/check_runtime_security.py; data/manifest.json."
+  },
+  {
+    "title": "Next validation priorities",
+    "subtitle": "Keep the product honest as coverage grows",
+    "cards": [
+      [
+        "Grounding and classification",
+        "Independent real-example acceptance.\nAmbiguous measures and context.\nSource stance and ownership."
+      ],
+      [
+        "Models and performance",
+        "Held-out ERE forecasting and uncertainty.\nBroader reranker evaluation.\nProvider latency and safe parallel work."
+      ],
+      [
+        "Release evidence",
+        "Track exact commits and CI.\nCheck actual hosted capabilities.\nReview residual security and operations."
+      ]
+    ],
+    "notes": "This release improves usability and reliability without claiming universal understanding, causal identification or independently validated accuracy. Harel remains the reviewer for product decisions. The finished MS3 audit is not reopened. Current deployment observations belong in RELEASE_RECORD.md, not inferred from source code."
+  }
+]

@@ -4,7 +4,7 @@ November 30 local deployment preparation. **Nothing in this runbook has been
 applied to the cloud.** Harel chose offline validation; the six-session provider
 batch is deferred. Do not activate provider checks as part of a local build.
 See [architecture](../../docs/architecture/discussion-preparation-flow.md) and
-[verification](../../docs/milestones/ms4/PHASE4_IMPLEMENTATION_REPORT.md).
+[verification](../../docs/milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md).
 
 ## Candidate and preview
 

@@ -1,3 +1,10 @@
 config:
   gcp:project: the-antagonist-513806
   antagonist-ere:bundleRun: "4640159590015565824"
+  # Activate the private service before the API starts requesting model context.
+  # The promoted frozen bundle remains available for old readers and rollback.
+  antagonist-ere:onDemand: true
+  antagonist-ere:modelContext: true
+  antagonist-ere:acquisitionTimeoutSeconds: 25
+  antagonist-ere:requestTimeout: 60s
+  antagonist-ere:memory: 1Gi

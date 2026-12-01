@@ -2,9 +2,11 @@
 
 import json
 import os
+from threading import Lock
 
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from antagonist_contracts.preparation import (
     ClaimRecoveryAction,
@@ -33,11 +35,14 @@ def install_preparation_routes(app, *, repository=None, enabled=None, settings=N
             settings.queue_project, settings.queue_location, settings.queue_name, settings.task_service_account)):
         raise ValueError("Hosted Claim preparation requires its authenticated dispatcher and worker")
     app.state.preparation_repository = repository
+    store_lock = Lock()
     router = APIRouter(prefix="/api/v1/preparations", tags=["preparations"])
 
     def repo():
         if app.state.preparation_repository is None:
-            app.state.preparation_repository = repository_from_env()
+            with store_lock:
+                if app.state.preparation_repository is None:
+                    app.state.preparation_repository = repository_from_env()
         return app.state.preparation_repository
 
     def owner(request):
@@ -110,14 +115,10 @@ def install_preparation_routes(app, *, repository=None, enabled=None, settings=N
 
     @router.post("", response_model=PreparationSession, status_code=202)
     async def create(request: Request):
-        uid = owner(request)
-        return public(
-            repo().create(
-                uid,
-                await body(request, PreparationRequest),
-                request.headers.get("Idempotency-Key"),
-            )
-        )
+        uid = await run_in_threadpool(owner, request)
+        parsed = await body(request, PreparationRequest)
+        return public(await run_in_threadpool(lambda: repo().create(
+            uid, parsed, request.headers.get("Idempotency-Key"))))
 
     @router.get("/{sid}", response_model=PreparationSession)
     def get(sid: str, request: Request):
@@ -126,54 +127,54 @@ def install_preparation_routes(app, *, repository=None, enabled=None, settings=N
 
     @router.post("/{sid}/answers", response_model=PreparationSession, status_code=202)
     async def answer(sid: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         parsed = await body(request, PreparationAnswer)
-        repo().answer(
-            sid, uid, parsed.model_dump(), request.headers.get("Idempotency-Key")
-        )
-        return public(repo().get(sid, uid))
+        def save():
+            repo().answer(sid, uid, parsed.model_dump(), request.headers.get("Idempotency-Key"))
+            return repo().get(sid, uid)
+        return public(await run_in_threadpool(save))
 
     @router.post("/{sid}/recover", response_model=PreparationSession, status_code=202)
     async def recover_claim(sid: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         parsed = await body(request, ClaimRecoveryAction)
-        return public(repo().start_recovery(sid, uid, parsed.expected_revision,
-            parsed.context, request.headers.get("Idempotency-Key")))
+        return public(await run_in_threadpool(lambda: repo().start_recovery(sid, uid, parsed.expected_revision,
+            parsed.context, request.headers.get("Idempotency-Key"))))
 
     @router.post("/{sid}/assessment", response_model=PreparationSession, status_code=202)
     async def assessment(sid: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         parsed = await body(request, PreparationAction)
-        return public(repo().start_assessment(sid, uid, parsed.expected_revision,
-            request.headers.get("Idempotency-Key")))
+        return public(await run_in_threadpool(lambda: repo().start_assessment(sid, uid, parsed.expected_revision,
+            request.headers.get("Idempotency-Key"))))
 
     @router.post("/{sid}/execute", response_model=PreparationSession, status_code=202)
     async def execute(sid: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         parsed = await body(request, PreparationAction)
-        return public(
+        return public(await run_in_threadpool(lambda:
             repo().queue_execution(
                 sid, uid, parsed.expected_revision, allow_partial=parsed.allow_partial
             )
-        )
+        ))
 
     @router.post("/{sid}/cancel", response_model=PreparationSession)
     async def cancel(sid: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         parsed = await body(request, PreparationAction)
-        return public(repo().cancel(sid, uid, parsed.expected_revision))
+        return public(await run_in_threadpool(lambda: repo().cancel(sid, uid, parsed.expected_revision)))
 
     @router.post("/{sid}/retry", response_model=PreparationSession, status_code=202)
     async def retry(sid: str, request: Request):
-        uid = owner(request)
+        uid = await run_in_threadpool(owner, request)
         parsed = await body(request, PreparationAction)
-        return public(
+        return public(await run_in_threadpool(lambda:
             repo().retry(
                 sid,
                 uid,
                 parsed.expected_revision,
                 request.headers.get("Idempotency-Key"),
             )
-        )
+        ))
 
     app.include_router(router)

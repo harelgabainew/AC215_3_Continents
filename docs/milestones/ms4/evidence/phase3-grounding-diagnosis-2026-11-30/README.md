@@ -1,6 +1,6 @@
 # Phase 3 diagnosis evidence — November 30, 2026
 
-Read the [report](../../PHASE3_GROUNDING_DIAGNOSIS_REPORT.md) for interpretation and the 24-example catalog. No production behavior changed. These are local diagnostics, not a deployment or fresh end-to-end acceptance run.
+Read the [report](../../documents/PHASE3_GROUNDING_DIAGNOSIS_REPORT.md) for interpretation and the 24-example catalog. No production behavior changed. These are local diagnostics, not a deployment or fresh end-to-end acceptance run.
 
 ## Observed results
 

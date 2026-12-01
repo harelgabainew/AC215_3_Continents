@@ -113,6 +113,15 @@ durable heartbeat, including while a provider stage is running. The cloud worker
 entrypoint is `antagonist_api.discussion_worker:app`; reconciliation can also run
 once with `python -m antagonist_api.discussion_worker --reconcile`.
 
+The local worker runs one stage per eligible job per pass and immediately scans
+again after progress. It sleeps one second only when idle or after a store outage.
+The Claim polling worker likewise waits two seconds only after a pass claims no
+work. User clarification/recovery pauses and active leases remain ineligible;
+there is no new parallel execution. Hosted Cloud Tasks dispatch is unchanged.
+`claim_stage_started` / `claim_stage_finished` now complement Discussion stage
+logs with session ID, revision, work, duration, status and cumulative usage.
+They log no submitted text. These durations exclude queue time and user think time.
+
 Validation covers deterministic lifecycle failure injection and mocked cloud
 protocols. Actual Firestore IAM, Cloud Tasks delivery and cloud recovery require
 a separate authenticated staging run; mocked tests do not claim those results.

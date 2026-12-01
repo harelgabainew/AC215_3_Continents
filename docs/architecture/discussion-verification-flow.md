@@ -1,6 +1,6 @@
 # Discussion Live: implemented workflow
 
-**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](../milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md)
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](../milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md)
 adds source-specific supporting/opposing cases, computed coverage, an arbiter
 comparison and a durable two-sentence Claim assessment. The evidence-first and
 optional recovery flow is preserved. Offline suites and bounded real-provider
@@ -193,4 +193,4 @@ Structured logs connect job, stage, source, attempt and revision IDs with usage,
 latency and safe reason codes. Model quality needs fixed development/held-out
 evaluation plus review; queue health does not measure factual or narrative quality.
 Cloud alerts, broader semantic evaluation, staging recovery and hosted release are
-separate recorded gates in the [integration plan](../milestones/ms4/DISCUSSION_LIVE_INTEGRATION_PLAN.md).
+separate recorded gates in the [integration plan](../milestones/ms4/documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md).

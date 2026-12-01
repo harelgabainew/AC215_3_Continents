@@ -1,14 +1,29 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**MS4 release, December 1, 2026:** Claim and Discussion now share an evidence-first
+workflow: analyze immediately, inspect independent factual checks, optionally
+clarify unresolved checks once, then read a concise assessment or the two cases
+and arbiter comparison. Range comparisons, source-owned ERE models, guarded
+reranking and durable workers are implemented. Reranking stays in **shadow** mode.
+
+The [release record](docs/milestones/ms4/documents/RELEASE_RECORD.md) separates
+local checks, exact-commit CI, deployment and hosted acceptance. See the
+[change summary](docs/milestones/ms4/documents/CHANGE_SUMMARY.md),
+[application-design deck](docs/milestones/ms4/application-design/README.md) and
+[MS4 document index](docs/milestones/ms4/README.md).
+
+<details>
+<summary>Earlier implementation and deployment records (dated historical status)</summary>
+
 **December 1 Phase 6 local candidate:** additive on-demand ERE now handles up to
 three source-owned predictors after passed factual gates, with validated model
 quantities, saved diagnostics and agent/UI context. Legacy results and the approved
 evidence-first workflow remain intact. Reranker compatibility is repaired;
 measured results support shadow mode, not active promotion. See the
-[implementation report](docs/milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md) and
+[implementation report](docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md) and
 [cloud rollout](infra/runbooks/phase6-model-rollout.md). Not pushed or deployed.
 
-**December 1 selected redesign:** [Option A - Finding first](docs/milestones/ms4/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
+**December 1 selected redesign:** [Option A - Finding first](docs/milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) is implemented
 locally. New Discussion `case-3` and Claim `claim-assessment-2` reports include cited
 headlines, with short explanations and expandable evidence. Prompts are
 `discussion-cases-10` and `claim-assessment-3`. Older reports remain readable without
@@ -16,7 +31,7 @@ regeneration; input, live evidence and optional recovery retain their flow.
 The earlier implementation notes below describe their dated versions. Not pushed
 or deployed.
 
-**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](docs/milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md)
+**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md)
 adds source-specific supporting/opposing cases, computed coverage, an arbiter
 comparison and a durable two-sentence Claim assessment. The evidence-first and
 optional recovery flow is preserved. Offline suites and bounded real-provider
@@ -25,14 +40,14 @@ limits remain. Enabled locally for review, default-off for cloud; not pushed or
 deployed. Earlier dated status notes below retain their historical scope.
 
 **December 1 local correction:** New Claim submissions use the earlier verification
-pipeline immediately, with [optional Single Claim recovery](docs/milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md)
+pipeline immediately, with [optional Single Claim recovery](docs/milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md)
 after evidence when preparation is enabled. Modern Discussion submits directly, shows evidence/progress,
-and offers one optional recovery round before agents. See [implementation and validation](docs/milestones/ms4/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
+and offers one optional recovery round before agents. See [implementation and validation](docs/milestones/ms4/documents/PHASE34_EVIDENCE_FIRST_IMPLEMENTATION.md).
 Awaiting Harel's review; not pushed or deployed. Earlier candidate records below are historical.
 
-**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](docs/milestones/ms4/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
+**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](docs/architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](docs/milestones/ms4/documents/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
 
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](docs/milestones/ms4/STATUS_MS4.md).
+**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](docs/milestones/ms4/documents/STATUS_MS4.md).
 Discussion Live is published with passing CI; ERE research, independent evaluation,
 production monitoring, cloud validation and submission work remain partial/open.
 This does not change existing team assignments or the finished MS3 audit.
@@ -97,11 +112,13 @@ The [follow-up integration review](docs/milestones/ms3/evidence/argument-integra
 regression/live checks and release review requested after the first integration.
 
 
+</details>
+
 The Antagonist is an AI application built for Harvard AC215 that helps users check
 quantitative economic claims against official data. A user submits an argument in
 plain language, and Jev extracts its statements and asserted relationships. For each eligible
 statement the system retrieves candidate indicators from the Federal Reserve
-Economic Data (FRED) catalog, uses a trained model to rank them, asks Jev for a
+Economic Data (FRED) catalog, ranks metadata candidates, asks Jev for a
 structured interpretation, and applies deterministic
 code to verify each eligible claim's calculation.
 The interface presents the verdict alongside source observations, calculations and
@@ -122,7 +139,7 @@ or available evidence is insufficient, the system requests clarification or abst
 - [Milestone 2 deliverables](#milestone-2-deliverables)
 - [Milestone 3: plan and remaining work](#milestone-3-plan-and-remaining-work)
 
-**November 30 local candidate:** the [opt-in Claim clarification flow](docs/architecture/claim-preparation-flow.md) is implemented, with durable answers, receipt reuse and full range calculations. Its [live acceptance remains open](docs/milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md); defaults and cloud deployment are unchanged.
+**November 30 local candidate:** the [opt-in Claim clarification flow](docs/architecture/claim-preparation-flow.md) is implemented, with durable answers, receipt reuse and full range calculations. Its [live acceptance remains open](docs/milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md); defaults and cloud deployment are unchanged.
 
 ## Current capabilities and limits
 
@@ -133,9 +150,8 @@ statistical context remain separate. Backend `JEV_API_KEY` is required alongside
 [current flow](docs/architecture/argument-verification-flow.md) and
 [integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
 
-The hosted app uses Firebase Google sign-in and an API email allowlist. This
-access gate does not add application profiles, saved workspaces or discussion
-history. Local Compose and hosted deployment are separate configurations; see
+The hosted app uses Firebase Google sign-in and an API email allowlist. Saved Claim and Discussion sessions remain owner-scoped; this
+access gate does not create a social profile or shared workspace. Local Compose and hosted deployment are separate configurations; see
 the [auth stack](services/auth/pulumi/README.md) and
 [web deployment guide](apps/pulumi/README.md).
 
@@ -154,6 +170,7 @@ plain-language names the system can interpret automatically.
 | Size of a change | Absolute changes, relative percentages or percentage-point changes, with appropriate units |
 | Two economic measures | Reviewed cross-series comparisons, with compatible units or explicitly supported conversions |
 | Changes over time | Reviewed year-over-year checks and complete calendar-year means for UNRATE, PAYEMS and CPIAUCSL |
+| Range comparisons | Highest/lowest checks over every required period in an explicit interval; missing observations block a numerical verdict |
 
 Jev interpretation is followed by typed eligibility checks. Support for an operation does not
 mean every wording, measure or combination is supported. Relative dates such as
@@ -167,12 +184,14 @@ documents its local tests and execution evidence; it is not a cloud deployment.
 
 The live interface shows the verdict and explanation alongside the selected
 series, exact source observations, units, calculation and provenance. You can
-open the evidence details, explore the evidence map, and edit a claim to run a new
-check. MiniLM helps rank candidate series; numerical verification determines the
-result.
+open organized evidence details and edit a claim to run a new check. At-a-glance
+coverage summarizes completed and unresolved checks. Optional recovery preserves
+unchanged receipts. Numerical verification determines factual results; candidate
+ranking never supplies a truth probability.
 For eligible passed relationships, the **Statistical context** panel can display
-the frozen ERE report's fitted period, transformations, selected lags, controls,
-predictor retention and reproducibility IDs. It also displays explicit unsupported,
+a source-owned dynamic regression for up to three predictors, with transformations,
+selected lags, model equations, diagnostics, validated long-run estimates and
+reproducibility IDs. Legacy frozen and pairwise results remain readable. It also displays explicit unsupported,
 unavailable or error states; each claim retains its own factual result.
 
 ### Current boundaries
@@ -186,19 +205,27 @@ unavailable or error states; each claim retains its own factual result.
   not verify what was known at an original historical release date. Provider errors
   are reported separately from factual verdicts; see [Testing and evaluation](#testing-and-evaluation)
   for the latest live-data findings.
-- **Discussion has separate Demo and Live modes.** The opt-in Live job workflow
-  retains all participants, verifies eligible assertions and can generate two
-  evidence-grounded cases and an arbiter report. It defaults off; generation is
-  separately gated. See the [discussion flow](docs/architecture/discussion-verification-flow.md)
-  and [integration evidence](docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/README.md).
-  The input screen no longer offers the demo tabs.
-  The backend's generated examples catalog is also not yet available as a browsable
-  frontend feature.
-- **Statistical context has narrow coverage.** The current ERE profile requires
-  one explicit adjacent-month `CPIAUCSL` percentage-change premise and one `UNRATE`
-  level-comparison conclusion, both factually supported. It describes a frozen
-  fitted sample, not a new fit for the claim's period. It establishes neither
-  causation nor effect direction, and provides no evaluated forecast uncertainty.
+- **Discussion checks up to five contributions.** Paste a complete discussion;
+  each source keeps its text, stance, content types, inflammatory label and
+  independent evidence. With no supplied title, a generated topic is distinguished
+  from participant testimony. Source classification can still be wrong.
+- **Cases are evidence-grounded interpretations.** Supporting and opposing
+  reports receive verified facts, failed/unresolved checks and eligible ERE
+  context. The arbiter compares both without forcing a winner. Opinion and tone
+  are separate from stance; an inflammatory comment can still contain a fact.
+- **Recovery is optional and bounded.** Evidence remains visible before one
+  clarification/recovery round. Unsupported calculations and provider failures
+  are distinguished from genuinely missing user context; recovery is not
+  guaranteed to resolve an interpretation.
+- **Statistical context is not causality.** An eligible passed factual gate may
+  attach an in-sample dynamic regression over a longer fitted history. Retained
+  predictors, signed model quantities and observed co-movement are not a causal
+  conclusion or an independently tested forecast. Missing series data stays
+  missing. The frozen CPI → UNRATE profile remains a legacy fallback.
+- **Release activation is explicit.** New preparation/report/ERE capabilities
+  require matched API, worker and web versions and the configured feature flags.
+  See the release record for observed hosted status, rather than treating code
+  or a passing fixture as proof of deployment.
 
 For the supported interpretation rules and date handling, see the
 [verification flow](docs/architecture/claim-verification-flow.md) and
@@ -596,22 +623,22 @@ and inspect the evidence behind the result.
 
 ### 1. Enter a claim
 
-Open **http://127.0.0.1:5175**, choose **Single claim**, and wait for
-**Live analysis ready**. Paste this into the **Economic claim** field, or click
+Open **http://127.0.0.1:5175**, choose **Claim**, and paste this into the
+argument field, or click
 **Load example**:
 
 ```text
 The U.S. unemployment rate increased from May 2024 to June 2024.
 ```
 
-Start with one claim with a clear measure and dates; one person's linked argument is also supported. You can leave the optional question
-and source fields empty for this example.
+Start with one claim with a clear measure and dates; one person's linked argument is also supported.
 
 ### 2. Analyze it
 
 Click **Analyze claim**. The backend finds relevant FRED series, interprets the
 measure and dates, fetches the required observations, and checks the comparison.
-The application then opens **Claims & evidence**.
+The application opens **Claims & evidence** immediately, shows processing progress
+and preserves completed evidence if another check fails.
 
 ### 3. Read the result
 
@@ -637,8 +664,9 @@ observation dates, values, units, calculation and source provenance. Expand
 **How the claim was interpreted** to check the selected measure, comparison,
 reference date and time zone.
 
-Switch to **Evidence map** to see how the submitted claim connects to its evidence
-and calculation. The map visualizes the same analysis; it does not run another check.
+Review **At a glance** and the relationship assessment separately from each
+factual verdict. A Claim assessment summarizes the available evidence; Discussion
+provides an arbiter finding and supporting/opposing cases with expandable sources.
 
 ### 5. Change the claim and check again
 
@@ -647,8 +675,10 @@ The application submits the revised wording for a new analysis. With the recorde
 values above, the revised claim is **Refuted**. The previous result is replaced
 by a fresh analysis; editing hides stale results until it succeeds or the edit is canceled.
 
-If the system asks for clarification, make the measure, dates or comparison more
-specific and try again. Missing observations are not replaced by nearby dates.
+For unresolved checks, use the optional recovery action after evidence: provide
+the missing measure, date or intended calculation, or continue with available
+evidence. Completed unchanged checks are retained. A fresh edit is a new analysis.
+Missing observations are not replaced by nearby dates.
 For wording such as "last month," use **Reference date for a historical claim**
 on the input screen when checking a claim made on an earlier date; otherwise,
 relative periods use the submission date and browser time zone.
@@ -656,10 +686,11 @@ relative periods use the submission date and browser time zone.
 **Current workflow boundary:** one person’s argument, individual factual checks
 and evidence inspection are live. Relationship gates report prerequisite facts;
 optional ERE reports add separate statistical context while relationship validity
-remains unassessed. **Compare the cases** opens a perspectives view whose synthesis is not yet
-connected for Single claim. The separate **Discussion · Live** mode (the **Discussion** tab) has its own
-durable job/report workflow; the input screen no longer offers the demo tabs. In the
-cloud app it is enabled since November 29, 2026 ([record](docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)).
+remains unassessed. Single Claim has a concise, cited assessment. The
+**Discussion** tab has its own durable job/report workflow, with supporting and
+opposing cases and an arbiter comparison. The input screen no longer offers demo
+tabs. The [release record](docs/milestones/ms4/documents/RELEASE_RECORD.md) identifies
+which source, configuration and hosted checks have actually been deployed.
 
 ## Architecture
 
@@ -668,8 +699,10 @@ statements and asserted links, then RAG/reranking supplies candidates for each
 statement. Jev selections pass through a typed compiler before the API fetches
 exact FRED observations and verifies each eligible claim independently. The
 response separates those results from factual relationship gates and optional ERE
-statistical context. Only a passed gate with compatible metrics reaches the
-internal frozen-report service; causal validity remains unassessed.
+statistical context. Only passed factual gates with compatible model quantities
+reach the private ERE service. It supports source-owned multivariate models and
+the legacy frozen profile; causal validity remains unassessed. Discussion applies
+the same verification to each source before constructing its cited cases.
 
 ### Preparing the search index
 
@@ -698,7 +731,7 @@ flowchart TD
     User["User enters one person's argument"] --> Frontend["Frontend sends request"]
     Frontend --> API["Analysis API captures reference date and time zone"]
     API --> Extract["Jev extracts statements, context and asserted links"]
-    Extract --> RAG["Per statement: metadata search and MiniLM reranking"]
+    Extract --> RAG["Per statement: metadata search and optional guarded reranking"]
     Chroma[("Chroma database service")] -->|Candidate metadata| RAG
     RAG --> Interpret["Jev source/calculation selections; typed compiler validation"]
     Interpret --> Check{"Can the claim be checked?"}
@@ -710,7 +743,7 @@ flowchart TD
     Result --> Display
     Result --> Gate["Separate relationship factual gates"]
     Gate --> Display
-    Gate -->|Passed and eligible| ERE["Optional frozen ERE statistical context"]
+    Gate -->|Passed and eligible| ERE["Optional ERE model or legacy statistical context"]
     ERE --> Context["Separate evidence, provenance and limitations"]
     Context --> Display
 ```
@@ -747,7 +780,9 @@ See the [technical architecture](docs/architecture/current-technical-architectur
 for current service boundaries and the [verification flow](docs/architecture/claim-verification-flow.md)
 for interpretation and evidence handling. The [documentation index](docs/README.md)
 separates maintained guides from dated release evidence and proposed work.
-Future debate-agent workflows remain outside the current argument path.
+Discussion builds supporting/opposing cases and an arbiter comparison from the
+shared evidence record; Claim has its own concise assessment. Both use the same
+per-source grounding and deterministic verification boundaries.
 
 ## Models and machine learning
 
@@ -890,7 +925,11 @@ affected stack. It rebuilds the image and rolls out a new Cloud Run revision.
 
 GitHub Actions runs the same `pulumi up` on every push to `main`. Each workflow
 deploys only when files its stack builds from have changed. Documentation-only
-changes (`*.md`) never deploy.
+changes (`*.md`) never deploy. Every deployment now waits for the full **Tests**
+workflow to pass for its exact current-main SHA, before cloud authentication, and
+checks that condition again immediately before Pulumi applies. A scoped PR run,
+failed run or stale main commit cannot satisfy that gate. New capability flags
+are activated only after compatible service/worker/web revisions are ready.
 
 | Workflow | Deploys | Triggered by changes in | Smoke checks |
 | --- | --- | --- | --- |
@@ -1021,7 +1060,7 @@ serverless inference and monitoring. It defines catalog-wide eligibility with
 explicit validated model coverage, concrete files/interfaces, evaluation gates,
 owners and a November 4–12 schedule. Debate agents remain optional.
 
-Argument extraction, per-claim verification and factual-gate UI are implemented
+At the November MS3 checkpoint, argument extraction, per-claim verification and factual-gate UI were implemented
 with Jev 1.14.0, alongside optional frozen ERE statistical context under contract
 0.10.0. Cloud services, Firebase sign-in/Hosting, structured Cloud Logging and the
 Vertex ERE bundle pipeline have [recorded execution evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).

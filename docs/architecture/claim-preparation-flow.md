@@ -1,7 +1,7 @@
 # Opt-in Claim preparation and clarification
 
 **Implemented locally November 30, 2026; default off; live acceptance open.**
-See the [Phase 3 report](../milestones/ms4/PHASE3_IMPLEMENTATION_REPORT.md) for
+See the [Phase 3 report](../milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md) for
 tests, real provider failures and the remaining review-policy gate. This page
 describes executable behavior, not a cloud deployment or approval.
 
@@ -21,7 +21,7 @@ The server retains completed factual receipts; the browser never supplies baseli
 evidence. Cancellation, failure and refresh retain that baseline. Split recovered
 checks that cannot safely replace an original statement appear in Recovery details.
 That recovery increment itself added no Single Claim agent. See the
-[December 1 follow-up and validation](../milestones/ms4/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
+[December 1 follow-up and validation](../milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
 
 ## Optional assessment after evidence (Phase 5)
 
@@ -39,7 +39,7 @@ same evidence fingerprint. Recovery clears that association; lease/revision and
 fingerprint checks block stale publication. Cancellation or provider/validation
 failure returns to the evidence status and records an unavailable/rejected
 assessment without changing facts. The flag is default-off for cloud and enabled
-locally for review. [Implementation, tests and limits](../milestones/ms4/PHASE5_IMPLEMENTATION_REPORT.md).
+locally for review. [Implementation, tests and limits](../milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
 
 ## Historical preparation-first flow
 
@@ -52,7 +52,7 @@ coverage and evidence drawer. Genuine questions remain on input; system failures
 with no question open evidence instead. Executed/partial/failed outcomes are
 reviewable even with zero numerical receipts and reopen on evidence after refresh.
 An explicit partial-review action starts available checks; switching tabs does
-not execute or retry work. See the [local restoration record](../milestones/ms4/PHASE34_UI_FLOW_RESTORATION.md).
+not execute or retry work. See the [local restoration record](../milestones/ms4/documents/PHASE34_UI_FLOW_RESTORATION.md).
 
 ```mermaid
 flowchart TD

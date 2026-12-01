@@ -6,7 +6,7 @@ premises may yield up to three distinct predictors; repeated series are deduplic
 without losing premise IDs. Source boundaries, historical eligibility and all-of
 gates remain mandatory. The separate model history is never the two claim dates.
 The optional model estimate does not change `assessment_status=not_assessed` or
-factual results. See [Phase 6](../milestones/ms4/PHASE6_IMPLEMENTATION_REPORT.md).
+factual results. See [Phase 6](../milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md).
 
 **Current implementation · reconciled November 12, 2026 · contract 0.10.0.** One person submits
 an argument through **Single claim**. It may contain zero to six extracted

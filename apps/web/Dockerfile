@@ -43,9 +43,11 @@ RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-
     libexpat=2.11.0-r0 \
     libxslt=1.1.43-r4 \
     libxml2=2.13.9-r5 \
+    libcrypto3=3.5.10-r0 \
+    libssl3=3.5.10-r0 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
-    nginx=1.30.8-r0 \
+    nginx=1.30.8-r1 \
     zlib=1.4-r0
 USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf

@@ -213,12 +213,17 @@ def main():
     Thread(target=healthbeat, daemon=True).start()
     try:
         while True:
+            processed = 0
             try:
-                reconcile(repository, runner=runner)
+                processed = reconcile(repository, runner=runner)
                 repository.documents.purge(iso(repository.clock()))
             except StoreUnavailable:
+                processed = 0
                 LOGGER.warning("discussion_local_store_unavailable")
-            sleep(1)
+            # One stage per admitted job per pass retains fairness and leases.
+            # Ready work need not wait for the next idle polling interval.
+            if not processed:
+                sleep(1)
     finally:
         stop.set()
 

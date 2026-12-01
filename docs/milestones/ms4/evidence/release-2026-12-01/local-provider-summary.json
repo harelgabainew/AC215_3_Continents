@@ -1,0 +1,80 @@
+{
+  "mode": "Real providers through production routes, isolated local stores and workers",
+  "claim": {
+    "status": "completed",
+    "verdicts": [
+      "SUPPORTED",
+      "SUPPORTED"
+    ],
+    "assessment": "completed"
+  },
+  "discussion": {
+    "status": "partial",
+    "sources": [
+      {
+        "id": "post",
+        "status": "completed",
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "error_code": null
+      },
+      {
+        "id": "a",
+        "status": "completed",
+        "verdicts": [
+          "SUPPORTED",
+          "SUPPORTED"
+        ],
+        "error_code": null
+      },
+      {
+        "id": "b",
+        "status": "error",
+        "verdicts": [],
+        "error_code": "verification_dependency_unavailable"
+      },
+      {
+        "id": "c",
+        "status": "partial",
+        "verdicts": [
+          "REFUTED",
+          "SUPPORTED"
+        ],
+        "error_code": null
+      },
+      {
+        "id": "d",
+        "status": "partial",
+        "verdicts": [],
+        "error_code": null
+      }
+    ],
+    "roles": {
+      "support": {
+        "status": "completed",
+        "error_code": null
+      },
+      "oppose": {
+        "status": "completed",
+        "error_code": null
+      },
+      "arbiter": {
+        "status": "rejected",
+        "error_code": "inference_kind_upgrade_rejected"
+      }
+    }
+  },
+  "budget": {
+    "cap_usd": 5.0,
+    "accounted_usd": 2.023096,
+    "remaining_usd": 2.976904
+  },
+  "raw_receipts": {
+    "artifacts/release-2026-12-01/corrected/live-after/discussion.json": "13d3ccb2517c7fba616eeb08e8fc11552ce97a8e7e27a62a14278b218d24ac04",
+    "artifacts/release-2026-12-01/corrected/live-after/claim-with-assessment.json": "262b809763f85ac03c0409dd8216b5223d8838aee67218f29ec0d707b198d5af",
+    "artifacts/release-2026-12-01/corrected/live-after/provider-calls.json": "4546caa130f14e86d5dd2095222b7851e3a7bb047319ac2ceeac01d8a2bd9c0d",
+    "artifacts/release-2026-12-01/live-local.log": "280a08546b58ff7268b5f6764968afe9170f29d44403afc2328871ef8f09e609"
+  }
+}

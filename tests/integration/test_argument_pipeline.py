@@ -7,6 +7,38 @@ from antagonist_api.main import create_app
 from tests.argument_helpers import NOW, RECORDINGS, replay_pipeline
 
 
+@pytest.mark.parametrize("stop", ["deadline", "budget", "lease", "cancel"])
+def test_late_failure_keeps_finished_facts_but_never_bypasses_ownership(monkeypatch, stop):
+    from antagonist_api.jobs.repository import JobError
+    from antagonist_api.orchestration import argument_pipeline
+
+    pipeline, _ = replay_pipeline("ARG-006", monkeypatch)
+    verify = pipeline.verifier.verify
+    clock = argument_pipeline.monotonic
+
+    def after_first(*args, **kwargs):
+        result = verify(*args, **kwargs)
+        if stop == "deadline":
+            monkeypatch.setattr(argument_pipeline, "monotonic", lambda: clock() + 1000)
+        else:
+            code = {"budget": "BUDGET_EXHAUSTED", "lease": "STALE_LEASE", "cancel": "CANCELLED"}[stop]
+            def fail(*args, **kwargs):
+                raise JobError(code)
+            monkeypatch.setattr(pipeline, "context_resolver", fail)
+        return result
+
+    monkeypatch.setattr(pipeline.verifier, "verify", after_first)
+    text = RECORDINGS["graphs"]["ARG-006"]["prediction"]["submitted_text"]
+    if stop in {"lease", "cancel"}:
+        with pytest.raises(JobError, match="STALE_LEASE" if stop == "lease" else "CANCELLED"):
+            pipeline.analyze(text, reference_date="2026-10-18", now=NOW)
+        return
+    response = pipeline.analyze(text, reference_date="2026-10-18", now=NOW)
+    assert [r.verdict for r in response.claim_results] == ["REFUTED"]
+    assert [e.status for e in response.executions] == ["verified", "provider_error"]
+    assert response.relationships[0].gate != "passed"
+
+
 @pytest.mark.parametrize("case", list(RECORDINGS["graphs"]))
 def test_recorded_end_to_end(case, monkeypatch):
     if case == "EDGE-047":

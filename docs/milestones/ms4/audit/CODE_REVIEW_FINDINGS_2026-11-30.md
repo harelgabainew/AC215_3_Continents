@@ -108,7 +108,7 @@ The ADF `0.05` value is a stationarity-test threshold. It is **not a correlation
 
 For the broader service, the default fitting history begins in January 2000 and ends at the latest complete supported period. It does not fit a regression on just the March–April 2020 claim window. That distinction needs to be legible to the user. Forty-three current-code scientific tests and nineteen frozen-service tests passed offline; no fresh live FRED-to-on-demand-ERE run was performed.
 
-Sources: [ERE adapter](../../../../services/api/src/antagonist_api/orchestration/ere_adapter.py), [mappers](../../../../packages/contracts/src/antagonist_contracts/ere_mapping.py), [live service](../../../../services/ere/src/antagonist_ere/live.py), [selection](../../../../ml/src/antagonist_ml/ere/selection.py), [API infrastructure](../../../../services/api/pulumi/index.js). Preserve the separate [dynamic-modeling research proposal](../ERE_DYNAMIC_MODELING_PLAN.md); its proposed evaluation work has not become implemented behavior.
+Sources: [ERE adapter](../../../../services/api/src/antagonist_api/orchestration/ere_adapter.py), [mappers](../../../../packages/contracts/src/antagonist_contracts/ere_mapping.py), [live service](../../../../services/ere/src/antagonist_ere/live.py), [selection](../../../../ml/src/antagonist_ml/ere/selection.py), [API infrastructure](../../../../services/api/pulumi/index.js). Preserve the separate [dynamic-modeling research proposal](../documents/ERE_DYNAMIC_MODELING_PLAN.md); its proposed evaluation work has not become implemented behavior.
 
 ## F05 — Discussion classification is richer than two sides, but intake is narrow
 

@@ -13,7 +13,7 @@ and the cumulative accounting summary. Prior failed runs were preserved. The
 inferred-topic example uses a deterministic opposing fallback because no primary
 opposing sources were assigned; it is not a successful model-generated opposing case.
 
-See the [implementation report](../../PHASE5_IMPLEMENTATION_REPORT.md) for exact
+See the [implementation report](../../documents/PHASE5_IMPLEMENTATION_REPORT.md) for exact
 sessions, passing suites, corrections and unresolved semantic/classification
 limitations. Ignored local logs/screenshots/raw generation receipts remain under
 `artifacts/phase5-*`. These artifacts do not imply publication, deployment, an

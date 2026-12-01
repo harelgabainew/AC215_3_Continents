@@ -552,3 +552,29 @@ def test_local_mode_polls_through_store_outages_purges_and_publishes_a_heartbeat
     while cli.repo.documents.read("local_health") is None and time.monotonic() < deadline:
         time.sleep(0.02)
     assert cli("--healthcheck") is None
+
+
+def test_local_ready_passes_do_not_sleep_but_idle_and_outage_passes_do(cli, monkeypatch):
+    import antagonist_api.discussion.engine as engine_module
+
+    monkeypatch.setattr(engine_module, "DiscussionEngine", Engine)
+    outcomes = iter([1, 2, 0, StoreUnavailable("down"), 1, 0])
+    events = []
+
+    def reconcile(*args, **kwargs):
+        value = next(outcomes)
+        events.append("pass")
+        if isinstance(value, Exception):
+            raise value
+        return value
+
+    def wait(seconds):
+        events.append(f"wait:{seconds}")
+        if events.count("wait:1") == 3:
+            raise StopLoop
+
+    monkeypatch.setattr(worker, "reconcile", reconcile)
+    monkeypatch.setattr(worker, "sleep", wait)
+    with pytest.raises(StopLoop):
+        cli("--local")
+    assert events == ["pass", "pass", "pass", "wait:1", "pass", "wait:1", "pass", "pass", "wait:1"]

@@ -1,0 +1,608 @@
+{
+  "schema_version": "claim-preparation-session-1",
+  "id": "ab816e9095d8be9a7a9aebe579a63c6e",
+  "revision": 0,
+  "status": "completed",
+  "work": "assess",
+  "request": {
+    "schema_version": "preparation-1.0",
+    "source": {
+      "id": "claim",
+      "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020."
+    },
+    "context": [],
+    "reference_date": "2026-12-01",
+    "time_zone": "UTC",
+    "evidence_first": true
+  },
+  "preparation": null,
+  "evidence": [],
+  "relationships": [],
+  "error": null,
+  "expires_at": "2026-12-02T13:29:28.274146+00:00",
+  "usage": {
+    "jev_calls": 11,
+    "input_tokens": 52994,
+    "output_tokens": 7068,
+    "fred_requests": 4,
+    "generation_calls": 1
+  },
+  "analysis": {
+    "schema_version": "0.10.0",
+    "analysis_id": "a75ef7fb-0d39-5b5f-b06a-4b6cc7402e67",
+    "execution_mode": "live",
+    "submitted_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+    "snapshot_id": null,
+    "model_version": null,
+    "verifier_version": "fred-calculations-5",
+    "catalog_version": "fred-calculations-5",
+    "claim_results": [
+      {
+        "claim": {
+          "claim_id": "C1",
+          "claim_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+          "metric": "Personal Consumption Expenditures",
+          "series_id": "PCE",
+          "geography": "As defined by the FRED series",
+          "period_a": "2020-03-01",
+          "period_b": "2020-04-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "more",
+          "claimed_quantity": "10",
+          "claimed_quantity_unit": "percent",
+          "unit": "Billions of Dollars",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v2-last-month",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "change",
+            "left": {
+              "series": [
+                "PCE"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-03",
+              "2020-04"
+            ],
+            "operator": "more",
+            "quantity": "10",
+            "measure": "percent",
+            "scale": "1",
+            "direction": -1,
+            "range_ties": null
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "PCE:2020-03-01",
+            "series_id": "PCE",
+            "date": "2020-03-01",
+            "value": "13812.8",
+            "units": "Billions of Dollars",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T13:29:34.131136Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/PCE",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "PCE:2020-04-01",
+            "series_id": "PCE",
+            "date": "2020-04-01",
+            "value": "12249.2",
+            "units": "Billions of Dollars",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T13:29:34.131136Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/PCE",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 \u2014 holds",
+          "expression": "PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 \u2014 holds",
+          "result": "-11.319935",
+          "unit": "percent change",
+          "evidence_ids": [
+            "PCE:2020-03-01",
+            "PCE:2020-04-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 \u2014 holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 \u2014 holds",
+        "selected_series": {
+          "series_id": "PCE",
+          "title": "Personal Consumption Expenditures",
+          "units": "Billions of Dollars",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+          "provider": "FRED",
+          "chunk_id": "PCE#0",
+          "score": 0.29853767,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/PCE",
+          "reranking": null,
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-time-2",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v2-last-month"
+        }
+      },
+      {
+        "claim": {
+          "claim_id": "C2",
+          "claim_text": "industrial production fell from March 2020 to April 2020",
+          "metric": "Industrial Production: Total Index",
+          "series_id": "INDPRO",
+          "geography": "As defined by the FRED series",
+          "period_a": "2020-03-01",
+          "period_b": "2020-04-01",
+          "aggregation": "Exact observation comparison",
+          "transformation": "absolute_change",
+          "comparison_basis": "point",
+          "operator": "lower",
+          "claimed_quantity": null,
+          "claimed_quantity_unit": null,
+          "unit": "Index 2017=100",
+          "unresolved_fields": [],
+          "parser_version": "jev-separated-layers-v2-last-month",
+          "resolved_periods": [],
+          "temporal_issue": null,
+          "verification_check": {
+            "kind": "compare",
+            "left": {
+              "series": [
+                "INDPRO"
+              ],
+              "transform": "level",
+              "magnitude": false,
+              "daily": null
+            },
+            "right": null,
+            "periods": [
+              "2020-03",
+              "2020-04"
+            ],
+            "operator": "lower",
+            "quantity": null,
+            "measure": "absolute",
+            "scale": "1",
+            "direction": -1,
+            "range_ties": null
+          }
+        },
+        "eligibility": "in_scope",
+        "verdict": "SUPPORTED",
+        "reasons": [],
+        "observations": [
+          {
+            "observation_id": "INDPRO:2020-03-01",
+            "series_id": "INDPRO",
+            "date": "2020-03-01",
+            "value": "96.392",
+            "units": "Index 2017=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T13:29:37.024214Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+            "snapshot_id": null,
+            "vintage_date": null
+          },
+          {
+            "observation_id": "INDPRO:2020-04-01",
+            "series_id": "INDPRO",
+            "date": "2020-04-01",
+            "value": "83.6378",
+            "units": "Index 2017=100",
+            "source": "FRED series/observations API",
+            "provider": "FRED",
+            "acquired_at": "2026-12-01T13:29:37.024214Z",
+            "realtime_start": "2026-12-01",
+            "realtime_end": "2026-12-01",
+            "frequency": "Monthly",
+            "seasonal_adjustment": "Seasonally Adjusted",
+            "geography": "As defined by the FRED series",
+            "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+            "snapshot_id": null,
+            "vintage_date": null
+          }
+        ],
+        "calculation": {
+          "operation": "INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 \u2014 holds",
+          "expression": "INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 \u2014 holds",
+          "result": "-12.7542",
+          "unit": "Index 2017=100",
+          "evidence_ids": [
+            "INDPRO:2020-03-01",
+            "INDPRO:2020-04-01"
+          ],
+          "interpretation": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 \u2014 holds The numeric result displays the first reading; all readings above determine the verdict."
+        },
+        "explanation": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 \u2014 holds",
+        "selected_series": {
+          "series_id": "INDPRO",
+          "title": "Industrial Production: Total Index",
+          "units": "Index 2017=100",
+          "frequency": "Monthly",
+          "seasonal_adjustment": "Seasonally Adjusted",
+          "provider": "FRED",
+          "chunk_id": "INDPRO#0",
+          "score": 0.26445344,
+          "score_type": "cosine distance (lower is closer)",
+          "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+          "source_url": "https://fred.stlouisfed.org/series/INDPRO",
+          "reranking": null,
+          "snapshot_id": null
+        },
+        "grounding": {
+          "model": "jev-1.14.0",
+          "prompt_version": "argument-refined-time-2",
+          "implementation": "jev",
+          "version": "jev-separated-layers-v2-last-month"
+        }
+      }
+    ],
+    "argument": {
+      "schema_version": "argument-1.0",
+      "submitted_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+      "status": "partial",
+      "statements": [
+        {
+          "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+          "start": 0,
+          "end": 92,
+          "id": "C1",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        },
+        {
+          "text": "industrial production fell from March 2020 to April 2020",
+          "start": 105,
+          "end": 161,
+          "id": "C2",
+          "assertion_mode": "asserted",
+          "statement_type": "historical_numeric",
+          "negated": false,
+          "date_context": "self",
+          "subject_context": "self"
+        }
+      ],
+      "links": [
+        {
+          "id": "L1",
+          "premise_ids": [
+            "C1"
+          ],
+          "conclusion_id": "C2",
+          "premise_combination": "all_of",
+          "relation": "asserted_inference",
+          "inference_kind": "unspecified",
+          "polarity": "positive",
+          "connective": {
+            "text": "therefore",
+            "start": 94,
+            "end": 103
+          },
+          "assessment_status": "not_assessed",
+          "matched_rule_id": null
+        }
+      ],
+      "disjunction": [],
+      "coverage": {
+        "model_assessment": "complete",
+        "outside_statement_spans": [
+          {
+            "text": "; therefore, ",
+            "start": 92,
+            "end": 105
+          },
+          {
+            "text": ".",
+            "start": 161,
+            "end": 162
+          }
+        ],
+        "completeness_certified": false,
+        "reason": "All source spans retained; semantic completeness requires evaluation/review."
+      },
+      "uncertainties": [],
+      "provenance": {
+        "model": "jev-1.14.0",
+        "adapter": "argument-v3-refined",
+        "mode": "raw",
+        "inapplicable_decisions": [],
+        "prompt_version": "argument-refined-time-2",
+        "compiler_version": "jev-separated-layers-v2-last-month",
+        "model_calls": 11,
+        "input_tokens": 46698,
+        "output_tokens": 4800
+      }
+    },
+    "executions": [
+      {
+        "statement_id": "C1",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. PCE 2020-03, 2020-04: directed change 11.319935 more 10 (percent); observations 13812.8 to 12249.2 \u2014 holds",
+        "resolved_text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020",
+        "source_context": {},
+        "result_id": "C1"
+      },
+      {
+        "statement_id": "C2",
+        "status": "verified",
+        "reason": "All reviewed readings agree: the claim is supported. INDPRO 2020-03, 2020-04: 83.6378 lower 96.392 \u2014 holds",
+        "resolved_text": "industrial production fell from March 2020 to April 2020",
+        "source_context": {},
+        "result_id": "C2"
+      }
+    ],
+    "relationships": [
+      {
+        "link_id": "L1",
+        "required_statement_ids": [
+          "C1",
+          "C2"
+        ],
+        "gate": "passed",
+        "reason": "Factual claims supported; the asserted relationship is not established by those facts. Statistical context, when eligible and available, is reported separately.",
+        "assessment_status": "not_assessed",
+        "ere_status": "completed",
+        "ere_code": "diagnostic_completed",
+        "ere_message": "In-sample model context; signed quantities concern transformed model inputs, not causal effects or correlation.",
+        "ere_request": null,
+        "ere_response": null,
+        "ere_live": null,
+        "ere_model": {
+          "request": {
+            "analysis_id": "a75ef7fb-0d39-5b5f-b06a-4b6cc7402e67",
+            "link_id": "L1",
+            "premise_statement_ids": [
+              "C1"
+            ],
+            "conclusion_statement_id": "C2",
+            "target": "INDPRO",
+            "predictors": [
+              "PCE"
+            ]
+          },
+          "response": {
+            "schema_version": "ere-service-3.0",
+            "status": "completed",
+            "code": "diagnostic_completed",
+            "message": "In-sample model context; signed quantities concern transformed model inputs, not causal effects or correlation.",
+            "result": {
+              "schema_version": "ere-model-fit-1",
+              "method_version": "monthly-adf-bic-1",
+              "evaluation_mode": "in_sample",
+              "causal_status": "not_established",
+              "uncertainty_status": "not_evaluated",
+              "diagnostics": {
+                "selected_lags": 2,
+                "bic": 898.9816401535618,
+                "residual_df": 302,
+                "ar_spectral_radius": 0.3212340571721534,
+                "ar_stable": true,
+                "effect_denominator": 1.1288016409105681,
+                "report_json": "{\"adf\":[{\"flagged\":false,\"p_final\":1.5529200325187653e-25,\"p_level\":0.2711761909788733,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"target\"},{\"flagged\":false,\"p_final\":1.3743563514255448e-05,\"p_level\":1.0,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"predictor_1\"},{\"flagged\":false,\"p_final\":0.005127289928572028,\"p_level\":0.005127289928572028,\"percentage_change\":false,\"transformation\":\"level\",\"variable\":\"policy_rate\"},{\"flagged\":false,\"p_final\":0.0001810042432100125,\"p_level\":0.9961630991272397,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"retail_sales\"},{\"flagged\":false,\"p_final\":1.9927706710739263e-09,\"p_level\":0.9787811748442401,\"percentage_change\":true,\"transformation\":\"monthly_percentage_change\",\"variable\":\"business_loans\"},{\"flagged\":false,\"p_final\":0.030827396943340305,\"p_level\":0.030827396943340305,\"percentage_change\":false,\"transformation\":\"level\",\"variable\":\"oil_price\"}],\"aggregation_policy\":\"metadata-period-aggregation-1\",\"bic\":898.9816401535618,\"causal_status\":\"not_established\",\"claim_predictors\":[\"predictor_1\"],\"claim_predictors_retained\":[\"predictor_1\"],\"coefficients\":{\"business_loans_lag1\":-0.268843216561434,\"business_loans_lag2\":0.2295343837210734,\"const\":0.11796466923340564,\"oil_price_lag1\":0.03326918978946302,\"oil_price_lag2\":-0.033789931946475886,\"policy_rate_lag1\":1.1432232081559568,\"policy_rate_lag2\":-1.1561690879108253,\"predictor_1_lag1\":0.49208206350650524,\"predictor_1_lag2\":-0.6088170283949489,\"retail_sales_lag1\":-0.12958507890103105,\"retail_sales_lag2\":0.2733435880127737,\"target_lag1\":-0.17558808686356955,\"target_lag2\":0.046786445953001396},\"data_vintage\":\"2026-12-01\",\"diagnostics\":{\"adf_alpha\":0.05,\"adf_autolag\":\"AIC\",\"adf_regression\":\"c\",\"condition_number\":870.1373534262418,\"lag_tie_rule\":\"lowest_lag\",\"max_lags\":6,\"min_observations\":60,\"min_residual_df\":10,\"removal_tie_rule\":\"declared_variable_order\",\"residual_variance\":0.8359142558630461},\"direction_status\":\"not_assessed\",\"evaluation_mode\":\"in_sample\",\"feature_order\":[\"const\",\"target_lag1\",\"target_lag2\",\"predictor_1_lag1\",\"predictor_1_lag2\",\"policy_rate_lag1\",\"policy_rate_lag2\",\"retail_sales_lag1\",\"retail_sales_lag2\",\"business_loans_lag1\",\"business_loans_lag2\",\"oil_price_lag1\",\"oil_price_lag2\"],\"input_sha256\":\"b705615fca0eea6d94c13ad3f1e6196127d0771235cd67c1ebf2cebda3fe6332\",\"lag_scores\":[{\"bic\":925.8851830135716,\"lags\":1,\"nobs\":315},{\"bic\":898.9816401535618,\"lags\":2,\"nobs\":315},{\"bic\":906.3003452470803,\"lags\":3,\"nobs\":315},{\"bic\":932.2567000347389,\"lags\":4,\"nobs\":315},{\"bic\":950.6772292525558,\"lags\":5,\"nobs\":315},{\"bic\":959.6428825950545,\"lags\":6,\"nobs\":315}],\"method_version\":\"monthly-adf-bic-1\",\"operation\":\"predictor_selection\",\"removed_predictors\":[],\"residual_df\":302,\"retained_predictors\":[\"predictor_1\",\"policy_rate\",\"retail_sales\",\"business_loans\",\"oil_price\"],\"sample\":{\"end\":\"2026-10-01\",\"lag_warmup_rows\":6,\"nobs\":315,\"raw_count\":322,\"raw_end\":\"2026-10-01\",\"raw_start\":\"2000-01-01\",\"start\":\"2000-08-01\",\"transformation_warmup_rows\":1,\"transformed_start\":\"2000-02-01\"},\"schema_version\":\"ere-selection-1.0\",\"selected_lags\":2,\"selection_history\":[{\"bic\":898.9816401535618,\"nobs\":315,\"removed\":\"start\"}],\"series\":{\"business_loans\":{\"aggregation\":\"last\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"BUSLOANS\",\"stock_flow\":\"stock\",\"units\":\"Billions of U.S. Dollars\"},\"oil_price\":{\"aggregation\":\"last\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Not Seasonally Adjusted\",\"series_id\":\"MCOILWTICO\",\"stock_flow\":\"stock\",\"units\":\"Dollars per Barrel\"},\"policy_rate\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Not Seasonally Adjusted\",\"series_id\":\"FEDFUNDS\",\"stock_flow\":\"stock\",\"units\":\"Percent\"},\"predictor_1\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted Annual Rate\",\"series_id\":\"PCE\",\"stock_flow\":\"flow\",\"units\":\"Billions of Dollars\"},\"retail_sales\":{\"aggregation\":\"sum\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"RSAFS\",\"stock_flow\":\"flow\",\"units\":\"Millions of Dollars\"},\"target\":{\"aggregation\":\"mean\",\"native_frequency\":\"M\",\"seasonal_adjustment\":\"Seasonally Adjusted\",\"series_id\":\"INDPRO\",\"stock_flow\":\"flow\",\"units\":\"Index 2017=100\"}},\"status\":\"completed\",\"target\":\"target\",\"uncertainty_status\":\"not_evaluated\",\"variables\":[\"target\",\"predictor_1\",\"policy_rate\",\"retail_sales\",\"business_loans\",\"oil_price\"]}",
+                "report_sha256": "40406f6ec8aeb7eb47c2766019e585e412fe3e104791e0003fb23357d539bd0e"
+              },
+              "explanatory": [
+                {
+                  "series_id": "PCE",
+                  "relevant": true,
+                  "direction": "negative",
+                  "long_run_effect": -0.1034149496755491,
+                  "direction_reason": "estimated"
+                }
+              ],
+              "equation": {
+                "target": {
+                  "series_id": "INDPRO",
+                  "transform": "monthly_percentage_change"
+                },
+                "constant": 0.11796466923340564,
+                "terms": [
+                  {
+                    "series_id": "INDPRO",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      -0.17558808686356955,
+                      0.046786445953001396
+                    ]
+                  },
+                  {
+                    "series_id": "PCE",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      0.49208206350650524,
+                      -0.6088170283949489
+                    ]
+                  },
+                  {
+                    "series_id": "FEDFUNDS",
+                    "transform": "level",
+                    "coefficients": [
+                      1.1432232081559568,
+                      -1.1561690879108253
+                    ]
+                  },
+                  {
+                    "series_id": "RSAFS",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      -0.12958507890103105,
+                      0.2733435880127737
+                    ]
+                  },
+                  {
+                    "series_id": "BUSLOANS",
+                    "transform": "monthly_percentage_change",
+                    "coefficients": [
+                      -0.268843216561434,
+                      0.2295343837210734
+                    ]
+                  },
+                  {
+                    "series_id": "MCOILWTICO",
+                    "transform": "level",
+                    "coefficients": [
+                      0.03326918978946302,
+                      -0.033789931946475886
+                    ]
+                  }
+                ],
+                "text": "INDPRO % change(t) = 0.118 - 0.176 INDPRO % change(t-1) + 0.0468 INDPRO % change(t-2) + 0.492 PCE % change(t-1) - 0.609 PCE % change(t-2) + 1.14 FEDFUNDS(t-1) - 1.16 FEDFUNDS(t-2) - 0.13 RSAFS % change(t-1) + 0.273 RSAFS % change(t-2) - 0.269 BUSLOANS % change(t-1) + 0.23 BUSLOANS % change(t-2) + 0.0333 MCOILWTICO(t-1) - 0.0338 MCOILWTICO(t-2)"
+              },
+              "variables": [
+                {
+                  "series_id": "INDPRO",
+                  "transform": "monthly_percentage_change",
+                  "variable": "target",
+                  "native_frequency": "M",
+                  "units": "Index 2017=100",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "PCE",
+                  "transform": "monthly_percentage_change",
+                  "variable": "predictor_1",
+                  "native_frequency": "M",
+                  "units": "Billions of Dollars",
+                  "seasonal_adjustment": "Seasonally Adjusted Annual Rate",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "FEDFUNDS",
+                  "transform": "level",
+                  "variable": "policy_rate",
+                  "native_frequency": "M",
+                  "units": "Percent",
+                  "seasonal_adjustment": "Not Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "RSAFS",
+                  "transform": "monthly_percentage_change",
+                  "variable": "retail_sales",
+                  "native_frequency": "M",
+                  "units": "Millions of Dollars",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "BUSLOANS",
+                  "transform": "monthly_percentage_change",
+                  "variable": "business_loans",
+                  "native_frequency": "M",
+                  "units": "Billions of U.S. Dollars",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "aggregation": "native"
+                },
+                {
+                  "series_id": "MCOILWTICO",
+                  "transform": "level",
+                  "variable": "oil_price",
+                  "native_frequency": "M",
+                  "units": "Dollars per Barrel",
+                  "seasonal_adjustment": "Not Seasonally Adjusted",
+                  "aggregation": "native"
+                }
+              ],
+              "sample": {
+                "start": "2000-08-01",
+                "end": "2026-10-01",
+                "frequency": "MS",
+                "observations": 315
+              },
+              "data_vintage": "2026-12-01"
+            }
+          }
+        }
+      }
+    ],
+    "warnings": [
+      "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+      "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+      "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+    ],
+    "time_context": {
+      "analyzed_at": "2026-12-01T13:29:28.274146Z",
+      "reference_date": "2026-12-01",
+      "time_zone": "UTC",
+      "reference_source": "user_supplied",
+      "week_starts_on": "Monday",
+      "observation_policy": "exact_periods"
+    }
+  },
+  "recovery_attempted": false,
+  "assessment": {
+    "version": "claim-assessment-2",
+    "headline": {
+      "text": "The data confirm both declines, but the author's reasoning remains unassessed.",
+      "citation_ids": [
+        "fact:C1",
+        "fact:C2",
+        "relationship:L1"
+      ]
+    },
+    "status": "completed",
+    "evidence_fingerprint": "0f23e616769282936937e2054ba96a81cd9f9ffcf87b6a6b4d6f8b346196f1e9",
+    "sentences": [
+      {
+        "text": "Records confirm that personal consumption expenditures dropped by more than 10 percent and industrial production declined between March and April 2020.",
+        "citation_ids": [
+          "fact:C1",
+          "fact:C2"
+        ]
+      },
+      {
+        "text": "A historical model fitted from 2000 to 2026 estimates a negative long-run effect between their monthly percentage changes holding other inputs fixed, but the author's logical inference was not evaluated.",
+        "citation_ids": [
+          "relationship:L1"
+        ]
+      }
+    ],
+    "model": "gemini-3.8-flash",
+    "prompt_version": "claim-assessment-5",
+    "error_code": null,
+    "input_tokens": 6296,
+    "output_tokens": 2268
+  },
+  "assessment_enabled": true
+}
