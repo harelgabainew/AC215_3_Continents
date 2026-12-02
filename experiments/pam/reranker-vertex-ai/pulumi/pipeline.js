@@ -75,6 +75,16 @@ function trainingImage(name, torch, { repoRoot, registry }) {
     return pulumi.interpolate`${imageName}@${image.digest}`;
 }
 
+// Artifact Registry repository of a Docker image reference, e.g.
+// us-central1-docker.pkg.dev/<project>/<repository>/<image>@sha256:...
+function imageRepository(ref) {
+    const match = /^([a-z0-9-]+)-docker\.pkg\.dev\/([^/]+)\/([^/]+)\/./.exec(ref);
+    if (!match) {
+        throw new Error(`RAG image ${ref} is not an Artifact Registry Docker image`);
+    }
+    return { location: match[1], project: match[2], repository: match[3] };
+}
+
 function createPipeline({ project, region, repoRoot, apis, registry, settings, ragService }) {
     const specPath = path.join(
         repoRoot, "experiments", "pam", "reranker-vertex-ai", "vertexpipeline", "reranker_pipeline.yaml",
@@ -115,6 +125,11 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
         displayName: "Reranker training (Vertex AI pipeline runner)",
     });
     const member = pulumi.interpolate`serviceAccount:${account.email}`;
+    const ragImageRepository = ragService && {
+        project: ragService.image.apply((ref) => imageRepository(ref).project),
+        location: ragService.image.apply((ref) => imageRepository(ref).location),
+        repository: ragService.image.apply((ref) => imageRepository(ref).repository),
+    };
 
     // ---- W&B key ---------------------------------------------------------------
     const wandbSecret = new gcp.secretmanager.Secret(
@@ -202,10 +217,19 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
         }),
         // The publish step rolls the RAG service onto each release: it updates
         // the service's template label (Developer, on this service only), which
-        // needs actAs on the service's runtime account, then reads /ready
-        // (Invoker) to confirm the release loaded.
+        // needs actAs on the service's runtime account and read access to the
+        // repository holding the service's image (Cloud Run checks that the
+        // deployer can pull it), then reads /ready (Invoker) to confirm the
+        // release loaded.
         ...(ragService
             ? [
+                new gcp.artifactregistry.RepositoryIamMember("pipeline-rag-image-reader", {
+                    project: ragImageRepository.project,
+                    location: ragImageRepository.location,
+                    repository: ragImageRepository.repository,
+                    role: "roles/artifactregistry.reader",
+                    member,
+                }),
                 new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-developer", {
                     project: ragService.project,
                     location: ragService.region,
@@ -321,4 +345,4 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
     };
 }
 
-module.exports = { createPipeline };
+module.exports = { createPipeline, imageRepository };

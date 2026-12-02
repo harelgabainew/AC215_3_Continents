@@ -102,6 +102,7 @@ const ragService = rag && {
     region: rag.requireOutput("region"),
     serviceName: rag.requireOutput("serviceName"),
     runtimeAccount: rag.requireOutput("serviceAccount"),
+    image: rag.requireOutput("image"),
 };
 if (ragService) {
     ragService.resourceName = pulumi.interpolate`projects/${ragService.project}/locations/${ragService.region}/services/${ragService.serviceName}`;
