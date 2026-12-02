@@ -167,6 +167,7 @@ generated: never edit it by hand. The wiring mirrors the
 
 | Task | Runs | Machine | Image |
 |---|---|---|---|
+| `guard` | first; every other task waits for it | 1 vCPU, 2 GB | CPU image |
 | `train-cpu` ×3 | `cpu-3ep`, `cpu-6ep`, `cpu-3ep-repeat` | 8 vCPU, 16 GB | `reranker-cpu@sha256:c01cc1ee…` |
 | `train-gpu` ×3 | `gpu-3ep`, `gpu-6ep`, `gpu-3ep-repeat` | 4 vCPU, 15 GB, 1× `NVIDIA_TESLA_T4` | `reranker-gpu@sha256:d849429c…` |
 | `compare` | after all six | 1 vCPU, 2 GB | CPU image |
@@ -266,7 +267,9 @@ The `dev` stack sets `paused: false` and `runKind: full`, so after `pulumi up`
 Cloud Scheduler submits a full pipeline job at 06:00 UTC on the 1st of every
 month (output `schedule`). Each run trains all six runs again (about 1 h 45 min;
 see the cost note under [Limitations](#limitations)) and, if the gate passes,
-publishes a release. Vertex names each job, so runs never collide. Scheduler
+publishes a release. Vertex names each job, so runs never share a directory,
+and the [guard](#one-job-at-a-time) stops a run that starts while another is
+still active. Scheduler
 retries are off (a retried POST would start a duplicate run).
 
 ```bash
@@ -277,6 +280,34 @@ pulumi stack output schedule                # "0 6 1 * * Etc/UTC" or "paused (on
 
 This change is in the stack configuration only; the schedule exists in Google
 Cloud after the next `pulumi up` of this stack (no CI job deploys it).
+
+#### One job at a time
+
+[`guard.py`](vertexpipeline/reranker_pipeline_steps/guard.py) is the pipeline's
+first task; the six training runs wait for it. It reads its own job through the
+Vertex AI API for the pipeline name and create time, lists the project's jobs of
+that pipeline in the region (`pipeline_name` filter), and fails with
+`pipeline_already_running` (ERROR) when another job that has not succeeded,
+failed or been cancelled was created earlier; equal create times go to the lower
+job ID. So of any overlapping jobs, from the schedule, `runCommand` or a manual
+submission, only the oldest trains and publishes. A blocked job costs one small
+CPU task.
+- Every job exists in Vertex before its first task runs, so of two jobs started
+  together the later one always sees the earlier one; they cannot both stop or
+  both continue.
+- There is no lock to release. A crashed or cancelled job stops counting once
+  Vertex marks it finished. A job stuck in a non-final state blocks later runs
+  until it is cancelled; each blocked run names it in its error.
+- It fails closed: if the job list cannot be read after three attempts (403,
+  repeated 5xx or network errors), the step fails with `guard_unavailable` and
+  nothing trains.
+- The pipeline account's Vertex AI User role includes listing and reading
+  pipeline jobs; no grant was added. The `pipeline_name` filter and the
+  `{{$.pipeline_job_resource_name}}` placeholder have not been run on Vertex yet.
+
+```bash
+gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.error_code="pipeline_already_running"' --project <project> --limit 10
+```
 
 Each `runCommand` or scheduled run creates a new Vertex pipeline job. To follow it:
 - **Vertex AI → Pipelines** in the console, for the graph and step logs;
@@ -389,9 +420,8 @@ Outcomes:
   `rag_verify_failed` and keeps `current.json`, which the next instance start loads.
 
 `current.json` is read and written through the FUSE mount with no generation
-precondition, so two publish steps running at the same time could restore over
-each other. Runs are monthly; avoid starting an on-demand run while one is in
-its publish step.
+precondition. Two publish steps cannot overlap because of the
+[one-job-at-a-time guard](#one-job-at-a-time).
 
 **Pulumi drift.** The RAG stack ignores changes to the `reranker-publish` label
 (`ignoreChanges`), so `pulumi refresh`/`preview` do not plan to remove it. A later

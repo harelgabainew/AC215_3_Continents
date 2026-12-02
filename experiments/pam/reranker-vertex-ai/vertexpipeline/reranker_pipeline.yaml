@@ -66,6 +66,12 @@ components:
       parameters:
         decision:
           parameterType: STRING
+  comp-guard:
+    executorLabel: exec-guard
+    inputDefinitions:
+      parameters:
+        job_resource:
+          parameterType: STRING
   comp-publish:
     executorLabel: exec-publish
     inputDefinitions:
@@ -198,6 +204,21 @@ deploymentSpec:
         - python
         - -m
         - reranker_pipeline_steps.gate
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-guard:
+      container:
+        args:
+        - --job-resource
+        - '{{$.inputs.parameters[''job_resource'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.guard
         image: __RERANKER_CPU_IMAGE__
         resources:
           cpuLimit: 1.0
@@ -460,10 +481,23 @@ root:
               componentInputParameter: runs_root
         taskInfo:
           name: gate
+      guard:
+        cachingOptions: {}
+        componentRef:
+          name: comp-guard
+        inputs:
+          parameters:
+            job_resource:
+              runtimeValue:
+                constant: '{{$.pipeline_job_resource_name}}'
+        taskInfo:
+          name: guard
       train-cpu:
         cachingOptions: {}
         componentRef:
           name: comp-train-cpu
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -484,6 +518,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-cpu-2
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -504,6 +540,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-cpu-3
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -524,6 +562,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-gpu
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -544,6 +584,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-gpu-2
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -564,6 +606,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-gpu-3
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:

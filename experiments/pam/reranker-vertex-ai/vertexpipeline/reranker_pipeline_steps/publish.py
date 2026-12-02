@@ -356,8 +356,8 @@ def main(argv=None):
 
         record("pending")
         # Last: the RAG service reads only this object to decide what to load.
-        # No generation precondition (the FUSE mount has none): two overlapping
-        # publish steps could restore over each other. The schedule is monthly.
+        # No generation precondition (the FUSE mount has none); guard.py keeps
+        # two jobs, and so two publish steps, from running at once.
         current = releases / "current.json"
         previous = current.read_bytes() if current.exists() else None
         write_json(current, pointer)

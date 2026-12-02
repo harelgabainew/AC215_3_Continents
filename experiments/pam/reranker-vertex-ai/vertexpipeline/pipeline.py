@@ -4,8 +4,10 @@
 ``python pipeline.py --check`` compiles to a temporary file and exits non-zero
 when the committed specification differs.
 
-Mirrors services/ere/vertexpipeline/pipeline.py. Six training runs (runs.RUNS)
-run in parallel, then ``compare`` reads them. ``gate`` fails the job when any
+Mirrors services/ere/vertexpipeline/pipeline.py. ``guard`` runs first and stops
+the job if an older job of this pipeline is still active, so two jobs never
+train or publish at once. Six training runs (runs.RUNS) then run in parallel,
+and ``compare`` reads them. ``gate`` fails the job when any
 run's MRR@5 does not improve; otherwise, for full runs, ``publish`` exports the
 best run to the releases bucket and rolls the RAG service onto it with a new
 Cloud Run revision. Each component uses a literal image placeholder
@@ -28,6 +30,16 @@ PIPELINE_NAME = "reranker-vertex-ai"
 CPU_IMAGE = "__RERANKER_CPU_IMAGE__"
 GPU_IMAGE = "__RERANKER_GPU_IMAGE__"
 SPEC_PATH = Path(__file__).resolve().with_name("reranker_pipeline.yaml")
+
+
+@dsl.container_component
+def guard(job_resource: str):
+    """Fail if an older job of this pipeline has not finished (only the oldest active job runs)."""
+    return dsl.ContainerSpec(
+        image=CPU_IMAGE,
+        command=["python", "-m", "reranker_pipeline_steps.guard"],
+        args=["--job-resource", job_resource],
+    )
 
 
 @dsl.container_component
@@ -95,17 +107,17 @@ def check_device(run_name, device):
         raise ValueError(f"{run_name} is a {RUNS[run_name]['device']} run in runs.RUNS, not {device}")
 
 
-def cpu_run(run_name, **params):
+def cpu_run(run_name, guarded, **params):
     check_device(run_name, "cpu")
     # train_reranker pins torch to four threads; eight vCPUs keep them on physical cores.
-    return (train_cpu(run_name=run_name, **params)
+    return (train_cpu(run_name=run_name, **params).after(guarded)
             .set_display_name(run_name).set_cpu_limit("8").set_memory_limit("16G")
             .set_caching_options(False))
 
 
-def gpu_run(run_name, **params):
+def gpu_run(run_name, guarded, **params):
     check_device(run_name, "cuda")
-    return (train_gpu(run_name=run_name, **params)
+    return (train_gpu(run_name=run_name, **params).after(guarded)
             .set_display_name(run_name).set_cpu_limit("4").set_memory_limit("15G")
             .set_accelerator_type("NVIDIA_TESLA_T4").set_accelerator_limit(1)
             .set_caching_options(False))
@@ -121,8 +133,10 @@ def reranker_comparison(
     rag_service: str = "", rag_url: str = "",
 ):
     # Caching is off: run directories are immutable and every run must train.
+    guarded = guard(job_resource=dsl.PIPELINE_JOB_RESOURCE_NAME_PLACEHOLDER)
+    guarded.set_display_name("guard").set_cpu_limit("1").set_memory_limit("2G").set_caching_options(False)
     params = dict(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER,
-                  run_kind=run_kind, wandb_secret=wandb_secret)
+                  run_kind=run_kind, wandb_secret=wandb_secret, guarded=guarded)
     trained = [
         cpu_run("cpu-3ep", **params),
         cpu_run("cpu-6ep", **params),
