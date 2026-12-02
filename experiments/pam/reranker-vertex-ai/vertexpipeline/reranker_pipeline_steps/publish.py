@@ -10,17 +10,23 @@ Runs only after gate.py writes decision ``publish``. Steps:
    The export lands in <releases_root>/<model_version>/.
 3. Write <releases_root>/published/<job_name>.json, then <releases_root>/current.json
    last.
-4. With --rag-url, push the release: POST <rag-url>/internal/reranker/refresh with
-   an ID token for that origin. The RAG service loads current.json during the
-   request and returns what it serves. A cold start from zero is expected (the
-   new instance loads current.json at startup), so 429/5xx/timeouts are retried.
-   If the RAG service reports an error for the release, current.json is restored
-   to its previous content and the step fails (``rag_refresh_rejected``), so later
-   cold starts do not keep loading a release the service refuses. An answer naming
-   an older release without an error (a check that read current.json just before
-   this publish) is asked again. If the RAG service cannot be reached or still
-   serves another release, the step fails (``rag_refresh_failed``) and current.json
-   stays: the next instance start loads it.
+4. With --rag-service and --rag-url, roll the RAG service onto the release:
+   a. Read the Cloud Run service (Admin API v2), set its template label
+      ``reranker-publish`` to this job's name and write it back (with its etag).
+      A template change starts a new revision; every new instance loads
+      current.json at startup. Cloud Run moves traffic once the revision passes
+      its startup probe and lets in-flight requests on the old one finish.
+   b. Poll the service until the new revision is the latest ready one
+      (``rag_revision_failed`` if it fails or times out; current.json is restored
+      because the old revision keeps serving the previous release).
+   c. Option (a) verification: GET <rag-url>/ready with an ID token and compare
+      reranker.release.manifest_sha256 with what was published. Traffic moves over
+      a few seconds, so an older answer is asked again.
+      - Error reported for the release: restore the previous current.json, start
+        another revision so instances reload it, fail ``rag_release_rejected``.
+      - Still another release, /ready unavailable: fail ``rag_verify_failed`` and
+        keep current.json (instances already load it at startup).
+   The RAG stack's Pulumi ignores changes to the label, so Pulumi does not drift.
 
 Release layout (the contract services/rag_api/reranker_release.py reads):
 
@@ -56,16 +62,20 @@ RELEASE_FILES = (
 )
 
 
+TOKEN_URL = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
 IDENTITY_URL = "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity"
-REFRESH_PATH = "/internal/reranker/refresh"
+RUN_API = "https://run.googleapis.com/v2/"
+REVISION_LABEL = "reranker-publish"
+_RAG_SERVICE = re.compile(r"projects/[a-z0-9-]{1,63}/locations/[a-z0-9-]{1,63}/services/[a-z0-9-]{1,63}")
 _RAG_URL = re.compile(r"https://[a-z0-9][a-z0-9.-]{0,253}(:[0-9]{1,5})?")
-# A refresh may wake the RAG service from zero: Cloud Run start (50-62 s measured),
-# the release load at startup, then the request. Retry what a cold start returns.
-REFRESH_TIMEOUT_SECONDS = 300
-REFRESH_BACKOFF_SECONDS = (15, 30, 60, 60, 60)
-RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
-# Extra refresh calls when the answer names an older release without an error.
-STALE_REFRESHES = 2
+# A revision start was measured at 50-62 s; allow image pull, the release load and
+# Cloud Run's own rollout time with a wide margin.
+ROLLOUT_TIMEOUT_SECONDS = 15 * 60
+ROLLOUT_POLL_SECONDS = 10
+# /ready checks after the rollout: traffic shifts over a few seconds.
+READY_ATTEMPTS = 6
+READY_RETRY_SECONDS = 10
+READY_TIMEOUT_SECONDS = 120
 
 
 def sha256(path):
@@ -96,43 +106,112 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
-def identity_token(audience):
-    """ID token for `audience` from the metadata server, as the step's service account."""
-    url = IDENTITY_URL + "?" + urllib.parse.urlencode({"audience": audience, "format": "full"})
+def metadata(url, what):
     request = urllib.request.Request(url, headers={"Metadata-Flavor": "Google"})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
-            token = response.read().decode("utf-8").strip()
+            return response.read().decode("utf-8")
     except (OSError, ValueError):
-        raise common.StepError("Could not get an ID token for the RAG service.", code="rag_refresh_failed") from None
+        raise common.StepError(f"Could not get {what} from the metadata server.", code="rag_revision_failed") from None
+
+
+def access_token():
+    token = json.loads(metadata(TOKEN_URL, "an access token"))["access_token"]
     common.redact_value(token)
     return token
 
 
-def post_refresh(rag_url, log):
-    """POST the refresh, retrying cold-start responses; return the parsed 200 body."""
-    attempts = len(REFRESH_BACKOFF_SECONDS) + 1
-    for attempt in range(1, attempts + 1):
-        reason = None
+def identity_token(audience):
+    """ID token for `audience` (the RAG origin), as the step's service account."""
+    url = IDENTITY_URL + "?" + urllib.parse.urlencode({"audience": audience, "format": "full"})
+    token = metadata(url, "an ID token").strip()
+    common.redact_value(token)
+    return token
+
+
+def run_api(method, name, body=None):
+    """Cloud Run Admin API v2 call; errors carry the HTTP status and API message, never the token."""
+    data = None if body is None else json.dumps(body).encode("utf-8")
+    request = urllib.request.Request(RUN_API + name, data=data, method=method, headers={
+        "Authorization": "Bearer " + access_token(), "Content-Type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read())
+    except urllib.error.HTTPError as exc:
         try:
-            request = urllib.request.Request(rag_url + REFRESH_PATH, data=b"{}", method="POST", headers={
-                "Authorization": "Bearer " + identity_token(rag_url), "Content-Type": "application/json",
-            })
-            with urllib.request.urlopen(request, timeout=REFRESH_TIMEOUT_SECONDS) as response:
-                return json.loads(response.read())
-        except urllib.error.HTTPError as exc:
-            if exc.code not in RETRYABLE_STATUS:
-                raise common.StepError(f"The RAG service answered the refresh with HTTP {exc.code}.",
-                                       code="rag_refresh_failed") from None
-            reason = f"HTTP {exc.code}"
-        except (OSError, ValueError) as exc:  # URLError, timeouts, resets, bad JSON
-            reason = type(exc).__name__
-        if attempt == attempts:
-            raise common.StepError(f"The RAG service did not answer the refresh after {attempts} attempts ({reason}).",
-                                   code="rag_refresh_failed")
-        log.warning("rag_refresh_retry", extra={"attempt": attempt, "reason": reason,
-                                                 "retry_in_seconds": REFRESH_BACKOFF_SECONDS[attempt - 1]})
-        time.sleep(REFRESH_BACKOFF_SECONDS[attempt - 1])
+            detail = json.loads(exc.read())["error"]["message"][:300]
+        except (OSError, ValueError, KeyError, TypeError):
+            detail = ""
+        raise common.StepError(common.redact(f"Cloud Run {method} failed with HTTP {exc.code}. {detail}".strip()),
+                               code="rag_revision_failed") from None
+    except (OSError, ValueError):
+        raise common.StepError(f"Cloud Run {method} failed.", code="rag_revision_failed") from None
+
+
+def start_revision(service, label_value):
+    """Set the template label and write the service back; return the latest revision before it."""
+    current = run_api("GET", service)
+    template = current.setdefault("template", {})
+    template["labels"] = {**(template.get("labels") or {}), REVISION_LABEL: label_value}
+    # The whole service as read, with its etag: only the label differs, and a
+    # concurrent change (e.g. pulumi up) makes this fail instead of being overwritten.
+    run_api("PATCH", service, current)
+    return current.get("latestCreatedRevision")
+
+
+def wait_for_revision(service, before, log):
+    """Poll until a revision newer than `before` is the latest ready one; return its name."""
+    deadline = time.monotonic() + ROLLOUT_TIMEOUT_SECONDS
+    while True:
+        state = run_api("GET", service)
+        created = state.get("latestCreatedRevision")
+        condition = state.get("terminalCondition") or {}
+        if not state.get("reconciling") and created and created != before:
+            if condition.get("state") == "CONDITION_SUCCEEDED" and state.get("latestReadyRevision") == created:
+                return created
+            if condition.get("state") == "CONDITION_FAILED":
+                message = str(condition.get("message") or condition.get("reason") or "")[:300]
+                raise common.StepError(f"Revision {created.rsplit('/', 1)[-1]} failed: {message}",
+                                       code="rag_revision_failed")
+        if time.monotonic() > deadline:
+            raise common.StepError(f"No new ready revision within {ROLLOUT_TIMEOUT_SECONDS // 60} minutes.",
+                                   code="rag_revision_failed")
+        log.info("rag_revision_waiting", extra={"latest_created": (created or "").rsplit("/", 1)[-1],
+                                                "condition": condition.get("state")})
+        time.sleep(ROLLOUT_POLL_SECONDS)
+
+
+def ready_release(rag_url):
+    """reranker.release from an authenticated GET /ready, or None when /ready cannot answer."""
+    request = urllib.request.Request(rag_url + "/ready",
+                                     headers={"Authorization": "Bearer " + identity_token(rag_url)})
+    try:
+        with urllib.request.urlopen(request, timeout=READY_TIMEOUT_SECONDS) as response:
+            body = json.loads(response.read())
+    except urllib.error.HTTPError as exc:
+        if exc.code in (401, 403, 404):
+            raise common.StepError(f"GET /ready answered HTTP {exc.code}.", code="rag_verify_failed") from None
+        return None  # 503 (index incomplete) or a transient 5xx/429
+    except (OSError, ValueError):
+        return None
+    release = (body.get("reranker") or {}).get("release") if isinstance(body, dict) else None
+    return release if isinstance(release, dict) else {"error_type": "release_status_missing"}
+
+
+def verify_release(rag_url, manifest_sha256, log):
+    """Ask /ready until it reports the published release or an error for it."""
+    release = None
+    for attempt in range(1, READY_ATTEMPTS + 1):
+        release = ready_release(rag_url)
+        if release is not None and (release.get("error_type") or release.get("manifest_sha256") == manifest_sha256):
+            return release
+        log.warning("rag_verify_retry", extra={
+            "attempt": attempt, "served_manifest_sha256": (release or {}).get("manifest_sha256"),
+            "ready_answered": release is not None})
+        if attempt < READY_ATTEMPTS:
+            time.sleep(READY_RETRY_SECONDS)
+    return release
 
 
 def restore_pointer(path, previous):
@@ -148,13 +227,18 @@ def main(argv=None):
     parser.add_argument("--runs-root", required=True, help="gs://BUCKET/path, no trailing slash")
     parser.add_argument("--job-name", required=True, help="Vertex pipeline job name (run directory)")
     parser.add_argument("--releases-root", required=True, help="gs://BUCKET[/path] the RAG service reads; no trailing slash")
-    parser.add_argument("--rag-url", default="", help="RAG service origin (https://...run.app); empty = publish without a push")
+    parser.add_argument("--rag-service", default="", help="projects/P/locations/R/services/S of the RAG Cloud Run service")
+    parser.add_argument("--rag-url", default="", help="Its origin (https://...run.app); both empty = publish only")
     args = parser.parse_args(argv)
     log = common.setup_logging("publish", args.job_name)
 
     def body():
+        if bool(args.rag_service) != bool(args.rag_url):
+            raise common.StepError("Set both rag_service and rag_url, or neither.", code="invalid_rag_target")
+        if args.rag_service and not _RAG_SERVICE.fullmatch(args.rag_service):
+            raise common.StepError("rag_service must be projects/P/locations/R/services/S.", code="invalid_rag_target")
         if args.rag_url and not _RAG_URL.fullmatch(args.rag_url):
-            raise common.StepError("rag_url must be an https origin with no path or trailing slash.", code="invalid_rag_url")
+            raise common.StepError("rag_url must be an https origin with no path or trailing slash.", code="invalid_rag_target")
         job_path, _ = common.job_dir(args.runs_root, args.job_name)
         releases = Path(common.fuse_path(args.releases_root))
         gate = json.loads(Path(job_path, "gate/gate.json").read_text(encoding="utf-8"))
@@ -208,44 +292,55 @@ def main(argv=None):
             "manifest_sha256": pointer["manifest_sha256"], "reused_export": reused,
             "mrr_at_5_before": gated["before"], "mrr_at_5_after": gated["after"],
         })
-        if not args.rag_url:
-            log.warning("rag_refresh_skipped", extra={"model_version": version,
-                        "reason": "No rag_url; the RAG service loads current.json when an instance next starts."})
+        if not args.rag_service:
+            log.warning("rag_revision_skipped", extra={"model_version": version,
+                        "reason": "No RAG service; it loads current.json when an instance next starts."})
             return 0
 
-        for attempt in range(STALE_REFRESHES + 1):
-            answer = post_refresh(args.rag_url, log)
-            release = answer.get("release") if isinstance(answer, dict) else None
-            if not isinstance(release, dict):
-                release = {"error_type": "invalid_response"}
-            fields = {"model_version": version, "manifest_sha256": pointer["manifest_sha256"],
-                      "served_model_version": release.get("model_version"),
-                      "served_manifest_sha256": release.get("manifest_sha256"),
-                      "rag_error_type": release.get("error_type"),
-                      "changed": answer.get("changed") if isinstance(answer, dict) else None}
-            if release.get("error_type") or release.get("manifest_sha256") == pointer["manifest_sha256"]:
-                break
-            log.warning("rag_refresh_stale", extra={**fields, "attempt": attempt + 1})
-        if release.get("error_type"):
+        label = args.job_name[:55]  # label values: at most 63 characters
+        before = start_revision(args.rag_service, label)
+        log.info("rag_revision_started", extra={"model_version": version, "label": label,
+                                                "previous_revision": (before or "").rsplit("/", 1)[-1]})
+        try:
+            revision = wait_for_revision(args.rag_service, before, log)
+        except common.StepError:
+            # The old revision keeps serving the previous release; keep current.json in step with it.
             restore_pointer(current, previous)
-            log.error("rag_refresh_rejected", extra={**fields, "pointer_restored": True})
+            log.error("rag_revision_not_ready", extra={"model_version": version, "pointer_restored": True})
+            raise
+        release = verify_release(args.rag_url, pointer["manifest_sha256"], log)
+        fields = {"model_version": version, "manifest_sha256": pointer["manifest_sha256"],
+                  "revision": revision.rsplit("/", 1)[-1],
+                  "served_model_version": (release or {}).get("model_version"),
+                  "served_manifest_sha256": (release or {}).get("manifest_sha256"),
+                  "rag_error_type": (release or {}).get("error_type")}
+        if release and release.get("error_type"):
+            restore_pointer(current, previous)
+            log.error("rag_release_rejected", extra={**fields, "pointer_restored": True})
+            if previous is not None:
+                # The new revision fell back to the image's model; start one that reloads the previous release.
+                try:
+                    wait_for_revision(args.rag_service, start_revision(args.rag_service, f"{label}-restore"), log)
+                    log.info("rag_previous_release_restored", extra=fields)
+                except common.StepError as exc:
+                    log.error("rag_restore_revision_failed", extra={**fields, "error_message": str(exc)})
             raise common.StepError(
                 f"The RAG service did not load {version} (error_type {release['error_type']}); "
                 "current.json was restored.",
-                code="rag_refresh_rejected",
+                code="rag_release_rejected",
             )
-        if release.get("manifest_sha256") != pointer["manifest_sha256"]:
-            log.error("rag_refresh_unconfirmed", extra=fields)
+        if not release or release.get("manifest_sha256") != pointer["manifest_sha256"]:
+            log.error("rag_release_unconfirmed", extra=fields)
             raise common.StepError(
-                f"The RAG service still serves {release.get('model_version')} after "
-                f"{STALE_REFRESHES + 1} refreshes; current.json keeps {version}.",
-                code="rag_refresh_failed",
+                f"Revision {fields['revision']} is ready, but /ready did not report {version}; "
+                "current.json keeps it.",
+                code="rag_verify_failed",
             )
-        log.info("rag_refresh_confirmed", extra=fields)
+        log.info("rag_release_confirmed", extra=fields)
         return 0
 
     return common.run_step(log, {"runs_root": args.runs_root[:512], "releases_root": args.releases_root[:512],
-                                 "rag_url": args.rag_url[:256]}, body)
+                                 "rag_service": args.rag_service[:256], "rag_url": args.rag_url[:256]}, body)
 
 
 if __name__ == "__main__":

@@ -86,15 +86,17 @@ server, model load and the FastAPI test client). It has not run in the cloud, an
 no release bucket exists yet.
 
 With `RERANKER_RELEASE_URI` unset (the default) nothing changes: no Google API is
-called and the refresh endpoint is disabled. When it is set to `gs://BUCKET` or
+called. When it is set to `gs://BUCKET` or
 `gs://BUCKET/PREFIX` and `RERANKER_MODE` is `shadow` or `active`, the FastAPI
-lifespan runs one synchronous check (`ReleaseLoader.refresh()` in
+lifespan runs one synchronous check (`ReleaseLoader.check_once()` in
 `reranker_release.py`) after the baked model loads and before the port opens, so
 an instance that cold-starts from zero serves the current release from its first
 request. Nothing runs in the background between
-requests, so an idle instance does no background work. Later checks
-happen only through the [refresh endpoint](#refreshing-a-running-instance) or at
-the next instance start. An invalid URI stops startup, like an invalid mode.
+requests, so an idle instance does no background work. There is no refresh
+endpoint: a running instance never checks again, and a new release reaches the
+service only when a new instance starts, which the release pipeline forces with
+a [new Cloud Run revision](#new-revision-after-a-release). An invalid URI stops
+startup, like an invalid mode.
 
 Startup cost: each socket operation (a connection attempt or one receive) times
 out after 30 s, and a check starts no new connection or body read after 60 s
@@ -146,7 +148,7 @@ error) keeps the current scorer: the baked model, the previous release, or none
 is removed. A warning `reranker_release_unavailable` records an error code, and
 for a load error the exception type. Transient errors (`token_unavailable`,
 `network_error`, `http_error`, `not_found`, `unexpected_error`, `timeout`) are
-retried on the next refresh or the next instance start. A pointer that was
+retried at the next instance start. A pointer that was
 already rejected returns its stored error without a new download until the
 pointer object changes.
 
@@ -172,51 +174,38 @@ when no model is loaded; for the baked model `manifest_sha256` is the hash of it
 `token_unavailable`, `timeout`, `unexpected_error`). The top-level `error_type` reports the
 baked model's load error; a successful release load clears it.
 
-### Refreshing a running instance
+### New revision after a release
 
-`POST /internal/reranker/refresh` (the request body is ignored) runs the same
-check immediately, so the release pipeline can ask for a new release after it
-publishes the pointer. It answers 200 with
-`{"changed": <true when this call installed a new release>, "release": {...}}`,
-where `release` is the same object as `/ready.reranker.release`.
+After the release pipeline writes `current.json` (always last), it forces a new
+Cloud Run revision of this service instead of calling the service:
 
-- 404 `{"detail": "Reranker releases are not configured."}` when the loader is not
-  configured (mode `off` or no URI) or `RERANKER_REFRESH_INVOKERS` is unset or
-  empty, which disables the endpoint.
-- `RERANKER_REFRESH_INVOKERS` is a comma-separated list of service-account emails.
-  The service is private behind Cloud Run IAM, which verifies the caller's Google
-  ID token (audience: the service URL) and forwards it with the signature
-  replaced by `SIGNATURE_REMOVED_BY_GOOGLE`. When a request carries both
-  `X-Serverless-Authorization` and `Authorization`, Cloud Run checks only the
-  first and passes `Authorization` through unchecked, so the service then reads
-  only `X-Serverless-Authorization`. It decodes the JWT payload without
-  verifying the signature and requires `email` in the list and `email_verified`
-  true; otherwise it answers 403
-  `{"detail": "Caller is not allowed to refresh the reranker."}`, as it does for a
-  missing or malformed header. This relies on Cloud Run IAM being enforced (no
-  `allUsers` invoker). It is defence in depth that narrows which of the IAM
-  invokers (for example the API's runtime account) may trigger a reload, not the
-  primary authentication. The token is never logged.
-- Refreshes are serialized with a lock. A call that arrives while a check runs
-  waits for it and returns that check's result instead of starting a second
-  download. That check may have read the pointer before the caller's publish, so
-  the caller compares `release.manifest_sha256` with what it published and calls
-  again if they differ.
-- The check runs synchronously inside the request (a sync route in FastAPI's
-  threadpool), so Cloud Run allocates CPU for it with request-based billing.
-  Callers need a client timeout of about 120 s, the service's request timeout.
-  If Cloud Run ends a request at 120 s the check still finishes in the
-  container; call again and compare `manifest_sha256`.
-- Logs: `reranker_refresh_requested` (caller email) and `reranker_refresh_completed`
-  (caller, `changed`, `model_version`, `error_type`), plus
-  `reranker_release_loaded` and `reranker_release_unavailable`. The request
-  middleware logs `request_completed` for the path as for other routes (403 and
-  404 at WARNING).
+1. It reads the service through the Cloud Run Admin API v2, sets the template
+   label `reranker-publish` to its job name (at most 63 characters of
+   `[a-z0-9-]`) and writes the service back. Changing the template creates a new
+   revision; the label has no other effect.
+2. Every new instance runs the startup check above, so the new revision loads
+   `current.json` once, before its port opens. Cloud Run sends traffic to the
+   revision only after its startup probe passes, then moves it to the latest
+   revision (100%). Requests in flight on the old revision finish there, and old
+   instances stop afterwards.
+3. The pipeline verifies with an authenticated `GET /ready` (Cloud Run Invoker)
+   that `reranker.release.manifest_sha256` equals the hash it published and
+   `reranker.release.error_type` is `null`. During the rollout `/ready` can still
+   be answered by an old instance, so it may need to poll until the hash matches.
 
-A refresh reaches only the instance that serves it. Other running instances keep
-their release until they restart; with scale-to-zero, idle instances are recycled
-and new ones load the current pointer at startup. With `maxInstances` 2,
-instances can briefly serve different releases.
+If the new instance fails to load the release, the startup check records an
+`error_type`, keeps the baked model or none, and the revision still becomes
+ready; `/ready` is the only signal, so the pipeline must check it.
+
+The pipeline's service account needs, from the pipeline stack: `roles/run.developer`
+and `roles/run.invoker` on this service, and `roles/iam.serviceAccountUser` on this
+stack's runtime service account (writing a revision acts as it). The
+[Pulumi program](pulumi/README.md#automatic-reranker-releases-optional)
+ignores the `reranker-publish` label, so Pulumi does not remove it.
+
+A new revision replaces all instances, so no instance is left on an older release
+and `maxInstances` does not matter here. Logs: `reranker_release_loaded` and
+`reranker_release_unavailable` from each instance's startup check.
 
 Limits and trust:
 
@@ -234,8 +223,9 @@ Limits and trust:
 - Each new instance loads the baked model first and then checks the pointer
   before the port opens. Failure keeps the baked model or none.
 - Rolling back to the image's model: point `current.json` at a published copy of
-  that export and call the refresh endpoint, or remove the URI and redeploy.
-  Instances that are not refreshed keep their release until they restart.
+  that export and start a new revision (the pipeline's label update), or remove
+  the URI and redeploy. Running instances keep their release until they are
+  replaced.
 
 ## Candidate reranker
 

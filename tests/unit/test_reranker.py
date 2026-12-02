@@ -1,8 +1,7 @@
 """No model downloads: artifact validation, ranking policy, shadow isolation,
-Cloud Storage release swaps and the refresh route (fake bucket, metadata server
+Cloud Storage release swaps and the startup load (fake bucket, metadata server
 and vector store; no network)."""
 
-import base64
 import hashlib
 import io
 import json
@@ -37,10 +36,8 @@ from services.rag_api.reranker_release import (
     GcsReader,
     ReleaseError,
     ReleaseLoader,
-    parse_invokers,
     parse_pointer,
     parse_release_uri,
-    verified_caller,
 )
 
 
@@ -826,79 +823,6 @@ def test_gcs_reader_stops_at_the_deadline_without_opening_a_connection():
     open_.assert_not_called()
 
 
-# ---- On-demand refresh ------------------------------------------------------
-
-INVOKER = "reranker-pipeline@test-project.iam.gserviceaccount.com"
-
-
-def id_token(payload, signature="SIGNATURE_REMOVED_BY_GOOGLE"):
-    def part(value):
-        return base64.urlsafe_b64encode(json.dumps(value).encode()).rstrip(b"=").decode()
-    return f"{part({'alg': 'RS256', 'typ': 'JWT'})}.{part(payload)}.{signature}"
-
-
-def bearer(email=INVOKER, verified=True):
-    return {"Authorization": f"Bearer {id_token({'email': email, 'email_verified': verified})}"}
-
-
-class SpyLock:
-    """A Lock that reports how many callers have tried to take it."""
-
-    def __init__(self):
-        self._lock, self.attempts, self.second = threading.Lock(), 0, Event()
-
-    def __enter__(self):
-        self.attempts += 1
-        if self.attempts == 2:
-            self.second.set()
-        return self._lock.__enter__()
-
-    def __exit__(self, *exc):
-        return self._lock.__exit__(*exc)
-
-
-def test_invoker_allowlist_and_token_payload_checks():
-    assert parse_invokers(None) == parse_invokers(" , ") == frozenset()
-    assert parse_invokers(f" {INVOKER} ,other@p.iam.gserviceaccount.com,") == {
-        INVOKER, "other@p.iam.gserviceaccount.com"}
-    invokers = parse_invokers(INVOKER)
-
-    def caller(header):
-        return verified_caller({} if header is None else {"authorization": header}, invokers)
-
-    assert caller(bearer()["Authorization"]) == INVOKER
-    assert caller(bearer()["Authorization"].replace("Bearer", "bearer")) == INVOKER
-    padded = "Bearer " + id_token({"email": INVOKER, "email_verified": True, "x": "ab"})
-    assert caller(padded) == INVOKER
-    for header in [
-        None, "", "Bearer", "Bearer ", "Basic abc", "Bearer a.b",
-        bearer()["Authorization"].replace("Bearer", "Basic"), "Bearer a.b.c.d", "Bearer ..",
-        "Bearer a.!!!.c", "Bearer a.é.c", "Bearer a." + "A" * 9000 + ".c",
-        "Bearer " + id_token(["not", "a", "dict"]),
-        "Bearer a." + base64.urlsafe_b64encode(b"\xff\xfe").decode() + ".c",
-        "Bearer a." + base64.urlsafe_b64encode(b"[" * 5000 + b"]" * 5000).decode() + ".c",
-        bearer(email="intruder@test-project.iam.gserviceaccount.com")["Authorization"],
-        bearer(email=INVOKER.upper())["Authorization"],
-        bearer(verified=False)["Authorization"],
-        bearer(verified="true")["Authorization"],
-        "Bearer " + id_token({"email": INVOKER}),
-        "Bearer " + id_token({"email": [INVOKER], "email_verified": True}),
-    ]:
-        assert caller(header) is None, header
-    assert verified_caller({"authorization": bearer()["Authorization"]}, frozenset()) is None
-
-
-def test_cloud_run_checked_header_wins_over_an_unchecked_authorization_header():
-    """With both headers, Cloud Run verifies only X-Serverless-Authorization and
-    passes Authorization through, so a forged Authorization payload is ignored."""
-    invokers = parse_invokers(INVOKER)
-    forged = bearer()["Authorization"]
-    other = bearer(email="api-runtime@test-project.iam.gserviceaccount.com")["Authorization"]
-    assert verified_caller({"x-serverless-authorization": other, "authorization": forged}, invokers) is None
-    assert verified_caller({"x-serverless-authorization": "", "authorization": forged}, invokers) is None
-    assert verified_caller({"x-serverless-authorization": forged, "authorization": other}, invokers) == INVOKER
-
-
 def test_gcs_reader_checks_the_deadline_between_chunks_and_caps_socket_timeouts():
     reader = GcsReader("antagonist-reranker-releases", timeout=30)
     timeouts, clock = [], [100.0]
@@ -951,38 +875,12 @@ def test_gcs_reader_checks_the_deadline_between_chunks_and_caps_socket_timeouts(
     assert timeouts == [12.5, 12.5]  # socket timeout capped by the remaining budget
 
 
-def test_refresh_serializes_concurrent_calls_into_one_download(bucket, workdir):
-    entered, release = Event(), Event()
-
-    def slow_load(path, embedding_revision):
-        entered.set()
-        assert release.wait(5)
-        return gated_load(path, embedding_revision)
-
-    reranker = CandidateReranker("active")
-    loader = loader_for(reranker, bucket, workdir, loader=slow_load)
-    loader._lock = spy = SpyLock()
-    pointer = publish(bucket.objects, "1")
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        first = pool.submit(loader.refresh)
-        assert entered.wait(5)
-        second = pool.submit(loader.refresh)
-        assert spy.second.wait(5)  # the second caller is waiting for the first check
-        release.set()
-        assert first.result(5) is True and second.result(5) is True
-    assert bucket.reads.count("rag/current.json") == 1
-    assert bucket.downloads.count(f"rag/{pointer['prefix']}/model.safetensors") == 1
-    assert loader.refresh() is False  # a later call runs its own check
-    assert bucket.reads.count("rag/current.json") == 2
-
-
 @pytest.fixture
 def api_env(bucket, monkeypatch):
     """The real app with a fake vector store, bucket and model load; no Chroma."""
     monkeypatch.setenv("RERANKER_MODE", "shadow")
     monkeypatch.setenv("RERANKER_MODEL_PATH", "")  # no baked model
     monkeypatch.setenv("RERANKER_RELEASE_URI", URI)
-    monkeypatch.setenv("RERANKER_REFRESH_INVOKERS", f"{INVOKER},other@test-project.iam.gserviceaccount.com")
     monkeypatch.setattr("services.rag_api.api.FredVectorStore", Mock())
     monkeypatch.setattr(reranker_release, "GcsReader", Mock(return_value=bucket))
     monkeypatch.setattr(SeriesReranker, "load", Mock(side_effect=lambda path, _revision: gated_load(path, "encoder")))
@@ -997,109 +895,41 @@ def test_startup_loads_the_current_release_before_serving(api_env, bucket):
         return gated_load(path, "encoder")
 
     calls = []
-    original = ReleaseLoader.refresh
+    original = ReleaseLoader.check_once
 
     def counted(self):
         calls.append(threading.current_thread().name)
         return original(self)
 
     api_env.setattr(SeriesReranker, "load", Mock(side_effect=slow_load))
-    api_env.setattr(ReleaseLoader, "refresh", counted)
-    with TestClient(app) as client:
-        assert len(calls) == 1  # the lifespan used the serialized entry point
+    api_env.setattr(ReleaseLoader, "check_once", counted)
+    with TestClient(app):
+        assert len(calls) == 1
         # Loaded synchronously in the lifespan, before the first request.
         assert bucket.reads[0] == "rag/current.json"
         status = app.state.reranker.status()
         assert status["available"] is True
         assert status["release"]["source"] == "release"
         assert status["release"]["model_version"] == pointer["model_version"]
-        bucket.reads.clear()
-        response = client.post("/internal/reranker/refresh", headers=bearer(), content=b"ignored")
-    assert response.status_code == 200
-    assert response.json()["changed"] is False
-    assert bucket.reads == ["rag/current.json"]
-    assert len(calls) == 2  # the route also goes through refresh()
+    assert bucket.reads.count("rag/current.json") == 1 and len(calls) == 1  # one check, no later reads
+    assert bucket.downloads.count(f"rag/{pointer['prefix']}/model.safetensors") == 1
+    assert not hasattr(app.state, "refresh_invokers")
+    assert "/internal/reranker/refresh" not in {route.path for route in app.routes}
 
 
 def test_startup_check_failure_keeps_serving_without_a_model(api_env, bucket):
-    with TestClient(app) as client:
+    with TestClient(app):
         status = app.state.reranker.status()
         assert status["available"] is False
         assert status["release"]["error_type"] == "not_found"
-        publish(bucket.objects, "1")
-        response = client.post("/internal/reranker/refresh", headers=bearer())
-    assert response.status_code == 200 and response.json()["changed"] is True
+        assert status["release"]["source"] is None
 
 
-@pytest.mark.parametrize("env", [
-    {"RERANKER_MODE": "off"}, {"RERANKER_RELEASE_URI": ""}, {"RERANKER_REFRESH_INVOKERS": ""},
-    {"RERANKER_REFRESH_INVOKERS": " , "},
-])
-def test_refresh_is_not_found_when_releases_or_invokers_are_not_configured(api_env, bucket, env):
+@pytest.mark.parametrize("env", [{"RERANKER_MODE": "off"}, {"RERANKER_RELEASE_URI": ""}])
+def test_startup_makes_no_release_request_when_not_configured(api_env, bucket, env):
     publish(bucket.objects, "1")
     for name, value in env.items():
         api_env.setenv(name, value)
-    with TestClient(app) as client:
-        reads = list(bucket.reads)
-        response = client.post("/internal/reranker/refresh", headers=bearer())
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Reranker releases are not configured."}
-    assert bucket.reads == reads
-
-
-def test_refresh_rejects_callers_outside_the_allowlist(api_env, bucket, caplog):
-    secret = id_token({"email": "intruder@test-project.iam.gserviceaccount.com", "email_verified": True})
-    with caplog.at_level("DEBUG"), TestClient(app) as client:
-        bucket.reads.clear()
-        for headers in [
-            {}, {"Authorization": "Bearer not-a-jwt"}, {"Authorization": f"Basic {secret}"},
-            {"Authorization": f"Bearer {secret}"}, bearer(verified=False),
-            {**bearer(), "X-Serverless-Authorization": f"Bearer {secret}"},
-        ]:
-            response = client.post("/internal/reranker/refresh", headers=headers)
-            assert response.status_code == 403, headers
-            assert response.json() == {"detail": "Caller is not allowed to refresh the reranker."}
-    assert bucket.reads == []
-    assert secret not in caplog.text and "SIGNATURE_REMOVED_BY_GOOGLE" not in caplog.text
-    completed = [r for r in caplog.records if r.message == "request_completed"]
-    assert [(r.path, r.status_code, r.levelname) for r in completed][-1] == (
-        "/internal/reranker/refresh", 403, "WARNING")
-
-
-def test_refresh_installs_a_new_release_once_and_reports_it(api_env, bucket, caplog):
-    with TestClient(app) as client:
-        pointer = publish(bucket.objects, "1")
-        with caplog.at_level("INFO"):
-            first = client.post("/internal/reranker/refresh", headers=bearer(), json={"force": True})
-            second = client.post("/internal/reranker/refresh", headers=bearer())
-            ready_release = app.state.reranker.status()["release"]
-    assert first.status_code == second.status_code == 200
-    assert first.json()["changed"] is True and second.json()["changed"] is False
-    release = second.json()["release"]
-    assert set(release) == RELEASE_KEYS and release == ready_release
-    assert release["manifest_sha256"] == pointer["manifest_sha256"]
-    assert release["model_version"] == pointer["model_version"]
-    assert release["source"] == "release" and release["error_type"] is None
-    assert bucket.downloads.count(f"rag/{pointer['prefix']}/model.safetensors") == 1
-    requested = [r for r in caplog.records if r.message == "reranker_refresh_requested"]
-    completed = [r for r in caplog.records if r.message == "reranker_refresh_completed"]
-    assert [r.caller for r in requested] == [INVOKER, INVOKER]
-    assert [(r.caller, r.changed, r.model_version, r.error_type) for r in completed] == [
-        (INVOKER, True, pointer["model_version"], None),
-        (INVOKER, False, pointer["model_version"], None),
-    ]
-    assert "Bearer" not in caplog.text and "SIGNATURE_REMOVED_BY_GOOGLE" not in caplog.text
-
-
-def test_refresh_returns_the_stored_error_for_a_rejected_pointer(api_env, bucket):
-    pointer = publish(bucket.objects, "1")
-    bucket.objects["rag/current.json"] = json.dumps({**pointer, "manifest_sha256": "0" * 64}).encode()
-    with TestClient(app) as client:
-        assert app.state.reranker.status()["release"]["error_type"] == "manifest_hash_mismatch"
-        bucket.reads.clear()
-        response = client.post("/internal/reranker/refresh", headers=bearer())
-    assert response.status_code == 200
-    assert response.json()["changed"] is False
-    assert response.json()["release"]["error_type"] == "manifest_hash_mismatch"
-    assert response.json()["release"]["source"] is None
-    assert bucket.reads == ["rag/current.json"] and bucket.downloads == []
+    with TestClient(app):
+        assert app.state.release_loader is None
+    assert bucket.reads == [] and bucket.downloads == []

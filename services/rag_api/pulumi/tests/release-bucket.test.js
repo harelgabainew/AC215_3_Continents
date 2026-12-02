@@ -3,7 +3,17 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const pulumi = require("@pulumi/pulumi");
+const serviceModule = require("@pulumi/gcp/cloudrunv2/service");
 const registrations = [];
+// The mocks do not see resource options, so record the ones the stack passes to the service.
+const serviceOptions = [];
+const { Service } = serviceModule;
+serviceModule.Service = class extends Service {
+    constructor(name, args, opts) {
+        super(name, args, opts);
+        serviceOptions.push(opts);
+    }
+};
 pulumi.runtime.setMocks({
     newResource(args) {
         registrations.push(args);
@@ -19,7 +29,6 @@ pulumi.runtime.setAllConfig({
     "gcp:project": "test-project", "antagonist-rag:dataStack": "existing-org/antagonist-data/dev",
     "antagonist-rag:rerankerMode": "active",
     "antagonist-rag:rerankerReleaseUri": "gs://antagonist-reranker-releases/rag",
-    "antagonist-rag:rerankerRefreshInvokers": '["reranker-pipeline@test-project.iam.gserviceaccount.com","other-sa@test-project.iam.gserviceaccount.com"]',
 });
 
 test("a release location reads the bucket with a prefix-scoped, non-authoritative read grant", async () => {
@@ -31,9 +40,9 @@ test("a release location reads the bucket with a prefix-scoped, non-authoritativ
     const envs = Object.fromEntries(service.template.containers[0].envs.map((env) => [env.name, env.value]));
     assert.equal(envs.RERANKER_MODE, "active");
     assert.equal(envs.RERANKER_RELEASE_URI, "gs://antagonist-reranker-releases/rag");
-    assert.equal(envs.RERANKER_REFRESH_INVOKERS, "reranker-pipeline@test-project.iam.gserviceaccount.com,other-sa@test-project.iam.gserviceaccount.com");
+    assert.ok(!("RERANKER_REFRESH_INVOKERS" in envs));
     assert.ok(!("RERANKER_RELEASE_POLL_SECONDS" in envs));
-    assert.deepEqual(stack.rerankerRefreshInvokers, ["reranker-pipeline@test-project.iam.gserviceaccount.com", "other-sa@test-project.iam.gserviceaccount.com"]);
+    assert.ok(!("rerankerRefreshInvokers" in stack));
     const iam = registrations.filter((item) => item.type.includes("Iam") || item.type.includes("IAM"));
     assert.deepEqual(iam.map((item) => item.type), ["gcp:storage/bucketIAMMember:BucketIAMMember"]);
     const grant = iam[0].inputs;
@@ -43,4 +52,15 @@ test("a release location reads the bucket with a prefix-scoped, non-authoritativ
     assert.equal(grant.condition.expression,
         'resource.name.startsWith("projects/_/buckets/antagonist-reranker-releases/objects/rag/")');
     assert.ok(!registrations.some((item) => item.type.includes("docker") || item.type.includes("Job")));
+});
+
+test("the service ignores the pipeline's reranker-publish label and fixes neither revision nor traffic", async () => {
+    const stack = require("../index");
+    await pulumi.all([stack.url]).promise();
+    assert.equal(serviceOptions.length, 1);
+    // Bracketed, quoted key: the label name has a dash.
+    assert.deepEqual(serviceOptions[0].ignoreChanges, ['template.labels["reranker-publish"]']);
+    assert.ok(Array.isArray(serviceOptions[0].dependsOn) && serviceOptions[0].dependsOn.length > 0);
+    const service = registrations.find((item) => item.type === "gcp:cloudrunv2/service:Service").inputs;
+    assert.ok(!("labels" in service.template) && !("revision" in service.template) && !("traffics" in service));
 });

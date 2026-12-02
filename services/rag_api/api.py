@@ -1,5 +1,4 @@
 import logging
-import os
 from contextlib import asynccontextmanager
 from time import perf_counter
 from typing import Annotated
@@ -18,11 +17,7 @@ from services.rag_api.logger import (
     text_fields,
 )
 from services.rag_api.reranker import CandidateReranker
-from services.rag_api.reranker_release import (
-    ReleaseLoader,
-    parse_invokers,
-    verified_caller,
-)
+from services.rag_api.reranker_release import ReleaseLoader
 
 setup_logging("rag_api")
 LOGGER = logging.getLogger(__name__)
@@ -38,8 +33,7 @@ async def lifespan(app: FastAPI):
     # current release; any failure keeps the baked model (or none). No poll.
     app.state.release_loader = ReleaseLoader.from_env(app.state.reranker, REVISION)
     if app.state.release_loader is not None:
-        app.state.release_loader.refresh()
-    app.state.refresh_invokers = parse_invokers(os.getenv("RERANKER_REFRESH_INVOKERS"))
+        app.state.release_loader.check_once()
     LOGGER.info(
         "startup_completed",
         extra={
@@ -138,37 +132,3 @@ def search(body: SearchRequest, request: Request) -> list[dict]:
         }
         for record in results
     ]
-
-
-NOT_CONFIGURED = {"detail": "Reranker releases are not configured."}
-NOT_ALLOWED = {"detail": "Caller is not allowed to refresh the reranker."}
-
-
-@app.post("/internal/reranker/refresh")
-def refresh_reranker(request: Request):
-    """Check the release pointer now; for the release pipeline after it publishes.
-
-    Sync route: it runs in the threadpool, inside the request, so Cloud Run
-    allocates CPU for the download. Any request body is ignored. Reaches only
-    the instance that serves this request.
-    """
-    loader = request.app.state.release_loader
-    invokers = request.app.state.refresh_invokers
-    if loader is None or not invokers:
-        return JSONResponse(status_code=404, content=NOT_CONFIGURED)
-    caller = verified_caller(request.headers, invokers)
-    if caller is None:
-        return JSONResponse(status_code=403, content=NOT_ALLOWED)
-    LOGGER.info("reranker_refresh_requested", extra={"caller": caller})
-    changed = loader.refresh()
-    release = request.app.state.reranker.status()["release"]
-    LOGGER.info(
-        "reranker_refresh_completed",
-        extra={
-            "caller": caller,
-            "changed": changed,
-            "model_version": release["model_version"],
-            "error_type": release["error_type"],
-        },
-    )
-    return {"changed": changed, "release": release}

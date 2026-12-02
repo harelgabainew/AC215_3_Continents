@@ -7,7 +7,8 @@ when the committed specification differs.
 Mirrors services/ere/vertexpipeline/pipeline.py. Six training runs (runs.RUNS)
 run in parallel, then ``compare`` reads them. ``gate`` fails the job when any
 run's MRR@5 does not improve; otherwise, for full runs, ``publish`` exports the
-best run to the releases bucket and tells the RAG service to load it. Each component uses a literal image placeholder
+best run to the releases bucket and rolls the RAG service onto it with a new
+Cloud Run revision. Each component uses a literal image placeholder
 that the Pulumi program in ../pulumi replaces with the pushed CPU or CUDA image
 digest.
 """
@@ -79,13 +80,13 @@ def gate(runs_root: str, job_name: str, min_mrr_gain: float, decision: dsl.Outpu
 
 
 @dsl.container_component
-def publish(runs_root: str, job_name: str, releases_root: str, rag_url: str):
-    """Export the gate's candidate, point current.json at it and push a refresh to the RAG service."""
+def publish(runs_root: str, job_name: str, releases_root: str, rag_service: str, rag_url: str):
+    """Export the gate's candidate, point current.json at it and start a RAG revision that loads it."""
     return dsl.ContainerSpec(
         image=CPU_IMAGE,
         command=["python", "-m", "reranker_pipeline_steps.publish"],
         args=["--runs-root", runs_root, "--job-name", job_name, "--releases-root", releases_root,
-              "--rag-url", rag_url],
+              "--rag-service", rag_service, "--rag-url", rag_url],
     )
 
 
@@ -117,7 +118,7 @@ def gpu_run(run_name, **params):
 )
 def reranker_comparison(
     runs_root: str, wandb_secret: str, releases_root: str, run_kind: str = "smoke", min_mrr_gain: float = 0.0,
-    rag_url: str = "",
+    rag_service: str = "", rag_url: str = "",
 ):
     # Caching is off: run directories are immutable and every run must train.
     params = dict(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER,
@@ -137,7 +138,7 @@ def reranker_comparison(
     # Smoke runs pass through the gate (decision skip_smoke) but never publish.
     with dsl.If(gated.outputs["decision"] == "publish", name="publish-if-full-run"):
         published = publish(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER,
-                            releases_root=releases_root, rag_url=rag_url)
+                            releases_root=releases_root, rag_service=rag_service, rag_url=rag_url)
         published.set_display_name("publish").set_cpu_limit("1").set_memory_limit("2G").set_caching_options(False)
 
 

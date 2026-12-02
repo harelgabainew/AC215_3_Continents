@@ -53,8 +53,9 @@ publishes, without rebuilding the image. The service reads
 `<uri>/current.json` once at startup, after the baked model loads and before the
 port opens, so an instance that cold-starts from zero serves the current release
 from its first request. Nothing runs in the background between
-requests. Later checks happen when the pipeline calls the service's refresh
-endpoint (below) or when a new instance starts. It downloads a release only when
+requests and the service has no refresh endpoint: after publishing, the pipeline
+starts a new Cloud Run revision (below), and each new instance loads the pointer
+at startup. It downloads a release only when
 the pointer names a new manifest, checks its hash, and loads it through the same
 `validate_artifact` gate as a baked model. Until a release loads, and after any
 failed check, the current model keeps serving: the image's baked model, if any,
@@ -72,8 +73,7 @@ With the URI set, this stack:
   given, they are validated as before and the image's model is the fallback.
   Without `imageDigest` the data stack's `cloudrun` image has no baked
   reranker, so `/ready` shows a `FileNotFoundError` load error until a release loads;
-- sets `RERANKER_RELEASE_URI` on the container, and `RERANKER_REFRESH_INVOKERS`
-  (the `rerankerRefreshInvokers` emails, comma-joined) when that list is set;
+- sets `RERANKER_RELEASE_URI` on the container;
 - grants the runtime account `roles/storage.objectViewer` on that bucket only,
   with a non-authoritative `gcp.storage.BucketIAMMember` (other bindings on the
   bucket are kept). With a prefix, an IAM condition limits the grant to
@@ -82,24 +82,44 @@ With the URI set, this stack:
   named objects only and never lists the bucket. The bucket itself belongs to
   the pipeline; this stack does not create it.
 
-Refresh endpoint: with `rerankerRefreshInvokers` set, the service enables
-`POST /internal/reranker/refresh`, which runs one check inside the request. The
-setting is an optional non-empty list of service-account emails, each matching
-`^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$`, and it requires
-`rerankerReleaseUri`. For example:
+New revision after a release: the reranker pipeline, not this stack, starts it.
+After it writes `current.json`, it reads this service through the Cloud Run Admin
+API v2, sets the template label `reranker-publish` to its job name (at most 63
+characters of `[a-z0-9-]`) and writes the service back. That creates a revision
+whose instances each load `current.json` once at startup, so the new revision
+serves the new release. Cloud Run moves traffic to it only after its startup probe
+passes (up to 240 s here), and requests in flight on the old revision finish
+there. The pipeline then calls `GET /ready` with an identity token and checks that
+`reranker.release.manifest_sha256` is the hash it published and
+`reranker.release.error_type` is `null`. See the
+[service README](../README.md#new-revision-after-a-release).
 
-```bash
-pulumi config set --path 'rerankerRefreshInvokers[0]' reranker-pipeline@PROJECT.iam.gserviceaccount.com
-```
+The Cloud Run service resource therefore has
+`ignoreChanges: ['template.labels["reranker-publish"]']`. The path uses a quoted
+key in brackets because the label name contains a dash, as the Pulumi
+[property path](https://www.pulumi.com/docs/reference/property-paths/) syntax
+describes. `template.labels` is the revision template's `labels` map in the
+`gcp.cloudrunv2.Service` inputs. This stack does not set `template.revision` (a
+fixed name would collide with the pipeline's revisions) and has no `traffic`
+block (the default sends 100% to the latest ready revision, which the new revision
+needs). Drift notes:
+
+- A plain `pulumi up` does not refresh state first, so it never sees the label and
+  does nothing about it. `pulumi refresh` and `pulumi preview --refresh` see it
+  too, and the ignore rule keeps them from planning to remove it, which would only
+  start another revision that loads the same `current.json`.
+- Any later `pulumi up` that changes the template (image, environment, scaling) also
+  starts a new revision. Its instances load the same `current.json`, so this is
+  harmless.
 
 This stack grants no `roles/run.invoker`. The reranker pipeline stack adds its own
-non-authoritative `ServiceIamMember` on this service, the same pattern as the API
-stack; never use `ServiceIamPolicy` or `ServiceIamBinding` here, because they
-would remove the API's invoker grant. The service checks the caller's email
-against the list as defence in depth behind Cloud Run IAM; see the
-[service README](../README.md#refreshing-a-running-instance) for the status codes,
-serialization and logs. Without the list the endpoint answers 404. A refresh
-reaches only the instance that serves it.
+non-authoritative `ServiceIamMember` grants, the same pattern as the API stack:
+`roles/run.developer` (to set the label) and `roles/run.invoker` (to call
+`/ready`) on this service, and `roles/iam.serviceAccountUser` on this stack's
+runtime service account, because writing a revision acts as that account. Never
+use `ServiceIamPolicy` or `ServiceIamBinding` here, because they would remove the
+API's invoker grant. The removed `rerankerRefreshInvokers` setting is ignored by
+the program.
 
 Trade-offs: release files are kept in Cloud Run's in-memory `/tmp` (counted
 against `memory`) next to the loaded models; during a swap the old and new files
@@ -114,11 +134,8 @@ one small read, and nothing is downloaded when the pointer names the manifest
 already loaded. The startup probe allows 240 s, but cold starts were measured at
 50 to 62 s (see [Startup and probes](#startup-and-probes)) and the API's RAG
 timeout is 60 s, so a startup download makes it more likely that the first request
-after scale-from-zero exceeds that timeout. The refresh call runs inside a
-request, so it gets CPU under request-based billing; callers need a client timeout
-of about 120 s, the service's request timeout. Other
-running instances keep their release until they restart, so with `maxInstances`
-2 they can briefly serve different releases. An idle instance does no background
+after scale-from-zero exceeds that timeout. A new revision replaces all
+instances, so none keeps an older release. An idle instance does no background
 work, which suits `minInstances` 0 (the stack default; the `dev` stack sets 1
 until January 4, 2027, see [Operations and cost](#operations-and-cost)).
 
@@ -134,8 +151,7 @@ until January 4, 2027, see [Operations and cost](#operations-and-cost)).
     [Operations and cost](#operations-and-cost));
   - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE`,
     `RERANKER_MODEL_PATH` (non-off modes), `RERANKER_RELEASE_URI` (only with
-    `rerankerReleaseUri`), `RERANKER_REFRESH_INVOKERS` (only with
-    `rerankerRefreshInvokers`) and `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
+    `rerankerReleaseUri`) and `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
     and overriding it would break offline loading;
   - Direct VPC egress on the data stack's subnet with its `chroma-client` tag.
 
@@ -214,6 +230,11 @@ invoker:
   helper [id_tokens.py](../../api/src/antagonist_api/id_tokens.py) that the ERE
   client also uses.
 
+With `rerankerReleaseUri`, the reranker pipeline's service account is a second
+invoker (it calls `/ready` after a release; see
+[Automatic reranker releases](#automatic-reranker-releases-optional)), granted by
+the pipeline stack.
+
 Project Owners and Editors can still invoke it through their basic project roles,
 which is what `tester.js` relies on.
 
@@ -267,18 +288,18 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance or `rerankerReleaseUri` |
 | `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required with `imageDigest` for non-off unless `rerankerReleaseUri` is set |
 | `rerankerReleaseUri` | unset | `gs://BUCKET` or `gs://BUCKET/PREFIX` holding `current.json` and releases; needs non-off mode; adds a bucket-scoped read grant |
-| `rerankerRefreshInvokers` | unset | Non-empty list of service-account emails (`name@project.iam.gserviceaccount.com`) allowed to call `POST /internal/reranker/refresh`; becomes `RERANKER_REFRESH_INVOKERS`; requires `rerankerReleaseUri`; grants no IAM role |
 | `rerankerModelPath` | `/app/artifacts/series-reranker-v1` | Image-local export; traversal outside `/app` rejected |
 | `logLevel` | `INFO` | Sets `LOG_LEVEL` |
 
 Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` and
 `chromaUrl`, `rerankerMode`, `rerankerModelVersion`, `rerankerManifestSha256` and
-`rerankerReleaseUri` (`unset` when not configured) and `rerankerRefreshInvokers`
-(an empty list when not configured). The removed `rerankerReleasePollSeconds`
-setting is ignored by the program.
+`rerankerReleaseUri` (`unset` when not configured). The removed
+`rerankerReleasePollSeconds` and `rerankerRefreshInvokers` settings are ignored by
+the program.
 
 Offline checks: `npm test` (syntax check, then `node --test tests/*.test.js`,
-including the release-location validation and the mocked bucket grant).
+including the release-location validation, the mocked bucket grant and the
+service's `ignoreChanges` option).
 
 ## Operations and cost
 

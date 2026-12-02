@@ -5,7 +5,7 @@
 // pipeline service account, the W&B key in Secret Manager, the image-substituted
 // pipeline spec, a paused Cloud Scheduler job that submits a PipelineJob on
 // demand, and the releases bucket. A full run whose six runs all improve MRR@5
-// publishes its best run there and pushes a refresh to the RAG service.
+// publishes its best run there and starts a RAG revision that loads it.
 
 const crypto = require("crypto");
 const fs = require("fs");
@@ -199,16 +199,32 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
             role: "roles/storage.objectAdmin",
             member,
         }),
-        // The publish step calls the RAG service's refresh endpoint. The RAG
-        // stack must also list this account in rerankerRefreshInvokers.
+        // The publish step rolls the RAG service onto each release: it updates
+        // the service's template label (Developer, on this service only), which
+        // needs actAs on the service's runtime account, then reads /ready
+        // (Invoker) to confirm the release loaded.
         ...(ragService
-            ? [new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-invoker", {
-                project: ragService.project,
-                location: ragService.region,
-                name: ragService.serviceName,
-                role: "roles/run.invoker",
-                member,
-            })]
+            ? [
+                new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-developer", {
+                    project: ragService.project,
+                    location: ragService.region,
+                    name: ragService.serviceName,
+                    role: "roles/run.developer",
+                    member,
+                }),
+                new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-invoker", {
+                    project: ragService.project,
+                    location: ragService.region,
+                    name: ragService.serviceName,
+                    role: "roles/run.invoker",
+                    member,
+                }),
+                new gcp.serviceaccount.IAMMember("pipeline-act-as-rag-runtime", {
+                    serviceAccountId: pulumi.interpolate`projects/${ragService.project}/serviceAccounts/${ragService.runtimeAccount}`,
+                    role: "roles/iam.serviceAccountUser",
+                    member,
+                }),
+            ]
             : []),
     ];
 
@@ -234,8 +250,9 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
     // REST `templateUri` field does not accept gs:// paths). Vertex generates the
     // job name; runs are written to <runs_root>/<job name>/ and grouped in W&B by it.
     const requestBody = pulumi
-        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion, releasesRoot, ragService ? ragService.url : ""])
-        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName, releasesRootValue, ragUrl]) => {
+        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion, releasesRoot,
+            ragService ? ragService.resourceName : "", ragService ? ragService.url : ""])
+        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName, releasesRootValue, ragServiceName, ragUrl]) => {
             const json = JSON.stringify({
                 displayName: `reranker-vertex-ai-${settings.runKind}`,
                 pipelineSpec: s.pipelineSpec,
@@ -248,6 +265,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
                         run_kind: settings.runKind,
                         releases_root: releasesRootValue,
                         min_mrr_gain: settings.minMrrGain,
+                        rag_service: ragServiceName,
                         rag_url: ragUrl,
                     },
                 },

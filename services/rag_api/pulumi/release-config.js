@@ -2,9 +2,8 @@
 
 // Pure promotion validation. Existing stacks retain the data stack image and
 // reranking off until an operator supplies a reviewed, immutable model image or
-// a Cloud Storage release location that the service checks at startup, and
-// whose reload an allow-listed service account can request, for gated weights.
-const SERVICE_ACCOUNT_EMAIL = /^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$/;
+// a Cloud Storage release location that each new instance checks at startup, for
+// gated weights.
 const RELEASE_URI = /^gs:\/\/([a-z0-9][a-z0-9_.-]{1,61}[a-z0-9])(\/[A-Za-z0-9_.=/-]+)?$/;
 
 function readReleaseLocation(config) {
@@ -16,19 +15,6 @@ function readReleaseLocation(config) {
         throw new Error("rerankerReleaseUri must be gs://BUCKET or gs://BUCKET/PREFIX without a trailing slash or dot segments.");
     }
     return { releaseUri, releaseBucket: match[1], releasePrefix: prefix || undefined };
-}
-
-// Service accounts allowed to call POST /internal/reranker/refresh. The service
-// enforces the allowlist; the reranker pipeline stack grants roles/run.invoker.
-function readRefreshInvokers(config, releaseUri) {
-    const invokers = config.getObject("rerankerRefreshInvokers");
-    if (invokers === undefined || invokers === null) return undefined;
-    if (!Array.isArray(invokers) || invokers.length === 0
-        || !invokers.every((email) => typeof email === "string" && SERVICE_ACCOUNT_EMAIL.test(email))) {
-        throw new Error("rerankerRefreshInvokers must be a non-empty list of service account emails (name@project.iam.gserviceaccount.com).");
-    }
-    if (!releaseUri) throw new Error("rerankerRefreshInvokers requires rerankerReleaseUri.");
-    return invokers;
 }
 
 function readReleaseSettings(config, { project, region }) {
@@ -55,8 +41,7 @@ function readReleaseSettings(config, { project, region }) {
     if (mode !== "off" && !bakedProvenance && !location.releaseUri) {
         throw new Error("Cloud reranking requires a reviewed imageDigest, rerankerManifestSha256 and rerankerModelVersion, or a rerankerReleaseUri.");
     }
-    const refreshInvokers = readRefreshInvokers(config, location.releaseUri);
-    return { imageDigest, mode, modelPath, manifestSha256, modelVersion, ...location, refreshInvokers };
+    return { imageDigest, mode, modelPath, manifestSha256, modelVersion, ...location };
 }
 
 module.exports = { readReleaseSettings };

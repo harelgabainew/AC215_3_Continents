@@ -4,8 +4,8 @@
 // services/ere/pulumi: configuration and wiring here, the Vertex AI pipeline
 // resources in pipeline.js (../vertexpipeline). The pipeline's publish step
 // writes gated models to the releases bucket this stack creates and, with
-// ragStack set, pushes a refresh to the RAG service. The RAG stack opts in with
-// rerankerReleaseUri = releasesRoot and rerankerRefreshInvokers = pipelineServiceAccount.
+// ragStack set, starts a new RAG Cloud Run revision that loads them. The RAG
+// stack opts in with rerankerReleaseUri = releasesRoot.
 
 const path = require("path");
 const pulumi = require("@pulumi/pulumi");
@@ -34,7 +34,7 @@ const settings = {
     // Gate: every run's MRR@5 gain must be strictly greater than this.
     minMrrGain: config.getNumber("minMrrGain") ?? 0,
     // Optional fully qualified RAG stack (services/rag_api/pulumi), e.g.
-    // `organization/antagonist-rag/dev`. Set: publish pushes a refresh to it.
+    // `organization/antagonist-rag/dev`. Set: publish rolls that service onto each release.
     ragStack: config.get("ragStack"),
 };
 if (!["smoke", "full"].includes(settings.runKind)) {
@@ -90,16 +90,20 @@ const registry = {
     ],
 };
 
-// ---- RAG service the publish step refreshes -------------------------------------
-// Same pattern as the API stack: read the RAG stack's outputs and add a
-// non-authoritative invoker grant for this stack's caller.
+// ---- RAG service the publish step rolls onto each release ------------------------
+// Same pattern as the API stack: read the RAG stack's outputs; pipeline.js adds
+// non-authoritative grants for this stack's pipeline account.
 const rag = settings.ragStack ? new pulumi.StackReference(settings.ragStack) : null;
 const ragService = rag && {
     url: rag.requireOutput("url"),
     project: rag.requireOutput("project"),
     region: rag.requireOutput("region"),
     serviceName: rag.requireOutput("serviceName"),
+    runtimeAccount: rag.requireOutput("serviceAccount"),
 };
+if (ragService) {
+    ragService.resourceName = pulumi.interpolate`projects/${ragService.project}/locations/${ragService.region}/services/${ragService.serviceName}`;
+}
 
 // ---- Pipeline ------------------------------------------------------------------
 const pipeline = createPipeline({ project, region, repoRoot, apis, registry, settings, ragService });
@@ -119,8 +123,8 @@ exports.runKind = settings.runKind;
 exports.schedulerJob = pipeline.schedulerJob.name;
 // Set this as rerankerReleaseUri in services/rag_api/pulumi to let the RAG service load releases.
 exports.releasesRoot = pipeline.releasesRoot;
-// The publish step's refresh target ("unset": publish without a push).
-exports.ragRefreshUrl = ragService ? ragService.url : "unset";
+// The service the publish step rolls onto each release ("unset": publish only).
+exports.ragService = ragService ? ragService.resourceName : "unset";
 // Cloud Scheduler refuses RunJob on a paused job (FAILED_PRECONDITION), so the
 // on-demand command resumes, runs, waits for dispatch and pauses again.
 exports.runCommand = pulumi.interpolate`gcloud scheduler jobs resume ${pipeline.schedulerJob.name} --location ${region} --project ${project} && gcloud scheduler jobs run ${pipeline.schedulerJob.name} --location ${region} --project ${project} && sleep 15 && gcloud scheduler jobs pause ${pipeline.schedulerJob.name} --location ${region} --project ${project}`;

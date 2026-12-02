@@ -76,31 +76,10 @@ test("malformed release locations fail closed", () => {
 });
 
 const release = { rerankerMode: "active", rerankerReleaseUri: "gs://antagonist-reranker-releases" };
-const invokers = ["reranker-pipeline@test-project.iam.gserviceaccount.com", "other-sa@test-project.iam.gserviceaccount.com"];
 
-test("refresh invokers are returned unchanged and are optional", () => {
-    assert.deepEqual(settings({ ...release, rerankerRefreshInvokers: invokers }).refreshInvokers, invokers);
-    assert.equal(settings(release).refreshInvokers, undefined);
-    assert.equal(settings().refreshInvokers, undefined);
-});
-
-test("malformed refresh invokers fail closed", () => {
-    for (const rerankerRefreshInvokers of [
-        invokers[0], [], [invokers[0], 7], [invokers[0], null], ["Reranker@test-project.iam.gserviceaccount.com"], ["a@gmail.com"],
-        ["a@b.iam.gserviceaccount.com.evil.com"], ["a@b.iam.gserviceaccount.com "], ["a b@c.iam.gserviceaccount.com"], [""], {},
-    ]) {
-        assert.throws(() => settings({ ...release, rerankerRefreshInvokers }), /rerankerRefreshInvokers/, JSON.stringify(rerankerRefreshInvokers));
-    }
-});
-
-test("refresh invokers require a release location", () => {
-    assert.throws(() => settings({ rerankerRefreshInvokers: invokers }), /requires rerankerReleaseUri/);
-    assert.throws(() => settings({ ...reviewed, rerankerMode: "active", rerankerRefreshInvokers: invokers }), /requires rerankerReleaseUri/);
-});
-
-test("the retired poll interval is ignored", () => {
-    const value = settings({ ...release, rerankerReleasePollSeconds: "60" });
-    assert.ok(!("releasePollSeconds" in value));
+test("the retired poll interval and refresh invokers are ignored", () => {
+    const value = settings({ ...release, rerankerReleasePollSeconds: "60", rerankerRefreshInvokers: ["a@b.iam.gserviceaccount.com"] });
+    assert.ok(!("releasePollSeconds" in value) && !("refreshInvokers" in value));
     assert.equal(value.releaseUri, release.rerankerReleaseUri);
     assert.ok(!("releasePollSeconds" in settings()));
 });

@@ -11,9 +11,11 @@
 // have matching identities; otherwise /ready reports 503. A reviewed imageDigest
 // can promote the same catalog/encoder with a bundled reranker independently.
 // An optional rerankerReleaseUri lets the service load gated reranker weights
-// from a Cloud Storage release pointer without an image rebuild. It checks
-// <uri>/current.json once at startup, synchronously, before the port opens, and
-// reloads when an allow-listed caller posts to /internal/reranker/refresh.
+// from a Cloud Storage release pointer without an image rebuild. Every new
+// instance checks <uri>/current.json once at startup, synchronously, before the
+// port opens. After publishing, the reranker pipeline starts a new revision (it
+// sets the template label `reranker-publish`, see the service below), so the new
+// revision serves the new release.
 
 const pulumi = require("@pulumi/pulumi");
 const gcp = require("@pulumi/gcp");
@@ -140,12 +142,7 @@ const service = new gcp.cloudrunv2.Service(
                         ...(release.mode !== "off" ? [{ name: "RERANKER_MODEL_PATH", value: release.modelPath }] : []),
                         // The service checks <uri>/current.json once at startup, before
                         // the port opens; the image's model (if any) is the fallback.
-                        // Callers on the allowlist can then post to
-                        // /internal/reranker/refresh to reload; unset disables it.
-                        ...(release.releaseUri ? [
-                            { name: "RERANKER_RELEASE_URI", value: release.releaseUri },
-                            ...(release.refreshInvokers ? [{ name: "RERANKER_REFRESH_INVOKERS", value: release.refreshInvokers.join(",") }] : []),
-                        ] : []),
+                        ...(release.releaseUri ? [{ name: "RERANKER_RELEASE_URI", value: release.releaseUri }] : []),
                         // No HF_HOME: the image sets it to the baked model cache
                         // (/app/hf-cache); overriding it would break offline loading.
                         { name: "LOG_LEVEL", value: logLevel },
@@ -161,16 +158,27 @@ const service = new gcp.cloudrunv2.Service(
             ],
         },
     },
-    // The grant exists before a revision's startup check reads the release pointer.
-    { dependsOn: releaseReader ? [...apis, releaseReader] : apis },
+    {
+        // The grant exists before a revision's startup check reads the release pointer.
+        dependsOn: releaseReader ? [...apis, releaseReader] : apis,
+        // The reranker pipeline sets the template label `reranker-publish` to start a
+        // new revision after it publishes a release. Ignoring it keeps `pulumi
+        // refresh`/`preview` from planning to remove it, which would only start
+        // another revision that loads the same current.json.
+        ignoreChanges: ['template.labels["reranker-publish"]'],
+    },
 );
 
 // Invocation access: none granted here. The API stack is to add a
 // non-authoritative ServiceIamMember (roles/run.invoker) for its runtime
 // account, as it does for ERE. Do not add a ServiceIamPolicy/ServiceIamBinding
-// here; it would remove that grant. The reranker pipeline stack likewise adds its
-// own ServiceIamMember for the accounts listed in rerankerRefreshInvokers; this
-// stack only passes the allowlist to the service.
+// here; it would remove that grant. The reranker pipeline stack likewise adds
+// non-authoritative ServiceIamMember grants on this service (roles/run.developer,
+// to set the label, and roles/run.invoker, to call /ready) and
+// roles/iam.serviceAccountUser on this stack's runtime service account, because
+// writing a new revision acts as that account. Do not set template.revision (a
+// fixed name would collide with pipeline-created revisions) or add a traffic
+// block (the default sends 100% to the latest ready revision).
 
 exports.url = service.uri;
 exports.serviceName = service.name;
@@ -182,5 +190,4 @@ exports.rerankerMode = release.mode;
 exports.rerankerModelVersion = release.modelVersion || "unrecorded";
 exports.rerankerManifestSha256 = release.manifestSha256 || "unrecorded";
 exports.rerankerReleaseUri = release.releaseUri || "unset";
-exports.rerankerRefreshInvokers = release.refreshInvokers || [];
 exports.chromaUrl = data.requireOutput("chromaUrl");

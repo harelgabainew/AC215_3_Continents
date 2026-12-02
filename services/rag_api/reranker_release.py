@@ -10,13 +10,12 @@ image's baked model, a previous release or none) stays in use until a new
 release has loaded completely. Status and logs carry error codes only: no
 exception text, tokens, bucket names or filesystem paths.
 
-There is no background poll, so an idle instance can scale to zero. The API
-lifespan runs one check before the port opens, and an allow-listed caller (the
-release pipeline) can ask for another with `POST /internal/reranker/refresh`.
+There is no background poll and no refresh endpoint, so an idle instance can
+scale to zero. The API lifespan runs one check before the port opens. The release
+pipeline starts a new Cloud Run revision after it publishes; each new instance
+loads the current release once, at startup.
 """
 
-import base64
-import binascii
 import hashlib
 import json
 import logging
@@ -24,7 +23,6 @@ import os
 import re
 import shutil
 import tempfile
-import threading
 from http.client import HTTPException
 from pathlib import Path
 from time import monotonic
@@ -68,7 +66,6 @@ RETRYABLE = frozenset({
     "token_unavailable", "network_error", "http_error", "not_found", "unexpected_error",
     "timeout",
 })
-MAX_TOKEN_CHARS = 8192
 
 
 class ReleaseError(Exception):
@@ -88,40 +85,6 @@ def parse_release_uri(uri):
             or any(part in {".", ".."} for part in prefix.split("/")))):
         raise ValueError("RERANKER_RELEASE_URI must be gs://BUCKET or gs://BUCKET/PREFIX")
     return match.group("bucket"), prefix or ""
-
-
-def parse_invokers(value):
-    """Service-account emails allowed to call the refresh endpoint (may be empty)."""
-    return frozenset(email for email in (part.strip() for part in (value or "").split(",")) if email)
-
-
-def verified_caller(headers, invokers):
-    """Return the allow-listed caller's email from a Cloud Run-verified ID token, or None.
-
-    The signature is not checked here: Cloud Run IAM has already verified the
-    token before the request reaches the container (it forwards it with the
-    signature removed). When both headers are sent, Cloud Run checks only
-    `X-Serverless-Authorization` and passes `Authorization` through unchecked,
-    so that header is then ignored. This only narrows the IAM invokers to the
-    allowlist: defence in depth that relies on the service having no allUsers
-    invoker. Nothing from the headers is logged.
-    """
-    serverless = headers.get("x-serverless-authorization")
-    authorization = serverless if serverless is not None else headers.get("authorization")
-    scheme, _, token = (authorization or "").partition(" ")
-    parts = token.strip().split(".")
-    if scheme.lower() != "bearer" or len(token) > MAX_TOKEN_CHARS or len(parts) != 3 or not parts[1]:
-        return None
-    try:
-        payload = json.loads(base64.urlsafe_b64decode(parts[1] + "=" * (-len(parts[1]) % 4)))
-    except (binascii.Error, ValueError, RecursionError):
-        return None
-    if not isinstance(payload, dict):
-        return None
-    email = payload.get("email")
-    if not isinstance(email, str) or email not in invokers or payload.get("email_verified") is not True:
-        return None
-    return email
 
 
 def parse_pointer(raw):
@@ -231,7 +194,7 @@ class GcsReader:
 
 
 class ReleaseLoader:
-    """Check the release pointer on demand: once at startup and on each refresh call."""
+    """Check the release pointer once, at startup (a new revision loads a new release)."""
 
     def __init__(self, reranker, uri, embedding_revision, *, reader=None, loader=None, workdir=None):
         bucket, self.prefix = parse_release_uri(uri)
@@ -242,17 +205,13 @@ class ReleaseLoader:
         self.workdir = workdir
         self._release_dir = None  # only directories this loader created
         self._rejected_pointer = self._rejected_code = None
-        # One check at a time; callers that arrive during a check share its result.
-        self._lock = threading.Lock()
-        self._generation = 0
-        self._last_changed = False
         reranker.configure_release()
 
     @classmethod
     def from_env(cls, reranker, embedding_revision):
         """Return a loader if a release URI is configured and reranking is on.
 
-        Makes no request; the caller runs `refresh()`.
+        Makes no request; the caller runs `check_once()`.
         """
         uri = os.getenv("RERANKER_RELEASE_URI", "").strip()
         if reranker.mode == "off" or not uri:
@@ -262,27 +221,10 @@ class ReleaseLoader:
     def _name(self, *parts):
         return "/".join(part for part in (self.prefix, *parts) if part)
 
-    def refresh(self):
-        """Run one check, serialized; return True when a new release was installed.
-
-        A caller that arrives while a check is running waits for it and returns
-        its result instead of starting a second download. That check may have
-        read the pointer before the caller's own publish; the caller compares
-        `release.manifest_sha256` and calls again if it differs.
-        """
-        generation = self._generation
-        with self._lock:
-            if self._generation == generation:
-                self._last_changed = False
-                try:
-                    self._last_changed = self.check_once()
-                finally:
-                    self._generation += 1
-            return self._last_changed
-
     def check_once(self):
         """Return True when a new release was installed; never raises (except
-        BaseException such as KeyboardInterrupt). Not serialized: use `refresh()`."""
+        BaseException such as KeyboardInterrupt). Not thread-safe: the lifespan is
+        the only caller and runs it once, before the port opens."""
         pointer_sha = None
         deadline = monotonic() + CHECK_DEADLINE_SECONDS
         try:
@@ -300,7 +242,7 @@ class ReleaseLoader:
             return True
         except ReleaseError as error:
             self._reject(error.code, pointer_sha, error.exception_type)
-        except Exception as error:  # startup and the refresh route must not fail
+        except Exception as error:  # startup must not fail
             self._reject("unexpected_error", pointer_sha, type(error).__name__)
         return False
 

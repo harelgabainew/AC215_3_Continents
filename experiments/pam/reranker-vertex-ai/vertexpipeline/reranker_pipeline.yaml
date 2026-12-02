@@ -3,6 +3,7 @@
 # Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; an MRR@5 gate, then the best full run is published for the RAG service.
 # Inputs:
 #    min_mrr_gain: float [Default: 0.0]
+#    rag_service: str [Default: '']
 #    rag_url: str [Default: '']
 #    releases_root: str
 #    run_kind: str [Default: 'smoke']
@@ -29,6 +30,8 @@ components:
               job_name:
                 runtimeValue:
                   constant: '{{$.pipeline_job_name}}'
+              rag_service:
+                componentInputParameter: pipelinechannel--rag_service
               rag_url:
                 componentInputParameter: pipelinechannel--rag_url
               releases_root:
@@ -40,6 +43,8 @@ components:
     inputDefinitions:
       parameters:
         pipelinechannel--gate-decision:
+          parameterType: STRING
+        pipelinechannel--rag_service:
           parameterType: STRING
         pipelinechannel--rag_url:
           parameterType: STRING
@@ -66,6 +71,8 @@ components:
     inputDefinitions:
       parameters:
         job_name:
+          parameterType: STRING
+        rag_service:
           parameterType: STRING
         rag_url:
           parameterType: STRING
@@ -206,6 +213,8 @@ deploymentSpec:
         - '{{$.inputs.parameters[''job_name'']}}'
         - --releases-root
         - '{{$.inputs.parameters[''releases_root'']}}'
+        - --rag-service
+        - '{{$.inputs.parameters[''rag_service'']}}'
         - --rag-url
         - '{{$.inputs.parameters[''rag_url'']}}'
         command:
@@ -421,6 +430,8 @@ root:
               taskOutputParameter:
                 outputParameterKey: decision
                 producerTask: gate
+            pipelinechannel--rag_service:
+              componentInputParameter: rag_service
             pipelinechannel--rag_url:
               componentInputParameter: rag_url
             pipelinechannel--releases_root:
@@ -575,6 +586,10 @@ root:
         defaultValue: 0.0
         isOptional: true
         parameterType: NUMBER_DOUBLE
+      rag_service:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
       rag_url:
         defaultValue: ''
         isOptional: true
