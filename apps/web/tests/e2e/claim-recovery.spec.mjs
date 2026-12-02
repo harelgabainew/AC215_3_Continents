@@ -129,7 +129,11 @@ test('Claim checks first, recovers once on evidence, and preserves results acros
   await expect(
     page.getByRole('region', { name: 'Optional claim recovery' }),
   ).toBeVisible();
-  await expect(page.locator('.argument-claims')).toContainText('Refuted');
+  await expect(
+    page
+      .locator('.argument-claims')
+      .getByRole('button', { name: 'Refuted', exact: true }),
+  ).toBeVisible();
   await page
     .getByLabel('Clarification for unresolved checks (optional)')
     .fill('Use the monthly series and the stated dates.');
@@ -139,7 +143,11 @@ test('Claim checks first, recovers once on evidence, and preserves results acros
   await expect(
     page.getByRole('region', { name: 'Claim recovery progress' }),
   ).toBeVisible();
-  await expect(page.locator('.argument-claims')).toContainText('Refuted');
+  await expect(
+    page
+      .locator('.argument-claims')
+      .getByRole('button', { name: 'Refuted', exact: true }),
+  ).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole('region', { name: 'Claim recovery progress' }),

@@ -29,9 +29,15 @@ test('parent argument, selected evidence, relationship gate and edit invalidatio
   ).toBeVisible();
   await expect(page.locator('#argument-C1')).toContainText('Inflation');
   await expect(page.locator('#argument-C2')).toContainText('unemployment');
+  const relationship = page.getByRole('article', {
+    name: 'Asserted relationship L1',
+  });
   await expect(
-    page.getByText(/Argument not supported as stated/),
+    relationship.getByRole('button', { name: 'Factual checks failed' }),
   ).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Statistical context for L1' }),
+  ).toContainText('The model skipped this relationship');
   await page
     .getByRole('button', { name: 'View evidence for C2', exact: true })
     .click();
@@ -62,9 +68,7 @@ test('parent argument, selected evidence, relationship gate and edit invalidatio
   await page
     .getByRole('button', { name: 'Edit argument', exact: true })
     .click();
-  await expect(
-    page.getByRole('heading', { name: 'Relationship assessment' }),
-  ).toHaveCount(0);
+  await expect(relationship).toHaveCount(0);
   await page.locator('#live-edit-argument').fill(three);
   await page
     .getByRole('button', { name: 'Save argument', exact: true })

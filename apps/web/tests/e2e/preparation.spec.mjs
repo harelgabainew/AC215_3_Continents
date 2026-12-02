@@ -99,9 +99,13 @@ test('clarification stays on input, partial evidence and refreshed answers retai
   await page
     .getByRole('button', { name: 'Review available evidence', exact: true })
     .click();
+  await page.getByRole('button', { name: 'Evidence coverage' }).click();
   await expect(page.getByRole('region', { name: 'At a glance' })).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(
-    page.getByText('Needs clarification', { exact: true }),
+    page
+      .locator('.argument-claims')
+      .getByRole('button', { name: 'Needs clarification', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Clarify unresolved claims' }).click();
   await page.reload();

@@ -15,7 +15,7 @@ def test_model_route_preserves_premise_ownership_and_facts(multi):
         seen.append(request)
         return httpx.Response(503,json={"schema_version":"ere-service-3.0","status":"unavailable",
             "code":"busy","message":"Model capacity is busy."})
-    pipeline,text=ere_pipeline(ere_client=EREClient("http://ere",model_context=True,
+    pipeline,text=ere_pipeline(ere_client=EREClient("http://ere",on_demand=True,model_context=True,
         transport=httpx.MockTransport(service)),multi_premise=multi,predictor_id="PCE",target_id="INDPRO")
     response=pipeline.analyze(text,now=NOW)
     assert all(x.verdict=="SUPPORTED" for x in response.claim_results)
@@ -26,6 +26,25 @@ def test_model_route_preserves_premise_ownership_and_facts(multi):
     assert model.response.code=="busy"
     assert response.relationships[0].ere_live is None
     assert type(response).model_validate_json(response.model_dump_json())==response
+
+
+def test_model_mapping_explains_ambiguous_premise_without_guessing_a_series():
+    from antagonist_contracts import ClaimSpec
+    from antagonist_contracts.ere_mapping import EREMappingUnsupported
+    from antagonist_contracts.ere_model_mapping import map_model_request
+
+    pipeline, text = ere_pipeline(ere_client=EREClient(None), multi_premise=True)
+    response = pipeline.analyze(text, now=NOW)
+    claims = {result.claim.claim_id: result.claim for result in response.claim_results}
+    cpi = claims["C3"].model_dump(mode="json")
+    cpi["verification_check"]["left"]["series"] = ["CPIAUCSL", "CPIAUCNS"]
+    claims["C3"] = ClaimSpec.model_validate(cpi)
+    result = map_model_request(
+        analysis_id=response.analysis_id, link=response.argument.links[0], claims=claims,
+    )
+    assert isinstance(result, EREMappingUnsupported)
+    assert result.code == "ambiguous_series"
+    assert "C3 (CPIAUCSL or CPIAUCNS)" in result.message
 
 
 def test_failed_fact_blocks_model_and_keeps_independent_facts():

@@ -21,7 +21,7 @@ test('mode switches discard evidence and reject late live results', () => {
   assert.equal(reduce(demo, { type: 'navigate', step: 2 }), demo);
 });
 
-test('rechecking preserves original input and inclusion while replacing evidence', () => {
+test('rechecking preserves original input and context while replacing evidence', () => {
   const first = receipt();
   const second = receipt({
     verdict: 'REFUTED',
@@ -35,7 +35,6 @@ test('rechecking preserves original input and inclusion while replacing evidence
     context: { question: 'Question' },
   });
   state = reduce(state, { type: 'live-result', response: first });
-  state = reduce(state, { type: 'include', included: false });
   state = reduce(state, {
     type: 'live-result',
     response: second,
@@ -45,7 +44,6 @@ test('rechecking preserves original input and inclusion while replacing evidence
   assert.equal(state.liveText, second.submitted_text);
   assert.equal(state.liveContext.originalText, first.submitted_text);
   assert.equal(state.liveContext.question, 'Question');
-  assert.equal(state.liveIncluded, false);
 });
 
 test('editing input and starting again cannot retain a previous verdict', () => {
@@ -72,6 +70,7 @@ test('a submitted claim waits on Claims & evidence until its result arrives', ()
   const done = reduce(pending, { type: 'live-result', response: receipt() });
   assert.equal(done.step, 1);
   assert.ok(done.liveAnalysis);
+  assert.equal(reduce(done, { type: 'navigate', step: 2 }), done);
   const discussion = reduce(initialWorkflow, {
     type: 'mode',
     mode: 'discussion_live',

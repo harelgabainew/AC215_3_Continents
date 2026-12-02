@@ -47,11 +47,7 @@ export function evidenceSummary(response: LiveAnalysis) {
   };
 }
 
-export function liveGraph(
-  response: LiveAnalysis,
-  context: ReviewContext,
-  included: boolean,
-) {
+export function liveGraph(response: LiveAnalysis, context: ReviewContext) {
   const result = response.claim_results[0];
   const nodes: { id: string; type: string; label: string; data?: unknown }[] = [
     {
@@ -68,7 +64,6 @@ export function liveGraph(
         claim_id: result.claim.claim_id,
         verdict: result.verdict,
         eligibility: result.eligibility,
-        included,
       },
     },
   ];
@@ -117,25 +112,4 @@ export function liveGraph(
     }
   }
   return { nodes, edges };
-}
-
-export function perspectivePackage(response: LiveAnalysis, included: boolean) {
-  const ids = included
-    ? response.claim_results[0].observations.map((o) => o.observation_id)
-    : [];
-  return {
-    status: 'backend_not_implemented' as const,
-    sharedEvidenceIds: ids,
-    support: {
-      status: 'backend_not_implemented',
-      evidenceIds: [...ids],
-      points: [],
-    },
-    refute: {
-      status: 'backend_not_implemented',
-      evidenceIds: [...ids],
-      points: [],
-    },
-    synthesis: { status: 'backend_not_implemented', text: null },
-  };
 }

@@ -383,25 +383,28 @@ This keeps your saved index and model cache for the next start.
 
 ### Optional: enable statistical context
 
-To fit on demand, set `ERE_ON_DEMAND=true`, `ERE_API_URL=http://ere:8003` and
-`FRED_API_KEY` in the root `.env`. No frozen model bundle is needed for this mode.
-Rebuild the services and browser:
+For on-demand multi-predictor context, set `ERE_MODEL_CONTEXT=true`,
+`ERE_API_URL=http://ere:8003` and `FRED_API_KEY` in the root `.env`.
+The v3 model uses fresh FRED histories. Start or recreate the services:
 
 ```powershell
 docker compose --profile ere up --build -d ere api web
 ```
 
-At **http://127.0.0.1:5175**, submit a Claim with an asserted relationship
-between two historical statements that can both be verified; the default Claim
-text is one such argument. **Statistical
-context** shows the actual fitted sample and whether the predictor was retained.
-Dates in the factual statements do not restrict the model's historical window.
+At **http://127.0.0.1:5175**, submit an asserted relationship whose historical
+factual checks all pass. Each statement must identify one verified FRED series.
+V3 fits up to three distinct premise series jointly against the conclusion’s
+series. For example, use the claim that PCE fell by more than 10 percent and
+RSAFS fell from March 2020 to April 2020, therefore INDPRO fell over the same
+dates. **Statistical context** shows the fitted sample and selection result for
+each input. The service uses the common historical window from January 2000
+onward and requires complete observations within that window.
 
-To serve the frozen CPI-to-unemployment profile instead, leave `ERE_ON_DEMAND`
-unset and set `ERE_BUNDLE_PATH` to a valid bundle from the
-[ERE service guide](services/ere/README.md). Leave `ERE_API_URL` blank to disable
-ERE. Unsupported pairs and ERE failures do not change factual verdicts. This
-local setup does not publish or update the hosted web app.
+With `ERE_MODEL_CONTEXT=false`, `ERE_ON_DEMAND=true` selects single-predictor v2.
+With both flags disabled, a valid `ERE_BUNDLE_PATH` serves the frozen v1
+CPI-to-unemployment profile. Leave `ERE_API_URL` blank to disable attachment.
+Factual verdicts remain available regardless of statistical context status.
+See the [ERE service guide](services/ere/README.md).
 
 ### Optional: shorter commands with just
 

@@ -30,7 +30,8 @@ export type LiveRequest =
   | { kind: 'loading'; text: string }
   | { kind: 'failed'; text: string; message: string };
 
-const stages = ['Your input', 'Claims & evidence', 'Perspectives'];
+const claimStages = ['Your input', 'Claims & evidence'];
+const demoStages = [...claimStages, 'Perspectives'];
 const phaseLabels = [
   'Preparing discussion',
   'Extracting & grouping claims',
@@ -58,15 +59,8 @@ export function useWorkspace() {
       mounted = false;
     };
   }, []);
-  const {
-    mode,
-    step,
-    analysis,
-    liveAnalysis,
-    liveText,
-    liveContext,
-    liveIncluded,
-  } = workflow;
+  const { mode, step, analysis, liveAnalysis, liveText, liveContext } =
+    workflow;
   const [selected, setSelected] = useState('C1');
   const [liveReferenceDate, setLiveReferenceDate] = useState('');
   const setAnalysis = (analysis: Analysis) =>
@@ -128,8 +122,6 @@ export function useWorkspace() {
     dispatch({ type: 'live-result', response, replace: true });
   const setLiveContext = (context: Partial<ReviewContext>) =>
     dispatch({ type: 'context', context });
-  const setLiveIncluded = (included: boolean) =>
-    dispatch({ type: 'include', included });
   const [busy, setBusy] = useState(false),
     [phase, setPhase] = useState(0),
     [error, setError] = useState(''),
@@ -396,8 +388,6 @@ export function useWorkspace() {
     newInvestigation,
     liveContext,
     setLiveContext,
-    liveIncluded,
-    setLiveIncluded,
     liveEditing,
     setLiveEditing,
     synthesisOpen,
@@ -421,7 +411,7 @@ export function useWorkspace() {
     showEvidence,
     swapCases,
     phaseLabels,
-    stages,
+    stages: mode === 'claim' ? claimStages : demoStages,
   };
 }
 export type WorkspaceState = ReturnType<typeof useWorkspace>;

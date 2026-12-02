@@ -66,6 +66,13 @@ export default function LiveClaimReview({
 }) {
   const result = selectedResult ?? response.claim_results[0];
   const { claim, observations, calculation, selected_series: series } = result;
+  const statement = response.argument?.statements.find(
+    (item) => item.id === claim.claim_id,
+  );
+  const execution = response.executions?.find(
+    (item) => item.statement_id === claim.claim_id,
+  );
+  const resolvedText = execution?.resolved_text;
   const verdict = verdictDisplay(result);
   const isFred = /\bFRED\b/i.test(
     [
@@ -74,7 +81,9 @@ export default function LiveClaimReview({
     ].join(' '),
   );
   const explanation =
-    result.explanation || 'The service did not provide an explanation.';
+    result.explanation ||
+    execution?.reason ||
+    'The service did not provide an explanation.';
   const plain = verdictSentence(result);
   const summary = evidenceSummary(result);
   const reasons = result.reasons.filter(
@@ -311,6 +320,12 @@ export default function LiveClaimReview({
         )}
         <Metadata
           rows={[
+            [
+              'With inherited context',
+              statement && resolvedText !== statement.text
+                ? resolvedText
+                : null,
+            ],
             ['Reference date', response.time_context?.reference_date],
             ['Time zone', response.time_context?.time_zone],
             ['Analyzed at', response.time_context?.analyzed_at],

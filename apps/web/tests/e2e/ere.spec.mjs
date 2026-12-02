@@ -29,22 +29,56 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   await analyze(page, ereReceipt());
   await expect(page.getByRole('tab', { name: 'Evidence map' })).toHaveCount(0);
   await expect(
-    page.locator('[aria-labelledby="argument-C1"] .verdict'),
-  ).toContainText('Supported');
+    page
+      .locator('#claim-card-C1')
+      .getByRole('button', { name: 'Supported', exact: true }),
+  ).toBeVisible();
   await expect(
-    page.locator('[aria-labelledby="argument-C2"] .verdict'),
-  ).toContainText('Supported');
+    page
+      .locator('#claim-card-C2')
+      .getByRole('button', { name: 'Supported', exact: true }),
+  ).toBeVisible();
   const context = page.getByRole('region', {
     name: 'Statistical context for L1',
   });
+  await expect(context.locator('.ere-model-takeaway')).toHaveText(
+    /Past values of Consumer Price Index.*didn’t improve the model of Unemployment Rate enough to be kept\./,
+  );
+  await expect(context.locator('.ere-model-scope')).toContainText(
+    'A different model or time period could find a relationship.',
+  );
+  const method = context.getByRole('button', { name: 'How this works' });
+  await method.focus();
+  await page.keyboard.press('Enter');
+  const methodPopup = page.getByRole('dialog', {
+    name: 'Statistical context for L1',
+  });
+  await expect(methodPopup).toContainText(
+    'Causation requires separate evidence',
+  );
+  await page.keyboard.press('Escape');
+  await expect(methodPopup).not.toBeVisible();
+  await expect(method).toBeFocused();
+  const relationship = page.getByRole('article', {
+    name: 'Asserted relationship L1',
+  });
+  const finding = relationship.getByRole('button', {
+    name: 'No pattern found in this fit',
+  });
+  await expect(finding.locator('.lucide-x')).toBeVisible();
+  await expect(finding).toHaveCSS('background-color', 'rgb(179, 40, 50)');
+  await finding.click();
+  await expect(relationship.getByRole('tooltip')).toContainText(
+    'No causation implied.',
+  );
+  await page.keyboard.press('Escape');
+  await relationship
+    .getByRole('button', { name: 'Relationship details' })
+    .click();
   await expect(
-    context.getByText('No pattern found', { exact: true }),
-  ).toBeVisible();
-  await expect(context).toContainText('Predictor not retained in this model.');
-  await expect(context).toContainText('Causation is not established');
-  await expect(
-    page.getByText('Relationship: Not assessed.', { exact: true }),
-  ).toBeVisible();
+    page.getByRole('dialog', { name: 'Relationship L1' }),
+  ).toContainText('The fit retained none of the tested inputs.');
+  await page.keyboard.press('Escape');
   await context.getByText('Model details', { exact: true }).click();
   await expect(context).toContainText(
     'CPIAUCSL — percentage change from the previous month',
@@ -93,15 +127,19 @@ test('unavailable model service leaves factual evidence usable', async ({
   page,
 }) => {
   await analyze(page, ereReceipt('error'));
-  await expect(page.locator('.ere-context')).toContainText(
-    'Could not complete.',
+  await expect(page.locator('.ere-model-takeaway')).toHaveText(
+    'The historical model could not complete the fit.',
   );
-  await expect(page.locator('.ere-context')).toContainText(
-    'Each claim keeps its own factual result.',
-  );
+  await page.getByRole('button', { name: 'Status details' }).click();
   await expect(
-    page.locator('[aria-labelledby="argument-C1"] .verdict'),
-  ).toContainText('Supported');
+    page.getByRole('dialog', { name: 'Statistical context for L1' }),
+  ).toContainText('Each claim keeps its own factual result.');
+  await page.getByRole('button', { name: 'Close information' }).click();
+  await expect(
+    page
+      .locator('#claim-card-C1')
+      .getByRole('button', { name: 'Supported', exact: true }),
+  ).toBeVisible();
   await page
     .getByRole('button', { name: 'View evidence for C1', exact: true })
     .click();

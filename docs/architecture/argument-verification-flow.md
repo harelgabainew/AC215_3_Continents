@@ -53,10 +53,11 @@ reuses this executor for each eligible source. The input screen no longer offers
    in-sample predictor-selection report; other metrics or structures receive an
    explicit unsupported state. The optional service has one shared ten-second
    stage budget and cannot discard or change completed factual results.
-9. The UI displays statistical context separately from the factual gate. The
-   relationship remains `not_assessed`, including when report retrieval completes.
-   No claim of causation or logical validity follows from factual support,
-   predictor retention, correlation or predictive improvement alone.
+9. The relationship card summarizes a completed historical model fit. The
+   statistical context panel leads with the historical finding, then shows the
+   fitted sample and per-input direction where available. The
+   relationship info button explains the factual gate and interpretation limits.
+   The API retains `assessment_status=not_assessed` for the stated inference.
 
 ## Workflow diagram
 
@@ -116,9 +117,13 @@ Broader coverage, held-out forecasts and causal assessment remain future work.
 
 The original submission stays in one parent panel. Each subclaim has its own
 status and evidence action. Selecting C2 opens C2's interpretation, observations,
-calculation and provenance. The evidence map distinguishes source evidence from
-asserted links. Editing the parent hides its old results and reruns the full
-analysis; canceling an edit restores the unchanged original result.
+calculation and provenance. For one link between two claims, the original
+argument branches into both claim cards and the extracted link sits between
+those cards. Larger arguments show every claim once and identify the premises
+and conclusion on each link. The evidence drawer also shows any inherited
+context. Relationship popovers explain the factual gate and model limitations.
+Editing the parent hides its old results and reruns the full
+analysis. Canceling an edit restores the original result.
 
 Each relationship also shows **Statistical context**. A completed diagnostic has
 a separate evidence disclosure for the fitted window, transformations, controls,
@@ -158,12 +163,11 @@ root `.env`. No browser key or experiment import is needed. Missing Jev credenti
 produce an explicit dependency failure. There is **no regex-grounding fallback**.
 Harel requested its removal after the initial plan proposed a flag-off fallback.
 
-ERE is optional. Set `ERE_API_URL=http://ere:8003` and start the Compose `ere`
-profile with a valid `ERE_BUNDLE_PATH` for frozen reports, or set
-`ERE_ON_DEMAND=true` with `FRED_API_KEY` for fresh fits. Leaving
-the URL blank preserves factual verification and reports ERE as unavailable for
-compatible requests. The service is internal, uses a read-only report bundle and
-does not fetch FRED or call Jev. See [service setup](../../services/ere/README.md).
+ERE is optional. For v3, start the Compose `ere` profile with
+`ERE_API_URL=http://ere:8003`, `ERE_MODEL_CONTEXT=true` and `FRED_API_KEY`.
+V3 takes priority over the single-predictor `ERE_ON_DEMAND` mode. Both modes
+fetch fresh FRED histories. Frozen v1 reads a verified bundle. Leaving the URL
+blank preserves factual verification. See [service setup](../../services/ere/README.md).
 
 The previous grammar, compositional text parser and single-result orchestrator
 were removed from runtime packages. Their reference copies under `tests/reference/`

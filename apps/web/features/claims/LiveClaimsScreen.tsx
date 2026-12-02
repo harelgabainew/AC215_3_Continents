@@ -1,7 +1,6 @@
 'use client';
 
 import { MAX_CLAIM_LENGTH } from '@/api/client';
-import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { matchesReviewFilter } from '@/features/review/model';
 import {
@@ -12,6 +11,7 @@ import {
   GitBranch,
   Link2,
   Pencil,
+  Plus,
 } from 'lucide-react';
 
 import LiveEvidenceMap from '@/features/evidence/LiveEvidenceMap';
@@ -48,8 +48,7 @@ export default function LiveClaimsScreen({
     saveEdit,
     response,
     context,
-    included,
-    onInclude,
+    onNew,
     onNavigate,
   } = state;
   const badge = <LiveVerdict result={result} />;
@@ -65,9 +64,7 @@ export default function LiveClaimsScreen({
               <GitBranch /> Evidence map
             </TabsTrigger>
           </TabsList>
-          <span className="small-label">
-            1 claim · {included ? 1 : 0} included in perspectives
-          </span>
+          <span className="small-label">1 claim</span>
         </div>
         <TabsContent value="ledger">
           <fieldset
@@ -93,13 +90,10 @@ export default function LiveClaimsScreen({
                 id="live-claim-C1"
                 tabIndex={-1}
                 aria-labelledby="live-review-title"
-                className={`claim-review selected ${included ? '' : 'excluded'}`}
+                className="claim-review selected"
               >
                 <div className="claim-review-meta">
-                  <span className="small-label">
-                    C1 / {claimType}
-                    {included ? '' : ' · Excluded from perspectives'}
-                  </span>
+                  <span className="small-label">C1 / {claimType}</span>
                   <div className="row">
                     <button
                       type="button"
@@ -110,18 +104,6 @@ export default function LiveClaimsScreen({
                     >
                       <Pencil size={13} /> Edit
                     </button>
-                    <label className="include-control" htmlFor="live-include">
-                      <Checkbox
-                        id="live-include"
-                        checked={included}
-                        disabled={editing}
-                        onCheckedChange={(checked) =>
-                          onInclude(checked === true)
-                        }
-                        aria-label="Include C1 in perspectives"
-                      />{' '}
-                      Include
-                    </label>
                   </div>
                 </div>
                 <h2 id="live-review-title">{response.submitted_text}</h2>
@@ -271,7 +253,6 @@ export default function LiveClaimsScreen({
           <LiveEvidenceMap
             response={response}
             context={context}
-            included={included}
             onClaim={showClaim}
             onEvidence={() => setEvidenceOpen(true)}
           />
@@ -290,9 +271,9 @@ export default function LiveClaimsScreen({
           type="button"
           className="primary"
           disabled={editing}
-          onClick={() => onNavigate(2)}
+          onClick={onNew}
         >
-          Compare the cases <ArrowRight size={16} />
+          <Plus size={16} /> New claim
         </button>
       </div>
     </>

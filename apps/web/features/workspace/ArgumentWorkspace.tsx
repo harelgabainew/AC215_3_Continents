@@ -10,34 +10,17 @@ import {
   submitSingleClaim,
   isAbortError,
 } from '@/api/client';
-import { sourceUrl, verdictDisplay } from '@/api/contracts';
+import { sourceUrl } from '@/api/contracts';
 import type { LiveWorkspaceProps } from '@/state/live-types';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
 import EvidenceCoverage from '@/features/evidence/EvidenceCoverage';
-import { evidenceSummary } from '@/features/evidence/evidence-summary';
-import ERERelationshipEvidence from './ERERelationshipEvidence';
+import ReviewInfo from '@/features/evidence/ReviewInfo';
+import ArgumentDecomposition, {
+  ArgumentQuote,
+  statementStatus,
+} from './ArgumentDecomposition';
 
-/** The two observations behind a claim, in words a reader can check at a glance. */
-function ClaimData({
-  summary,
-}: {
-  summary: NonNullable<ReturnType<typeof evidenceSummary>>;
-}) {
-  const [first, second] = summary.points;
-  return (
-    <p className="claim-reason claim-data">
-      <span>{summary.title}:</span> <strong>{first.value}</strong> in{' '}
-      {first.label} → <strong>{second.value}</strong> in {second.label}
-      {summary.units && (
-        <span className="claim-data-units"> · {summary.units}</span>
-      )}
-      {summary.change && (
-        <span className="claim-data-change"> · change {summary.change}</span>
-      )}
-    </p>
-  );
-}
-import { ArrowRight, GitMerge, Pencil, Plus, Quote } from 'lucide-react';
+import { ArrowRight, Pencil, Plus, Quote } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -46,7 +29,7 @@ import {
   SheetDescription,
 } from '@/components/ui/sheet';
 
-type ArgumentProps = Omit<LiveWorkspaceProps, 'response'> & {
+type ArgumentProps = Omit<LiveWorkspaceProps, 'response' | 'onNavigate'> & {
   response: EvidenceView;
   preparationControls?: {
     onEdit: () => void;
@@ -61,10 +44,8 @@ type ArgumentProps = Omit<LiveWorkspaceProps, 'response'> & {
 export default function ArgumentWorkspace({
   response,
   context,
-  step,
   headingRef,
   onReplace,
-  onNavigate,
   onNew,
   onLockChange,
   stepper,
@@ -73,6 +54,7 @@ export default function ArgumentWorkspace({
   const graph = response.argument ?? {
     statements: [],
     links: [],
+    disjunction: [],
     status: 'error',
     uncertainties: [],
   };
@@ -91,6 +73,11 @@ export default function ArgumentWorkspace({
   );
   const selectedResult = selected ? results.get(selected) : undefined;
   const selectedStatement = graph.statements.find((s) => s.id === selected);
+  const selectedExecution = selected ? executions.get(selected) : undefined;
+  const selectedCheck = selected
+    ? preparationControls?.checks[selected]
+    : undefined;
+  const selectedReason = selectedCheck?.reason || selectedExecution?.reason;
   const originalSource = sourceUrl(context.sourceUrl);
   useEffect(
     () => () => {
@@ -186,22 +173,6 @@ export default function ArgumentWorkspace({
         </button>
       </section>
     );
-  if (step !== 1)
-    return (
-      <section className="panel">
-        <h1 ref={headingRef} tabIndex={-1}>
-          {context.question || 'Compare the cases'}
-        </h1>
-        {stepper}
-        <p className="perspectives-unavailable">
-          Supporting and opposing cases are generated for discussions, not for
-          single claims. Use the Discussion tab to compare cases.
-        </p>
-        <button onClick={() => onNavigate(1)}>
-          Back to claims &amp; evidence
-        </button>
-      </section>
-    );
   return (
     <div className="argument-workspace">
       <div className="page-heading">
@@ -213,10 +184,6 @@ export default function ArgumentWorkspace({
         </div>
       </div>
       {stepper}
-      <EvidenceCoverage
-        response={response}
-        preparedChecks={preparationControls?.checks}
-      />
       <section className="panel argument-parent source-card is-main">
         <div className="source-card-head">
           <span className="source-avatar is-main" aria-hidden="true">
@@ -240,7 +207,7 @@ export default function ArgumentWorkspace({
             <Plus size={14} /> New argument
           </button>
         </div>
-        <blockquote>{response.submitted_text}</blockquote>
+        <ArgumentQuote text={response.submitted_text} links={graph.links} />
         {context.originalText &&
           context.originalText !== response.submitted_text && (
             <details className="live-disclosure">
@@ -253,7 +220,12 @@ export default function ArgumentWorkspace({
             <a href={originalSource} target="_blank" rel="noopener noreferrer">
               Original source
             </a>{' '}
-            · Supplied for context; the source page was not fetched.
+            <ReviewInfo label="Source details">
+              <p>
+                The link was supplied for context. The app did not fetch the
+                source page.
+              </p>
+            </ReviewInfo>
           </p>
         )}
         <div className="row status-badges argument-facts">
@@ -265,6 +237,17 @@ export default function ArgumentWorkspace({
             {graph.links.length} asserted{' '}
             {graph.links.length === 1 ? 'relationship' : 'relationships'}
           </span>
+          {graph.disjunction.length > 1 && (
+            <span className="fact-pill">
+              Alternatives: {graph.disjunction.join(' or ')}
+            </span>
+          )}
+          <ReviewInfo label="Evidence coverage">
+            <EvidenceCoverage
+              response={response}
+              preparedChecks={preparationControls?.checks}
+            />
+          </ReviewInfo>
         </div>
         {preparationControls?.emptyMessage ? (
           <output>{preparationControls.emptyMessage}</output>
@@ -284,142 +267,28 @@ export default function ArgumentWorkspace({
             with a measure and dates.
           </output>
         ) : null}
-        {(graph.uncertainties ?? []).length > 0 && (
-          <output>
-            Some parts of the extraction need review. Relationship assessment
-            may be blocked.
-          </output>
+        {(graph.status === 'partial' || !!graph.uncertainties?.length) && (
+          <output>Some parts of the extraction need review.</output>
         )}
       </section>
-      <section className="argument-claims" aria-label="Claim review">
-        {graph.statements.map((s) => {
-          const r = results.get(s.id);
-          const e = executions.get(s.id);
-          const verdict = r ? verdictDisplay(r) : null;
-          const prepared = preparationControls?.checks[s.id];
-          const data = r ? evidenceSummary(r) : null;
-          return (
-            <article
-              className="claim-review source-card"
-              key={s.id}
-              aria-labelledby={`argument-${s.id}`}
-            >
-              <div className="source-card-head">
-                <span className="source-avatar claim-number" aria-hidden="true">
-                  {s.id}
-                </span>
-                <h2 id={`argument-${s.id}`}>
-                  <span className="sr-only">{s.id} — </span>
-                  {s.text}
-                </h2>
-                <div className="claim-conclusion">
-                  <span
-                    className={`verdict ${verdict?.tone ?? 'insufficient'}`}
-                  >
-                    {verdict?.label ??
-                      prepared?.label ??
-                      (e?.status === 'provider_error'
-                        ? 'Check unavailable'
-                        : e?.status === 'skipped'
-                          ? 'Not checked'
-                          : 'Needs clarification')}
-                  </span>
-                </div>
-              </div>
-              {e?.resolved_text && e.resolved_text !== s.text && (
-                <p className="claim-context">
-                  <strong>With inherited context:</strong> {e.resolved_text}
-                </p>
-              )}
-              {data ? (
-                <ClaimData summary={data} />
-              ) : (
-                (prepared?.reason || e?.reason) && (
-                  <p className="claim-reason">
-                    {prepared?.reason || e?.reason}
-                  </p>
-                )
-              )}
-              {prepared?.reused && (
-                <p className="small-label">Earlier evidence retained</p>
-              )}
-              {r && (
-                <div className="claim-actions">
-                  <button
-                    className="text-button"
-                    onClick={() => setSelected(s.id)}
-                    aria-label={`View evidence for ${s.id}`}
-                  >
-                    View evidence <ArrowRight size={14} />
-                  </button>
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </section>
-      {graph.links.length > 0 && (
-        <section className="panel argument-relationships source-card">
-          <div className="source-card-head">
-            <span className="source-avatar" aria-hidden="true">
-              <GitMerge size={14} />
-            </span>
-            <div className="source-card-who">
-              <h2 className="source-card-label">Relationship assessment</h2>
-            </div>
-          </div>
-          {graph.links.map((link) => {
-            const a = response.relationships?.find(
-              (item) => item.link_id === link.id,
-            );
-            return (
-              <article key={link.id}>
-                <h3>
-                  {link.premise_ids.join(
-                    link.premise_combination === 'any_of' ? ' or ' : ' + ',
-                  )}{' '}
-                  → {link.conclusion_id}{' '}
-                  <span className="fact-pill">
-                    {link.connective?.text ||
-                      link.relation.replaceAll('_', ' ')}
-                    {link.polarity === 'negative' ? ' (denied)' : ''}
-                  </span>
-                </h3>
-                <dl className="relationship-rows">
-                  <div>
-                    <dt>Factual checks</dt>
-                    <dd>{a?.reason}</dd>
-                  </div>
-                  <div>
-                    <dt>Inference</dt>
-                    <dd>
-                      <strong className="relationship-verdict">
-                        Relationship: Not assessed.
-                      </strong>
-                    </dd>
-                  </div>
-                </dl>
-                {a && (
-                  <ERERelationshipEvidence
-                    assessment={a}
-                    claimResults={response.claim_results}
-                  />
-                )}
-              </article>
-            );
-          })}
-        </section>
-      )}
+      <ArgumentDecomposition
+        statements={graph.statements}
+        links={graph.links}
+        results={results}
+        executions={executions}
+        assessments={response.relationships ?? []}
+        preparedChecks={preparationControls?.checks}
+        onEvidence={setSelected}
+      />
       {preparationControls?.actions}
-      {(!preparationControls || preparationControls.onAssessment) && (
+      {preparationControls?.onAssessment && (
         <section className="argument-perspectives input-bottom">
           <button
             className="secondary"
-            disabled={preparationControls?.busy}
-            onClick={preparationControls?.onAssessment ?? (() => onNavigate(2))}
+            disabled={preparationControls.busy}
+            onClick={preparationControls.onAssessment}
           >
-            {preparationControls ? 'View assessment' : 'Compare the cases'}{' '}
-            <ArrowRight size={15} />
+            View assessment <ArrowRight size={15} />
           </button>
         </section>
       )}
@@ -438,12 +307,38 @@ export default function ArgumentWorkspace({
             <SheetDescription>{selectedStatement?.text}</SheetDescription>
           </SheetHeader>
           <div className="sheet-evidence">
-            {selectedResult && (
+            {selectedResult ? (
               <LiveClaimReview
                 response={response}
                 selectedResult={selectedResult}
                 showClaim={false}
               />
+            ) : (
+              selectedStatement && (
+                <div className="review-card claim-unavailable">
+                  <h3>
+                    {
+                      statementStatus(
+                        undefined,
+                        selectedExecution,
+                        selectedCheck,
+                      ).label
+                    }
+                  </h3>
+                  {selectedExecution?.resolved_text &&
+                    selectedExecution.resolved_text !==
+                      selectedStatement.text && (
+                      <p>
+                        <strong>With inherited context</strong>{' '}
+                        {selectedExecution.resolved_text}
+                      </p>
+                    )}
+                  <p>
+                    {selectedReason ||
+                      'No factual evidence is available for this statement.'}
+                  </p>
+                </div>
+              )
             )}
           </div>
         </SheetContent>

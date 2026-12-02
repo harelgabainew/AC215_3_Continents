@@ -15,7 +15,6 @@ export interface Workflow {
   liveAnalysis: LiveAnalysis | null;
   liveText: string;
   liveContext: ReviewContext;
-  liveIncluded: boolean;
 }
 
 export const initialWorkflow: Workflow = {
@@ -25,7 +24,6 @@ export const initialWorkflow: Workflow = {
   liveAnalysis: null,
   liveText: LIVE_EXAMPLE,
   liveContext: { question: '', sourceUrl: '', originalText: '' },
-  liveIncluded: true,
 };
 
 export type WorkflowAction =
@@ -36,7 +34,6 @@ export type WorkflowAction =
   | { type: 'live-pending' }
   | { type: 'live-result'; response: LiveAnalysis; replace?: boolean }
   | { type: 'context'; context: Partial<ReviewContext> }
-  | { type: 'include'; included: boolean }
   | { type: 'demo-result'; analysis: Analysis; mode: 'discussion' | 'image' }
   | { type: 'demo-edit'; analysis: Analysis }
   | { type: 'reset'; mode: InputMode };
@@ -56,6 +53,7 @@ export function workflowReducer(
         liveAnalysis: null,
       };
     case 'navigate':
+      if (state.mode === 'claim' && action.step === 2) return state;
       if (
         action.step !== 0 &&
         !(state.mode === 'claim' ? state.liveAnalysis : state.analysis)
@@ -78,7 +76,6 @@ export function workflowReducer(
         liveAnalysis: action.response,
         liveText: action.response.submitted_text,
         step: action.replace ? state.step : 1,
-        liveIncluded: action.replace ? state.liveIncluded : true,
         liveContext: action.replace
           ? state.liveContext
           : {
@@ -91,8 +88,6 @@ export function workflowReducer(
         ...state,
         liveContext: { ...state.liveContext, ...action.context },
       };
-    case 'include':
-      return { ...state, liveIncluded: action.included };
     case 'demo-result':
       return {
         ...state,

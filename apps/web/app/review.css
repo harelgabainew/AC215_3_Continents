@@ -84,82 +84,801 @@
   white-space: nowrap;
 }
 
-/* The argument as submitted. */
+/* The original wording is the common source for every claim. */
+.argument-workspace {
+  --argument-line: #8894a3;
+  --argument-paper: #f6f8fa;
+  --argument-gap: 24px;
+  --argument-branch-height: 42px;
+  max-width: 1064px;
+  margin-inline: auto;
+}
 .argument-workspace .argument-parent {
-  margin-bottom: 18px;
-  padding: 14px 16px;
-  border-radius: 12px;
+  width: min(92%, 960px);
+  margin: 0 auto;
+  padding: 17px 22px 15px;
+  border-radius: 14px;
 }
 .argument-workspace .argument-parent blockquote {
-  margin: 10px 0 12px;
-  color: #25282c;
-  font-size: 1.05rem;
-  line-height: 1.65;
+  margin: 13px 0 14px;
+  color: #242b36;
+  font-size: clamp(1.05rem, 2.15vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  white-space: pre-wrap;
 }
-.argument-workspace .argument-parent .source-card-label {
+.argument-workspace .argument-parent mark {
+  padding: 0 0.12em;
+  border-radius: 4px;
+  background: #faebcd;
+  color: inherit;
+  box-decoration-break: clone;
+}
+.argument-workspace .argument-parent .source-card-label,
+.argument-workspace .argument-card-label,
+.argument-workspace .argument-data-title {
+  margin: 0;
+  color: #566273;
+  font-size: 0.7rem;
+  font-weight: 550;
+  letter-spacing: 0.055em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.argument-workspace .argument-parent .source-card-head {
+  flex-wrap: wrap;
+}
+.argument-workspace .argument-parent .source-card-action {
+  min-height: 32px;
   margin: 0;
 }
-.argument-workspace .source-card-action + .source-card-action {
-  margin-left: 6px;
-}
 .argument-workspace .argument-parent > .small-label {
-  margin-top: 10px;
+  margin-top: 8px;
+}
+.argument-workspace .argument-facts {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.argument-workspace .argument-facts > .fact-pill {
+  max-width: 100%;
+  white-space: normal;
 }
 
-/* One card per extracted claim, verdict first. */
 .argument-workspace .argument-claims {
+  position: relative;
   display: grid;
-  gap: 12px;
-  margin-top: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--argument-gap);
+  margin-top: var(--argument-branch-height);
+}
+.argument-workspace .argument-claims::before {
+  position: absolute;
+  top: calc(-1 * var(--argument-branch-height));
+  left: 50%;
+  height: var(--argument-branch-height);
+  border-left: 1px solid var(--argument-line);
+  content: '';
+  pointer-events: none;
+}
+.argument-workspace .argument-claims[data-card-count='1'] {
+  width: min(100%, 590px);
+  margin-inline: auto;
 }
 .argument-workspace .argument-claims .claim-review {
-  padding: 14px 16px 12px;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 15px 18px 12px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
+  scroll-margin-top: 24px;
+  text-align: center;
 }
-.argument-workspace .argument-claims .source-card-head {
-  align-items: flex-start;
+.argument-workspace .argument-claims .claim-review:target {
+  border-color: var(--argument-line);
 }
-.argument-workspace .claim-number {
-  margin-top: 1px;
-  font-size: 0.7rem;
+.argument-workspace .argument-claim-header {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.argument-workspace .argument-claim-header .claim-number {
+  width: 48px;
+  height: 48px;
+  font-size: 1.02rem;
+}
+.argument-workspace .argument-verdict-icon {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #5c6675;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.argument-workspace .argument-verdict-icon.supported {
+  background: #247443;
+}
+.argument-workspace .argument-verdict-icon.refuted {
+  background: #b32832;
+}
+.argument-workspace .argument-verdict-icon.insufficient {
+  background: #955018;
+}
+.argument-workspace .argument-verdict-icon:hover {
+  box-shadow: 0 0 0 3px #e6e9ed;
+}
+.argument-verdict-control {
+  position: relative;
+  display: grid;
+  width: 100%;
+  justify-items: center;
+}
+.argument-verdict-tooltip {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  inset-inline-start: calc(50% + 23px);
+  width: max-content;
+  max-width: calc(50% - 23px);
+  padding: 4px 9px;
+  overflow-wrap: anywhere;
+  transform: translateY(-50%);
+  border: 1px solid #d8e0e8;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 3px 9px rgb(28 39 52 / 0.12);
+  color: #394658;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 .argument-workspace .argument-claims .claim-review h2 {
-  flex: 1;
-  min-width: 0;
-  margin: 5px 0 0;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: -0.1px;
-  line-height: 1.55;
-}
-.argument-workspace .argument-claims .claim-conclusion {
-  flex: none;
-  margin: 3px 0 0 auto;
-}
-.argument-workspace .argument-claims .claim-review > p {
-  margin: 8px 0 0 46px;
-  color: #626c78;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-.argument-workspace .argument-claims .claim-review > .claim-context {
-  color: #4d545c;
-  font-size: 0.85rem;
+  margin: 10px 0 12px;
+  color: #242b36;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 520;
+  letter-spacing: -0.018em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .argument-workspace .claim-actions {
   display: flex;
-  justify-content: flex-end;
-  margin-top: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  padding-top: 6px;
+  margin-top: auto;
 }
 .argument-workspace .claim-actions .text-button {
+  min-height: 36px;
   gap: 5px;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+}
+.argument-workspace .argument-data {
+  padding-top: 9px;
+  margin: 0 0 4px;
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 970px) {
+  .argument-workspace .argument-claims-pair .argument-data {
+    margin-top: auto;
+  }
+  .argument-workspace .argument-claims-pair .argument-data + .claim-actions {
+    margin-top: 0;
+  }
+}
+.argument-workspace .argument-data-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 10px;
+  width: min(100%, 260px);
+  margin: 6px auto 3px;
+}
+.argument-workspace .argument-data-pair svg {
+  margin-bottom: 5px;
+  color: #65717f;
+}
+.argument-workspace .argument-data time {
+  display: block;
+  color: #566273;
+  font-size: 0.78rem;
+}
+.argument-workspace .argument-data strong {
+  display: block;
+  color: #242b36;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 610;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.argument-workspace .argument-data .argument-data-units {
+  margin: 3px 0 0;
+  color: #525e6c;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.argument-workspace .argument-data-units strong {
+  display: inline;
+  font-size: inherit;
+}
+.argument-workspace .argument-data-observations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.argument-workspace .argument-data-title {
+  overflow-wrap: anywhere;
+}
+
+.argument-workspace .argument-relationship-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  padding: 13px 11px 8px;
+  border: 1px solid #e8ca95;
+  border-radius: 13px;
+  background: #fcf8ee;
+  text-align: center;
+}
+.argument-workspace .argument-link-route {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 5px 6px;
+  align-items: center;
+  justify-content: center;
+}
+.argument-workspace :is(.argument-link-premises, .argument-link-premise) {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 6px;
+}
+.argument-workspace .argument-link-claim {
+  display: inline-grid;
+  min-width: 34px;
+  min-height: 30px;
+  place-items: center;
+  padding: 2px 8px;
+  border: 1px solid #d5dbe2;
+  border-radius: 8px;
+  background: #fff;
+  color: #283747;
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.argument-workspace .argument-link-claim:hover {
+  border-color: #a3b1bf;
+  background: #eef2f6;
+}
+.argument-workspace .argument-link-operator {
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid #e9c78f;
+  border-radius: 999px;
+  background: #faecd2;
+  color: #704b1d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+.argument-workspace .argument-link-join {
+  color: #685b48;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.argument-workspace .argument-relationship-status {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  align-items: center;
+  margin-top: 4px;
+}
+.argument-workspace .argument-relationship-status > .argument-verdict-control {
+  grid-column: 2;
+}
+.argument-workspace .argument-relationship-status .argument-verdict-tooltip {
+  top: calc(100% + 6px);
+  inset-inline-start: 50%;
+  max-width: min(210px, calc(100% + 44px));
+  transform: translateX(-50%);
+}
+.argument-workspace
+  .argument-relationship-status
+  .argument-verdict-tooltip::before {
+  position: absolute;
+  inset: auto 0 100%;
+  height: 7px;
+  content: '';
+}
+.argument-verdict-tooltip > span {
+  display: block;
+  margin-top: 3px;
+}
+.argument-workspace .argument-relationship-status > .review-info-trigger {
+  display: inline-grid;
+  width: 28px;
+  grid-column: 3;
+  place-items: center;
+  border-radius: 50%;
+}
+.argument-workspace .argument-relationship-status > .review-info-trigger:hover,
+.argument-workspace
+  .argument-relationship-status
+  > .review-info-trigger[data-popup-open] {
+  background: #f3e9d4;
+}
+.argument-workspace .argument-context-rail {
+  display: none;
+}
+.argument-workspace .argument-relationship-list {
+  display: grid;
+  gap: 16px;
+  width: min(92%, 960px);
+  margin: 22px auto 0;
+}
+.argument-workspace
+  .argument-relationship-list:has(
+    > .argument-relationship-group + .argument-relationship-group
+  ) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+}
+.argument-workspace .argument-relationship-group {
+  display: grid;
+  gap: 16px;
+}
+.argument-workspace .ere-context-compact {
+  position: relative;
+  min-width: 0;
+  padding: 13px 17px;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--argument-paper);
+}
+.argument-workspace .ere-context-compact .ere-head > h4 {
+  color: #505d6d;
+  font-weight: 600;
+}
+.ere-model-summary {
+  margin: 10px 0;
+  color: #303b48;
+}
+.ere-model-result {
+  padding: 13px 15px;
+  border: 1px solid #dce3e9;
+  border-inline-start: 3px solid #a46c34;
+  border-radius: 9px;
+  background: #fff;
+}
+.ere-model-result[data-tone='found'] {
+  border-inline-start-color: #579067;
+}
+.ere-model-result[data-tone='not-found'] {
+  border-inline-start-color: #b86760;
+}
+.argument-workspace .ere-context-compact .ere-model-result p,
+.argument-workspace .ere-context-compact .ere-input-findings p {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.argument-workspace .ere-context-compact .ere-model-result .ere-model-takeaway {
+  margin: 0;
+  color: #222b37;
+  font-size: clamp(1rem, 1.65vw, 1.19rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.ere-input-findings {
+  display: grid;
+  margin: 3px 0 0;
+  padding-inline-start: 19px;
+  list-style: disc;
+}
+.ere-input-findings li {
+  padding: 10px 1px;
+  border-bottom: 1px solid #dce3e9;
+}
+.ere-input-findings li::marker {
+  color: #566273;
+}
+.ere-input-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.9rem;
+}
+.ere-input-heading strong {
+  font-weight: 600;
+}
+.ere-input-status {
+  color: #8f302b;
+  font-size: 0.77rem;
+  font-weight: 580;
+}
+.ere-input-status[data-retained='true'] {
+  color: #275f36;
+}
+.ere-model-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 16px;
+  margin: 9px 0 0;
+}
+.argument-workspace .ere-context-compact .ere-model-scope p {
+  margin: 0;
+  color: #4f5b6a;
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+.argument-workspace .ere-model-scope p:first-child {
+  font-weight: 560;
+}
+.argument-workspace .ere-context-compact::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 17px;
+  border-left: 2px dotted var(--argument-line);
+  content: '';
+  pointer-events: none;
+}
+.argument-workspace .argument-claims-pair > .argument-node:first-child::after,
+.argument-workspace
+  .argument-claims[data-card-count='1']
+  > .argument-node::after {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  border-top: 6px solid var(--argument-line);
+  border-inline: 4px solid transparent;
+  content: '';
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+@media (max-width: 969px) {
+  .argument-workspace .argument-claims-pair:has(> .argument-context-rail) {
+    --context-rail-width: 11px;
+    padding-inline-end: var(--context-rail-width);
+  }
+  .argument-workspace
+    .argument-claims-pair:has(> .argument-context-rail)::before {
+    left: calc(50% - var(--context-rail-width) / 2);
+  }
+  .argument-workspace .argument-claims-pair > .argument-node:first-child {
+    grid-area: 1 / 1;
+  }
+  .argument-workspace .argument-claims-pair > .argument-pair-relationship {
+    grid-area: 2 / 1;
+  }
+  .argument-workspace .argument-claims-pair > .argument-node:nth-of-type(2) {
+    grid-area: 3 / 1;
+  }
+  .argument-workspace .argument-claims-pair > .ere-context-compact {
+    grid-area: 4 / 1;
+  }
+  /* Route the statistical connector around the second claim. */
+  .argument-workspace .argument-context-rail {
+    position: absolute;
+    top: calc(-1 * var(--argument-gap));
+    bottom: calc(-1 * var(--argument-gap) - 10px);
+    inset-inline-end: calc(-1 * var(--context-rail-width));
+    display: block;
+    grid-area: 3 / 1 / 4 / 2;
+    border-inline-end: 2px dotted var(--argument-line);
+    pointer-events: none;
+  }
+  .argument-claims-pair:has(> .argument-context-rail)
+    .argument-relationship-card::after,
+  .argument-workspace .argument-claims-pair > .ere-context-compact::before {
+    position: absolute;
+    inset-inline-start: 100%;
+    inset-inline-end: auto;
+    width: calc(var(--context-rail-width) + 1px);
+    border-top: 2px dotted var(--argument-line);
+    border-left: 0;
+    content: '';
+    pointer-events: none;
+  }
+  .argument-claims-pair:has(> .argument-context-rail)
+    .argument-relationship-card::after {
+    bottom: -1px;
+  }
+  .argument-workspace .argument-claims-pair > .ere-context-compact::before {
+    top: 10px;
+    bottom: auto;
+    height: 0;
+  }
+}
+
+@media (min-width: 740px) {
+  .argument-workspace
+    :is(
+      .argument-claims[data-card-count='2'],
+      .argument-claims[data-card-count='many']
+    ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 970px) {
+  .argument-workspace {
+    --argument-gap: clamp(24px, 3.3vw, 40px);
+    --argument-branch-height: 62px;
+  }
+  .argument-workspace .argument-claims[data-card-count='many'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .argument-workspace .argument-claims-pair {
+    --branch-inset: calc((100% - 2 * var(--argument-gap)) / 5.28);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.64fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .argument-workspace .argument-claims-pair > .argument-node:first-child {
+    grid-area: 1 / 1;
+  }
+  .argument-workspace .argument-claims-pair > .argument-node:nth-of-type(2) {
+    grid-area: 1 / 3;
+  }
+  .argument-workspace .argument-pair-relationship {
+    z-index: 1;
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .argument-workspace .argument-claims-pair > .ere-context-compact {
+    grid-area: 2 / 1 / 3 / -1;
+    width: min(92%, 960px);
+    justify-self: center;
+  }
+  .argument-workspace .argument-claims-pair > .ere-context-compact::before {
+    content: none;
+  }
+  .argument-workspace .argument-context-rail {
+    position: relative;
+    display: block;
+    grid-area: 1 / 2;
+    pointer-events: none;
+  }
+  .argument-workspace .argument-context-rail::before {
+    position: absolute;
+    top: 50%;
+    bottom: calc(-1 * var(--argument-gap));
+    left: 50%;
+    border-left: 2px dotted var(--argument-line);
+    content: '';
+  }
+  .argument-workspace
+    .argument-pair-relationship
+    .argument-relationship-card::before,
+  .argument-workspace
+    .argument-pair-relationship
+    .argument-relationship-card::after {
+    position: absolute;
+    top: 50%;
+    width: calc(var(--argument-gap) + 2px);
+    border-top: 2px dotted var(--argument-line);
+    content: '';
+  }
+  .argument-workspace
+    .argument-pair-relationship
+    .argument-relationship-card::before {
+    right: calc(100% + 1px);
+  }
+  .argument-workspace
+    .argument-pair-relationship
+    .argument-relationship-card::after {
+    left: calc(100% + 1px);
+  }
+}
+@media (min-width: 740px) {
+  .argument-workspace .argument-claims[data-card-count='2'] {
+    --branch-inset: calc((100% - var(--argument-gap)) / 4);
+  }
+  .argument-workspace .argument-claims[data-card-count='2']::before {
+    height: 50%;
+    max-height: calc(var(--argument-branch-height) / 2);
+  }
+}
+@media (min-width: 970px) {
+  .argument-workspace .argument-claims-pair::before {
+    height: calc(var(--argument-branch-height) / 2);
+  }
+}
+@media (min-width: 740px) {
+  .argument-workspace .argument-claims[data-card-count='2']::after {
+    position: absolute;
+    top: calc(-1 * var(--argument-branch-height) / 2);
+    right: var(--branch-inset);
+    left: var(--branch-inset);
+    height: calc(var(--argument-branch-height) / 2);
+    border: 1px solid var(--argument-line);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    content: '';
+    pointer-events: none;
+  }
+  .argument-workspace
+    .argument-claims[data-card-count='2']
+    > .argument-node::after {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    border-top: 6px solid var(--argument-line);
+    border-inline: 4px solid transparent;
+    content: '';
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 970px) {
+  .argument-workspace .argument-claims-pair::after {
+    position: absolute;
+    top: calc(-1 * var(--argument-branch-height) / 2);
+    right: var(--branch-inset);
+    left: var(--branch-inset);
+    height: calc(var(--argument-branch-height) / 2);
+    border: 1px solid var(--argument-line);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    content: '';
+    pointer-events: none;
+  }
+  .argument-workspace .argument-claims-pair > .argument-node::after {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    border-top: 6px solid var(--argument-line);
+    border-inline: 4px solid transparent;
+    content: '';
+    transform: translateX(-50%);
+  }
+}
+.argument-workspace .argument-claims[data-card-count='many'] {
+  padding: 12px 0 0;
+  border-top: 1px solid var(--argument-line);
+  border-radius: 12px 12px 0 0;
+}
+@media (max-width: 739px) {
+  .argument-workspace {
+    --argument-gap: 16px;
+    --argument-branch-height: 26px;
+  }
+  .argument-workspace .argument-parent,
+  .argument-workspace .argument-relationship-list {
+    width: 100%;
+  }
+  .argument-workspace .argument-parent {
+    padding: 13px 14px;
+  }
+  .argument-workspace .argument-parent .source-card-who {
+    flex: 1 1 calc(100% - 48px);
+  }
+  .argument-workspace .argument-claims .claim-review {
+    padding-inline: 14px;
+  }
+  .argument-workspace .argument-claims-pair > .argument-pair-relationship {
+    margin-inline-start: 12px;
+  }
+  .argument-workspace .argument-claims[data-card-count='2'],
+  .argument-workspace .argument-claims[data-card-count='many'] {
+    padding: 0 0 0 13px;
+    border: 0;
+    border-left: 1px solid var(--argument-line);
+    border-radius: 0;
+    margin-left: 6px;
+  }
+  .argument-workspace
+    :is(
+      .argument-claims[data-card-count='2'],
+      .argument-claims[data-card-count='many']
+    )::before {
+    left: -1px;
+  }
+  .argument-workspace
+    :is(
+      .argument-claims[data-card-count='2'],
+      .argument-claims[data-card-count='many']
+    )
+    .argument-node::before {
+    position: absolute;
+    top: 20px;
+    left: -15px;
+    width: 14px;
+    border-top: 1px solid var(--argument-line);
+    content: '';
+  }
+}
+
+.review-info-trigger {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 5px;
+  color: #526173;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  text-align: left;
+}
+.review-info-trigger svg {
+  flex: none;
+}
+.review-info-trigger:hover,
+.review-info-trigger[data-popup-open] {
+  color: #2e4359;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.review-info-positioner {
+  z-index: 60;
+}
+.review-info-popup {
+  position: relative;
+  width: min(340px, calc(100vw - 24px));
+  max-width: var(--available-width, 340px);
+  max-height: min(400px, var(--available-height, 400px));
+  padding: 13px 15px;
+  overflow: auto;
+  border: 1px solid #d8e0e8;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(28 39 52 / 0.14);
+  color: #394658;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.review-info-popup > h2 {
+  padding-right: 28px;
+  color: #263444;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.review-info-popup > button {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+}
+.review-info-copy {
+  margin-top: 6px;
+}
+.review-info-copy > p + p {
+  margin-top: 8px;
+}
+.review-info-copy > .evidence-coverage {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: none;
 }
 
 /* Verdicts as pills, colored like the status badges. */
 :is(
-    .argument-workspace .argument-claims,
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
@@ -174,7 +893,6 @@
   line-height: 1.4;
 }
 :is(
-    .argument-workspace .argument-claims,
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
@@ -184,7 +902,6 @@
   color: #2f6b3b;
 }
 :is(
-    .argument-workspace .argument-claims,
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
@@ -194,7 +911,6 @@
   color: #9b3b2f;
 }
 :is(
-    .argument-workspace .argument-claims,
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
@@ -204,7 +920,6 @@
   color: #92560f;
 }
 :is(
-    .argument-workspace .argument-claims,
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
@@ -214,69 +929,7 @@
   color: #47577a;
 }
 
-/* The asserted relationship between claims. */
-.argument-workspace .argument-relationships {
-  margin: 18px 0 0;
-  padding: 14px 16px 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-}
-.argument-workspace .argument-relationships .source-card-label {
-  font-size: 0.6875rem;
-  font-weight: 500;
-}
-.argument-workspace .argument-relationships article {
-  margin-top: 10px;
-  padding-left: 46px;
-}
-.argument-workspace .argument-relationships h3 {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-.argument-workspace .relationship-rows {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0 6px;
-}
-.argument-workspace .relationship-rows > div {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 12px;
-}
-.argument-workspace .relationship-rows dt {
-  padding-top: 1px;
-  color: #80858c;
-  font-size: 0.8rem;
-}
-.argument-workspace .relationship-rows dd {
-  margin: 0;
-  color: #30353c;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-.argument-workspace .relationship-verdict {
-  display: inline-flex;
-  padding: 1px 9px;
-  border: 1px solid #e1e3e6;
-  border-radius: 999px;
-  background: #f3f4f6;
-  color: #4d545c;
-  font-size: 0.78rem;
-  font-weight: 500;
-}
-.argument-workspace .argument-relationships .ere-context {
-  margin-top: 12px;
-  border-color: var(--border);
-  border-radius: 10px;
-}
-
-/* Perspectives hand-off, laid out like the input screens' submit bar. */
+/* Assessment hand-off, laid out like the input screens' submit bar. */
 .argument-workspace .argument-perspectives {
   margin: 24px 0 0;
 }
@@ -289,32 +942,6 @@
 }
 .argument-workspace .argument-perspectives .secondary {
   gap: 7px;
-}
-@media (max-width: 760px) {
-  .argument-workspace .argument-parent .source-card-head,
-  .argument-workspace .argument-claims .source-card-head {
-    flex-wrap: wrap;
-  }
-  .argument-workspace .argument-claims .claim-review h2 {
-    flex-basis: calc(100% - 44px);
-  }
-  .argument-workspace .argument-claims .claim-conclusion {
-    margin: 0 0 0 42px;
-  }
-  .argument-workspace .argument-claims .claim-review > p,
-  .argument-workspace .argument-relationships article {
-    margin-left: 0;
-    padding-left: 0;
-  }
-  .argument-workspace .relationship-rows > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
-  }
-}
-/* Statistical context is supporting detail: keep it present but quieter. */
-.argument-workspace .argument-relationships .ere-context {
-  padding: 12px 14px;
-  background: #fafbfc;
 }
 .argument-workspace .ere-context h4 {
   margin: 0 0 6px;
@@ -334,16 +961,6 @@
   color: #30353c;
   font-weight: 600;
 }
-/* Claim cards: the two observations in one readable line. */
-.argument-workspace .argument-claims .claim-data strong {
-  color: #30353c;
-  font-weight: 600;
-}
-.argument-workspace .argument-claims .claim-data-units,
-.argument-workspace .argument-claims .claim-data-change {
-  color: #7d8793;
-}
-
 /* Evidence drawer: verdict, then the data, then the collapsibles. */
 .live-review .claim-conclusion {
   align-items: center;
@@ -464,18 +1081,6 @@
   margin: 14px 0 6px;
   font-size: 0.8rem;
 }
-@media (max-width: 760px) {
-  .argument-workspace .argument-parent .source-card-who {
-    flex: 1 1 calc(100% - 46px);
-  }
-  .argument-workspace .argument-parent .source-card-action {
-    order: 3;
-  }
-  .argument-workspace .argument-parent .source-card-action:first-of-type {
-    margin-left: 44px;
-  }
-}
-
 /* Discussion evidence: contributions as the same thread of cards as the input. */
 .discussion-results .source-card-author {
   color: #25282c;
@@ -970,12 +1575,6 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-.perspectives-unavailable {
-  margin: 0 0 18px;
-  color: #5f656d;
-  font-size: 0.95rem;
-  line-height: 1.6;
 }
 
 /* Coverage is a statement inventory, separate from argument validity and stance. */

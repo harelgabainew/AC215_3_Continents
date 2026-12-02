@@ -357,12 +357,8 @@ export default function ClaimRecoveryWorkspace({
         sourceUrl: '',
         originalText: session.request.source.text,
       }}
-      step={1}
-      included
-      onInclude={() => {}}
       onReplace={() => {}}
       onLockChange={() => {}}
-      onNavigate={() => {}}
       onNew={reset}
       headingRef={heading}
       stepper={stepper}

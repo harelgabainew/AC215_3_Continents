@@ -34,13 +34,31 @@ def map_model_request(*, analysis_id, link, claims):
             "Historical ERE requires jointly asserted premises and one historical conclusion.",
         )
     target = _series(claims, link.conclusion_id)
-    resolved = [_series(claims, sid) for sid in link.premise_ids]
-    # Premises that check the same series contribute it once, in premise order.
-    predictors = list(dict.fromkeys(resolved))
-    if target is None or None in predictors or target in predictors:
+    resolved = {sid: _series(claims, sid) for sid in link.premise_ids}
+    unresolved = [sid for sid, series in resolved.items() if series is None]
+    if target is None:
+        unresolved.append(link.conclusion_id)
+    if unresolved:
+        details = []
+        for sid in unresolved:
+            claim = claims.get(sid)
+            check = claim.verification_check if claim else None
+            if check and check.right is None and len(check.left.series) > 1:
+                alternatives = " or ".join(check.left.series)
+                details.append(f"{sid} ({alternatives})")
+            else:
+                details.append(sid)
+        affected = ", ".join(details)
         return EREMappingUnsupported(
             "ambiguous_series",
-            "Historical ERE requires resolved FRED series, with the conclusion's series distinct from every premise's.",
+            f"Statistical context needs one verified FRED series per statement. Specify one series ID for {affected}.",
+        )
+    # Premises that check the same series contribute it once, in premise order.
+    predictors = list(dict.fromkeys(resolved.values()))
+    if target in predictors:
+        return EREMappingUnsupported(
+            "ambiguous_series",
+            "The conclusion needs a FRED series distinct from every premise series.",
         )
     if len(predictors) > MAX_PREDICTORS:
         return EREMappingUnsupported(

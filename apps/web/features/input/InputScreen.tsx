@@ -1,7 +1,6 @@
 'use client';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import SingleClaimInput from '@/features/input/SingleClaimInput';
 import type { ReactNode } from 'react';
 import { isDemoMode } from '@/state/workflow';
 import { ArrowRight, FileText, Link2, MessageSquare } from 'lucide-react';
@@ -31,11 +30,6 @@ export default function InputScreen({
     mode,
     busy,
     phase,
-    liveText,
-    liveReferenceDate,
-    setLiveReferenceDate,
-    setLiveText,
-    submitLiveClaim,
     headingRef,
     run,
     cancel,
@@ -105,17 +99,7 @@ export default function InputScreen({
                 />
               </TabsContent>
               <TabsContent value="claim">
-                {mode === 'claim' &&
-                  storageReady &&
-                  (claimContent ?? (
-                    <SingleClaimInput
-                      text={liveText}
-                      referenceDate={liveReferenceDate}
-                      onReferenceDate={setLiveReferenceDate}
-                      onChange={setLiveText}
-                      onSubmit={(claim) => void submitLiveClaim(claim)}
-                    />
-                  ))}
+                {mode === 'claim' && storageReady && claimContent}
               </TabsContent>
               <TabsContent value="discussion_live">
                 {mode === 'discussion_live' && discussionContent}

@@ -388,12 +388,8 @@ export default function PreparationWorkspace({
         sourceUrl: '',
         originalText: session.request.source.text,
       }}
-      step={1}
-      included
-      onInclude={() => {}}
       onReplace={() => {}}
       onLockChange={() => {}}
-      onNavigate={() => setView('input')}
       onNew={reset}
       stepper={stepper}
       preparationControls={{

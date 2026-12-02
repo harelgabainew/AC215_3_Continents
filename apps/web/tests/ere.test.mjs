@@ -47,6 +47,67 @@ test('service failure and unsupported outcomes keep factual results available', 
   }
 });
 
+test('a joint fit names the outcome and reports each input separately', async () => {
+  const Summary = await loadComponent(
+    new URL('../features/workspace/EREModelSummary.tsx', import.meta.url),
+  );
+  const props = {
+    outcome: 'Industrial Production',
+    frequency: 'monthly',
+    sample: { start: '2000-08-01', end: '2026-10-01', observations: 315 },
+    inputs: [
+      {
+        seriesId: 'PCE',
+        name: 'Personal Consumption Expenditures',
+        retained: true,
+      },
+      { seriesId: 'CPIAUCSL', name: 'Consumer Price Index', retained: false },
+    ],
+  };
+  const mixed = renderToStaticMarkup(createElement(Summary, props));
+  assert.match(
+    mixed,
+    /1 of 2 inputs helped the model explain Industrial Production/,
+  );
+  assert.match(
+    mixed,
+    /Personal Consumption Expenditures<\/strong><span[^>]+>Kept in model/,
+  );
+  assert.match(
+    mixed,
+    /Consumer Price Index<\/strong><span[^>]+>Left out of model/,
+  );
+
+  const none = renderToStaticMarkup(
+    createElement(Summary, {
+      ...props,
+      inputs: props.inputs.map((input) => ({ ...input, retained: false })),
+    }),
+  );
+  assert.match(
+    none,
+    /None of the 2 inputs improved the model of Industrial Production enough to be kept/,
+  );
+  assert.match(
+    none,
+    /A different model or time period could find a relationship/,
+  );
+});
+
+test('a series ambiguity shows the clarification alongside the model status', () => {
+  const { relationships } = ereReceipt('unsupported');
+  const assessment = {
+    ...relationships[0],
+    ere_code: 'ambiguous_series',
+    ere_message: 'Specify one series ID for C2 (CPIAUCSL or CPIAUCNS).',
+  };
+  const html = renderToStaticMarkup(
+    createElement(Evidence, { assessment, compact: true }),
+  );
+  assert.match(html, /Clarify the data series to run the model/);
+  assert.match(html, /Specify one series ID for C2 \(CPIAUCSL or CPIAUCNS\)/);
+});
+
 test('reject unsafe or mismatched diagnostic envelopes without accepting causal claims', () => {
   const mutations = [
     (b, a) => {

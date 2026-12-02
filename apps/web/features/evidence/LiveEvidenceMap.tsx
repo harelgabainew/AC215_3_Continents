@@ -17,20 +17,18 @@ import {
 export default function LiveEvidenceMap({
   response,
   context,
-  included,
   onClaim,
   onEvidence,
 }: {
   response: LiveAnalysis;
   context: ReviewContext;
-  included: boolean;
   onClaim: (showOriginal?: boolean) => void;
   onEvidence: () => void;
 }) {
   const result = response.claim_results[0];
   const verdict = verdictDisplay(result);
   const summary = evidenceSummary(response);
-  const graph = liveGraph(response, context, included);
+  const graph = liveGraph(response, context);
   const hasEvidence = result.observations.length > 0;
   return (
     <section className="panel graph-panel">
@@ -79,10 +77,7 @@ export default function LiveEvidenceMap({
             <strong>C1</strong>
             <div>
               {response.submitted_text}
-              <small>
-                {verdict.label}
-                {included ? '' : ' · Excluded from synthesis'}
-              </small>
+              <small>{verdict.label}</small>
             </div>
           </button>
           <div className="graph-edge">
