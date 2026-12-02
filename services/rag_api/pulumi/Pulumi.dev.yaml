@@ -13,10 +13,14 @@ config:
   # the cloudrun-reranker target from main 72683ba, which adds the reranker
   # release loader; tag reranker-release-72683ba, December 2, 2026. Replaces the
   # reviewed MS4 image sha256:7b4aa74d8c6a3c4e7433ee286bd59cbdb6f1f00734bc1105bedf5db6b2d79977.
-  # shadow preserves the applied retrieval order while recording the model's
-  # proposed order.
   antagonist-rag:imageDigest: us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:66573681589fa2310779924841c7d75a22e2436abbabfebfad9073fb760d4c34
-  antagonist-rag:rerankerMode: shadow
+  # active applies the reranker's order (the baked v1 model, or a pipeline
+  # release once one loads). Changed from shadow on December 2, 2026 at the
+  # request of the operator of GitHub account pamelafahimhlaing, so the first
+  # pipeline release is actually used if it passes the MRR@5 gate. Not a
+  # recorded team decision, and not the runbook's same-policy parity gate for
+  # active; set shadow to record the model's order without applying it.
+  antagonist-rag:rerankerMode: active
   antagonist-rag:rerankerManifestSha256: a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1
   antagonist-rag:rerankerModelVersion: cross-encoder-16cd8f0835fdc919
   # Releases published by the reranker pipeline (experiments/pam/reranker-vertex-ai,
