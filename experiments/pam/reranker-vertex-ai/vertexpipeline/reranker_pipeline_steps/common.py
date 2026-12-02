@@ -1,4 +1,4 @@
-"""Shared argument checks, Cloud Storage FUSE paths, Google API calls, Secret Manager access and JSON logs.
+"""Shared argument checks, Cloud Storage FUSE paths, Secret Manager access and JSON logs.
 
 Trimmed from services/ere/vertexpipeline/ere_pipeline_steps/common.py: the same
 logging shape, redaction, run_step, fuse_path and read_secret behavior.
@@ -159,33 +159,6 @@ def _get_json(request):
         return json.loads(response.read())
 
 
-def access_token():
-    """The step's service-account access token from the metadata server; registered for redaction."""
-    token = _get_json(urllib.request.Request(TOKEN_URL, headers={"Metadata-Flavor": "Google"}))["access_token"]
-    redact_value(token)
-    return token
-
-
-def api_request(method, url, body=None, *, code="api_request_failed"):
-    """JSON call to a Google API with the step's token. Errors carry the HTTP status, never the token."""
-    data = None if body is None else json.dumps(body).encode("utf-8")
-    try:
-        request = urllib.request.Request(url, data=data, method=method, headers={
-            "Authorization": "Bearer " + access_token(), "Content-Type": "application/json",
-        })
-        return _get_json(request)
-    except urllib.error.HTTPError as exc:
-        detail = ""
-        try:
-            detail = json.loads(exc.read())["error"]["message"][:500]
-        except (OSError, ValueError, KeyError, TypeError):
-            pass
-        raise StepError(redact(f"{method} {url.split('?')[0]} failed with HTTP {exc.code}. {detail}".strip()),
-                        code=code) from None
-    except (OSError, ValueError, KeyError, TypeError):
-        raise StepError(f"{method} {url.split('?')[0]} failed.", code=code) from None
-
-
 def read_secret(name):
     """Return a Secret Manager version's text using the metadata-server token.
 
@@ -196,8 +169,11 @@ def read_secret(name):
         raise StepError("wandb_secret must look like projects/P/secrets/S/versions/latest.",
                         code="invalid_secret_name")
     try:
+        token = _get_json(urllib.request.Request(TOKEN_URL, headers={"Metadata-Flavor": "Google"}))
+        access_token = token["access_token"]
+        redact_value(access_token)
         access = urllib.request.Request(
-            SECRET_ACCESS_URL.format(name), headers={"Authorization": "Bearer " + access_token()}
+            SECRET_ACCESS_URL.format(name), headers={"Authorization": "Bearer " + access_token}
         )
         data = _get_json(access)["payload"]["data"]
         value = base64.b64decode(data, validate=True).decode("utf-8").strip()

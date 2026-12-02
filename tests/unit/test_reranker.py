@@ -1,11 +1,14 @@
-"""No model downloads: artifact validation, ranking policy and shadow isolation."""
+"""No model downloads: artifact validation, ranking policy, shadow isolation and
+Cloud Storage release swaps (fake bucket and metadata server; no network)."""
 
 import hashlib
+import io
 import json
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from threading import Event
 from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import numpy as np
 import pytest
@@ -22,6 +25,16 @@ from services.rag_api.reranker import (
     CandidateReranker,
     SeriesReranker,
     validate_artifact,
+)
+from services.rag_api import reranker_release
+from services.rag_api.reranker_release import (
+    RELEASE_FILES,
+    GcsReader,
+    ReleaseError,
+    ReleaseWatcher,
+    parse_pointer,
+    parse_poll_seconds,
+    parse_release_uri,
 )
 
 
@@ -402,3 +415,410 @@ def test_every_fallback_logs_hash_without_query(caplog):
     assert [r.outcome for r in events] == ["off", "unavailable", "skipped"]
     assert all(len(r.query_sha256) == 64 for r in events)
     assert "private query" not in caplog.text
+
+
+# ---- Cloud Storage release swaps ---------------------------------------------
+
+STATUS_KEYS = {
+    "mode", "available", "model_version", "policy_version", "error_type", "counts",
+    "document_policy", "retrieval_document_version", "model_document_version", "release",
+}
+RELEASE_KEYS = {
+    "configured", "source", "model_version", "manifest_sha256", "pipeline_job",
+    "loaded_at", "last_checked_at", "error_type",
+}
+URI = "gs://antagonist-reranker-releases/rag"
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def publish(objects, tag, *, tamper=None, pointer_changes=None, root="rag"):
+    """Write one export plus its pointer, the way the pipeline does (pointer last)."""
+    files = {name: f"{name}:{tag}".encode() for name in RELEASE_FILES - {"manifest.json"}}
+    hashes = {name: sha256(data) for name, data in files.items()}
+    version = f"cross-encoder-{hashes['model.safetensors'][:16]}"
+    manifest = json.dumps({
+        "artifact_schema": 1, "task": "series_reranker", "model_version": version,
+        "files": hashes, "catalog_fingerprint": RERANKER_CATALOG_FINGERPRINT,
+        "embedding_revision": "encoder", "document_version": DOCUMENT_VERSION,
+        "max_length": 256, "max_candidates": 5,
+        "ranking_policy": "preserve-rule-matches-v1",
+    }).encode()
+    for name, data in {**files, "manifest.json": manifest, **(tamper or {})}.items():
+        objects[f"{root}/{version}/{name}"] = data
+    pointer = {
+        "schema": 1, "model_version": version, "manifest_sha256": sha256(manifest),
+        "prefix": version, "files": sorted(RELEASE_FILES),
+        "pipeline_job": f"projects/1/locations/us-central1/pipelineJobs/reranker-{tag}",
+        "candidate": "gs://private/candidate", "mrr_at_5_before": 0.88,
+        "mrr_at_5_after": 0.91, "published_at": "2026-12-01T00:00:00Z",
+        **(pointer_changes or {}),
+    }
+    objects[f"{root}/current.json"] = json.dumps(pointer).encode()
+    return pointer
+
+
+class FakeBucket:
+    def __init__(self):
+        self.objects, self.reads, self.failures = {}, [], {}
+
+    def read(self, name, limit):
+        self.reads.append(name)
+        if name in self.failures:
+            raise ReleaseError(self.failures[name])
+        if name not in self.objects:
+            raise ReleaseError("not_found")
+        if len(self.objects[name]) > limit:
+            raise ReleaseError("release_too_large")
+        return self.objects[name]
+
+    def download(self, name, destination, limit):
+        destination.write_bytes(self.read(name, limit))
+
+
+def gated_load(path, embedding_revision):
+    """The real validate_artifact gate without loading a model."""
+    model = Mock()
+    model.predict.return_value = np.array([1, 2])
+    return SeriesReranker(model, validate_artifact(path, embedding_revision))
+
+
+@pytest.fixture
+def bucket():
+    return FakeBucket()
+
+
+@pytest.fixture
+def workdir(tmp_path):
+    path = tmp_path / "releases"
+    path.mkdir()
+    return path
+
+
+def watcher_for(reranker, bucket, workdir, loader=gated_load):
+    return ReleaseWatcher(reranker, URI, "encoder", 0, reader=bucket, loader=loader, workdir=workdir)
+
+
+def test_release_uri_and_poll_interval_are_validated():
+    assert parse_release_uri("gs://antagonist-reranker-releases") == ("antagonist-reranker-releases", "")
+    assert parse_release_uri("gs://bucket.example/a/b") == ("bucket.example", "a/b")
+    for uri in ["", "gs://bucket/", "gs://bucket/a//b", "gs://bucket/../x", "gs://bucket/a/..",
+                "gs://Bucket", "gs://ab", "s3://bucket", "gs://bucket/a b", "gs://bucket\n"]:
+        with pytest.raises(ValueError, match="RERANKER_RELEASE_URI"):
+            parse_release_uri(uri)
+    assert parse_poll_seconds(None) == 300
+    assert parse_poll_seconds("0") == 0
+    for value in ["-1", "1.5", "five", "86401"]:
+        with pytest.raises(ValueError, match="RERANKER_RELEASE_POLL_SECONDS"):
+            parse_poll_seconds(value)
+
+
+@pytest.mark.parametrize("change", [
+    {"schema": 2}, {"schema": True}, {"schema": "1"},
+    {"model_version": "latest"}, {"model_version": "cross-encoder-ABCDEF0123456789"},
+    {"manifest_sha256": "A" * 64}, {"manifest_sha256": "a" * 63},
+    {"prefix": "../cross-encoder-0123456789abcdef"}, {"prefix": "cross-encoder-0123456789abcdef/x"},
+    {"files": sorted(RELEASE_FILES - {"tokenizer.json"})},
+    {"files": sorted(RELEASE_FILES - {"tokenizer.json"}) + ["../tokenizer.json"]},
+    {"files": sorted(RELEASE_FILES - {"tokenizer.json"}) + ["sub/tokenizer.json"]},
+    {"files": sorted(RELEASE_FILES) + ["config.json"]},
+    {"files": sorted(RELEASE_FILES) + ["extra.bin"]},
+    {"files": "config.json"},
+])
+def test_untrusted_pointer_fields_are_rejected(change):
+    pointer = publish({}, "1")
+    with pytest.raises(ReleaseError) as raised:
+        parse_pointer(json.dumps({**pointer, **change}).encode())
+    assert raised.value.code == "invalid_pointer"
+
+
+def test_malformed_pointer_documents_and_unsafe_job_names():
+    for raw in [b"not json", b"[]", b"\xff", b"null"]:
+        with pytest.raises(ReleaseError, match="invalid_pointer"):
+            parse_pointer(raw)
+    pointer = publish({}, "1", pointer_changes={"pipeline_job": "job\nforged log line"})
+    assert parse_pointer(json.dumps(pointer).encode())["pipeline_job"] is None
+    pointer["pipeline_job"] = 42
+    assert parse_pointer(json.dumps(pointer).encode())["pipeline_job"] is None
+
+
+def test_release_swaps_scorer_and_removes_only_the_previous_release(bucket, workdir, caplog):
+    baked = scorer([1, 2])
+    reranker = CandidateReranker("active", baked)
+    watcher = watcher_for(reranker, bucket, workdir)
+    first = publish(bucket.objects, "1")
+    with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
+        assert watcher.check_once() is True
+    status = reranker.status()
+    assert reranker.scorer is not baked
+    assert status["model_version"] == first["model_version"]
+    assert status["available"] is True and status["error_type"] is None
+    assert status["release"]["source"] == "release"
+    assert status["release"]["manifest_sha256"] == first["manifest_sha256"]
+    assert status["release"]["pipeline_job"] == "reranker-1"  # no project number
+    assert status["release"]["loaded_at"] and status["release"]["error_type"] is None
+    first_dir = next(workdir.iterdir())
+    assert {file.name for file in first_dir.iterdir()} == RELEASE_FILES
+    applied = reranker.apply("claim", records(2))
+    assert {row["reranking"]["model_version"] for row in applied} == {first["model_version"]}
+
+    bucket.reads.clear()
+    assert watcher.check_once() is False  # unchanged pointer: no download
+    assert bucket.reads == ["rag/current.json"]
+
+    second = publish(bucket.objects, "2")
+    assert watcher.check_once() is True
+    assert reranker.status()["release"]["model_version"] == second["model_version"]
+    assert len(list(workdir.iterdir())) == 1 and not first_dir.exists()
+    assert "antagonist-reranker-releases" not in caplog.text
+    assert str(workdir) not in caplog.text
+
+
+@pytest.mark.parametrize("break_release,code", [
+    (lambda objects, p: p.update(manifest_sha256="0" * 64), "manifest_hash_mismatch"),
+    (lambda objects, p: objects.update({f"rag/{p['prefix']}/model.safetensors": b"tampered"}), "artifact_rejected"),
+    (lambda objects, p: p.update(model_version="cross-encoder-0123456789abcdef"), "pointer_mismatch"),
+])
+def test_rejected_release_keeps_scorer_and_is_not_downloaded_again(bucket, workdir, break_release, code):
+    baked = scorer([1, 2])
+    reranker = CandidateReranker("active", baked)
+    watcher = watcher_for(reranker, bucket, workdir)
+    pointer = publish(bucket.objects, "1")
+    break_release(bucket.objects, pointer)
+    bucket.objects["rag/current.json"] = json.dumps(pointer).encode()
+    assert watcher.check_once() is False
+    assert reranker.scorer is baked
+    assert reranker.status()["release"]["error_type"] == code
+    assert reranker.status()["release"]["source"] == "image"
+    assert list(workdir.iterdir()) == []  # failed downloads are cleaned up
+    bucket.reads.clear()
+    assert watcher.check_once() is False
+    assert bucket.reads == ["rag/current.json"]
+    assert reranker.status()["release"]["error_type"] == code
+    fixed = publish(bucket.objects, "2")
+    assert watcher.check_once() is True
+    assert reranker.status()["model_version"] == fixed["model_version"]
+
+
+def test_corrected_pointer_for_the_same_manifest_is_tried_again(bucket, workdir):
+    reranker = CandidateReranker("active")
+    watcher = watcher_for(reranker, bucket, workdir)
+    pointer = publish(bucket.objects, "1")
+    bucket.objects["rag/current.json"] = json.dumps(
+        {**pointer, "model_version": "cross-encoder-0123456789abcdef"}
+    ).encode()
+    assert watcher.check_once() is False
+    assert reranker.status()["release"]["error_type"] == "pointer_mismatch"
+    bucket.objects["rag/current.json"] = json.dumps(pointer).encode()
+    assert watcher.check_once() is True
+
+
+def test_interrupted_load_removes_its_download(bucket, workdir):
+    reranker = CandidateReranker("active")
+    watcher = watcher_for(reranker, bucket, workdir, loader=Mock(side_effect=KeyboardInterrupt))
+    publish(bucket.objects, "1")
+    with pytest.raises(KeyboardInterrupt):
+        watcher.check_once()
+    assert list(workdir.iterdir()) == []
+    assert reranker.scorer is None
+
+
+def test_poll_loop_stops_between_checks(bucket, workdir):
+    reranker = CandidateReranker("active")
+    watcher = ReleaseWatcher(reranker, URI, "encoder", 3600, reader=bucket, loader=gated_load, workdir=workdir)
+    publish(bucket.objects, "1")
+    watcher.start()
+    for _ in range(500):
+        if reranker.status()["release"]["source"] == "release":
+            break
+        Event().wait(0.01)
+    watcher.stop(timeout=5)
+    assert not watcher._thread.is_alive()
+    assert reranker.status()["release"]["source"] == "release"
+    assert bucket.reads.count("rag/current.json") == 1
+
+
+def test_load_failure_keeps_previous_release_without_exception_text(bucket, workdir, caplog):
+    reranker = CandidateReranker("active")
+    watcher = watcher_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    assert watcher.check_once() is True
+    loaded = reranker.scorer
+    watcher.loader = Mock(side_effect=RuntimeError("private /tmp/path detail"))
+    publish(bucket.objects, "2")
+    with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
+        assert watcher.check_once() is False
+    assert reranker.scorer is loaded
+    assert reranker.status()["release"]["error_type"] == "artifact_rejected"
+    assert len(list(workdir.iterdir())) == 1
+    assert "private" not in caplog.text and "/tmp" not in caplog.text
+    assert [r.exception_type for r in caplog.records if r.message == "reranker_release_unavailable"] == ["RuntimeError"]
+
+
+def test_transient_failures_are_retried_on_the_next_poll(bucket, workdir):
+    reranker = CandidateReranker("active")
+    watcher = watcher_for(reranker, bucket, workdir)
+    assert watcher.check_once() is False
+    assert reranker.status()["release"]["error_type"] == "not_found"
+    pointer = publish(bucket.objects, "1")
+    weights = f"rag/{pointer['prefix']}/model.safetensors"
+    bucket.failures[weights] = "network_error"
+    assert watcher.check_once() is False
+    assert reranker.status()["available"] is False
+    assert reranker.status()["release"]["error_type"] == "network_error"
+    assert list(workdir.iterdir()) == []
+    del bucket.failures[weights]
+    assert watcher.check_once() is True
+    status = reranker.status()
+    assert status["available"] is True and status["release"]["error_type"] is None
+
+
+def test_unexpected_errors_never_escape_the_poll(bucket, workdir):
+    reranker = CandidateReranker("active")
+    watcher = watcher_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    with patch.object(reranker_release.tempfile, "mkdtemp", side_effect=OSError("disk")):
+        assert watcher.check_once() is False
+    assert reranker.status()["release"]["error_type"] == "unexpected_error"
+    assert watcher.check_once() is True
+
+
+def test_unset_release_uri_starts_no_thread_and_makes_no_requests():
+    for env in [{"RERANKER_MODE": "active"}, {"RERANKER_MODE": "off", "RERANKER_RELEASE_URI": URI}]:
+        with (
+            patch.dict("os.environ", env, clear=True),
+            patch.object(reranker_release, "GcsReader") as reader,
+            patch.object(reranker_release.threading, "Thread") as thread,
+        ):
+            reranker = CandidateReranker(env["RERANKER_MODE"])
+            assert ReleaseWatcher.from_env(reranker, "encoder") is None
+        reader.assert_not_called()
+        thread.assert_not_called()
+        assert reranker.status()["release"] == {
+            "configured": False, "source": None, "model_version": None,
+            "manifest_sha256": None, "pipeline_job": None, "loaded_at": None,
+            "last_checked_at": None, "error_type": None,
+        }
+
+
+def test_configured_release_checks_at_startup_in_a_daemon_thread(bucket):
+    publish(bucket.objects, "1")
+    env = {"RERANKER_MODE": "shadow", "RERANKER_RELEASE_URI": URI, "RERANKER_RELEASE_POLL_SECONDS": "0"}
+    with (
+        patch.dict("os.environ", env),
+        patch.object(reranker_release, "GcsReader", return_value=bucket) as reader,
+        patch.object(SeriesReranker, "load", side_effect=gated_load),
+    ):
+        reranker = CandidateReranker("shadow")
+        watcher = ReleaseWatcher.from_env(reranker, "encoder")
+        watcher._thread.join(5)
+    reader.assert_called_once_with("antagonist-reranker-releases")
+    assert watcher._thread.daemon and not watcher._thread.is_alive()
+    assert reranker.status()["release"]["configured"] is True
+    assert reranker.status()["release"]["source"] == "release"
+    watcher.stop()
+    with patch.dict("os.environ", {**env, "RERANKER_RELEASE_POLL_SECONDS": "-5"}):
+        with pytest.raises(ValueError, match="POLL_SECONDS"):
+            ReleaseWatcher.from_env(CandidateReranker("shadow"), "encoder")
+
+
+def test_status_keeps_existing_keys_and_adds_release_provenance(artifact):
+    path, manifest = artifact
+    with (
+        patch.dict("os.environ", {"RERANKER_MODE": "shadow", "RERANKER_MODEL_PATH": str(path)}),
+        patch.object(SeriesReranker, "load", return_value=SeriesReranker(Mock(), manifest)),
+    ):
+        reranker = CandidateReranker.from_env("encoder")
+    status = reranker.status()
+    assert set(status) == STATUS_KEYS and set(status["release"]) == RELEASE_KEYS
+    assert status["release"]["source"] == "image"
+    assert status["release"]["configured"] is False
+    assert status["release"]["manifest_sha256"] == sha256((path / "manifest.json").read_bytes())
+    assert status["release"]["model_version"] == manifest["model_version"]
+    assert str(path) not in json.dumps(status)
+
+
+def test_in_flight_request_finishes_with_the_scorer_it_started_with():
+    started, release = Event(), Event()
+    old = scorer([1, 2])
+    old.version = "cross-encoder-old"
+
+    def slow_predict(*args, **kwargs):
+        started.set()
+        assert release.wait(5)
+        return np.array([1, 2])
+
+    old.model.predict.side_effect = slow_predict
+    new = scorer([2, 1])
+    new.version = "cross-encoder-new"
+    reranker = CandidateReranker("active", old)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        running = pool.submit(reranker.apply, "claim", records(2))
+        try:
+            assert started.wait(5)
+            reranker.install_release(new, {"model_version": new.version, "manifest_sha256": "a" * 64})
+        finally:
+            release.set()
+        rows = running.result()
+    assert {row["reranking"]["model_version"] for row in rows} == {"cross-encoder-old"}
+    new.model.predict.assert_not_called()
+    rows = reranker.apply("claim", records(2))
+    assert {row["reranking"]["model_version"] for row in rows} == {"cross-encoder-new"}
+
+
+def test_gcs_reader_uses_metadata_token_without_forwarding_or_logging_it(caplog):
+    reader = GcsReader("antagonist-reranker-releases")
+    requests = []
+
+    def open_(request, timeout):
+        requests.append(request)
+        if request.full_url.startswith("http://metadata.google.internal/"):
+            return io.BytesIO(json.dumps({"access_token": "secret-token", "expires_in": 3599}).encode())
+        if request.full_url.endswith("missing?alt=media"):
+            raise HTTPError(request.full_url, 404, "Not Found", {}, None)
+        return io.BytesIO(b"x" * 10)
+
+    with caplog.at_level("INFO"), patch.object(reader._opener, "open", side_effect=open_):
+        assert reader.read("rag/current.json", 10) == b"x" * 10
+        with pytest.raises(ReleaseError, match="release_too_large"):
+            reader.read("rag/current.json", 9)
+        with pytest.raises(ReleaseError, match="not_found"):
+            reader.read("missing", 10)
+    token, gcs = requests[0], requests[1]
+    assert token.get_header("Metadata-flavor") == "Google"
+    assert gcs.full_url == (
+        "https://storage.googleapis.com/storage/v1/b/antagonist-reranker-releases/o/rag%2Fcurrent.json?alt=media"
+    )
+    assert gcs.unredirected_hdrs == {"Authorization": "Bearer secret-token"}
+    assert "Authorization" not in gcs.headers  # not copied onto a redirect
+    assert "secret-token" not in caplog.text
+
+
+def test_gcs_reader_download_is_bounded(tmp_path):
+    reader = GcsReader("antagonist-reranker-releases")
+
+    def open_(request, timeout):
+        if request.full_url.startswith("http://metadata.google.internal/"):
+            return io.BytesIO(b'{"access_token": "secret-token"}')
+        return io.BytesIO(b"y" * (reranker_release.CHUNK_BYTES + 5))
+
+    with patch.object(reader._opener, "open", side_effect=open_):
+        reader.download("rag/x/model.safetensors", tmp_path / "ok", reranker_release.CHUNK_BYTES + 5)
+        assert (tmp_path / "ok").stat().st_size == reranker_release.CHUNK_BYTES + 5
+        with pytest.raises(ReleaseError, match="release_too_large"):
+            reader.download("rag/x/model.safetensors", tmp_path / "big", reranker_release.CHUNK_BYTES)
+    assert not any(isinstance(h, reranker_release.ProxyHandler) and h.proxies for h in reader._opener.handlers)
+
+
+def test_gcs_reader_refuses_redirects_and_maps_token_failures():
+    reader = GcsReader("antagonist-reranker-releases")
+    redirect = [h for h in reader._opener.handlers if isinstance(h, reranker_release._NoRedirect)]
+    assert redirect and redirect[0].redirect_request(None, None, 302, "Found", {}, "https://elsewhere") is None
+    with patch.object(reader._opener, "open", side_effect=OSError("down")):
+        with pytest.raises(ReleaseError, match="token_unavailable"):
+            reader.read("rag/current.json", 10)
+    with patch.object(reader._opener, "open", return_value=io.BytesIO(b"{}")):
+        with pytest.raises(ReleaseError, match="token_unavailable"):
+            reader.read("rag/current.json", 10)

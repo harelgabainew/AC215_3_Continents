@@ -1,14 +1,14 @@
-"""Release gate after compare: every run must improve MRR@5, then pick one run to deploy.
+"""Release gate after compare: every run must improve MRR@5, then pick one run to publish.
 
 Reads <runs_root>/<job_name>/comparison/comparison.json and writes
 <runs_root>/<job_name>/gate/gate.json. A run whose MRR@5 after training does not
 beat its MRR@5 before training by more than --min-mrr-gain fails the step with
 error code ``mrr_not_improved``, logged at ERROR severity, so the pipeline stops
-before deploy.
+before publish.
 
 When every run passes, the candidate is the run with the highest MRR@5 after
 training; ties go to the first run in runs.RUNS. The decision written to
---decision-path is ``deploy`` for full runs and ``skip_smoke`` for smoke runs,
+--decision-path is ``publish`` for full runs and ``skip_smoke`` for smoke runs,
 whose four training queries only check the plumbing.
 
 The scores come from reused development rows and frozen MiniLM candidates (see
@@ -45,7 +45,7 @@ def main(argv=None):
     parser.add_argument("--job-name", required=True, help="Vertex pipeline job name (run directory)")
     parser.add_argument("--min-mrr-gain", required=True, type=float,
                         help="Each run's MRR@5 gain must be strictly greater than this (0 = any improvement)")
-    parser.add_argument("--decision-path", required=True, help="KFP output parameter file: deploy or skip_smoke")
+    parser.add_argument("--decision-path", required=True, help="KFP output parameter file: publish or skip_smoke")
     args = parser.parse_args(argv)
     log = common.setup_logging("gate", args.job_name)
 
@@ -61,7 +61,7 @@ def main(argv=None):
         failed = [r["run"] for r in results if not r["passed"]]
         run_kind = comparison["run_kind"]
         candidate = None if failed else max(results, key=lambda r: r["after"])["run"]  # max keeps the first tie
-        decision = "blocked" if failed else ("deploy" if run_kind == "full" else "skip_smoke")
+        decision = "blocked" if failed else ("publish" if run_kind == "full" else "skip_smoke")
         record = {
             "pipeline_job": args.job_name, "run_kind": run_kind, "metric": METRIC,
             "min_mrr_gain": args.min_mrr_gain, "passed": not failed, "failed_runs": failed,
@@ -76,7 +76,7 @@ def main(argv=None):
         if failed:
             log.error("gate_failed", extra=fields)
             raise common.StepError(
-                f"MRR@5 did not improve by more than {args.min_mrr_gain} for: {', '.join(failed)}. Nothing was deployed.",
+                f"MRR@5 did not improve by more than {args.min_mrr_gain} for: {', '.join(failed)}. Nothing was published.",
                 code="mrr_not_improved",
             )
         Path(args.decision_path).parent.mkdir(parents=True, exist_ok=True)

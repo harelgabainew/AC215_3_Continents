@@ -17,6 +17,7 @@ from services.rag_api.logger import (
     text_fields,
 )
 from services.rag_api.reranker import CandidateReranker
+from services.rag_api.reranker_release import ReleaseWatcher
 
 setup_logging("rag_api")
 LOGGER = logging.getLogger(__name__)
@@ -27,6 +28,9 @@ async def lifespan(app: FastAPI):
     started = perf_counter()
     app.state.store = FredVectorStore()  # loads the model once, at startup
     app.state.reranker = CandidateReranker.from_env(REVISION)
+    # Off unless RERANKER_RELEASE_URI is set and reranking is on: polls Cloud
+    # Storage in a daemon thread; the current scorer serves until a swap.
+    app.state.release_watcher = ReleaseWatcher.from_env(app.state.reranker, REVISION)
     LOGGER.info(
         "startup_completed",
         extra={
@@ -38,6 +42,8 @@ async def lifespan(app: FastAPI):
         },
     )
     yield
+    if app.state.release_watcher is not None:
+        app.state.release_watcher.stop(timeout=1)
 
 
 app = FastAPI(title="RAG API", lifespan=lifespan)

@@ -42,16 +42,60 @@ offline embedding cache. This path does not update the data stack or rerun
 ingestion. Follow the [existing-team release handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
 for the approved v1 model, build command, state access and rollback gates.
 
+## Automatic reranker releases (optional)
+
+Not yet deployed: `Pulumi.dev.yaml` does not set it, the bucket does not exist
+yet, and this path has not run in the cloud. Only the offline tests below cover it.
+
+Set `rerankerReleaseUri` (`gs://BUCKET` or `gs://BUCKET/PREFIX`, no trailing
+slash) to let the service load reranker weights that the training pipeline
+publishes, without rebuilding the image. The service reads
+`<uri>/current.json` at startup and every `rerankerReleasePollSeconds` (default
+`300`, `0` = startup only). It downloads a release only when the pointer names a
+new manifest, checks its hash, and loads it through the same `validate_artifact`
+gate as a baked model. Until a release loads, and after any failed check, the
+current model keeps serving: the image's baked model, if any, the previous
+release, or none (retrieval order). See the
+[service README](../README.md#reranker-releases-from-cloud-storage) for the
+pointer format, status fields and limits. This path skips the manual image build and
+parity steps of the [cloud handoff](../../../infra/runbooks/discussion-cloud-handoff.md),
+so the bucket's write access decides what the service serves.
+
+With the URI set, this stack:
+
+- requires `rerankerMode` `shadow` or `active`; a URI with `off` is rejected,
+  because the service would ignore it. `imageDigest`,
+  `rerankerManifestSha256` and `rerankerModelVersion` become optional; if
+  given, they are validated as before and the image's model is the fallback.
+  Without `imageDigest` the data stack's `cloudrun` image has no baked
+  reranker, so `/ready` shows a `FileNotFoundError` load error until a release loads;
+- sets `RERANKER_RELEASE_URI` and `RERANKER_RELEASE_POLL_SECONDS` on the container;
+- grants the runtime account `roles/storage.objectViewer` on that bucket only,
+  with a non-authoritative `gcp.storage.BucketIAMMember` (other bindings on the
+  bucket are kept). With a prefix, an IAM condition limits the grant to
+  `resource.name.startsWith("projects/_/buckets/BUCKET/objects/PREFIX/")`. IAM
+  conditions need uniform bucket-level access on the bucket. The service reads
+  named objects only and never lists the bucket. The bucket itself belongs to
+  the pipeline; this stack does not create it.
+
+Trade-offs: release files are kept in Cloud Run's in-memory `/tmp` (counted
+against `memory`) next to the loaded models. With the default request-based CPU,
+the background check runs with throttled CPU between requests, and an instance
+that scales to zero stops polling; each new instance checks again at startup.
+
 ## What `pulumi up` creates
 
-- the runtime service account `antagonist-rag-run` with no project roles;
+- the runtime service account `antagonist-rag-run` with no project roles (and,
+  only with `rerankerReleaseUri`, read access to that release bucket);
 - the Cloud Run v2 service `antagonist-rag` (config `serviceName`):
   - port 8001, second-generation execution environment, startup CPU boost on;
   - 0 to 2 instances by default (scales to zero), 2 vCPU, 8 GiB, concurrency
     10 per instance, 120 s request timeout. The `dev` stack keeps one
     instance warm until January 4, 2027 (see
     [Operations and cost](#operations-and-cost));
-  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE` and
+  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE`,
+    `RERANKER_MODEL_PATH` (non-off modes), `RERANKER_RELEASE_URI` and
+    `RERANKER_RELEASE_POLL_SECONDS` (only with `rerankerReleaseUri`) and
     `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
     and overriding it would break offline loading;
   - Direct VPC egress on the data stack's subnet with its `chroma-client` tag.
@@ -64,8 +108,9 @@ first.
 
 `RERANKER_MODE` defaults to `off` (compose defaults to `active`). The normal
 `cloudrun` image has no trained reranker. The optional `cloudrun-reranker` image
-bundles it; enabling `shadow` or `active` requires a same-project immutable
-`imageDigest`, `rerankerManifestSha256` and `rerankerModelVersion` in this stack.
+bundles it; enabling `shadow` or `active` requires either a same-project immutable
+`imageDigest`, `rerankerManifestSha256` and `rerankerModelVersion` in this stack,
+or a `rerankerReleaseUri` (see [Automatic reranker releases](#automatic-reranker-releases-optional)).
 
 ## Network
 
@@ -74,7 +119,9 @@ authentication of its own (see the data stack's access model). Egress is
 `PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range uses the subnet;
 other public traffic keeps Cloud Run's normal internet path, so no Cloud NAT is
 needed. Hugging Face is not contacted at runtime: the model is in the image and
-the image sets Hugging Face offline mode.
+the image sets Hugging Face offline mode. With `rerankerReleaseUri`, the service
+also calls `storage.googleapis.com` over that public path and the metadata server
+for its token.
 
 ## Startup and probes
 
@@ -178,13 +225,19 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `concurrency` | `10` | Requests per instance |
 | `requestTimeout` | `120s` | Above the API's 60 s per-search timeout |
 | `imageDigest` | unset | Tested `region-docker.pkg.dev/<same project>/...@sha256:...`; overrides the data image without changing ingestion |
-| `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance |
-| `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required for non-off |
+| `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance or `rerankerReleaseUri` |
+| `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required with `imageDigest` for non-off unless `rerankerReleaseUri` is set |
+| `rerankerReleaseUri` | unset | `gs://BUCKET` or `gs://BUCKET/PREFIX` holding `current.json` and releases; needs non-off mode; adds a bucket-scoped read grant |
+| `rerankerReleasePollSeconds` | `300` | Pointer check interval, `0` to `86400`; `0` checks once at startup; requires `rerankerReleaseUri` |
 | `rerankerModelPath` | `/app/artifacts/series-reranker-v1` | Image-local export; traversal outside `/app` rejected |
 | `logLevel` | `INFO` | Sets `LOG_LEVEL` |
 
 Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` and
-`chromaUrl`, `rerankerMode`, `rerankerModelVersion` and `rerankerManifestSha256`.
+`chromaUrl`, `rerankerMode`, `rerankerModelVersion`, `rerankerManifestSha256` and
+`rerankerReleaseUri` (`unset` when not configured).
+
+Offline checks: `npm test` (syntax check, then `node --test tests/*.test.js`,
+including the release-location validation and the mocked bucket grant).
 
 ## Operations and cost
 

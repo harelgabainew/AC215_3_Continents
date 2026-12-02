@@ -79,6 +79,95 @@ for the HTTPS `RAG_API_URL` audience; the API runtime account needs
 `roles/run.invoker`. Local Compose uses its internal HTTP address without that
 mode. Do not send Firebase user tokens to this service.
 
+## Reranker releases from Cloud Storage
+
+Status: implemented and covered by offline tests (fake bucket, metadata server
+and model load). It has not run in the cloud, and no release bucket exists yet.
+
+With `RERANKER_RELEASE_URI` unset (the default) nothing changes: no thread
+starts and no Google API is called. When it is set to `gs://BUCKET` or
+`gs://BUCKET/PREFIX` and `RERANKER_MODE` is `shadow` or `active`,
+`reranker_release.py` starts a daemon thread after the baked model loads. The
+thread reads `<uri>/current.json` immediately and then every
+`RERANKER_RELEASE_POLL_SECONDS` (default `300`; `0` checks once at startup;
+`0` to `86400`). An invalid URI or interval stops startup, like an invalid mode.
+
+The training pipeline writes the export files under `<uri>/<prefix>/` and then
+the pointer, last, as one object:
+
+```json
+{"schema": 1, "model_version": "cross-encoder-<16 hex>", "manifest_sha256": "<64 hex>",
+ "prefix": "cross-encoder-<16 hex>", "files": ["config.json", "config_sentence_transformers.json",
+ "model.safetensors", "modules.json", "sentence_bert_config.json", "tokenizer.json",
+ "tokenizer_config.json", "manifest.json"], "pipeline_job": "...", "published_at": "..."}
+```
+
+Every pointer field is untrusted. `schema` must be `1`; `model_version` and
+`prefix` must be `cross-encoder-<16 hex>`; `manifest_sha256` must be 64 lowercase
+hex; `files` must be exactly those eight names. Other fields are ignored, except
+that `/ready` shows the last path segment of `pipeline_job`. When the
+pointer's `manifest_sha256` differs from the loaded one, the service:
+
+1. downloads `manifest.json` into a new temporary directory and checks its SHA-256
+   against the pointer and its `model_version` against the pointer;
+2. downloads the other seven files (1 GiB cap for the weights, 32 MiB for each
+   other file);
+3. loads them with the same `SeriesReranker.load`/`validate_artifact` gate as the
+   baked model (catalog fingerprint, embedding revision, document version,
+   inference settings, every file hash, version derived from the weights);
+4. only then swaps the scorer and deletes the previous release's directory. The
+   baked `/app/artifacts/...` directory is never deleted.
+
+Each request takes one reference to the scorer, so a request that is running
+during a swap finishes with the model it started with. Any failure (token,
+network, HTTP status, invalid pointer, hash mismatch, rejected artifact, load
+error) keeps the current scorer: the baked model, the previous release, or none
+(retrieval order, labelled `unavailable` in active mode). The temporary download
+is removed. A warning `reranker_release_unavailable` records an error code, and
+for a load error the exception type. Transient failures are retried on the next
+poll. A rejected pointer is not downloaded again until the pointer object changes.
+
+Reads use the Cloud Storage JSON API with the Cloud Run metadata-server token. The
+service reads named objects only and never lists the bucket. The token is not
+logged and is not sent on redirects (redirects are refused) or through
+environment proxies. Logs and status contain no exception text, bucket name or
+filesystem path.
+
+`/ready.reranker` keeps its existing keys and adds `release`:
+
+```json
+{"configured": true, "source": "release", "model_version": "cross-encoder-...",
+ "manifest_sha256": "...", "pipeline_job": "<job id>", "loaded_at": "2026-12-01T00:05:00Z",
+ "last_checked_at": "2026-12-01T00:10:00Z", "error_type": null}
+```
+
+`source` is `image` for the baked model, `release` for a downloaded one and `null`
+when no model is loaded; for the baked model `manifest_sha256` is the hash of its
+`manifest.json`. `error_type` is the last check's code (`invalid_pointer`,
+`manifest_hash_mismatch`, `pointer_mismatch`, `artifact_rejected`,
+`release_too_large`, `not_found`, `http_error`, `network_error`,
+`token_unavailable`, `unexpected_error`). The top-level `error_type` reports the
+baked model's load error; a successful release load clears it.
+
+Limits and trust:
+
+- Whoever can write the release location chooses the served model. The
+  `validate_artifact` gate checks compatibility and integrity, not quality or
+  approval; the pipeline's MRR@5 gate decides what is published. There is no
+  separately approved hash, unlike the image's `RERANKER_MANIFEST_SHA256` build
+  check. Keep write access to the pipeline's service account.
+- This path loads gated models without the manual image build and parity steps
+  of the [cloud handoff](../../infra/runbooks/discussion-cloud-handoff.md). It
+  does not replace that runbook's review of the approved v1 image.
+- Cloud Run's `/tmp` is in memory. The release files stay there while the release
+  serves, next to the baked model and the embedding model.
+- With request-based CPU allocation, the background check runs with throttled
+  CPU between requests and stops when an instance scales to zero. Each new
+  instance loads the baked model first and then checks the pointer.
+- Rolling back to the image's model: point `current.json` at a published copy of
+  that export, or remove the URI and redeploy. Every instance polls on its own,
+  so instances can briefly serve different releases.
+
 ## Candidate reranker
 
 `reranker.py` loads the trained MiniLM cross-encoder once at startup, on CPU.
@@ -141,7 +230,8 @@ docker compose logs rag_api | Select-String reranker_active
 ```
 
 Compose mounts artifacts read-only into RAG only. `/ready.reranker` reports mode,
-availability, model/policy versions, sanitized load-error type and counters.
+availability, model/policy versions, sanitized load-error type, counters and
+release provenance ([releases from Cloud Storage](#reranker-releases-from-cloud-storage)).
 Missing/incompatible weights keep ordinary retrieval available, report
 `available: false` and label active responses `unavailable`. A fresh checkout
 therefore runs without neural reranking until a compatible checkpoint is restored

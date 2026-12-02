@@ -26,6 +26,7 @@ from retrieval import (  # noqa: E402
     encode_predictions, metric_rows, mine_pairs, read_rows, relevant, rerank,
     write_json, write_jsonl,
 )
+from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT  # noqa: E402
 
 REVISIONS = {
     BI_MODEL: "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
@@ -50,7 +51,11 @@ def prepare_rows(path, corpus, smoke=False):
     data_manifest = path.parent / "manifest.json"
     if data_manifest.exists():
         manifest = json.loads(data_manifest.read_text(encoding="utf-8"))
-        if manifest.get("catalog_sha256", FINGERPRINT) != FINGERPRINT:
+        # Same check as Harel's trainer since dc390b8: the stock/flow classification
+        # changed the full catalog fingerprint but not the reranker's.
+        if manifest.get("catalog_sha256", FINGERPRINT) not in (
+            FINGERPRINT, RERANKER_CATALOG_FINGERPRINT,
+        ):
             raise ValueError("Dataset catalog does not match the pinned catalog")
         expected = manifest.get("development_sha256")
         if expected and hashlib.sha256(path.read_bytes()).hexdigest() != expected:
