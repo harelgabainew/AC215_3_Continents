@@ -202,8 +202,18 @@ Pipeline job settings:
   - with `ragStack` set, on the RAG service only: Cloud Run Developer (to change
     its template label) and Invoker (to read `/ready`), plus Service Account User
     on the RAG runtime account, which Cloud Run requires to update a service
-    that runs as it. Developer lets this account change the RAG service's
-    settings, not only restart it.
+    that runs as it, and Artifact Registry Reader on the repository that holds
+    the RAG image (taken from the RAG stack's `image` output), because Cloud Run
+    checks that whoever deploys a revision can pull its image. Developer lets
+    this account change the RAG service's settings, not only restart it.
+    The first full run, on Dec 2, 2026 (job `765517997128286208`), failed to
+    publish without that reader grant (HTTP 403 on the PATCH); the pointer
+    was removed and v1 kept serving. After the grant was applied, the same
+    publish step was resubmitted on its own as Vertex custom job
+    `7739160884160757760` (same image, account and arguments, reusing that
+    job's passed gate and export). It confirmed `cross-encoder-c870529a20a52977`
+    (candidate `cpu-6ep`, MRR@5 0.8807 to 0.9160) on revision
+    `antagonist-rag-00014-fx7`; `/ready` reports `source: release`.
 - **Caching:** off, so every submission trains again.
 - **Outputs:** written through Cloud Storage FUSE.
 
