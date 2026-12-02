@@ -38,6 +38,8 @@ USER root
 RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-module-xslt \
     && apk add --no-cache \
     brotli-libs=1.2.1-r0 \
+    busybox=1.37.0-r32 \
+    busybox-binsh=1.37.0-r32 \
     curl=8.23.0-r0 \
     libcurl=8.23.0-r0 \
     libexpat=2.11.0-r0 \
@@ -48,6 +50,7 @@ RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
     nginx=1.30.8-r1 \
+    ssl_client=1.37.0-r32 \
     zlib=1.4-r0
 USER 101
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
