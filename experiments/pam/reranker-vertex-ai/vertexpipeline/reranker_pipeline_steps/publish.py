@@ -8,24 +8,34 @@ Runs only after gate.py writes decision ``publish``. Steps:
    catalog, document version or embedding revision do not match the current
    retrieval policy, and writes the manifest that services/rag_api validates.
    The export lands in <releases_root>/<model_version>/.
-3. Write <releases_root>/published/<job_name>.json, then <releases_root>/current.json
-   last.
+3. Write <releases_root>/published/<job_name>.json (``status: pending``), then
+   <releases_root>/current.json last. The published record's ``status`` is
+   updated with the outcome below, so a rejected release is never mistaken for a
+   rollback target.
 4. With --rag-service and --rag-url, roll the RAG service onto the release:
    a. Read the Cloud Run service (Admin API v2), set its template label
       ``reranker-publish`` to this job's name and write it back (with its etag).
       A template change starts a new revision; every new instance loads
       current.json at startup. Cloud Run moves traffic once the revision passes
       its startup probe and lets in-flight requests on the old one finish.
-   b. Poll the service until the new revision is the latest ready one
-      (``rag_revision_failed`` if it fails or times out; current.json is restored
-      because the old revision keeps serving the previous release).
-   c. Option (a) verification: GET <rag-url>/ready with an ID token and compare
-      reranker.release.manifest_sha256 with what was published. Traffic moves over
-      a few seconds, so an older answer is asked again.
-      - Error reported for the release: restore the previous current.json, start
-        another revision so instances reload it, fail ``rag_release_rejected``.
-      - Still another release, /ready unavailable: fail ``rag_verify_failed`` and
-        keep current.json (instances already load it at startup).
+      If the read or write fails (e.g. a 409 from a concurrent pulumi up),
+      current.json is restored: ``rag_revision_failed``.
+   b. Poll the service until the new revision is the latest ready one. A 429, a
+      5xx or a network/token error on one poll is retried. Only a revision that
+      Cloud Run reports failed restores current.json (the old revision keeps
+      serving the previous release): ``rag_revision_failed``. After 15 minutes, or
+      when the API refuses a poll, the revision may still come up and its
+      instances have already read the new pointer, so current.json is kept:
+      ``rag_revision_timeout`` / ``rag_revision_unknown``.
+   c. Option (a) verification: GET <rag-url>/ready with an ID token. Only an
+      answer whose reranker.release.revision is the new revision counts; an old
+      instance's answer is asked again. Up to READY_ATTEMPTS answers:
+      - The new revision serves the published manifest hash: confirmed.
+      - The new revision rejected the release itself (REJECTED_ERRORS): restore
+        the previous current.json, start another revision so instances reload
+        it, fail ``rag_release_rejected``.
+      - Anything else (a transient load error, /ready or a token unavailable, only
+        old instances answering): fail ``rag_verify_failed`` and keep current.json.
    The RAG stack's Pulumi ignores changes to the label, so Pulumi does not drift.
 
 Release layout (the contract services/rag_api/reranker_release.py reads):
@@ -76,6 +86,19 @@ ROLLOUT_POLL_SECONDS = 10
 READY_ATTEMPTS = 6
 READY_RETRY_SECONDS = 10
 READY_TIMEOUT_SECONDS = 120
+# error_type values for which the RAG service found the release itself unusable
+# (services/rag_api/reranker_release.py). Transient codes (token, network, HTTP,
+# not_found, timeout) say nothing about the release and never cause a rollback.
+REJECTED_ERRORS = frozenset({
+    "invalid_pointer", "manifest_hash_mismatch", "artifact_rejected", "pointer_mismatch", "release_too_large",
+})
+
+
+class TransientError(common.StepError):
+    """A metadata-server or Cloud Run API failure that a later attempt can get past."""
+
+    def __init__(self, message, code="rag_revision_failed"):
+        super().__init__(message, code=code)
 
 
 def sha256(path):
@@ -92,11 +115,20 @@ def existing_release(path, version, weights):
     if not manifest_path.is_file():
         raise common.StepError(f"{version}/ exists without a manifest (an interrupted export); remove it and rerun.",
                                code="release_incomplete")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    files = manifest.get("files", {})
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = None
+    files = manifest.get("files") if isinstance(manifest, dict) else None
+    if not isinstance(files, dict):
+        raise common.StepError(f"{version}/manifest.json is not a valid release manifest.", code="release_corrupt")
     if manifest.get("model_version") != version or files.get("model.safetensors") != weights:
         raise common.StepError(f"{version}/ holds a different model.", code="release_conflict")
-    if any(sha256(path / name) != expected for name, expected in files.items()):
+    try:
+        matches = all(sha256(path / name) == expected for name, expected in files.items())
+    except OSError:  # a listed file is missing or unreadable
+        matches = False
+    if not matches:
         raise common.StepError(f"{version}/ files do not match their manifest.", code="release_corrupt")
     return manifest
 
@@ -112,7 +144,7 @@ def metadata(url, what):
         with urllib.request.urlopen(request, timeout=30) as response:
             return response.read().decode("utf-8")
     except (OSError, ValueError):
-        raise common.StepError(f"Could not get {what} from the metadata server.", code="rag_revision_failed") from None
+        raise TransientError(f"Could not get {what} from the metadata server.") from None
 
 
 def access_token():
@@ -143,10 +175,12 @@ def run_api(method, name, body=None):
             detail = json.loads(exc.read())["error"]["message"][:300]
         except (OSError, ValueError, KeyError, TypeError):
             detail = ""
-        raise common.StepError(common.redact(f"Cloud Run {method} failed with HTTP {exc.code}. {detail}".strip()),
-                               code="rag_revision_failed") from None
+        message = common.redact(f"Cloud Run {method} failed with HTTP {exc.code}. {detail}".strip())
+        if exc.code == 429 or exc.code >= 500:
+            raise TransientError(message) from None
+        raise common.StepError(message, code="rag_revision_failed") from None
     except (OSError, ValueError):
-        raise common.StepError(f"Cloud Run {method} failed.", code="rag_revision_failed") from None
+        raise TransientError(f"Cloud Run {method} failed.") from None
 
 
 def start_revision(service, label_value):
@@ -161,57 +195,89 @@ def start_revision(service, label_value):
 
 
 def wait_for_revision(service, before, log):
-    """Poll until a revision newer than `before` is the latest ready one; return its name."""
+    """Poll until a revision newer than `before` is the latest ready one; return its name.
+
+    ``rag_revision_failed`` only when Cloud Run reports the new revision failed;
+    a transient poll error is retried; ``rag_revision_timeout`` when time runs out
+    and ``rag_revision_unknown`` when the API refuses the poll (e.g. 403). In the
+    last two cases the revision may still come up with the new pointer.
+    """
     deadline = time.monotonic() + ROLLOUT_TIMEOUT_SECONDS
     while True:
-        state = run_api("GET", service)
-        created = state.get("latestCreatedRevision")
-        condition = state.get("terminalCondition") or {}
-        if not state.get("reconciling") and created and created != before:
-            if condition.get("state") == "CONDITION_SUCCEEDED" and state.get("latestReadyRevision") == created:
-                return created
-            if condition.get("state") == "CONDITION_FAILED":
-                message = str(condition.get("message") or condition.get("reason") or "")[:300]
-                raise common.StepError(f"Revision {created.rsplit('/', 1)[-1]} failed: {message}",
-                                       code="rag_revision_failed")
+        try:
+            state = run_api("GET", service)
+        except TransientError as exc:
+            state = None
+            log.warning("rag_revision_poll_retry", extra={"error_message": str(exc)})
+        except common.StepError as exc:
+            raise common.StepError(str(exc), code="rag_revision_unknown") from None
+        created = condition = None
+        if state is not None:
+            created = state.get("latestCreatedRevision")
+            condition = state.get("terminalCondition") or {}
+            if not state.get("reconciling") and created and created != before:
+                if condition.get("state") == "CONDITION_SUCCEEDED" and state.get("latestReadyRevision") == created:
+                    return created
+                if condition.get("state") == "CONDITION_FAILED":
+                    message = str(condition.get("message") or condition.get("reason") or "")[:300]
+                    raise common.StepError(f"Revision {created.rsplit('/', 1)[-1]} failed: {message}",
+                                           code="rag_revision_failed")
         if time.monotonic() > deadline:
             raise common.StepError(f"No new ready revision within {ROLLOUT_TIMEOUT_SECONDS // 60} minutes.",
-                                   code="rag_revision_failed")
-        log.info("rag_revision_waiting", extra={"latest_created": (created or "").rsplit("/", 1)[-1],
-                                                "condition": condition.get("state")})
+                                   code="rag_revision_timeout")
+        if state is not None:
+            log.info("rag_revision_waiting", extra={"latest_created": (created or "").rsplit("/", 1)[-1],
+                                                    "condition": condition.get("state")})
         time.sleep(ROLLOUT_POLL_SECONDS)
 
 
 def ready_release(rag_url):
-    """reranker.release from an authenticated GET /ready, or None when /ready cannot answer."""
-    request = urllib.request.Request(rag_url + "/ready",
-                                     headers={"Authorization": "Bearer " + identity_token(rag_url)})
+    """(reranker.release, None) from an authenticated GET /ready, or (None, reason) when it cannot answer."""
+    try:
+        token = identity_token(rag_url)  # inside the retry: a metadata error is asked again
+    except common.StepError as exc:
+        return None, str(exc)
+    request = urllib.request.Request(rag_url + "/ready", headers={"Authorization": "Bearer " + token})
     try:
         with urllib.request.urlopen(request, timeout=READY_TIMEOUT_SECONDS) as response:
             body = json.loads(response.read())
     except urllib.error.HTTPError as exc:
         if exc.code in (401, 403, 404):
             raise common.StepError(f"GET /ready answered HTTP {exc.code}.", code="rag_verify_failed") from None
-        return None  # 503 (index incomplete) or a transient 5xx/429
+        return None, f"HTTP {exc.code}"  # 503 (index incomplete) or a transient 5xx/429
     except (OSError, ValueError):
-        return None
+        return None, "GET /ready failed"
     release = (body.get("reranker") or {}).get("release") if isinstance(body, dict) else None
-    return release if isinstance(release, dict) else {"error_type": "release_status_missing"}
+    if not isinstance(release, dict):
+        return None, "no reranker.release in /ready"
+    return release, None
 
 
-def verify_release(rag_url, manifest_sha256, log):
-    """Ask /ready until it reports the published release or an error for it."""
-    release = None
+def verify_release(rag_url, manifest_sha256, revision, log):
+    """Ask /ready until the new revision serves the release or rejects it.
+
+    Returns (outcome, release): ``confirmed``, ``rejected`` or ``unconfirmed``,
+    with the new revision's last answer (or None). Answers from other revisions
+    are asked again: /ready reports the Cloud Run revision (K_REVISION) whose
+    startup check produced it.
+    """
+    latest = None
     for attempt in range(1, READY_ATTEMPTS + 1):
-        release = ready_release(rag_url)
-        if release is not None and (release.get("error_type") or release.get("manifest_sha256") == manifest_sha256):
-            return release
+        release, reason = ready_release(rag_url)
+        answered_by = (release or {}).get("revision")
+        if release is not None and answered_by == revision:
+            latest = release
+            if release.get("manifest_sha256") == manifest_sha256:
+                return "confirmed", release
+            if release.get("error_type") in REJECTED_ERRORS:
+                return "rejected", release
         log.warning("rag_verify_retry", extra={
-            "attempt": attempt, "served_manifest_sha256": (release or {}).get("manifest_sha256"),
-            "ready_answered": release is not None})
+            "attempt": attempt, "answered_by": answered_by, "reason": reason,
+            "served_manifest_sha256": (release or {}).get("manifest_sha256"),
+            "rag_error_type": (release or {}).get("error_type")})
         if attempt < READY_ATTEMPTS:
             time.sleep(READY_RETRY_SECONDS)
-    return release
+    return "unconfirmed", latest
 
 
 def restore_pointer(path, previous):
@@ -240,7 +306,7 @@ def main(argv=None):
         if args.rag_url and not _RAG_URL.fullmatch(args.rag_url):
             raise common.StepError("rag_url must be an https origin with no path or trailing slash.", code="invalid_rag_target")
         job_path, _ = common.job_dir(args.runs_root, args.job_name)
-        releases = Path(common.fuse_path(args.releases_root))
+        releases = Path(common.fuse_path(args.releases_root, "releases_root"))
         gate = json.loads(Path(job_path, "gate/gate.json").read_text(encoding="utf-8"))
         candidate = gate.get("candidate")
         if not gate.get("passed") or gate.get("decision") != "publish" or not candidate:
@@ -282,8 +348,16 @@ def main(argv=None):
             "mrr_at_5_after": gated["after"],
             "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         }
-        write_json(releases / "published" / f"{args.job_name}.json", pointer)
+        record_path = releases / "published" / f"{args.job_name}.json"
+
+        def record(status):
+            # The pointer plus the outcome; parse_pointer in the RAG service ignores `status`.
+            write_json(record_path, {**pointer, "status": status})
+
+        record("pending")
         # Last: the RAG service reads only this object to decide what to load.
+        # No generation precondition (the FUSE mount has none): two overlapping
+        # publish steps could restore over each other. The schedule is monthly.
         current = releases / "current.json"
         previous = current.read_bytes() if current.exists() else None
         write_json(current, pointer)
@@ -293,30 +367,40 @@ def main(argv=None):
             "mrr_at_5_before": gated["before"], "mrr_at_5_after": gated["after"],
         })
         if not args.rag_service:
+            record("published")
             log.warning("rag_revision_skipped", extra={"model_version": version,
                         "reason": "No RAG service; it loads current.json when an instance next starts."})
             return 0
 
         label = args.job_name[:55]  # label values: at most 63 characters
-        before = start_revision(args.rag_service, label)
-        log.info("rag_revision_started", extra={"model_version": version, "label": label,
-                                                "previous_revision": (before or "").rsplit("/", 1)[-1]})
         try:
+            before = start_revision(args.rag_service, label)
+            log.info("rag_revision_started", extra={"model_version": version, "label": label,
+                                                    "previous_revision": (before or "").rsplit("/", 1)[-1]})
             revision = wait_for_revision(args.rag_service, before, log)
-        except common.StepError:
-            # The old revision keeps serving the previous release; keep current.json in step with it.
+        except common.StepError as exc:
+            if exc.code in ("rag_revision_timeout", "rag_revision_unknown"):
+                # The revision may still come up; its instances have read the new pointer already.
+                record("revision_unknown")
+                log.error("rag_revision_not_ready", extra={"model_version": version, "pointer_restored": False})
+                raise
+            # No new revision serves it (the write failed or Cloud Run reports the
+            # revision failed); keep current.json in step with the old revision.
             restore_pointer(current, previous)
+            record("revision_failed")
             log.error("rag_revision_not_ready", extra={"model_version": version, "pointer_restored": True})
             raise
-        release = verify_release(args.rag_url, pointer["manifest_sha256"], log)
-        fields = {"model_version": version, "manifest_sha256": pointer["manifest_sha256"],
-                  "revision": revision.rsplit("/", 1)[-1],
+        revision = revision.rsplit("/", 1)[-1]
+        outcome, release = verify_release(args.rag_url, pointer["manifest_sha256"], revision, log)
+        fields = {"model_version": version, "manifest_sha256": pointer["manifest_sha256"], "revision": revision,
                   "served_model_version": (release or {}).get("model_version"),
                   "served_manifest_sha256": (release or {}).get("manifest_sha256"),
                   "rag_error_type": (release or {}).get("error_type")}
-        if release and release.get("error_type"):
+        if outcome == "rejected":
             restore_pointer(current, previous)
-            log.error("rag_release_rejected", extra={**fields, "pointer_restored": True})
+            record("rejected")
+            log.error("rag_release_rejected", extra={**fields, "pointer_restored": previous is not None,
+                                                     "pointer_removed": previous is None})
             if previous is not None:
                 # The new revision fell back to the image's model; start one that reloads the previous release.
                 try:
@@ -324,18 +408,20 @@ def main(argv=None):
                     log.info("rag_previous_release_restored", extra=fields)
                 except common.StepError as exc:
                     log.error("rag_restore_revision_failed", extra={**fields, "error_message": str(exc)})
+            restored = "current.json was restored" if previous is not None else "current.json was removed (first release)"
             raise common.StepError(
-                f"The RAG service did not load {version} (error_type {release['error_type']}); "
-                "current.json was restored.",
+                f"The RAG service rejected {version} (error_type {release['error_type']}); {restored}.",
                 code="rag_release_rejected",
             )
-        if not release or release.get("manifest_sha256") != pointer["manifest_sha256"]:
+        if outcome == "unconfirmed":
+            record("unconfirmed")
             log.error("rag_release_unconfirmed", extra=fields)
             raise common.StepError(
-                f"Revision {fields['revision']} is ready, but /ready did not report {version}; "
+                f"Revision {revision} is ready, but its /ready did not report {version}; "
                 "current.json keeps it.",
                 code="rag_verify_failed",
             )
+        record("confirmed")
         log.info("rag_release_confirmed", extra=fields)
         return 0
 

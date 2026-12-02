@@ -25,9 +25,11 @@ const settings = {
     wandbApiKey: config.requireSecret("wandbApiKey"),
     // smoke: four training queries per run (plumbing only); full: the real comparison.
     runKind: config.get("runKind") || "smoke",
+    // Cron for the Cloud Scheduler trigger: 06:00 UTC on the 1st of every month.
     schedule: config.get("schedule") || "0 6 1 * *",
     timeZone: config.get("timeZone") || "Etc/UTC",
-    // Paused by default: runs start only on demand (see runCommand).
+    // Paused unless a stack sets `paused: false` (the dev stack does, so the
+    // monthly schedule runs); a paused job runs only on demand (see runCommand).
     paused: config.getBoolean("paused") ?? true,
     // Bucket the RAG service reads releases from.
     releasesBucketName: config.get("releasesBucketName") || `${project}-reranker-releases`,
@@ -125,6 +127,11 @@ exports.schedulerJob = pipeline.schedulerJob.name;
 exports.releasesRoot = pipeline.releasesRoot;
 // The service the publish step rolls onto each release ("unset": publish only).
 exports.ragService = ragService ? ragService.resourceName : "unset";
-// Cloud Scheduler refuses RunJob on a paused job (FAILED_PRECONDITION), so the
-// on-demand command resumes, runs, waits for dispatch and pauses again.
-exports.runCommand = pulumi.interpolate`gcloud scheduler jobs resume ${pipeline.schedulerJob.name} --location ${region} --project ${project} && gcloud scheduler jobs run ${pipeline.schedulerJob.name} --location ${region} --project ${project} && sleep 15 && gcloud scheduler jobs pause ${pipeline.schedulerJob.name} --location ${region} --project ${project}`;
+exports.schedule = settings.paused ? "paused (on demand only)" : `${settings.schedule} ${settings.timeZone}`;
+// On-demand run. Cloud Scheduler refuses RunJob on a paused job
+// (FAILED_PRECONDITION), so for a paused job the command resumes, runs, waits for
+// dispatch and pauses again; an active (scheduled) job is only run, never paused.
+const runJob = pulumi.interpolate`gcloud scheduler jobs run ${pipeline.schedulerJob.name} --location ${region} --project ${project}`;
+exports.runCommand = settings.paused
+    ? pulumi.interpolate`gcloud scheduler jobs resume ${pipeline.schedulerJob.name} --location ${region} --project ${project} && ${runJob} && sleep 15 && gcloud scheduler jobs pause ${pipeline.schedulerJob.name} --location ${region} --project ${project}`
+    : runJob;

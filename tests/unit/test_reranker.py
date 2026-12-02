@@ -428,7 +428,7 @@ STATUS_KEYS = {
 }
 RELEASE_KEYS = {
     "configured", "source", "model_version", "manifest_sha256", "pipeline_job",
-    "loaded_at", "last_checked_at", "error_type",
+    "loaded_at", "last_checked_at", "error_type", "revision",
 }
 URI = "gs://antagonist-reranker-releases/rag"
 
@@ -466,9 +466,12 @@ def publish(objects, tag, *, tamper=None, pointer_changes=None, root="rag"):
 class FakeBucket:
     def __init__(self):
         self.objects, self.reads, self.downloads, self.failures = {}, [], [], {}
+        self.script = {}  # name -> error codes raised by its next reads, in order
 
     def read(self, name, limit, deadline=None):
         self.reads.append(name)
+        if self.script.get(name):
+            raise ReleaseError(self.script[name].pop(0))
         if name in self.failures:
             raise ReleaseError(self.failures[name])
         if name not in self.objects:
@@ -502,7 +505,11 @@ def workdir(tmp_path):
 
 
 def loader_for(reranker, bucket, workdir, loader=gated_load):
-    return ReleaseLoader(reranker, URI, "encoder", reader=bucket, loader=loader, workdir=workdir)
+    sleeps = []  # retry pauses are recorded, never slept
+    release_loader = ReleaseLoader(reranker, URI, "encoder", reader=bucket, loader=loader,
+                                   workdir=workdir, sleep=sleeps.append)
+    release_loader.sleeps = sleeps
+    return release_loader
 
 
 def test_release_uri_is_validated():
@@ -579,8 +586,9 @@ def test_release_swaps_scorer_and_removes_only_the_previous_release(bucket, work
     (lambda objects, p: p.update(manifest_sha256="0" * 64), "manifest_hash_mismatch"),
     (lambda objects, p: objects.update({f"rag/{p['prefix']}/model.safetensors": b"tampered"}), "artifact_rejected"),
     (lambda objects, p: p.update(model_version="cross-encoder-0123456789abcdef"), "pointer_mismatch"),
+    (lambda objects, p: p.update(schema=2), "invalid_pointer"),
 ])
-def test_rejected_release_keeps_scorer_and_is_not_downloaded_again(bucket, workdir, break_release, code):
+def test_rejected_release_keeps_scorer_and_is_not_retried(bucket, workdir, break_release, code):
     baked = scorer([1, 2])
     reranker = CandidateReranker("active", baked)
     loader = loader_for(reranker, bucket, workdir)
@@ -592,26 +600,7 @@ def test_rejected_release_keeps_scorer_and_is_not_downloaded_again(bucket, workd
     assert reranker.status()["release"]["error_type"] == code
     assert reranker.status()["release"]["source"] == "image"
     assert list(workdir.iterdir()) == []  # failed downloads are cleaned up
-    bucket.reads.clear()
-    assert loader.check_once() is False
-    assert bucket.reads == ["rag/current.json"]
-    assert reranker.status()["release"]["error_type"] == code
-    fixed = publish(bucket.objects, "2")
-    assert loader.check_once() is True
-    assert reranker.status()["model_version"] == fixed["model_version"]
-
-
-def test_corrected_pointer_for_the_same_manifest_is_tried_again(bucket, workdir):
-    reranker = CandidateReranker("active")
-    loader = loader_for(reranker, bucket, workdir)
-    pointer = publish(bucket.objects, "1")
-    bucket.objects["rag/current.json"] = json.dumps(
-        {**pointer, "model_version": "cross-encoder-0123456789abcdef"}
-    ).encode()
-    assert loader.check_once() is False
-    assert reranker.status()["release"]["error_type"] == "pointer_mismatch"
-    bucket.objects["rag/current.json"] = json.dumps(pointer).encode()
-    assert loader.check_once() is True
+    assert bucket.reads.count("rag/current.json") == 1 and loader.sleeps == []
 
 
 def test_interrupted_load_removes_its_download(bucket, workdir):
@@ -641,22 +630,80 @@ def test_load_failure_keeps_previous_release_without_exception_text(bucket, work
     assert [r.exception_type for r in caplog.records if r.message == "reranker_release_unavailable"] == ["RuntimeError"]
 
 
-def test_transient_failures_are_retried_on_the_next_check(bucket, workdir):
+def test_transient_error_is_retried_and_the_release_installs(bucket, workdir, caplog):
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    bucket.script["rag/current.json"] = ["network_error"]
+    with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
+        assert loader.check_once() is True
+    assert loader.sleeps == [reranker_release.RETRY_DELAYS_SECONDS[0]]
+    assert bucket.reads.count("rag/current.json") == 2
+    status = reranker.status()
+    assert status["available"] is True and status["release"]["error_type"] is None
+    retries = [r for r in caplog.records if r.message == "reranker_release_retry"]
+    assert [(r.error_type, r.attempt) for r in retries] == [("network_error", 1)]
+    assert "antagonist-reranker-releases" not in caplog.text
+
+
+@pytest.mark.parametrize("code", ["token_unavailable", "network_error", "http_error"])
+def test_each_transient_code_is_retried_during_the_download(bucket, workdir, code):
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir)
+    pointer = publish(bucket.objects, "1")
+    bucket.script[f"rag/{pointer['prefix']}/manifest.json"] = [code]
+    assert loader.check_once() is True
+    assert loader.sleeps == [2] and list(workdir.iterdir()) != []
+
+
+def test_three_transient_errors_record_the_last_code_and_give_up(bucket, workdir):
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    bucket.script["rag/current.json"] = ["http_error", "network_error", "token_unavailable", "http_error"]
+    assert loader.check_once() is False
+    assert bucket.reads.count("rag/current.json") == reranker_release.STARTUP_ATTEMPTS == 3
+    assert loader.sleeps == list(reranker_release.RETRY_DELAYS_SECONDS)
+    assert reranker.status()["available"] is False
+    assert reranker.status()["release"]["error_type"] == "token_unavailable"
+    assert list(workdir.iterdir()) == []
+    assert loader.check_once() is True  # the check does not remember the failure
+
+
+def test_not_found_is_not_retried(bucket, workdir):
     reranker = CandidateReranker("active")
     loader = loader_for(reranker, bucket, workdir)
     assert loader.check_once() is False
     assert reranker.status()["release"]["error_type"] == "not_found"
-    pointer = publish(bucket.objects, "1")
-    weights = f"rag/{pointer['prefix']}/model.safetensors"
-    bucket.failures[weights] = "network_error"
+    assert bucket.reads == ["rag/current.json"] and loader.sleeps == []
+
+
+@pytest.mark.parametrize("code", ["release_too_large", "timeout"])
+def test_non_transient_read_errors_are_not_retried(bucket, workdir, code):
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    bucket.script["rag/current.json"] = [code]
     assert loader.check_once() is False
-    assert reranker.status()["available"] is False
+    assert reranker.status()["release"]["error_type"] == code
+    assert bucket.reads.count("rag/current.json") == 1 and loader.sleeps == []
+
+
+def test_retries_stop_when_the_next_pause_would_pass_the_deadline(bucket, workdir):
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    bucket.script["rag/current.json"] = ["network_error"] * 3
+    with patch.object(reranker_release, "CHECK_DEADLINE_SECONDS", 1):  # shorter than any pause
+        assert loader.check_once() is False
+    assert bucket.reads.count("rag/current.json") == 1 and loader.sleeps == []
     assert reranker.status()["release"]["error_type"] == "network_error"
-    assert list(workdir.iterdir()) == []
-    del bucket.failures[weights]
-    assert loader.check_once() is True
-    status = reranker.status()
-    assert status["available"] is True and status["release"]["error_type"] is None
+    # Room for the first pause only.
+    bucket.script["rag/current.json"] = ["network_error"] * 3
+    bucket.reads.clear()
+    with patch.object(reranker_release, "RETRY_DELAYS_SECONDS", (1, 1000)):
+        assert loader.check_once() is False
+    assert bucket.reads.count("rag/current.json") == 2 and loader.sleeps == [1]
 
 
 def test_unexpected_errors_never_escape_a_check(bucket, workdir):
@@ -681,7 +728,7 @@ def test_unset_release_uri_makes_no_loader_and_no_requests():
         assert reranker.status()["release"] == {
             "configured": False, "source": None, "model_version": None,
             "manifest_sha256": None, "pipeline_job": None, "loaded_at": None,
-            "last_checked_at": None, "error_type": None,
+            "last_checked_at": None, "error_type": None, "revision": None,
         }
 
 
@@ -712,7 +759,25 @@ def test_check_stops_starting_reads_after_its_deadline(bucket, workdir):
         assert loader.check_once() is False
     assert reranker.status()["release"]["error_type"] == "timeout"
     assert bucket.downloads == [] and list(workdir.iterdir()) == []
-    assert loader.check_once() is True  # retryable: not remembered as rejected
+    assert loader.check_once() is True  # a later check starts clean
+
+
+@pytest.mark.parametrize("value,expected", [
+    ("antagonist-rag-00042-abc", "antagonist-rag-00042-abc"),
+    ("a" * 63, "a" * 63),
+    ("a" * 64, None), ("", None), ("-rag", None), ("Rag-1", None), ("rag_1", None),
+    ("rag\n", None), ("projects/1/revisions/x", None),
+])
+def test_ready_release_reports_the_cloud_run_revision(value, expected):
+    with patch.dict("os.environ", {"K_REVISION": value}):
+        reranker = CandidateReranker("active")
+        assert reranker.status()["release"]["revision"] is None  # until release loading is configured
+        reranker.configure_release()
+    assert reranker.status()["release"]["revision"] == expected
+    with patch.dict("os.environ", {}, clear=True):
+        other = CandidateReranker("active")
+        other.configure_release()
+    assert other.status()["release"]["revision"] is None
 
 
 def test_status_keeps_existing_keys_and_adds_release_provenance(artifact):
@@ -801,6 +866,40 @@ def test_gcs_reader_download_is_bounded(tmp_path):
         with pytest.raises(ReleaseError, match="release_too_large"):
             reader.download("rag/x/model.safetensors", tmp_path / "big", reranker_release.CHUNK_BYTES)
     assert not any(isinstance(h, reranker_release.ProxyHandler) and h.proxies for h in reader._opener.handlers)
+
+
+class _Response(io.BytesIO):
+    """A body with response headers, like http.client.HTTPResponse."""
+
+    def __init__(self, body, content_length=None):
+        super().__init__(body)
+        self.headers = {} if content_length is None else {"Content-Length": content_length}
+
+
+def _serve(body, content_length):
+    def open_(request, timeout):
+        if request.full_url.startswith("http://metadata.google.internal/"):
+            return io.BytesIO(b'{"access_token": "secret-token"}')
+        return _Response(body, content_length)
+    return open_
+
+
+def test_gcs_reader_treats_a_body_shorter_than_content_length_as_a_network_error(tmp_path):
+    reader = GcsReader("antagonist-reranker-releases")
+    with patch.object(reader._opener, "open", side_effect=_serve(b"x" * 10, "25")):
+        with pytest.raises(ReleaseError, match="network_error"):
+            reader.read("rag/current.json", 100)
+        with pytest.raises(ReleaseError, match="network_error"):
+            reader.download("rag/x/model.safetensors", tmp_path / "short", 100)
+
+
+@pytest.mark.parametrize("content_length", ["10", None, "chunked", "-3", ""])
+def test_gcs_reader_accepts_a_complete_body_or_an_unusable_length(tmp_path, content_length):
+    reader = GcsReader("antagonist-reranker-releases")
+    with patch.object(reader._opener, "open", side_effect=_serve(b"x" * 10, content_length)):
+        assert reader.read("rag/current.json", 100) == b"x" * 10
+        reader.download("rag/x/model.safetensors", tmp_path / "ok", 100)
+    assert (tmp_path / "ok").read_bytes() == b"x" * 10
 
 
 def test_gcs_reader_refuses_redirects_and_maps_token_failures():

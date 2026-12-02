@@ -3,8 +3,8 @@
 // Vertex AI pipeline resources, mirroring services/ere/pulumi/pipeline.js: a
 // private runs bucket, the CPU and CUDA training images, a least-privilege
 // pipeline service account, the W&B key in Secret Manager, the image-substituted
-// pipeline spec, a paused Cloud Scheduler job that submits a PipelineJob on
-// demand, and the releases bucket. A full run whose six runs all improve MRR@5
+// pipeline spec, a Cloud Scheduler job that submits a PipelineJob on its monthly
+// schedule (or on demand while paused), and the releases bucket. A full run whose six runs all improve MRR@5
 // publishes its best run there and starts a RAG revision that loads it.
 
 const crypto = require("crypto");
@@ -130,7 +130,8 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
 
     // ---- Releases bucket ---------------------------------------------------------
     // <model_version>/ exports (the format services/rag_api validates),
-    // published/<job>.json records and current.json, which the RAG service polls.
+    // published/<job>.json records and current.json, which each RAG instance reads
+    // once at startup (the publish step starts a new revision to load a release).
     // Separate from the runs bucket so readers never see training data. Versioned:
     // an earlier current.json can be restored to roll back.
     const releasesBucket = new gcp.storage.Bucket(

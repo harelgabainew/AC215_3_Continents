@@ -68,7 +68,7 @@ def compare(runs_root: str, job_name: str):
 
 @dsl.container_component
 def gate(runs_root: str, job_name: str, min_mrr_gain: float, decision: dsl.OutputPath(str)):
-    """Fail unless every run improves MRR@5; write <run>/gate/gate.json and publish/skip_smoke."""
+    """Fail a full run unless every run improves MRR@5; write <run>/gate/gate.json and publish/skip_smoke."""
     return dsl.ContainerSpec(
         image=CPU_IMAGE,
         command=["python", "-m", "reranker_pipeline_steps.gate"],

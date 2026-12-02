@@ -11,7 +11,8 @@ release has loaded completely. Status and logs carry error codes only: no
 exception text, tokens, bucket names or filesystem paths.
 
 There is no background poll and no refresh endpoint, so an idle instance can
-scale to zero. The API lifespan runs one check before the port opens. The release
+scale to zero. The API lifespan runs one check before the port opens, retrying
+transient failures a few times within the check's time budget. The release
 pipeline starts a new Cloud Run revision after it publishes; each new instance
 loads the current release once, at startup.
 """
@@ -23,6 +24,7 @@ import os
 import re
 import shutil
 import tempfile
+import time
 from http.client import HTTPException
 from pathlib import Path
 from time import monotonic
@@ -60,12 +62,14 @@ MAX_MANIFEST_BYTES = 1024 * 1024
 MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_WEIGHTS_BYTES = 1024 ** 3  # Cloud Run's /tmp counts against instance memory
 CHUNK_BYTES = 1024 * 1024
-# Failures that a later check can fix without a new pointer; others mark the
-# pointer document as rejected until its content changes.
-RETRYABLE = frozenset({
-    "token_unavailable", "network_error", "http_error", "not_found", "unexpected_error",
-    "timeout",
-})
+# The check runs once per instance, so transient failures are retried inside it:
+# at most STARTUP_ATTEMPTS attempts, pausing RETRY_DELAYS_SECONDS between them, and
+# only while the CHECK_DEADLINE_SECONDS budget has time left. Not retried:
+# not_found (normal before the first release), timeout (budget spent),
+# unexpected_error and every rejection of the pointer or release.
+STARTUP_ATTEMPTS = 3
+RETRY_DELAYS_SECONDS = (2, 5)
+RETRYABLE = frozenset({"token_unavailable", "network_error", "http_error"})
 
 
 class ReleaseError(Exception):
@@ -165,9 +169,21 @@ class GcsReader:
         request.add_unredirected_header("Authorization", f"Bearer {self._token(deadline)}")
         return self._open(request, deadline)
 
+    @staticmethod
+    def _declared_length(response):
+        """Content-Length as a non-negative int; None if absent or unusable (chunked)."""
+        headers = getattr(response, "headers", None)
+        value = headers.get("Content-Length") if headers is not None else None
+        try:
+            length = int(value)
+        except (TypeError, ValueError):
+            return None
+        return length if length >= 0 else None
+
     def _copy(self, name, write, limit, deadline):
         size = 0
         with self._object(name, deadline) as response:
+            declared = self._declared_length(response)
             while True:
                 if deadline is not None and monotonic() > deadline:
                     raise ReleaseError("timeout")
@@ -177,6 +193,9 @@ class GcsReader:
                 except (OSError, HTTPException):
                     raise ReleaseError("network_error") from None
                 if not chunk:
+                    # read1() returns b"" at an early EOF without raising.
+                    if declared is not None and size < declared:
+                        raise ReleaseError("network_error")
                     return
                 size += len(chunk)
                 if size > limit:
@@ -196,7 +215,8 @@ class GcsReader:
 class ReleaseLoader:
     """Check the release pointer once, at startup (a new revision loads a new release)."""
 
-    def __init__(self, reranker, uri, embedding_revision, *, reader=None, loader=None, workdir=None):
+    def __init__(self, reranker, uri, embedding_revision, *, reader=None, loader=None, workdir=None,
+                 sleep=time.sleep):
         bucket, self.prefix = parse_release_uri(uri)
         self.reranker = reranker
         self.embedding_revision = embedding_revision
@@ -204,7 +224,7 @@ class ReleaseLoader:
         self.loader = loader or SeriesReranker.load
         self.workdir = workdir
         self._release_dir = None  # only directories this loader created
-        self._rejected_pointer = self._rejected_code = None
+        self._sleep = sleep
         reranker.configure_release()
 
     @classmethod
@@ -224,27 +244,35 @@ class ReleaseLoader:
     def check_once(self):
         """Return True when a new release was installed; never raises (except
         BaseException such as KeyboardInterrupt). Not thread-safe: the lifespan is
-        the only caller and runs it once, before the port opens."""
-        pointer_sha = None
+        the only caller and runs it once, before the port opens. Transient errors
+        are retried (see STARTUP_ATTEMPTS) within the one CHECK_DEADLINE_SECONDS
+        budget; any other failure is recorded and keeps the current scorer."""
         deadline = monotonic() + CHECK_DEADLINE_SECONDS
-        try:
-            raw = self.reader.read(self._name(POINTER_NAME), MAX_POINTER_BYTES, deadline=deadline)
-            pointer_sha = hashlib.sha256(raw).hexdigest()
-            if pointer_sha == self._rejected_pointer:
-                # Keep the earlier error; do not download again until the pointer changes.
-                self.reranker.record_release_check(self._rejected_code)
-                return False
-            pointer = parse_pointer(raw)
-            if pointer["manifest_sha256"] == self.reranker.release_manifest_sha256():
-                self.reranker.record_release_check(None)
-                return False
-            self._install(pointer, deadline)
-            return True
-        except ReleaseError as error:
-            self._reject(error.code, pointer_sha, error.exception_type)
-        except Exception as error:  # startup must not fail
-            self._reject("unexpected_error", pointer_sha, type(error).__name__)
-        return False
+        for attempt in range(1, STARTUP_ATTEMPTS + 1):
+            try:
+                return self._check(deadline)
+            except ReleaseError as error:
+                code, exception_type = error.code, error.exception_type
+            except Exception as error:  # startup must not fail
+                code, exception_type = "unexpected_error", type(error).__name__
+            if code in RETRYABLE and attempt < STARTUP_ATTEMPTS:
+                delay = RETRY_DELAYS_SECONDS[min(attempt - 1, len(RETRY_DELAYS_SECONDS) - 1)]
+                if monotonic() + delay < deadline:
+                    LOGGER.info("reranker_release_retry", extra={"error_type": code, "attempt": attempt})
+                    self._sleep(delay)
+                    continue
+            self._reject(code, exception_type)
+            return False
+        return False  # unreachable: the last attempt returns above
+
+    def _check(self, deadline):
+        raw = self.reader.read(self._name(POINTER_NAME), MAX_POINTER_BYTES, deadline=deadline)
+        pointer = parse_pointer(raw)
+        if pointer["manifest_sha256"] == self.reranker.release_manifest_sha256():
+            self.reranker.record_release_check(None)
+            return False
+        self._install(pointer, deadline)
+        return True
 
     @staticmethod
     def _check_deadline(deadline):
@@ -288,7 +316,6 @@ class ReleaseLoader:
             shutil.rmtree(directory, ignore_errors=True)
             raise
         previous, self._release_dir = self._release_dir, directory
-        self._rejected_pointer = self._rejected_code = None
         LOGGER.info("reranker_release_loaded", extra={
             "model_version": pointer["model_version"],
             "manifest_sha256": pointer["manifest_sha256"],
@@ -298,9 +325,7 @@ class ReleaseLoader:
         if previous is not None:
             shutil.rmtree(previous, ignore_errors=True)
 
-    def _reject(self, code, pointer_sha, exception_type=None):
-        if code not in RETRYABLE and pointer_sha is not None:
-            self._rejected_pointer, self._rejected_code = pointer_sha, code
+    def _reject(self, code, exception_type=None):
         self.reranker.record_release_check(code)
         extra = {"error_type": code}
         if exception_type:

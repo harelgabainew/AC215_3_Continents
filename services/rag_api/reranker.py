@@ -5,6 +5,7 @@ import json
 import logging
 import math
 import os
+import re
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -21,6 +22,8 @@ from services.rag_api.reranker_documents import (
 )
 
 LOGGER = logging.getLogger("uvicorn.error.reranker")
+# Cloud Run revision names (K_REVISION): lowercase letters, digits and hyphens.
+REVISION_NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,62}")
 PROTECTED = {"exact_id", "reviewed_alias"}
 
 
@@ -114,7 +117,7 @@ class CandidateReranker:
             "configured": False, "source": "image" if scorer is not None else None,
             "model_version": getattr(scorer, "version", None), "manifest_sha256": None,
             "pipeline_job": None, "loaded_at": None, "last_checked_at": None,
-            "error_type": None,
+            "error_type": None, "revision": None,
         }
 
     @classmethod
@@ -156,6 +159,10 @@ class CandidateReranker:
     def configure_release(self):
         with self._stats_lock:
             self._release["configured"] = True
+            # Cloud Run's revision name, so a pipeline polling /ready can tell
+            # which revision answered.
+            revision = os.getenv("K_REVISION", "")
+            self._release["revision"] = revision if REVISION_NAME.fullmatch(revision) else None
 
     def release_manifest_sha256(self):
         """Manifest hash of the scorer in use (baked or released), if known."""

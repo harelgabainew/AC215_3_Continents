@@ -137,7 +137,7 @@ def test_publish_exports_and_writes_the_pointer_last(fuse, monkeypatch, capsys):
     assert pointer["schema"] == 1 and pointer["model_version"] == pointer["prefix"] == version
     assert pointer["manifest_sha256"] == hashlib.sha256((releases / version / "manifest.json").read_bytes()).hexdigest()
     assert pointer["files"] == list(publish.RELEASE_FILES) and pointer["candidate"] == "gpu-6ep"
-    assert json.loads((releases / "published" / f"{JOB}.json").read_text()) == pointer
+    assert json.loads((releases / "published" / f"{JOB}.json").read_text()) == {**pointer, "status": "published"}
     assert "release_published" in [line["message"] for line in log_lines(capsys)]
 
 
@@ -177,6 +177,28 @@ def test_publish_refuses_mismatched_weights_or_no_gate_approval(fuse, monkeypatc
     assert log_lines(capsys)[-1]["error_code"] == "weights_mismatch"
 
 
+@pytest.mark.parametrize("damage", ["manifest", "file"])
+def test_publish_reports_a_damaged_earlier_export_as_corrupt(fuse, monkeypatch, capsys, damage):
+    sha = write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    assert run_publish() == 0
+    release = fuse.parents[2] / "releases/reranker" / f"cross-encoder-{sha[:16]}"
+    if damage == "manifest":
+        (release / "manifest.json").write_text("{not json")
+    else:
+        (release / "tokenizer.json").unlink()
+    assert run_publish() == 1
+    assert log_lines(capsys)[-1]["error_code"] == "release_corrupt"
+
+
+def test_publish_names_a_bad_releases_root(fuse, monkeypatch, capsys):
+    write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    assert publish.main(["--runs-root", ROOT, "--job-name", JOB, "--releases-root", "gs://releases/"]) == 1
+    failed = log_lines(capsys)[-1]
+    assert failed["error_code"] == "invalid_releases_root" and "releases_root" in failed["error_message"]
+
+
 def test_publish_requires_the_publish_decision(fuse, monkeypatch, capsys):
     write_gated_run(fuse, decision="skip_smoke")
     calls = fake_exporter(monkeypatch)
@@ -187,11 +209,20 @@ def test_publish_requires_the_publish_decision(fuse, monkeypatch, capsys):
 SERVICE = "projects/p/locations/us-central1/services/antagonist-rag"
 
 
-class FakeCloudRun:
-    """Stands in for the Cloud Run Admin API v2: a PATCH starts a revision that becomes ready (or fails)."""
+NEW_REVISION = "antagonist-rag-00002"
+OLD_REVISION = "antagonist-rag-00001"
 
-    def __init__(self, fail=False):
-        self.fail, self.patches, self.revision = fail, [], 1
+
+class FakeCloudRun:
+    """Stands in for the Cloud Run Admin API v2: a PATCH starts a revision that becomes ready (or fails).
+
+    `errors`: {"GET" | "PATCH": [exception or None, ...]} raised by successive calls.
+    `stuck`: the revision never leaves reconciling.
+    """
+
+    def __init__(self, fail=False, errors=None, stuck=False):
+        self.fail, self.patches, self.revision, self.stuck = fail, [], 1, stuck
+        self.errors = {method: list(queue) for method, queue in (errors or {}).items()}
         self.state = self.settled()
 
     def settled(self, failed=False):
@@ -205,23 +236,27 @@ class FakeCloudRun:
 
     def __call__(self, method, name, body=None):
         assert name == SERVICE
+        queue = self.errors.get(method)
+        error = queue.pop(0) if queue else None
+        if error is not None:
+            raise error
         if method == "PATCH":
             self.patches.append(body)
             self.revision += 1
             self.state = {**self.settled(), "reconciling": True}  # first poll: still rolling out
             return {"name": "operations/1", "done": False}
         state = self.state
-        if state["reconciling"]:
+        if state["reconciling"] and not self.stuck:
             self.state = self.settled(failed=self.fail)
         return json.loads(json.dumps(state))
 
 
-def ready_body(sha, error_type=None):
+def ready_body(sha, error_type=None, revision=NEW_REVISION):
     return {"ready": True, "reranker": {"release": {"manifest_sha256": sha, "model_version": "cross-encoder-x",
-                                                    "error_type": error_type}}}
+                                                    "error_type": error_type, "revision": revision}}}
 
 
-def rollout_setup(fuse, monkeypatch, ready, fail=False, previous=None):
+def rollout_setup(fuse, monkeypatch, ready, fail=False, previous=None, errors=None, stuck=False):
     """`ready`: /ready answers in order; each a dict, a callable returning one, or an exception."""
     write_gated_run(fuse)
     fake_exporter(monkeypatch)
@@ -229,7 +264,7 @@ def rollout_setup(fuse, monkeypatch, ready, fail=False, previous=None):
     if previous is not None:
         current.parent.mkdir(parents=True, exist_ok=True)
         current.write_text(previous)
-    run = FakeCloudRun(fail=fail)
+    run = FakeCloudRun(fail=fail, errors=errors, stuck=stuck)
     monkeypatch.setattr(publish, "run_api", run)
     monkeypatch.setattr(publish, "identity_token", lambda audience: "id-token-0123456789")
     answers, requests, sleeps = list(ready), [], []
@@ -255,6 +290,10 @@ def published_sha(fuse):
     return json.loads((fuse.parents[2] / "releases/reranker/current.json").read_text())["manifest_sha256"]
 
 
+def published_status(fuse):
+    return json.loads((fuse.parents[2] / "releases/reranker/published" / f"{JOB}.json").read_text())["status"]
+
+
 def run_rollout():
     return run_publish("--rag-service", SERVICE, "--rag-url", RAG)
 
@@ -268,13 +307,15 @@ def test_publish_starts_a_revision_and_confirms_it_through_ready(fuse, monkeypat
     assert requests == [(RAG + "/ready", "Bearer id-token-0123456789")]
     lines = log_lines(capsys)
     confirmed = [line for line in lines if line["message"] == "rag_release_confirmed"]
-    assert confirmed and confirmed[0]["revision"] == "antagonist-rag-00002"
+    assert confirmed and confirmed[0]["revision"] == NEW_REVISION
     assert "id-token-0123456789" not in json.dumps(lines)
+    assert published_status(fuse) == "confirmed"
 
 
 def test_ready_is_asked_again_while_traffic_moves(fuse, monkeypatch, capsys):
     _, requests, sleeps, _ = rollout_setup(
-        fuse, monkeypatch, [ready_body("1" * 64), http_error(503), lambda: ready_body(published_sha(fuse))])
+        fuse, monkeypatch,
+        [ready_body("1" * 64, revision=OLD_REVISION), http_error(503), lambda: ready_body(published_sha(fuse))])
     assert run_rollout() == 0 and len(requests) == 3
     # One rollout poll while the revision reconciles, then two /ready retries.
     assert sleeps == [publish.ROLLOUT_POLL_SECONDS, publish.READY_RETRY_SECONDS, publish.READY_RETRY_SECONDS]
@@ -287,6 +328,44 @@ def test_failed_revision_restores_the_pointer_and_fails(fuse, monkeypatch, capsy
     assert run_rollout() == 1 and current.read_text() == previous and requests == []
     failed = log_lines(capsys)[-1]
     assert failed["error_code"] == "rag_revision_failed" and "failed to start" in failed["error_message"]
+    assert published_status(fuse) == "revision_failed"
+
+
+def test_a_refused_revision_write_restores_the_pointer(fuse, monkeypatch, capsys):
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    conflict = publish.common.StepError("Cloud Run PATCH failed with HTTP 409.", code="rag_revision_failed")
+    run, requests, _, current = rollout_setup(fuse, monkeypatch, [], previous=previous, errors={"PATCH": [conflict]})
+    assert run_rollout() == 1 and current.read_text() == previous and run.patches == [] and requests == []
+    assert log_lines(capsys)[-1]["error_code"] == "rag_revision_failed"
+
+
+def test_transient_poll_errors_are_retried(fuse, monkeypatch, capsys):
+    busy = publish.TransientError("Cloud Run GET failed with HTTP 503.")
+    _, _, sleeps, current = rollout_setup(fuse, monkeypatch, [lambda: ready_body(published_sha(fuse))],
+                                          errors={"GET": [None, busy, busy]})
+    assert run_rollout() == 0 and current.exists()
+    assert [line["message"] for line in log_lines(capsys)].count("rag_revision_poll_retry") == 2
+    assert sleeps.count(publish.ROLLOUT_POLL_SECONDS) == 3
+
+
+@pytest.mark.parametrize("case", ["timeout", "refused_poll"])
+def test_an_unknown_revision_state_keeps_the_pointer(fuse, monkeypatch, capsys, case):
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    if case == "timeout":
+        clock = iter(range(0, 100 * publish.ROLLOUT_TIMEOUT_SECONDS, publish.ROLLOUT_TIMEOUT_SECONDS // 3))
+        monkeypatch.setattr(publish.time, "monotonic", lambda: next(clock))
+        setup = {"stuck": True}
+        code = "rag_revision_timeout"
+    else:
+        refused = publish.common.StepError("Cloud Run GET failed with HTTP 403.", code="rag_revision_failed")
+        setup = {"errors": {"GET": [None, refused]}}
+        code = "rag_revision_unknown"
+    _, requests, _, current = rollout_setup(fuse, monkeypatch, [], previous=previous, **setup)
+    assert run_rollout() == 1 and current.read_text() != previous and requests == []
+    lines = log_lines(capsys)
+    assert lines[-1]["error_code"] == code
+    assert [l for l in lines if l["message"] == "rag_revision_not_ready"][0]["pointer_restored"] is False
+    assert published_status(fuse) == "revision_unknown"
 
 
 def test_rejected_release_restores_pointer_and_rolls_back_to_it(fuse, monkeypatch, capsys):
@@ -298,12 +377,50 @@ def test_rejected_release_restores_pointer_and_rolls_back_to_it(fuse, monkeypatc
     lines = log_lines(capsys)
     messages = [line["message"] for line in lines]
     assert "rag_release_rejected" in messages and "rag_previous_release_restored" in messages
-    assert lines[-1]["error_code"] == "rag_release_rejected"
+    assert lines[-1]["error_code"] == "rag_release_rejected" and "was restored" in lines[-1]["error_message"]
+    assert published_status(fuse) == "rejected"
 
 
-def test_rejected_first_release_removes_the_pointer_without_a_second_revision(fuse, monkeypatch):
+def test_rejected_first_release_removes_the_pointer_without_a_second_revision(fuse, monkeypatch, capsys):
     run, _, _, current = rollout_setup(fuse, monkeypatch, [ready_body(None, error_type="pointer_mismatch")])
     assert run_rollout() == 1 and not current.exists() and len(run.patches) == 1
+    assert "was removed (first release)" in log_lines(capsys)[-1]["error_message"]
+
+
+def test_an_old_instance_error_is_not_a_rejection(fuse, monkeypatch):
+    # An instance of the old revision started before current.json existed reports not_found.
+    run, requests, _, current = rollout_setup(fuse, monkeypatch, [
+        ready_body(None, error_type="not_found", revision=OLD_REVISION),
+        ready_body(None, error_type="artifact_rejected", revision=OLD_REVISION),
+        lambda: ready_body(published_sha(fuse))])
+    assert run_rollout() == 0 and current.exists() and len(run.patches) == 1 and len(requests) == 3
+
+
+def test_a_transient_load_error_on_the_new_revision_keeps_the_pointer(fuse, monkeypatch, capsys):
+    run, requests, _, current = rollout_setup(
+        fuse, monkeypatch, [ready_body(None, error_type="network_error")] * publish.READY_ATTEMPTS)
+    assert run_rollout() == 1 and current.exists() and len(run.patches) == 1
+    assert len(requests) == publish.READY_ATTEMPTS
+    lines = log_lines(capsys)
+    assert lines[-1]["error_code"] == "rag_verify_failed"
+    assert [l for l in lines if l["message"] == "rag_release_unconfirmed"][0]["rag_error_type"] == "network_error"
+    assert published_status(fuse) == "unconfirmed"
+
+
+def test_an_identity_token_failure_is_asked_again(fuse, monkeypatch, capsys):
+    _, requests, _, _ = rollout_setup(fuse, monkeypatch, [lambda: ready_body(published_sha(fuse))])
+    tokens = iter([publish.TransientError("Could not get an ID token from the metadata server."), "id-token-0123456789"])
+
+    def identity_token(audience):
+        token = next(tokens)
+        if isinstance(token, Exception):
+            raise token
+        return token
+
+    monkeypatch.setattr(publish, "identity_token", identity_token)
+    assert run_rollout() == 0 and len(requests) == 1
+    retry = [l for l in log_lines(capsys) if l["message"] == "rag_verify_retry"]
+    assert len(retry) == 1 and "ID token" in retry[0]["reason"]
 
 
 def test_unconfirmed_release_fails_but_keeps_the_pointer(fuse, monkeypatch, capsys):

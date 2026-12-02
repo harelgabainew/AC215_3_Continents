@@ -8,8 +8,12 @@ before publish.
 
 When every run passes, the candidate is the run with the highest MRR@5 after
 training; ties go to the first run in runs.RUNS. The decision written to
---decision-path is ``publish`` for full runs and ``skip_smoke`` for smoke runs,
-whose four training queries only check the plumbing.
+--decision-path is ``publish`` for full runs.
+
+Smoke runs train and evaluate on four queries and only check the plumbing; a run
+whose four queries are already ranked first cannot gain. They are never
+published, so the gate records their gains and writes ``skip_smoke`` without
+failing, whatever the gains are (runs below the threshold are logged at WARNING).
 
 The scores come from reused development rows and frozen MiniLM candidates (see
 the README's Limitations). The gate stops training runs that clearly failed; it
@@ -60,8 +64,9 @@ def main(argv=None):
         results = [run_result(runs[name], args.min_mrr_gain) for name in RUNS]
         failed = [r["run"] for r in results if not r["passed"]]
         run_kind = comparison["run_kind"]
-        candidate = None if failed else max(results, key=lambda r: r["after"])["run"]  # max keeps the first tie
-        decision = "blocked" if failed else ("publish" if run_kind == "full" else "skip_smoke")
+        full = run_kind == "full"
+        candidate = None if failed or not full else max(results, key=lambda r: r["after"])["run"]  # max keeps the first tie
+        decision = "skip_smoke" if not full else ("blocked" if failed else "publish")
         record = {
             "pipeline_job": args.job_name, "run_kind": run_kind, "metric": METRIC,
             "min_mrr_gain": args.min_mrr_gain, "passed": not failed, "failed_runs": failed,
@@ -73,7 +78,7 @@ def main(argv=None):
         fields = {"gate_uri": f"{job_uri}/gate/gate.json", "run_kind": run_kind, "decision": decision,
                   "candidate": candidate, "failed_runs": failed, "min_mrr_gain": args.min_mrr_gain,
                   "gains": {r["run"]: round(r["gain"], 6) for r in results}}
-        if failed:
+        if failed and full:
             log.error("gate_failed", extra=fields)
             raise common.StepError(
                 f"MRR@5 did not improve by more than {args.min_mrr_gain} for: {', '.join(failed)}. Nothing was published.",
@@ -81,7 +86,10 @@ def main(argv=None):
             )
         Path(args.decision_path).parent.mkdir(parents=True, exist_ok=True)
         Path(args.decision_path).write_text(decision, encoding="utf-8")
-        log.info("gate_passed", extra=fields)
+        if failed:
+            log.warning("gate_smoke_below_threshold", extra=fields)
+        else:
+            log.info("gate_passed", extra=fields)
         return 0
 
     return common.run_step(log, {"runs_root": args.runs_root[:512], "min_mrr_gain": args.min_mrr_gain}, body)

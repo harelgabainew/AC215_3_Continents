@@ -146,11 +146,19 @@ network, HTTP status, invalid pointer, hash mismatch, rejected artifact, load
 error) keeps the current scorer: the baked model, the previous release, or none
 (retrieval order, labelled `unavailable` in active mode). The temporary download
 is removed. A warning `reranker_release_unavailable` records an error code, and
-for a load error the exception type. Transient errors (`token_unavailable`,
-`network_error`, `http_error`, `not_found`, `unexpected_error`, `timeout`) are
-retried at the next instance start. A pointer that was
-already rejected returns its stored error without a new download until the
-pointer object changes.
+for a load error the exception type.
+
+The check runs once per instance, so the startup check retries transient errors
+itself: `token_unavailable`, `network_error` and `http_error` are retried, up to
+three attempts in all, with a 2 s then a 5 s pause, and only while the 60 s check
+budget has time left (an `INFO` log `reranker_release_retry` carries the error
+code and attempt number). `not_found` (normal before the first release exists),
+`timeout`, `unexpected_error` and every rejection (`invalid_pointer`,
+`manifest_hash_mismatch`, `pointer_mismatch`, `artifact_rejected`,
+`release_too_large`) are not retried. Any failure that remains keeps the current
+scorer for that instance's life and shows in `/ready` as
+`reranker.release.error_type`. A download that ends with fewer bytes than the
+response's `Content-Length` is a `network_error`.
 
 Reads use the Cloud Storage JSON API with the Cloud Run metadata-server token. The
 service reads named objects only and never lists the bucket. The token is not
@@ -163,7 +171,8 @@ filesystem path.
 ```json
 {"configured": true, "source": "release", "model_version": "cross-encoder-...",
  "manifest_sha256": "...", "pipeline_job": "<job id>", "loaded_at": "2026-12-01T00:05:00Z",
- "last_checked_at": "2026-12-01T00:10:00Z", "error_type": null}
+ "last_checked_at": "2026-12-01T00:10:00Z", "error_type": null,
+ "revision": "<Cloud Run revision>"}
 ```
 
 `source` is `image` for the baked model, `release` for a downloaded one and `null`
@@ -172,7 +181,10 @@ when no model is loaded; for the baked model `manifest_sha256` is the hash of it
 `manifest_hash_mismatch`, `pointer_mismatch`, `artifact_rejected`,
 `release_too_large`, `not_found`, `http_error`, `network_error`,
 `token_unavailable`, `timeout`, `unexpected_error`). The top-level `error_type` reports the
-baked model's load error; a successful release load clears it.
+baked model's load error; a successful release load clears it. `revision` is the
+Cloud Run revision name from `K_REVISION` (`null` when unset or not a valid
+revision name); the release pipeline uses it to tell the new revision's answer
+from an old revision's.
 
 ### New revision after a release
 
@@ -191,11 +203,16 @@ Cloud Run revision of this service instead of calling the service:
 3. The pipeline verifies with an authenticated `GET /ready` (Cloud Run Invoker)
    that `reranker.release.manifest_sha256` equals the hash it published and
    `reranker.release.error_type` is `null`. During the rollout `/ready` can still
-   be answered by an old instance, so it may need to poll until the hash matches.
+   be answered by an old instance, so it may need to poll until
+   `reranker.release.revision` is the new revision and the hash matches.
 
 If the new instance fails to load the release, the startup check records an
 `error_type`, keeps the baked model or none, and the revision still becomes
-ready; `/ready` is the only signal, so the pipeline must check it.
+ready; `/ready` is the only signal, so the pipeline must check it. The pipeline
+rolls back only when the new revision reports a rejection of the release itself
+(`invalid_pointer`, `manifest_hash_mismatch`, `pointer_mismatch`,
+`artifact_rejected`, `release_too_large`); a transient error that outlasted the
+startup retries fails the pipeline step without a rollback.
 
 The pipeline's service account needs, from the pipeline stack: `roles/run.developer`
 and `roles/run.invoker` on this service, and `roles/iam.serviceAccountUser` on this
@@ -203,8 +220,12 @@ stack's runtime service account (writing a revision acts as it). The
 [Pulumi program](pulumi/README.md#automatic-reranker-releases-optional)
 ignores the `reranker-publish` label, so Pulumi does not remove it.
 
-A new revision replaces all instances, so no instance is left on an older release
-and `maxInstances` does not matter here. Logs: `reranker_release_loaded` and
+A new revision replaces all instances, so no instance is left on an older release.
+Within one revision, an instance whose startup check failed after its retries
+keeps the baked model (or none) while another may serve the release; with
+`maxInstances` above 1 in `active` mode, the same query can then be ranked by
+different models. `/ready` answers from one instance only, so the pipeline's
+check cannot rule this out. Logs: `reranker_release_loaded` and
 `reranker_release_unavailable` from each instance's startup check.
 
 Limits and trust:
