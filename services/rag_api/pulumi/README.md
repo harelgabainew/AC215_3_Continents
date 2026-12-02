@@ -44,8 +44,12 @@ for the approved v1 model, build command, state access and rollback gates.
 
 ## Automatic reranker releases (optional)
 
-Not yet deployed: `Pulumi.dev.yaml` does not set it, the bucket does not exist
-yet, and this path has not run in the cloud. Only the offline tests below cover it.
+December 2, 2026: `Pulumi.dev.yaml` sets it to
+`gs://the-antagonist-513806-reranker-releases` (created by the reranker stack's
+Pulumi update 4), with `imageDigest` moved to an image that contains the release
+loader and the same v1 checkpoint. It takes effect when CI deploys this stack.
+No release has been published yet, so instances report `error_type: not_found`
+and keep the baked model until the pipeline publishes one.
 
 Set `rerankerReleaseUri` (`gs://BUCKET` or `gs://BUCKET/PREFIX`, no trailing
 slash) to let the service load reranker weights that the training pipeline

@@ -9,9 +9,16 @@ config:
   # At 90% of her course credit Pam will ask Martin and Harel to switch the
   # project to their billing account. See README.md, Operations and cost.
   antagonist-rag:minInstances: 1
-  # Reviewed MS4 image with the original verified checkpoint; shadow preserves
-  # the applied retrieval order while recording the model's proposed order.
-  antagonist-rag:imageDigest: us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:7b4aa74d8c6a3c4e7433ee286bd59cbdb6f1f00734bc1105bedf5db6b2d79977
+  # Same original verified checkpoint (manifest and version below) rebuilt with
+  # the cloudrun-reranker target from main 72683ba, which adds the reranker
+  # release loader; tag reranker-release-72683ba, December 2, 2026. Replaces the
+  # reviewed MS4 image sha256:7b4aa74d8c6a3c4e7433ee286bd59cbdb6f1f00734bc1105bedf5db6b2d79977.
+  # shadow preserves the applied retrieval order while recording the model's
+  # proposed order.
+  antagonist-rag:imageDigest: us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:66573681589fa2310779924841c7d75a22e2436abbabfebfad9073fb760d4c34
   antagonist-rag:rerankerMode: shadow
   antagonist-rag:rerankerManifestSha256: a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1
   antagonist-rag:rerankerModelVersion: cross-encoder-16cd8f0835fdc919
+  # Releases published by the reranker pipeline (experiments/pam/reranker-vertex-ai,
+  # output releasesRoot); each new instance loads current.json once at startup.
+  antagonist-rag:rerankerReleaseUri: gs://the-antagonist-513806-reranker-releases

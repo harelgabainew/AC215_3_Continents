@@ -12,6 +12,14 @@ been published yet. The `dev` stack's configuration now enables the Cloud
 Scheduler trigger for a full run at 06:00 UTC on the 1st of every month; it takes
 effect at the next `pulumi up` of this stack ([Monthly schedule](#monthly-schedule)).
 
+**December 2, 2026: dev stack deployed (Pulumi update 4).** The releases bucket
+`gs://the-antagonist-513806-reranker-releases` exists, both training images were
+rebuilt, and the Cloud Scheduler job is enabled; its first run is due January 1,
+2027 at 06:00 UTC. A one-off Vertex custom job (`2882367335623032832`) running as
+the pipeline's service account got an ID token from the metadata server
+(`id_token_ok True 786`), so the publish step can call `/ready`. No pipeline job
+has run the guard, gate or publish steps yet.
+
 Slides: [reranker-vertex-ai.pptx](reranker-vertex-ai.pptx) (3 slides with speaker notes).
 
 ## Question
@@ -291,7 +299,10 @@ that pipeline in the region (`pipeline_name` filter), and fails with
 failed or been cancelled was created earlier; equal create times go to the lower
 job ID. So of any overlapping jobs, from the schedule, `runCommand` or a manual
 submission, only the oldest trains and publishes. A blocked job costs one small
-CPU task.
+CPU task, but every Vertex task starts with machine setup and an image pull: a
+one-off custom job on the CPU training image took about 9.5 minutes end to end
+for about 3 seconds of work (December 2, 2026). The guard therefore also adds
+several minutes before every run's training starts.
 - Every job exists in Vertex before its first task runs, so of two jobs started
   together the later one always sees the earlier one; they cannot both stop or
   both continue.
@@ -428,17 +439,24 @@ precondition. Two publish steps cannot overlap because of the
 Pulumi update of the service's template starts another revision; it loads the
 same `current.json`, so it cannot roll the model back.
 
-To turn it on:
-1. In `services/rag_api/pulumi`: `pulumi config set rerankerReleaseUri <this stack's releasesRoot>`,
-   then `pulumi up`.
-2. Here: `pulumi config set ragStack <organization>/antagonist-rag/dev` and `pulumi up`.
+To turn it on, in this order:
+1. Here: `pulumi up` without `ragStack`, which creates the releases bucket.
+2. In `services/rag_api/pulumi/Pulumi.dev.yaml`, add
+   `antagonist-rag:rerankerReleaseUri: <this stack's releasesRoot>` and commit it;
+   CI deploys the RAG stack from the committed file, and that deploy grants the
+   RAG runtime account read access to the bucket, so the bucket must exist
+   first. The RAG image must contain the release loader (built from code at or
+   after this change); an older pinned `imageDigest` ignores the setting.
+3. Here: `pulumi config set ragStack <organization>/antagonist-rag/dev` and `pulumi up`.
    This adds the grants above and passes `rag_service` and `rag_url` to the
    pipeline (output `ragService`).
-3. Check once, in a Vertex custom job, that the metadata server's `identity`
-   endpoint returns an ID token. Google's documentation lists it for Compute
-   Engine, App Engine, Cloud Run, GKE and Cloud Build; we found no statement for
-   Vertex AI custom jobs. Without it every rollout ends `rag_verify_failed` (the
-   release still loads; only the confirmation fails).
+
+The publish step's `/ready` check needs an ID token from the metadata server's
+`identity` endpoint. Google's documentation lists it for Compute Engine, App
+Engine, Cloud Run, GKE and Cloud Build, not Vertex AI custom jobs, so it was
+checked in this project on December 2, 2026 with a one-off custom job as the
+pipeline's service account: it returned a token. Without one, every rollout
+would end `rag_verify_failed` (the release still loads; only the confirmation fails).
 
 `rerankerMode` (`shadow` or `active`) still decides whether the model's order is applied.
 
