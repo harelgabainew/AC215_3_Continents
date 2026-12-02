@@ -6,7 +6,7 @@ import logging
 import math
 import os
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
@@ -25,7 +25,7 @@ PROTECTED = {"exact_id", "reviewed_alias"}
 
 
 def _now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def validate_artifact(path: Path, embedding_revision: str):

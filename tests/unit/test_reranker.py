@@ -14,6 +14,7 @@ import numpy as np
 import pytest
 
 from configs.fred_catalog_schema import reranker_catalog_fingerprint
+from services.rag_api import reranker_release
 from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT, SNAPSHOT
 from services.rag_api.chunking import DOCUMENT_VERSION
 from services.rag_api.ranking_policy import (
@@ -26,7 +27,6 @@ from services.rag_api.reranker import (
     SeriesReranker,
     validate_artifact,
 )
-from services.rag_api import reranker_release
 from services.rag_api.reranker_release import (
     RELEASE_FILES,
     GcsReader,
