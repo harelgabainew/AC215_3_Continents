@@ -5,6 +5,7 @@ import {
   preparationRequest,
   type PreparationSession,
 } from '@/api/preparation-client';
+import { handOffToResults } from '@/features/workspace/checkpoint/handoff';
 
 const SAVED = 'antagonist.claim-preparation.v1';
 const waiting = (s: PreparationSession) =>
@@ -29,6 +30,10 @@ export function usePreparation() {
   const [refresh, setRefresh] = useState(0);
   const controller = useRef<AbortController | null>(null);
   const retryKey = useRef<{ signature: string; key: string } | null>(null);
+  const latest = useRef<PreparationSession | null>(null);
+  useEffect(() => {
+    latest.current = session;
+  }, [session]);
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
     try {
@@ -50,8 +55,13 @@ export function usePreparation() {
       try {
         const next = await preparationRequest(`/${id}`, abort.signal);
         if (abort.signal.aborted) return;
-        setSession((old) => acceptPreparation(old, next));
-        setError('');
+        const apply = () => {
+          setSession((old) => acceptPreparation(old, next));
+          setError('');
+        };
+        // The first analysis replaces the claim-screening scene.
+        if (next.analysis && !latest.current?.analysis) handOffToResults(apply);
+        else apply();
         if (waiting(next)) timer = setTimeout(() => void poll(), 1500);
       } catch (e) {
         if (!abort.signal.aborted)

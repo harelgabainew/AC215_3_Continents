@@ -303,7 +303,7 @@ test('render retains every source, distinct facts, all relationships, unavailabl
   const j = discussionJob();
   const html = render(j);
   for (const expected of [
-    'Original main target',
+    'Original discussion',
     'Comment author',
     'I disagree',
     'No extracted proposition',
@@ -313,13 +313,16 @@ test('render retains every source, distinct facts, all relationships, unavailabl
     'post / L1',
     'Supported',
     'Refuted',
-    'synthesis_disabled',
+    'case generation is turned off',
   ])
     assert.ok(html.includes(expected), expected);
   const attack = completedDiscussion();
   attack.request.comments[0].text = '<img src=x onerror=alert(3)>';
   attack.result.roles.support.summary[0].text =
     '<script>alert(1)</script><img src=x onerror=alert(2)>';
+  // The card shows the conclusion; the summary opens with the full report.
+  attack.result.roles.support.conclusion[0].text =
+    '<script>alert(4)</script><img src=x onerror=alert(5)>';
   const safe = render(attack);
   assert.ok(safe.includes('&lt;script&gt;'));
   assert.ok(!safe.includes('<script>'));
@@ -340,7 +343,9 @@ test('completed processing retains nested extraction uncertainty without changin
   const before = structuredClone(job);
   assert.ok(isDiscussionJob(job));
   const html = render(job);
-  assert.match(html, /Review extraction uncertainty/);
+  // Every extracted claim got a check, so the card does not ask for review;
+  // the uncertainty stays visible in the contribution's details.
+  assert.doesNotMatch(html, /Review extraction uncertainty/);
   assert.match(html, /Verification extraction: partial/);
   assert.match(html, /model flagged incomplete\/uncertain clause coverage/);
   assert.match(html, /Source processing: completed/);

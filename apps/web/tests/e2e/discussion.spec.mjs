@@ -12,6 +12,9 @@ import {
   discussionRequest,
   completedDiscussion,
   role,
+  asPasted,
+  asText,
+  pastedRequest,
 } from '../discussion-fixtures.mjs';
 
 async function open(page, cap = capabilities) {
@@ -23,9 +26,6 @@ async function open(page, cap = capabilities) {
   );
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
-  await page
-    .getByRole('button', { name: 'Enter separately', exact: true })
-    .click();
   await expect(
     page.getByText(
       cap.enabled
@@ -36,22 +36,9 @@ async function open(page, cap = capabilities) {
   ).toBeVisible();
 }
 async function fill(page) {
-  const request = discussionRequest();
   await page
-    .getByLabel('Main post text', { exact: true })
-    .fill(request.main_post.text);
-  await page.getByRole('button', { name: 'Add comment', exact: true }).click();
-  await page
-    .getByLabel('Comment 1 author', { exact: true })
-    .fill('Comment author');
-  await page
-    .getByLabel('Comment 1 text', { exact: true })
-    .fill(request.comments[0].text);
-  await page.getByText('Reference date and time zone', { exact: true }).click();
-  await page
-    .getByLabel('Original discussion date (optional)')
-    .fill('2026-10-18');
-  await page.getByLabel('Named time zone').fill('UTC');
+    .getByLabel('Paste the post and comments')
+    .fill(asText(discussionRequest()));
 }
 test('live mode is explicit and disabled capabilities cannot submit or create live jobs', async ({
   page,
@@ -77,8 +64,10 @@ test('live mode is explicit and disabled capabilities cannot submit or create li
 test('submit freezes attributed input, shows server stages and partial facts, and cancels the server job', async ({
   page,
 }) => {
-  const base = discussionJob();
-  const progressive = discussionJob({ status: 'running', revision: 1 });
+  const base = asPasted(discussionJob());
+  const progressive = asPasted(
+    discussionJob({ status: 'running', revision: 1 }),
+  );
   progressive.result.evidence_revision = 'f'.repeat(64);
   progressive.stages = progressive.stages.map((stage) => ({
     ...stage,
@@ -126,21 +115,25 @@ test('submit freezes attributed input, shows server stages and partial facts, an
   await page.getByRole('button', { name: 'Analyze live discussion' }).click();
   await expect(
     page.getByRole('heading', {
-      name: 'Analyzing the discussion',
+      name: 'Checking the discussion…',
       exact: true,
     }),
   ).toBeVisible();
-  expect(sent).toEqual(discussionRequest());
+  expect(sent).toEqual(pastedRequest());
+  // Both contributions are processed in the next status, so their boxes exist.
   await expect(
-    page.getByRole('heading', { name: 'Every contribution', exact: true }),
+    page.getByRole('heading', { name: 'Results so far · 2 of 2', exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'Discussion screening' }),
+  ).toContainText('2 of 2 contributions processed');
   await expect(
     page.getByRole('region', { name: 'Discussion processing' }),
   ).toContainText('support report: unavailable');
   await expect(
     page
       .locator('#discussion-source-comment_1')
-      .getByText('comment_1 / Comment author', { exact: true }),
+      .getByText('Comment author', { exact: true }),
   ).toBeVisible();
   await page
     .getByRole('button', { name: 'Inspect post / C2 evidence', exact: true })
@@ -164,7 +157,7 @@ test('submit freezes attributed input, shows server stages and partial facts, an
 test('refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable', async ({
   page,
 }) => {
-  const job = completedDiscussion();
+  const job = asPasted(completedDiscussion());
   job.result.roles.arbiter.conclusion.push({
     text: 'The asserted relationship has its own assessment.',
     citation_ids: ['relationship:post:L1'],
@@ -189,25 +182,43 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await open(page, { ...capabilities, synthesis_enabled: true });
   await fill(page);
   await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+  // A finished discussion opens on Perspectives, its end result.
   await expect(
-    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+    page.getByRole('heading', { name: 'Compare the cases', exact: true }),
   ).toBeVisible();
   const beforeReload = readinessCalls;
   await page.reload();
   // The input tabs can disappear before restoration finishes on mobile.
   // Assert the restored job, not that transient input screen.
   await expect(
-    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+    page.getByRole('heading', { name: 'Compare the cases', exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole('navigation', { name: 'Discussion workflow' })
+    .getByRole('button', { name: 'Claims & evidence', exact: true })
+    .click();
+  await expect(
+    page.getByRole('heading', {
+      name: 'What does the evidence say?',
+      exact: true,
+    }),
   ).toBeVisible();
   expect(submits).toBe(1);
   expect(readinessCalls).toBe(beforeReload);
+  // A finished job keeps its stage record under Details, not at the top.
   await expect(
     page.getByRole('region', { name: 'Discussion processing' }),
-  ).toContainText('arbiter report: accepted');
+  ).toHaveCount(0);
+  await page.getByText('Details and provenance', { exact: true }).click();
+  await expect(page.locator('.discussion-more')).toContainText(
+    'arbiter report: accepted',
+  );
   expect(await page.evaluate(() => Object.values(sessionStorage))).toContain(
     job.job_id,
   );
-  await expect(page.locator('#discussion-source-post')).toContainText(
+  // Both of the post's claims were checked, so its uncertain extraction is
+  // kept in the details rather than flagged on the card.
+  await expect(page.locator('#discussion-source-post')).not.toContainText(
     'Review extraction uncertainty',
   );
   await page.screenshot({
@@ -243,33 +254,36 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await expect(
     page.getByRole('region', { name: 'Arbiter assessment' }),
   ).toBeVisible();
-  const roleCards = page.locator('.discussion-role');
+  // The discussion branches into the two cases, which converge into the arbiter.
+  const roleCards = page.locator('.pv-card');
   await expect(roleCards).toHaveCount(3);
   await expect(roleCards.nth(0)).toHaveAttribute(
     'aria-label',
-    'Arbiter assessment',
-  );
-  await expect(roleCards.nth(1)).toHaveAttribute(
-    'aria-label',
     'Supporting case',
   );
-  await expect(roleCards.nth(2)).toHaveAttribute('aria-label', 'Opposing case');
-  const arbiter = page.getByRole('region', { name: 'Arbiter assessment' });
-  const sourceLink = arbiter.getByRole('button', {
-    name: 'View Post author · Main post · Original statement',
-    exact: true,
-  });
-  await sourceLink.focus();
-  await expect(sourceLink).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(arbiter.locator('summary').first()).toBeFocused();
-  await page
+  await expect(roleCards.nth(1)).toHaveAttribute('aria-label', 'Opposing case');
+  await expect(roleCards.nth(2)).toHaveAttribute(
+    'aria-label',
+    'Arbiter assessment',
+  );
+  // The full assessment, with every paragraph's citations, opens in the drawer.
+  const openArbiter = () =>
+    page
+      .getByRole('button', { name: 'Read the full arbiter assessment' })
+      .click();
+  await openArbiter();
+  const drawer = page.getByRole('dialog');
+  const sourceLink = drawer
     .getByRole('button', {
       name: 'View Post author · Main post · Original statement',
       exact: true,
     })
-    .first()
-    .click();
+    .first();
+  await sourceLink.focus();
+  await expect(sourceLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(drawer.locator('summary').first()).toBeFocused();
+  await sourceLink.click();
   await expect(page.getByRole('dialog')).toContainText(
     'Source assertion: this establishes what the participant said',
   );
@@ -281,16 +295,17 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
     page.getByRole('dialog').getByText('source:post', { exact: true }),
   ).toBeVisible();
   await page.keyboard.press('Escape');
+  // A check a case cites opens its evidence straight from the card.
   await page
-    .getByRole('button', {
-      name: 'View Post author · Main post · Check 1',
-      exact: true,
-    })
+    .getByRole('region', { name: 'Supporting case' })
+    .locator('.pv-cite')
     .first()
     .click();
   await expect(page.getByRole('dialog')).toContainText('Consumer Price Index');
   await page.keyboard.press('Escape');
-  await arbiter
+  await openArbiter();
+  await page
+    .getByRole('dialog')
     .getByRole('button', {
       name: 'View Post author · Main post · Relationship 1',
       exact: true,
@@ -320,24 +335,25 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await page
     .getByRole('button', { name: 'Edit discussion and start a new job' })
     .click();
-  await expect(page.getByLabel('Main post text', { exact: true })).toHaveValue(
-    job.request.main_post.text,
+  // Editing reopens the submitted discussion as text in the same box.
+  await expect(page.getByLabel('Paste the post and comments')).toHaveValue(
+    asText(job.request),
   );
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),
   ).toHaveCount(0);
   await page.getByRole('button', { name: 'Load example', exact: true }).click();
-  await expect(page.getByLabel('Main post text', { exact: true })).toHaveValue(
-    example.main_post.text,
+  await expect(page.getByLabel('Paste the post and comments')).toHaveValue(
+    asText(example),
   );
   expect(submits).toBe(1);
 });
 
 for (const status of ['pending', 'unavailable']) {
-  test(`arbiter stays first and honest when its report is ${status}`, async ({
+  test(`arbiter follows both cases when its report is ${status}`, async ({
     page,
   }) => {
-    const job = completedDiscussion();
+    const job = asPasted(completedDiscussion());
     job.status = status === 'pending' ? 'running' : 'partial';
     job.result.roles.arbiter = role('arbiter', status);
     const stage = job.stages.find((s) => s.id === 'arbiter');
@@ -353,29 +369,39 @@ for (const status of ['pending', 'unavailable']) {
     await open(page, { ...capabilities, synthesis_enabled: true });
     await fill(page);
     await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+    // With the evidence assembled, the discussion moves on to Perspectives.
     await expect(
       page.getByRole('heading', {
         name:
-          status === 'pending'
-            ? 'Analyzing the discussion'
-            : 'Analysis finished with gaps',
+          status === 'pending' ? 'Preparing the cases…' : 'Compare the cases',
         exact: true,
       }),
     ).toBeVisible();
-    await page
-      .getByRole('navigation', { name: 'Discussion workflow' })
-      .getByRole('button', { name: 'Perspectives', exact: true })
-      .click();
-    const first = page.locator('.discussion-role').first();
-    await expect(first).toHaveAttribute('aria-label', 'Arbiter assessment');
-    await expect(first).toContainText(
-      status === 'pending'
-        ? 'No report has been completed'
-        : 'This report is unavailable',
-    );
-    await expect(
-      first.getByText('AI-generated interpretation', { exact: true }),
-    ).toHaveCount(0);
+    if (status === 'pending') {
+      // Its card is already in place, waiting, with no generated text.
+      const arbiter = page.getByRole('region', { name: 'Arbiter assessment' });
+      await expect(arbiter).toHaveAttribute('aria-busy', 'true');
+      await expect(arbiter).toContainText('Waiting');
+      await expect(arbiter).toContainText(
+        'Weighs both cases once they are written.',
+      );
+      await expect(page.locator('.pv-card').last()).toHaveAttribute(
+        'aria-label',
+        'Arbiter assessment',
+      );
+      await expect(page.getByRole('status')).toContainText(
+        'Moving to the next report',
+      );
+      await expect(page.getByText('2 of 3 reports done')).toBeVisible();
+    } else {
+      // The cases converge into the arbiter, last in the flow.
+      const arbiter = page.locator('.pv-card').last();
+      await expect(arbiter).toHaveAttribute('aria-label', 'Arbiter assessment');
+      await expect(arbiter).toContainText('This report is unavailable');
+      await expect(
+        arbiter.getByText('AI-generated interpretation', { exact: true }),
+      ).toHaveCount(0);
+    }
     await expect(
       page.getByRole('region', { name: 'Supporting case' }),
     ).toContainText('Factual results do not establish');
@@ -384,7 +410,7 @@ for (const status of ['pending', 'unavailable']) {
 test('invalid status response cannot replace verified evidence or create generated prose', async ({
   page,
 }) => {
-  const job = discussionJob();
+  const job = asPasted(discussionJob());
   // A running job keeps polling automatically, so the next status response
   // arrives without any manual refresh.
   const running = { ...job, status: 'running' };
@@ -409,23 +435,17 @@ test('invalid status response cannot replace verified evidence or create generat
   await open(page);
   await fill(page);
   await page.getByRole('button', { name: 'Analyze live discussion' }).click();
-  await expect(
-    page.getByRole('heading', {
-      name: 'Analyzing the discussion',
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Every contribution', exact: true }),
-  ).toBeVisible();
+  const results = page.getByRole('heading', {
+    name: 'Results so far · 2 of 2',
+    exact: true,
+  });
+  await expect(results).toBeVisible();
   invalid = true;
   await expect(page.getByRole('alert')).toContainText(
     'unexpected discussion response',
     { timeout: 15_000 },
   );
-  await expect(
-    page.getByRole('heading', { name: 'Every contribution', exact: true }),
-  ).toBeVisible();
+  await expect(results).toBeVisible();
   await expect(page.getByText('Foreign target', { exact: true })).toHaveCount(
     0,
   );
@@ -451,33 +471,16 @@ test('Load example fills editable live input only and submits that exact discuss
   const inputBounds = await page.locator('.input-grid').boundingBox();
   expect(inputBounds.width).toBeLessThanOrEqual(650);
   await page.getByRole('button', { name: 'Load example', exact: true }).click();
-  await expect(page.getByLabel('Main post text', { exact: true })).toHaveValue(
-    example.main_post.text,
+  await expect(page.getByLabel('Paste the post and comments')).toHaveValue(
+    asText(example),
   );
-  for (const [index, source] of example.comments.entries()) {
-    await expect(
-      page.getByLabel(`Comment ${index + 1} author`, { exact: true }),
-    ).toHaveValue(source.author);
-    await expect(
-      page.getByLabel(`Comment ${index + 1} text`, { exact: true }),
-    ).toHaveValue(source.text);
-    await expect(
-      page.getByLabel(`Comment ${index + 1} replies to`, { exact: true }),
-    ).toHaveValue(source.reply_to);
-  }
-  await expect(
-    page.getByLabel('Original discussion date (optional)'),
-  ).toHaveValue(example.reference_date);
-  await expect(page.getByLabel('Named time zone')).toHaveValue(
-    example.time_zone,
+  await expect(page.locator('.paste-box')).toContainText(
+    `${1 + example.comments.length} contributions`,
   );
   expect(submissions).toEqual([]);
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),
   ).toHaveCount(0);
-  await expect(
-    page.getByRole('button', { name: 'Add comment', exact: true }),
-  ).toBeDisabled();
   await page.screenshot({
     path: test.info().outputPath('discussion-input-example.png'),
     fullPage: true,
@@ -489,8 +492,128 @@ test('Load example fills editable live input only and submits that exact discuss
   await expect(page.getByRole('alert')).toContainText(
     'Discussion request could not be completed',
   );
+  // Unchanged example text keeps its reply targets and reference date.
   expect(submissions).toEqual([example]);
-  await expect(page.getByLabel('Main post text', { exact: true })).toHaveValue(
-    example.main_post.text,
+  await expect(page.getByLabel('Paste the post and comments')).toHaveValue(
+    asText(example),
   );
+});
+
+/** The completed fixture mid-run: the given stages done, reports pending. */
+function midway(done, revision) {
+  const job = asPasted(completedDiscussion());
+  job.status = 'running';
+  job.revision = revision;
+  job.stages = job.stages.map((s, i) => ({
+    ...s,
+    status: i < done ? 'completed' : i === done ? 'running' : 'pending',
+  }));
+  for (const name of ['support', 'oppose', 'arbiter'])
+    job.result.roles[name] = role(name, 'pending');
+  return job;
+}
+async function runThrough(page, jobs) {
+  const at = { index: 0 };
+  await page.route('**/api/v1/discussions', (route) =>
+    route.fulfill({ status: 202, json: jobs[0] }),
+  );
+  await page.route(`**/api/v1/discussions/${jobs[0].job_id}`, (route) =>
+    route.fulfill({ json: jobs[at.index] }),
+  );
+  await open(page, { ...capabilities, synthesis_enabled: true });
+  await fill(page);
+  await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+  return at;
+}
+const steps = (page) =>
+  page.getByRole('navigation', { name: 'Discussion workflow' });
+
+test('a watched checkpoint carries on into Perspectives, with the switch at hand', async ({
+  page,
+}) => {
+  // Two contributions: classify and verify each, then assemble (index 4).
+  const at = await runThrough(page, [midway(1, 1), midway(5, 2)]);
+  await expect(
+    page.getByRole('heading', { name: 'Checking the discussion…' }),
+  ).toBeVisible();
+  // Scrolled a little into the scene: Perspectives takes its place on screen
+  // (scroll anchoring would otherwise follow the results and jump the page).
+  await page.evaluate(() => window.scrollTo(0, 120));
+  const scrolled = await page.evaluate(() => window.scrollY);
+  const sceneTop = await page
+    .locator('.discussion-checkpoint')
+    .evaluate((el) => el.getBoundingClientRect().top);
+  at.index = 1;
+  await expect(
+    page.getByRole('heading', { name: 'Preparing the cases…' }),
+  ).toBeVisible({ timeout: 15_000 });
+  expect(scrolled).toBeGreaterThan(0);
+  const flowTop = await page
+    .locator('.pv-flow')
+    .evaluate((el) => el.getBoundingClientRect().top);
+  expect(Math.abs(flowTop - sceneTop)).toBeLessThan(2);
+  // The flow is in place from the start: the case being written, the one
+  // waiting its turn and the arbiter, each filled when its report exists.
+  await expect(page.getByRole('status')).toContainText(
+    'Writing the supporting case',
+  );
+  const supporting = page.getByRole('region', { name: 'Supporting case' });
+  await expect(supporting).toHaveAttribute('aria-busy', 'true');
+  await expect(supporting).toContainText('Writing');
+  await expect(supporting).toContainText(
+    'Reading 2 checks from 2 contributions.',
+  );
+  await expect(
+    page.getByRole('region', { name: 'Opposing case' }),
+  ).toContainText('Next, from the same evidence.');
+  await expect(
+    page.getByRole('region', { name: 'Arbiter assessment' }),
+  ).toContainText('Waiting');
+  const perspectives = steps(page).getByRole('button', {
+    name: 'Perspectives (in progress)',
+  });
+  await expect(perspectives).toHaveAttribute('aria-current', 'step');
+  // Claims & evidence is one click away, finished, pointing back.
+  await steps(page)
+    .getByRole('button', { name: 'Claims & evidence', exact: true })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
+  ).toBeVisible();
+  await expect(page.locator('.dcp-elsewhere')).toContainText(
+    'The cases are being prepared in Perspectives',
+  );
+  await expect(page.locator('.discussion-checkpoint')).toHaveCount(0);
+});
+
+test('reading the claims is not interrupted when Perspectives begins', async ({
+  page,
+}) => {
+  const at = await runThrough(page, [midway(3, 1), midway(5, 2)]);
+  // Reading: a contribution's details are open in the drawer.
+  await page
+    .getByRole('button', { name: 'Review contribution post', exact: true })
+    .click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  at.index = 1;
+  // The page behind the open drawer is hidden from assistive tech, so wait on
+  // the step's state directly.
+  await expect(
+    page.locator('.dcp-switch .workflow-step.is-live'),
+  ).toContainText('Perspectives', { timeout: 15_000 });
+  await page.keyboard.press('Escape');
+  await expect(
+    steps(page).getByRole('button', { name: 'Perspectives (in progress)' }),
+  ).toBeVisible();
+  // Still on the claims, which now point to Perspectives instead of moving.
+  await expect(
+    page.getByRole('heading', { name: 'What does the evidence say?' }),
+  ).toBeVisible();
+  await expect(page.locator('.dcp-elsewhere')).toContainText(
+    'The cases are being prepared in Perspectives',
+  );
+  await page.getByRole('button', { name: 'Watch Perspectives' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Preparing the cases…' }),
+  ).toBeVisible();
 });

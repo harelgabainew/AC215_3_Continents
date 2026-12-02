@@ -1,6 +1,6 @@
 'use client';
 /* oxlint-disable jsx-a11y/no-noninteractive-tabindex -- Keyboard users must be able to focus and scroll the contribution table on narrow screens. */
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,11 +17,14 @@ import type {
 } from '@/api/discussion-contracts';
 import LiveClaimReview from '@/features/evidence/LiveClaimReview';
 import PreparationSummary from '@/features/evidence/PreparationSummary';
-import EvidenceCoverage from '@/features/evidence/EvidenceCoverage';
 import {
   CHECK_LABELS,
   contributionCheckSummary,
+  contributionGaps,
+  evidenceCoverage,
+  sourceStatementChecks,
   statementChecks,
+  type CheckStatus,
 } from '@/features/evidence/coverage';
 import ClassificationTags from './ClassificationTags';
 import { fieldUncertain } from './classification-tags';
@@ -29,6 +32,8 @@ import AuthorAvatar from '@/features/input/AuthorAvatar';
 import StatusBadge from '@/features/input/StatusBadge';
 import CaseCoverage from './CaseCoverage';
 import FindingCase from './FindingCase';
+import PerspectivesFlow from './PerspectivesFlow';
+import { perspectivesScene, type ReportId } from './screening';
 import ERERelationshipEvidence from '@/features/workspace/ERERelationshipEvidence';
 import {
   discussionCitationLabel,
@@ -43,6 +48,11 @@ import {
 } from '@/components/ui/sheet';
 
 const readable = (value: string) => value.replaceAll('_', ' ');
+const ROLE_TITLES: Record<ReportId, string> = {
+  support: 'Supporting case',
+  oppose: 'Opposing case',
+  arbiter: 'Arbiter assessment',
+};
 const SOURCE_STATUS: Record<string, string> = {
   pending: 'Not analyzed yet',
   partial: 'Partly analyzed',
@@ -72,6 +82,7 @@ export function SourceDetails({
     (extraction.status === 'partial' ||
       (extraction.uncertainties?.length ?? 0) > 0);
   const relationships = analysis?.relationships ?? [];
+  const gaps = contributionGaps(record);
   return (
     <article
       className="discussion-source source-review"
@@ -98,11 +109,13 @@ export function SourceDetails({
               : source.reply_to}
           </span>
         )}
-        <span
-          className={`fact-pill${record.status === 'completed' ? '' : ' is-warning'}`}
-        >
+        <span className={`fact-pill${gaps.incomplete ? ' is-warning' : ''}`}>
           Source processing: {record.status}
-          {record.error_code ? ` (${record.error_code})` : ''}
+          {record.error_code
+            ? ` (${record.error_code})`
+            : record.status === 'partial' && !gaps.incomplete
+              ? ' (some classifier choices below the confidence threshold)'
+              : ''}
         </span>
       </div>
 
@@ -579,17 +592,43 @@ function Role({
 export default function DiscussionResultView({
   job,
   view = 'evidence',
+  arrived = null,
+  writing = false,
+  processing = null,
+  onShowEvidence,
 }: {
   job: DiscussionJob;
   view?: 'evidence' | 'perspectives';
+  /**
+   * While this view's results are produced: the contributions (Claims &
+   * evidence) or reports (case coverage Perspectives) that are done. Only
+   * their boxes are shown, each created when it arrives; summaries wait for
+   * the end. Null once this view is complete.
+   */
+  arrived?: ReadonlySet<string> | null;
+  /**
+   * Perspectives flow while its reports are written: every card is in place
+   * from the start and fills in when its report exists.
+   */
+  writing?: boolean;
+  /** Finished jobs: the server's stage record, kept under Details. */
+  processing?: ReactNode;
+  /** Opens Claims & evidence from Perspectives. */
+  onShowEvidence?: () => void;
 }) {
   const [selection, setSelection] = useState<{
-    sourceId: string;
+    sourceId?: string;
+    /** A full Perspectives report, opened from its card. */
+    role?: ReportId;
     claimId?: string;
     citationId?: string;
     statementId?: string;
   } | null>(null);
   const result = job.result;
+  const live = !!arrived || writing;
+  const arrivedReport = (id: string) => !arrived || arrived.has(id);
+  if (arrived && (!result || !arrived.size)) return null;
+  if (writing && !result) return null;
   if (!result)
     return (
       <p className="demo-note">
@@ -664,252 +703,293 @@ export default function DiscussionResultView({
     const isMain = s.source.id === mainSourceId;
     const checks = s.analysis?.claim_results ?? [];
     const relationships = s.analysis?.relationships?.length ?? 0;
-    const uncertain =
-      s.classification.uncertainties.length > 0 ||
-      s.analysis?.argument?.status === 'partial' ||
-      (s.analysis?.argument?.uncertainties?.length ?? 0) > 0;
-    const repliesTo = position(s.source.reply_to);
+    const gaps = contributionGaps(s);
+    const preparing = s.status !== 'completed' && !s.analysis && s.preparation;
+    // Flag only what the analysis left undone, never low classifier confidence.
+    const badge = preparing
+      ? s.preparation!.status === 'failed'
+        ? 'Check unavailable'
+        : s.preparation!.status === 'not_verifiable'
+          ? 'No numerical claim'
+          : s.preparation!.questions?.length
+            ? 'Needs clarification'
+            : 'Ready for review'
+      : gaps.incomplete
+        ? (SOURCE_STATUS[s.status] ?? readable(s.status))
+        : gaps.unavailable
+          ? CHECK_LABELS.unavailable
+          : null;
+    // Replies to the main post are the default; only other targets are named.
+    const repliesTo =
+      s.source.reply_to && s.source.reply_to !== mainSourceId
+        ? position(s.source.reply_to)
+        : null;
     return (
       <article
-        className={`claim-review discussion-contribution source-card${isMain ? ' is-main' : ''}`}
+        className={`discussion-contribution dc-row${isMain ? ' is-main' : ''}`}
         key={s.source.id}
         id={`discussion-source-${s.source.id}`}
       >
-        <div className="source-card-head">
-          <AuthorAvatar name={s.source.author} main={isMain} />
-          <div className="source-card-who">
-            <span className="source-card-label">
+        <AuthorAvatar name={s.source.author} main={isMain} />
+        <div className="dc-body">
+          <div className="dc-head">
+            <span className="dc-author">{s.source.author}</span>
+            <span className="dc-position">
               {position(s.source.id)}
               {repliesTo ? ` · replies to ${repliesTo}` : ''}
+              {!targetIsMain && s.source.id === result.target.source_id
+                ? ' · comparison target'
+                : ''}
             </span>
-            <span className="source-card-author">{s.source.author}</span>
+            {badge && (
+              <StatusBadge
+                tone="off"
+                label={badge}
+                detail="This contribution was not fully analyzed. Completed checks are shown; missing ones are not verdicts."
+              />
+            )}
+            <button
+              type="button"
+              className="text-button dc-details"
+              onClick={() => setSelection({ sourceId: s.source.id })}
+              aria-label={`Review contribution ${s.source.id}`}
+            >
+              Details <ArrowRight size={13} />
+            </button>
           </div>
-          {s.source.id === result.target.source_id && (
-            <span className="fact-pill">Discussion target</span>
-          )}
-          {s.status !== 'completed' && (
-            <StatusBadge
-              tone="off"
-              label={
-                !s.analysis && s.preparation
-                  ? s.preparation.status === 'failed'
-                    ? 'Check unavailable'
-                    : s.preparation.status === 'not_verifiable'
-                      ? 'No numerical claim'
-                      : s.preparation.questions?.length
-                        ? 'Needs clarification'
-                        : 'Ready for review'
-                  : (SOURCE_STATUS[s.status] ?? readable(s.status))
-              }
-              detail="This contribution was not fully analyzed. Completed checks are shown; missing ones are not verdicts."
-            />
-          )}
-        </div>
-        <h3 className="discussion-original">{s.source.text}</h3>
-        <ClassificationTags
-          classification={s.classification}
-          main={isMain}
-          topic={modern}
-          hideStance={!!result.facts_only}
-        />
-        {checks.length > 0 ? (
-          <ul className="discussion-fact-summary">
-            {checks.map((fact) => {
-              const statementId = s.analysis?.executions?.find(
-                (e) => e.result_id === fact.claim.claim_id,
-              )?.statement_id;
-              const bound = s.mentions.some(
-                (m) =>
-                  m.binding_status === 'bound' &&
-                  m.statement_id === statementId,
-              );
-              const verdict = verdictDisplay(fact);
-              return (
-                <li key={fact.claim.claim_id}>
-                  <span
-                    className={`verdict ${bound ? verdict.tone : 'insufficient'}`}
-                  >
-                    {bound ? verdict.label : 'Unbound engine output'}
-                  </span>
-                  <button
-                    type="button"
-                    className="id-link"
-                    onClick={() =>
-                      setSelection({
-                        sourceId: s.source.id,
-                        claimId: fact.claim.claim_id,
-                      })
-                    }
-                    aria-label={`Inspect ${s.source.id} / ${fact.claim.claim_id} evidence`}
-                  >
-                    {fact.claim.claim_text}
-                    <ArrowRight size={12} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        ) : !s.preparation ? (
-          <p className="contribution-empty">{contributionCheckSummary(s)}</p>
-        ) : null}
-        {s.preparation && (
-          <PreparationSummary
-            preparation={s.preparation}
-            analyzed={!!s.analysis}
+          <p className="discussion-original">{s.source.text}</p>
+          <ClassificationTags
+            classification={s.classification}
+            main={isMain}
+            topic={modern}
+            hideStance={!!result.facts_only}
           />
-        )}
-        <div className="source-card-foot contribution-foot">
-          {relationships > 0 && (
-            <span className="fact-pill">
-              {relationships}{' '}
-              {relationships === 1 ? 'relationship' : 'relationships'}
-            </span>
-          )}
-          {uncertain && (
-            <StatusBadge
-              tone="off"
-              label="Review extraction uncertainty"
-              detail="Part of this contribution's extraction is uncertain. Review it before relying on its checks."
+          {checks.length > 0 ? (
+            <ul className="dc-checks">
+              {checks.map((fact) => {
+                const statementId = s.analysis?.executions?.find(
+                  (e) => e.result_id === fact.claim.claim_id,
+                )?.statement_id;
+                const bound = s.mentions.some(
+                  (m) =>
+                    m.binding_status === 'bound' &&
+                    m.statement_id === statementId,
+                );
+                const verdict = bound
+                  ? verdictDisplay(fact)
+                  : {
+                      label: 'Unbound engine output',
+                      symbol: '○',
+                      tone: 'insufficient',
+                    };
+                return (
+                  <li key={fact.claim.claim_id}>
+                    <button
+                      type="button"
+                      className="dc-check"
+                      onClick={() =>
+                        setSelection({
+                          sourceId: s.source.id,
+                          claimId: fact.claim.claim_id,
+                        })
+                      }
+                      aria-label={`Inspect ${s.source.id} / ${fact.claim.claim_id} evidence`}
+                    >
+                      <span className={`verdict ${verdict.tone}`}>
+                        <span aria-hidden="true">{verdict.symbol}</span>
+                        {verdict.label}
+                      </span>
+                      <span className="dc-claim">{fact.claim.claim_text}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : !s.preparation ? (
+            <p className="dc-note">{contributionCheckSummary(s)}</p>
+          ) : null}
+          {s.preparation && (
+            <PreparationSummary
+              preparation={s.preparation}
+              analyzed={!!s.analysis}
             />
           )}
-          <span className="source-id-tag">
-            {s.source.id} / {s.source.author}
-          </span>
-          <button
-            type="button"
-            className="text-button contribution-review"
-            onClick={() => setSelection({ sourceId: s.source.id })}
-            aria-label={`Review contribution ${s.source.id}`}
-          >
-            Original comment &amp; details <ArrowRight size={14} />
-          </button>
+          {(relationships > 0 || gaps.extractionReview) && (
+            <div className="dc-foot">
+              {relationships > 0 && (
+                <span>
+                  {relationships}{' '}
+                  {relationships === 1 ? 'relationship' : 'relationships'}
+                </span>
+              )}
+              {gaps.extractionReview && (
+                <StatusBadge
+                  tone="off"
+                  label="Review extraction uncertainty"
+                  detail="Part of this contribution's extraction is uncertain and some of its claims have no factual result. Review it before relying on its checks."
+                />
+              )}
+            </div>
+          )}
         </div>
       </article>
     );
   };
+  const shown = arrived
+    ? result.sources.filter((s) => arrived.has(s.source.id))
+    : result.sources;
+  // One line instead of a coverage panel: statements checked and outcomes.
+  const coverage = evidenceCoverage(
+    result.sources.flatMap(sourceStatementChecks),
+  );
+  const outcomes = (Object.keys(coverage.counts) as CheckStatus[]).filter(
+    (key) => coverage.counts[key] > 0,
+  );
+  const limitations = [...job.warnings, ...result.warnings];
   return (
-    <div className="discussion-results">
-      {view === 'evidence' && (
-        <EvidenceCoverage
-          sources={result.sources}
-          hasMainPost={!!mainSourceId}
-        />
-      )}
-      {view === 'perspectives' && result.case_coverage ? (
-        <details className="source-card finding-original">
-          <summary>
-            {job.suggested_focus?.text === result.target.text
-              ? 'Inferred comparison topic'
-              : 'Original comparison focus'}
-          </summary>
-          {result.target.author && (
-            <p className="small-label">{result.target.author}</p>
-          )}
-          <blockquote>{result.target.text}</blockquote>
-          {!result.target.source_id && (
-            <p className="small-label">
-              This topic is not a statement attributed to a participant.
-            </p>
-          )}
-        </details>
-      ) : (
-        (view === 'perspectives' || !targetIsMain) && (
-          <section className="panel argument-parent discussion-target source-card is-main">
-            <div className="source-card-head">
+    <div className={`discussion-results${live ? ' is-live' : ''}`}>
+      {view === 'perspectives' && result.case_coverage
+        ? !live && (
+            <details className="source-card finding-original">
+              <summary>
+                {job.suggested_focus?.text === result.target.text
+                  ? 'Inferred comparison topic'
+                  : 'Original comparison focus'}
+              </summary>
               {result.target.author && (
-                <AuthorAvatar name={result.target.author} main />
+                <p className="small-label">{result.target.author}</p>
               )}
-              <div className="source-card-who">
-                <h2 className="source-card-label">
-                  {result.schema_version === 'discussion-1.0'
-                    ? 'Original main target'
-                    : result.facts_only
-                      ? 'Facts-only review'
-                      : result.target.source_id
-                        ? 'Selected comparison focus'
-                        : job.suggested_focus?.text === result.target.text
-                          ? 'Inferred comparison topic'
-                          : 'Your comparison topic'}
-                </h2>
-                <span className="source-card-author">
-                  {result.target.author}
-                </span>
+              <blockquote>{result.target.text}</blockquote>
+              {!result.target.source_id && (
+                <p className="small-label">
+                  This topic is not a statement attributed to a participant.
+                </p>
+              )}
+            </details>
+          )
+        : view === 'evidence' &&
+          !targetIsMain &&
+          !live && (
+            <section className="panel argument-parent discussion-target source-card is-main">
+              <div className="source-card-head">
+                {result.target.author && (
+                  <AuthorAvatar name={result.target.author} main />
+                )}
+                <div className="source-card-who">
+                  <h2 className="source-card-label">
+                    {result.schema_version === 'discussion-1.0'
+                      ? 'Original main target'
+                      : result.facts_only
+                        ? 'Facts-only review'
+                        : result.target.source_id
+                          ? 'Selected comparison focus'
+                          : job.suggested_focus?.text === result.target.text
+                            ? 'Inferred comparison topic'
+                            : 'Your comparison topic'}
+                  </h2>
+                  <span className="source-card-author">
+                    {result.target.author}
+                  </span>
+                </div>
               </div>
-            </div>
-            <blockquote className="discussion-original">
-              {result.target.text}
-            </blockquote>
-          </section>
-        )
-      )}
+              <blockquote className="discussion-original">
+                {result.target.text}
+              </blockquote>
+            </section>
+          )}
       {view === 'evidence' && (
-        <section aria-label="All contributions">
-          <div className="section-heading contribution-heading">
-            <h2>Every contribution</h2>
-            <div className="row status-badges">
-              <StatusBadge
-                label="How to read this"
-                detail="Source positions are not factual verdicts. Positions, factual checks and reasoning are kept separate, and a normative preference is not a true/false numerical claim."
-              />
+        <section aria-label="All contributions" className="dc-list">
+          {live ? (
+            <div className="dc-summary">
+              <h2>
+                Results so far · {shown.length} of {result.sources.length}
+              </h2>
             </div>
-          </div>
-          <p className="classification-note">
-            {result.facts_only
-              ? "Tags describe each comment's content. Stance comparison is off."
-              : "Tags describe each comment's position and content."}{' '}
-            Factual verdicts are shown separately.
-          </p>
-          <div className="contribution-list">
-            {!mainSourceId
-              ? result.sources.map(contribution)
-              : result.sources.slice(0, 1).map(contribution)}
-            {mainSourceId && result.sources.length > 1 && (
-              <div className="contribution-thread">
-                {result.sources.slice(1).map((s) => contribution(s))}
-              </div>
-            )}
-          </div>
+          ) : (
+            <section className="dc-summary" aria-label="Evidence coverage">
+              <h2>Every contribution</h2>
+              <span className="dc-summary-line">
+                {result.sources.length} contributions ·{' '}
+                {coverage.total
+                  ? `${coverage.numerical} of ${coverage.total} ${coverage.total === 1 ? 'statement' : 'statements'} checked`
+                  : 'no statements extracted'}
+              </span>
+              {outcomes.length > 0 && (
+                <ul className="dc-counts" aria-label="Statement outcomes">
+                  {outcomes.map((key) => (
+                    <li key={key} className={`is-${key}`}>
+                      <strong>{coverage.counts[key]}</strong>
+                      {CHECK_LABELS[key].toLowerCase()}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+          <div className="dc-items">{shown.map(contribution)}</div>
         </section>
       )}
-      {view === 'perspectives' && (
+      {view === 'perspectives' && !result.case_coverage && (
+        <PerspectivesFlow
+          result={result}
+          mainSourceId={mainSourceId}
+          targetIsMain={targetIsMain}
+          progress={writing ? perspectivesScene(job) : null}
+          coverage={coverage}
+          onCitation={cite}
+          onOpenReport={(role) => setSelection({ role })}
+          onShowEvidence={onShowEvidence}
+        />
+      )}
+      {view === 'perspectives' && !!result.case_coverage && (
         <>
-          <Role
-            coverage={result.case_coverage}
-            role={result.roles.arbiter}
-            title="Arbiter assessment"
-            onCitation={cite}
-            citationLabels={citationLabels}
-            sources={result.sources}
-            mainSourceId={mainSourceId}
-          />
-          <section aria-label="Cases from the same evidence">
-            <div className="cases-grid discussion-cases">
-              <Role
-                coverage={result.case_coverage}
-                role={result.roles.support}
-                title="Supporting case"
-                onCitation={cite}
-                citationLabels={citationLabels}
-                sources={result.sources}
-                mainSourceId={mainSourceId}
-              />
-              <Role
-                coverage={result.case_coverage}
-                role={result.roles.oppose}
-                title="Opposing case"
-                onCitation={cite}
-                citationLabels={citationLabels}
-                sources={result.sources}
-                mainSourceId={mainSourceId}
-              />
-            </div>
-          </section>
+          {arrivedReport('arbiter') && (
+            <Role
+              coverage={result.case_coverage}
+              role={result.roles.arbiter}
+              title="Arbiter assessment"
+              onCitation={cite}
+              citationLabels={citationLabels}
+              sources={result.sources}
+              mainSourceId={mainSourceId}
+            />
+          )}
+          {(arrivedReport('support') || arrivedReport('oppose')) && (
+            <section aria-label="Cases from the same evidence">
+              <div className="cases-grid discussion-cases">
+                {arrivedReport('support') && (
+                  <Role
+                    coverage={result.case_coverage}
+                    role={result.roles.support}
+                    title="Supporting case"
+                    onCitation={cite}
+                    citationLabels={citationLabels}
+                    sources={result.sources}
+                    mainSourceId={mainSourceId}
+                  />
+                )}
+                {arrivedReport('oppose') && (
+                  <Role
+                    coverage={result.case_coverage}
+                    role={result.roles.oppose}
+                    title="Opposing case"
+                    onCitation={cite}
+                    citationLabels={citationLabels}
+                    sources={result.sources}
+                    mainSourceId={mainSourceId}
+                  />
+                )}
+              </div>
+            </section>
+          )}
         </>
       )}
-      <div className="input-options discussion-more">
+      <details className="live-disclosure input-option discussion-more">
+        <summary>Details and provenance</summary>
         {view === 'evidence' && (
-          <details className="live-disclosure input-option discussion-overview">
-            <summary>All contribution classifications</summary>
+          <>
+            <h3 className="dc-more-title">Classifications</h3>
             <section
               className="discussion-table-scroll"
               aria-label="Contribution table"
@@ -948,45 +1028,49 @@ export default function DiscussionResultView({
                 </tbody>
               </table>
             </section>
-          </details>
+          </>
         )}
-        {result.warnings.length > 0 && (
-          <details className="live-disclosure input-option">
-            <summary>Evidence and report limitations</summary>
+        {limitations.length > 0 && (
+          <>
+            <h3 className="dc-more-title">Limitations</h3>
             <ul>
-              {result.warnings.map((w, i) => (
+              {limitations.map((w, i) => (
                 <li key={i}>{w}</li>
               ))}
             </ul>
-          </details>
+          </>
         )}
-        <details className="live-disclosure input-option">
-          <summary>Job and evidence provenance</summary>
-          <dl className="metadata live-metadata">
-            <dt>Job</dt>
-            <dd>{job.job_id}</dd>
-            <dt>Input revision</dt>
-            <dd>{job.input_revision}</dd>
-            <dt>Result revision</dt>
-            <dd>{job.revision}</dd>
-            <dt>Evidence revision</dt>
-            <dd>{result.evidence_revision}</dd>
-            <dt>Reference date</dt>
-            <dd>
-              {job.time_context.reference_date} ({job.time_context.time_zone})
-            </dd>
-            <dt>Expires</dt>
-            <dd>{job.expires_at}</dd>
-          </dl>
-          <button type="button" className="secondary" onClick={exportReceipt}>
-            Download my discussion receipt
-          </button>
-          <p className="small-label">
-            The download includes your original discussion text and received
-            evidence.
-          </p>
-        </details>
-      </div>
+        {processing && (
+          <>
+            <h3 className="dc-more-title">Processing</h3>
+            {processing}
+          </>
+        )}
+        <h3 className="dc-more-title">Provenance</h3>
+        <dl className="metadata live-metadata">
+          <dt>Job</dt>
+          <dd>{job.job_id}</dd>
+          <dt>Input revision</dt>
+          <dd>{job.input_revision}</dd>
+          <dt>Result revision</dt>
+          <dd>{job.revision}</dd>
+          <dt>Evidence revision</dt>
+          <dd>{result.evidence_revision}</dd>
+          <dt>Reference date</dt>
+          <dd>
+            {job.time_context.reference_date} ({job.time_context.time_zone})
+          </dd>
+          <dt>Expires</dt>
+          <dd>{job.expires_at}</dd>
+        </dl>
+        <button type="button" className="secondary" onClick={exportReceipt}>
+          Download my discussion receipt
+        </button>
+        <p className="small-label">
+          The download includes your original discussion text and received
+          evidence.
+        </p>
+      </details>
       <Sheet
         open={selection !== null}
         onOpenChange={(open) => {
@@ -999,7 +1083,8 @@ export default function DiscussionResultView({
         >
           <SheetHeader>
             <SheetTitle>
-              {(citation && citationLabels.get(citation.id)) ??
+              {(selection?.role && ROLE_TITLES[selection.role]) ??
+                (citation && citationLabels.get(citation.id)) ??
                 (reviewing
                   ? discussionSourceLabel(
                       selectedSource!.source.id,
@@ -1009,14 +1094,26 @@ export default function DiscussionResultView({
                   : `Evidence for ${selection?.sourceId ?? ''}`)}
             </SheetTitle>
             <SheetDescription>
-              {citation?.kind === 'source'
-                ? 'Source assertion: this establishes what the participant said, not whether it is true.'
-                : reviewing
-                  ? 'Every check keeps its own result; an unresolved check stays unresolved.'
-                  : 'Source-scoped evidence and provenance. An unresolved check remains unresolved.'}
+              {selection?.role
+                ? 'The full report, with every paragraph’s citations. Open a citation to see its evidence.'
+                : citation?.kind === 'source'
+                  ? 'Source assertion: this establishes what the participant said, not whether it is true.'
+                  : reviewing
+                    ? 'Every check keeps its own result; an unresolved check stays unresolved.'
+                    : 'Source-scoped evidence and provenance. An unresolved check remains unresolved.'}
             </SheetDescription>
           </SheetHeader>
           <div className="sheet-evidence">
+            {selection?.role && (
+              <Role
+                role={result.roles[selection.role]}
+                title={ROLE_TITLES[selection.role]}
+                onCitation={cite}
+                citationLabels={citationLabels}
+                sources={result.sources}
+                mainSourceId={mainSourceId}
+              />
+            )}
             {selectedSource && (citation || selectedResult) && (
               <>
                 <p className="small-label">

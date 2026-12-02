@@ -2,7 +2,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
-import { terminalDiscussion } from '@/api/discussion-contracts';
+import {
+  terminalDiscussion,
+  type DiscussionJob,
+} from '@/api/discussion-contracts';
 import DiscussionLiveInput from '@/features/input/DiscussionLiveInput';
 import InputScreen from '@/features/input/InputScreen';
 import StatusBadge from '@/features/input/StatusBadge';
@@ -12,7 +15,22 @@ import DiscussionResultView from './DiscussionResultView';
 import DiscussionPreparation from './DiscussionPreparation';
 import DiscussionRecovery from './DiscussionRecovery';
 import DiscussionFocusEditor from './DiscussionFocusEditor';
-import { discussionStatusSummary, discussionStatusTitle } from './status-copy';
+import { slideBetweenViews } from './flight';
+import DiscussionCheckpoint, {
+  PerspectivesCheckpoint,
+} from './DiscussionCheckpoint';
+import {
+  evidenceDone,
+  finishedReports,
+  opensPerspectives,
+  processedIds,
+} from './screening';
+import {
+  discussionDisplayStatus,
+  discussionStatusSummary,
+  discussionStatusTitle,
+  failedStepsNotice,
+} from './status-copy';
 
 export default function DiscussionLiveWorkspace({
   workspace,
@@ -27,6 +45,12 @@ export default function DiscussionLiveWorkspace({
     job?.result?.sources.some((s) => s.preparation?.questions?.length) ?? false;
   const modern = job?.schema_version === 'discussion-2.0';
   const evidenceFirst = !!job?.request.evidence_first;
+  // Claims & evidence is complete once the evidence record is assembled;
+  // Perspectives then follows on its own when its reports were attempted.
+  const evidenceReady = !!job && evidenceDone(job);
+  const hasPerspectives = !!job && opensPerspectives(job);
+  // Reading Claims & evidence when Perspectives began: stay there.
+  const held = !!job && state.heldOnEvidence === job.job_id;
   const defaultView =
     modern &&
     !evidenceFirst &&
@@ -34,12 +58,15 @@ export default function DiscussionLiveWorkspace({
     !stopped &&
     (job.request.suggest_focus || job.status !== 'waiting' || questions)
       ? 'input'
-      : evidenceFirst &&
-          job?.recovery_attempted &&
-          stopped &&
-          !job.request.facts_only
-        ? 'perspectives'
-        : 'evidence';
+      : job?.recovery_review
+        ? 'evidence'
+        : (evidenceFirst &&
+              job?.recovery_attempted &&
+              stopped &&
+              !job.request.facts_only) ||
+            (hasPerspectives && !held)
+          ? 'perspectives'
+          : 'evidence';
   const viewKey = job
     ? `${job.job_id}:${job.evidence_revision ?? 0}:${job.recovery_attempted && stopped ? 'done' : 'active'}`
     : '';
@@ -51,6 +78,34 @@ export default function DiscussionLiveWorkspace({
   const setView = (view: 'input' | 'evidence' | 'perspectives') =>
     setChoice({ key: viewKey, view });
   const preparing = !!job && modern && !evidenceFirst && view === 'input';
+  // The checkpoint runs in the view whose results are being produced: Claims
+  // & evidence until the evidence is assembled, then Perspectives until the
+  // reports are done. Below it, only finished items get a result box.
+  const running =
+    !!job && ['queued', 'running', 'cancel_requested'].includes(job.status);
+  // Without Perspectives (facts only, or case generation off) the evidence
+  // checkpoint simply runs until the job ends.
+  const evidenceScene = running && view === 'evidence' && !hasPerspectives;
+  const perspectivesScene =
+    running && view === 'perspectives' && hasPerspectives;
+  // The Perspectives flow is its own scene: its cards are in place from the
+  // start. Case-coverage reports keep the checkpoint and arrive one by one.
+  const flowLive = perspectivesScene && !job.result?.case_coverage;
+  const scene = evidenceScene || perspectivesScene;
+  const arrived = !job
+    ? null
+    : evidenceScene
+      ? new Set<string>(processedIds(job))
+      : perspectivesScene && !flowLive
+        ? new Set<string>(finishedReports(job))
+        : null;
+  // What the status copy shows; only read once a job exists.
+  const displayStatus = job ? discussionDisplayStatus(job) : 'queued';
+  // Finished with its evidence (all steps done, or with explained gaps).
+  const finished =
+    !!job?.result &&
+    (displayStatus === 'completed' || job.status === 'partial');
+  const failure = job ? failedStepsNotice(job) : null;
   const canExecute =
     modern &&
     !evidenceFirst &&
@@ -73,6 +128,49 @@ export default function DiscussionLiveWorkspace({
     else setChoice(null);
   }
   const step = job && !preparing ? (view === 'evidence' ? 1 : 2) : 0;
+  // Each step shows its phase: done (check) or being prepared (pulsing ring),
+  // separately from which one is open, so the switch doubles as progress.
+  const stepDone = (index: number) =>
+    !!job &&
+    (index === 0 ||
+      (index === 1
+        ? evidenceReady || (stopped && !!job.result)
+        : stopped && evidenceReady));
+  const stepLive = (index: number) =>
+    !!job &&
+    !preparing &&
+    (index === 1
+      ? running && !evidenceReady
+      : index === 2 && running && hasPerspectives);
+  // The switch sticks to the top; each view keeps its own scroll position.
+  const sentinel = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  const scrollMemory = useRef<{ evidence?: number; perspectives?: number }>({});
+  const onResults = !!job && !preparing;
+  useEffect(() => {
+    const mark = sentinel.current;
+    if (!mark) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setStuck(!entry.isIntersecting),
+    );
+    observer.observe(mark);
+    return () => observer.disconnect();
+  }, [onResults]);
+  function switchView(next: 'evidence' | 'perspectives') {
+    if (next === view) return;
+    if (view === 'evidence' || view === 'perspectives')
+      scrollMemory.current[view] = window.scrollY;
+    // A view not seen yet opens at its start, under the switch.
+    const top = sentinel.current
+      ? sentinel.current.getBoundingClientRect().top + window.scrollY
+      : 0;
+    const target = scrollMemory.current[next] ?? Math.min(window.scrollY, top);
+    slideBetweenViews(
+      next === 'perspectives' ? 'forward' : 'back',
+      () => setView(next),
+      () => window.scrollTo({ top: target }),
+    );
+  }
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [job?.job_id, view]);
@@ -149,6 +247,72 @@ export default function DiscussionLiveWorkspace({
       )}
     </>
   );
+  /*
+   * A finished job needs no status block: its results speak; the stage
+   * record moves under Details. The block (details, cancel) stays below a
+   * running checkpoint, or below the Perspectives flow while its reports are
+   * written, and for failed jobs.
+   */
+  const statusBlock = job &&
+    (scene || (!finished && !running && (view === 'evidence' || !stopped))) && (
+      <section
+        className="discussion-status"
+        aria-label="Discussion processing"
+        data-discussion-status={job.status}
+      >
+        {/* While a checkpoint runs, it carries the live status. */}
+        {!scene && (
+          <div className="row spread discussion-status-heading">
+            <div>
+              <h2>{discussionStatusTitle(displayStatus)}</h2>
+              <output aria-live="polite" className="small-label">
+                {discussionStatusSummary({
+                  ...job,
+                  status: displayStatus,
+                })}
+              </output>
+            </div>
+          </div>
+        )}
+        <details className="live-disclosure input-option discussion-processing-details">
+          <summary>Processing details</summary>
+          <StageProgress stages={job.stages} status={displayStatus} />
+          <p className="demo-note">
+            Step counts describe completed work, not time remaining. Report
+            acceptance is shown separately and does not certify semantic
+            correctness.
+          </p>
+          <ProcessingStages job={job} />
+          <p className="demo-note">
+            Closing the tab stops status requests, not server work. Cancellation
+            preserves completed evidence. This browser stores only the job ID;
+            the service controls retention and access.
+          </p>
+        </details>
+        {job.error_code && (
+          <p role="alert">Service outcome: {job.error_code}</p>
+        )}
+        {job.warnings.length > 0 && (
+          <ul>
+            {job.warnings.map((w, i) => (
+              <li key={i}>{w}</li>
+            ))}
+          </ul>
+        )}
+        {!stopped && (
+          <button
+            type="button"
+            className="text-button"
+            disabled={busy || job.status === 'cancel_requested'}
+            onClick={() => void state.cancel()}
+          >
+            {job.status === 'cancel_requested'
+              ? 'Cancellation requested'
+              : 'Cancel server job'}
+          </button>
+        )}
+      </section>
+    );
   // On the input screen the steps sit under the Claim/Discussion switch.
   const stepper = (
     <nav className="workflow" aria-label="Discussion workflow">
@@ -158,14 +322,14 @@ export default function DiscussionLiveWorkspace({
       ).map((label, index) => (
         <button
           key={label}
-          className={`workflow-step ${step === index ? 'current' : ''} ${job && index < step ? 'done' : ''}`}
+          className={`workflow-step ${step === index ? 'current' : ''} ${stepDone(index) ? 'done' : ''} ${stepLive(index) ? 'is-live' : ''}`}
           aria-current={step === index ? 'step' : undefined}
           disabled={
             busy ||
             (index === 0
               ? !!job && (!modern || evidenceFirst) && !stopped
               : index === 2
-                ? !job?.result ||
+                ? !evidenceReady ||
                   (modern && !evidenceFirst && !job.preparation_approved) ||
                   !!job?.recovery_review
                 : !job?.result)
@@ -175,13 +339,16 @@ export default function DiscussionLiveWorkspace({
               ? modern && !evidenceFirst
                 ? setView('input')
                 : edit()
-              : setView(index === 1 ? 'evidence' : 'perspectives')
+              : switchView(index === 1 ? 'evidence' : 'perspectives')
           }
         >
           <span aria-hidden="true">
-            {job && index < step ? <Check size={14} /> : index + 1}
+            {stepDone(index) ? <Check size={13} /> : index + 1}
           </span>
-          <b>{label}</b>
+          <b>
+            {label}
+            {stepLive(index) && <span className="sr-only"> (in progress)</span>}
+          </b>
           {index < 2 && <ArrowRight size={16} />}
         </button>
       ))}
@@ -239,206 +406,187 @@ export default function DiscussionLiveWorkspace({
           <div className="page-heading">
             <div>
               <h1 ref={heading} tabIndex={-1}>
-                {view === 'evidence'
-                  ? 'What does the evidence say?'
-                  : 'Compare the cases'}
+                {evidenceScene
+                  ? 'Checking the discussion…'
+                  : perspectivesScene
+                    ? 'Preparing the cases…'
+                    : view === 'evidence'
+                      ? 'What does the evidence say?'
+                      : 'Compare the cases'}
               </h1>
             </div>
           </div>
-          {stepper}
-          {synthesisBadge && (
-            <div className="row status-badges review-badges">
-              {synthesisBadge}
-            </div>
-          )}
-          {notices}
-          {canExecute && (
-            <section
-              className="notice preparation-actions"
-              aria-label="Review actions"
-            >
-              <p>
-                {questions
-                  ? 'Some comments need clarification. You can check the available statements now and leave the rest unresolved.'
-                  : 'Preparation has finished. Available statements can be checked; system failures and nonfactual comments remain visible below.'}
-              </p>
-              <button
-                className="primary"
-                disabled={busy}
-                onClick={() =>
-                  void preparationAction({
-                    kind: 'execute',
-                    allow_partial: true,
-                  })
-                }
-              >
-                Review available evidence
-              </button>
-              {questions && (
-                <button
-                  className="secondary"
-                  disabled={busy}
-                  onClick={() => setView('input')}
-                >
-                  Clarify unresolved comments
-                </button>
-              )}
-            </section>
-          )}
-          {(view === 'evidence' || !stopped) && (
-            <section
-              className="discussion-status"
-              aria-label="Discussion processing"
-              data-discussion-status={job.status}
-            >
-              <div className="row spread discussion-status-heading">
-                <div>
-                  <h2>{discussionStatusTitle(job.status)}</h2>
-                  <output aria-live="polite" className="small-label">
-                    {discussionStatusSummary(job)}
-                  </output>
-                </div>
+          <div className="dcp-switch-sentinel" ref={sentinel} aria-hidden />
+          <div className={`dcp-switch${stuck ? ' is-stuck' : ''}`}>
+            {stepper}
+          </div>
+          <div className="dcp-view">
+            {synthesisBadge && (
+              <div className="row status-badges review-badges">
+                {synthesisBadge}
               </div>
-              <details className="live-disclosure input-option discussion-processing-details">
-                <summary>Processing details</summary>
-                <StageProgress stages={job.stages} status={job.status} />
-                <p className="demo-note">
-                  Step counts describe completed work, not time remaining.
-                  Report acceptance is shown separately and does not certify
-                  semantic correctness.
+            )}
+            {notices}
+            {/* A finished job hides its status block; failed steps still say why. */}
+            {finished && failure && (
+              <div className="notice error dcp-failure" role="alert">
+                <strong>{failure.title}</strong>
+                <p>{failure.detail}</p>
+              </div>
+            )}
+            {canExecute && (
+              <section
+                className="notice preparation-actions"
+                aria-label="Review actions"
+              >
+                <p>
+                  {questions
+                    ? 'Some comments need clarification. You can check the available statements now and leave the rest unresolved.'
+                    : 'Preparation has finished. Available statements can be checked; system failures and nonfactual comments remain visible below.'}
                 </p>
-                <ol className="discussion-stages">
-                  {job.stages.map((s) => {
-                    const report =
-                      job.result &&
-                      (s.id === 'support' ||
-                        s.id === 'oppose' ||
-                        s.id === 'arbiter')
-                        ? job.result.roles[s.id]
-                        : null;
-                    return (
-                      <li key={s.id}>
-                        <span>{s.id.replace(':', ' · ')}</span>
-                        <strong>{s.status}</strong>
-                        {s.error_code && <span>{s.error_code}</span>}
-                        {report && (
-                          <span className="discussion-stage-report">
-                            {s.id} report:{' '}
-                            {report.status === 'completed'
-                              ? 'accepted'
-                              : report.status}
-                            {report.error_code ? ` · ${report.error_code}` : ''}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-                <p className="demo-note">
-                  Closing the tab stops status requests, not server work.
-                  Cancellation preserves completed evidence. This browser stores
-                  only the job ID; the service controls retention and access.
-                </p>
-              </details>
-              {job.error_code && (
-                <p role="alert">Service outcome: {job.error_code}</p>
-              )}
-              {job.warnings.length > 0 && (
-                <ul>
-                  {job.warnings.map((w, i) => (
-                    <li key={i}>{w}</li>
-                  ))}
-                </ul>
-              )}
-              {!stopped && (
                 <button
-                  type="button"
-                  className="text-button"
-                  disabled={busy || job.status === 'cancel_requested'}
-                  onClick={() => void state.cancel()}
+                  className="primary"
+                  disabled={busy}
+                  onClick={() =>
+                    void preparationAction({
+                      kind: 'execute',
+                      allow_partial: true,
+                    })
+                  }
                 >
-                  {job.status === 'cancel_requested'
-                    ? 'Cancellation requested'
-                    : 'Cancel server job'}
+                  Review available evidence
                 </button>
+                {questions && (
+                  <button
+                    className="secondary"
+                    disabled={busy}
+                    onClick={() => setView('input')}
+                  >
+                    Clarify unresolved comments
+                  </button>
+                )}
+              </section>
+            )}
+            {evidenceScene && <DiscussionCheckpoint job={job} />}
+            {perspectivesScene && !flowLive && (
+              <PerspectivesCheckpoint job={job} />
+            )}
+            {running && !scene && (
+              <output className="dcp-elsewhere">
+                {view === 'evidence' ? (
+                  <>
+                    <span>
+                      Claims &amp; evidence is complete. The cases are being
+                      prepared in Perspectives.
+                    </span>
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => switchView('perspectives')}
+                    >
+                      Watch Perspectives <ArrowRight size={14} />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      {evidenceReady
+                        ? 'No cases are being prepared for this discussion.'
+                        : 'Perspectives starts once Claims & evidence is complete.'}
+                    </span>
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => switchView('evidence')}
+                    >
+                      Watch Claims &amp; evidence <ArrowRight size={14} />
+                    </button>
+                  </>
+                )}
+              </output>
+            )}
+            {!flowLive && statusBlock}
+            {job.schema_version === 'discussion-2.0' &&
+              !evidenceFirst &&
+              ['partial', 'completed'].includes(job.status) && (
+                <DiscussionFocusEditor
+                  key={`focus:${job.job_id}:${job.evidence_revision}`}
+                  job={job}
+                  busy={busy}
+                  onAction={preparationAction}
+                />
               )}
-            </section>
-          )}
-          {job.schema_version === 'discussion-2.0' &&
-            !evidenceFirst &&
-            ['partial', 'completed'].includes(job.status) && (
-              <DiscussionFocusEditor
-                key={`focus:${job.job_id}:${job.evidence_revision}`}
+            <DiscussionResultView
+              key={`${job.job_id}:${job.evidence_revision}`}
+              job={job}
+              view={view === 'perspectives' ? 'perspectives' : 'evidence'}
+              arrived={arrived}
+              writing={flowLive}
+              processing={finished ? <ProcessingStages job={job} /> : null}
+              onShowEvidence={() => switchView('evidence')}
+            />
+            {flowLive && statusBlock}
+            {view === 'evidence' && evidenceFirst && job.recovery_review && (
+              <DiscussionRecovery
+                key={viewKey}
                 job={job}
                 busy={busy}
                 onAction={preparationAction}
               />
             )}
-          <DiscussionResultView
-            key={`${job.job_id}:${job.evidence_revision}`}
-            job={job}
-            view={view === 'perspectives' ? 'perspectives' : 'evidence'}
-          />
-          {view === 'evidence' && evidenceFirst && job.recovery_review && (
-            <DiscussionRecovery
-              key={viewKey}
-              job={job}
-              busy={busy}
-              onAction={preparationAction}
-            />
-          )}
-          {job.schema_version === 'discussion-2.0' &&
-            !evidenceFirst &&
-            stopped &&
-            job.result?.sources.some(
-              (s) => s.preparation?.questions?.length,
-            ) && (
-              <button onClick={() => setView('input')}>
-                Clarify unresolved comments
-              </button>
-            )}
-          <div className="bottom-nav">
-            {view === 'perspectives' ? (
-              <button
-                type="button"
-                className="secondary"
-                onClick={() => setView('evidence')}
-              >
-                <ArrowLeft size={16} /> Back to claims & evidence
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="secondary"
-                disabled={!stopped}
-                onClick={edit}
-              >
-                Edit discussion and start a new job
-              </button>
-            )}
-            {view === 'evidence' && !job.request.facts_only ? (
-              <button
-                type="button"
-                className="primary"
-                disabled={
-                  !job.result ||
-                  (modern && !evidenceFirst && !job.preparation_approved) ||
-                  !!job?.recovery_review
-                }
-                onClick={() => setView('perspectives')}
-              >
-                Compare the cases <ArrowRight size={16} />
-              </button>
-            ) : view === 'perspectives' ? (
-              <button
-                type="button"
-                className="text-button"
-                disabled={!stopped}
-                onClick={edit}
-              >
-                Edit discussion and start a new job
-              </button>
-            ) : null}
+            {job.schema_version === 'discussion-2.0' &&
+              !evidenceFirst &&
+              stopped &&
+              job.result?.sources.some(
+                (s) => s.preparation?.questions?.length,
+              ) && (
+                <button onClick={() => setView('input')}>
+                  Clarify unresolved comments
+                </button>
+              )}
+            <div className="bottom-nav">
+              {view === 'perspectives' ? (
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() => switchView('evidence')}
+                >
+                  <ArrowLeft size={16} /> Back to claims & evidence
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="secondary"
+                  disabled={!stopped}
+                  onClick={edit}
+                >
+                  Edit discussion and start a new job
+                </button>
+              )}
+              {view === 'evidence' && !job.request.facts_only ? (
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={
+                    !evidenceReady ||
+                    (modern && !evidenceFirst && !job.preparation_approved) ||
+                    !!job?.recovery_review
+                  }
+                  onClick={() => switchView('perspectives')}
+                >
+                  Compare the cases <ArrowRight size={16} />
+                </button>
+              ) : view === 'perspectives' ? (
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={!stopped}
+                  onClick={edit}
+                >
+                  Edit discussion and start a new job
+                </button>
+              ) : null}
+            </div>
           </div>
         </div>
       )}
@@ -480,5 +628,34 @@ function StageProgress({
       </span>
       <span className="discussion-progress-value">{value}</span>
     </Progress>
+  );
+}
+
+/** The server's stage record and report acceptance, one line per stage. */
+function ProcessingStages({ job }: { job: DiscussionJob }) {
+  return (
+    <ol className="discussion-stages">
+      {job.stages.map((s) => {
+        const report =
+          job.result &&
+          (s.id === 'support' || s.id === 'oppose' || s.id === 'arbiter')
+            ? job.result.roles[s.id]
+            : null;
+        return (
+          <li key={s.id}>
+            <span>{s.id.replace(':', ' · ')}</span>
+            <strong>{s.status}</strong>
+            {s.error_code && <span>{s.error_code}</span>}
+            {report && (
+              <span className="discussion-stage-report">
+                {s.id} report:{' '}
+                {report.status === 'completed' ? 'accepted' : report.status}
+                {report.error_code ? ` · ${report.error_code}` : ''}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
   );
 }

@@ -1,5 +1,13 @@
 const AVATAR_TONES = 5;
 
+/** The colour tone (0–4) an author label gets everywhere it is drawn. */
+export function authorTone(name: string): number {
+  let hash = 0;
+  for (const ch of name.trim())
+    hash = (hash * 31 + (ch.codePointAt(0) ?? 0)) >>> 0;
+  return hash % AVATAR_TONES;
+}
+
 /**
  * Decorative initials badge for a discussion source; the visible author name
  * next to it carries the meaning. Shared by the input and the review.
@@ -18,12 +26,9 @@ export default function AuthorAvatar({
     final.length === 1
       ? final
       : (words[0]?.[0] ?? '') + (final ? (final[0] ?? '') : '');
-  let hash = 0;
-  for (const ch of name.trim())
-    hash = (hash * 31 + (ch.codePointAt(0) ?? 0)) >>> 0;
   return (
     <span
-      className={`source-avatar ${main ? 'is-main' : `tone-${hash % AVATAR_TONES}`}`}
+      className={`source-avatar ${main ? 'is-main' : `tone-${authorTone(name)}`}`}
       aria-hidden="true"
     >
       {initials.toUpperCase() || '?'}

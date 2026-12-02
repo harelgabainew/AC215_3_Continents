@@ -1,9 +1,10 @@
-import type { DiscussionJob } from '@/api/discussion-contracts';
+import type { DiscussionJob, SourceRecord } from '@/api/discussion-contracts';
+import { contributionGaps } from '../evidence/coverage.ts';
 
 type Status = DiscussionJob['status'];
-type Stage = { id: string; status?: string };
+type Stage = { id: string; status?: string; error_code?: string | null };
 type Role = { status: string; error_code?: string | null };
-type Source = { status: string };
+type Source = SourceRecord;
 /** The fields this copy reads; a full DiscussionJob satisfies it. */
 export interface StatusJob {
   status: Status;
@@ -70,9 +71,12 @@ export function discussionGaps(job: StatusJob): string[] {
   const unavailable = roles.filter(
     (r) => r.status === 'unavailable' && r.error_code !== 'synthesis_disabled',
   ).length;
-  const incomplete = (job.result?.sources ?? []).filter(
-    (s) => s.status === 'partial' || s.status === 'error',
+  // What the analysis left undone; low classifier confidence is not a gap.
+  const sourceGaps = (job.result?.sources ?? []).map(contributionGaps);
+  const incomplete = sourceGaps.filter(
+    (g) => g.incomplete || g.unavailable,
   ).length;
+  const clarification = sourceGaps.reduce((n, g) => n + g.clarification, 0);
   const failed = job.stages.filter((s) => s.status === 'failed').length;
   const uncertain = job.stages.filter((s) => s.status === 'uncertain').length;
   const skipped = job.stages.filter(
@@ -92,6 +96,10 @@ export function discussionGaps(job: StatusJob): string[] {
     gaps.push(
       `${count(incomplete, 'contribution')} could only be partly analyzed`,
     );
+  if (clarification)
+    gaps.push(
+      `${count(clarification, 'claim')} ${clarification === 1 ? 'needs' : 'need'} clarification`,
+    );
   if (failed) gaps.push(`${count(failed, 'step')} failed`);
   if (uncertain)
     gaps.push(`${count(uncertain, 'step')} could not be confirmed`);
@@ -100,6 +108,25 @@ export function discussionGaps(job: StatusJob): string[] {
       `${count(skipped, 'step')} ${skipped === 1 ? 'was' : 'were'} skipped`,
     );
   return gaps;
+}
+
+/**
+ * The status to show. The service reports a finished job as partial when any
+ * contribution is partial, and a contribution is partial when any single
+ * classifier choice is below its confidence threshold. When that is the only
+ * shortfall, every step finished and nothing is missing, so it reads as done.
+ */
+export function discussionDisplayStatus(job: StatusJob): Status {
+  if (job.status !== 'partial' || !job.result) return job.status;
+  const sources = job.result.sources;
+  const classifierOnly = (s: Source) =>
+    s.status === 'partial' && s.classification.status === 'partial';
+  return job.stages.every((s) => s.status === 'completed') &&
+    discussionGaps(job).length === 0 &&
+    sources.some(classifierOnly) &&
+    sources.every((s) => s.status === 'completed' || classifierOnly(s))
+    ? 'completed'
+    : job.status;
 }
 
 /** One plain sentence on where the job stands and, if it has gaps, why. */
@@ -128,4 +155,29 @@ export function discussionStatusSummary(job: StatusJob): string {
         : 'Finished, but some results are incomplete. Everything that did finish is shown below.';
     }
   }
+}
+
+/**
+ * Why a finished job's failed steps failed, in plain words, or null. The
+ * usage limit gets its own message: it is an operating limit, not an error
+ * in the discussion, and it resets at midnight UTC.
+ */
+export function failedStepsNotice(
+  job: StatusJob,
+): { title: string; detail: string } | null {
+  const failed = job.stages.filter((s) => s.status === 'failed');
+  if (!failed.length) return null;
+  const steps = count(failed.length, 'step');
+  if (failed.some((s) => s.error_code === 'BUDGET_EXHAUSTED'))
+    return {
+      title: 'The service’s daily usage limit was reached.',
+      detail: `${steps} could not run, so their results are missing below. Missing results are not verdicts. The limit resets at 00:00 UTC; submit the discussion again after that.`,
+    };
+  const codes = [
+    ...new Set(failed.map((s) => s.error_code).filter(Boolean)),
+  ].join(', ');
+  return {
+    title: `${steps} did not finish.`,
+    detail: `Their results are missing below; missing results are not verdicts.${codes ? ` Service outcome: ${codes}.` : ''}`,
+  };
 }

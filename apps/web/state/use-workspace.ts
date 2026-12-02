@@ -2,6 +2,7 @@
 import type { LiveAnalysis } from '@/api/contracts';
 import { isAbortError, submitSingleClaim } from '@/api/client';
 import { readSavedDiscussion } from '@/api/discussion-client';
+import { handOffToResults } from '@/features/workspace/checkpoint/handoff';
 import {
   analyze,
   cases,
@@ -77,6 +78,9 @@ export function useWorkspace() {
     kind: 'idle',
   });
   const liveAbort = useRef<AbortController | null>(null);
+  // Set when a pending claim resolves, so the results heading takes focus and
+  // assistive technology hears that the analysis finished.
+  const resultArrived = useRef(false);
   useEffect(() => () => liveAbort.current?.abort(), []);
   async function submitLiveClaim(claim: string) {
     liveAbort.current?.abort();
@@ -90,8 +94,11 @@ export function useWorkspace() {
         reference_date: liveReferenceDate,
       });
       if (controller.signal.aborted || liveAbort.current !== controller) return;
-      setLiveRequest({ kind: 'idle' });
-      acceptLiveResult(response);
+      resultArrived.current = true;
+      handOffToResults(() => {
+        setLiveRequest({ kind: 'idle' });
+        acceptLiveResult(response);
+      });
     } catch (e) {
       if (
         controller.signal.aborted ||
@@ -142,6 +149,11 @@ export function useWorkspace() {
     if (mounted.current) headingRef.current?.focus({ preventScroll: true });
     mounted.current = true;
   }, [step]);
+  useEffect(() => {
+    if (!resultArrived.current || !liveAnalysis) return;
+    resultArrived.current = false;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [liveAnalysis]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const imageRef = useRef<string | null>(null);
   useEffect(

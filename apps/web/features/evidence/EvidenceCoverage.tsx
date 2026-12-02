@@ -1,6 +1,7 @@
 import type { EvidenceView, PreparedCheckDisplay } from './preparation-view';
 import type { SourceRecord } from '@/api/discussion-contracts';
 import {
+  contributionGaps,
   evidenceCoverage,
   statementChecks,
   sourceStatementChecks,
@@ -62,12 +63,17 @@ export default function EvidenceCoverage(
           : counts.clarification
             ? 'Some claims still need clarification.'
             : 'Some factual checks remain unresolved.';
+  // Analysis gaps only: low classifier confidence alone leaves nothing missing.
   const incomplete =
-    sources?.filter((source) => source.status !== 'completed').length ?? 0;
+    sources?.filter((source) => {
+      const gaps = contributionGaps(source);
+      return gaps.incomplete || gaps.unavailable > 0;
+    }).length ?? 0;
   const withoutStatements =
     sources?.filter(
       (source) =>
-        source.status === 'completed' &&
+        (source.status === 'completed' || source.status === 'partial') &&
+        !contributionGaps(source).incomplete &&
         !sourceStatementChecks(source).length &&
         (!source.analysis?.argument ||
           ['complete', 'no_claims'].includes(source.analysis.argument.status)),

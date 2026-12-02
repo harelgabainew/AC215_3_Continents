@@ -2,12 +2,13 @@
 import type { ReactNode, RefObject } from 'react';
 import { ArrowLeft, Quote, RotateCcw } from 'lucide-react';
 import type { LiveRequest } from '@/state/use-workspace';
+import ClaimCheckpoint from './checkpoint/ClaimCheckpoint';
 
 /**
  * Claims & evidence while a Single claim request is in flight or has failed.
- * The service returns the whole result at once, so the bar is indeterminate,
- * and the number of claims is unknown until it arrives: one placeholder card
- * signals waiting without implying a count.
+ * While loading, the claim-screening scene shows the submitted claim and an
+ * honest status line; the service returns the whole result at once, so there
+ * is no progress to report. A failed request shows the claim and the error.
  */
 export default function LivePending({
   request,
@@ -15,12 +16,15 @@ export default function LivePending({
   onCancel,
   onRetry,
   stepper,
+  status,
 }: {
   request: LiveRequest;
   headingRef: RefObject<HTMLHeadingElement | null>;
   onCancel: () => void;
   onRetry: (text: string) => void;
   stepper?: ReactNode;
+  /** Server-reported state, when one exists; defaults to "Analyzing your claim". */
+  status?: string;
 }) {
   const loading = request.kind === 'loading';
   const failed = request.kind === 'failed';
@@ -34,7 +38,15 @@ export default function LivePending({
         </div>
       </div>
       {stepper}
-      {request.kind !== 'idle' && (
+      {loading && (
+        // Keyed by claim so a new submission restarts the scene from its entrance.
+        <ClaimCheckpoint
+          key={request.text}
+          claim={request.text}
+          status={status}
+        />
+      )}
+      {failed && (
         <section className="panel argument-parent source-card is-main">
           <div className="source-card-head">
             <span className="source-avatar is-main" aria-hidden="true">
@@ -45,33 +57,7 @@ export default function LivePending({
             </div>
           </div>
           <blockquote>{request.text}</blockquote>
-          {loading && (
-            <div className="pending-progress">
-              <span className="pending-progress-label">
-                Extracting claims and checking them against source data…
-              </span>
-              {/* No value: the service reports no intermediate progress. */}
-              <progress className="sr-only" aria-label="Analyzing claim" />
-              <span className="pending-bar" aria-hidden="true">
-                <span />
-              </span>
-            </div>
-          )}
         </section>
-      )}
-      {loading && (
-        <div className="argument-claims" aria-hidden="true">
-          <article className="claim-review source-card claim-placeholder">
-            <div className="source-card-head">
-              <span className="source-avatar placeholder-block" />
-              <span className="placeholder-line" style={{ width: '62%' }} />
-              <span className="placeholder-pill" />
-            </div>
-            <span className="placeholder-line" style={{ width: '78%' }} />
-            <span className="placeholder-line" style={{ width: '46%' }} />
-            <p className="placeholder-note">Waiting for results to arrive</p>
-          </article>
-        </div>
       )}
       {failed && (
         <div className="notice" role="alert">

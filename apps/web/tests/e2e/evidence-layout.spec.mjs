@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { capabilities, completedDiscussion } from '../discussion-fixtures.mjs';
+import {
+  asPasted,
+  asText,
+  capabilities,
+  completedDiscussion,
+} from '../discussion-fixtures.mjs';
 
 async function ready(page) {
   await page.route('**/api/v1/ready', (route) =>
@@ -76,7 +81,7 @@ test('claim coverage keeps the original cards, exact evidence and relationship l
 test('discussion tags stay on original comments and organized drawers preserve source and evidence', async ({
   page,
 }) => {
-  const job = completedDiscussion();
+  const job = asPasted(completedDiscussion());
   const comment = job.result.sources[1];
   comment.classification = {
     ...comment.classification,
@@ -96,25 +101,18 @@ test('discussion tags stay on original comments and organized drawers preserve s
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await page
-    .getByRole('button', { name: 'Enter separately', exact: true })
-    .click();
-  await page
-    .getByLabel('Main post text', { exact: true })
-    .fill(job.request.main_post.text);
-  await page.getByRole('button', { name: 'Add comment', exact: true }).click();
-  await page
-    .getByLabel('Comment 1 author', { exact: true })
-    .fill(comment.source.author);
-  await page
-    .getByLabel('Comment 1 text', { exact: true })
-    .fill(comment.source.text);
-  await page.getByText('Reference date and time zone', { exact: true }).click();
-  await page
-    .getByLabel('Original discussion date (optional)')
-    .fill(job.request.reference_date);
-  await page.getByLabel('Named time zone').fill('UTC');
+    .getByLabel('Paste the post and comments')
+    .fill(asText(job.request));
   await page
     .getByRole('button', { name: 'Analyze live discussion', exact: true })
+    .click();
+  // A finished discussion opens on Perspectives; its evidence is one step back.
+  await expect(
+    page.getByRole('heading', { name: 'Compare the cases', exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole('navigation', { name: 'Discussion workflow' })
+    .getByRole('button', { name: 'Claims & evidence', exact: true })
     .click();
   await expect(
     page.getByRole('region', { name: 'Evidence coverage', exact: true }),
@@ -164,7 +162,11 @@ test('discussion tags stay on original comments and organized drawers preserve s
     ['support', 'Supporting case'],
     ['oppose', 'Opposing case'],
   ]) {
-    const panel = page.getByRole('region', { name: title, exact: true });
+    // Each card opens its full report, every paragraph intact, in the drawer.
+    await page
+      .getByRole('button', { name: `Read the full ${title.toLowerCase()}` })
+      .click();
+    const panel = page.getByRole('dialog');
     for (const n of [
       ...job.result.roles[key].summary,
       ...job.result.roles[key].conclusion,
@@ -173,6 +175,7 @@ test('discussion tags stay on original comments and organized drawers preserve s
     await expect(
       panel.getByText('Conclusion and limits', { exact: true }),
     ).toBeVisible();
+    await page.keyboard.press('Escape');
   }
   await expect(
     page.getByRole('region', { name: 'Evidence coverage', exact: true }),

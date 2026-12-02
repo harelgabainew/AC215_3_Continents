@@ -18,6 +18,19 @@ import {
   newDiscussionSubmissionKey,
   updateDiscussionPreparation,
 } from '@/api/discussion-client';
+import { handOffToResults } from '@/features/workspace/checkpoint/handoff';
+import {
+  flyToResults,
+  keepInPlace,
+  moveToPerspectives,
+  watchingCheckpoint,
+  type Flight,
+} from '@/features/discussion/flight';
+import {
+  finishedReports,
+  opensPerspectives,
+  processedIds,
+} from '@/features/discussion/screening';
 
 /** Only the opaque job ID is stored. Source text and tokens are never persisted by this hook. */
 export function useDiscussionWorkspace() {
@@ -35,6 +48,12 @@ export function useDiscussionWorkspace() {
   const generation = useRef(0);
   const submissionKey = useRef<{ input: string; key: string } | null>(null);
   const actionKeys = useRef(new Map<string, string>());
+  const latest = useRef<DiscussionJob | null>(null);
+  // A job whose Claims & evidence was being read when Perspectives began.
+  const [heldOnEvidence, setHeldOnEvidence] = useState<string | null>(null);
+  useEffect(() => {
+    latest.current = job;
+  }, [job]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,8 +86,47 @@ export function useDiscussionWorkspace() {
       try {
         const next = await getDiscussion(jobId!, controller.signal);
         if (controller.signal.aborted || generation.current !== epoch) return;
-        setJob((previous) => acceptDiscussionRevision(previous, next));
-        setError('');
+        const apply = () => {
+          setJob((previous) => acceptDiscussionRevision(previous, next));
+          setError('');
+        };
+        const before = latest.current;
+        // A result box is created when its result arrives: a contribution's
+        // evidence, then each Perspectives report. When the evidence is
+        // complete the page moves on to Perspectives with the checkpoint in
+        // place; the checkpoint leaves only when the whole job has finished.
+        const flights: Flight[] = before
+          ? [
+              ...processedIds(next)
+                .filter((id) => !processedIds(before).includes(id))
+                .map((id) => ({ tray: id, box: `discussion-source-${id}` })),
+              ...finishedReports(next)
+                .filter((id) => !finishedReports(before).includes(id))
+                .map((id) => ({ tray: id, box: `discussion-role-${id}` })),
+            ]
+          : [];
+        if (
+          before &&
+          !terminalDiscussion(before.status) &&
+          terminalDiscussion(next.status)
+        ) {
+          if (document.querySelector('.checkpoint')) handOffToResults(apply);
+          else keepInPlace(apply);
+        } else if (
+          before &&
+          !opensPerspectives(before) &&
+          opensPerspectives(next)
+        ) {
+          // Watching the checkpoint: it carries on into Perspectives. Reading
+          // the results below: stay, and let the Perspectives step show it.
+          if (watchingCheckpoint()) moveToPerspectives(apply);
+          else
+            keepInPlace(() => {
+              setHeldOnEvidence(next.job_id);
+              apply();
+            });
+        } else if (flights.length && next.result) flyToResults(flights, apply);
+        else apply();
         if (!terminalDiscussion(next.status) && next.status !== 'waiting') {
           timer = setTimeout(() => void poll(), delay);
           delay = Math.min(delay * 1.4, 8000);
@@ -226,6 +284,7 @@ export function useDiscussionWorkspace() {
     cancel,
     edit,
     preparationAction,
+    heldOnEvidence,
     reconnect: () => {
       setError('');
       setRefresh((n) => n + 1);

@@ -59,7 +59,8 @@ export function classificationTags(
     tags.push({ label: 'Language flag unknown', uncertain: true });
   else if (classification.inflammatory_present)
     tags.push({ label: 'Inflammatory language', uncertain: true });
-  if (classification.status === 'partial')
-    tags.push({ label: 'Classification needs review', uncertain: true });
+  // A partial classification is not flagged as a whole: any one choice below
+  // the confidence threshold makes it partial, including span boundaries that
+  // no tag shows. The uncertain fields above carry their own marks.
   return tags;
 }

@@ -115,6 +115,49 @@ export function parseDiscussion(
   });
 }
 
+/** One contribution's place in the raw paste, for drawing it as a chat message. */
+export type ChatSegment = {
+  /** The supplied “Name:” label, or '' for an unlabeled contribution. */
+  author: string;
+  /** Trimmed contribution range in the raw text. */
+  start: number;
+  end: number;
+  /** End of the “Name:” label inside the range, or `start` when unlabeled. */
+  labelEnd: number;
+};
+
+/**
+ * Where each contribution sits in the raw paste, using the same split as
+ * submission: labelled ones carry their “Name:”, unlabeled ones (blank-line
+ * paragraphs, or an original post before the first label) carry ''. Null
+ * only when there is nothing to split or the paste exceeds its bounds.
+ */
+export function chatSegments(raw: string): ChatSegment[] | null {
+  let rows: DraftSource[];
+  try {
+    rows = parseDiscussion(raw);
+  } catch {
+    return null;
+  }
+  const segments = rows.map((row) => {
+    const { start, end } = row.origins[0];
+    const chunk = raw.slice(start, end);
+    const from = start + chunk.length - chunk.trimStart().length;
+    const to = end - (chunk.length - chunk.trimEnd().length);
+    const first = raw.slice(from, to).split(/\r\n|\r|\n/, 1)[0];
+    const prefix = authorPrefix(first);
+    if (!prefix) return { author: '', start: from, end: to, labelEnd: from };
+    const label = first.slice(0, first.length - prefix.body.length).trimEnd();
+    return {
+      author: prefix.author,
+      start: from,
+      end: to,
+      labelEnd: from + label.length,
+    };
+  });
+  return segments;
+}
+
 export function reviewedRequest(
   rows: DraftSource[],
   mainId: string,
@@ -141,70 +184,4 @@ export function reviewedRequest(
     reference_date: reference || null,
     time_zone: timeZone,
   };
-}
-
-export function splitSource(
-  rows: DraftSource[],
-  id: string,
-  cursor: number,
-  newId: string,
-): DraftSource[] {
-  const row = rows.find((item) => item.id === id);
-  if (!row || rows.some((item) => item.id === newId)) return rows;
-  // Never split a surrogate pair in an emoji.
-  if (
-    /[\uD800-\uDBFF]/.test(row.text[cursor - 1] ?? '') &&
-    /[\uDC00-\uDFFF]/.test(row.text[cursor] ?? '')
-  )
-    cursor++;
-  const left = row.text.slice(0, cursor).trim();
-  const right = row.text.slice(cursor).trim();
-  if (!left || !right) return rows;
-  return rows.flatMap((item) =>
-    item.id !== id
-      ? [item]
-      : [
-          { ...item, text: left },
-          {
-            ...item,
-            id: newId,
-            author: 'Unnamed contributor',
-            text: right,
-            reply_to: null,
-          },
-        ],
-  );
-}
-
-export function mergeNext(rows: DraftSource[], id: string): DraftSource[] {
-  const index = rows.findIndex((item) => item.id === id);
-  const first = rows[index],
-    second = rows[index + 1];
-  if (!first || !second) return rows;
-  // A referenced source must be corrected explicitly before it can disappear.
-  if (rows.some((row) => row.reply_to === second.id))
-    throw new Error(
-      'Change replies to the next contribution before merging it.',
-    );
-  if (first.included !== second.included)
-    throw new Error(
-      'Both contributions must have the same inclusion choice before merging.',
-    );
-  return rows.flatMap((row, i) =>
-    i === index
-      ? [
-          {
-            ...first,
-            author:
-              first.author === second.author
-                ? first.author
-                : 'Unnamed contributor',
-            text: `${first.text}\n\n${second.text}`,
-            origins: [...first.origins, ...second.origins],
-          },
-        ]
-      : i === index + 1
-        ? []
-        : [row],
-  );
 }

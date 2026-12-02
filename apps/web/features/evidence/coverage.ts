@@ -125,17 +125,71 @@ export function contributionCheckSummary(record: SourceRecord) {
   if (record.status === 'pending') return 'Not analyzed yet';
   if (
     record.status === 'error' ||
+    record.error_code ||
     record.analysis?.argument?.status === 'error'
   )
     return 'Factual analysis unavailable';
   if (record.analysis?.argument?.status === 'overflow')
     return 'Extraction limit reached';
   if (
-    record.status === 'partial' ||
-    record.analysis?.argument?.status === 'partial'
+    record.analysis?.argument?.status === 'partial' ||
+    (record.status === 'partial' && claimExtractionUncertain(record))
   )
     return 'Extraction needs review';
-  // A completed source can legitimately have no verification analysis (e.g. a reaction).
-  if (record.status === 'completed') return 'No factual assertion extracted';
+  // A finished source can legitimately have no verification analysis (e.g. a
+  // reaction or a question), including one whose tags were uncertain.
+  if (record.status === 'completed' || record.status === 'partial')
+    return 'No factual assertion extracted';
   return 'No completed factual check';
+}
+
+/**
+ * Whether the classifier was unsure which claims a contribution makes (their
+ * number, boundaries or ownership), as opposed to a tag such as stance.
+ */
+function claimExtractionUncertain(record: SourceRecord) {
+  return record.classification.uncertainties.some((message) =>
+    /^(claims|spans|attributes|classification:count)\b/.test(message),
+  );
+}
+
+/**
+ * What a contribution's analysis actually left undone. Low classifier
+ * confidence alone is not a gap: the service marks a contribution partial when
+ * any single classifier choice falls below its confidence threshold, even when
+ * every claim was checked, and uncertain tag fields carry their own marks.
+ */
+export function contributionGaps(record: SourceRecord) {
+  const checks = record.analysis
+    ? statementChecks(record.analysis, record.mentions)
+    : [];
+  const unresolved = checks.filter(
+    (check) =>
+      check.status === 'clarification' ||
+      check.status === 'unavailable' ||
+      check.status === 'not_checked' ||
+      // Attribution only matters for statements that get a numerical check.
+      (check.status === 'unattributed' &&
+        check.execution?.status !== 'skipped'),
+  );
+  const argument = record.analysis?.argument;
+  return {
+    /** The service could not finish this contribution. */
+    incomplete:
+      record.status === 'error' ||
+      record.status === 'pending' ||
+      !!record.error_code,
+    unavailable: checks.filter((check) => check.status === 'unavailable')
+      .length,
+    clarification: checks.filter((check) => check.status === 'clarification')
+      .length,
+    /** Found claims that ended without a factual result. */
+    unresolved: unresolved.length,
+    /** Uncertain extraction that left some found claim without a result. */
+    extractionReview:
+      unresolved.length > 0 &&
+      (argument?.status === 'partial' ||
+        (argument?.uncertainties?.length ?? 0) > 0 ||
+        claimExtractionUncertain(record)),
+  };
 }

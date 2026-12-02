@@ -9,6 +9,112 @@
 .live-claim > .live-connection {
   margin-bottom: 4px;
 }
+/*
+ * Compose box: the shared frame of the Claim and Discussion inputs. A bar
+ * (label, Load example) over a grey canvas where each voice is an avatar and
+ * a white bubble: one bubble for a claim, one per contribution for a
+ * discussion (drawn by ChatPasteBox).
+ */
+.compose-box {
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dcdfe3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(20 24 28 / 0.04);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+.compose-box:has(textarea:focus) {
+  border-color: #b7c0cc;
+  box-shadow: 0 0 0 3px rgb(101 123 152 / 0.12);
+}
+.compose-bar {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 12px 5px 16px;
+  border-bottom: 1px solid #eef0f2;
+  background: #fafbfc;
+}
+.compose-label {
+  margin: 0;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.compose-count {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.compose-bar .text-button {
+  padding: 4px 2px;
+  font-size: 0.8rem;
+}
+.compose-canvas {
+  background: #f6f7f9;
+}
+.compose-bubble {
+  border: 1px solid #e3e6ea;
+  border-radius: 4px 14px 14px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgb(29 35 43 / 4%);
+}
+.compose-avatar .source-avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 0.64rem;
+}
+/* Claim: one voice, one bubble that grows with the text. */
+.claim-canvas {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 5px;
+  padding: 13px 18px 16px 16px;
+}
+.claim-canvas .compose-avatar {
+  padding-top: 2px;
+}
+.claim-canvas .compose-bubble {
+  min-width: 0;
+  padding: 5px 11px;
+}
+.live-claim .claim-text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 5.1em;
+  max-height: 24em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #30353c;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: vertical;
+}
+@supports (field-sizing: content) {
+  .live-claim .claim-text {
+    field-sizing: content;
+    resize: none;
+  }
+}
+.live-claim .claim-text:focus {
+  outline: none;
+}
+.live-claim .claim-text::placeholder {
+  color: #a3a8af;
+}
 .source-card {
   position: relative;
   min-width: 0;

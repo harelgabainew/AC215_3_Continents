@@ -511,56 +511,107 @@ come from the cheap `GET /api/v1/discussions/capabilities` endpoint. Disabled
 discussion or synthesis is shown explicitly. A visible tab does not establish
 that a worker or generation provider is configured or deployed.
 
-1. **Paste a discussion** is the default local input (November 30 increment).
-   Paste the original post and comments together, then **Review comments**.
-   `Name: text` labels preserve multiline contributions; unlabeled input uses
-   blank lines, with explicit blank-line/every-line overrides. This is a local
-   draft splitter, not a platform scraper or an LLM interpretation. Quoted lines
-   and fenced text stay inside their contribution. Review the suggested main
-   post, authors and boundaries; correct text, split/merge, or change replies.
-   **Enter separately** retains the structured editor and existing-job editing.
-   Switching input methods preserves both drafts while the component is mounted.
-   Optional reply targets refer to the main post or earlier selected comments;
-   duplicate display names do not merge identities. Leading/trailing whitespace
-   is removed before submission. Missing reply targets remain null (the existing
-   classifier uses the main post as context); the importer does not infer nesting.
-   **Load example** fills an editable historical CPI/unemployment discussion,
+1. **One text box** is the only discussion input (December 2 increment; the
+   structured **Enter separately** editor and the **Review comments** step were
+   removed). Paste or type the post and comments as `Name: text`, one
+   contribution per label (the **Load example** format); unlabeled input falls
+   back to blank lines. The box is an ordinary textarea that is always drawn as
+   a chat (avatars, bubbles, coloured names) by a mirror of the text under the
+   transparent textarea (`features/input/ChatPasteBox.tsx`): while empty, the
+   placeholder appears as a faded example conversation; text is split exactly
+   as it will be submitted, with a “?” avatar for unlabeled contributions.
+   Caret, selection, undo and paste stay native and the text is never
+   rewritten. Its frame, bar and bubble style (`compose-*` in
+   `app/composer.css`) are shared with the Single claim box, which shows the
+   claim as one bubble. This is a local draft splitter,
+   not a platform scraper or an LLM interpretation. Quoted lines and fenced text
+   stay inside their contribution. The first contribution is the main post.
+   Duplicate display names do not merge identities. Leading/trailing whitespace
+   is removed before submission. Reply targets stay null (the existing
+   classifier uses the main post as context); the importer does not infer
+   nesting. **Edit discussion and start a new job** reopens the submitted
+   discussion as text in the same box.
+   The box opens with the example discussion (**Load example** restores it): an
+   editable historical CPI/unemployment discussion,
    using US FRED series, dated factual assertions, an opposing assertion, a value
-   preference and a causal question. Its default reference date is 2026-11-05 UTC;
-   the factual periods remain May–June 2020. It loads input only from
+   preference and a causal question. Its reference date (2026-11-05 UTC) and
+   reply targets are kept while its text is unchanged; any other text uses today
+   and the browser's time zone. The factual periods
+   remain May–June 2020. It loads input only from
    `features/input/discussion-example.json`; no request or result is created until
    **Analyze live discussion** is clicked. Provider availability and extraction
    still determine the actual result.
-2. Review the reference date/time zone and explicitly confirm the main post,
-   authors and boundaries. Every correction clears this confirmation. Raw import
-   is bounded to 64 KiB UTF-8, 10,000 lexical tokens and 100 preview sources. All
-   contributions are initially included, even when there are too many; users
-   must explicitly select one main post and at most four comments. Excluded
-   contributions remain visible. No text is silently truncated. The browser checks
-   the server's advertised bounds (currently 240 lexical tokens/source, 600 total,
-   8,000 characters/source, 16,000 total), using the same token rule as admission.
-   The backend independently enforces these limits. Original text and UTF-16 draft
-   ranges remain in browser memory during review; split/merged edits retain their
-   original ranges, not fabricated exact offsets for edited text. Only selected
-   reviewed sources are sent. Raw/excluded text is not retained after navigation or
-   reload; server-side raw provenance remains outside this increment. With preparation enabled, v2 supports threads without a supplied main post.
+2. **Analyze live discussion** submits directly. There is no review, main-post
+   selection or reference-date field: typed input uses today and the browser's
+   time zone. Raw input is bounded to 64 KiB UTF-8 and 10,000 lexical tokens. The
+   browser checks the server's advertised bounds (currently at most five
+   contributions, 240 lexical tokens/source, 600 total, 8,000 characters/source,
+   16,000 total), using the same token rule as admission, and reports a breach
+   in place so the text can be shortened; nothing is truncated or submitted.
+   The backend independently enforces these limits. With preparation enabled,
+   v2 requests infer a comparison topic unless the example's main post is used.
 3. Submit with an idempotency key. The browser polls the returned owned job with
-   bounded backoff. The status sentence describes actual running stages as
-   understanding input, checking facts, bringing evidence together, preparing cases
-   or preparing assessment. Detailed stage counts and IDs remain under
+   bounded backoff. Detailed stage counts and IDs remain under
    **Processing details**; counts are not time estimates. No simulated progress runs.
+   While the job runs, **Claims & evidence** shows the Single claim checkpoint
+   scene with one tray per contribution
+   (`features/discussion/DiscussionCheckpoint.tsx`). Each tray moves when that
+   contribution's own stages change: waiting, identifying statements, checking
+   evidence, processed, or processed with gaps (a failed, skipped or unconfirmed
+   stage). "Processed" is not a verdict. The service publishes each
+   contribution's record when its stages finish; only then is its result box
+   created below the scene, and its card flies out of the scanner into the box
+   (`features/discussion/flight.ts`, a view transition). Once every contribution
+   is processed, the trays are gathered into one folder while the evidence is
+   assembled. When the evidence record exists, the reports were attempted and
+   at least one contribution was analyzed, Perspectives begins. If the person
+   is watching the checkpoint (at least half of it on screen, no drawer open),
+   the page moves to **Perspectives** on its own with the checkpoint in place;
+   if they are reading results below it, the page stays and keeps what they
+   read in place. There the three reports (supporting case, opposing case,
+   arbiter assessment) go through the same checkpoint in the order the server
+   writes them; each report's card flies into its panel when its stage
+   finishes. A job without Perspectives (facts only, case generation off, or
+   nothing analyzed) keeps the evidence checkpoint until it ends. The
+   checkpoint leaves when the job finishes; a finished job with reports opens
+   on Perspectives. On the results page the step bar sticks to the top and
+   switches between **Claims & evidence** and **Perspectives** (a short slide;
+   each view keeps its scroll position). Each step shows its phase apart from
+   which one is open: a check when done, a pulsing ring while it is prepared.
+   A finished job whose steps failed says why above the results; the
+   service's daily usage limit is named and resets at 00:00 UTC.
 4. Inspect every contribution, classification uncertainty, quote/endorsement
    attribution, exact mention binding, independent facts and all source-qualified
    relationships. Unbound engine output remains labelled and cannot become
    attributed discussion evidence. Statistical context retains its existing limits.
-   The **Claims & evidence** step uses source review cards and the existing
-   evidence drawer. **Review** on each contribution card exposes complete source details and
-   relationships, including the verification engine's separate extraction status
-   and uncertainties; factual links open the exact calculation. The classification
-   table and processing/provenance details are available in disclosures.
-5. Read the arbiter assessment first, followed by supporting/opposing cases. Rejected/unavailable
-   role prose is not displayed. Generated interpretation carries its semantic
-   review status; structural acceptance is not an accuracy measurement.
+   The service marks a contribution `partial` when any single classifier choice
+   is below its confidence threshold, even when every claim was checked. Cards
+   therefore flag only what the analysis left undone
+   (`contributionGaps` in `features/evidence/coverage.ts`): an error, a check that
+   could not run, or uncertain extraction that left a claim without a result.
+   Uncertain tag fields keep their own marks, and the raw status stays in the
+   source details.
+   The finished **Claims & evidence** view follows the Single claim pane: one
+   summary line (contributions, statements checked, outcome counts), then a
+   hairline-separated list where each contribution shows its author, text, tags
+   and verdict rows; a verdict row opens the exact calculation in the evidence
+   drawer. **Details** on each contribution exposes complete source details and
+   relationships, including the verification engine's separate extraction
+   status and uncertainties. The job status block is shown only while the job
+   runs or when it fails; once finished, the classification table, limitations,
+   stage record and provenance sit in one **Details and provenance** disclosure.
+5. **Perspectives** reads as a flow (`features/discussion/PerspectivesFlow.tsx`):
+   the original conversation, drawn as the read-only input chat
+   (`features/input/ChatTranscript.tsx`), branches into the supporting and the
+   opposing case, which converge into the arbiter's assessment. Each card shows
+   the report's own headline (or, for reports without one, the first sentence
+   of its conclusion), a short lead and up to three things its conclusion
+   cites (checks with verdicts and values, or quoted comments); nothing is
+   written by the browser. The full report, with every paragraph's citations,
+   opens in the evidence drawer. Rejected/unavailable role prose is not
+   displayed. Generated interpretation carries its semantic review status;
+   structural acceptance is not an accuracy measurement. Coverage reports
+   (`case_coverage`) keep their earlier layout.
 
 The paste increment is part of the `feat/ms4-frontend-cleanup` branch delivery;
 cloud deployment is separate. It uses the existing

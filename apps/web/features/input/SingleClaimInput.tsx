@@ -87,42 +87,47 @@ export default function SingleClaimInput({
           </button>
         )}
       </div>
-      <section className="source-card is-main">
-        <div className="source-card-head">
-          <span className="source-avatar is-main" aria-hidden="true">
-            <Quote size={14} />
-          </span>
-          <div className="source-card-who">
-            <label className="source-card-label" htmlFor="live-claim">
-              Economic claim
-            </label>
-          </div>
+      {/* The compose box shared with Discussion: one voice, one bubble. */}
+      <section className="compose-box claim-box">
+        <div className="compose-bar">
+          <label className="compose-label" htmlFor="live-claim">
+            Economic claim
+          </label>
           <button
             type="button"
-            className="text-button source-card-action"
+            className="text-button"
             onClick={() => {
               updateText(LIVE_EXAMPLE);
               textarea.current?.focus();
             }}
           >
-            <RotateCcw size={13} /> Load example
+            <RotateCcw size={14} /> Load example
           </button>
         </div>
-        <textarea
-          ref={textarea}
-          id="live-claim"
-          className="source-text"
-          placeholder="Paste one person’s argument…"
-          value={text}
-          onChange={(event) => updateText(event.target.value)}
-          maxLength={MAX_CLAIM_LENGTH}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-              event.preventDefault();
-              submit();
-            }
-          }}
-        />
+        <div className="compose-canvas claim-canvas">
+          <span className="compose-avatar" aria-hidden="true">
+            <span className="source-avatar is-main">
+              <Quote size={13} />
+            </span>
+          </span>
+          <div className="compose-bubble">
+            <textarea
+              ref={textarea}
+              id="live-claim"
+              className="claim-text"
+              placeholder="Paste one person’s argument…"
+              value={text}
+              onChange={(event) => updateText(event.target.value)}
+              maxLength={MAX_CLAIM_LENGTH}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                  event.preventDefault();
+                  submit();
+                }
+              }}
+            />
+          </div>
+        </div>
       </section>
       <div className="input-options">
         <details className="live-disclosure input-option">

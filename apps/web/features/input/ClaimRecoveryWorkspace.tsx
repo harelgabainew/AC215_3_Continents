@@ -152,6 +152,13 @@ export default function ClaimRecoveryWorkspace({
         onCancel={() => (session ? void state.cancel() : reset())}
         onRetry={state.reconnect}
         stepper={stepper}
+        status={
+          state.restoring
+            ? 'Reopening your analysis'
+            : session?.status === 'queued'
+              ? 'Waiting to start'
+              : undefined
+        }
       />
     );
   if (!session || view === 'input')

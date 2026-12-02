@@ -195,7 +195,8 @@ export async function main(argv = process.argv.slice(2)) {
     viewport: { width: 1280, height: 900 },
     reducedMotion: 'reduce',
     locale: 'en-US',
-    timezoneId: 'UTC',
+    // The paste box submits the browser's time zone.
+    timezoneId: input.time_zone,
   });
   if (inspectJob)
     await context.addInitScript((jobId) => {
@@ -291,98 +292,33 @@ export async function main(argv = process.argv.slice(2)) {
     if (!inspectJob) {
       await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
       await page
-        .getByRole('button', { name: 'Enter separately', exact: true })
-        .click();
-      await page
         .getByText('Live discussion service enabled', { exact: true })
         .waitFor();
+      // The UI has one paste box: "Name: text" per contribution, the first
+      // being the main post. It cannot set reply targets or a reference date.
+      const box = page.getByLabel('Paste the post and comments');
+      const text = [mapped.request.main_post, ...mapped.request.comments]
+        .map((source) => `${source.author}: ${source.text}`)
+        .join('\n\n');
       if (values['load-example']) {
         await page
           .getByRole('button', { name: 'Load example', exact: true })
           .click();
-        const actual = {
-          schema_version: 'discussion-1.0',
-          main_post: {
-            id: 'post',
-            author: await page
-              .getByLabel('Post author', { exact: true })
-              .inputValue(),
-            text: await page
-              .getByLabel('Main post text', { exact: true })
-              .inputValue(),
-            reply_to: null,
-          },
-          comments: [],
-          reference_date:
-            (await page
-              .getByLabel('Original discussion date (optional)', {
-                exact: true,
-              })
-              .inputValue()) || null,
-          time_zone: await page
-            .getByLabel('Named time zone', { exact: true })
-            .inputValue(),
-        };
-        const commentCount = await page
-          .locator('textarea[id^="text-comment_"]')
-          .count();
-        for (let index = 0; index < commentCount; index++)
-          actual.comments.push({
-            id: (
-              await page
-                .getByLabel(`Comment ${index + 1} text`, { exact: true })
-                .getAttribute('id')
-            ).replace('text-', ''),
-            author: await page
-              .getByLabel(`Comment ${index + 1} author`, { exact: true })
-              .inputValue(),
-            text: await page
-              .getByLabel(`Comment ${index + 1} text`, { exact: true })
-              .inputValue(),
-            reply_to:
-              (await page
-                .getByLabel(`Comment ${index + 1} replies to`, { exact: true })
-                .inputValue()) || null,
-          });
-        await save(path.join(output, 'loaded-example.json'), actual);
-        if (JSON.stringify(actual) !== JSON.stringify(mapped.request))
+        const actual = await box.inputValue();
+        await save(path.join(output, 'loaded-example.json'), { text: actual });
+        if (actual !== text)
           throw new Error(
             'Loaded example does not exactly match the selected input; nothing submitted.',
           );
       } else {
-        await page
-          .getByLabel('Post author', { exact: true })
-          .fill(input.main_post.author);
-        await page
-          .getByLabel('Main post text', { exact: true })
-          .fill(input.main_post.text);
-        for (const [index, source] of input.comments.entries()) {
-          await page
-            .getByRole('button', { name: 'Add comment', exact: true })
-            .click();
-          await page
-            .getByLabel(`Comment ${index + 1} author`, { exact: true })
-            .fill(source.author);
-          await page
-            .getByLabel(`Comment ${index + 1} text`, { exact: true })
-            .fill(source.text);
-          await page
-            .getByLabel(`Comment ${index + 1} replies to`, { exact: true })
-            .selectOption(
-              source.reply_to === null
-                ? ''
-                : mapped.source_id_mapping[source.reply_to],
-            );
-        }
-        await page
-          .getByText('Reference date and time zone', { exact: true })
-          .click();
-        await page
-          .getByLabel('Original discussion date (optional)', { exact: true })
-          .fill(input.reference_date ?? '');
-        await page
-          .getByLabel('Named time zone', { exact: true })
-          .fill(input.time_zone);
+        if (
+          input.reference_date !== null ||
+          input.comments.some((source) => source.reply_to !== null)
+        )
+          throw new Error(
+            'The paste box cannot set reply targets or a reference date; nothing submitted. Use --load-example or an input without them.',
+          );
+        await box.fill(text);
       }
       await page.screenshot({
         path: path.join(output, 'input.png'),

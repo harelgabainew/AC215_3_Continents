@@ -5,112 +5,120 @@
   min-width: 0;
 }
 .discussion-composer,
-.discussion-paste,
-.discussion-import-rows {
+.discussion-paste {
   display: grid;
   gap: 18px;
   min-width: 0;
 }
-.discussion-composer > [hidden] {
-  display: none;
-}
-.discussion-input-modes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 10px;
-  background: #f5f6f8;
-  width: fit-content;
-}
-.discussion-input-modes button {
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: #646b75;
-  font: inherit;
-  font-size: 0.85rem;
-}
-.discussion-input-modes button[aria-pressed='true'] {
-  background: white;
-  color: #242b34;
-  box-shadow: 0 1px 3px #00000012;
-}
-.discussion-paste-heading,
-.discussion-paste-options,
-.discussion-import-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.discussion-paste-heading {
-  justify-content: space-between;
-}
-.discussion-paste-heading h2 {
-  margin: 0;
-  font-size: 1.1rem;
-}
 .discussion-paste .demo-note {
   margin: 0;
 }
-.discussion-paste textarea {
-  min-height: 240px;
-  resize: vertical;
+/*
+ * Chat field (features/input/ChatPasteBox) inside the shared compose box
+ * (composer.css): the textarea on top, a mirror of its text underneath. Both
+ * share every property that affects layout, so the mirror's lines match the
+ * textarea's exactly. The textarea text is transparent and the mirror shows it
+ * with coloured names, measured bubbles and avatars. Only colour changes
+ * between the two, never glyph widths: the name's weight is a stroke.
+ */
+.chat-field {
+  position: relative;
+  min-width: 0;
 }
-.discussion-paste-options {
-  font-size: 0.82rem;
-  color: #646b75;
-}
-.discussion-live .discussion-paste-options select {
-  width: auto;
-  max-width: 100%;
-  padding: 8px 12px;
-}
-.discussion-import-count {
-  padding: 12px 14px;
-  background: #f5f6f8;
-  border-radius: 8px;
-  font-size: 0.85rem;
-}
-.discussion-import-controls {
-  margin: 14px 0;
-  font-size: 0.8rem;
-}
-.discussion-import-controls label,
-.discussion-import-confirm {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.discussion-live
-  .discussion-import
-  input:is([type='checkbox'], [type='radio']) {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  accent-color: #334155;
+.discussion-live .chat-field textarea,
+.chat-mirror {
+  box-sizing: border-box;
+  display: block;
   margin: 0;
-}
-.discussion-import-confirm {
-  font-size: 0.87rem;
-  line-height: 1.5;
-}
-.discussion-import .is-excluded {
-  background: #f9fafb;
-  border-style: dashed;
-}
-.discussion-import .import-over-limit {
-  color: #9b3030;
-}
-.discussion-raw {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  padding: 16px 18px 16px 62px;
+  border: 0;
   font: inherit;
-  font-size: 0.85rem;
-  max-height: 360px;
-  overflow: auto;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  letter-spacing: normal;
+  word-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+}
+.discussion-live .chat-field textarea {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 260px;
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: #30353c;
+  resize: none;
+}
+.discussion-live .chat-field textarea:focus {
+  outline: none;
+}
+/* The mirror draws the placeholder as a faded chat instead. */
+.chat-field textarea::placeholder {
+  color: transparent;
+}
+.chat-field textarea::selection {
+  background: rgb(19 138 132 / 22%);
+}
+.chat-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.chat-layer-content {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+/* Positioned so it paints above the bubbles drawn before it. */
+.chat-mirror {
+  position: relative;
+  color: #30353c;
+}
+.chat-bubble,
+.chat-avatar {
+  position: absolute;
+}
+.chat-avatar {
+  left: 16px;
+}
+.chat-name {
+  -webkit-text-stroke: 0.35px currentColor;
+}
+.chat-name.tone-0 {
+  color: #39598a;
+}
+.chat-name.tone-1 {
+  color: #386b43;
+}
+.chat-name.tone-2 {
+  color: #885625;
+}
+.chat-name.tone-3 {
+  color: #634d89;
+}
+.chat-name.tone-4 {
+  color: #2c6969;
+}
+/* Empty: the placeholder conversation, faded. */
+.paste-box.is-empty .chat-mirror {
+  color: #a3a8af;
+}
+.paste-box.is-empty .chat-name {
+  opacity: 0.6;
+}
+.paste-box.is-empty .chat-bubble {
+  border-style: dashed;
+  background: rgb(255 255 255 / 55%);
+  box-shadow: none;
+}
+.paste-box.is-empty .chat-avatar {
+  opacity: 0.45;
 }
 .discussion-live input,
 .discussion-live textarea,
@@ -139,50 +147,14 @@
   min-width: 0;
   max-width: 100%;
 }
-/* Discussion input: the main post and its replies as a connected thread.
-   Shared card, option and submit styles are in composer.css. */
+/* Discussion input: the chat box and its submit bar.
+   Shared option and submit styles are in composer.css. */
 .discussion-input > fieldset {
   gap: 14px;
-}
-.discussion-live .source-author {
-  width: 100%;
-  max-width: 320px;
-  margin-left: -6px;
-  padding: 1px 6px;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: #25282c;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
-.discussion-live .source-author:hover,
-.discussion-live .source-author:focus {
-  background: #f3f4f6;
-  outline: none;
-}
-.source-author::placeholder {
-  color: #a8acb2;
 }
 .source-card-action {
   flex: none;
   font-size: 0.8rem;
-}
-.source-card-remove {
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #9a9ea5;
-}
-.source-card-remove:hover {
-  background: #f3f4f6;
-  color: #3a3f46;
 }
 .source-card-foot {
   display: flex;
@@ -195,97 +167,8 @@
   color: #80858c;
   font-size: 0.78rem;
 }
-.source-reply-text {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.discussion-live .source-reply-select {
-  width: auto;
-  max-width: 100%;
-  padding: 3px 28px 3px 10px;
-  border: 1px solid #e3e5e8;
-  border-radius: 999px;
-  background: #f8f9fa
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23808590' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    no-repeat right 10px center;
-  color: #3c434d;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  appearance: none;
-  cursor: pointer;
-}
-.discussion-live .source-reply-select:focus-visible {
-  outline: 2px solid #657b98;
-  outline-offset: 1px;
-}
-.discussion-thread {
-  position: relative;
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-  padding-left: 48px;
-}
-.discussion-thread::before {
-  content: '';
-  position: absolute;
-  top: -14px;
-  bottom: 21px;
-  left: 33px;
-  width: 1.5px;
-  border-radius: 1px;
-  background: #e2e4e8;
-}
-.discussion-thread > .source-card::before,
-.discussion-thread > .discussion-add-comment::before {
-  content: '';
-  position: absolute;
-  top: 31px;
-  left: -14px;
-  width: 14px;
-  height: 1.5px;
-  background: #e2e4e8;
-}
-.discussion-thread > .discussion-add-comment::before {
-  top: 50%;
-}
-.discussion-live .discussion-add-comment {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px dashed #d4d8dd;
-  border-radius: 12px;
-  background: #fbfbfc;
-  color: #5d636b;
-  font-size: 0.875rem;
-}
-.discussion-live .discussion-add-comment:hover:not(:disabled) {
-  border-color: #adb4be;
-  background: #f5f6f8;
-  color: #25282c;
-}
 .discussion-input fieldset:disabled .source-card {
   background: #fafafa;
-}
-@media (max-width: 760px) {
-  .discussion-thread {
-    padding-left: 38px;
-  }
-  .discussion-thread::before {
-    left: 27px;
-  }
-  .discussion-thread > .source-card::before,
-  .discussion-thread > .discussion-add-comment::before {
-    top: 27px;
-    left: -10px;
-    width: 10px;
-  }
-  .discussion-thread > .discussion-add-comment::before {
-    top: 50%;
-  }
 }
 .discussion-live .discussion-status {
   padding: 16px 0;
@@ -363,31 +246,6 @@
   border-bottom: 1px solid var(--border);
   overflow-wrap: break-word;
   vertical-align: top;
-}
-.discussion-live .discussion-contribution {
-  padding: 22px 0;
-  display: grid;
-  gap: 12px;
-}
-.discussion-contribution h3 {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  font-weight: 400;
-}
-.discussion-fact-summary {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-.discussion-fact-summary li {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-}
-.discussion-fact-summary .id-link {
-  min-width: 0;
 }
 .discussion-stages {
   list-style: none;
@@ -477,10 +335,6 @@
   .discussion-live td {
     padding: 8px 5px;
   }
-  .discussion-fact-summary li {
-    flex-direction: column;
-    gap: 4px;
-  }
   .discussion-live .bottom-nav {
     flex-wrap: wrap;
     gap: 14px;
@@ -521,4 +375,1701 @@
 .discussion-progress:is(.is-cancelled, .is-cancel_requested)
   [data-slot='progress-indicator'] {
   background: #9aa0a8;
+}
+
+/*
+ * Discussion screening (features/discussion/DiscussionCheckpoint): the Single
+ * claim checkpoint scene (checkpoint.css) with one tray per contribution.
+ * Trays use the stage's 740 × 300 units like the claim card. A tray rests in
+ * the scanner at x 274–518, y 128–244; its card is the claim card at
+ * 232 × 104 inside it. Slots change when the server reports a stage change.
+ *
+ * Each arrival replays the claim entrance over 3 s: the processed tray leaves
+ * (0–34 %), the officer looks and adjusts the glasses (34–62 %, the remounted
+ * front layer), then the next tray and the queue step forward (62–100 %).
+ * Reduced motion removes every animation and transition (globals.css):
+ * trays rest in their slots.
+ */
+.discussion-checkpoint {
+  width: 100%;
+}
+.dcp-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.dcp-count {
+  color: #80858c;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+/* The scanner housing and officer stay in front of every tray. */
+.discussion-checkpoint .checkpoint-stage > .checkpoint-layer:last-child {
+  z-index: 10;
+}
+
+/* Tray: back wall, the claim card, front lip. */
+.dcp-tray {
+  --u: calc(100cqw / 740);
+  position: absolute;
+  left: calc(100% * 274 / 740);
+  top: calc(100% * 128 / 300);
+  width: calc(100% * 244 / 740);
+  height: calc(100% * 116 / 300);
+  transform-origin: 50% 100%;
+  transition: transform 1.14s 1.86s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.dcp-tray::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--u) * 62) 0 calc(var(--u) * 8);
+  border-radius: calc(var(--u) * 4);
+  background: #c5cdd5;
+}
+.discussion-checkpoint .dcp-card {
+  left: calc(var(--u) * 6);
+  top: 0;
+  width: calc(var(--u) * 232);
+  height: calc(var(--u) * 104);
+  animation: none;
+}
+.dcp-card .checkpoint-card-text {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.dcp-card .checkpoint-card-text strong {
+  font-weight: 650;
+}
+.dcp-card .checkpoint-card-label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+}
+.dcp-card .checkpoint-card-label > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dcp-card .source-avatar,
+.dcp-folder .source-avatar {
+  width: calc(var(--u) * 17);
+  height: calc(var(--u) * 17);
+  font-size: max(6px, calc(var(--u) * 7));
+  letter-spacing: 0;
+}
+.dcp-tray-lip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--u) * 22);
+  border-top: 1px solid #e4e8ec;
+  border-radius: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 6)
+    calc(var(--u) * 6);
+  background: linear-gradient(#d3d9df, #b9c2cb);
+  clip-path: polygon(0 0, 100% 0, 98.5% 100%, 1.5% 100%);
+}
+
+/* Slots, in tray units (244 × 116): the scanner mouth is x 4. */
+.dcp-tray.is-scan {
+  z-index: 4;
+  animation: dcp-tray-enter 3s both;
+}
+.checkpoint-stage.is-first .dcp-tray.is-scan,
+.dcp-folder-tray.is-scan {
+  animation-name: dcp-tray-arrive;
+}
+.dcp-tray.is-next {
+  z-index: 3;
+  transform: translateX(-110.66%);
+}
+.dcp-tray:is(.is-q1, .is-hidden) {
+  z-index: 2;
+  transform: translate(-116.4%, -7.8%);
+}
+.dcp-tray.is-hidden {
+  z-index: 1;
+  opacity: 0;
+}
+/* Processed trays slide out of the scanner into the collection stack. */
+.dcp-tray.is-out {
+  z-index: 3;
+  transform: translateX(34%);
+  opacity: 0;
+  transition:
+    transform 1s cubic-bezier(0.45, 0, 0.3, 1),
+    opacity 0.4s 0.5s ease;
+}
+/* Trays already queued or processed when the scene appears. */
+@starting-style {
+  .dcp-tray:is(.is-next, .is-q1) {
+    transform: translateX(-213.1%);
+  }
+  .dcp-tray:is(.is-out, .is-hidden) {
+    opacity: 0;
+  }
+}
+
+/*
+ * The occasional reply tucked behind the card in the scanner: a joke, not a
+ * finding. It mounts with the scanner's front layer, so their loops share a
+ * clock: it peeks 20 s after each arrival, under the chart X-ray's spot while
+ * that one is hidden (chart: 14–18 s and 29–33 s).
+ */
+.dcp-tucked {
+  position: absolute;
+  top: calc(var(--u) * 8);
+  left: calc(var(--u) * 181);
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 26);
+  border: 1px solid #cfd6dd;
+  border-radius: calc(var(--u) * 4);
+  background:
+    linear-gradient(#c4c9cf, #c4c9cf) calc(var(--u) * 5) calc(var(--u) * 7) /
+      calc(var(--u) * 22) 1.5px no-repeat,
+    linear-gradient(#c4c9cf, #c4c9cf) calc(var(--u) * 5) calc(var(--u) * 12) /
+      calc(var(--u) * 15) 1.5px no-repeat,
+    #fff;
+  animation: dcp-tucked 30s infinite both;
+}
+.dcp-tucked-q {
+  position: absolute;
+  top: calc(var(--u) * -3);
+  left: calc(100% + var(--u) * 4);
+  color: var(--cp-accent);
+  font-size: calc(var(--u) * 15);
+  font-weight: 600;
+  line-height: 1;
+  animation: dcp-tucked-q 30s infinite both;
+}
+
+/* Collection stack: processed trays nest at the end of the belt. */
+.dcp-stacked {
+  --u: calc(100cqw / 740);
+  position: absolute;
+  z-index: 5;
+  left: calc(100% * 543 / 740);
+  top: calc(100% * (234 - var(--i) * 8) / 300);
+  width: calc(100% * 47 / 740);
+  height: calc(100% * 10 / 300);
+  border-top: 1px solid #e4e8ec;
+  border-radius: 1px 1px calc(var(--u) * 3) calc(var(--u) * 3);
+  background: linear-gradient(#d3d9df, #b9c2cb);
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+  animation: dcp-stack-in 0.45s 0.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+  transition: opacity 0.5s;
+}
+/* A neutral completion mark: processed is not a verdict. */
+.dcp-stacked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--u) * 4.4);
+  height: calc(var(--u) * 4.4);
+  border-radius: 50%;
+  background: #6b737d;
+  transform: translate(-50%, -50%);
+}
+.dcp-stacked.has-gaps::after {
+  background: #d08a2f;
+}
+.dcp-more {
+  --u: calc(100cqw / 740);
+  position: absolute;
+  z-index: 5;
+  left: calc(100% * 8 / 740);
+  top: calc(100% * 103 / 300);
+  padding: calc(var(--u) * 2) calc(var(--u) * 7);
+  border: 1px solid #cfd6dd;
+  border-radius: 999px;
+  background: #fff;
+  color: #566273;
+  font-size: max(7px, calc(var(--u) * 8.5));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Final assembly: the stack is gathered into one discussion folder. */
+.is-assembling .dcp-stacked {
+  opacity: 0;
+}
+.dcp-folder {
+  position: absolute;
+  top: calc(var(--u) * 10);
+  left: calc(var(--u) * 6);
+  width: calc(var(--u) * 232);
+  height: calc(var(--u) * 94);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 7);
+  padding: calc(var(--u) * 12) calc(var(--u) * 12);
+  border: 1px solid #d9c08a;
+  border-radius: calc(var(--u) * 2) calc(var(--u) * 6) calc(var(--u) * 5)
+    calc(var(--u) * 5);
+  background: #f3e5c0;
+}
+.dcp-folder::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--u) * -9);
+  left: -1px;
+  width: calc(var(--u) * 78);
+  height: calc(var(--u) * 10);
+  border: 1px solid #d9c08a;
+  border-bottom: 0;
+  border-radius: calc(var(--u) * 4) calc(var(--u) * 4) 0 0;
+  background: #f3e5c0;
+}
+.dcp-folder .checkpoint-card-label {
+  color: #8a6d35;
+}
+.dcp-folder-avatars {
+  display: flex;
+}
+.dcp-folder-avatars .source-avatar {
+  margin-right: calc(var(--u) * -4);
+  box-shadow: 0 0 0 1.5px #f3e5c0;
+}
+.dcp-folder-count {
+  color: #6f5a30;
+  font-size: max(9px, calc(var(--u) * 11));
+  font-weight: 500;
+}
+.cp-handoff .discussion-checkpoint .checkpoint-card {
+  view-transition-name: none;
+}
+
+@keyframes dcp-tray-arrive {
+  /* cp-card-arrive in tray units: from off-screen to the scanner. */
+  0% {
+    transform: translateX(-213.1%);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  34% {
+    transform: translateX(-110.66%) rotate(1.8deg);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: translateX(-110.66%) rotate(-0.7deg);
+  }
+  45%,
+  62% {
+    transform: translateX(-110.66%) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes dcp-tray-enter {
+  /* The same entrance from the scanner mouth, where the tray already waits. */
+  0%,
+  62% {
+    transform: translateX(-110.66%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes dcp-stack-in {
+  from {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+/* 30 s cycle: the slip peeks out above the card from 20 s to 23 s. */
+@keyframes dcp-tucked {
+  0%,
+  65% {
+    transform: translateY(0);
+  }
+  67.5%,
+  76% {
+    transform: translateY(-96%);
+  }
+  78.5%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes dcp-tucked-q {
+  0%,
+  68% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  69.5% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  70.5%,
+  75.5% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  77%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* Who is where: the same facts as the scene, readable without it. */
+.dcp-roster {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dcp-roster-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid #e6e8eb;
+  border-radius: 999px;
+  background: white;
+  transition:
+    border-color 300ms,
+    background 300ms,
+    opacity 300ms;
+}
+.dcp-roster .source-avatar {
+  width: 26px;
+  height: 26px;
+  font-size: 0.6rem;
+}
+.dcp-roster-who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.dcp-roster-name {
+  max-width: 22ch;
+  overflow: hidden;
+  color: #30353c;
+  font-size: 0.76rem;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dcp-roster-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #80858c;
+  font-size: 0.7rem;
+}
+.dcp-roster-item:is(.is-done, .is-gaps) .dcp-roster-state::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7d8691;
+}
+.dcp-roster-item.is-gaps .dcp-roster-state::before {
+  background: #d08a2f;
+}
+.dcp-roster-item.is-active {
+  border-color: #9fd0cc;
+  background: #f1f8f7;
+}
+.dcp-roster-item.is-active .dcp-roster-state {
+  color: var(--cp-accent);
+}
+.dcp-roster-item.is-waiting {
+  opacity: 0.65;
+}
+.dcp-next {
+  max-width: 62ch;
+  margin: 4px auto 0;
+  color: #80858c;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/*
+ * Results while the job runs: only processed contributions have a box. Each
+ * box is created when its result arrives; features/discussion/flight.ts flies
+ * the contribution's card out of the scanner into it with a view transition.
+ * Without that support, the box fades in instead.
+ */
+.discussion-results.is-live .discussion-more {
+  display: none;
+}
+:root:not(.dcp-flying)
+  .discussion-results.is-live
+  :is(.discussion-contribution, .discussion-role) {
+  transition:
+    opacity 450ms var(--ease),
+    translate 450ms var(--ease);
+}
+@starting-style {
+  :root:not(.dcp-flying)
+    .discussion-results.is-live
+    :is(.discussion-contribution, .discussion-role) {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+/* Only the flying card moves; the rest of the page switches at once. */
+.dcp-flying::view-transition-old(root),
+.dcp-flying::view-transition-new(root) {
+  animation: none;
+}
+.dcp-flying::view-transition-group(*.dcp-result) {
+  animation-duration: 750ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+.dcp-flying::view-transition-old(*.dcp-result) {
+  animation: cp-vt-out 260ms 140ms ease-in both;
+}
+.dcp-flying::view-transition-new(*.dcp-result) {
+  animation: cp-vt-in 380ms 320ms ease-out both;
+}
+
+/*
+ * Finished evidence view, after the Single claim pane: one summary line, then
+ * a quiet list of contributions separated by hairlines. Each row is the
+ * avatar beside its name, the text, small tags and verdict rows (the claim
+ * pane's "✓ Supported" line); each verdict row opens its evidence.
+ */
+.dc-list {
+  display: grid;
+  min-width: 0;
+}
+.dc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.dc-summary h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.dc-summary-line {
+  color: #80858c;
+  font-size: 0.8rem;
+}
+.dc-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  color: #6a727c;
+  font-size: 0.78rem;
+}
+.dc-counts strong {
+  margin-right: 4px;
+  color: #30353c;
+  font-weight: 600;
+}
+.dc-counts .is-supported strong {
+  color: #2f7a45;
+}
+.dc-counts .is-refuted strong {
+  color: #b0453a;
+}
+.discussion-live .dc-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.dc-body {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.dc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+.dc-author {
+  color: #25282c;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+.dc-position {
+  color: #8b9097;
+  font-size: 0.75rem;
+}
+.dc-row .discussion-original {
+  margin: 0;
+  color: #25282c;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.dc-checks {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-check {
+  display: grid;
+  width: calc(100% + 16px);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  margin-left: -8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4d545c;
+  font: inherit;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  text-align: left;
+}
+.dc-check:hover {
+  background: #f5f6f8;
+  color: #25282c;
+}
+.dc-check .verdict {
+  white-space: nowrap;
+}
+.dc-check svg {
+  align-self: center;
+  color: #a0a5ac;
+}
+.dc-note {
+  margin: 0;
+  color: #80858c;
+  font-size: 0.85rem;
+}
+.dc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  color: #80858c;
+  font-size: 0.76rem;
+}
+.dc-head .dc-details {
+  margin-left: auto;
+  padding: 0;
+  font-size: 0.78rem;
+}
+/* Tags sit tight under the text instead of in their own band. */
+.dc-row .classification-tags {
+  gap: 5px;
+  margin: 0;
+}
+.dc-row .classification-tags .fact-pill {
+  padding: 1px 8px;
+  font-size: 0.68rem;
+}
+.discussion-results .discussion-more {
+  margin-top: 4px;
+}
+.dc-more-title {
+  margin: 18px 0 8px;
+  color: #8b9097;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 760px) {
+  .discussion-live .dc-row {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .dc-counts {
+    margin-left: 0;
+  }
+  .dc-check {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .dc-check .verdict {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Report badges in the checkpoint (the result view styles its own in review.css). */
+.discussion-checkpoint .role-avatar.is-support {
+  background: #eef7f0;
+  color: #2f6b3b;
+}
+.discussion-checkpoint .role-avatar.is-oppose {
+  background: #fdf0ee;
+  color: #9b3b2f;
+}
+.discussion-checkpoint .role-avatar.is-arbiter {
+  background: #292c30;
+  color: #fff;
+}
+/*
+ * Claims & evidence complete: the page moves to Perspectives
+ * (features/discussion/flight.ts). The discussion folder in the scanner
+ * opens into the original conversation at the top of the Perspectives flow
+ * while the rest of the scene clears. A case-coverage job keeps its
+ * checkpoint in place instead.
+ */
+.dcp-switching .discussion-checkpoint {
+  view-transition-name: dcp-scene;
+}
+.dcp-switching::view-transition-group(dcp-scene) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+.dcp-switching::view-transition-old(dcp-scene):only-child {
+  animation: cp-vt-out 220ms ease-out both;
+}
+.dcp-switching .dcp-folder,
+.dcp-switching .pv-flow.is-live .chat-transcript-box {
+  view-transition-name: dcp-discussion;
+}
+.dcp-switching::view-transition-group(dcp-discussion) {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+.dcp-switching::view-transition-old(dcp-discussion) {
+  animation: cp-vt-out 260ms 60ms ease-in both;
+}
+.dcp-switching::view-transition-new(dcp-discussion) {
+  animation: cp-vt-in 360ms 180ms ease-out both;
+}
+.dcp-switching::view-transition-old(root) {
+  animation: cp-vt-out 200ms ease-out both;
+}
+.dcp-switching::view-transition-new(root) {
+  animation: cp-vt-rise 420ms 150ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+/* While Perspectives is prepared, Claims & evidence points to it. */
+.dcp-elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border: 1px solid #d5e8e6;
+  border-radius: 10px;
+  background: #f3f9f8;
+  color: #3c4f4d;
+  font-size: 0.85rem;
+}
+.dcp-elsewhere .text-button {
+  color: #1d6f6a;
+  font-size: 0.85rem;
+}
+
+/*
+ * Perspectives flow (features/discussion/PerspectivesFlow): the original
+ * conversation (the input chat, read-only), a fork into the two cases and a
+ * merge into the arbiter's assessment. Cards share the compose frame; the
+ * arbiter sits on the compose canvas grey.
+ */
+.chat-transcript {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 13px 18px 16px 16px;
+  list-style: none;
+}
+.chat-line {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 5px;
+}
+.chat-line .compose-avatar {
+  padding-top: 2px;
+}
+.chat-line-bubble {
+  justify-self: start;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 11px;
+  color: #30353c;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pv-flow {
+  display: grid;
+  min-width: 0;
+}
+.pv-target {
+  margin: 10px 0 0;
+  color: #4d545c;
+  font-size: 0.88rem;
+}
+.pv-fork,
+.pv-merge {
+  position: relative;
+  height: 36px;
+}
+.pv-fork::before,
+.pv-fork::after,
+.pv-merge::before,
+.pv-merge::after {
+  content: '';
+  position: absolute;
+  border: 0 solid #c6ccd3;
+}
+.pv-fork::before {
+  top: 0;
+  left: 50%;
+  height: 12px;
+  border-left-width: 1.5px;
+}
+.pv-fork::after {
+  top: 12px;
+  right: calc(25% - 6px);
+  bottom: 5px;
+  left: calc(25% - 6px);
+  border-width: 1.5px 1.5px 0;
+  border-radius: 10px 10px 0 0;
+}
+.pv-merge::before {
+  top: 0;
+  right: calc(25% - 6px);
+  left: calc(25% - 6px);
+  height: 18px;
+  border-width: 0 1.5px 1.5px;
+  border-radius: 0 0 10px 10px;
+}
+.pv-merge::after {
+  top: 18px;
+  bottom: 5px;
+  left: 50%;
+  border-left-width: 1.5px;
+}
+.pv-arrow {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-top: 5px solid #b5bcc5;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  transform: translateX(-50%);
+}
+.pv-arrow.is-left {
+  left: calc(25% - 6px + 0.75px);
+}
+.pv-arrow.is-right {
+  left: calc(75% + 6px - 0.75px);
+}
+.pv-arrow.is-center {
+  left: calc(50% + 0.75px);
+}
+.pv-cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+.pv-flow .pv-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 12px;
+  border: 1px solid #dcdfe3;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(20 24 28 / 0.04);
+}
+.pv-flow .pv-card.is-arbiter {
+  background: #f6f7f9;
+}
+.pv-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pv-kicker .source-avatar {
+  width: 26px;
+  height: 26px;
+}
+.pv-headline {
+  margin: 0;
+  color: #25282c;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  line-height: 1.4;
+}
+.pv-card.is-arbiter .pv-headline {
+  font-size: 1.22rem;
+}
+.pv-headline.is-long {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pv-card.is-arbiter .pv-headline.is-long {
+  font-size: 1.08rem;
+}
+.pv-lead {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: #4d545c;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.pv-cited {
+  display: grid;
+  gap: 2px;
+  margin: 2px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid #eef0f2;
+  list-style: none;
+}
+.pv-cite {
+  display: grid;
+  width: calc(100% + 12px);
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-left: -6px;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #30353c;
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.pv-cite:hover {
+  background: #f5f6f8;
+}
+.pv-mark {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef0f2;
+  color: #808791;
+  font-size: 0.75rem;
+}
+.pv-mark.is-supported {
+  background: #eaf3ee;
+  color: #2f7a45;
+}
+.pv-mark.is-refuted {
+  background: #f8ecea;
+  color: #b0453a;
+}
+.pv-cite-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pv-cite-value {
+  color: #4d545c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pv-cite.is-quote {
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: start;
+}
+.pv-cite.is-quote .source-avatar {
+  width: 22px;
+  height: 22px;
+  font-size: 0.58rem;
+}
+.pv-quote {
+  display: grid;
+  min-width: 0;
+  gap: 1px;
+}
+.pv-quote q {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #30353c;
+  font-style: italic;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.pv-quote small {
+  color: #8b9097;
+  font-size: 0.72rem;
+}
+.pv-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #eef0f2;
+  color: #80858c;
+  font-size: 0.8rem;
+}
+.pv-card:not(.is-arbiter) .pv-card-foot {
+  justify-content: flex-start;
+}
+.pv-card-foot .text-button {
+  padding: 2px 0;
+  font-size: 0.82rem;
+}
+.pv-foot {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: #80858c;
+  font-size: 0.8rem;
+}
+.pv-foot p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.pv-foot .text-button {
+  padding: 0;
+  font-size: 0.8rem;
+}
+/*
+ * Perspectives while its reports are written (PerspectivesFlow, `is-live`):
+ * the same flow, with each pending card holding its part of the scene. The
+ * claim tags are tossed into the case being written, one per trip of the
+ * packet down the fork (0.9 s apart: the packet leaves 0.56 s in and reaches
+ * the card at 0.9 s, when the first toss starts). Finished cases are handed
+ * down the merge onto the arbiter's balance, which rocks evenly while it
+ * weighs them. Reduced motion removes every animation (globals.css): tags
+ * rest in the pile, packets stay hidden and the beam stays level.
+ */
+.pv-flow {
+  --cp-accent: #138a84;
+}
+.pv-status {
+  margin-bottom: 12px;
+}
+.pv-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #80858c;
+  font-size: 0.7rem;
+  font-weight: 550;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+.pv-state.is-writing {
+  color: var(--cp-accent);
+}
+.pv-state.is-writing::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cp-accent);
+  animation: cp-pulse 2.4s ease-in-out infinite;
+}
+.pv-flow .pv-card {
+  transition: border-color 400ms var(--ease);
+}
+.pv-flow .pv-card.is-writing {
+  border-color: #b8dad7;
+}
+.pv-card.is-waiting .pv-kicker {
+  opacity: 0.7;
+}
+.pv-pending-note {
+  margin: 0;
+  color: #80858c;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.pv-caption {
+  margin-top: 22px;
+}
+
+/* Packets: one dot per trip along a connector, timed with the tosses. */
+.pv-packet {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--cp-accent);
+  box-shadow: 0 0 0 3px rgb(19 138 132 / 14%);
+  opacity: 0;
+}
+.pv-fork .pv-packet {
+  animation: pv-fork-support 0.9s 0.56s linear var(--n) both;
+}
+.pv-fork .pv-packet.is-oppose {
+  animation-name: pv-fork-oppose;
+}
+.pv-merge .pv-packet {
+  animation: pv-merge-support 0.5s ease-in-out both;
+}
+.pv-merge .pv-packet.is-oppose {
+  animation-name: pv-merge-oppose;
+  animation-delay: 0.25s;
+}
+
+/* The hold: a tray like the checkpoint's, with the tags piled in it. */
+.pv-hold {
+  position: relative;
+  width: min(100%, 340px);
+  height: 96px;
+  margin: 0 auto;
+}
+.pv-hold::before {
+  content: '';
+  position: absolute;
+  inset: 30px 2px 8px;
+  border-radius: 5px;
+  background: #e3e8ec;
+}
+.pv-hold-lip {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 17px;
+  border-top: 1px solid #eef1f4;
+  border-radius: 2px 2px 7px 7px;
+  background: linear-gradient(#d3d9df, #b9c2cb);
+  clip-path: polygon(0 0, 100% 0, 98.5% 100%, 1.5% 100%);
+}
+.pv-hold.is-empty::before {
+  border: 1.5px dashed #d3d9df;
+  background: transparent;
+}
+.pv-hold.is-empty .pv-hold-lip {
+  opacity: 0.45;
+}
+.pv-hold-more {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 22px;
+  padding: 1px 7px;
+  border: 1px solid #cfd6dd;
+  border-radius: 999px;
+  background: #fff;
+  color: #566273;
+  font-size: 0.66rem;
+  font-weight: 600;
+  animation: cp-fade-in 0.4s calc(var(--n) * 0.9s + 0.8s) both;
+}
+
+/* A tag: x eases toward its spot while the arc rises, falls and settles. */
+.pv-bag {
+  --drop: calc(106px - var(--i) * 7px);
+  position: absolute;
+  z-index: 1;
+  bottom: calc(12px + var(--i) * 7px);
+  left: calc(50% - 76px + var(--dx));
+  width: 152px;
+  animation: pv-toss-x 0.8s calc(0.9s + var(--i) * 0.9s)
+    cubic-bezier(0.25, 0.6, 0.35, 1) both;
+}
+.pv-bag-arc,
+.pv-handed-arc {
+  display: block;
+  rotate: var(--r);
+  animation: pv-toss-y 0.8s calc(0.9s + var(--i) * 0.9s) both;
+}
+.pv-pass {
+  display: grid;
+  height: 30px;
+  grid-template-columns: auto minmax(0, 1fr) 17px;
+  align-items: center;
+  gap: 6px;
+  padding-left: 6px;
+  overflow: hidden;
+  border: 1px solid #cfd6dd;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(29 35 43 / 8%),
+    0 4px 10px rgb(29 35 43 / 5%);
+  color: #30353c;
+  font-size: 0.72rem;
+  font-weight: 550;
+  line-height: 1;
+  /* Once every tag is in, the case reads through them, one after another. */
+  animation: pv-read calc(var(--n) * 1.6s)
+    calc(var(--n) * 0.9s + 1.2s + var(--i) * 1.6s) ease-in-out infinite;
+}
+.pv-pass .source-avatar {
+  width: 18px;
+  height: 18px;
+  font-size: 0.5rem;
+  letter-spacing: 0;
+}
+.pv-pass-mark {
+  display: inline-grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef0f2;
+  color: #808791;
+  font-size: 0.62rem;
+}
+.pv-pass-mark.is-supported {
+  background: #eaf3ee;
+  color: #2f7a45;
+}
+.pv-pass-mark.is-refuted {
+  background: #f8ecea;
+  color: #b0453a;
+}
+.pv-pass-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pv-pass-stub {
+  align-self: stretch;
+  padding: 7px 4px;
+  border-left: 1.5px dashed #cfd6dd;
+}
+.pv-pass-stub > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #3a414b 0 1px,
+    transparent 1px 2.5px,
+    #3a414b 2.5px 3.5px,
+    transparent 3.5px 5px
+  );
+  opacity: 0.6;
+}
+
+/* The arbiter's balance: beam on a pivot, a pan at each end. */
+.pv-balance {
+  --reach: 120px;
+  --pan: 118px;
+  position: relative;
+  height: 94px;
+}
+.pv-balance::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 3px;
+  border-radius: 2px;
+  background: #c5cdd5;
+}
+.pv-beam {
+  position: absolute;
+  right: calc(50% - var(--reach) - var(--pan) / 2);
+  bottom: 26px;
+  left: calc(50% - var(--reach) - var(--pan) / 2);
+  height: 3px;
+  border-radius: 2px;
+  background: #b9c2cb;
+}
+.pv-balance.is-weighing .pv-beam {
+  animation: pv-weigh 5.2s 1.3s ease-in-out infinite;
+}
+.pv-pivot {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 22px;
+  height: 20px;
+  translate: -50% 0;
+  background: #c5cdd5;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.pv-pan {
+  position: absolute;
+  bottom: calc(100% + 1px);
+  width: var(--pan);
+}
+.pv-pan.is-support {
+  left: 0;
+}
+.pv-pan.is-oppose {
+  right: 0;
+}
+/* A case handed down from above the balance's centre onto its pan. */
+.pv-handed {
+  --dx: calc(-1 * var(--reach));
+  display: block;
+  animation: pv-toss-x 0.8s 0.35s cubic-bezier(0.25, 0.6, 0.35, 1) both;
+}
+.pv-pan.is-oppose .pv-handed {
+  --dx: var(--reach);
+  animation-delay: 0.6s;
+}
+.pv-handed-arc {
+  --drop: 84px;
+  --r: 0deg;
+  animation-delay: 0.35s;
+}
+.pv-pan.is-oppose .pv-handed-arc {
+  animation-delay: 0.6s;
+}
+.pv-folder {
+  position: relative;
+  display: flex;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  border: 1px solid #d9c08a;
+  border-radius: 2px 6px 5px 5px;
+  background: #f3e5c0;
+  color: #6f5a30;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pv-folder::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: -1px;
+  width: 40px;
+  height: 7px;
+  border: 1px solid #d9c08a;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: #f3e5c0;
+}
+.pv-folder .source-avatar {
+  width: 20px;
+  height: 20px;
+}
+.pv-folder.is-empty {
+  border: 1.5px dashed #d3d9df;
+  background: transparent;
+}
+.pv-folder.is-empty::before {
+  display: none;
+}
+
+/* A report that fills in while the flow is on screen settles into place. */
+.pv-flow.is-animated .pv-card:not([aria-busy]) > :not(.pv-kicker),
+.pv-flow.is-animated .pv-foot {
+  animation: pv-reveal 560ms var(--ease) both;
+}
+.pv-flow.is-animated .pv-card:not([aria-busy]) > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.pv-flow.is-animated .pv-card:not([aria-busy]) > :nth-child(n + 4) {
+  animation-delay: 160ms;
+}
+.pv-flow.is-animated .pv-foot {
+  animation-delay: 240ms;
+}
+
+@keyframes pv-fork-support {
+  0% {
+    top: 0;
+    left: calc(50% + 0.75px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  8% {
+    top: 12.75px;
+    left: calc(50% + 0.75px);
+  }
+  30% {
+    top: 12.75px;
+    left: calc(25% - 5.25px);
+  }
+  38% {
+    top: calc(100% - 5px);
+    left: calc(25% - 5.25px);
+    opacity: 1;
+  }
+  44%,
+  100% {
+    top: calc(100% - 5px);
+    left: calc(25% - 5.25px);
+    opacity: 0;
+  }
+}
+@keyframes pv-fork-oppose {
+  0% {
+    top: 0;
+    left: calc(50% + 0.75px);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  8% {
+    top: 12.75px;
+    left: calc(50% + 0.75px);
+  }
+  30% {
+    top: 12.75px;
+    left: calc(75% + 5.25px);
+  }
+  38% {
+    top: calc(100% - 5px);
+    left: calc(75% + 5.25px);
+    opacity: 1;
+  }
+  44%,
+  100% {
+    top: calc(100% - 5px);
+    left: calc(75% + 5.25px);
+    opacity: 0;
+  }
+}
+@keyframes pv-merge-support {
+  0% {
+    top: 0;
+    left: calc(25% - 5.25px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  16% {
+    top: 17.25px;
+    left: calc(25% - 5.25px);
+  }
+  56% {
+    top: 17.25px;
+    left: calc(50% + 0.75px);
+  }
+  70% {
+    top: calc(100% - 5px);
+    left: calc(50% + 0.75px);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    top: calc(100% - 5px);
+    left: calc(50% + 0.75px);
+    opacity: 0;
+  }
+}
+@keyframes pv-merge-oppose {
+  0% {
+    top: 0;
+    left: calc(75% + 5.25px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  16% {
+    top: 17.25px;
+    left: calc(75% + 5.25px);
+  }
+  56% {
+    top: 17.25px;
+    left: calc(50% + 0.75px);
+  }
+  70% {
+    top: calc(100% - 5px);
+    left: calc(50% + 0.75px);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    top: calc(100% - 5px);
+    left: calc(50% + 0.75px);
+    opacity: 0;
+  }
+}
+@keyframes pv-toss-x {
+  from {
+    translate: calc(-1 * var(--dx)) 0;
+  }
+}
+@keyframes pv-toss-y {
+  0% {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--drop));
+    rotate: calc(var(--r) * -3);
+    scale: 0.88;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  10% {
+    opacity: 1;
+  }
+  32% {
+    translate: 0 calc(-1 * var(--drop) - 16px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  78% {
+    translate: 0 1px;
+    rotate: var(--r);
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  88% {
+    translate: 0 -2.5px;
+    rotate: calc(var(--r) * 0.6);
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: var(--r);
+    scale: 1;
+  }
+}
+@keyframes pv-read {
+  0%,
+  20%,
+  100% {
+    translate: 0 0;
+    border-color: #cfd6dd;
+  }
+  6%,
+  13% {
+    translate: 0 -3px;
+    border-color: #9fd0cc;
+  }
+}
+@keyframes pv-weigh {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 2deg;
+  }
+  75% {
+    rotate: -2deg;
+  }
+}
+@keyframes pv-reveal {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (max-width: 760px) {
+  .pv-cases {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .pv-cases > span:empty {
+    display: none;
+  }
+  .pv-fork,
+  .pv-merge {
+    height: 24px;
+  }
+  /* One column: the branches become a single line down. */
+  .pv-fork::after,
+  .pv-merge::before,
+  .pv-arrow.is-right {
+    display: none;
+  }
+  .pv-fork::before,
+  .pv-merge::after {
+    top: 0;
+    bottom: 5px;
+    height: auto;
+  }
+  .pv-arrow.is-left {
+    left: calc(50% + 0.75px);
+  }
+  /* One line down: the tags simply drop in from above the card. */
+  .pv-packet {
+    display: none;
+  }
+  .pv-balance {
+    --reach: 74px;
+    --pan: 104px;
+  }
+  .pv-folder {
+    gap: 5px;
+    padding: 0 7px;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/*
+ * Results switch: on the results page the step bar sticks to the top, so
+ * Claims & evidence and Perspectives are always one click apart. Each step
+ * shows its phase (check when done, pulsing ring while being prepared) apart
+ * from which one is open (dark dot). Switching slides the content toward the
+ * step it belongs to (features/discussion/flight.ts); the bar stays put.
+ */
+.dcp-switch-sentinel {
+  height: 1px;
+  margin-bottom: -19px;
+}
+.dcp-switch {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(8px);
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+.dcp-switch.is-stuck {
+  border-bottom-color: var(--border);
+  box-shadow: 0 8px 16px -14px rgb(20 24 28 / 30%);
+}
+@media (min-width: 761px) {
+  .dcp-switch {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+}
+.dcp-switch nav.workflow {
+  margin: 0 auto;
+}
+.dcp-switch .workflow .workflow-step:not(:disabled) {
+  cursor: pointer;
+}
+/* Open beats done: the open step keeps its dark dot, with a check once done. */
+.dcp-switch .workflow .workflow-step.current > span {
+  border-color: #292c30;
+  background: #292c30;
+  color: #fff;
+}
+.dcp-switch .workflow .workflow-step.is-live > span {
+  position: relative;
+  border-color: #138a84;
+  color: #138a84;
+}
+.dcp-switch .workflow .workflow-step.current.is-live > span {
+  border-color: #292c30;
+  color: #fff;
+}
+.dcp-switch .workflow .workflow-step.is-live > span::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid #138a84;
+  border-radius: 50%;
+  animation: dcp-step-ring 1.8s ease-out infinite;
+}
+@keyframes dcp-step-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+.dcp-view {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.dcp-tabbing .dcp-view {
+  view-transition-name: dcp-view;
+}
+.dcp-tabbing .dcp-switch {
+  view-transition-name: dcp-switch;
+}
+.dcp-tabbing::view-transition-group(dcp-view),
+.dcp-tabbing::view-transition-group(dcp-switch) {
+  animation: none;
+}
+.dcp-tabbing::view-transition-old(root),
+.dcp-tabbing::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+.dcp-tabbing-forward::view-transition-old(dcp-view) {
+  animation: dcp-out-left 170ms ease-in both;
+}
+.dcp-tabbing-forward::view-transition-new(dcp-view) {
+  animation: dcp-in-right 280ms 60ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.dcp-tabbing-back::view-transition-old(dcp-view) {
+  animation: dcp-out-right 170ms ease-in both;
+}
+.dcp-tabbing-back::view-transition-new(dcp-view) {
+  animation: dcp-in-left 280ms 60ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes dcp-out-left {
+  to {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes dcp-out-right {
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes dcp-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes dcp-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+/* No double hairline when nothing sits between the status block and the nav. */
+.discussion-review .discussion-status:has(+ .bottom-nav) {
+  border-bottom: 0;
+}
+@media (max-width: 760px) {
+  /* Phones show only the open step's label; a step in progress shows its too. */
+  .dcp-switch .workflow .workflow-step.is-live:not(.current) b {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
 }

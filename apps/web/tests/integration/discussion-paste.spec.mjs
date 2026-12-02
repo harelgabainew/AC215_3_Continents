@@ -17,12 +17,6 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
   await form
     .getByLabel('Paste the post and comments')
     .fill(sources.map(([author, text]) => `${author}: ${text}`).join('\n\n'));
-  await form.getByRole('button', { name: 'Review comments' }).click();
-  await form
-    .getByRole('checkbox', {
-      name: 'I reviewed the main post, authors and comment boundaries.',
-    })
-    .check();
   const submission = page.waitForResponse(
     (response) =>
       response.request().method() === 'POST' &&
@@ -38,9 +32,14 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
       source.text,
     ]),
   ).toEqual(sources);
+  // Finished: the checkpoint is gone and the result is shown (Perspectives
+  // when cases were generated, otherwise Claims & evidence).
   await expect(
-    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+    page.getByRole('heading', {
+      name: /^(What does the evidence say\?|Compare the cases)$/,
+    }),
   ).toBeVisible({ timeout: 25000 });
+  await expect(page.locator('.discussion-checkpoint')).toHaveCount(0);
   const finishedResponse = await request.get(
     `/api/v1/discussions/${created.job_id}`,
   );
@@ -70,8 +69,13 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
     ),
   ).toBe(true);
   await page.reload();
+  // Finished: the checkpoint is gone and the result is shown (Perspectives
+  // when cases were generated, otherwise Claims & evidence).
+  await expect(page.locator('.discussion-checkpoint')).toHaveCount(0);
   await expect(
-    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+    page.getByRole('heading', {
+      name: /^(What does the evidence say\?|Compare the cases)$/,
+    }),
   ).toBeVisible();
   await page.screenshot({
     path: test.info().outputPath('paste-real-http.png'),

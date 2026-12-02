@@ -110,7 +110,7 @@ test('Claim starts on the earlier evidence loading screen without a preparation 
   await page
     .getByRole('button', { name: 'Analyze claim', exact: true })
     .click();
-  await expect(page.locator('.live-pending .pending-progress')).toBeVisible();
+  await expect(page.locator('.live-pending .checkpoint')).toBeVisible();
   await expect(
     page.getByRole('heading', {
       name: 'What does the evidence say?',
@@ -167,18 +167,16 @@ test('running discussion stays on evidence, then one recovery leads to perspecti
     current.job_id,
   );
   await page.goto('/');
+  // Before the evidence record exists, Claims & evidence shows the screening scene.
   await expect(
     page.getByRole('heading', {
-      name: 'What does the evidence say?',
+      name: 'Checking the discussion…',
       exact: true,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole('heading', {
-      name: 'Analyzing the discussion',
-      exact: true,
-    }),
-  ).toBeVisible();
+    page.getByRole('region', { name: 'Discussion screening' }),
+  ).toContainText('Identifying statements · Main post');
   current = paused;
   await page.reload();
   await expect(

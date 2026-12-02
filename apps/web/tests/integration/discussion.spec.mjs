@@ -5,28 +5,29 @@ test('production discussion routes persist source evidence, complete controlled 
 }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
-  await page
-    .getByRole('button', { name: 'Enter separately', exact: true })
-    .click();
   await expect(
     page.getByText('Live discussion service enabled', { exact: true }),
   ).toBeVisible();
   await page
-    .getByLabel('Main post text', { exact: true })
-    .fill('UNRATE rose from January 2019 to June 2019.');
-  await page.getByRole('button', { name: 'Add comment', exact: true }).click();
-  await page
-    .getByLabel('Comment 1 author', { exact: true })
-    .fill('Participant B');
-  await page
-    .getByLabel('Comment 1 text', { exact: true })
-    .fill('I favor prioritizing employment.');
+    .getByLabel('Paste the post and comments')
+    .fill(
+      'Post author: UNRATE rose from January 2019 to June 2019.\n\nParticipant B: I favor prioritizing employment.',
+    );
   await page
     .getByRole('button', { name: 'Analyze live discussion', exact: true })
     .click();
+  // Finished: the checkpoint is gone and the result is shown (Perspectives
+  // when cases were generated, otherwise Claims & evidence).
   await expect(
-    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+    page.getByRole('heading', {
+      name: /^(What does the evidence say\?|Compare the cases)$/,
+    }),
   ).toBeVisible({ timeout: 25000 });
+  await expect(page.locator('.discussion-checkpoint')).toHaveCount(0);
+  await page
+    .getByRole('navigation', { name: 'Discussion workflow' })
+    .getByRole('button', { name: 'Claims & evidence', exact: true })
+    .click();
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),
   ).toBeVisible();
@@ -47,9 +48,17 @@ test('production discussion routes persist source evidence, complete controlled 
     .getByRole('navigation', { name: 'Discussion workflow' })
     .getByRole('button', { name: 'Perspectives', exact: true })
     .click();
-  await expect(
-    page.getByRole('region', { name: 'Arbiter assessment' }),
-  ).toContainText('AI-generated interpretation');
+  const arbiter = page.getByRole('region', { name: 'Arbiter assessment' });
+  await expect(arbiter).toContainText(
+    'Offline fixture interpretation of the supplied contribution.',
+  );
+  await arbiter
+    .getByRole('button', { name: 'Read the full arbiter assessment' })
+    .click();
+  await expect(page.getByRole('dialog')).toContainText(
+    'AI-generated interpretation',
+  );
+  await page.keyboard.press('Escape');
   await page.screenshot({
     path: test.info().outputPath('discussion-real-http-perspectives.png'),
     fullPage: true,
@@ -57,8 +66,13 @@ test('production discussion routes persist source evidence, complete controlled 
   });
 
   await page.reload();
+  // Finished: the checkpoint is gone and the result is shown (Perspectives
+  // when cases were generated, otherwise Claims & evidence).
+  await expect(page.locator('.discussion-checkpoint')).toHaveCount(0);
   await expect(
-    page.getByRole('heading', { name: 'Analysis complete', exact: true }),
+    page.getByRole('heading', {
+      name: /^(What does the evidence say\?|Compare the cases)$/,
+    }),
   ).toBeVisible();
   await page.screenshot({
     path: test.info().outputPath('discussion-real-http.png'),
@@ -68,8 +82,8 @@ test('production discussion routes persist source evidence, complete controlled 
   await page
     .getByRole('button', { name: 'Edit discussion and start a new job' })
     .click();
-  await expect(page.getByLabel('Main post text', { exact: true })).toHaveValue(
-    'UNRATE rose from January 2019 to June 2019.',
+  await expect(page.getByLabel('Paste the post and comments')).toHaveValue(
+    'Post author: UNRATE rose from January 2019 to June 2019.\n\nParticipant B: I favor prioritizing employment.',
   );
   await expect(
     page.getByRole('heading', { name: 'Every contribution', exact: true }),

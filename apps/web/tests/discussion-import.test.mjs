@@ -2,12 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  chatSegments,
   countTokens,
   parseDiscussion,
   rawProblem,
   reviewedRequest,
-  splitSource,
-  mergeNext,
   tokenProblem,
 } from '../features/input/discussion-import.ts';
 import { isDiscussionRequest } from '../api/discussion-contracts.ts';
@@ -106,28 +105,6 @@ test('excluding a referenced reply or changing the main post cannot silently rep
   );
 });
 
-test('split and merge preserve text and raw provenance without inventing the second author', () => {
-  const rows = parseDiscussion('Alex: First 😊. Second.');
-  const split = splitSource(rows, 'post', 9, 'split_1');
-  assert.equal(split.length, 2);
-  assert.equal(split[0].text, 'First 😊.');
-  assert.equal(split[1].text, 'Second.');
-  assert.equal(split[1].author, 'Unnamed contributor');
-  assert.deepEqual(split[1].origins, rows[0].origins);
-  assert.equal(splitSource(rows, 'post', 0, 'split_1'), rows);
-  const merged = mergeNext(split, 'post');
-  assert.equal(merged[0].text, 'First 😊.\n\nSecond.');
-  assert.equal(merged[0].author, 'Unnamed contributor');
-  split[1].included = false;
-  assert.throws(() => mergeNext(split, 'post'), /inclusion/);
-});
-
-test('merging a source that other comments reply to requires explicit correction', () => {
-  const rows = parseDiscussion('A: First.\nB: Second.\nC: Third.');
-  rows[2].reply_to = rows[1].id;
-  assert.throws(() => mergeNext(rows, 'post'), /Change replies/);
-});
-
 test('raw bounds reject without truncation and selected classifier bounds are checked independently', () => {
   const raw = '😀'.repeat(16385);
   assert.match(rawProblem(raw), /64 KB/);
@@ -157,4 +134,32 @@ test('token counting matches production lexical semantics including Unicode and 
   );
   assert.equal(countTokens('é e\u0301 中文 😊'), 5);
   assert.equal(countTokens('a\u001cb\u0085c\ufeffd'), 5);
+});
+
+test('chat segments mark each contribution and its name exactly as typed', () => {
+  const raw =
+    'The original post, unlabeled.\n\nAlex: I agree.\nStill Alex.\n\n**Sam**:  I see it differently.';
+  const segments = chatSegments(raw);
+  assert.deepEqual(
+    segments?.map((s) => [s.author, raw.slice(s.start, s.end)]),
+    [
+      ['', 'The original post, unlabeled.'],
+      ['Alex', 'Alex: I agree.\nStill Alex.'],
+      ['Sam', '**Sam**:  I see it differently.'],
+    ],
+  );
+  assert.deepEqual(
+    segments?.map((s) => raw.slice(s.start, s.labelEnd)),
+    ['', 'Alex:', '**Sam**:'],
+  );
+  // Every non-empty text is drawn as a chat, split as it will be submitted:
+  // unlabeled blank-line paragraphs are separate, nameless contributions.
+  assert.equal(chatSegments('Alex: Only one so far.')?.length, 1);
+  assert.deepEqual(
+    chatSegments('Prices rose.\n\nI disagree.')?.map((s) => s.author),
+    ['', ''],
+  );
+  assert.equal(chatSegments('Just one paragraph.')?.[0].labelEnd, 0);
+  assert.equal(chatSegments(''), null);
+  assert.equal(chatSegments('   '), null);
 });

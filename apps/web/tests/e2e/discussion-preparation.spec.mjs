@@ -204,9 +204,9 @@ test('system failures with no questions open the approved evidence cards', async
   await expect(
     page.getByRole('heading', { name: 'What does the evidence say?' }),
   ).toBeVisible();
-  await expect(
-    page.locator('.discussion-contribution.source-card'),
-  ).toHaveCount(current.result.sources.length);
+  await expect(page.locator('.discussion-contribution')).toHaveCount(
+    current.result.sources.length,
+  );
   await expect(
     page
       .locator('.preparation-summary')

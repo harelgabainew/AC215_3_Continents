@@ -8,6 +8,7 @@ import {
   sourceStatementChecks,
   evidenceCoverage,
   contributionCheckSummary,
+  contributionGaps,
 } from '../features/evidence/coverage.ts';
 import { classificationTags } from '../features/discussion/classification-tags.ts';
 import { classification, discussionJob } from './discussion-fixtures.mjs';
@@ -120,12 +121,73 @@ test('empty, pending, failed and finished nonfactual contributions remain distin
     contributionCheckSummary(source),
     'Factual analysis unavailable',
   );
+  // The service marks a source partial when any classifier choice is below
+  // its threshold. An uncertain tag leaves a question with no claims intact.
   source.status = 'partial';
+  source.classification = {
+    ...source.classification,
+    status: 'partial',
+    uncertainties: ['classification:stance: low_selected_probability'],
+  };
+  assert.equal(
+    contributionCheckSummary(source),
+    'No factual assertion extracted',
+  );
+  assert.doesNotMatch(render({ sources: [source] }), /not fully analyzed/);
+  // Unsure how many claims it makes: then the extraction itself needs review.
+  source.classification.uncertainties.push(
+    'classification:count: low_selected_probability',
+  );
   assert.equal(contributionCheckSummary(source), 'Extraction needs review');
   assert.match(
     render({ sources: [source] }),
     /No extracted statements are available/,
   );
+});
+test('classifier confidence alone is not an analysis gap; unresolved checks are', () => {
+  // Every claim bound and checked, but one span boundary choice was below the
+  // classifier threshold, so the service reported the source as partial.
+  const source = discussionJob().result.sources[0];
+  source.status = 'partial';
+  source.classification = {
+    ...source.classification,
+    status: 'partial',
+    uncertainties: ['spans:end_2: low_selected_probability'],
+  };
+  source.analysis.argument.status = 'partial';
+  const checked = contributionGaps(source);
+  assert.equal(checked.incomplete, false);
+  assert.equal(checked.unresolved, 0);
+  assert.equal(checked.extractionReview, false);
+  // A claim that needs clarification under uncertain extraction is flagged.
+  const execution = source.analysis.executions[0];
+  execution.status = 'needs_clarification';
+  source.analysis.claim_results = source.analysis.claim_results.filter(
+    (fact) => fact.claim.claim_id !== execution.result_id,
+  );
+  execution.result_id = null;
+  const unresolved = contributionGaps(source);
+  assert.equal(unresolved.clarification, 1);
+  assert.equal(unresolved.extractionReview, true);
+  assert.equal(unresolved.incomplete, false);
+  // Unattributed statements outside numerical verification are not gaps.
+  const opinion = discussionJob().result.sources[0];
+  opinion.mentions = opinion.mentions.map((m) => ({
+    ...m,
+    binding_status: 'unmatched',
+    statement_id: null,
+  }));
+  opinion.analysis.executions.forEach((e) => {
+    e.status = 'skipped';
+    e.result_id = null;
+  });
+  opinion.analysis.claim_results = [];
+  assert.equal(contributionGaps(opinion).unresolved, 0);
+  // A check that could not run, and a recorded error, are.
+  source.analysis.executions[0].status = 'provider_error';
+  assert.equal(contributionGaps(source).unavailable, 1);
+  source.error_code = 'RECOVERY_UNAVAILABLE';
+  assert.equal(contributionGaps(source).incomplete, true);
 });
 test('provider failure and skipped executions have their own counts and are not clarification', () => {
   const response = structuredClone(examples['ARG-006']);

@@ -1,0 +1,764 @@
+/*
+ * Claim screening: the Single claim loading scene
+ * (features/workspace/checkpoint). The stage uses the scene's 740 × 300
+ * coordinate system, so the HTML claim card is placed in scene units.
+ *
+ * Timeline: a 3 s entrance (card arrives, officer looks and adjusts the
+ * glasses, card enters the scanner) runs once. Loops start at 3 s and never
+ * replay the entrance: the beam, X-ray objects (15 s), the officer routine
+ * (24 s: note, head tilt, magnifier, note) and the checklist (36 s).
+ * Reduced motion removes every animation (globals.css); resting styles below
+ * form the static scene.
+ */
+.checkpoint {
+  --cp-accent: #138a84;
+  width: min(92%, 960px);
+  margin: 0 auto;
+  padding: 16px 22px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.checkpoint-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #566273;
+  font-size: 0.7rem;
+  font-weight: 550;
+  letter-spacing: 0.055em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.checkpoint-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cp-accent);
+  animation: cp-pulse 2.4s ease-in-out infinite;
+}
+.checkpoint-frame {
+  container: cp-frame / inline-size;
+  max-width: 740px;
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(#f8fafb, #f1f4f6);
+}
+.checkpoint-stage {
+  container: cp-stage / inline-size;
+  position: relative;
+  aspect-ratio: 740 / 300;
+}
+.checkpoint-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.checkpoint-layer text {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+/* Boarding-pass card holding the submitted claim; resting inside the scanner. */
+.checkpoint-card {
+  --u: calc(100cqw / 740);
+  position: absolute;
+  left: calc(100% * 280 / 740);
+  top: calc(100% * 134 / 300);
+  width: calc(100% * 232 / 740);
+  height: calc(100% * 110 / 300);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--u) * 30);
+  overflow: hidden;
+  border: 1px solid #cfd6dd;
+  border-radius: calc(var(--u) * 5);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(29 35 43 / 8%);
+  transform-origin: 50% 100%;
+  animation: cp-card-arrive 3s both;
+}
+.checkpoint-card-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: calc(var(--u) * 3);
+  padding: calc(var(--u) * 8) calc(var(--u) * 10) calc(var(--u) * 6)
+    calc(var(--u) * 11);
+}
+.checkpoint-card-label {
+  color: #566273;
+  font-size: max(7.5px, calc(var(--u) * 9));
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.checkpoint-card-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #242b36;
+  font-size: max(10px, calc(var(--u) * 12.6));
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.checkpoint-card-stub {
+  display: block;
+  padding: calc(var(--u) * 10) calc(var(--u) * 8);
+  border-left: 1.5px dashed #cfd6dd;
+}
+.checkpoint-card-stub > span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    #3a414b 0 1.5px,
+    transparent 1.5px 3.5px,
+    #3a414b 3.5px 4.5px,
+    transparent 4.5px 6px,
+    #3a414b 6px 8.5px,
+    transparent 8.5px 10px
+  );
+  opacity: 0.75;
+}
+.checkpoint-caption {
+  max-width: 52ch;
+  min-height: 3em;
+  margin: 14px auto 0;
+  color: #4d545c;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-align: center;
+  animation: cp-caption-in 450ms var(--ease) both;
+}
+.checkpoint-caption.is-leaving {
+  animation: cp-caption-out 350ms var(--ease) both;
+}
+
+/* Narrow screens: crop the empty left of the scene and drop small details. */
+@container cp-frame (max-width: 560px) {
+  .checkpoint-stage {
+    width: calc(100% * 740 / 540);
+    margin-left: calc(-100% * 190 / 540);
+  }
+  .checkpoint-layer .cp-detail {
+    display: none;
+  }
+  .checkpoint-card-text {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+@media (max-width: 760px) {
+  .checkpoint {
+    padding: 13px 12px 14px;
+  }
+  .checkpoint-caption {
+    font-size: 0.92rem;
+  }
+}
+
+/* Resting poses (also the reduced-motion scene). */
+.checkpoint-layer .cp-beam {
+  transform: translateX(118px);
+}
+.checkpoint-layer .cp-xray {
+  opacity: 0;
+}
+.checkpoint-layer .cp-xray-percent {
+  opacity: 1;
+}
+.checkpoint-layer :is(.cp-magnifier, .cp-list) {
+  opacity: 0;
+}
+.checkpoint-layer .cp-note {
+  stroke-dasharray: 10;
+  stroke-dashoffset: 10;
+}
+.checkpoint-layer :is(.cp-arm-entry, .cp-arm-routine) {
+  transform-origin: 666px 166px;
+}
+.checkpoint-layer .cp-head {
+  transform-origin: 640px 156px;
+}
+.checkpoint-layer .cp-curtain {
+  transform-origin: 274px 72px;
+}
+.checkpoint-layer :is(.cp-lens, .cp-q, .cp-percent-glyph, .cp-list-drop) {
+  transform-box: fill-box;
+}
+.checkpoint-layer :is(.cp-lens, .cp-q) {
+  transform-origin: center;
+}
+.checkpoint-layer .cp-percent-glyph {
+  transform-origin: 50% 100%;
+}
+.checkpoint-layer .cp-list-drop {
+  transform-origin: 50% 0;
+}
+.checkpoint-layer .cp-list-floor {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+}
+
+/* Entrance, once. */
+.checkpoint-layer .cp-belt-surface {
+  animation: cp-belt-run 3s both;
+}
+.checkpoint-layer .cp-curtain {
+  animation: cp-curtain 3s both;
+}
+.checkpoint-layer .cp-pupils-entry {
+  animation: cp-look-entry 3s both;
+}
+.checkpoint-layer .cp-arm-entry {
+  animation: cp-adjust 3s both;
+}
+.checkpoint-layer .cp-glasses {
+  animation: cp-glasses-push 3s both;
+}
+.checkpoint-layer .cp-beam-wrap {
+  animation: cp-fade-in 500ms 2.7s both;
+}
+
+/* Inspection loops, from 3 s. */
+.checkpoint-layer .cp-light {
+  animation: cp-pulse 2.4s ease-in-out infinite;
+}
+.checkpoint-layer .cp-beam {
+  animation: cp-beam 3.4s 3s ease-in-out infinite alternate both;
+}
+.checkpoint-layer .cp-xray {
+  animation: cp-xray 15s infinite both;
+}
+.checkpoint-layer .cp-q {
+  animation: cp-question 15s infinite both;
+}
+.checkpoint-layer :is(.cp-xray-cherry, .cp-xray-cherry .cp-q) {
+  animation-delay: 3.4s;
+}
+.checkpoint-layer :is(.cp-xray-percent, .cp-xray-percent .cp-q) {
+  animation-delay: 8.4s;
+}
+.checkpoint-layer :is(.cp-xray-chart, .cp-xray-chart .cp-q) {
+  animation-delay: 13.4s;
+}
+.checkpoint-layer .cp-percent-glyph {
+  animation: cp-search 1.6s ease-in-out infinite alternate;
+}
+.checkpoint-layer .cp-arm-routine {
+  animation: cp-arm-routine 24s 3s infinite both;
+}
+.checkpoint-layer .cp-pen {
+  animation: cp-pen 24s 3s infinite both;
+}
+.checkpoint-layer .cp-magnifier {
+  animation: cp-magnifier 24s 3s infinite both;
+}
+.checkpoint-layer .cp-lens {
+  animation: cp-lens 24s 3s infinite both;
+}
+.checkpoint-layer .cp-note {
+  animation: cp-note 24s 3s infinite both;
+}
+.checkpoint-layer .cp-pupils-routine {
+  animation: cp-look-routine 24s 3s infinite both;
+}
+.checkpoint-layer .cp-head {
+  animation: cp-head 24s 3s infinite both;
+}
+.checkpoint-layer .cp-brows {
+  animation: cp-brows 24s 3s infinite both;
+}
+.checkpoint-layer .cp-list {
+  animation: cp-list 36s 14s infinite both;
+}
+.checkpoint-layer .cp-list-drop {
+  animation: cp-list-drop 36s 14s infinite both;
+}
+.checkpoint-layer .cp-list-floor {
+  animation: cp-list-floor 36s 14s infinite both;
+}
+
+@keyframes cp-card-arrive {
+  0% {
+    transform: translateX(-224.14%);
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  34% {
+    transform: translateX(-116.38%) rotate(1.8deg);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: translateX(-116.38%) rotate(-0.7deg);
+  }
+  45%,
+  62% {
+    transform: translateX(-116.38%) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+}
+@keyframes cp-belt-run {
+  0% {
+    stroke-dashoffset: 0;
+    animation-timing-function: cubic-bezier(0.22, 0.8, 0.3, 1);
+  }
+  34%,
+  62% {
+    stroke-dashoffset: -250;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  100% {
+    stroke-dashoffset: -520;
+  }
+}
+@keyframes cp-curtain {
+  0%,
+  66% {
+    transform: rotate(0deg);
+  }
+  74%,
+  88% {
+    transform: rotate(-14deg);
+  }
+  95% {
+    transform: rotate(4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes cp-look-entry {
+  0%,
+  6% {
+    transform: translate(1.5px, 0);
+  }
+  16%,
+  30% {
+    transform: translate(-1.4px, 1.8px);
+  }
+  36%,
+  52% {
+    transform: translate(0.6px, -0.4px);
+  }
+  72%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes cp-adjust {
+  0%,
+  30% {
+    transform: rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  38%,
+  47% {
+    transform: rotate(152deg) scale(0.82);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  57%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+@keyframes cp-glasses-push {
+  0%,
+  39% {
+    transform: translateY(0);
+  }
+  42% {
+    transform: translateY(-2.6px);
+  }
+  45% {
+    transform: translateY(-1px);
+  }
+  47%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes cp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes cp-beam {
+  from {
+    transform: translateX(-120px);
+  }
+  to {
+    transform: translateX(120px);
+  }
+}
+@keyframes cp-xray {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  5%,
+  24% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  29%,
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+@keyframes cp-question {
+  0%,
+  6% {
+    transform: scale(0);
+  }
+  8% {
+    transform: scale(1.2);
+  }
+  9.5%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cp-search {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+/* 24 s routine: note 0–3 s, head tilt 5–7 s, magnifier 9–13 s, note 16–18.5 s,
+   tilt the other way 20–22 s. */
+@keyframes cp-arm-routine {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  2.1% {
+    transform: rotate(64deg);
+  }
+  4% {
+    transform: rotate(60deg);
+  }
+  5.5% {
+    transform: rotate(65deg);
+  }
+  7% {
+    transform: rotate(61deg);
+  }
+  8.5%,
+  10.8% {
+    transform: rotate(64deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  12.9%,
+  37.5% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  40.4%,
+  52% {
+    transform: rotate(108deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  55%,
+  66.7% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  68.8% {
+    transform: rotate(64deg);
+  }
+  70.5% {
+    transform: rotate(60deg);
+  }
+  72% {
+    transform: rotate(65deg);
+  }
+  73.5% {
+    transform: rotate(61deg);
+  }
+  75% {
+    transform: rotate(64deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  77.1%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes cp-pen {
+  0%,
+  36.5% {
+    opacity: 1;
+  }
+  37.5%,
+  54.5% {
+    opacity: 0;
+  }
+  55.5%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes cp-magnifier {
+  0%,
+  37% {
+    opacity: 0;
+  }
+  38.5%,
+  53.5% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes cp-lens {
+  0%,
+  42% {
+    transform: scale(1);
+  }
+  45%,
+  49% {
+    transform: scale(1.3);
+  }
+  51.5%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cp-note {
+  0%,
+  2.5% {
+    stroke-dashoffset: 10;
+    opacity: 1;
+  }
+  10%,
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  53% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  54% {
+    stroke-dashoffset: 10;
+    opacity: 0;
+  }
+  55%,
+  69% {
+    stroke-dashoffset: 10;
+    opacity: 1;
+  }
+  76%,
+  96% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  99%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes cp-look-routine {
+  0%,
+  1% {
+    transform: translate(0, 0);
+  }
+  3%,
+  10% {
+    transform: translate(-0.8px, 2.6px);
+  }
+  12.5%,
+  38% {
+    transform: translate(0, 0);
+  }
+  40.5%,
+  52% {
+    transform: translate(-1.6px, 0.2px);
+  }
+  54.5%,
+  67% {
+    transform: translate(0, 0);
+  }
+  69%,
+  75% {
+    transform: translate(-0.8px, 2.6px);
+  }
+  77.5%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes cp-head {
+  0%,
+  20.8% {
+    transform: rotate(0deg);
+  }
+  23%,
+  27% {
+    transform: rotate(-7deg);
+  }
+  29.2%,
+  83.3% {
+    transform: rotate(0deg);
+  }
+  85.4%,
+  89.6% {
+    transform: rotate(5deg);
+  }
+  91.7%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes cp-brows {
+  0%,
+  21% {
+    transform: translateY(0);
+  }
+  23%,
+  27% {
+    transform: translateY(-1.8px);
+  }
+  29%,
+  100% {
+    transform: translateY(0);
+  }
+}
+/* 36 s cycle: the checklist unrolls to the floor, waits, then rolls back up. */
+@keyframes cp-list {
+  0%,
+  19% {
+    opacity: 1;
+  }
+  19.5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes cp-list-drop {
+  0% {
+    transform: scaleY(0);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  3.2%,
+  16% {
+    transform: scaleY(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4);
+  }
+  19%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes cp-list-floor {
+  0%,
+  2.8% {
+    transform: scaleX(0);
+  }
+  4.4%,
+  15.6% {
+    transform: scaleX(1);
+  }
+  16.6%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes cp-caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cp-caption-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+/*
+ * Handoff to results (checkpoint/handoff.ts), a view transition of about
+ * 0.6 s that starts the moment results arrive: the claim card leaves the
+ * scanner and settles as the argument quote, the scene fades out and the
+ * results rise in. Only active while <html> has .cp-handoff.
+ */
+.cp-handoff .checkpoint-card,
+.cp-handoff .argument-parent > blockquote {
+  view-transition-name: cp-claim;
+}
+.cp-handoff::view-transition-group(cp-claim) {
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+.cp-handoff::view-transition-old(cp-claim),
+.cp-handoff::view-transition-new(cp-claim) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+}
+/* The card shrinks to the quote's first line and fades just before the text appears. */
+.cp-handoff::view-transition-old(cp-claim) {
+  animation: cp-vt-out 200ms 160ms ease-in both;
+}
+.cp-handoff::view-transition-new(cp-claim) {
+  animation: cp-vt-in 320ms 340ms ease-out both;
+}
+/* The scene clears before the results rise, so the two headings never overlap. */
+.cp-handoff::view-transition-old(root) {
+  animation: cp-vt-out 180ms ease-out both;
+}
+.cp-handoff::view-transition-new(root) {
+  animation: cp-vt-rise 440ms 170ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes cp-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes cp-vt-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cp-vt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

@@ -248,3 +248,35 @@ export function completedDiscussion() {
   }));
   return job;
 }
+
+/** A discussion as the paste box holds it: "Name: text" per contribution. */
+export const asText = (request) =>
+  [request.main_post, ...request.comments]
+    .map((s) => `${s.author}: ${s.text}`)
+    .join('\n\n');
+/** What the paste box submits for the fixture: no reply target or date set. */
+export function pastedRequest() {
+  const request = discussionRequest();
+  return {
+    ...request,
+    comments: request.comments.map((c) => ({ ...c, reply_to: null })),
+    reference_date: null,
+  };
+}
+/** A fixture job as the server creates it from the pasted request. */
+export function asPasted(job) {
+  const copy = structuredClone(job);
+  const request = pastedRequest();
+  copy.request = request;
+  copy.time_context = {
+    ...copy.time_context,
+    reference_date: copy.time_context.analyzed_at.slice(0, 10),
+    reference_source: 'submission',
+  };
+  const sources = new Map(
+    [request.main_post, ...request.comments].map((s) => [s.id, s]),
+  );
+  for (const record of copy.result?.sources ?? [])
+    record.source = sources.get(record.source.id);
+  return copy;
+}

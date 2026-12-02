@@ -5,6 +5,7 @@
 @import './composer.css';
 @import './discussion.css';
 @import './review.css';
+@import './checkpoint.css';
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

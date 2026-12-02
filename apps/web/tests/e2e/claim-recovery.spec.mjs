@@ -123,7 +123,7 @@ test('Claim checks first, recovers once on evidence, and preserves results acros
   await page
     .getByRole('button', { name: 'Analyze claim', exact: true })
     .click();
-  await expect(page.locator('.live-pending .pending-progress')).toBeVisible();
+  await expect(page.locator('.live-pending .checkpoint')).toBeVisible();
   expect(actions[0].body.evidence_first).toBe(true);
   current = { ...current, status: 'partial_evidence', analysis: partial };
   await expect(

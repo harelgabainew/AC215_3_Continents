@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  discussionDisplayStatus,
   discussionGaps,
   discussionStatusSummary,
   discussionStatusTitle,
+  failedStepsNotice,
 } from '../features/discussion/status-copy.ts';
 import { discussionJob, role } from './discussion-fixtures.mjs';
 
@@ -34,7 +36,11 @@ test('a partial job with every step done explains the incomplete results', () =>
     oppose: role('oppose', 'rejected'),
     arbiter: role('arbiter', 'rejected'),
   };
-  job.result.sources[1] = { ...job.result.sources[1], status: 'partial' };
+  job.result.sources[1] = {
+    ...job.result.sources[1],
+    status: 'partial',
+    error_code: 'RECOVERY_UNAVAILABLE',
+  };
   assert.deepEqual(discussionGaps(job), [
     '2 generated reports were not accepted',
     '1 contribution could only be partly analyzed',
@@ -43,6 +49,40 @@ test('a partial job with every step done explains the incomplete results', () =>
     discussionStatusSummary(job),
     /^Finished, but 2 generated reports were not accepted and 1 contribution could only be partly analyzed\./,
   );
+});
+
+test('low classifier confidence alone does not read as gaps; unresolved claims do', () => {
+  const job = discussionJob();
+  job.stages = job.stages.map((s) => ({ ...s, status: 'completed' }));
+  job.result.roles = {
+    support: role('support', 'completed'),
+    oppose: role('oppose', 'completed'),
+    arbiter: role('arbiter', 'completed'),
+  };
+  // The service marks every source partial when a classifier choice is unsure.
+  for (const source of job.result.sources) {
+    source.status = 'partial';
+    source.classification = {
+      ...source.classification,
+      status: 'partial',
+      uncertainties: ['classification:count: low_selected_probability'],
+    };
+  }
+  assert.deepEqual(discussionGaps(job), []);
+  assert.equal(discussionDisplayStatus(job), 'completed');
+  assert.equal(
+    discussionStatusSummary({ ...job, status: discussionDisplayStatus(job) }),
+    'Every step finished. Review the evidence below.',
+  );
+  const post = job.result.sources[0].analysis;
+  const execution = post.executions[0];
+  execution.status = 'needs_clarification';
+  post.claim_results = post.claim_results.filter(
+    (fact) => fact.claim.claim_id !== execution.result_id,
+  );
+  execution.result_id = null;
+  assert.deepEqual(discussionGaps(job), ['1 claim needs clarification']);
+  assert.equal(discussionDisplayStatus(job), 'partial');
 });
 
 test('a partial job without a known cause still says it finished', () => {
@@ -95,4 +135,20 @@ test('concurrent stages are described once per phase and terminal status wins', 
     discussionStatusSummary(job),
     /^The job stopped with an error\./,
   );
+});
+
+test('failed steps say why; the usage limit is named, not shown as a code', () => {
+  const job = discussionJob();
+  assert.equal(failedStepsNotice(job), null);
+  job.stages[0] = {
+    ...job.stages[0],
+    status: 'failed',
+    error_code: 'BUDGET_EXHAUSTED',
+  };
+  const limit = failedStepsNotice(job);
+  assert.match(limit.title, /daily usage limit/);
+  assert.match(limit.detail, /^1 step could not run/);
+  assert.match(limit.detail, /resets at 00:00 UTC/);
+  job.stages[0].error_code = 'JOB_DEADLINE';
+  assert.match(failedStepsNotice(job).detail, /JOB_DEADLINE/);
 });
