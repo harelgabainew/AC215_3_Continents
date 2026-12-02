@@ -133,17 +133,17 @@ def run_step(log, started_fields, body):
     return code
 
 
-def fuse_path(uri):
-    """Map gs://bucket/path (no trailing slash) to the Vertex FUSE mount."""
+def fuse_path(uri, name="runs_root"):
+    """Map gs://bucket/path (no trailing slash) to the Vertex FUSE mount; `name` labels errors."""
     if not isinstance(uri, str) or not uri.startswith("gs://") or uri.endswith("/"):
-        raise StepError("runs_root must look like gs://BUCKET/path with no trailing slash.",
-                        code="invalid_runs_root")
+        raise StepError(f"{name} must look like gs://BUCKET/path with no trailing slash.",
+                        code=f"invalid_{name}")
     bucket, _, rest = uri[len("gs://"):].partition("/")
     if not _BUCKET.fullmatch(bucket) or ".." in bucket or bucket.startswith("goog"):
-        raise StepError("runs_root has an invalid bucket name.", code="invalid_runs_root")
+        raise StepError(f"{name} has an invalid bucket name.", code=f"invalid_{name}")
     segments = rest.split("/") if rest else []
     if any(not _SEGMENT.fullmatch(s) or s in (".", "..") for s in segments):
-        raise StepError("runs_root has an invalid object path.", code="invalid_runs_root")
+        raise StepError(f"{name} has an invalid object path.", code=f"invalid_{name}")
     return "/".join([FUSE_ROOT, bucket, *segments])
 
 

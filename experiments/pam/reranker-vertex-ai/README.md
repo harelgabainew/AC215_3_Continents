@@ -2,7 +2,15 @@
 
 **Status: completed on Vertex AI · run by Pam · pipeline job `3861054446666514432`, November 12, 2026 (UTC).**
 All six training runs and the comparison succeeded. Every run is logged in W&B.
-This is an experiment: nothing here is deployed, and production keeps `series-reranker-v1`.
+
+**December 1, 2026: release automation added, not yet run in the cloud.** The pipeline
+now ends with an MRR@5 [gate](#release-gate-and-rag-releases) and, for full runs that
+pass it, a publish step that exports the best run to a releases bucket and starts
+a new RAG Cloud Run revision, which loads it without an image rebuild (opt-in per
+stack). Job `3861054446666514432` ran before these steps existed, so nothing has
+been published yet. The `dev` stack's configuration now enables the Cloud
+Scheduler trigger for a full run at 06:00 UTC on the 1st of every month; it takes
+effect at the next `pulumi up` of this stack ([Monthly schedule](#monthly-schedule)).
 
 Slides: [reranker-vertex-ai.pptx](reranker-vertex-ai.pptx) (3 slides with speaker notes).
 
@@ -125,7 +133,11 @@ The copy adds:
 - `--epochs` (default 3, his recipe);
 - `--device cpu|cuda`, which refuses to fall back to CPU silently;
 - `--image`, recorded in the manifest;
-- W&B logging.
+- W&B logging;
+- the dataset catalog check from Harel's trainer after `dc390b8`, which also
+  accepts the reranker catalog fingerprint. Without it, training stopped with
+  "Dataset catalog does not match the pinned catalog" once the stock/flow
+  classification changed the full catalog fingerprint.
 
 `train_crossencoder` is his function with two changes: an epoch count and
 `report_to=["wandb"]`. Everything else is imported unchanged from his
@@ -155,20 +167,31 @@ generated: never edit it by hand. The wiring mirrors the
 
 | Task | Runs | Machine | Image |
 |---|---|---|---|
+| `guard` | first; every other task waits for it | 1 vCPU, 2 GB | CPU image |
 | `train-cpu` ×3 | `cpu-3ep`, `cpu-6ep`, `cpu-3ep-repeat` | 8 vCPU, 16 GB | `reranker-cpu@sha256:c01cc1ee…` |
 | `train-gpu` ×3 | `gpu-3ep`, `gpu-6ep`, `gpu-3ep-repeat` | 4 vCPU, 15 GB, 1× `NVIDIA_TESLA_T4` | `reranker-gpu@sha256:d849429c…` |
 | `compare` | after all six | 1 vCPU, 2 GB | CPU image |
+| `gate` | after `compare` | 1 vCPU, 2 GB | CPU image |
+| `publish` | after `gate`, only when its decision is `publish` | 1 vCPU, 2 GB | CPU image |
 
 Pipeline job settings:
 - **Parameters:** `runs_root` (the bucket's `runs/`), `wandb_secret` (the Secret
-  Manager version) and `run_kind` (`smoke` = 4 queries per run, `full`).
+  Manager version), `run_kind` (`smoke` = 4 queries per run, `full`), and for the
+  release steps `releases_root` (the releases bucket), `min_mrr_gain` (default 0)
+  `rag_service` (`projects/P/locations/R/services/S`) and `rag_url` (its origin);
+  both empty = publish only.
 - **Service account:** `reranker-training@<project>`, with only these grants:
   - Vertex AI User;
   - Logs Writer;
-  - object admin on the bucket;
+  - object admin on the runs bucket and on the releases bucket;
   - reader on the image repository;
   - accessor on the W&B secret;
-  - `actAs` on itself.
+  - `actAs` on itself;
+  - with `ragStack` set, on the RAG service only: Cloud Run Developer (to change
+    its template label) and Invoker (to read `/ready`), plus Service Account User
+    on the RAG runtime account, which Cloud Run requires to update a service
+    that runs as it. Developer lets this account change the RAG service's
+    settings, not only restart it.
 - **Caching:** off, so every submission trains again.
 - **Outputs:** written through Cloud Storage FUSE.
 
@@ -184,7 +207,13 @@ The exact submitted job, including images and machine specs, is recorded in
 - the service account and its role bindings;
 - the W&B secret;
 - the uploaded pipeline spec, with the image digests substituted in;
-- a paused Cloud Scheduler job that submits `pipelineJobs.create`.
+- a Cloud Scheduler job that submits `pipelineJobs.create` with the runtime
+  parameters (including `rag_service` and `rag_url` from `ragStack`, if set). Its
+  cron is `schedule` (default `0 6 1 * *`: 06:00 UTC on the 1st of every month)
+  in `timeZone`. It is paused unless the stack sets `paused: false`; the
+  committed `dev` stack does, so dev runs monthly (see [Monthly schedule](#monthly-schedule));
+- a private, versioned releases bucket (`<project>-reranker-releases`, output
+  `releasesRoot`) that the RAG service reads.
 
 ### What pins a run
 
@@ -223,12 +252,64 @@ pulumi stack select dev                     # or: pulumi stack init dev && pulum
 pulumi config set --secret wandbApiKey      # prompts; paste the key
 pulumi config set runKind smoke             # smoke first: all six runs + compare on 4 queries each
 pulumi up                                   # builds and pushes both images (the GPU image is ~13 GB unpacked)
-eval "$(pulumi stack output runCommand)"    # resumes the scheduler job, runs it once, pauses it again
+eval "$(pulumi stack output runCommand)"    # runs the scheduler job once now (see below)
 pulumi config set runKind full && pulumi up # then the full comparison
 eval "$(pulumi stack output runCommand)"
 ```
 
-Each `runCommand` creates a new Vertex pipeline job. To follow it:
+`runCommand` for a paused job resumes it, runs it once and pauses it again (Cloud
+Scheduler refuses to run a paused job). For an active job it only runs it, so an
+on-demand run never switches the monthly schedule off.
+
+#### Monthly schedule
+
+The `dev` stack sets `paused: false` and `runKind: full`, so after `pulumi up`
+Cloud Scheduler submits a full pipeline job at 06:00 UTC on the 1st of every
+month (output `schedule`). Each run trains all six runs again (about 1 h 45 min;
+see the cost note under [Limitations](#limitations)) and, if the gate passes,
+publishes a release. Vertex names each job, so runs never share a directory,
+and the [guard](#one-job-at-a-time) stops a run that starts while another is
+still active. Scheduler
+retries are off (a retried POST would start a duplicate run).
+
+```bash
+pulumi config set schedule "0 6 1 * *"      # default; any cron in timeZone (default Etc/UTC)
+pulumi config set paused true && pulumi up  # stop the monthly runs; runCommand still works
+pulumi stack output schedule                # "0 6 1 * * Etc/UTC" or "paused (on demand only)"
+```
+
+This change is in the stack configuration only; the schedule exists in Google
+Cloud after the next `pulumi up` of this stack (no CI job deploys it).
+
+#### One job at a time
+
+[`guard.py`](vertexpipeline/reranker_pipeline_steps/guard.py) is the pipeline's
+first task; the six training runs wait for it. It reads its own job through the
+Vertex AI API for the pipeline name and create time, lists the project's jobs of
+that pipeline in the region (`pipeline_name` filter), and fails with
+`pipeline_already_running` (ERROR) when another job that has not succeeded,
+failed or been cancelled was created earlier; equal create times go to the lower
+job ID. So of any overlapping jobs, from the schedule, `runCommand` or a manual
+submission, only the oldest trains and publishes. A blocked job costs one small
+CPU task.
+- Every job exists in Vertex before its first task runs, so of two jobs started
+  together the later one always sees the earlier one; they cannot both stop or
+  both continue.
+- There is no lock to release. A crashed or cancelled job stops counting once
+  Vertex marks it finished. A job stuck in a non-final state blocks later runs
+  until it is cancelled; each blocked run names it in its error.
+- It fails closed: if the job list cannot be read after three attempts (403,
+  repeated 5xx or network errors), the step fails with `guard_unavailable` and
+  nothing trains.
+- The pipeline account's Vertex AI User role includes listing and reading
+  pipeline jobs; no grant was added. The `pipeline_name` filter and the
+  `{{$.pipeline_job_resource_name}}` placeholder have not been run on Vertex yet.
+
+```bash
+gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.error_code="pipeline_already_running"' --project <project> --limit 10
+```
+
+Each `runCommand` or scheduled run creates a new Vertex pipeline job. To follow it:
 - **Vertex AI → Pipelines** in the console, for the graph and step logs;
 - **W&B → project `reranker-vertex-ai`**, for live curves (group = job ID);
 - Cloud Logging, for the steps' JSON events:
@@ -249,7 +330,137 @@ gs://<project>-reranker-vertex-ai/runs/<pipeline job>/<run>/
     training_negatives.jsonl
     crossencoder/{training.json,model/}
 gs://<project>-reranker-vertex-ai/runs/<pipeline job>/comparison/{comparison.json,comparison.md}
+gs://<project>-reranker-vertex-ai/runs/<pipeline job>/gate/gate.json            # per-run MRR@5 gain, candidate, decision
+gs://<project>-reranker-releases/cross-encoder-<16 hex>/                      # RAG-format export: 7 model files + manifest.json
+gs://<project>-reranker-releases/published/<pipeline job>.json                  # what that job published
+gs://<project>-reranker-releases/current.json                                   # the release the RAG service loads
 ```
+
+### Release gate and RAG releases
+
+[`gate.py`](vertexpipeline/reranker_pipeline_steps/gate.py) runs after `compare`:
+- **Fails** when any of the six runs has MRR@5 after training that is not more
+  than `min_mrr_gain` above its MRR@5 before training. It logs `gate_failed` and
+  `step_failed` at ERROR severity with error code `mrr_not_improved`, writes
+  `gate.json` with `decision: blocked`, and the pipeline job fails before publish.
+- **Passes** otherwise. The candidate is the run with the highest MRR@5 after
+  training; ties go to the first run in [`runs.py`](vertexpipeline/reranker_pipeline_steps/runs.py),
+  so CPU runs are preferred. Full runs get decision `publish`.
+- **Smoke runs never fail it.** They train and evaluate on four queries, so a run
+  whose queries are already ranked first cannot gain. The gate records the gains,
+  logs `gate_smoke_below_threshold` at WARNING for runs at or below the
+  threshold, and writes `skip_smoke`; smoke runs never publish.
+
+To find failed gates:
+
+```bash
+gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.error_code="mrr_not_improved"' --project <project> --limit 10
+```
+
+[`publish.py`](vertexpipeline/reranker_pipeline_steps/publish.py) then:
+1. checks the candidate's `model.safetensors` against the SHA-256 in its manifest
+   and in `gate.json`;
+2. exports it with [`export_reranker.export`](../../../ml/src/antagonist_ml/training/export_reranker.py),
+   the exporter behind the approved `series-reranker-v1`. It refuses runs whose
+   catalog, document version or embedding revision do not match the current
+   retrieval policy (error code `export_refused`) and writes the manifest the RAG
+   service validates;
+3. writes `published/<job>.json` with `status: pending`, then `current.json`
+   last, and updates the record's `status` with the outcome: `published` (no RAG
+   service), `confirmed`, `rejected`, `revision_failed`, `revision_unknown` or
+   `unconfirmed`. Only `published` and `confirmed` records are rollback targets;
+4. rolls the RAG service onto the release (when `rag_service` is set), described next.
+
+`current.json` is `{"schema": 1, "model_version", "manifest_sha256", "prefix",
+"files", "pipeline_job", "candidate", "mrr_at_5_before", "mrr_at_5_after",
+"published_at"}`. Exports are immutable: publishing the same weights again reuses
+the existing `<model_version>/` only if its files match its manifest.
+
+**How the RAG service picks it up: a new Cloud Run revision.** Every RAG instance
+loads `current.json` once when it starts. The publish step therefore starts a new
+revision:
+1. It reads the RAG service through the Cloud Run Admin API v2, sets the template
+   label `reranker-publish` to the pipeline job name and writes the service back
+   with its `etag` (a concurrent change, such as a `pulumi up`, makes this fail
+   instead of being overwritten). A template change creates a revision.
+2. Cloud Run starts it; its instances load the release before they pass the
+   startup probe (retrying transient Cloud Storage errors a few times). Traffic
+   moves only then, and requests already running on the old revision finish. All
+   instances change, including the `minInstances` warm one. The step polls the
+   service until the new revision is the latest ready one (up to 15 minutes); a
+   429, 5xx or network error on one poll is retried.
+3. **Verification:** it reads `GET <rag_url>/ready` with an ID token (fetched on
+   each attempt). `/ready` reports `reranker.release.revision`, the Cloud Run
+   revision (`K_REVISION`) whose startup check produced the answer. Only the new
+   revision's answer counts: an old instance's answer, a 503 or a token error is
+   asked again, up to 6 times.
+
+Outcomes:
+- **Confirmed:** the new revision reports the published `manifest_sha256`:
+  `rag_release_confirmed`, with the revision name.
+- **Revision failed:** the label write was refused (for example a 409 from a
+  concurrent `pulumi up`) or Cloud Run reports the new revision failed. The old
+  revision keeps serving the previous release, so the step restores the previous
+  `current.json`, logs `rag_revision_not_ready` and fails with `rag_revision_failed`.
+- **Revision state unknown:** no ready revision after 15 minutes
+  (`rag_revision_timeout`) or the API refused a poll (`rag_revision_unknown`).
+  The revision may still come up, and its instances have already read the new
+  `current.json`, so the step keeps it and fails. Check the revision in the
+  console before acting.
+- **Rejected:** the new revision reports that the release itself is unusable
+  (`invalid_pointer`, `manifest_hash_mismatch`, `artifact_rejected`,
+  `pointer_mismatch` or `release_too_large`) and fell back to the image's model.
+  The step restores the previous `current.json`, starts one more revision (label
+  `<job>-restore`) so instances reload the previous release, logs
+  `rag_release_rejected` at ERROR and fails. For a first release there is nothing
+  to restore: `current.json` is removed and no extra revision is started.
+- **Unconfirmed:** after 6 attempts the new revision has not reported the release
+  (a transient load error such as `network_error`, `/ready` unavailable, or only
+  old instances answering), or `/ready` answered 401/403/404: the step fails with
+  `rag_verify_failed` and keeps `current.json`, which the next instance start loads.
+
+`current.json` is read and written through the FUSE mount with no generation
+precondition. Two publish steps cannot overlap because of the
+[one-job-at-a-time guard](#one-job-at-a-time).
+
+**Pulumi drift.** The RAG stack ignores changes to the `reranker-publish` label
+(`ignoreChanges`), so `pulumi refresh`/`preview` do not plan to remove it. A later
+Pulumi update of the service's template starts another revision; it loads the
+same `current.json`, so it cannot roll the model back.
+
+To turn it on:
+1. In `services/rag_api/pulumi`: `pulumi config set rerankerReleaseUri <this stack's releasesRoot>`,
+   then `pulumi up`.
+2. Here: `pulumi config set ragStack <organization>/antagonist-rag/dev` and `pulumi up`.
+   This adds the grants above and passes `rag_service` and `rag_url` to the
+   pipeline (output `ragService`).
+3. Check once, in a Vertex custom job, that the metadata server's `identity`
+   endpoint returns an ID token. Google's documentation lists it for Compute
+   Engine, App Engine, Cloud Run, GKE and Cloud Build; we found no statement for
+   Vertex AI custom jobs. Without it every rollout ends `rag_verify_failed` (the
+   release still loads; only the confirmation fails).
+
+`rerankerMode` (`shadow` or `active`) still decides whether the model's order is applied.
+
+**Roll back** in two steps. Running instances read `current.json` only at
+startup, so changing it alone affects only later cold starts.
+1. Restore an earlier pointer from a record whose `status` is `confirmed` or
+   `published` (the bucket is also versioned):
+   `gcloud storage cp gs://<bucket>/published/<earlier job>.json gs://<bucket>/current.json`.
+2. Start a new RAG revision so every instance reloads it, for example
+   `gcloud run services update <rag service> --region <region> --project <project> --update-labels reranker-publish=rollback-$(date +%Y%m%d%H%M)`.
+   This command has not been run here; confirm a new revision appears
+   (`gcloud run revisions list --service <rag service> ...`). gcloud may also set
+   the label on the service itself, which the next RAG `pulumi up` removes
+   (harmless: that update loads the same `current.json`). Alternatively, change
+   any template setting through Pulumi.
+
+**What the gate means.** It uses the same development rows and frozen MiniLM
+candidates as the comparison (see [Limitations](#limitations)). It stops training
+runs that clearly failed. It is not held-out evidence that a new model beats the
+current reranker, and this path skips the image rebuild and parity steps of the
+[manual release runbook](../../../infra/runbooks/discussion-cloud-handoff.md).
+With `rerankerMode=active`, a release that passes the gate changes live rankings.
 
 ### GPU driver note
 
@@ -286,8 +497,11 @@ uv run --project services/ere/vertexpipeline --locked python experiments/pam/rer
 
 ## 3. Deploy the service
 
-This experiment trains and compares models; it does not deploy one. In the cloud,
-`antagonist-rag` runs with `RERANKER_MODE=off`. Production is unchanged.
+This stack publishes reranker releases (see
+[Release gate and RAG releases](#release-gate-and-rag-releases)); it deploys no
+service. The RAG service loads them only when its
+[stack](../../../services/rag_api/pulumi/README.md) sets `rerankerReleaseUri`, and
+is rolled onto each release only when this stack sets `ragStack`.
 
 The live application runs on Cloud Run and Firebase Hosting. It is deployed from
 the Pulumi `dev` stacks in this order:
@@ -357,7 +571,7 @@ Field-level documentation is in the [API README](../../../services/api/README.md
 | [`export_wandb.py`](export_wandb.py) | Copies a job's W&B runs and training history into `evidence/wandb/` |
 | [`Dockerfile`](Dockerfile) | Targets `runtime` (build arg `TORCH=cpu` or `cu129`) and `tests`; build context is the repository root |
 | [`tests/`](tests/) | Harel's three training-boundary tests run against this copy, plus argument checks |
-| [`vertexpipeline/`](vertexpipeline/) | KFP pipeline, step code (`train`, `compare`, `runs`, `common`) and its offline tests |
+| [`vertexpipeline/`](vertexpipeline/) | KFP pipeline, step code (`train`, `compare`, `gate`, `publish`, `runs`, `common`) and its offline tests |
 | [`pulumi/`](pulumi/) | Stack `reranker-vertex-ai` |
 | [`evidence/`](evidence/) | W&B export and screenshots, Vertex job record, comparison |
 | [`reranker-vertex-ai.pptx`](reranker-vertex-ai.pptx) | Three-slide summary: process, W&B, results |
@@ -372,6 +586,8 @@ Field-level documentation is in the [API README](../../../services/api/README.md
   evaluation set. A production change needs held-out confirmation. The ceiling
   result suggests better candidates would help more than more epochs.
 - Smoke runs only check that everything runs; their metrics are not results.
+- The gate and publish steps, and the RAG service's release loading, are covered
+  by offline tests only. No pipeline job has run them in the cloud yet.
 - The W&B API key was shared in a chat during setup. Rotate it in W&B, then
   `pulumi config set --secret wandbApiKey` and `pulumi up` to update Secret Manager.
 - Cost: the full job used about 3.6 hours of 8-vCPU machines and 25 minutes of T4

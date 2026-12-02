@@ -17,6 +17,7 @@ from services.rag_api.logger import (
     text_fields,
 )
 from services.rag_api.reranker import CandidateReranker
+from services.rag_api.reranker_release import ReleaseLoader
 
 setup_logging("rag_api")
 LOGGER = logging.getLogger(__name__)
@@ -27,6 +28,12 @@ async def lifespan(app: FastAPI):
     started = perf_counter()
     app.state.store = FredVectorStore()  # loads the model once, at startup
     app.state.reranker = CandidateReranker.from_env(REVISION)
+    # Off unless RERANKER_RELEASE_URI is set and reranking is on. One synchronous
+    # check before the port opens, so an instance started from zero serves the
+    # current release; any failure keeps the baked model (or none). No poll.
+    app.state.release_loader = ReleaseLoader.from_env(app.state.reranker, REVISION)
+    if app.state.release_loader is not None:
+        app.state.release_loader.check_once()
     LOGGER.info(
         "startup_completed",
         extra={

@@ -2,8 +2,10 @@
 
 // Google Cloud infrastructure for the reranker training comparison, mirroring
 // services/ere/pulumi: configuration and wiring here, the Vertex AI pipeline
-// resources in pipeline.js (../vertexpipeline). Nothing here touches the
-// production reranker or any serving stack.
+// resources in pipeline.js (../vertexpipeline). The pipeline's publish step
+// writes gated models to the releases bucket this stack creates and, with
+// ragStack set, starts a new RAG Cloud Run revision that loads them. The RAG
+// stack opts in with rerankerReleaseUri = releasesRoot.
 
 const path = require("path");
 const pulumi = require("@pulumi/pulumi");
@@ -23,14 +25,27 @@ const settings = {
     wandbApiKey: config.requireSecret("wandbApiKey"),
     // smoke: four training queries per run (plumbing only); full: the real comparison.
     runKind: config.get("runKind") || "smoke",
+    // Cron for the Cloud Scheduler trigger: 06:00 UTC on the 1st of every month.
     schedule: config.get("schedule") || "0 6 1 * *",
     timeZone: config.get("timeZone") || "Etc/UTC",
-    // Paused by default: runs start only on demand (see runCommand).
+    // Paused unless a stack sets `paused: false` (the dev stack does, so the
+    // monthly schedule runs); a paused job runs only on demand (see runCommand).
     paused: config.getBoolean("paused") ?? true,
+    // Bucket the RAG service reads releases from.
+    releasesBucketName: config.get("releasesBucketName") || `${project}-reranker-releases`,
+    // Gate: every run's MRR@5 gain must be strictly greater than this.
+    minMrrGain: config.getNumber("minMrrGain") ?? 0,
+    // Optional fully qualified RAG stack (services/rag_api/pulumi), e.g.
+    // `organization/antagonist-rag/dev`. Set: publish rolls that service onto each release.
+    ragStack: config.get("ragStack"),
 };
 if (!["smoke", "full"].includes(settings.runKind)) {
     throw new pulumi.RunError(`runKind must be smoke or full; got ${JSON.stringify(settings.runKind)}.`);
 }
+if (!(Number.isFinite(settings.minMrrGain) && settings.minMrrGain >= 0)) {
+    throw new pulumi.RunError("minMrrGain must be a number of at least 0.");
+}
+
 
 // ---- Required Google APIs ----------------------------------------------------
 const apis = [
@@ -77,8 +92,23 @@ const registry = {
     ],
 };
 
+// ---- RAG service the publish step rolls onto each release ------------------------
+// Same pattern as the API stack: read the RAG stack's outputs; pipeline.js adds
+// non-authoritative grants for this stack's pipeline account.
+const rag = settings.ragStack ? new pulumi.StackReference(settings.ragStack) : null;
+const ragService = rag && {
+    url: rag.requireOutput("url"),
+    project: rag.requireOutput("project"),
+    region: rag.requireOutput("region"),
+    serviceName: rag.requireOutput("serviceName"),
+    runtimeAccount: rag.requireOutput("serviceAccount"),
+};
+if (ragService) {
+    ragService.resourceName = pulumi.interpolate`projects/${ragService.project}/locations/${ragService.region}/services/${ragService.serviceName}`;
+}
+
 // ---- Pipeline ------------------------------------------------------------------
-const pipeline = createPipeline({ project, region, repoRoot, apis, registry, settings });
+const pipeline = createPipeline({ project, region, repoRoot, apis, registry, settings, ragService });
 
 // ---- Outputs -------------------------------------------------------------------
 exports.project = project;
@@ -93,6 +123,15 @@ exports.pipelineServiceAccount = pipeline.account.email;
 exports.wandbSecret = pipeline.wandbSecretVersion;
 exports.runKind = settings.runKind;
 exports.schedulerJob = pipeline.schedulerJob.name;
-// Cloud Scheduler refuses RunJob on a paused job (FAILED_PRECONDITION), so the
-// on-demand command resumes, runs, waits for dispatch and pauses again.
-exports.runCommand = pulumi.interpolate`gcloud scheduler jobs resume ${pipeline.schedulerJob.name} --location ${region} --project ${project} && gcloud scheduler jobs run ${pipeline.schedulerJob.name} --location ${region} --project ${project} && sleep 15 && gcloud scheduler jobs pause ${pipeline.schedulerJob.name} --location ${region} --project ${project}`;
+// Set this as rerankerReleaseUri in services/rag_api/pulumi to let the RAG service load releases.
+exports.releasesRoot = pipeline.releasesRoot;
+// The service the publish step rolls onto each release ("unset": publish only).
+exports.ragService = ragService ? ragService.resourceName : "unset";
+exports.schedule = settings.paused ? "paused (on demand only)" : `${settings.schedule} ${settings.timeZone}`;
+// On-demand run. Cloud Scheduler refuses RunJob on a paused job
+// (FAILED_PRECONDITION), so for a paused job the command resumes, runs, waits for
+// dispatch and pauses again; an active (scheduled) job is only run, never paused.
+const runJob = pulumi.interpolate`gcloud scheduler jobs run ${pipeline.schedulerJob.name} --location ${region} --project ${project}`;
+exports.runCommand = settings.paused
+    ? pulumi.interpolate`gcloud scheduler jobs resume ${pipeline.schedulerJob.name} --location ${region} --project ${project} && ${runJob} && sleep 15 && gcloud scheduler jobs pause ${pipeline.schedulerJob.name} --location ${region} --project ${project}`
+    : runJob;

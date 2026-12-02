@@ -1,13 +1,18 @@
-"""Vertex AI Pipelines (KFP v2) definition for the reranker epoch/device comparison.
+"""Vertex AI Pipelines (KFP v2) definition for reranker training, gating and release.
 
 ``python pipeline.py`` compiles ``reranker_pipeline.yaml`` next to this file.
 ``python pipeline.py --check`` compiles to a temporary file and exits non-zero
 when the committed specification differs.
 
-Mirrors services/ere/vertexpipeline/pipeline.py. Six training runs (runs.RUNS)
-run in parallel, then ``compare`` reads them. Each component uses a literal
-image placeholder that the Pulumi program in ../pulumi replaces with the pushed
-CPU or CUDA image digest.
+Mirrors services/ere/vertexpipeline/pipeline.py. ``guard`` runs first and stops
+the job if an older job of this pipeline is still active, so two jobs never
+train or publish at once. Six training runs (runs.RUNS) then run in parallel,
+and ``compare`` reads them. ``gate`` fails the job when any
+run's MRR@5 does not improve; otherwise, for full runs, ``publish`` exports the
+best run to the releases bucket and rolls the RAG service onto it with a new
+Cloud Run revision. Each component uses a literal image placeholder
+that the Pulumi program in ../pulumi replaces with the pushed CPU or CUDA image
+digest.
 """
 
 import argparse
@@ -25,6 +30,16 @@ PIPELINE_NAME = "reranker-vertex-ai"
 CPU_IMAGE = "__RERANKER_CPU_IMAGE__"
 GPU_IMAGE = "__RERANKER_GPU_IMAGE__"
 SPEC_PATH = Path(__file__).resolve().with_name("reranker_pipeline.yaml")
+
+
+@dsl.container_component
+def guard(job_resource: str):
+    """Fail if an older job of this pipeline has not finished (only the oldest active job runs)."""
+    return dsl.ContainerSpec(
+        image=CPU_IMAGE,
+        command=["python", "-m", "reranker_pipeline_steps.guard"],
+        args=["--job-resource", job_resource],
+    )
 
 
 @dsl.container_component
@@ -63,22 +78,46 @@ def compare(runs_root: str, job_name: str):
     )
 
 
+@dsl.container_component
+def gate(runs_root: str, job_name: str, min_mrr_gain: float, decision: dsl.OutputPath(str)):
+    """Fail a full run unless every run improves MRR@5; write <run>/gate/gate.json and publish/skip_smoke."""
+    return dsl.ContainerSpec(
+        image=CPU_IMAGE,
+        command=["python", "-m", "reranker_pipeline_steps.gate"],
+        args=[
+            "--runs-root", runs_root, "--job-name", job_name, "--min-mrr-gain", min_mrr_gain,
+            "--decision-path", decision,
+        ],
+    )
+
+
+@dsl.container_component
+def publish(runs_root: str, job_name: str, releases_root: str, rag_service: str, rag_url: str):
+    """Export the gate's candidate, point current.json at it and start a RAG revision that loads it."""
+    return dsl.ContainerSpec(
+        image=CPU_IMAGE,
+        command=["python", "-m", "reranker_pipeline_steps.publish"],
+        args=["--runs-root", runs_root, "--job-name", job_name, "--releases-root", releases_root,
+              "--rag-service", rag_service, "--rag-url", rag_url],
+    )
+
+
 def check_device(run_name, device):
     if RUNS[run_name]["device"] != device:
         raise ValueError(f"{run_name} is a {RUNS[run_name]['device']} run in runs.RUNS, not {device}")
 
 
-def cpu_run(run_name, **params):
+def cpu_run(run_name, guarded, **params):
     check_device(run_name, "cpu")
     # train_reranker pins torch to four threads; eight vCPUs keep them on physical cores.
-    return (train_cpu(run_name=run_name, **params)
+    return (train_cpu(run_name=run_name, **params).after(guarded)
             .set_display_name(run_name).set_cpu_limit("8").set_memory_limit("16G")
             .set_caching_options(False))
 
 
-def gpu_run(run_name, **params):
+def gpu_run(run_name, guarded, **params):
     check_device(run_name, "cuda")
-    return (train_gpu(run_name=run_name, **params)
+    return (train_gpu(run_name=run_name, **params).after(guarded)
             .set_display_name(run_name).set_cpu_limit("4").set_memory_limit("15G")
             .set_accelerator_type("NVIDIA_TESLA_T4").set_accelerator_limit(1)
             .set_caching_options(False))
@@ -86,12 +125,18 @@ def gpu_run(run_name, **params):
 
 @dsl.pipeline(
     name=PIPELINE_NAME,
-    description="Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; never promoted.",
+    description="Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; "
+                "an MRR@5 gate, then the best full run is published for the RAG service.",
 )
-def reranker_comparison(runs_root: str, wandb_secret: str, run_kind: str = "smoke"):
+def reranker_comparison(
+    runs_root: str, wandb_secret: str, releases_root: str, run_kind: str = "smoke", min_mrr_gain: float = 0.0,
+    rag_service: str = "", rag_url: str = "",
+):
     # Caching is off: run directories are immutable and every run must train.
+    guarded = guard(job_resource=dsl.PIPELINE_JOB_RESOURCE_NAME_PLACEHOLDER)
+    guarded.set_display_name("guard").set_cpu_limit("1").set_memory_limit("2G").set_caching_options(False)
     params = dict(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER,
-                  run_kind=run_kind, wandb_secret=wandb_secret)
+                  run_kind=run_kind, wandb_secret=wandb_secret, guarded=guarded)
     trained = [
         cpu_run("cpu-3ep", **params),
         cpu_run("cpu-6ep", **params),
@@ -102,6 +147,13 @@ def reranker_comparison(runs_root: str, wandb_secret: str, run_kind: str = "smok
     ]
     compared = compare(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER).after(*trained)
     compared.set_display_name("compare").set_cpu_limit("1").set_memory_limit("2G").set_caching_options(False)
+    gated = gate(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER, min_mrr_gain=min_mrr_gain).after(compared)
+    gated.set_display_name("gate").set_cpu_limit("1").set_memory_limit("2G").set_caching_options(False)
+    # Smoke runs pass through the gate (decision skip_smoke) but never publish.
+    with dsl.If(gated.outputs["decision"] == "publish", name="publish-if-full-run"):
+        published = publish(runs_root=runs_root, job_name=dsl.PIPELINE_JOB_NAME_PLACEHOLDER,
+                            releases_root=releases_root, rag_service=rag_service, rag_url=rag_url)
+        published.set_display_name("publish").set_cpu_limit("1").set_memory_limit("2G").set_caching_options(False)
 
 
 def compile_to(path):

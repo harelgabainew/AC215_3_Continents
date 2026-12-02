@@ -5,7 +5,9 @@ import json
 import logging
 import math
 import os
+import re
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
@@ -20,7 +22,13 @@ from services.rag_api.reranker_documents import (
 )
 
 LOGGER = logging.getLogger("uvicorn.error.reranker")
+# Cloud Run revision names (K_REVISION): lowercase letters, digits and hyphens.
+REVISION_NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,62}")
 PROTECTED = {"exact_id", "reviewed_alias"}
+
+
+def _now():
+    return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def validate_artifact(path: Path, embedding_revision: str):
@@ -104,6 +112,13 @@ class CandidateReranker:
         self._inference_lock = Lock()
         self._stats_lock = Lock()
         self._counts = Counter()
+        # Provenance of the scorer in use; no bucket names or paths.
+        self._release = {
+            "configured": False, "source": "image" if scorer is not None else None,
+            "model_version": getattr(scorer, "version", None), "manifest_sha256": None,
+            "pipeline_job": None, "loaded_at": None, "last_checked_at": None,
+            "error_type": None, "revision": None,
+        }
 
     @classmethod
     def from_env(cls, embedding_revision):
@@ -114,7 +129,13 @@ class CandidateReranker:
                 path = os.getenv("RERANKER_MODEL_PATH", "/app/artifacts/series-reranker-v1")
                 if not path:
                     raise ValueError("Missing model path")
-                instance.scorer = SeriesReranker.load(Path(path), embedding_revision)
+                scorer = SeriesReranker.load(Path(path), embedding_revision)
+                manifest_sha256 = hashlib.sha256((Path(path) / "manifest.json").read_bytes()).hexdigest()
+                instance.scorer = scorer
+                instance._release.update(
+                    source="image", model_version=scorer.version,
+                    manifest_sha256=manifest_sha256, loaded_at=_now(),
+                )
             except Exception as error:
                 # No exception text or filesystem paths in public status/logs.
                 instance.error = type(error).__name__
@@ -123,15 +144,49 @@ class CandidateReranker:
 
     def status(self):
         with self._stats_lock:
+            scorer = self.scorer
             return {
-                "mode": self.mode, "available": self.scorer is not None,
-                "model_version": self.scorer.version if self.scorer else None,
+                "mode": self.mode, "available": scorer is not None,
+                "model_version": scorer.version if scorer else None,
                 "policy_version": POLICY_VERSION,
                 "error_type": self.error, "counts": dict(self._counts),
-                "document_policy": getattr(self.scorer, "document_policy", None),
+                "document_policy": getattr(scorer, "document_policy", None),
                 "retrieval_document_version": DOCUMENT_VERSION,
-                "model_document_version": self.scorer.manifest.get("document_version") if isinstance(getattr(self.scorer, "manifest", None), dict) else None,
+                "model_document_version": scorer.manifest.get("document_version") if isinstance(getattr(scorer, "manifest", None), dict) else None,
+                "release": dict(self._release),
             }
+
+    def configure_release(self):
+        with self._stats_lock:
+            self._release["configured"] = True
+            # Cloud Run's revision name, so a pipeline polling /ready can tell
+            # which revision answered.
+            revision = os.getenv("K_REVISION", "")
+            self._release["revision"] = revision if REVISION_NAME.fullmatch(revision) else None
+
+    def release_manifest_sha256(self):
+        """Manifest hash of the scorer in use (baked or released), if known."""
+        with self._stats_lock:
+            return self._release["manifest_sha256"] if self.scorer is not None else None
+
+    def install_release(self, scorer, provenance):
+        """Swap in a fully loaded release. Requests read `self.scorer` once, so an
+        in-flight request finishes with the scorer it started with."""
+        with self._stats_lock:
+            self.scorer = scorer
+            # The scorer in use is now healthy; an earlier baked-model load error is stale.
+            self.error = None
+            now = _now()
+            self._release.update(
+                source="release", model_version=provenance["model_version"],
+                manifest_sha256=provenance["manifest_sha256"],
+                pipeline_job=provenance.get("pipeline_job"),
+                loaded_at=now, last_checked_at=now, error_type=None,
+            )
+
+    def record_release_check(self, error_type):
+        with self._stats_lock:
+            self._release.update(last_checked_at=_now(), error_type=error_type)
 
     def _count(self, outcome):
         with self._stats_lock:
@@ -139,20 +194,22 @@ class CandidateReranker:
 
     def observe(self, query, records, *, semantic_only=False):
         started = perf_counter()
+        # One reference per request: a release swap never mixes two models.
+        scorer = self.scorer
         def fallback(outcome):
             self._count(outcome)
             event = {"event":"reranker_outcome", "outcome":outcome, "mode":self.mode,
                 "query_sha256":hashlib.sha256(query.encode("utf-8")).hexdigest(),
                 "candidate_count":len(records), "latency_ms":round((perf_counter()-started)*1000,3),
-                "model_version": self.scorer.version if self.scorer else None,
+                "model_version": scorer.version if scorer else None,
                 "policy_version": POLICY_VERSION,
-                "document_policy": getattr(self.scorer, "document_policy", None)}
+                "document_policy": getattr(scorer, "document_policy", None)}
             LOGGER.info(event["event"],extra=event)
             return event
         if self.mode == "off":
             fallback("off")
             return
-        if self.scorer is None:
+        if scorer is None:
             return fallback("unavailable")
         if semantic_only or len(records) < 2:
             return fallback("skipped")
@@ -161,15 +218,15 @@ class CandidateReranker:
             return fallback("busy")
         started = perf_counter()
         event = {
-            "event": f"reranker_{self.mode}", "model_version": self.scorer.version,
-            "document_policy": getattr(self.scorer, "document_policy", None),
+            "event": f"reranker_{self.mode}", "model_version": scorer.version,
+            "document_policy": getattr(scorer, "document_policy", None),
             "retrieval_document_version": DOCUMENT_VERSION,
             "candidate_count": len(records),
             "policy_version": POLICY_VERSION,
             "query_sha256": hashlib.sha256(query.encode("utf-8")).hexdigest(),
         }
         try:
-            event.update(self.scorer.rank(query, records))
+            event.update(scorer.rank(query, records))
             event["outcome"] = "compared"
             event["applied_order"] = event["proposed_order"] if self.mode == "active" else event["original_order"]
         except Exception as error:
@@ -201,7 +258,7 @@ class CandidateReranker:
                 status = "applied" if row["id"] in scores else "skipped"
             result.append({**row, "reranking": {
                 "status": status,
-                "model_version": self.scorer.version if self.scorer else None,
+                "model_version": event.get("model_version"),
                 "policy_version": POLICY_VERSION,
                 "score": scores.get(row["id"]),
                 "original_rank": positions[row["id"]] if applied else rank, "rank": rank,

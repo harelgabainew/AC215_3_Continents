@@ -79,6 +79,175 @@ for the HTTPS `RAG_API_URL` audience; the API runtime account needs
 `roles/run.invoker`. Local Compose uses its internal HTTP address without that
 mode. Do not send Firebase user tokens to this service.
 
+## Reranker releases from Cloud Storage
+
+Status: implemented and covered by offline tests only (fake bucket, metadata
+server, model load and the FastAPI test client). It has not run in the cloud, and
+no release bucket exists yet.
+
+With `RERANKER_RELEASE_URI` unset (the default) nothing changes: no Google API is
+called. When it is set to `gs://BUCKET` or
+`gs://BUCKET/PREFIX` and `RERANKER_MODE` is `shadow` or `active`, the FastAPI
+lifespan runs one synchronous check (`ReleaseLoader.check_once()` in
+`reranker_release.py`) after the baked model loads and before the port opens, so
+an instance that cold-starts from zero serves the current release from its first
+request. Nothing runs in the background between
+requests, so an idle instance does no background work. There is no refresh
+endpoint: a running instance never checks again, and a new release reaches the
+service only when a new instance starts, which the release pipeline forces with
+a [new Cloud Run revision](#new-revision-after-a-release). An invalid URI stops
+startup, like an invalid mode.
+
+Startup cost: each socket operation (a connection attempt or one receive) times
+out after 30 s, and a check starts no new connection or body read after 60 s
+(error code `timeout`). A stalled Cloud Storage or metadata server therefore fails
+the check within about 30 s, and a slow download is cut off at roughly 60 to 90 s.
+This is not a hard bound: connection setup, response headers and chunk framing
+are limited only per operation, so a server that keeps trickling bytes could hold
+startup longer, up to the 240 s startup probe. The local load and hash check of
+the downloaded model come on top (seconds for MiniLM-sized weights; not measured
+in the cloud). A normal check with an unchanged pointer is one small read, and when
+the pointer names the manifest already loaded (for example the baked model)
+nothing is downloaded. The startup probe allows 240 s, but cold starts were
+measured at 50 to 62 s and the API's RAG timeout is 60 s (see
+[Startup and probes](pulumi/README.md#startup-and-probes)), so a startup download
+makes it more likely that the first request after scale-from-zero exceeds the
+API's timeout.
+
+The training pipeline writes the export files under `<uri>/<prefix>/` and then
+the pointer, last, as one object:
+
+```json
+{"schema": 1, "model_version": "cross-encoder-<16 hex>", "manifest_sha256": "<64 hex>",
+ "prefix": "cross-encoder-<16 hex>", "files": ["config.json", "config_sentence_transformers.json",
+ "model.safetensors", "modules.json", "sentence_bert_config.json", "tokenizer.json",
+ "tokenizer_config.json", "manifest.json"], "pipeline_job": "...", "published_at": "..."}
+```
+
+Every pointer field is untrusted. `schema` must be `1`; `model_version` and
+`prefix` must be `cross-encoder-<16 hex>`; `manifest_sha256` must be 64 lowercase
+hex; `files` must be exactly those eight names. Other fields are ignored, except
+that `/ready` shows the last path segment of `pipeline_job`. When the
+pointer's `manifest_sha256` differs from the loaded one, the service:
+
+1. downloads `manifest.json` into a new temporary directory and checks its SHA-256
+   against the pointer and its `model_version` against the pointer;
+2. downloads the other seven files (1 GiB cap for the weights, 32 MiB for each
+   other file);
+3. loads them with the same `SeriesReranker.load`/`validate_artifact` gate as the
+   baked model (catalog fingerprint, embedding revision, document version,
+   inference settings, every file hash, version derived from the weights);
+4. only then swaps the scorer and deletes the previous release's directory. The
+   baked `/app/artifacts/...` directory is never deleted.
+
+Each request takes one reference to the scorer, so a request that is running
+during a swap finishes with the model it started with. Any failure (token,
+network, HTTP status, invalid pointer, hash mismatch, rejected artifact, load
+error) keeps the current scorer: the baked model, the previous release, or none
+(retrieval order, labelled `unavailable` in active mode). The temporary download
+is removed. A warning `reranker_release_unavailable` records an error code, and
+for a load error the exception type.
+
+The check runs once per instance, so the startup check retries transient errors
+itself: `token_unavailable`, `network_error` and `http_error` are retried, up to
+three attempts in all, with a 2 s then a 5 s pause, and only while the 60 s check
+budget has time left (an `INFO` log `reranker_release_retry` carries the error
+code and attempt number). `not_found` (normal before the first release exists),
+`timeout`, `unexpected_error` and every rejection (`invalid_pointer`,
+`manifest_hash_mismatch`, `pointer_mismatch`, `artifact_rejected`,
+`release_too_large`) are not retried. Any failure that remains keeps the current
+scorer for that instance's life and shows in `/ready` as
+`reranker.release.error_type`. A download that ends with fewer bytes than the
+response's `Content-Length` is a `network_error`.
+
+Reads use the Cloud Storage JSON API with the Cloud Run metadata-server token. The
+service reads named objects only and never lists the bucket. The token is not
+logged and is not sent on redirects (redirects are refused) or through
+environment proxies. Logs and status contain no exception text, bucket name or
+filesystem path.
+
+`/ready.reranker` keeps its existing keys and adds `release`:
+
+```json
+{"configured": true, "source": "release", "model_version": "cross-encoder-...",
+ "manifest_sha256": "...", "pipeline_job": "<job id>", "loaded_at": "2026-12-01T00:05:00Z",
+ "last_checked_at": "2026-12-01T00:10:00Z", "error_type": null,
+ "revision": "<Cloud Run revision>"}
+```
+
+`source` is `image` for the baked model, `release` for a downloaded one and `null`
+when no model is loaded; for the baked model `manifest_sha256` is the hash of its
+`manifest.json`. `error_type` is the last check's code (`invalid_pointer`,
+`manifest_hash_mismatch`, `pointer_mismatch`, `artifact_rejected`,
+`release_too_large`, `not_found`, `http_error`, `network_error`,
+`token_unavailable`, `timeout`, `unexpected_error`). The top-level `error_type` reports the
+baked model's load error; a successful release load clears it. `revision` is the
+Cloud Run revision name from `K_REVISION` (`null` when unset or not a valid
+revision name); the release pipeline uses it to tell the new revision's answer
+from an old revision's.
+
+### New revision after a release
+
+After the release pipeline writes `current.json` (always last), it forces a new
+Cloud Run revision of this service instead of calling the service:
+
+1. It reads the service through the Cloud Run Admin API v2, sets the template
+   label `reranker-publish` to its job name (at most 63 characters of
+   `[a-z0-9-]`) and writes the service back. Changing the template creates a new
+   revision; the label has no other effect.
+2. Every new instance runs the startup check above, so the new revision loads
+   `current.json` once, before its port opens. Cloud Run sends traffic to the
+   revision only after its startup probe passes, then moves it to the latest
+   revision (100%). Requests in flight on the old revision finish there, and old
+   instances stop afterwards.
+3. The pipeline verifies with an authenticated `GET /ready` (Cloud Run Invoker)
+   that `reranker.release.manifest_sha256` equals the hash it published and
+   `reranker.release.error_type` is `null`. During the rollout `/ready` can still
+   be answered by an old instance, so it may need to poll until
+   `reranker.release.revision` is the new revision and the hash matches.
+
+If the new instance fails to load the release, the startup check records an
+`error_type`, keeps the baked model or none, and the revision still becomes
+ready; `/ready` is the only signal, so the pipeline must check it. The pipeline
+rolls back only when the new revision reports a rejection of the release itself
+(`invalid_pointer`, `manifest_hash_mismatch`, `pointer_mismatch`,
+`artifact_rejected`, `release_too_large`); a transient error that outlasted the
+startup retries fails the pipeline step without a rollback.
+
+The pipeline's service account needs, from the pipeline stack: `roles/run.developer`
+and `roles/run.invoker` on this service, and `roles/iam.serviceAccountUser` on this
+stack's runtime service account (writing a revision acts as it). The
+[Pulumi program](pulumi/README.md#automatic-reranker-releases-optional)
+ignores the `reranker-publish` label, so Pulumi does not remove it.
+
+A new revision replaces all instances, so no instance is left on an older release.
+Within one revision, an instance whose startup check failed after its retries
+keeps the baked model (or none) while another may serve the release; with
+`maxInstances` above 1 in `active` mode, the same query can then be ranked by
+different models. `/ready` answers from one instance only, so the pipeline's
+check cannot rule this out. Logs: `reranker_release_loaded` and
+`reranker_release_unavailable` from each instance's startup check.
+
+Limits and trust:
+
+- Whoever can write the release location chooses the served model. The
+  `validate_artifact` gate checks compatibility and integrity, not quality or
+  approval; the pipeline's MRR@5 gate decides what is published. There is no
+  separately approved hash, unlike the image's `RERANKER_MANIFEST_SHA256` build
+  check. Keep write access to the pipeline's service account.
+- This path loads gated models without the manual image build and parity steps
+  of the [cloud handoff](../../infra/runbooks/discussion-cloud-handoff.md). It
+  does not replace that runbook's review of the approved v1 image.
+- Cloud Run's `/tmp` is in memory. The release files stay there while the release
+  serves, next to the baked model and the embedding model. During a swap the old
+  and new release files and both loaded models are held at once.
+- Each new instance loads the baked model first and then checks the pointer
+  before the port opens. Failure keeps the baked model or none.
+- Rolling back to the image's model: point `current.json` at a published copy of
+  that export and start a new revision (the pipeline's label update), or remove
+  the URI and redeploy. Running instances keep their release until they are
+  replaced.
+
 ## Candidate reranker
 
 `reranker.py` loads the trained MiniLM cross-encoder once at startup, on CPU.
@@ -141,7 +310,8 @@ docker compose logs rag_api | Select-String reranker_active
 ```
 
 Compose mounts artifacts read-only into RAG only. `/ready.reranker` reports mode,
-availability, model/policy versions, sanitized load-error type and counters.
+availability, model/policy versions, sanitized load-error type, counters and
+release provenance ([releases from Cloud Storage](#reranker-releases-from-cloud-storage)).
 Missing/incompatible weights keep ordinary retrieval available, report
 `available: false` and label active responses `unavailable`. A fresh checkout
 therefore runs without neural reranking until a compatible checkpoint is restored

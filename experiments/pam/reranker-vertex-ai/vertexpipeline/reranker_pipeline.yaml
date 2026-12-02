@@ -1,7 +1,11 @@
 # PIPELINE DEFINITION
 # Name: reranker-vertex-ai
-# Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; never promoted.
+# Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; an MRR@5 gate, then the best full run is published for the RAG service.
 # Inputs:
+#    min_mrr_gain: float [Default: 0.0]
+#    rag_service: str [Default: '']
+#    rag_url: str [Default: '']
+#    releases_root: str
 #    run_kind: str [Default: 'smoke']
 #    runs_root: str
 #    wandb_secret: str
@@ -11,6 +15,74 @@ components:
     inputDefinitions:
       parameters:
         job_name:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+  comp-condition-1:
+    dag:
+      tasks:
+        publish:
+          cachingOptions: {}
+          componentRef:
+            name: comp-publish
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              rag_service:
+                componentInputParameter: pipelinechannel--rag_service
+              rag_url:
+                componentInputParameter: pipelinechannel--rag_url
+              releases_root:
+                componentInputParameter: pipelinechannel--releases_root
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+          taskInfo:
+            name: publish
+    inputDefinitions:
+      parameters:
+        pipelinechannel--gate-decision:
+          parameterType: STRING
+        pipelinechannel--rag_service:
+          parameterType: STRING
+        pipelinechannel--rag_url:
+          parameterType: STRING
+        pipelinechannel--releases_root:
+          parameterType: STRING
+        pipelinechannel--runs_root:
+          parameterType: STRING
+  comp-gate:
+    executorLabel: exec-gate
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        min_mrr_gain:
+          parameterType: NUMBER_DOUBLE
+        runs_root:
+          parameterType: STRING
+    outputDefinitions:
+      parameters:
+        decision:
+          parameterType: STRING
+  comp-guard:
+    executorLabel: exec-guard
+    inputDefinitions:
+      parameters:
+        job_resource:
+          parameterType: STRING
+  comp-publish:
+    executorLabel: exec-publish
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        rag_service:
+          parameterType: STRING
+        rag_url:
+          parameterType: STRING
+        releases_root:
           parameterType: STRING
         runs_root:
           parameterType: STRING
@@ -111,6 +183,65 @@ deploymentSpec:
         - python
         - -m
         - reranker_pipeline_steps.compare
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-gate:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --min-mrr-gain
+        - '{{$.inputs.parameters[''min_mrr_gain'']}}'
+        - --decision-path
+        - '{{$.outputs.parameters[''decision''].output_file}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.gate
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-guard:
+      container:
+        args:
+        - --job-resource
+        - '{{$.inputs.parameters[''job_resource'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.guard
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-publish:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --releases-root
+        - '{{$.inputs.parameters[''releases_root'']}}'
+        - --rag-service
+        - '{{$.inputs.parameters[''rag_service'']}}'
+        - --rag-url
+        - '{{$.inputs.parameters[''rag_url'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.publish
         image: __RERANKER_CPU_IMAGE__
         resources:
           cpuLimit: 1.0
@@ -284,7 +415,7 @@ deploymentSpec:
           resourceMemoryLimit: 15G
 pipelineInfo:
   description: 'Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat;
-    never promoted.'
+    an MRR@5 gate, then the best full run is published for the RAG service.'
   name: reranker-vertex-ai
 root:
   dag:
@@ -309,10 +440,64 @@ root:
               componentInputParameter: runs_root
         taskInfo:
           name: compare
+      condition-1:
+        componentRef:
+          name: comp-condition-1
+        dependentTasks:
+        - gate
+        inputs:
+          parameters:
+            pipelinechannel--gate-decision:
+              taskOutputParameter:
+                outputParameterKey: decision
+                producerTask: gate
+            pipelinechannel--rag_service:
+              componentInputParameter: rag_service
+            pipelinechannel--rag_url:
+              componentInputParameter: rag_url
+            pipelinechannel--releases_root:
+              componentInputParameter: releases_root
+            pipelinechannel--runs_root:
+              componentInputParameter: runs_root
+        taskInfo:
+          name: publish-if-full-run
+        triggerPolicy:
+          condition: inputs.parameter_values['pipelinechannel--gate-decision'] ==
+            'publish'
+      gate:
+        cachingOptions: {}
+        componentRef:
+          name: comp-gate
+        dependentTasks:
+        - compare
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            min_mrr_gain:
+              componentInputParameter: min_mrr_gain
+            runs_root:
+              componentInputParameter: runs_root
+        taskInfo:
+          name: gate
+      guard:
+        cachingOptions: {}
+        componentRef:
+          name: comp-guard
+        inputs:
+          parameters:
+            job_resource:
+              runtimeValue:
+                constant: '{{$.pipeline_job_resource_name}}'
+        taskInfo:
+          name: guard
       train-cpu:
         cachingOptions: {}
         componentRef:
           name: comp-train-cpu
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -333,6 +518,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-cpu-2
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -353,6 +540,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-cpu-3
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -373,6 +562,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-gpu
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -393,6 +584,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-gpu-2
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -413,6 +606,8 @@ root:
         cachingOptions: {}
         componentRef:
           name: comp-train-gpu-3
+        dependentTasks:
+        - guard
         inputs:
           parameters:
             job_name:
@@ -431,6 +626,20 @@ root:
           name: gpu-3ep-repeat
   inputDefinitions:
     parameters:
+      min_mrr_gain:
+        defaultValue: 0.0
+        isOptional: true
+        parameterType: NUMBER_DOUBLE
+      rag_service:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
+      rag_url:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
+      releases_root:
+        parameterType: STRING
       run_kind:
         defaultValue: smoke
         isOptional: true

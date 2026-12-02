@@ -42,17 +42,116 @@ offline embedding cache. This path does not update the data stack or rerun
 ingestion. Follow the [existing-team release handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
 for the approved v1 model, build command, state access and rollback gates.
 
+## Automatic reranker releases (optional)
+
+Not yet deployed: `Pulumi.dev.yaml` does not set it, the bucket does not exist
+yet, and this path has not run in the cloud. Only the offline tests below cover it.
+
+Set `rerankerReleaseUri` (`gs://BUCKET` or `gs://BUCKET/PREFIX`, no trailing
+slash) to let the service load reranker weights that the training pipeline
+publishes, without rebuilding the image. The service reads
+`<uri>/current.json` once at startup, after the baked model loads and before the
+port opens, so an instance that cold-starts from zero serves the current release
+from its first request. Nothing runs in the background between
+requests and the service has no refresh endpoint: after publishing, the pipeline
+starts a new Cloud Run revision (below), and each new instance loads the pointer
+at startup. It downloads a release only when
+the pointer names a new manifest, checks its hash, and loads it through the same
+`validate_artifact` gate as a baked model. Until a release loads, and after any
+failed check, the current model keeps serving: the image's baked model, if any,
+the previous release, or none (retrieval order). See the
+[service README](../README.md#reranker-releases-from-cloud-storage) for the
+pointer format, status fields and limits. This path skips the manual image build and
+parity steps of the [cloud handoff](../../../infra/runbooks/discussion-cloud-handoff.md),
+so the bucket's write access decides what the service serves.
+
+With the URI set, this stack:
+
+- requires `rerankerMode` `shadow` or `active`; a URI with `off` is rejected,
+  because the service would ignore it. `imageDigest`,
+  `rerankerManifestSha256` and `rerankerModelVersion` become optional; if
+  given, they are validated as before and the image's model is the fallback.
+  Without `imageDigest` the data stack's `cloudrun` image has no baked
+  reranker, so `/ready` shows a `FileNotFoundError` load error until a release loads;
+- sets `RERANKER_RELEASE_URI` on the container;
+- grants the runtime account `roles/storage.objectViewer` on that bucket only,
+  with a non-authoritative `gcp.storage.BucketIAMMember` (other bindings on the
+  bucket are kept). With a prefix, an IAM condition limits the grant to
+  `resource.name.startsWith("projects/_/buckets/BUCKET/objects/PREFIX/")`. IAM
+  conditions need uniform bucket-level access on the bucket. The service reads
+  named objects only and never lists the bucket. The bucket itself belongs to
+  the pipeline; this stack does not create it.
+
+New revision after a release: the reranker pipeline, not this stack, starts it.
+After it writes `current.json`, it reads this service through the Cloud Run Admin
+API v2, sets the template label `reranker-publish` to its job name (at most 63
+characters of `[a-z0-9-]`) and writes the service back. That creates a revision
+whose instances each load `current.json` once at startup, so the new revision
+serves the new release. Cloud Run moves traffic to it only after its startup probe
+passes (up to 240 s here), and requests in flight on the old revision finish
+there. The pipeline then calls `GET /ready` with an identity token and checks that
+`reranker.release.manifest_sha256` is the hash it published and
+`reranker.release.error_type` is `null`. See the
+[service README](../README.md#new-revision-after-a-release).
+
+The Cloud Run service resource therefore has
+`ignoreChanges: ['template.labels["reranker-publish"]']`. The path uses a quoted
+key in brackets because the label name contains a dash, as the Pulumi
+[property path](https://www.pulumi.com/docs/reference/property-paths/) syntax
+describes. `template.labels` is the revision template's `labels` map in the
+`gcp.cloudrunv2.Service` inputs. This stack does not set `template.revision` (a
+fixed name would collide with the pipeline's revisions) and has no `traffic`
+block (the default sends 100% to the latest ready revision, which the new revision
+needs). Drift notes:
+
+- A plain `pulumi up` does not refresh state first, so it never sees the label and
+  does nothing about it. `pulumi refresh` and `pulumi preview --refresh` see it
+  too, and the ignore rule keeps them from planning to remove it, which would only
+  start another revision that loads the same `current.json`.
+- Any later `pulumi up` that changes the template (image, environment, scaling) also
+  starts a new revision. Its instances load the same `current.json`, so this is
+  harmless.
+
+This stack grants no `roles/run.invoker`. The reranker pipeline stack adds its own
+non-authoritative `ServiceIamMember` grants, the same pattern as the API stack:
+`roles/run.developer` (to set the label) and `roles/run.invoker` (to call
+`/ready`) on this service, and `roles/iam.serviceAccountUser` on this stack's
+runtime service account, because writing a revision acts as that account. Never
+use `ServiceIamPolicy` or `ServiceIamBinding` here, because they would remove the
+API's invoker grant. The removed `rerankerRefreshInvokers` setting is ignored by
+the program.
+
+Trade-offs: release files are kept in Cloud Run's in-memory `/tmp` (counted
+against `memory`) next to the loaded models; during a swap the old and new files
+and both models are held at once. The startup check adds to every cold
+start: each socket operation times out after 30 s and no new connection or body
+read starts after 60 s, so a stalled bucket fails within about 30 s and a slow
+download is cut off at roughly 60 to 90 s. That is not a hard bound (connection
+setup, headers and chunk framing are limited only per operation), and the local
+load and hash check of a downloaded model come on top (not measured in the
+cloud). A check with an unchanged pointer is
+one small read, and nothing is downloaded when the pointer names the manifest
+already loaded. The startup probe allows 240 s, but cold starts were measured at
+50 to 62 s (see [Startup and probes](#startup-and-probes)) and the API's RAG
+timeout is 60 s, so a startup download makes it more likely that the first request
+after scale-from-zero exceeds that timeout. A new revision replaces all
+instances, so none keeps an older release. An idle instance does no background
+work, which suits `minInstances` 0 (the stack default; the `dev` stack sets 1
+until January 4, 2027, see [Operations and cost](#operations-and-cost)).
+
 ## What `pulumi up` creates
 
-- the runtime service account `antagonist-rag-run` with no project roles;
+- the runtime service account `antagonist-rag-run` with no project roles (and,
+  only with `rerankerReleaseUri`, read access to that release bucket);
 - the Cloud Run v2 service `antagonist-rag` (config `serviceName`):
   - port 8001, second-generation execution environment, startup CPU boost on;
   - 0 to 2 instances by default (scales to zero), 2 vCPU, 8 GiB, concurrency
     10 per instance, 120 s request timeout. The `dev` stack keeps one
     instance warm until January 4, 2027 (see
     [Operations and cost](#operations-and-cost));
-  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE` and
-    `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
+  - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE`,
+    `RERANKER_MODEL_PATH` (non-off modes), `RERANKER_RELEASE_URI` (only with
+    `rerankerReleaseUri`) and `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
     and overriding it would break offline loading;
   - Direct VPC egress on the data stack's subnet with its `chroma-client` tag.
 
@@ -64,8 +163,9 @@ first.
 
 `RERANKER_MODE` defaults to `off` (compose defaults to `active`). The normal
 `cloudrun` image has no trained reranker. The optional `cloudrun-reranker` image
-bundles it; enabling `shadow` or `active` requires a same-project immutable
-`imageDigest`, `rerankerManifestSha256` and `rerankerModelVersion` in this stack.
+bundles it; enabling `shadow` or `active` requires either a same-project immutable
+`imageDigest`, `rerankerManifestSha256` and `rerankerModelVersion` in this stack,
+or a `rerankerReleaseUri` (see [Automatic reranker releases](#automatic-reranker-releases-optional)).
 
 ## Network
 
@@ -74,7 +174,9 @@ authentication of its own (see the data stack's access model). Egress is
 `PRIVATE_RANGES_ONLY`, so only traffic to the VPC's private range uses the subnet;
 other public traffic keeps Cloud Run's normal internet path, so no Cloud NAT is
 needed. Hugging Face is not contacted at runtime: the model is in the image and
-the image sets Hugging Face offline mode.
+the image sets Hugging Face offline mode. With `rerankerReleaseUri`, the service
+also calls `storage.googleapis.com` over that public path and the metadata server
+for its token.
 
 ## Startup and probes
 
@@ -128,6 +230,11 @@ invoker:
   helper [id_tokens.py](../../api/src/antagonist_api/id_tokens.py) that the ERE
   client also uses.
 
+With `rerankerReleaseUri`, the reranker pipeline's service account is a second
+invoker (it calls `/ready` after a release; see
+[Automatic reranker releases](#automatic-reranker-releases-optional)), granted by
+the pipeline stack.
+
 Project Owners and Editors can still invoke it through their basic project roles,
 which is what `tester.js` relies on.
 
@@ -178,13 +285,21 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `concurrency` | `10` | Requests per instance |
 | `requestTimeout` | `120s` | Above the API's 60 s per-search timeout |
 | `imageDigest` | unset | Tested `region-docker.pkg.dev/<same project>/...@sha256:...`; overrides the data image without changing ingestion |
-| `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance |
-| `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required for non-off |
+| `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance or `rerankerReleaseUri` |
+| `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required with `imageDigest` for non-off unless `rerankerReleaseUri` is set |
+| `rerankerReleaseUri` | unset | `gs://BUCKET` or `gs://BUCKET/PREFIX` holding `current.json` and releases; needs non-off mode; adds a bucket-scoped read grant |
 | `rerankerModelPath` | `/app/artifacts/series-reranker-v1` | Image-local export; traversal outside `/app` rejected |
 | `logLevel` | `INFO` | Sets `LOG_LEVEL` |
 
 Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` and
-`chromaUrl`, `rerankerMode`, `rerankerModelVersion` and `rerankerManifestSha256`.
+`chromaUrl`, `rerankerMode`, `rerankerModelVersion`, `rerankerManifestSha256` and
+`rerankerReleaseUri` (`unset` when not configured). The removed
+`rerankerReleasePollSeconds` and `rerankerRefreshInvokers` settings are ignored by
+the program.
+
+Offline checks: `npm test` (syntax check, then `node --test tests/*.test.js`,
+including the release-location validation, the mocked bucket grant and the
+service's `ignoreChanges` option).
 
 ## Operations and cost
 

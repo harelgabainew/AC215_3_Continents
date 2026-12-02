@@ -3,8 +3,9 @@
 // Vertex AI pipeline resources, mirroring services/ere/pulumi/pipeline.js: a
 // private runs bucket, the CPU and CUDA training images, a least-privilege
 // pipeline service account, the W&B key in Secret Manager, the image-substituted
-// pipeline spec and a paused Cloud Scheduler job that submits a PipelineJob on
-// demand. Runs only write to the bucket and W&B; nothing is promoted.
+// pipeline spec, a Cloud Scheduler job that submits a PipelineJob on its monthly
+// schedule (or on demand while paused), and the releases bucket. A full run whose six runs all improve MRR@5
+// publishes its best run there and starts a RAG revision that loads it.
 
 const crypto = require("crypto");
 const fs = require("fs");
@@ -74,7 +75,7 @@ function trainingImage(name, torch, { repoRoot, registry }) {
     return pulumi.interpolate`${imageName}@${image.digest}`;
 }
 
-function createPipeline({ project, region, repoRoot, apis, registry, settings }) {
+function createPipeline({ project, region, repoRoot, apis, registry, settings, ragService }) {
     const specPath = path.join(
         repoRoot, "experiments", "pam", "reranker-vertex-ai", "vertexpipeline", "reranker_pipeline.yaml",
     );
@@ -127,6 +128,27 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
     });
     const wandbSecretVersion = pulumi.interpolate`projects/${project}/secrets/${wandbSecret.secretId}/versions/latest`;
 
+    // ---- Releases bucket ---------------------------------------------------------
+    // <model_version>/ exports (the format services/rag_api validates),
+    // published/<job>.json records and current.json, which each RAG instance reads
+    // once at startup (the publish step starts a new revision to load a release).
+    // Separate from the runs bucket so readers never see training data. Versioned:
+    // an earlier current.json can be restored to roll back.
+    const releasesBucket = new gcp.storage.Bucket(
+        "releases",
+        {
+            project,
+            name: settings.releasesBucketName,
+            location: region,
+            uniformBucketLevelAccess: true,
+            publicAccessPrevention: "enforced",
+            versioning: { enabled: true },
+            forceDestroy: false,
+        },
+        { dependsOn: apis },
+    );
+    const releasesRoot = pulumi.interpolate`gs://${releasesBucket.name}`;
+
     const grants = [
         // Create PipelineJobs and the custom jobs/metadata they produce.
         new gcp.projects.IAMMember("pipeline-aiplatform-user", {
@@ -172,6 +194,39 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
             },
             { dependsOn: [wandbSecretValue] },
         ),
+        // The publish step writes exports, records and current.json.
+        new gcp.storage.BucketIAMMember("pipeline-releases-object-admin", {
+            bucket: releasesBucket.name,
+            role: "roles/storage.objectAdmin",
+            member,
+        }),
+        // The publish step rolls the RAG service onto each release: it updates
+        // the service's template label (Developer, on this service only), which
+        // needs actAs on the service's runtime account, then reads /ready
+        // (Invoker) to confirm the release loaded.
+        ...(ragService
+            ? [
+                new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-developer", {
+                    project: ragService.project,
+                    location: ragService.region,
+                    name: ragService.serviceName,
+                    role: "roles/run.developer",
+                    member,
+                }),
+                new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-invoker", {
+                    project: ragService.project,
+                    location: ragService.region,
+                    name: ragService.serviceName,
+                    role: "roles/run.invoker",
+                    member,
+                }),
+                new gcp.serviceaccount.IAMMember("pipeline-act-as-rag-runtime", {
+                    serviceAccountId: pulumi.interpolate`projects/${ragService.project}/serviceAccounts/${ragService.runtimeAccount}`,
+                    role: "roles/iam.serviceAccountUser",
+                    member,
+                }),
+            ]
+            : []),
     ];
 
     // ---- Pipeline spec with the pushed images ------------------------------------
@@ -196,8 +251,9 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
     // REST `templateUri` field does not accept gs:// paths). Vertex generates the
     // job name; runs are written to <runs_root>/<job name>/ and grouped in W&B by it.
     const requestBody = pulumi
-        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion])
-        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName]) => {
+        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion, releasesRoot,
+            ragService ? ragService.resourceName : "", ragService ? ragService.url : ""])
+        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName, releasesRootValue, ragServiceName, ragUrl]) => {
             const json = JSON.stringify({
                 displayName: `reranker-vertex-ai-${settings.runKind}`,
                 pipelineSpec: s.pipelineSpec,
@@ -208,6 +264,10 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
                         runs_root: runsRootValue,
                         wandb_secret: wandbSecretName,
                         run_kind: settings.runKind,
+                        releases_root: releasesRootValue,
+                        min_mrr_gain: settings.minMrrGain,
+                        rag_service: ragServiceName,
+                        rag_url: ragUrl,
                     },
                 },
             });
@@ -226,7 +286,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
             project,
             region,
             name: "reranker-vertex-ai-run",
-            description: `Submits the reranker Vertex AI pipeline (${settings.runKind}); never promotes a model.`,
+            description: `Submits the reranker Vertex AI pipeline (${settings.runKind}); a full run that passes the MRR@5 gate publishes a RAG reranker release.`,
             schedule: settings.schedule,
             timeZone: settings.timeZone,
             paused: settings.paused,
@@ -256,6 +316,8 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
         account,
         wandbSecretVersion,
         schedulerJob,
+        releasesBucket,
+        releasesRoot,
     };
 }
 

@@ -884,7 +884,7 @@ a refresh. Generated examples have grounding labels, not assumed truth labels.
 | Statistical context | None | Optional ERE predictor-selection report after a passed gate, served by [services/ere](services/ere/README.md); contract `0.10.0` |
 | Deployment | Local Docker Compose | Google Cloud via Pulumi: API, RAG and ERE on Cloud Run, Chroma on a Compute Engine VM, an ingest Cloud Run job, and the web app on Firebase Hosting |
 | Access | Local only | Firebase Google sign-in with an email allowlist, which includes the teaching staff ([auth stack](services/auth/pulumi/README.md)) |
-| ML pipelines | Local Docker training and scripts | Vertex AI Pipelines: the ERE bundle pipeline (snapshot → select → validate) and the reranker training pipeline (six runs → compare) |
+| ML pipelines | Local Docker training and scripts | Vertex AI Pipelines: the ERE bundle pipeline (snapshot → select → validate) and the reranker training pipeline (one-job-at-a-time guard → six runs → compare → MRR@5 gate → publish a release the RAG service can load; the guard, gate and publish steps have not yet run in the cloud) |
 | Experiment tracking | None; local training output files | W&B tracking for reranker training on Vertex AI, CPU and NVIDIA T4 ([experiment](experiments/pam/reranker-vertex-ai/README.md)) |
 | Monitoring | Local JSON logs | Structured logs in Cloud Logging, with a request ID that links API and RAG entries |
 | Tests | Unit, integration and e2e suites | Added API authentication tests, argument and ERE integration tests, and the reranker pipeline's offline tests ([test guide](tests/README.md)) |
