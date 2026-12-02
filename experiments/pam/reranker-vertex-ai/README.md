@@ -2,7 +2,14 @@
 
 **Status: completed on Vertex AI · run by Pam · pipeline job `3861054446666514432`, November 12, 2026 (UTC).**
 All six training runs and the comparison succeeded. Every run is logged in W&B.
-This is an experiment: nothing here is deployed, and production keeps `series-reranker-v1`.
+
+**December 1, 2026: release automation added, not yet run in the cloud.** The pipeline
+now ends with an MRR@5 [gate](#release-gate-and-production-endpoint) and, for full
+runs that pass it, a deploy step that serves the best run from a Vertex AI endpoint
+this stack creates. Job `3861054446666514432` ran before these steps existed, so no
+model has been deployed yet. The RAG service's bundled reranker is configured
+separately in the [RAG stack](../../../services/rag_api/pulumi/README.md) and is not
+changed by this stack.
 
 Slides: [reranker-vertex-ai.pptx](reranker-vertex-ai.pptx) (3 slides with speaker notes).
 
@@ -158,17 +165,21 @@ generated: never edit it by hand. The wiring mirrors the
 | `train-cpu` ×3 | `cpu-3ep`, `cpu-6ep`, `cpu-3ep-repeat` | 8 vCPU, 16 GB | `reranker-cpu@sha256:c01cc1ee…` |
 | `train-gpu` ×3 | `gpu-3ep`, `gpu-6ep`, `gpu-3ep-repeat` | 4 vCPU, 15 GB, 1× `NVIDIA_TESLA_T4` | `reranker-gpu@sha256:d849429c…` |
 | `compare` | after all six | 1 vCPU, 2 GB | CPU image |
+| `gate` | after `compare` | 1 vCPU, 2 GB | CPU image |
+| `deploy` | after `gate`, only when its decision is `deploy` | 1 vCPU, 2 GB | CPU image |
 
 Pipeline job settings:
 - **Parameters:** `runs_root` (the bucket's `runs/`), `wandb_secret` (the Secret
-  Manager version) and `run_kind` (`smoke` = 4 queries per run, `full`).
+  Manager version), `run_kind` (`smoke` = 4 queries per run, `full`), and for the
+  release steps `endpoint`, `serving_service_account`, `min_mrr_gain` (default 0),
+  `machine_type` (default `n1-standard-2`), `min_replicas` (1) and `max_replicas` (2).
 - **Service account:** `reranker-training@<project>`, with only these grants:
-  - Vertex AI User;
+  - Vertex AI User (also used by `deploy` to upload models and deploy to the endpoint);
   - Logs Writer;
   - object admin on the bucket;
   - reader on the image repository;
   - accessor on the W&B secret;
-  - `actAs` on itself.
+  - `actAs` on itself and on `reranker-serving`.
 - **Caching:** off, so every submission trains again.
 - **Outputs:** written through Cloud Storage FUSE.
 
@@ -184,7 +195,12 @@ The exact submitted job, including images and machine specs, is recorded in
 - the service account and its role bindings;
 - the W&B secret;
 - the uploaded pipeline spec, with the image digests substituted in;
-- a paused Cloud Scheduler job that submits `pipelineJobs.create`.
+- a paused Cloud Scheduler job that submits `pipelineJobs.create`;
+- the production Vertex AI endpoint `reranker-production` (ID `endpointId`,
+  default `202612011`);
+- the `reranker-serving` service account the deployed model runs as: object
+  viewer on the bucket and Logs Writer, nothing else;
+- optional predict access on the endpoint for each member in `predictMembers`.
 
 ### What pins a run
 
@@ -249,7 +265,64 @@ gs://<project>-reranker-vertex-ai/runs/<pipeline job>/<run>/
     training_negatives.jsonl
     crossencoder/{training.json,model/}
 gs://<project>-reranker-vertex-ai/runs/<pipeline job>/comparison/{comparison.json,comparison.md}
+gs://<project>-reranker-vertex-ai/runs/<pipeline job>/gate/gate.json            # per-run MRR@5 gain, candidate, decision
+gs://<project>-reranker-vertex-ai/runs/<pipeline job>/deploy/deployment.json    # model, deployed model ID, endpoint, predict URL
 ```
+
+### Release gate and production endpoint
+
+[`gate.py`](vertexpipeline/reranker_pipeline_steps/gate.py) runs after `compare`:
+- **Fails** when any of the six runs has MRR@5 after training that is not more
+  than `min_mrr_gain` above its MRR@5 before training. It logs `gate_failed` and
+  `step_failed` at ERROR severity with error code `mrr_not_improved`, writes
+  `gate.json` with `decision: blocked`, and the pipeline job fails before deploy.
+- **Passes** otherwise. The candidate is the run with the highest MRR@5 after
+  training; ties go to the first run in [`runs.py`](vertexpipeline/reranker_pipeline_steps/runs.py),
+  so CPU runs are preferred. Full runs get decision `deploy`; smoke runs get
+  `skip_smoke` and never deploy.
+
+To find failed gates:
+
+```bash
+gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.error_code="mrr_not_improved"' --project <project> --limit 10
+```
+
+[`deploy.py`](vertexpipeline/reranker_pipeline_steps/deploy.py) then:
+1. checks the candidate's `model.safetensors` against the SHA-256 in its manifest
+   and in `gate.json`;
+2. uploads a Vertex AI Model that runs [`serve.py`](vertexpipeline/reranker_pipeline_steps/serve.py)
+   in the pinned CPU image, reading the weights from the runs bucket;
+3. deploys it to the endpoint with 100% of traffic as `reranker-serving`;
+4. undeploys every other model on the endpoint.
+
+If step 4 fails, the new model is already serving; the step fails with
+`undeploy_failed` so the leftover model, which still costs money, is visible.
+
+**Calling the endpoint.** Get the URL with `pulumi stack output predictUrl`.
+Callers need `aiplatform.endpoints.predict`; add their service accounts with
+`pulumi config set --path 'predictMembers[0]' serviceAccount:<email>` and `pulumi up`.
+
+```bash
+curl -X POST "$(pulumi stack output predictUrl)" \
+  -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" \
+  -d '{"instances": [{"query": "unemployment rate June 2024", "document": "<catalog chunk text>"}]}'
+# {"predictions": [{"score": 4.12}], "deployedModelId": "...", ...}
+```
+
+One score per `(query, document)` pair, in request order, at most 256 pairs per
+request. Higher is more relevant; sort a query's candidates by score. Scores are
+raw cross-encoder logits, not probabilities. Build documents the way training did
+(catalog chunks from Harel's `retrieval.Corpus`); other text is out of distribution.
+
+**Cost.** The endpoint costs nothing until the first deploy. After that,
+`min_replicas` machines of `machine_type` run continuously (one `n1-standard-2`
+by default). To stop paying, undeploy the model in the console or with
+`gcloud ai endpoints undeploy-model`.
+
+**What the gate means.** It uses the same development rows and frozen MiniLM
+candidates as the comparison (see [Limitations](#limitations)). It stops training
+runs that clearly failed. It is not held-out evidence that a new model beats the
+RAG service's current reranker.
 
 ### GPU driver note
 
@@ -286,8 +359,11 @@ uv run --project services/ere/vertexpipeline --locked python experiments/pam/rer
 
 ## 3. Deploy the service
 
-This experiment trains and compares models; it does not deploy one. In the cloud,
-`antagonist-rag` runs with `RERANKER_MODE=off`. Production is unchanged.
+This stack's own deployment target is the Vertex AI endpoint described in
+[Release gate and production endpoint](#release-gate-and-production-endpoint).
+Nothing calls it yet: the API and RAG service do not reference it, and the RAG
+service's bundled reranker is configured in the
+[RAG stack](../../../services/rag_api/pulumi/README.md).
 
 The live application runs on Cloud Run and Firebase Hosting. It is deployed from
 the Pulumi `dev` stacks in this order:
@@ -357,7 +433,7 @@ Field-level documentation is in the [API README](../../../services/api/README.md
 | [`export_wandb.py`](export_wandb.py) | Copies a job's W&B runs and training history into `evidence/wandb/` |
 | [`Dockerfile`](Dockerfile) | Targets `runtime` (build arg `TORCH=cpu` or `cu129`) and `tests`; build context is the repository root |
 | [`tests/`](tests/) | Harel's three training-boundary tests run against this copy, plus argument checks |
-| [`vertexpipeline/`](vertexpipeline/) | KFP pipeline, step code (`train`, `compare`, `runs`, `common`) and its offline tests |
+| [`vertexpipeline/`](vertexpipeline/) | KFP pipeline, step code (`train`, `compare`, `gate`, `deploy`, `serve`, `runs`, `common`) and its offline tests |
 | [`pulumi/`](pulumi/) | Stack `reranker-vertex-ai` |
 | [`evidence/`](evidence/) | W&B export and screenshots, Vertex job record, comparison |
 | [`reranker-vertex-ai.pptx`](reranker-vertex-ai.pptx) | Three-slide summary: process, W&B, results |
@@ -372,6 +448,9 @@ Field-level documentation is in the [API README](../../../services/api/README.md
   evaluation set. A production change needs held-out confirmation. The ceiling
   result suggests better candidates would help more than more epochs.
 - Smoke runs only check that everything runs; their metrics are not results.
+- The gate and deploy steps are covered by offline tests only. No pipeline job has
+  run them in the cloud yet, so the endpoint, the serving container on Vertex AI
+  and the predict call are not yet demonstrated.
 - The W&B API key was shared in a chat during setup. Rotate it in W&B, then
   `pulumi config set --secret wandbApiKey` and `pulumi up` to update Secret Manager.
 - Cost: the full job used about 3.6 hours of 8-vCPU machines and 25 minutes of T4

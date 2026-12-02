@@ -2,8 +2,9 @@
 
 // Google Cloud infrastructure for the reranker training comparison, mirroring
 // services/ere/pulumi: configuration and wiring here, the Vertex AI pipeline
-// resources in pipeline.js (../vertexpipeline). Nothing here touches the
-// production reranker or any serving stack.
+// resources in pipeline.js (../vertexpipeline). The pipeline's deploy step
+// serves gated models from the Vertex AI endpoint this stack creates. Nothing
+// here changes the RAG service's bundled reranker or any other serving stack.
 
 const path = require("path");
 const pulumi = require("@pulumi/pulumi");
@@ -27,9 +28,32 @@ const settings = {
     timeZone: config.get("timeZone") || "Etc/UTC",
     // Paused by default: runs start only on demand (see runCommand).
     paused: config.getBoolean("paused") ?? true,
+    // Production endpoint ID: numeric, no leading zeros, at most 9 digits.
+    endpointId: config.get("endpointId") || "202612011",
+    // Gate: every run's MRR@5 gain must be strictly greater than this.
+    minMrrGain: config.getNumber("minMrrGain") ?? 0,
+    // Serving machines for the deployed model; minReplicas run continuously.
+    machineType: config.get("machineType") || "n1-standard-2",
+    minReplicas: config.getNumber("minReplicas") ?? 1,
+    maxReplicas: config.getNumber("maxReplicas") ?? 2,
+    // IAM members allowed to call predict on the endpoint, e.g. "serviceAccount:api@p.iam.gserviceaccount.com".
+    predictMembers: config.getObject("predictMembers") || [],
 };
 if (!["smoke", "full"].includes(settings.runKind)) {
     throw new pulumi.RunError(`runKind must be smoke or full; got ${JSON.stringify(settings.runKind)}.`);
+}
+if (!/^[1-9][0-9]{0,8}$/.test(settings.endpointId)) {
+    throw new pulumi.RunError(`endpointId must be 1-9 digits with no leading zero; got ${JSON.stringify(settings.endpointId)}.`);
+}
+if (!(Number.isFinite(settings.minMrrGain) && settings.minMrrGain >= 0)) {
+    throw new pulumi.RunError("minMrrGain must be a number of at least 0.");
+}
+if (!(Number.isInteger(settings.minReplicas) && Number.isInteger(settings.maxReplicas)
+    && settings.minReplicas >= 1 && settings.minReplicas <= settings.maxReplicas && settings.maxReplicas <= 10)) {
+    throw new pulumi.RunError("Replicas must be integers with 1 <= minReplicas <= maxReplicas <= 10.");
+}
+if (!Array.isArray(settings.predictMembers) || !settings.predictMembers.every((m) => typeof m === "string")) {
+    throw new pulumi.RunError("predictMembers must be a list of IAM member strings.");
 }
 
 // ---- Required Google APIs ----------------------------------------------------
@@ -93,6 +117,9 @@ exports.pipelineServiceAccount = pipeline.account.email;
 exports.wandbSecret = pipeline.wandbSecretVersion;
 exports.runKind = settings.runKind;
 exports.schedulerJob = pipeline.schedulerJob.name;
+exports.endpoint = pipeline.endpointName;
+exports.predictUrl = pulumi.interpolate`https://${region}-aiplatform.googleapis.com/v1/${pipeline.endpointName}:predict`;
+exports.servingServiceAccount = pipeline.servingAccount.email;
 // Cloud Scheduler refuses RunJob on a paused job (FAILED_PRECONDITION), so the
 // on-demand command resumes, runs, waits for dispatch and pauses again.
 exports.runCommand = pulumi.interpolate`gcloud scheduler jobs resume ${pipeline.schedulerJob.name} --location ${region} --project ${project} && gcloud scheduler jobs run ${pipeline.schedulerJob.name} --location ${region} --project ${project} && sleep 15 && gcloud scheduler jobs pause ${pipeline.schedulerJob.name} --location ${region} --project ${project}`;

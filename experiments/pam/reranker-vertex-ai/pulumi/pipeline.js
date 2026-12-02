@@ -3,8 +3,9 @@
 // Vertex AI pipeline resources, mirroring services/ere/pulumi/pipeline.js: a
 // private runs bucket, the CPU and CUDA training images, a least-privilege
 // pipeline service account, the W&B key in Secret Manager, the image-substituted
-// pipeline spec and a paused Cloud Scheduler job that submits a PipelineJob on
-// demand. Runs only write to the bucket and W&B; nothing is promoted.
+// pipeline spec, a paused Cloud Scheduler job that submits a PipelineJob on
+// demand, and the production Vertex AI endpoint. A full run whose six runs all
+// improve MRR@5 deploys its best run there; anything else deploys nothing.
 
 const crypto = require("crypto");
 const fs = require("fs");
@@ -127,6 +128,30 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
     });
     const wandbSecretVersion = pulumi.interpolate`projects/${project}/secrets/${wandbSecret.secretId}/versions/latest`;
 
+    // ---- Production endpoint and the identity its model runs as -----------------
+    // The pipeline's deploy step uploads each passed model and moves all traffic
+    // to it. The endpoint itself costs nothing until a model is deployed; then
+    // minReplicas machines run continuously.
+    const endpoint = new gcp.vertex.AiEndpoint(
+        "production-endpoint",
+        {
+            project,
+            location: region,
+            region,
+            name: settings.endpointId,
+            displayName: "reranker-production",
+            description: "Reranker served from the latest reranker-vertex-ai pipeline run that passed the MRR@5 gate.",
+        },
+        { dependsOn: apis },
+    );
+    const endpointName = pulumi.interpolate`projects/${project}/locations/${region}/endpoints/${endpoint.name}`;
+    const servingAccount = new gcp.serviceaccount.Account("reranker-serving", {
+        project,
+        accountId: "reranker-serving",
+        displayName: "Reranker serving (production Vertex AI endpoint)",
+    });
+    const servingMember = pulumi.interpolate`serviceAccount:${servingAccount.email}`;
+
     const grants = [
         // Create PipelineJobs and the custom jobs/metadata they produce.
         new gcp.projects.IAMMember("pipeline-aiplatform-user", {
@@ -172,7 +197,36 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
             },
             { dependsOn: [wandbSecretValue] },
         ),
+        // The deploy step sets the deployed model's identity to the serving account.
+        new gcp.serviceaccount.IAMMember("pipeline-act-as-serving", {
+            serviceAccountId: servingAccount.name,
+            role: "roles/iam.serviceAccountUser",
+            member,
+        }),
+        // The serving container reads the passed run's weights; read-only.
+        new gcp.storage.BucketIAMMember("serving-bucket-object-viewer", {
+            bucket: bucket.name,
+            role: "roles/storage.objectViewer",
+            member: servingMember,
+        }),
+        new gcp.projects.IAMMember("serving-log-writer", {
+            project,
+            role: "roles/logging.logWriter",
+            member: servingMember,
+        }),
     ];
+    // Callers that may send predictions to this endpoint only (e.g. an API's
+    // service account): `pulumi config set --path 'predictMembers[0]' serviceAccount:...`.
+    const predictGrants = settings.predictMembers.map(
+        (caller, index) =>
+            new gcp.vertex.AiEndpointIamMember(`endpoint-predict-${index}`, {
+                project,
+                location: region,
+                endpoint: endpoint.name,
+                role: "roles/aiplatform.user",
+                member: caller,
+            }),
+    );
 
     // ---- Pipeline spec with the pushed images ------------------------------------
     const spec = pulumi.all([cpuImageRef, gpuImageRef]).apply(([cpuRef, gpuRef]) => {
@@ -196,8 +250,8 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
     // REST `templateUri` field does not accept gs:// paths). Vertex generates the
     // job name; runs are written to <runs_root>/<job name>/ and grouped in W&B by it.
     const requestBody = pulumi
-        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion])
-        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName]) => {
+        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion, endpointName, servingAccount.email])
+        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName, endpointValue, servingEmail]) => {
             const json = JSON.stringify({
                 displayName: `reranker-vertex-ai-${settings.runKind}`,
                 pipelineSpec: s.pipelineSpec,
@@ -208,6 +262,12 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
                         runs_root: runsRootValue,
                         wandb_secret: wandbSecretName,
                         run_kind: settings.runKind,
+                        endpoint: endpointValue,
+                        serving_service_account: servingEmail,
+                        min_mrr_gain: settings.minMrrGain,
+                        machine_type: settings.machineType,
+                        min_replicas: settings.minReplicas,
+                        max_replicas: settings.maxReplicas,
                     },
                 },
             });
@@ -226,7 +286,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
             project,
             region,
             name: "reranker-vertex-ai-run",
-            description: `Submits the reranker Vertex AI pipeline (${settings.runKind}); never promotes a model.`,
+            description: `Submits the reranker Vertex AI pipeline (${settings.runKind}); a full run that passes the MRR@5 gate deploys to the production endpoint.`,
             schedule: settings.schedule,
             timeZone: settings.timeZone,
             paused: settings.paused,
@@ -243,7 +303,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
                 },
             },
         },
-        { dependsOn: [...apis, ...grants, specObject] },
+        { dependsOn: [...apis, ...grants, specObject, endpoint] },
     );
 
     return {
@@ -256,6 +316,10 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
         account,
         wandbSecretVersion,
         schedulerJob,
+        endpoint,
+        endpointName,
+        servingAccount,
+        predictGrants,
     };
 }
 

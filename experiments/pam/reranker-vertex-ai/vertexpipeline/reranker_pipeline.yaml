@@ -1,9 +1,15 @@
 # PIPELINE DEFINITION
 # Name: reranker-vertex-ai
-# Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; never promoted.
+# Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; an MRR@5 gate, then deployment of the best full run to the production endpoint.
 # Inputs:
+#    endpoint: str
+#    machine_type: str [Default: 'n1-standard-2']
+#    max_replicas: int [Default: 2.0]
+#    min_mrr_gain: float [Default: 0.0]
+#    min_replicas: int [Default: 1.0]
 #    run_kind: str [Default: 'smoke']
 #    runs_root: str
+#    serving_service_account: str
 #    wandb_secret: str
 components:
   comp-compare:
@@ -13,6 +19,80 @@ components:
         job_name:
           parameterType: STRING
         runs_root:
+          parameterType: STRING
+  comp-condition-1:
+    dag:
+      tasks:
+        deploy:
+          cachingOptions: {}
+          componentRef:
+            name: comp-deploy
+          inputs:
+            parameters:
+              endpoint:
+                componentInputParameter: pipelinechannel--endpoint
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              machine_type:
+                componentInputParameter: pipelinechannel--machine_type
+              max_replicas:
+                componentInputParameter: pipelinechannel--max_replicas
+              min_replicas:
+                componentInputParameter: pipelinechannel--min_replicas
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              serving_service_account:
+                componentInputParameter: pipelinechannel--serving_service_account
+          taskInfo:
+            name: deploy
+    inputDefinitions:
+      parameters:
+        pipelinechannel--endpoint:
+          parameterType: STRING
+        pipelinechannel--gate-decision:
+          parameterType: STRING
+        pipelinechannel--machine_type:
+          parameterType: STRING
+        pipelinechannel--max_replicas:
+          parameterType: NUMBER_INTEGER
+        pipelinechannel--min_replicas:
+          parameterType: NUMBER_INTEGER
+        pipelinechannel--runs_root:
+          parameterType: STRING
+        pipelinechannel--serving_service_account:
+          parameterType: STRING
+  comp-deploy:
+    executorLabel: exec-deploy
+    inputDefinitions:
+      parameters:
+        endpoint:
+          parameterType: STRING
+        job_name:
+          parameterType: STRING
+        machine_type:
+          parameterType: STRING
+        max_replicas:
+          parameterType: NUMBER_INTEGER
+        min_replicas:
+          parameterType: NUMBER_INTEGER
+        runs_root:
+          parameterType: STRING
+        serving_service_account:
+          parameterType: STRING
+  comp-gate:
+    executorLabel: exec-gate
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        min_mrr_gain:
+          parameterType: NUMBER_DOUBLE
+        runs_root:
+          parameterType: STRING
+    outputDefinitions:
+      parameters:
+        decision:
           parameterType: STRING
   comp-train-cpu:
     executorLabel: exec-train-cpu
@@ -111,6 +191,56 @@ deploymentSpec:
         - python
         - -m
         - reranker_pipeline_steps.compare
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-deploy:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --endpoint
+        - '{{$.inputs.parameters[''endpoint'']}}'
+        - --serving-image
+        - __RERANKER_CPU_IMAGE__
+        - --serving-service-account
+        - '{{$.inputs.parameters[''serving_service_account'']}}'
+        - --machine-type
+        - '{{$.inputs.parameters[''machine_type'']}}'
+        - --min-replicas
+        - '{{$.inputs.parameters[''min_replicas'']}}'
+        - --max-replicas
+        - '{{$.inputs.parameters[''max_replicas'']}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.deploy
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 2.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 2G
+    exec-gate:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --min-mrr-gain
+        - '{{$.inputs.parameters[''min_mrr_gain'']}}'
+        - --decision-path
+        - '{{$.outputs.parameters[''decision''].output_file}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.gate
         image: __RERANKER_CPU_IMAGE__
         resources:
           cpuLimit: 1.0
@@ -284,7 +414,7 @@ deploymentSpec:
           resourceMemoryLimit: 15G
 pipelineInfo:
   description: 'Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat;
-    never promoted.'
+    an MRR@5 gate, then deployment of the best full run to the production endpoint.'
   name: reranker-vertex-ai
 root:
   dag:
@@ -309,6 +439,51 @@ root:
               componentInputParameter: runs_root
         taskInfo:
           name: compare
+      condition-1:
+        componentRef:
+          name: comp-condition-1
+        dependentTasks:
+        - gate
+        inputs:
+          parameters:
+            pipelinechannel--endpoint:
+              componentInputParameter: endpoint
+            pipelinechannel--gate-decision:
+              taskOutputParameter:
+                outputParameterKey: decision
+                producerTask: gate
+            pipelinechannel--machine_type:
+              componentInputParameter: machine_type
+            pipelinechannel--max_replicas:
+              componentInputParameter: max_replicas
+            pipelinechannel--min_replicas:
+              componentInputParameter: min_replicas
+            pipelinechannel--runs_root:
+              componentInputParameter: runs_root
+            pipelinechannel--serving_service_account:
+              componentInputParameter: serving_service_account
+        taskInfo:
+          name: deploy-if-full-run
+        triggerPolicy:
+          condition: inputs.parameter_values['pipelinechannel--gate-decision'] ==
+            'deploy'
+      gate:
+        cachingOptions: {}
+        componentRef:
+          name: comp-gate
+        dependentTasks:
+        - compare
+        inputs:
+          parameters:
+            job_name:
+              runtimeValue:
+                constant: '{{$.pipeline_job_name}}'
+            min_mrr_gain:
+              componentInputParameter: min_mrr_gain
+            runs_root:
+              componentInputParameter: runs_root
+        taskInfo:
+          name: gate
       train-cpu:
         cachingOptions: {}
         componentRef:
@@ -431,11 +606,31 @@ root:
           name: gpu-3ep-repeat
   inputDefinitions:
     parameters:
+      endpoint:
+        parameterType: STRING
+      machine_type:
+        defaultValue: n1-standard-2
+        isOptional: true
+        parameterType: STRING
+      max_replicas:
+        defaultValue: 2.0
+        isOptional: true
+        parameterType: NUMBER_INTEGER
+      min_mrr_gain:
+        defaultValue: 0.0
+        isOptional: true
+        parameterType: NUMBER_DOUBLE
+      min_replicas:
+        defaultValue: 1.0
+        isOptional: true
+        parameterType: NUMBER_INTEGER
       run_kind:
         defaultValue: smoke
         isOptional: true
         parameterType: STRING
       runs_root:
+        parameterType: STRING
+      serving_service_account:
         parameterType: STRING
       wandb_secret:
         parameterType: STRING
