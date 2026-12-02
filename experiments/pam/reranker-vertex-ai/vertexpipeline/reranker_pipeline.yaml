@@ -3,6 +3,7 @@
 # Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; an MRR@5 gate, then the best full run is published for the RAG service.
 # Inputs:
 #    min_mrr_gain: float [Default: 0.0]
+#    rag_url: str [Default: '']
 #    releases_root: str
 #    run_kind: str [Default: 'smoke']
 #    runs_root: str
@@ -28,6 +29,8 @@ components:
               job_name:
                 runtimeValue:
                   constant: '{{$.pipeline_job_name}}'
+              rag_url:
+                componentInputParameter: pipelinechannel--rag_url
               releases_root:
                 componentInputParameter: pipelinechannel--releases_root
               runs_root:
@@ -37,6 +40,8 @@ components:
     inputDefinitions:
       parameters:
         pipelinechannel--gate-decision:
+          parameterType: STRING
+        pipelinechannel--rag_url:
           parameterType: STRING
         pipelinechannel--releases_root:
           parameterType: STRING
@@ -61,6 +66,8 @@ components:
     inputDefinitions:
       parameters:
         job_name:
+          parameterType: STRING
+        rag_url:
           parameterType: STRING
         releases_root:
           parameterType: STRING
@@ -199,6 +206,8 @@ deploymentSpec:
         - '{{$.inputs.parameters[''job_name'']}}'
         - --releases-root
         - '{{$.inputs.parameters[''releases_root'']}}'
+        - --rag-url
+        - '{{$.inputs.parameters[''rag_url'']}}'
         command:
         - python
         - -m
@@ -412,6 +421,8 @@ root:
               taskOutputParameter:
                 outputParameterKey: decision
                 producerTask: gate
+            pipelinechannel--rag_url:
+              componentInputParameter: rag_url
             pipelinechannel--releases_root:
               componentInputParameter: releases_root
             pipelinechannel--runs_root:
@@ -564,6 +575,10 @@ root:
         defaultValue: 0.0
         isOptional: true
         parameterType: NUMBER_DOUBLE
+      rag_url:
+        defaultValue: ''
+        isOptional: true
+        parameterType: STRING
       releases_root:
         parameterType: STRING
       run_kind:

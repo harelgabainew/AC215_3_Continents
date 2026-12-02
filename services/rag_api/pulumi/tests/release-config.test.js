@@ -4,7 +4,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { readReleaseSettings } = require("../release-config");
 const context = { project: "the-antagonist-513806", region: "us-central1" };
-const settings = (values = {}) => readReleaseSettings({ get: (key) => values[key] }, context);
+const settings = (values = {}) => readReleaseSettings({ get: (key) => values[key], getObject: (key) => values[key] }, context);
 const reviewed = {
     imageDigest: `us-central1-docker.pkg.dev/${context.project}/antagonist-data/rag@sha256:${"a".repeat(64)}`,
     rerankerManifestSha256: "b".repeat(64), rerankerModelVersion: "cross-encoder-16cd8f0835fdc919",
@@ -45,12 +45,10 @@ test("a Cloud Storage release location enables reranking without a baked image",
         assert.equal(value.imageDigest, undefined);
         assert.equal(value.releaseBucket, "antagonist-reranker-releases");
         assert.equal(value.releasePrefix, undefined);
-        assert.equal(value.releasePollSeconds, 300);
     }
-    const prefixed = settings({ rerankerMode: "active", rerankerReleaseUri: "gs://releases.example/rag/reranker", rerankerReleasePollSeconds: "0" });
+    const prefixed = settings({ rerankerMode: "active", rerankerReleaseUri: "gs://releases.example/rag/reranker" });
     assert.equal(prefixed.releaseBucket, "releases.example");
     assert.equal(prefixed.releasePrefix, "rag/reranker");
-    assert.equal(prefixed.releasePollSeconds, 0);
     const both = settings({ ...reviewed, rerankerMode: "active", rerankerReleaseUri: "gs://antagonist-reranker-releases" });
     assert.equal(both.imageDigest, reviewed.imageDigest);
     assert.equal(both.releaseUri, "gs://antagonist-reranker-releases");
@@ -65,7 +63,7 @@ test("a release location does not relax baked provenance validation", () => {
     assert.throws(() => settings({ rerankerMode: "active" }), /requires/);
 });
 
-test("malformed release locations and poll intervals fail closed", () => {
+test("malformed release locations fail closed", () => {
     for (const rerankerReleaseUri of [
         "gs://antagonist-reranker-releases/", "gs://antagonist-reranker-releases/a//b",
         "gs://antagonist-reranker-releases/../other", "gs://antagonist-reranker-releases/a/..",
@@ -74,12 +72,35 @@ test("malformed release locations and poll intervals fail closed", () => {
     ]) {
         assert.throws(() => settings({ rerankerMode: "active", rerankerReleaseUri }), /rerankerReleaseUri/, rerankerReleaseUri);
     }
-    for (const rerankerReleasePollSeconds of ["-1", "1.5", "five", "", "86401"]) {
-        assert.throws(() => settings({ rerankerMode: "active", rerankerReleaseUri: "gs://antagonist-reranker-releases", rerankerReleasePollSeconds }), /rerankerReleasePollSeconds/);
-    }
-    assert.throws(() => settings({ rerankerReleasePollSeconds: "60" }), /requires rerankerReleaseUri/);
     assert.throws(() => settings({ rerankerReleaseUri: "gs://antagonist-reranker-releases" }), /requires rerankerMode/);
-    for (const [text, seconds] of [["0", 0], ["007", 7], ["86400", 86400]]) {
-        assert.equal(settings({ rerankerMode: "shadow", rerankerReleaseUri: "gs://antagonist-reranker-releases", rerankerReleasePollSeconds: text }).releasePollSeconds, seconds);
+});
+
+const release = { rerankerMode: "active", rerankerReleaseUri: "gs://antagonist-reranker-releases" };
+const invokers = ["reranker-pipeline@test-project.iam.gserviceaccount.com", "other-sa@test-project.iam.gserviceaccount.com"];
+
+test("refresh invokers are returned unchanged and are optional", () => {
+    assert.deepEqual(settings({ ...release, rerankerRefreshInvokers: invokers }).refreshInvokers, invokers);
+    assert.equal(settings(release).refreshInvokers, undefined);
+    assert.equal(settings().refreshInvokers, undefined);
+});
+
+test("malformed refresh invokers fail closed", () => {
+    for (const rerankerRefreshInvokers of [
+        invokers[0], [], [invokers[0], 7], [invokers[0], null], ["Reranker@test-project.iam.gserviceaccount.com"], ["a@gmail.com"],
+        ["a@b.iam.gserviceaccount.com.evil.com"], ["a@b.iam.gserviceaccount.com "], ["a b@c.iam.gserviceaccount.com"], [""], {},
+    ]) {
+        assert.throws(() => settings({ ...release, rerankerRefreshInvokers }), /rerankerRefreshInvokers/, JSON.stringify(rerankerRefreshInvokers));
     }
+});
+
+test("refresh invokers require a release location", () => {
+    assert.throws(() => settings({ rerankerRefreshInvokers: invokers }), /requires rerankerReleaseUri/);
+    assert.throws(() => settings({ ...reviewed, rerankerMode: "active", rerankerRefreshInvokers: invokers }), /requires rerankerReleaseUri/);
+});
+
+test("the retired poll interval is ignored", () => {
+    const value = settings({ ...release, rerankerReleasePollSeconds: "60" });
+    assert.ok(!("releasePollSeconds" in value));
+    assert.equal(value.releaseUri, release.rerankerReleaseUri);
+    assert.ok(!("releasePollSeconds" in settings()));
 });

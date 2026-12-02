@@ -1,9 +1,12 @@
-"""No model downloads: artifact validation, ranking policy, shadow isolation and
-Cloud Storage release swaps (fake bucket and metadata server; no network)."""
+"""No model downloads: artifact validation, ranking policy, shadow isolation,
+Cloud Storage release swaps and the refresh route (fake bucket, metadata server
+and vector store; no network)."""
 
+import base64
 import hashlib
 import io
 import json
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from threading import Event
@@ -12,9 +15,11 @@ from urllib.error import HTTPError
 
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
 
 from configs.fred_catalog_schema import reranker_catalog_fingerprint
 from services.rag_api import reranker_release
+from services.rag_api.api import app
 from services.rag_api.catalog import RERANKER_CATALOG_FINGERPRINT, SNAPSHOT
 from services.rag_api.chunking import DOCUMENT_VERSION
 from services.rag_api.ranking_policy import (
@@ -31,10 +36,11 @@ from services.rag_api.reranker_release import (
     RELEASE_FILES,
     GcsReader,
     ReleaseError,
-    ReleaseWatcher,
+    ReleaseLoader,
+    parse_invokers,
     parse_pointer,
-    parse_poll_seconds,
     parse_release_uri,
+    verified_caller,
 )
 
 
@@ -462,9 +468,9 @@ def publish(objects, tag, *, tamper=None, pointer_changes=None, root="rag"):
 
 class FakeBucket:
     def __init__(self):
-        self.objects, self.reads, self.failures = {}, [], {}
+        self.objects, self.reads, self.downloads, self.failures = {}, [], [], {}
 
-    def read(self, name, limit):
+    def read(self, name, limit, deadline=None):
         self.reads.append(name)
         if name in self.failures:
             raise ReleaseError(self.failures[name])
@@ -474,7 +480,8 @@ class FakeBucket:
             raise ReleaseError("release_too_large")
         return self.objects[name]
 
-    def download(self, name, destination, limit):
+    def download(self, name, destination, limit, deadline=None):
+        self.downloads.append(name)
         destination.write_bytes(self.read(name, limit))
 
 
@@ -497,22 +504,17 @@ def workdir(tmp_path):
     return path
 
 
-def watcher_for(reranker, bucket, workdir, loader=gated_load):
-    return ReleaseWatcher(reranker, URI, "encoder", 0, reader=bucket, loader=loader, workdir=workdir)
+def loader_for(reranker, bucket, workdir, loader=gated_load):
+    return ReleaseLoader(reranker, URI, "encoder", reader=bucket, loader=loader, workdir=workdir)
 
 
-def test_release_uri_and_poll_interval_are_validated():
+def test_release_uri_is_validated():
     assert parse_release_uri("gs://antagonist-reranker-releases") == ("antagonist-reranker-releases", "")
     assert parse_release_uri("gs://bucket.example/a/b") == ("bucket.example", "a/b")
     for uri in ["", "gs://bucket/", "gs://bucket/a//b", "gs://bucket/../x", "gs://bucket/a/..",
                 "gs://Bucket", "gs://ab", "s3://bucket", "gs://bucket/a b", "gs://bucket\n"]:
         with pytest.raises(ValueError, match="RERANKER_RELEASE_URI"):
             parse_release_uri(uri)
-    assert parse_poll_seconds(None) == 300
-    assert parse_poll_seconds("0") == 0
-    for value in ["-1", "1.5", "five", "86401"]:
-        with pytest.raises(ValueError, match="RERANKER_RELEASE_POLL_SECONDS"):
-            parse_poll_seconds(value)
 
 
 @pytest.mark.parametrize("change", [
@@ -547,10 +549,10 @@ def test_malformed_pointer_documents_and_unsafe_job_names():
 def test_release_swaps_scorer_and_removes_only_the_previous_release(bucket, workdir, caplog):
     baked = scorer([1, 2])
     reranker = CandidateReranker("active", baked)
-    watcher = watcher_for(reranker, bucket, workdir)
+    loader = loader_for(reranker, bucket, workdir)
     first = publish(bucket.objects, "1")
     with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
-        assert watcher.check_once() is True
+        assert loader.check_once() is True
     status = reranker.status()
     assert reranker.scorer is not baked
     assert status["model_version"] == first["model_version"]
@@ -565,11 +567,11 @@ def test_release_swaps_scorer_and_removes_only_the_previous_release(bucket, work
     assert {row["reranking"]["model_version"] for row in applied} == {first["model_version"]}
 
     bucket.reads.clear()
-    assert watcher.check_once() is False  # unchanged pointer: no download
+    assert loader.check_once() is False  # unchanged pointer: no download
     assert bucket.reads == ["rag/current.json"]
 
     second = publish(bucket.objects, "2")
-    assert watcher.check_once() is True
+    assert loader.check_once() is True
     assert reranker.status()["release"]["model_version"] == second["model_version"]
     assert len(list(workdir.iterdir())) == 1 and not first_dir.exists()
     assert "antagonist-reranker-releases" not in caplog.text
@@ -584,72 +586,57 @@ def test_release_swaps_scorer_and_removes_only_the_previous_release(bucket, work
 def test_rejected_release_keeps_scorer_and_is_not_downloaded_again(bucket, workdir, break_release, code):
     baked = scorer([1, 2])
     reranker = CandidateReranker("active", baked)
-    watcher = watcher_for(reranker, bucket, workdir)
+    loader = loader_for(reranker, bucket, workdir)
     pointer = publish(bucket.objects, "1")
     break_release(bucket.objects, pointer)
     bucket.objects["rag/current.json"] = json.dumps(pointer).encode()
-    assert watcher.check_once() is False
+    assert loader.check_once() is False
     assert reranker.scorer is baked
     assert reranker.status()["release"]["error_type"] == code
     assert reranker.status()["release"]["source"] == "image"
     assert list(workdir.iterdir()) == []  # failed downloads are cleaned up
     bucket.reads.clear()
-    assert watcher.check_once() is False
+    assert loader.check_once() is False
     assert bucket.reads == ["rag/current.json"]
     assert reranker.status()["release"]["error_type"] == code
     fixed = publish(bucket.objects, "2")
-    assert watcher.check_once() is True
+    assert loader.check_once() is True
     assert reranker.status()["model_version"] == fixed["model_version"]
 
 
 def test_corrected_pointer_for_the_same_manifest_is_tried_again(bucket, workdir):
     reranker = CandidateReranker("active")
-    watcher = watcher_for(reranker, bucket, workdir)
+    loader = loader_for(reranker, bucket, workdir)
     pointer = publish(bucket.objects, "1")
     bucket.objects["rag/current.json"] = json.dumps(
         {**pointer, "model_version": "cross-encoder-0123456789abcdef"}
     ).encode()
-    assert watcher.check_once() is False
+    assert loader.check_once() is False
     assert reranker.status()["release"]["error_type"] == "pointer_mismatch"
     bucket.objects["rag/current.json"] = json.dumps(pointer).encode()
-    assert watcher.check_once() is True
+    assert loader.check_once() is True
 
 
 def test_interrupted_load_removes_its_download(bucket, workdir):
     reranker = CandidateReranker("active")
-    watcher = watcher_for(reranker, bucket, workdir, loader=Mock(side_effect=KeyboardInterrupt))
+    loader = loader_for(reranker, bucket, workdir, loader=Mock(side_effect=KeyboardInterrupt))
     publish(bucket.objects, "1")
     with pytest.raises(KeyboardInterrupt):
-        watcher.check_once()
+        loader.check_once()
     assert list(workdir.iterdir()) == []
     assert reranker.scorer is None
 
 
-def test_poll_loop_stops_between_checks(bucket, workdir):
-    reranker = CandidateReranker("active")
-    watcher = ReleaseWatcher(reranker, URI, "encoder", 3600, reader=bucket, loader=gated_load, workdir=workdir)
-    publish(bucket.objects, "1")
-    watcher.start()
-    for _ in range(500):
-        if reranker.status()["release"]["source"] == "release":
-            break
-        Event().wait(0.01)
-    watcher.stop(timeout=5)
-    assert not watcher._thread.is_alive()
-    assert reranker.status()["release"]["source"] == "release"
-    assert bucket.reads.count("rag/current.json") == 1
-
-
 def test_load_failure_keeps_previous_release_without_exception_text(bucket, workdir, caplog):
     reranker = CandidateReranker("active")
-    watcher = watcher_for(reranker, bucket, workdir)
+    loader = loader_for(reranker, bucket, workdir)
     publish(bucket.objects, "1")
-    assert watcher.check_once() is True
+    assert loader.check_once() is True
     loaded = reranker.scorer
-    watcher.loader = Mock(side_effect=RuntimeError("private /tmp/path detail"))
+    loader.loader = Mock(side_effect=RuntimeError("private /tmp/path detail"))
     publish(bucket.objects, "2")
     with caplog.at_level("INFO", logger="uvicorn.error.reranker"):
-        assert watcher.check_once() is False
+        assert loader.check_once() is False
     assert reranker.scorer is loaded
     assert reranker.status()["release"]["error_type"] == "artifact_rejected"
     assert len(list(workdir.iterdir())) == 1
@@ -657,45 +644,43 @@ def test_load_failure_keeps_previous_release_without_exception_text(bucket, work
     assert [r.exception_type for r in caplog.records if r.message == "reranker_release_unavailable"] == ["RuntimeError"]
 
 
-def test_transient_failures_are_retried_on_the_next_poll(bucket, workdir):
+def test_transient_failures_are_retried_on_the_next_check(bucket, workdir):
     reranker = CandidateReranker("active")
-    watcher = watcher_for(reranker, bucket, workdir)
-    assert watcher.check_once() is False
+    loader = loader_for(reranker, bucket, workdir)
+    assert loader.check_once() is False
     assert reranker.status()["release"]["error_type"] == "not_found"
     pointer = publish(bucket.objects, "1")
     weights = f"rag/{pointer['prefix']}/model.safetensors"
     bucket.failures[weights] = "network_error"
-    assert watcher.check_once() is False
+    assert loader.check_once() is False
     assert reranker.status()["available"] is False
     assert reranker.status()["release"]["error_type"] == "network_error"
     assert list(workdir.iterdir()) == []
     del bucket.failures[weights]
-    assert watcher.check_once() is True
+    assert loader.check_once() is True
     status = reranker.status()
     assert status["available"] is True and status["release"]["error_type"] is None
 
 
-def test_unexpected_errors_never_escape_the_poll(bucket, workdir):
+def test_unexpected_errors_never_escape_a_check(bucket, workdir):
     reranker = CandidateReranker("active")
-    watcher = watcher_for(reranker, bucket, workdir)
+    loader = loader_for(reranker, bucket, workdir)
     publish(bucket.objects, "1")
     with patch.object(reranker_release.tempfile, "mkdtemp", side_effect=OSError("disk")):
-        assert watcher.check_once() is False
+        assert loader.check_once() is False
     assert reranker.status()["release"]["error_type"] == "unexpected_error"
-    assert watcher.check_once() is True
+    assert loader.check_once() is True
 
 
-def test_unset_release_uri_starts_no_thread_and_makes_no_requests():
+def test_unset_release_uri_makes_no_loader_and_no_requests():
     for env in [{"RERANKER_MODE": "active"}, {"RERANKER_MODE": "off", "RERANKER_RELEASE_URI": URI}]:
         with (
             patch.dict("os.environ", env, clear=True),
             patch.object(reranker_release, "GcsReader") as reader,
-            patch.object(reranker_release.threading, "Thread") as thread,
         ):
             reranker = CandidateReranker(env["RERANKER_MODE"])
-            assert ReleaseWatcher.from_env(reranker, "encoder") is None
+            assert ReleaseLoader.from_env(reranker, "encoder") is None
         reader.assert_not_called()
-        thread.assert_not_called()
         assert reranker.status()["release"] == {
             "configured": False, "source": None, "model_version": None,
             "manifest_sha256": None, "pipeline_job": None, "loaded_at": None,
@@ -703,25 +688,34 @@ def test_unset_release_uri_starts_no_thread_and_makes_no_requests():
         }
 
 
-def test_configured_release_checks_at_startup_in_a_daemon_thread(bucket):
-    publish(bucket.objects, "1")
-    env = {"RERANKER_MODE": "shadow", "RERANKER_RELEASE_URI": URI, "RERANKER_RELEASE_POLL_SECONDS": "0"}
+def test_from_env_builds_a_loader_without_requests_or_threads(bucket):
+    env = {"RERANKER_MODE": "shadow", "RERANKER_RELEASE_URI": URI,
+           "RERANKER_RELEASE_POLL_SECONDS": "-5"}  # retired setting: ignored
     with (
         patch.dict("os.environ", env),
         patch.object(reranker_release, "GcsReader", return_value=bucket) as reader,
-        patch.object(SeriesReranker, "load", side_effect=gated_load),
     ):
         reranker = CandidateReranker("shadow")
-        watcher = ReleaseWatcher.from_env(reranker, "encoder")
-        watcher._thread.join(5)
+        loader = ReleaseLoader.from_env(reranker, "encoder")
     reader.assert_called_once_with("antagonist-reranker-releases")
-    assert watcher._thread.daemon and not watcher._thread.is_alive()
+    assert bucket.reads == []
     assert reranker.status()["release"]["configured"] is True
-    assert reranker.status()["release"]["source"] == "release"
-    watcher.stop()
-    with patch.dict("os.environ", {**env, "RERANKER_RELEASE_POLL_SECONDS": "-5"}):
-        with pytest.raises(ValueError, match="POLL_SECONDS"):
-            ReleaseWatcher.from_env(CandidateReranker("shadow"), "encoder")
+    assert not hasattr(reranker_release, "parse_poll_seconds")
+    assert not hasattr(loader, "start") and not hasattr(loader, "stop")
+    with patch.dict("os.environ", {**env, "RERANKER_RELEASE_URI": "gs://bucket/"}):
+        with pytest.raises(ValueError, match="RERANKER_RELEASE_URI"):
+            ReleaseLoader.from_env(CandidateReranker("shadow"), "encoder")
+
+
+def test_check_stops_starting_reads_after_its_deadline(bucket, workdir):
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir)
+    publish(bucket.objects, "1")
+    with patch.object(reranker_release, "CHECK_DEADLINE_SECONDS", -1):
+        assert loader.check_once() is False
+    assert reranker.status()["release"]["error_type"] == "timeout"
+    assert bucket.downloads == [] and list(workdir.iterdir()) == []
+    assert loader.check_once() is True  # retryable: not remembered as rejected
 
 
 def test_status_keeps_existing_keys_and_adds_release_provenance(artifact):
@@ -822,3 +816,290 @@ def test_gcs_reader_refuses_redirects_and_maps_token_failures():
     with patch.object(reader._opener, "open", return_value=io.BytesIO(b"{}")):
         with pytest.raises(ReleaseError, match="token_unavailable"):
             reader.read("rag/current.json", 10)
+
+
+def test_gcs_reader_stops_at_the_deadline_without_opening_a_connection():
+    reader = GcsReader("antagonist-reranker-releases")
+    with patch.object(reader._opener, "open") as open_:
+        with pytest.raises(ReleaseError, match="timeout"):
+            reader.read("rag/current.json", 10, deadline=reranker_release.monotonic() - 1)
+    open_.assert_not_called()
+
+
+# ---- On-demand refresh ------------------------------------------------------
+
+INVOKER = "reranker-pipeline@test-project.iam.gserviceaccount.com"
+
+
+def id_token(payload, signature="SIGNATURE_REMOVED_BY_GOOGLE"):
+    def part(value):
+        return base64.urlsafe_b64encode(json.dumps(value).encode()).rstrip(b"=").decode()
+    return f"{part({'alg': 'RS256', 'typ': 'JWT'})}.{part(payload)}.{signature}"
+
+
+def bearer(email=INVOKER, verified=True):
+    return {"Authorization": f"Bearer {id_token({'email': email, 'email_verified': verified})}"}
+
+
+class SpyLock:
+    """A Lock that reports how many callers have tried to take it."""
+
+    def __init__(self):
+        self._lock, self.attempts, self.second = threading.Lock(), 0, Event()
+
+    def __enter__(self):
+        self.attempts += 1
+        if self.attempts == 2:
+            self.second.set()
+        return self._lock.__enter__()
+
+    def __exit__(self, *exc):
+        return self._lock.__exit__(*exc)
+
+
+def test_invoker_allowlist_and_token_payload_checks():
+    assert parse_invokers(None) == parse_invokers(" , ") == frozenset()
+    assert parse_invokers(f" {INVOKER} ,other@p.iam.gserviceaccount.com,") == {
+        INVOKER, "other@p.iam.gserviceaccount.com"}
+    invokers = parse_invokers(INVOKER)
+
+    def caller(header):
+        return verified_caller({} if header is None else {"authorization": header}, invokers)
+
+    assert caller(bearer()["Authorization"]) == INVOKER
+    assert caller(bearer()["Authorization"].replace("Bearer", "bearer")) == INVOKER
+    padded = "Bearer " + id_token({"email": INVOKER, "email_verified": True, "x": "ab"})
+    assert caller(padded) == INVOKER
+    for header in [
+        None, "", "Bearer", "Bearer ", "Basic abc", "Bearer a.b",
+        bearer()["Authorization"].replace("Bearer", "Basic"), "Bearer a.b.c.d", "Bearer ..",
+        "Bearer a.!!!.c", "Bearer a.é.c", "Bearer a." + "A" * 9000 + ".c",
+        "Bearer " + id_token(["not", "a", "dict"]),
+        "Bearer a." + base64.urlsafe_b64encode(b"\xff\xfe").decode() + ".c",
+        "Bearer a." + base64.urlsafe_b64encode(b"[" * 5000 + b"]" * 5000).decode() + ".c",
+        bearer(email="intruder@test-project.iam.gserviceaccount.com")["Authorization"],
+        bearer(email=INVOKER.upper())["Authorization"],
+        bearer(verified=False)["Authorization"],
+        bearer(verified="true")["Authorization"],
+        "Bearer " + id_token({"email": INVOKER}),
+        "Bearer " + id_token({"email": [INVOKER], "email_verified": True}),
+    ]:
+        assert caller(header) is None, header
+    assert verified_caller({"authorization": bearer()["Authorization"]}, frozenset()) is None
+
+
+def test_cloud_run_checked_header_wins_over_an_unchecked_authorization_header():
+    """With both headers, Cloud Run verifies only X-Serverless-Authorization and
+    passes Authorization through, so a forged Authorization payload is ignored."""
+    invokers = parse_invokers(INVOKER)
+    forged = bearer()["Authorization"]
+    other = bearer(email="api-runtime@test-project.iam.gserviceaccount.com")["Authorization"]
+    assert verified_caller({"x-serverless-authorization": other, "authorization": forged}, invokers) is None
+    assert verified_caller({"x-serverless-authorization": "", "authorization": forged}, invokers) is None
+    assert verified_caller({"x-serverless-authorization": forged, "authorization": other}, invokers) == INVOKER
+
+
+def test_gcs_reader_checks_the_deadline_between_chunks_and_caps_socket_timeouts():
+    reader = GcsReader("antagonist-reranker-releases", timeout=30)
+    timeouts, clock = [], [100.0]
+
+    class Body:
+        """Exposes only read1: the reader must not block on a full read()."""
+
+        def __init__(self):
+            self.chunks = [b"a", b"b", b""]
+
+        def read1(self, size):
+            clock[0] += 50  # each receive takes 50 s on the fake clock
+            return self.chunks.pop(0)
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def open_(request, timeout):
+        timeouts.append(timeout)
+        if request.full_url.startswith("http://metadata.google.internal/"):
+            return io.BytesIO(b'{"access_token": "secret-token"}')
+        return Body()
+
+    with (
+        patch.object(reranker_release, "monotonic", lambda: clock[0]),
+        patch.object(reader._opener, "open", side_effect=open_),
+    ):
+        with pytest.raises(ReleaseError, match="timeout"):
+            reader.read("rag/current.json", 10, deadline=140.0)
+    assert timeouts == [30, 30]
+    clock[0] = 100.0
+    timeouts.clear()
+    with (
+        patch.object(reranker_release, "monotonic", lambda: clock[0]),
+        patch.object(reader._opener, "open", side_effect=open_),
+    ):
+        assert reader.read("rag/current.json", 10, deadline=500.0) == b"ab"
+    assert timeouts == [30, 30]
+    clock[0] = 100.0
+    with (
+        patch.object(reranker_release, "monotonic", lambda: clock[0]),
+        patch.object(reader._opener, "open", side_effect=open_),
+    ):
+        timeouts.clear()
+        with pytest.raises(ReleaseError, match="timeout"):
+            reader.read("rag/current.json", 10, deadline=112.5)
+    assert timeouts == [12.5, 12.5]  # socket timeout capped by the remaining budget
+
+
+def test_refresh_serializes_concurrent_calls_into_one_download(bucket, workdir):
+    entered, release = Event(), Event()
+
+    def slow_load(path, embedding_revision):
+        entered.set()
+        assert release.wait(5)
+        return gated_load(path, embedding_revision)
+
+    reranker = CandidateReranker("active")
+    loader = loader_for(reranker, bucket, workdir, loader=slow_load)
+    loader._lock = spy = SpyLock()
+    pointer = publish(bucket.objects, "1")
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(loader.refresh)
+        assert entered.wait(5)
+        second = pool.submit(loader.refresh)
+        assert spy.second.wait(5)  # the second caller is waiting for the first check
+        release.set()
+        assert first.result(5) is True and second.result(5) is True
+    assert bucket.reads.count("rag/current.json") == 1
+    assert bucket.downloads.count(f"rag/{pointer['prefix']}/model.safetensors") == 1
+    assert loader.refresh() is False  # a later call runs its own check
+    assert bucket.reads.count("rag/current.json") == 2
+
+
+@pytest.fixture
+def api_env(bucket, monkeypatch):
+    """The real app with a fake vector store, bucket and model load; no Chroma."""
+    monkeypatch.setenv("RERANKER_MODE", "shadow")
+    monkeypatch.setenv("RERANKER_MODEL_PATH", "")  # no baked model
+    monkeypatch.setenv("RERANKER_RELEASE_URI", URI)
+    monkeypatch.setenv("RERANKER_REFRESH_INVOKERS", f"{INVOKER},other@test-project.iam.gserviceaccount.com")
+    monkeypatch.setattr("services.rag_api.api.FredVectorStore", Mock())
+    monkeypatch.setattr(reranker_release, "GcsReader", Mock(return_value=bucket))
+    monkeypatch.setattr(SeriesReranker, "load", Mock(side_effect=lambda path, _revision: gated_load(path, "encoder")))
+    return monkeypatch
+
+
+def test_startup_loads_the_current_release_before_serving(api_env, bucket):
+    pointer = publish(bucket.objects, "1")
+
+    def slow_load(path, _revision):
+        Event().wait(0.3)  # a load in a background thread would still be running
+        return gated_load(path, "encoder")
+
+    calls = []
+    original = ReleaseLoader.refresh
+
+    def counted(self):
+        calls.append(threading.current_thread().name)
+        return original(self)
+
+    api_env.setattr(SeriesReranker, "load", Mock(side_effect=slow_load))
+    api_env.setattr(ReleaseLoader, "refresh", counted)
+    with TestClient(app) as client:
+        assert len(calls) == 1  # the lifespan used the serialized entry point
+        # Loaded synchronously in the lifespan, before the first request.
+        assert bucket.reads[0] == "rag/current.json"
+        status = app.state.reranker.status()
+        assert status["available"] is True
+        assert status["release"]["source"] == "release"
+        assert status["release"]["model_version"] == pointer["model_version"]
+        bucket.reads.clear()
+        response = client.post("/internal/reranker/refresh", headers=bearer(), content=b"ignored")
+    assert response.status_code == 200
+    assert response.json()["changed"] is False
+    assert bucket.reads == ["rag/current.json"]
+    assert len(calls) == 2  # the route also goes through refresh()
+
+
+def test_startup_check_failure_keeps_serving_without_a_model(api_env, bucket):
+    with TestClient(app) as client:
+        status = app.state.reranker.status()
+        assert status["available"] is False
+        assert status["release"]["error_type"] == "not_found"
+        publish(bucket.objects, "1")
+        response = client.post("/internal/reranker/refresh", headers=bearer())
+    assert response.status_code == 200 and response.json()["changed"] is True
+
+
+@pytest.mark.parametrize("env", [
+    {"RERANKER_MODE": "off"}, {"RERANKER_RELEASE_URI": ""}, {"RERANKER_REFRESH_INVOKERS": ""},
+    {"RERANKER_REFRESH_INVOKERS": " , "},
+])
+def test_refresh_is_not_found_when_releases_or_invokers_are_not_configured(api_env, bucket, env):
+    publish(bucket.objects, "1")
+    for name, value in env.items():
+        api_env.setenv(name, value)
+    with TestClient(app) as client:
+        reads = list(bucket.reads)
+        response = client.post("/internal/reranker/refresh", headers=bearer())
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Reranker releases are not configured."}
+    assert bucket.reads == reads
+
+
+def test_refresh_rejects_callers_outside_the_allowlist(api_env, bucket, caplog):
+    secret = id_token({"email": "intruder@test-project.iam.gserviceaccount.com", "email_verified": True})
+    with caplog.at_level("DEBUG"), TestClient(app) as client:
+        bucket.reads.clear()
+        for headers in [
+            {}, {"Authorization": "Bearer not-a-jwt"}, {"Authorization": f"Basic {secret}"},
+            {"Authorization": f"Bearer {secret}"}, bearer(verified=False),
+            {**bearer(), "X-Serverless-Authorization": f"Bearer {secret}"},
+        ]:
+            response = client.post("/internal/reranker/refresh", headers=headers)
+            assert response.status_code == 403, headers
+            assert response.json() == {"detail": "Caller is not allowed to refresh the reranker."}
+    assert bucket.reads == []
+    assert secret not in caplog.text and "SIGNATURE_REMOVED_BY_GOOGLE" not in caplog.text
+    completed = [r for r in caplog.records if r.message == "request_completed"]
+    assert [(r.path, r.status_code, r.levelname) for r in completed][-1] == (
+        "/internal/reranker/refresh", 403, "WARNING")
+
+
+def test_refresh_installs_a_new_release_once_and_reports_it(api_env, bucket, caplog):
+    with TestClient(app) as client:
+        pointer = publish(bucket.objects, "1")
+        with caplog.at_level("INFO"):
+            first = client.post("/internal/reranker/refresh", headers=bearer(), json={"force": True})
+            second = client.post("/internal/reranker/refresh", headers=bearer())
+            ready_release = app.state.reranker.status()["release"]
+    assert first.status_code == second.status_code == 200
+    assert first.json()["changed"] is True and second.json()["changed"] is False
+    release = second.json()["release"]
+    assert set(release) == RELEASE_KEYS and release == ready_release
+    assert release["manifest_sha256"] == pointer["manifest_sha256"]
+    assert release["model_version"] == pointer["model_version"]
+    assert release["source"] == "release" and release["error_type"] is None
+    assert bucket.downloads.count(f"rag/{pointer['prefix']}/model.safetensors") == 1
+    requested = [r for r in caplog.records if r.message == "reranker_refresh_requested"]
+    completed = [r for r in caplog.records if r.message == "reranker_refresh_completed"]
+    assert [r.caller for r in requested] == [INVOKER, INVOKER]
+    assert [(r.caller, r.changed, r.model_version, r.error_type) for r in completed] == [
+        (INVOKER, True, pointer["model_version"], None),
+        (INVOKER, False, pointer["model_version"], None),
+    ]
+    assert "Bearer" not in caplog.text and "SIGNATURE_REMOVED_BY_GOOGLE" not in caplog.text
+
+
+def test_refresh_returns_the_stored_error_for_a_rejected_pointer(api_env, bucket):
+    pointer = publish(bucket.objects, "1")
+    bucket.objects["rag/current.json"] = json.dumps({**pointer, "manifest_sha256": "0" * 64}).encode()
+    with TestClient(app) as client:
+        assert app.state.reranker.status()["release"]["error_type"] == "manifest_hash_mismatch"
+        bucket.reads.clear()
+        response = client.post("/internal/reranker/refresh", headers=bearer())
+    assert response.status_code == 200
+    assert response.json()["changed"] is False
+    assert response.json()["release"]["error_type"] == "manifest_hash_mismatch"
+    assert response.json()["release"]["source"] is None
+    assert bucket.reads == ["rag/current.json"] and bucket.downloads == []

@@ -50,12 +50,15 @@ yet, and this path has not run in the cloud. Only the offline tests below cover 
 Set `rerankerReleaseUri` (`gs://BUCKET` or `gs://BUCKET/PREFIX`, no trailing
 slash) to let the service load reranker weights that the training pipeline
 publishes, without rebuilding the image. The service reads
-`<uri>/current.json` at startup and every `rerankerReleasePollSeconds` (default
-`300`, `0` = startup only). It downloads a release only when the pointer names a
-new manifest, checks its hash, and loads it through the same `validate_artifact`
-gate as a baked model. Until a release loads, and after any failed check, the
-current model keeps serving: the image's baked model, if any, the previous
-release, or none (retrieval order). See the
+`<uri>/current.json` once at startup, after the baked model loads and before the
+port opens, so an instance that cold-starts from zero serves the current release
+from its first request. Nothing runs in the background between
+requests. Later checks happen when the pipeline calls the service's refresh
+endpoint (below) or when a new instance starts. It downloads a release only when
+the pointer names a new manifest, checks its hash, and loads it through the same
+`validate_artifact` gate as a baked model. Until a release loads, and after any
+failed check, the current model keeps serving: the image's baked model, if any,
+the previous release, or none (retrieval order). See the
 [service README](../README.md#reranker-releases-from-cloud-storage) for the
 pointer format, status fields and limits. This path skips the manual image build and
 parity steps of the [cloud handoff](../../../infra/runbooks/discussion-cloud-handoff.md),
@@ -69,7 +72,8 @@ With the URI set, this stack:
   given, they are validated as before and the image's model is the fallback.
   Without `imageDigest` the data stack's `cloudrun` image has no baked
   reranker, so `/ready` shows a `FileNotFoundError` load error until a release loads;
-- sets `RERANKER_RELEASE_URI` and `RERANKER_RELEASE_POLL_SECONDS` on the container;
+- sets `RERANKER_RELEASE_URI` on the container, and `RERANKER_REFRESH_INVOKERS`
+  (the `rerankerRefreshInvokers` emails, comma-joined) when that list is set;
 - grants the runtime account `roles/storage.objectViewer` on that bucket only,
   with a non-authoritative `gcp.storage.BucketIAMMember` (other bindings on the
   bucket are kept). With a prefix, an IAM condition limits the grant to
@@ -78,10 +82,45 @@ With the URI set, this stack:
   named objects only and never lists the bucket. The bucket itself belongs to
   the pipeline; this stack does not create it.
 
+Refresh endpoint: with `rerankerRefreshInvokers` set, the service enables
+`POST /internal/reranker/refresh`, which runs one check inside the request. The
+setting is an optional non-empty list of service-account emails, each matching
+`^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$`, and it requires
+`rerankerReleaseUri`. For example:
+
+```bash
+pulumi config set --path 'rerankerRefreshInvokers[0]' reranker-pipeline@PROJECT.iam.gserviceaccount.com
+```
+
+This stack grants no `roles/run.invoker`. The reranker pipeline stack adds its own
+non-authoritative `ServiceIamMember` on this service, the same pattern as the API
+stack; never use `ServiceIamPolicy` or `ServiceIamBinding` here, because they
+would remove the API's invoker grant. The service checks the caller's email
+against the list as defence in depth behind Cloud Run IAM; see the
+[service README](../README.md#refreshing-a-running-instance) for the status codes,
+serialization and logs. Without the list the endpoint answers 404. A refresh
+reaches only the instance that serves it.
+
 Trade-offs: release files are kept in Cloud Run's in-memory `/tmp` (counted
-against `memory`) next to the loaded models. With the default request-based CPU,
-the background check runs with throttled CPU between requests, and an instance
-that scales to zero stops polling; each new instance checks again at startup.
+against `memory`) next to the loaded models; during a swap the old and new files
+and both models are held at once. The startup check adds to every cold
+start: each socket operation times out after 30 s and no new connection or body
+read starts after 60 s, so a stalled bucket fails within about 30 s and a slow
+download is cut off at roughly 60 to 90 s. That is not a hard bound (connection
+setup, headers and chunk framing are limited only per operation), and the local
+load and hash check of a downloaded model come on top (not measured in the
+cloud). A check with an unchanged pointer is
+one small read, and nothing is downloaded when the pointer names the manifest
+already loaded. The startup probe allows 240 s, but cold starts were measured at
+50 to 62 s (see [Startup and probes](#startup-and-probes)) and the API's RAG
+timeout is 60 s, so a startup download makes it more likely that the first request
+after scale-from-zero exceeds that timeout. The refresh call runs inside a
+request, so it gets CPU under request-based billing; callers need a client timeout
+of about 120 s, the service's request timeout. Other
+running instances keep their release until they restart, so with `maxInstances`
+2 they can briefly serve different releases. An idle instance does no background
+work, which suits `minInstances` 0 (the stack default; the `dev` stack sets 1
+until January 4, 2027, see [Operations and cost](#operations-and-cost)).
 
 ## What `pulumi up` creates
 
@@ -94,9 +133,9 @@ that scales to zero stops polling; each new instance checks again at startup.
     instance warm until January 4, 2027 (see
     [Operations and cost](#operations-and-cost));
   - environment `CHROMA_URL` (from the data stack), `RERANKER_MODE`,
-    `RERANKER_MODEL_PATH` (non-off modes), `RERANKER_RELEASE_URI` and
-    `RERANKER_RELEASE_POLL_SECONDS` (only with `rerankerReleaseUri`) and
-    `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
+    `RERANKER_MODEL_PATH` (non-off modes), `RERANKER_RELEASE_URI` (only with
+    `rerankerReleaseUri`), `RERANKER_REFRESH_INVOKERS` (only with
+    `rerankerRefreshInvokers`) and `LOG_LEVEL`. `HF_HOME` is not set here: the image sets it to the baked cache,
     and overriding it would break offline loading;
   - Direct VPC egress on the data stack's subnet with its `chroma-client` tag.
 
@@ -228,13 +267,15 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `rerankerMode` | `off` | `off`, `shadow` or `active`; non-off requires complete promotion provenance or `rerankerReleaseUri` |
 | `rerankerManifestSha256`, `rerankerModelVersion` | unset | Approved manifest SHA-256 and `cross-encoder-<weight hash prefix>`; required with `imageDigest` for non-off unless `rerankerReleaseUri` is set |
 | `rerankerReleaseUri` | unset | `gs://BUCKET` or `gs://BUCKET/PREFIX` holding `current.json` and releases; needs non-off mode; adds a bucket-scoped read grant |
-| `rerankerReleasePollSeconds` | `300` | Pointer check interval, `0` to `86400`; `0` checks once at startup; requires `rerankerReleaseUri` |
+| `rerankerRefreshInvokers` | unset | Non-empty list of service-account emails (`name@project.iam.gserviceaccount.com`) allowed to call `POST /internal/reranker/refresh`; becomes `RERANKER_REFRESH_INVOKERS`; requires `rerankerReleaseUri`; grants no IAM role |
 | `rerankerModelPath` | `/app/artifacts/series-reranker-v1` | Image-local export; traversal outside `/app` rejected |
 | `logLevel` | `INFO` | Sets `LOG_LEVEL` |
 
 Outputs: `url`, `serviceName`, `region`, `project`, `serviceAccount`, `image` and
 `chromaUrl`, `rerankerMode`, `rerankerModelVersion`, `rerankerManifestSha256` and
-`rerankerReleaseUri` (`unset` when not configured).
+`rerankerReleaseUri` (`unset` when not configured) and `rerankerRefreshInvokers`
+(an empty list when not configured). The removed `rerankerReleasePollSeconds`
+setting is ignored by the program.
 
 Offline checks: `npm test` (syntax check, then `node --test tests/*.test.js`,
 including the release-location validation and the mocked bucket grant).

@@ -81,16 +81,36 @@ mode. Do not send Firebase user tokens to this service.
 
 ## Reranker releases from Cloud Storage
 
-Status: implemented and covered by offline tests (fake bucket, metadata server
-and model load). It has not run in the cloud, and no release bucket exists yet.
+Status: implemented and covered by offline tests only (fake bucket, metadata
+server, model load and the FastAPI test client). It has not run in the cloud, and
+no release bucket exists yet.
 
-With `RERANKER_RELEASE_URI` unset (the default) nothing changes: no thread
-starts and no Google API is called. When it is set to `gs://BUCKET` or
-`gs://BUCKET/PREFIX` and `RERANKER_MODE` is `shadow` or `active`,
-`reranker_release.py` starts a daemon thread after the baked model loads. The
-thread reads `<uri>/current.json` immediately and then every
-`RERANKER_RELEASE_POLL_SECONDS` (default `300`; `0` checks once at startup;
-`0` to `86400`). An invalid URI or interval stops startup, like an invalid mode.
+With `RERANKER_RELEASE_URI` unset (the default) nothing changes: no Google API is
+called and the refresh endpoint is disabled. When it is set to `gs://BUCKET` or
+`gs://BUCKET/PREFIX` and `RERANKER_MODE` is `shadow` or `active`, the FastAPI
+lifespan runs one synchronous check (`ReleaseLoader.refresh()` in
+`reranker_release.py`) after the baked model loads and before the port opens, so
+an instance that cold-starts from zero serves the current release from its first
+request. Nothing runs in the background between
+requests, so an idle instance does no background work. Later checks
+happen only through the [refresh endpoint](#refreshing-a-running-instance) or at
+the next instance start. An invalid URI stops startup, like an invalid mode.
+
+Startup cost: each socket operation (a connection attempt or one receive) times
+out after 30 s, and a check starts no new connection or body read after 60 s
+(error code `timeout`). A stalled Cloud Storage or metadata server therefore fails
+the check within about 30 s, and a slow download is cut off at roughly 60 to 90 s.
+This is not a hard bound: connection setup, response headers and chunk framing
+are limited only per operation, so a server that keeps trickling bytes could hold
+startup longer, up to the 240 s startup probe. The local load and hash check of
+the downloaded model come on top (seconds for MiniLM-sized weights; not measured
+in the cloud). A normal check with an unchanged pointer is one small read, and when
+the pointer names the manifest already loaded (for example the baked model)
+nothing is downloaded. The startup probe allows 240 s, but cold starts were
+measured at 50 to 62 s and the API's RAG timeout is 60 s (see
+[Startup and probes](pulumi/README.md#startup-and-probes)), so a startup download
+makes it more likely that the first request after scale-from-zero exceeds the
+API's timeout.
 
 The training pipeline writes the export files under `<uri>/<prefix>/` and then
 the pointer, last, as one object:
@@ -124,8 +144,11 @@ network, HTTP status, invalid pointer, hash mismatch, rejected artifact, load
 error) keeps the current scorer: the baked model, the previous release, or none
 (retrieval order, labelled `unavailable` in active mode). The temporary download
 is removed. A warning `reranker_release_unavailable` records an error code, and
-for a load error the exception type. Transient failures are retried on the next
-poll. A rejected pointer is not downloaded again until the pointer object changes.
+for a load error the exception type. Transient errors (`token_unavailable`,
+`network_error`, `http_error`, `not_found`, `unexpected_error`, `timeout`) are
+retried on the next refresh or the next instance start. A pointer that was
+already rejected returns its stored error without a new download until the
+pointer object changes.
 
 Reads use the Cloud Storage JSON API with the Cloud Run metadata-server token. The
 service reads named objects only and never lists the bucket. The token is not
@@ -146,8 +169,54 @@ when no model is loaded; for the baked model `manifest_sha256` is the hash of it
 `manifest.json`. `error_type` is the last check's code (`invalid_pointer`,
 `manifest_hash_mismatch`, `pointer_mismatch`, `artifact_rejected`,
 `release_too_large`, `not_found`, `http_error`, `network_error`,
-`token_unavailable`, `unexpected_error`). The top-level `error_type` reports the
+`token_unavailable`, `timeout`, `unexpected_error`). The top-level `error_type` reports the
 baked model's load error; a successful release load clears it.
+
+### Refreshing a running instance
+
+`POST /internal/reranker/refresh` (the request body is ignored) runs the same
+check immediately, so the release pipeline can ask for a new release after it
+publishes the pointer. It answers 200 with
+`{"changed": <true when this call installed a new release>, "release": {...}}`,
+where `release` is the same object as `/ready.reranker.release`.
+
+- 404 `{"detail": "Reranker releases are not configured."}` when the loader is not
+  configured (mode `off` or no URI) or `RERANKER_REFRESH_INVOKERS` is unset or
+  empty, which disables the endpoint.
+- `RERANKER_REFRESH_INVOKERS` is a comma-separated list of service-account emails.
+  The service is private behind Cloud Run IAM, which verifies the caller's Google
+  ID token (audience: the service URL) and forwards it with the signature
+  replaced by `SIGNATURE_REMOVED_BY_GOOGLE`. When a request carries both
+  `X-Serverless-Authorization` and `Authorization`, Cloud Run checks only the
+  first and passes `Authorization` through unchecked, so the service then reads
+  only `X-Serverless-Authorization`. It decodes the JWT payload without
+  verifying the signature and requires `email` in the list and `email_verified`
+  true; otherwise it answers 403
+  `{"detail": "Caller is not allowed to refresh the reranker."}`, as it does for a
+  missing or malformed header. This relies on Cloud Run IAM being enforced (no
+  `allUsers` invoker). It is defence in depth that narrows which of the IAM
+  invokers (for example the API's runtime account) may trigger a reload, not the
+  primary authentication. The token is never logged.
+- Refreshes are serialized with a lock. A call that arrives while a check runs
+  waits for it and returns that check's result instead of starting a second
+  download. That check may have read the pointer before the caller's publish, so
+  the caller compares `release.manifest_sha256` with what it published and calls
+  again if they differ.
+- The check runs synchronously inside the request (a sync route in FastAPI's
+  threadpool), so Cloud Run allocates CPU for it with request-based billing.
+  Callers need a client timeout of about 120 s, the service's request timeout.
+  If Cloud Run ends a request at 120 s the check still finishes in the
+  container; call again and compare `manifest_sha256`.
+- Logs: `reranker_refresh_requested` (caller email) and `reranker_refresh_completed`
+  (caller, `changed`, `model_version`, `error_type`), plus
+  `reranker_release_loaded` and `reranker_release_unavailable`. The request
+  middleware logs `request_completed` for the path as for other routes (403 and
+  404 at WARNING).
+
+A refresh reaches only the instance that serves it. Other running instances keep
+their release until they restart; with scale-to-zero, idle instances are recycled
+and new ones load the current pointer at startup. With `maxInstances` 2,
+instances can briefly serve different releases.
 
 Limits and trust:
 
@@ -160,13 +229,13 @@ Limits and trust:
   of the [cloud handoff](../../infra/runbooks/discussion-cloud-handoff.md). It
   does not replace that runbook's review of the approved v1 image.
 - Cloud Run's `/tmp` is in memory. The release files stay there while the release
-  serves, next to the baked model and the embedding model.
-- With request-based CPU allocation, the background check runs with throttled
-  CPU between requests and stops when an instance scales to zero. Each new
-  instance loads the baked model first and then checks the pointer.
+  serves, next to the baked model and the embedding model. During a swap the old
+  and new release files and both loaded models are held at once.
+- Each new instance loads the baked model first and then checks the pointer
+  before the port opens. Failure keeps the baked model or none.
 - Rolling back to the image's model: point `current.json` at a published copy of
-  that export, or remove the URI and redeploy. Every instance polls on its own,
-  so instances can briefly serve different releases.
+  that export and call the refresh endpoint, or remove the URI and redeploy.
+  Instances that are not refreshed keep their release until they restart.
 
 ## Candidate reranker
 

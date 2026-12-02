@@ -5,10 +5,10 @@ All six training runs and the comparison succeeded. Every run is logged in W&B.
 
 **December 1, 2026: release automation added, not yet run in the cloud.** The pipeline
 now ends with an MRR@5 [gate](#release-gate-and-rag-releases) and, for full runs that
-pass it, a publish step that exports the best run to a releases bucket. The RAG
-service can poll that bucket and load new releases without an image rebuild
-(opt-in per stack). Job `3861054446666514432` ran before these steps existed, so
-nothing has been published yet.
+pass it, a publish step that exports the best run to a releases bucket and pushes
+a refresh to the RAG service, which loads it without an image rebuild (opt-in per
+stack). Job `3861054446666514432` ran before these steps existed, so nothing has
+been published yet.
 
 Slides: [reranker-vertex-ai.pptx](reranker-vertex-ai.pptx) (3 slides with speaker notes).
 
@@ -174,14 +174,16 @@ generated: never edit it by hand. The wiring mirrors the
 Pipeline job settings:
 - **Parameters:** `runs_root` (the bucket's `runs/`), `wandb_secret` (the Secret
   Manager version), `run_kind` (`smoke` = 4 queries per run, `full`), and for the
-  release steps `releases_root` (the releases bucket) and `min_mrr_gain` (default 0).
+  release steps `releases_root` (the releases bucket), `min_mrr_gain` (default 0)
+  and `rag_url` (the RAG service origin; empty = publish without a push).
 - **Service account:** `reranker-training@<project>`, with only these grants:
   - Vertex AI User;
   - Logs Writer;
   - object admin on the runs bucket and on the releases bucket;
   - reader on the image repository;
   - accessor on the W&B secret;
-  - `actAs` on itself.
+  - `actAs` on itself;
+  - with `ragStack` set, Cloud Run Invoker on the RAG service only.
 - **Caching:** off, so every submission trains again.
 - **Outputs:** written through Cloud Storage FUSE.
 
@@ -196,7 +198,8 @@ The exact submitted job, including images and machine specs, is recorded in
 - a private versioned bucket;
 - the service account and its role bindings;
 - the W&B secret;
-- the uploaded pipeline spec, with the image digests substituted in;
+- the uploaded pipeline spec, with the image digests substituted in (and the RAG
+  URL from `ragStack`, if set);
 - a paused Cloud Scheduler job that submits `pipelineJobs.create`;
 - a private, versioned releases bucket (`<project>-reranker-releases`, output
   `releasesRoot`) that the RAG service reads.
@@ -296,20 +299,49 @@ gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.err
    catalog, document version or embedding revision do not match the current
    retrieval policy (error code `export_refused`) and writes the manifest the RAG
    service validates;
-3. writes `published/<job>.json`, then `current.json` last.
+3. writes `published/<job>.json`, then `current.json` last;
+4. pushes the release to the RAG service (when `rag_url` is set), described next.
 
 `current.json` is `{"schema": 1, "model_version", "manifest_sha256", "prefix",
 "files", "pipeline_job", "candidate", "mrr_at_5_before", "mrr_at_5_after",
 "published_at"}`. Exports are immutable: publishing the same weights again reuses
 the existing `<model_version>/` only if its files match its manifest.
 
-**How the RAG service picks it up.** Set `rerankerReleaseUri` in
-[`services/rag_api/pulumi`](../../../services/rag_api/pulumi/README.md) to this
-stack's `releasesRoot` output. The service then polls `current.json` and, when it
-changes, downloads the release, validates it with the same checks as a bundled
-model and swaps it in without a restart. A release that fails validation is not
-loaded; the service keeps its current model. `rerankerMode` (`shadow` or
-`active`) still decides whether the model's order is applied.
+**How the RAG service picks it up: a push, not a poll.** The publish step calls
+`POST <rag_url>/internal/reranker/refresh` with an ID token for the RAG service
+(audience = its origin, from the metadata server). The RAG service downloads the
+release `current.json` names, validates it with the same checks as a bundled model,
+swaps it in without a restart and answers with what it now serves. The RAG service
+also loads `current.json` once when an instance starts, so it can scale to zero:
+- **RAG at zero.** The refresh request wakes it; the new instance loads the
+  release at startup and the request then confirms it. Cold starts were measured
+  at 50–62 s, so the step waits up to 300 s per attempt and retries 429, 5xx,
+  timeouts and connection errors 5 times (15, 30, 60, 60 and 60 s apart).
+- **Confirmed.** The served `manifest_sha256` matches and `error_type` is null:
+  `rag_refresh_confirmed`.
+- **Rejected.** The RAG service answers with another release or an error (for
+  example `artifact_rejected`). The step restores the previous `current.json`
+  (or removes it if there was none), logs `rag_refresh_rejected` at ERROR and
+  fails, so later cold starts do not download a release the service refuses.
+- **Stale.** An answer naming an older release without an error (a check that read
+  `current.json` just before this publish) is asked again up to twice
+  (`rag_refresh_stale`); if it still differs, the step fails with
+  `rag_refresh_failed` and keeps `current.json`.
+- **Unreachable** after the retries, or HTTP 403/404: the step fails with
+  `rag_refresh_failed` and keeps `current.json`; the next instance start loads it.
+- **One instance.** Cloud Run sends the request to one instance. Another instance
+  that is already running keeps its model until it is replaced; with scale to zero
+  that happens once it idles.
+
+To turn it on:
+1. In `services/rag_api/pulumi`: `pulumi config set rerankerReleaseUri <this stack's releasesRoot>`
+   and `pulumi config set --path 'rerankerRefreshInvokers[0]' <this stack's pipelineServiceAccount>`,
+   then `pulumi up`.
+2. Here: `pulumi config set ragStack <organization>/antagonist-rag/dev` and `pulumi up`.
+   This adds Cloud Run Invoker on the RAG service for the pipeline account and
+   passes the RAG URL as `rag_url` (output `ragRefreshUrl`).
+
+`rerankerMode` (`shadow` or `active`) still decides whether the model's order is applied.
 
 **Roll back** by restoring an earlier `current.json` (the bucket is versioned, and
 `published/<job>.json` holds each job's pointer), for example
@@ -360,7 +392,8 @@ uv run --project services/ere/vertexpipeline --locked python experiments/pam/rer
 This stack publishes reranker releases (see
 [Release gate and RAG releases](#release-gate-and-rag-releases)); it deploys no
 service. The RAG service loads them only when its
-[stack](../../../services/rag_api/pulumi/README.md) sets `rerankerReleaseUri`.
+[stack](../../../services/rag_api/pulumi/README.md) sets `rerankerReleaseUri`, and
+receives the publish step's refresh only when this stack sets `ragStack`.
 
 The live application runs on Cloud Run and Firebase Hosting. It is deployed from
 the Pulumi `dev` stacks in this order:

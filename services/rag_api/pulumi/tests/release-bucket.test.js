@@ -19,10 +19,10 @@ pulumi.runtime.setAllConfig({
     "gcp:project": "test-project", "antagonist-rag:dataStack": "existing-org/antagonist-data/dev",
     "antagonist-rag:rerankerMode": "active",
     "antagonist-rag:rerankerReleaseUri": "gs://antagonist-reranker-releases/rag",
-    "antagonist-rag:rerankerReleasePollSeconds": "120",
+    "antagonist-rag:rerankerRefreshInvokers": '["reranker-pipeline@test-project.iam.gserviceaccount.com","other-sa@test-project.iam.gserviceaccount.com"]',
 });
 
-test("a release location polls the bucket with a prefix-scoped, non-authoritative read grant", async () => {
+test("a release location reads the bucket with a prefix-scoped, non-authoritative read grant", async () => {
     const stack = require("../index");
     const [, , image] = await pulumi.all([stack.url, stack.serviceAccount, stack.image]).promise();
     assert.equal(image, "old-data-image");
@@ -31,7 +31,9 @@ test("a release location polls the bucket with a prefix-scoped, non-authoritativ
     const envs = Object.fromEntries(service.template.containers[0].envs.map((env) => [env.name, env.value]));
     assert.equal(envs.RERANKER_MODE, "active");
     assert.equal(envs.RERANKER_RELEASE_URI, "gs://antagonist-reranker-releases/rag");
-    assert.equal(envs.RERANKER_RELEASE_POLL_SECONDS, "120");
+    assert.equal(envs.RERANKER_REFRESH_INVOKERS, "reranker-pipeline@test-project.iam.gserviceaccount.com,other-sa@test-project.iam.gserviceaccount.com");
+    assert.ok(!("RERANKER_RELEASE_POLL_SECONDS" in envs));
+    assert.deepEqual(stack.rerankerRefreshInvokers, ["reranker-pipeline@test-project.iam.gserviceaccount.com", "other-sa@test-project.iam.gserviceaccount.com"]);
     const iam = registrations.filter((item) => item.type.includes("Iam") || item.type.includes("IAM"));
     assert.deepEqual(iam.map((item) => item.type), ["gcp:storage/bucketIAMMember:BucketIAMMember"]);
     const grant = iam[0].inputs;

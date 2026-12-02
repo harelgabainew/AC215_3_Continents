@@ -33,6 +33,7 @@ test("model image promotion retains the existing private service and Chroma netw
     assert.equal(envs.find((env) => env.name === "CHROMA_URL").value, "http://10.2.0.4:8000");
     assert.equal(envs.find((env) => env.name === "RERANKER_MODE").value, "active");
     assert.equal(envs.find((env) => env.name === "RERANKER_MODEL_PATH").value, "/app/artifacts/series-reranker-v1");
+    assert.ok(!envs.some((env) => env.name === "RERANKER_RELEASE_URI" || env.name === "RERANKER_REFRESH_INVOKERS"));
     assert.ok(!registrations.some((item) => /iam/i.test(item.type) || item.type.includes("docker") || item.type.includes("Job")));
     assert.equal(stack.rerankerModelVersion, "cross-encoder-16cd8f0835fdc919");
 });

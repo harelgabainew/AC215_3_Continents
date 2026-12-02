@@ -1,9 +1,11 @@
 """Offline gate and publish tests: no GCP, network or model downloads."""
 
 import hashlib
+import io
 import json
 import sys
 import types
+import urllib.error
 
 import pytest
 
@@ -117,8 +119,11 @@ def fake_exporter(monkeypatch, error=None):
     return calls
 
 
-def run_publish():
-    return publish.main(["--runs-root", ROOT, "--job-name", JOB, "--releases-root", RELEASES])
+RAG = "https://antagonist-rag-abc123-uc.a.run.app"
+
+
+def run_publish(*extra):
+    return publish.main(["--runs-root", ROOT, "--job-name", JOB, "--releases-root", RELEASES, *extra])
 
 
 def test_publish_exports_and_writes_the_pointer_last(fuse, monkeypatch, capsys):
@@ -143,7 +148,8 @@ def test_publish_reuses_an_identical_earlier_export(fuse, monkeypatch, capsys):
     (fuse.parents[2] / "releases/reranker/current.json").unlink()
     calls = fake_exporter(monkeypatch)
     assert run_publish() == 0 and calls == []
-    assert log_lines(capsys)[-2]["reused_export"] is True
+    published = [line for line in log_lines(capsys) if line["message"] == "release_published"]
+    assert published[-1]["reused_export"] is True
 
 
 def test_publish_refuses_a_conflicting_or_partial_release_dir(fuse, monkeypatch, capsys):
@@ -176,3 +182,126 @@ def test_publish_requires_the_publish_decision(fuse, monkeypatch, capsys):
     calls = fake_exporter(monkeypatch)
     assert run_publish() == 1 and calls == []
     assert log_lines(capsys)[-1]["error_code"] == "gate_not_passed"
+
+
+class FakeRag:
+    """Stands in for the metadata identity endpoint and the RAG refresh endpoint."""
+
+    def __init__(self, answers):
+        self.answers, self.requests = list(answers), []
+
+    def __call__(self, request, timeout):
+        url = request.full_url
+        if url.startswith(publish.IDENTITY_URL):
+            assert request.headers["Metadata-flavor"] == "Google" and "audience=https%3A%2F%2Fantagonist-rag" in url
+            return io.BytesIO(b"id-token-0123456789")
+        self.requests.append((url, request.get_method(), request.headers["Authorization"], timeout))
+        answer = self.answers.pop(0)
+        if callable(answer):  # computed once the publish step has written current.json
+            answer = answer()
+        if isinstance(answer, Exception):
+            raise answer
+        return io.BytesIO(json.dumps(answer).encode())
+
+
+def http_error(code):
+    return urllib.error.HTTPError(RAG + publish.REFRESH_PATH, code, "error", {}, io.BytesIO(b"{}"))
+
+
+def published_sha(fuse):
+    return json.loads((fuse.parents[2] / "releases/reranker/current.json").read_text())["manifest_sha256"]
+
+
+def refresh_setup(fuse, monkeypatch, answers, previous=None):
+    write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    current = fuse.parents[2] / "releases/reranker/current.json"
+    if previous is not None:
+        current.parent.mkdir(parents=True, exist_ok=True)
+        current.write_text(previous)
+    rag = FakeRag(answers)
+    monkeypatch.setattr(publish.urllib.request, "urlopen", rag)
+    sleeps = []
+    monkeypatch.setattr(publish.time, "sleep", sleeps.append)
+    return rag, sleeps, current
+
+
+def served(sha, error_type=None, changed=True):
+    return {"changed": changed, "release": {"manifest_sha256": sha, "model_version": "cross-encoder-x",
+                                            "error_type": error_type}}
+
+
+def test_publish_pushes_a_refresh_and_confirms_the_served_release(fuse, monkeypatch, capsys):
+    rag, _, _ = refresh_setup(fuse, monkeypatch, [lambda: served(published_sha(fuse))])
+    assert run_publish("--rag-url", RAG) == 0
+    assert rag.requests == [(RAG + "/internal/reranker/refresh", "POST", "Bearer id-token-0123456789",
+                             publish.REFRESH_TIMEOUT_SECONDS)]
+    lines = log_lines(capsys)
+    assert "rag_refresh_confirmed" in [line["message"] for line in lines]
+    assert "id-token-0123456789" not in json.dumps(lines)
+
+
+def test_publish_retries_cold_start_responses(fuse, monkeypatch, capsys):
+    _, sleeps, _ = refresh_setup(fuse, monkeypatch, [http_error(503), TimeoutError(), lambda: served(published_sha(fuse))])
+    assert run_publish("--rag-url", RAG) == 0
+    assert sleeps == list(publish.REFRESH_BACKOFF_SECONDS[:2])
+    assert [line["reason"] for line in log_lines(capsys) if line["message"] == "rag_refresh_retry"] == ["HTTP 503", "TimeoutError"]
+
+
+def test_rejected_refresh_restores_the_previous_pointer_and_fails(fuse, monkeypatch, capsys):
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    _, _, current = refresh_setup(fuse, monkeypatch, [served("0" * 64, error_type="artifact_rejected", changed=False)],
+                                  previous=previous)
+    assert run_publish("--rag-url", RAG) == 1
+    assert current.read_text() == previous
+    lines = log_lines(capsys)
+    assert [(l["message"], l["severity"]) for l in lines[-2:]] == [("rag_refresh_rejected", "ERROR"), ("step_failed", "ERROR")]
+    assert lines[-1]["error_code"] == "rag_refresh_rejected" and lines[-2]["rag_error_type"] == "artifact_rejected"
+
+
+def test_stale_answer_is_asked_again_not_rolled_back(fuse, monkeypatch, capsys):
+    rag, _, current = refresh_setup(fuse, monkeypatch, [served("1" * 64), lambda: served(published_sha(fuse))])
+    assert run_publish("--rag-url", RAG) == 0 and len(rag.requests) == 2 and current.exists()
+    messages = [line["message"] for line in log_lines(capsys)]
+    assert "rag_refresh_stale" in messages and "rag_refresh_confirmed" in messages
+
+
+def test_persistently_stale_answer_fails_but_keeps_the_pointer(fuse, monkeypatch, capsys):
+    rag, _, current = refresh_setup(fuse, monkeypatch, [served("1" * 64)] * (publish.STALE_REFRESHES + 1))
+    assert run_publish("--rag-url", RAG) == 1 and current.exists()
+    assert len(rag.requests) == publish.STALE_REFRESHES + 1
+    assert log_lines(capsys)[-1]["error_code"] == "rag_refresh_failed"
+
+
+def test_rejected_first_release_removes_the_pointer(fuse, monkeypatch):
+    _, _, current = refresh_setup(fuse, monkeypatch, [{"changed": False, "release": {"manifest_sha256": None, "error_type": "pointer_mismatch"}}])
+    assert run_publish("--rag-url", RAG) == 1 and not current.exists()
+
+
+def test_unreachable_rag_fails_but_keeps_the_pointer(fuse, monkeypatch, capsys):
+    attempts = len(publish.REFRESH_BACKOFF_SECONDS) + 1
+    _, sleeps, current = refresh_setup(fuse, monkeypatch, [urllib.error.URLError("down")] * attempts)
+    assert run_publish("--rag-url", RAG) == 1
+    assert current.exists() and len(sleeps) == attempts - 1
+    assert log_lines(capsys)[-1]["error_code"] == "rag_refresh_failed"
+
+
+def test_forbidden_refresh_is_not_retried(fuse, monkeypatch, capsys):
+    rag, sleeps, current = refresh_setup(fuse, monkeypatch, [http_error(403)])
+    assert run_publish("--rag-url", RAG) == 1
+    assert len(rag.requests) == 1 and sleeps == [] and current.exists()
+    assert "HTTP 403" in log_lines(capsys)[-1]["error_message"]
+
+
+@pytest.mark.parametrize("url", ["http://rag.run.app", "https://rag.run.app/", "https://rag.run.app/path", "rag.run.app"])
+def test_publish_rejects_bad_rag_urls_before_writing(fuse, monkeypatch, url):
+    write_gated_run(fuse)
+    calls = fake_exporter(monkeypatch)
+    assert run_publish("--rag-url", url) == 1 and calls == []
+
+
+def test_publish_without_rag_url_warns_and_succeeds(fuse, monkeypatch, capsys):
+    write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    assert run_publish() == 0
+    assert "rag_refresh_skipped" in [line["message"] for line in log_lines(capsys)]

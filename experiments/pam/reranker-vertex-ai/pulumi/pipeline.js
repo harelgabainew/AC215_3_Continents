@@ -5,7 +5,7 @@
 // pipeline service account, the W&B key in Secret Manager, the image-substituted
 // pipeline spec, a paused Cloud Scheduler job that submits a PipelineJob on
 // demand, and the releases bucket. A full run whose six runs all improve MRR@5
-// publishes its best run there; the RAG service polls current.json and loads it.
+// publishes its best run there and pushes a refresh to the RAG service.
 
 const crypto = require("crypto");
 const fs = require("fs");
@@ -75,7 +75,7 @@ function trainingImage(name, torch, { repoRoot, registry }) {
     return pulumi.interpolate`${imageName}@${image.digest}`;
 }
 
-function createPipeline({ project, region, repoRoot, apis, registry, settings }) {
+function createPipeline({ project, region, repoRoot, apis, registry, settings, ragService }) {
     const specPath = path.join(
         repoRoot, "experiments", "pam", "reranker-vertex-ai", "vertexpipeline", "reranker_pipeline.yaml",
     );
@@ -199,6 +199,17 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
             role: "roles/storage.objectAdmin",
             member,
         }),
+        // The publish step calls the RAG service's refresh endpoint. The RAG
+        // stack must also list this account in rerankerRefreshInvokers.
+        ...(ragService
+            ? [new gcp.cloudrunv2.ServiceIamMember("pipeline-rag-invoker", {
+                project: ragService.project,
+                location: ragService.region,
+                name: ragService.serviceName,
+                role: "roles/run.invoker",
+                member,
+            })]
+            : []),
     ];
 
     // ---- Pipeline spec with the pushed images ------------------------------------
@@ -223,8 +234,8 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
     // REST `templateUri` field does not accept gs:// paths). Vertex generates the
     // job name; runs are written to <runs_root>/<job name>/ and grouped in W&B by it.
     const requestBody = pulumi
-        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion, releasesRoot])
-        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName, releasesRootValue]) => {
+        .all([spec, account.email, pipelineRoot, runsRoot, wandbSecretVersion, releasesRoot, ragService ? ragService.url : ""])
+        .apply(([s, serviceAccount, gcsOutputDirectory, runsRootValue, wandbSecretName, releasesRootValue, ragUrl]) => {
             const json = JSON.stringify({
                 displayName: `reranker-vertex-ai-${settings.runKind}`,
                 pipelineSpec: s.pipelineSpec,
@@ -237,6 +248,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings })
                         run_kind: settings.runKind,
                         releases_root: releasesRootValue,
                         min_mrr_gain: settings.minMrrGain,
+                        rag_url: ragUrl,
                     },
                 },
             });
