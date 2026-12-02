@@ -17,8 +17,12 @@ effect at the next `pulumi up` of this stack ([Monthly schedule](#monthly-schedu
 rebuilt, and the Cloud Scheduler job is enabled; its first run is due January 1,
 2027 at 06:00 UTC. A one-off Vertex custom job (`2882367335623032832`) running as
 the pipeline's service account got an ID token from the metadata server
-(`id_token_ok True 786`), so the publish step can call `/ready`. No pipeline job
-has run the guard, gate or publish steps yet.
+(`id_token_ok True 786`), so the publish step can call `/ready`. Later that day
+the RAG service was pinned to an image with the release loader and given the
+releases bucket, `ragStack` was set so publish rolls the RAG service onto each
+release, and the RAG service was switched to `rerankerMode: active` at the
+operator's request (see the comment in `services/rag_api/pulumi/Pulumi.dev.yaml`).
+A manual full run was started to test the path end to end.
 
 Slides: [reranker-vertex-ai.pptx](reranker-vertex-ai.pptx) (3 slides with speaker notes).
 

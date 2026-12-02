@@ -4,3 +4,5 @@ config:
     secure: AAABAJHEZyM0wgRDB1KocJsx6bW2qSUkDNAW2injEzkQHT5+yy0T9ZQQlVuUkCvV95UcZtIvpVcPBg69tlJtEOwE1ZOWBc/ljjnDLoSQaDYZ2LylEXvsPRiuTbqg3VlkZV+JyPyDYN387cfiEOieqJz9qyehmg==
   reranker-vertex-ai:runKind: full
   reranker-vertex-ai:paused: "false"
+  # Publish rolls this RAG service onto each release (new Cloud Run revision).
+  reranker-vertex-ai:ragStack: pamelafahimhlaing-gmail-com-org/antagonist-rag/dev
