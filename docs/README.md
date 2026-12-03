@@ -1,17 +1,19 @@
 # Documentation index
 
-**December 3 synchronization:** start with the [main/MS4 review](milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md).
-It covers the new UI and checkpoints, reranker automation and active cloud
-configuration, the comments-only input repair, and the retained submission package.
-The full local profile remains shadow. Validation for this pass is local and CI;
-earlier cloud observations and the PowerPoint remain dated December 1 evidence.
+**Current entry points, December 3:** the [root README](../README.md) describes
+the current product, full local setup and submission materials. The
+[main/MS4 review](milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md) records
+integration and local/CI validation. The [refreshed MS4 PowerPoint](milestones/ms4/presentation/ms4-submission-v1.pptx)
+and [speaker notes](milestones/ms4/presentation/README.md) include the current UI,
+test evidence and a separate read-only cloud check confirming active reranking.
+The full local profile remains shadow; older example measurements retain their dates.
 
-**Current release and submission, December 1:** start with the
+**Hosted release evidence, December 1:** see the
 [release record](milestones/ms4/documents/RELEASE_RECORD.md),
 [current application design](milestones/ms4/application-design/README.md),
 [MS3-style submission deck and notes](milestones/ms4/presentation/README.md), and
 [full local startup](../infra/runbooks/startup.md). Claim/Discussion preparation,
-reports and ERE v3 were enabled and exercised in the hosted release; reranking is
+reports and ERE v3 were enabled and exercised in that release; reranking was then
 shadow. Earlier dated checkpoint notes below describe their original validation
 scope, not the current deployment inventory. Independent semantic acceptance
 and ERE held-out evaluation remain open.
