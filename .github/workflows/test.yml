@@ -40,9 +40,9 @@ jobs:
           filters: |
             # Shared CI and test wiring: any change runs every area.
             shared-root:
-              - '{.github/workflows/test.yml,.github/workflows/reranker-training.yml,pytest.ini,ruff.toml,compose.yaml,docker-compose.yml,.dockerignore}'
+              - '{.github/workflows/test.yml,.github/workflows/reranker-training.yml,pytest.ini,ruff.toml,compose*.yaml,docker-compose.yml,.dockerignore,.env.example,justfile,Makefile}'
             shared-scripts:
-              - 'scripts/{test_lanes,run_backend_coverage,combine_backend_coverage,coverage_report}.py'
+              - 'scripts/{test_lanes,run_backend_coverage,combine_backend_coverage,coverage_report,check_ms4_compose}.py'
             # API, RAG, ERE and ml test images: their COPY sources and lanes.
             backend-services:
               - 'services/{api,rag_api,ere}/**'
@@ -227,6 +227,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Full MS4 local Compose contract (no credentials)
+        run: python scripts/check_ms4_compose.py
       - name: API, contracts, grounding and verifier
         run: |
           docker build --target tests -f services/api/Dockerfile -t antagonist-api-tests .

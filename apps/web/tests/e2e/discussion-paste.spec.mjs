@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { capabilities } from '../discussion-fixtures.mjs';
 
-async function open(page) {
+async function open(page, modern = false) {
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
   await page.route('**/api/v1/discussions/capabilities', (route) =>
-    route.fulfill({ json: capabilities }),
+    route.fulfill({ json: { ...capabilities, preparation_enabled: modern } }),
   );
   await page.goto('/');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
@@ -70,6 +70,54 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
+});
+
+test('comments without an original post request a shared topic and keep every source', async ({
+  page,
+}) => {
+  const sent = await capture(page);
+  const form = await open(page, true);
+  await form
+    .getByLabel('Paste the post and comments')
+    .fill('Alice: Prices rose.\n\nBob: Wages rose too.');
+  await form.getByLabel('First contribution is the original post').uncheck();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: test.info().outputPath('comments-only-input.png'),
+    fullPage: true,
+  });
+  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0]).toMatchObject({
+    schema_version: 'discussion-2.0',
+    evidence_first: true,
+    main_post: null,
+    focus: null,
+    suggest_focus: true,
+    facts_only: false,
+    comments: [
+      { author: 'Alice', text: 'Prices rose.', reply_to: null },
+      { author: 'Bob', text: 'Wages rose too.', reply_to: null },
+    ],
+  });
+  expect(new Set(sent[0].comments.map((row) => row.id)).size).toBe(2);
+  // Loading the bundled example restores its actual original post and replies.
+  await form.getByRole('button', { name: 'Load example', exact: true }).click();
+  await expect(
+    form.getByLabel('First contribution is the original post'),
+  ).toBeChecked();
+  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await expect.poll(() => sent.length).toBe(2);
+  expect(sent[1]).toMatchObject({
+    suggest_focus: false,
+    main_post: { id: 'post', author: 'Post author' },
+    focus: { source_id: 'post' },
+  });
+  expect(sent[1].comments).toHaveLength(4);
 });
 
 test('a discussion over the service limits is stopped in place, with the text kept', async ({

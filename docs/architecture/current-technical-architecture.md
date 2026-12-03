@@ -1,7 +1,14 @@
 # The Antagonist: current technical architecture
 
+**December 3 synchronization:** [review and validation](../milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md).
+The API, grounding, agents and ERE calculations retain the seven-phase release
+implementation. The frontend adds live checkpoints and reorganized evidence;
+comments-only input still supports an inferred, unattributed topic. Cloud RAG
+configuration now enables active reranking and startup release loading. The full
+local MS4 profile keeps shadow ordering. No fresh cloud execution was checked here.
+
 **December 1 MS4 release:** the shared factual-gate adapter now has
-an additive opt-in v3 multi-predictor ERE route. Its typed source-owned receipt
+an additive v3 multi-predictor ERE route, enabled in the reviewed release. Its typed source-owned receipt
 travels through Claim, per-comment Discussion, recovery, case coverage, agent
 context and the existing relationship panel. Recovery merges authoritative facts
 before refreshing affected model context. V1/v2 remain readable. RAG can reconstruct

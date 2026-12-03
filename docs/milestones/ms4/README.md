@@ -1,12 +1,24 @@
 # Milestone 4
 
+**December 3 update:** [Main/MS4 synchronization, changes and tests](documents/MAIN_SYNC_REVIEW_2026-12-03.md).
+This is the current integration entry point. It distinguishes retained backend
+capabilities, the teammate UI/reranker changes and local/CI verification from the
+December 1 hosted release. The reviewed local PowerPoint is included unchanged;
+its screenshots, test results and shadow-reranking descriptions are dated evidence.
+
+**Submission presentation:** [MS4 deck and rehearsal notes](presentation/README.md),
+using the supplied MS3 PowerPoint design. See the [current application design](application-design/README.md)
+and [submission readiness review](documents/SUBMISSION_READINESS_REVIEW_2026-12-01.md).
+
+
 Harel authorized the audit fixes, merge and Pulumi release on December 1, 2026.
 The release is merged and deployed. The release record separates local tests,
 exact-commit CI and the bounded hosted checks from remaining quality limitations.
 
 - [Change summary: main versus our candidate](documents/CHANGE_SUMMARY.md)
 - [Release fixes, validation and deployment](documents/RELEASE_RECORD.md)
-- [New application-design deck](application-design/ms4-application-design-v3.pptx)
+- [Submission deck in the MS3 design](presentation/ms4-submission-v1.pptx)
+- [Fresh-container submission packaging checks](evidence/submission-package-2026-12-01/README.md)
 - [Merge and deployment readiness audit](documents/MERGE_READINESS_AUDIT.md)
 - [Document register and retained history](documents/DOCUMENT_REGISTER.md)
 - [Execution plan](documents/MS4_EXECUTION_PLAN.md)

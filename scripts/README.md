@@ -1,5 +1,9 @@
 # Developer and validation commands
 
+`check_ms4_compose.py` renders the full local submission profile with placeholder
+credentials, checks its service/feature/credential-mount/port boundaries, and
+performs no provider calls. Run `just check-ms4-compose`; full CI runs it too.
+
 Phase 5 adds `review_phase5_offline.py` for controlled case/coverage review and
 `evaluate_phase5_live.py` for explicitly opted-in, bounded local API/provider
 validation. The latter requires `--allow-live`, a budget ledger and a new output

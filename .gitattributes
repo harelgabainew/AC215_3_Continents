@@ -2,6 +2,10 @@
 # Git must not change this fingerprint when checking out on another OS.
 configs/fred_catalog.json -text whitespace=cr-at-eol
 ml/data/examples/*.jsonl text eol=lf
+# Frozen preparation inputs are SHA-256 pinned; keep their committed LF bytes.
+tests/fixtures/preparation-evaluation-v1/*.json text eol=lf
+# The ERE bundle manifest hashes this report's exact committed bytes.
+docs/milestones/ms3/evidence/ere-stage1-2026-11-06/selection-report.json -text
 experiments/harel/semantic-grounding-2026-10/data/*.jsonl -text
 # Match the frontend formatter on Windows and in Linux containers.
 apps/web/** text eol=lf

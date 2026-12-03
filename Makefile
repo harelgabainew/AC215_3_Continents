@@ -1,4 +1,4 @@
-.PHONY: run stop test smoke train-reranker test-training test-web-browser lint test-lanes test-infra check-all
+.PHONY: run stop test smoke train-reranker test-training test-web-browser lint test-lanes test-infra check-ms4-compose check-all
 
 TRAIN_ARGS ?=
 TRAIN_DOCKERFILE = experiments/harel/semantic-grounding-2026-10/Dockerfile
@@ -32,7 +32,10 @@ test-infra:
 		npm --prefix "$$dir" run --if-present test; \
 	done
 
-check-all: lint test-lanes test test-infra
+check-ms4-compose:
+	uv run --no-project python scripts/check_ms4_compose.py
+
+check-all: lint test-lanes check-ms4-compose test test-infra
 
 test-web-browser:
 	docker build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .

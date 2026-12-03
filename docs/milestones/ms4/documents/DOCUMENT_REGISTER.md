@@ -1,5 +1,17 @@
 # MS4 document register
 
+Current synchronization: [December 3 main/MS4 review](MAIN_SYNC_REVIEW_2026-12-03.md)
+records teammate changes, capability retention, integration fixes and validation.
+The presentation remains a reviewed December 1 snapshot, with later differences
+explained in its [guide](../presentation/README.md).
+
+Submission additions: [readiness review](SUBMISSION_READINESS_REVIEW_2026-12-01.md),
+[bounded packaging validation](SUBMISSION_PACKAGING_VALIDATION_BATCH.md),
+[fresh-container receipts](../evidence/submission-package-2026-12-01/README.md),
+[current design](../application-design/README.md) and
+[MS3-style presentation/rehearsal guide](../presentation/README.md).
+The original 45-file register below remains the dated organization record.
+
 Prepared December 1, 2026. All 45 original loose Markdown files were moved without deletion. Dated evidence and decisions keep their original authority; this reorganization does not certify old results or reopen an audit.
 
 Start with [CHANGE_SUMMARY.md](CHANGE_SUMMARY.md) and [RELEASE_RECORD.md](RELEASE_RECORD.md).

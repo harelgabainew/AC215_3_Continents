@@ -423,6 +423,13 @@ The isolated stack exposes no host ports, mounts no live data and needs no crede
 
 ### Dependency and image maintenance
 
+The December 1 submission check updated the locked `websocket-driver` to 0.8.3
+and its required `websocket-extensions` to 0.3.0 after five high/critical
+advisories failed CI. Both satisfy the existing transitive dependency ranges;
+Firebase itself and application imports are unchanged. No audit exception was
+added. See the [submission verification record](../../docs/milestones/ms4/evidence/submission-package-2026-12-01/README.md#final-dependency-check)
+for advisory links and the distinction between this check and the hosted release.
+
 `npm run audit:check` checks the complete npm dependency tree and rejects unexcepted high/critical advisories. Vite is pinned to 8.1.6, the earliest fixed Vite 8 release for the Windows editor-launch vulnerability [GHSA-587h-7wmj-h5pm](https://github.com/vitejs/launch-editor/security/advisories/GHSA-587h-7wmj-h5pm), which failed the November 4 CI run on 8.0.16. This stays within Vinext's Vite 8 peer range. React/RSC have received patch updates; targeted overrides update `image-size`, `tinypool` and `esbuild` without replacing Vinext. `firebase` 12.19.0 pins `@grpc/grpc-js` ~1.9 through Firestore (Node-only and never imported here; the app loads only `firebase/app` and `firebase/auth`), so an override raises it to 1.14.6 for [GHSA-m9gg-hp2v-232j](https://github.com/advisories/GHSA-m9gg-hp2v-232j). Review/remove overrides when their parent dependencies incorporate the fixes. The schema generator is a development-only dependency.
 
 There is one explicit, temporary exception in `scripts/audit.mjs`: [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) in `braces`, for which no patched version was available on 2026-10-17. It processes repository globs during builds and is absent from the shipped static/Nginx image. The exception expires on **2026-11-16**; it does not suppress other advisories. Do not expose development servers publicly or add untrusted glob inputs. This is a documented remaining dependency issue, not a zero-vulnerability claim.
@@ -525,7 +532,10 @@ that a worker or generation provider is configured or deployed.
    `app/composer.css`) are shared with the Single claim box, which shows the
    claim as one bubble. This is a local draft splitter,
    not a platform scraper or an LLM interpretation. Quoted lines and fenced text
-   stay inside their contribution. The first contribution is the main post.
+   stay inside their contribution. With preparation enabled, **First contribution
+   is the original post** defaults on for the bundled example. Uncheck it for
+   comments only: every contribution remains a comment, and the backend suggests
+   an unattributed shared topic. Older services still require the first post.
    Duplicate display names do not merge identities. Leading/trailing whitespace
    is removed before submission. Reply targets stay null (the existing
    classifier uses the main post as context); the importer does not infer
@@ -541,8 +551,8 @@ that a worker or generation provider is configured or deployed.
    `features/input/discussion-example.json`; no request or result is created until
    **Analyze live discussion** is clicked. Provider availability and extraction
    still determine the actual result.
-2. **Analyze live discussion** submits directly. There is no review, main-post
-   selection or reference-date field: typed input uses today and the browser's
+2. **Analyze live discussion** submits directly. The optional original-post
+   checkbox adds no review screen or reference-date field: typed input uses today and the browser's
    time zone. Raw input is bounded to 64 KiB UTF-8 and 10,000 lexical tokens. The
    browser checks the server's advertised bounds (currently at most five
    contributions, 240 lexical tokens/source, 600 total, 8,000 characters/source,

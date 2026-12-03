@@ -47,8 +47,8 @@ const browserTimeZone = () =>
 
 /**
  * Discussion input: paste or write the discussion in one box, then analyze
- * it. Contributions are split locally (see discussion-import.ts); the first
- * one is the main post. There is no separate review step.
+ * it. Contributions are split locally (see discussion-import.ts); users can
+ * include an original post or ask for a shared topic. No separate review step.
  */
 export default function DiscussionImport({
   capabilities,
@@ -200,9 +200,21 @@ export default function DiscussionImport({
               'Post author: The original economic argument…\n\nAlex: I agree because…\n\nSam: I see it differently…'
             }
           />
+          {modern && (
+            <label className="discussion-main-choice">
+              <input
+                type="checkbox"
+                checked={focusMode === 'main'}
+                onChange={(event) =>
+                  setFocusMode(event.target.checked ? 'main' : 'infer')
+                }
+              />{' '}
+              First contribution is the original post
+            </label>
+          )}
           <p className="demo-note">
             {modern
-              ? `Up to ${maxSources} contributions at a time. A main post is optional.`
+              ? `Up to ${maxSources} contributions at a time.${focusMode === 'infer' ? ' We will suggest a shared topic from all comments.' : ' Uncheck if you only have comments.'}`
               : `The first contribution is the main post; up to ${maxSources - 1} comments can follow.`}
           </p>
           {raw && invalid && (
