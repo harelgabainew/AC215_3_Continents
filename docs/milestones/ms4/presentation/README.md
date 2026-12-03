@@ -1,22 +1,41 @@
 # MS4 presentation and rehearsal guide
 
-**December 3 review:** Harel asked to include his locally edited deck. Its 16
-slides were rendered and visually checked, and the approved file is preserved
-byte for byte (SHA-256 `51b2b9862eee2e09c1b744852ed6b2a3b5d388f305f62ea0aaa3472577b402cf`).
-It remains the **December 1 release snapshot**, not an updated depiction of the
-December 2 UI: slides 3–5 show the earlier layout; slides 9 and 13 describe the
-then-shadow reranker, while cloud configuration now says active; slide 11 cites
-the older measured CI/coverage. Do not present those as December 3 measurements.
-See [current changes and validation](../documents/MAIN_SYNC_REVIEW_2026-12-03.md).
-The original deck and historical speaker notes below retain their provenance.
+**Refreshed December 3, 2026**, at Harel's request. The 16-slide deck preserves
+the supplied MS3 template and slide order. Slides 3–5 now show the current
+frontend; slides 9 and 11 report the current reranker status and tested code
+baseline. The dated example results remain dated evidence.
 
-Prepared December 1, 2026. The deck follows Harel’s supplied `ms3_v3.pptx` design: the original slide size, Arial typography, white background, navy headings, colored technical diagrams, course badge and footer. The original MS3 file is preserved.
+All 16 slides were rendered and visually reviewed after editing. Package and
+layout checks passed; native shape counts, slide count and speaker notes were
+preserved. No application code was changed for this refresh.
 
-**Deck:** [MS4 submission presentation](ms4-submission-v1.pptx). Fourteen core slides take 14 minutes 15 seconds, leaving 45 seconds of a 15-minute slot. Two appendices are for questions. Times are targets, not a completed team rehearsal.
+**Deck:** [MS4 submission presentation](ms4-submission-v1.pptx). Fourteen core
+slides target 14 minutes 15 seconds, leaving 45 seconds of a 15-minute slot.
+Two appendices are for questions. This is a timing plan, not a completed rehearsal.
 
-The measured release baseline is main `6313b66bca879524395afeadd2a76761b3c3e2d8`, with runtime activation `5e96dad2aff81a74db856d7caa2c0bf6ed8b8413`. Final submission packaging and its exact branch/CI identity are recorded separately; earlier test results are not relabeled as new measurements.
+The implemented code baseline is `6da5ba22f7ca415bf9e219e99bf1c6da07b3f69a`.
+[Full Tests on milestone4](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/47135642153)
+passed on that exact revision. Backend coverage was **93.24% (5,243 / 5,623
+lines)**. The slide-refresh commit changes presentation files only; its final
+submission hash and CI are reported after publication, not guessed here.
 
-Screenshots replay the saved December 1 real hosted receipts in the current local frontend. They contain the actual response content, with no new provider calls and no account header. This is presentation rendering, not a second live cloud test.
+Screenshots replay the unmodified December 1 hosted receipts in the December 3
+frontend. Only recorded GET responses were served; no new analyses or provider
+calls were made. These are current UI renders of dated real results, not fresh
+cloud acceptance tests. The source captures are in [screens](screens/).
+
+A separate authenticated, read-only cloud check on December 3 confirmed
+`antagonist-rag-00014-fx7` ready with an available **active** reranker,
+`cross-encoder-c870529a20a52977`. The graph on slide 9 is explicitly the
+**December 1 diagnostic of the previous checkpoint**; it does not measure the
+new release. The full local MS4 profile still intentionally uses shadow mode.
+
+The original MS3 file and Harel's pre-refresh deck are preserved. The previously
+reviewed MS4 deck had SHA-256
+`51b2b9862eee2e09c1b744852ed6b2a3b5d388f305f62ea0aaa3472577b402cf`
+and remains available in the parent commit. Its unchanged-review record in
+[the synchronization review](../documents/MAIN_SYNC_REVIEW_2026-12-03.md) describes
+the state before this authorized refresh.
 
 ## Suggested team rehearsal
 
@@ -26,7 +45,7 @@ Assign speakers explicitly; no assignment or team approval is inferred here. A n
 2. Show the PCE/INDPRO numerical receipts, then explain why the factual gate does not prove “therefore.”
 3. Show the false spending-increase comment, an unresolved interpretation, and preserved completed evidence.
 4. Show the arbiter, both cases and the original-source evidence. Distinguish tone, stance and numerical truth.
-5. Open the ERE equation and explain transforms, lags and the in-sample limit; explain why reranking stays shadow.
+5. Open the ERE equation and explain transforms, lags and the in-sample limit; distinguish active cloud reranking from the local shadow profile.
 6. Practice without a fresh provider response using the retained receipts; label the replay honestly. Keep live latency outside the timed narration.
 7. Time the complete talk and leave space for the instructor’s questions. A written script does not establish rehearsal.
 
@@ -45,7 +64,7 @@ Evidence:
 
 Target: 60 seconds.
 
-Milestone 3 established extraction, verification, cloud services and a narrow statistical profile. Milestone 4 connects those pieces into a complete user workflow. A person can paste a claim or a discussion, see progress and facts, clarify a failed interpretation once, and read an assessment. The backend now preserves completed evidence through partial failures. ERE can fit eligible source-grounded relationships, and the reranker runs under observation. These are implementation advances; they do not establish independent model accuracy.
+Milestone 3 established extraction, verification, cloud services and a narrow statistical profile. Milestone 4 connects those pieces into a complete user workflow. A person can paste a claim or a discussion, see progress and facts, clarify a failed interpretation once, and read an assessment. The backend now preserves completed evidence through partial failures. ERE can fit eligible source-grounded relationships, and the cloud reranker now applies a trained ordering while preserving protected identifiers. These are implementation advances; they do not establish independent model accuracy.
 
 Evidence:
 - `docs/milestones/ms4/documents/RELEASE_RECORD.md`
@@ -55,7 +74,7 @@ Evidence:
 
 Target: 60 seconds.
 
-The core navigation has three steps: input, claims and evidence, then assessment or perspectives. Discussion accepts a pasted thread rather than requiring a separate form for every comment. A suggested topic is derived when the original post is missing, but it is not attributed to a participant or used to fill in missing factual context. Evidence appears before any optional recovery. The screenshot shows the actual December 1 hosted Claim receipt, rendered locally for presentation without account details. Earlier MS2 implementation screenshots remain in the design record; their provenance must not be confused with the original MS1 mockups.
+The core navigation has three steps: input, claims and evidence, then assessment or perspectives. Discussion accepts a pasted thread rather than requiring a separate form for every comment. A suggested topic is derived when the original post is missing, but it is not attributed to a participant or used to fill in missing factual context. Evidence appears before any optional recovery. The screenshot shows the actual December 1 hosted Claim receipt, rendered in the December 3 frontend without account details. Earlier MS2 implementation screenshots remain in the design record; their provenance must not be confused with the original MS1 mockups.
 
 Evidence:
 - `apps/web/features/input/ClaimRecoveryWorkspace.tsx`
@@ -66,7 +85,7 @@ Evidence:
 
 Target: 75 seconds.
 
-The source sentence contains two factual statements and a therefore link. FRED observations show PCE falling from 13,812.8 to 12,249.2 billion dollars: a change of minus 11.32 percent. Industrial production falls from 96.392 to 83.6378, measured as an index. Both facts pass independently. Their conjunction does not prove the therefore inference. The factual gate allows eligible statistical context to run, and the Claim assessment explains both the verified facts and the remaining limitation. These observations are from the December 1 data vintage.
+The source sentence contains two factual statements and a therefore link. FRED observations show PCE falling from 13,812.8 to 12,249.2 billion dollars: a change of minus 11.32 percent. Industrial production falls from 96.392 to 83.6378, measured as an index. Both facts pass independently. Their conjunction does not prove the therefore inference. The factual gate allows eligible statistical context to run, and the Claim assessment explains both the verified facts and the remaining limitation. These observations are from the December 1 data vintage, displayed in the December 3 interface.
 
 Evidence:
 - `docs/milestones/ms4/evidence/release-2026-12-01/cloud-validation-summary.json`
@@ -77,7 +96,7 @@ Evidence:
 
 Target: 90 seconds.
 
-The hosted discussion contains a main post and four comments. Five numerical checks yield four supported and one refuted result; one extracted statement is outside numerical verification. Tone and stance are separate dimensions: an inflammatory comment is not automatically excluded from a case, and uncertainty about which side it belongs to is retained. The case agents receive source statements, completed checks, factual gates and ERE context. Computed coverage supplies the counts. The arbiter receives both accepted cases and the evidence. All three reports completed in this example, while the overall job remained partial because some stance and span classifications were uncertain.
+The hosted discussion contains a main post and four comments. Five numerical checks yield four supported and one refuted result; one extracted statement is outside numerical verification. Tone and stance are separate dimensions: an inflammatory comment is not automatically excluded from a case, and uncertainty about which side it belongs to is retained. The case agents receive source statements, completed checks, factual gates and ERE context. Computed coverage supplies the counts. The arbiter receives both accepted cases and the evidence. All three reports completed in this December 1 example, while the overall job remained partial because some stance and span classifications were uncertain. The screenshot replays the unchanged arbiter output in the December 3 interface.
 
 Evidence:
 - `docs/milestones/ms4/evidence/release-2026-12-01/cloud-validation-summary.json`
@@ -118,16 +137,20 @@ Evidence:
 - `services/ere/README.md`
 - `docs/milestones/ms4/evidence/release-2026-12-01/cloud-validation-summary.json`
 
-### 9. Reranker: measured, but still in shadow
+### 9. Reranker: active in the cloud
 
 Target: 45 seconds.
 
-The reranker scores the match between a claim and series metadata. It cannot decide factual truth. We fixed compatibility between the original model’s document format and the newer catalog. In a purpose-written diagnostic of 24 cases, 22 had a labeled acceptable series. Baseline top-one accuracy was 9 of 22; active reranking reached 12 of 22. Five cases improved and two regressed, with four missing-candidate cases. These are development diagnostics, not independent acceptance. The deployment therefore runs shadow mode: actual weights produce a proposed order and logs record differences, while the existing order remains applied.
+The reranker scores the match between a claim and series metadata; it does not decide factual truth. The current cloud release applies the trained ordering, while exact identifiers and protected aliases retain their safeguards. A December 3 authenticated readiness check confirmed active mode and loaded model `cross-encoder-c870529a20a52977` on revision `antagonist-rag-00014-fx7`. The training and release workflow evaluates candidates, publishes the selected release, and loads it at service startup. The full local MS4 review profile uses shadow mode deliberately.
+
+The chart is historical: in the December 1 diagnostic of the previous checkpoint, 24 purpose-written cases included 22 labeled acceptable series. Baseline top-one matching was 9 of 22; active reranking reached 12 of 22, with five improvements, two regressions and four missing-candidate cases. Those numbers are not an evaluation of the new cloud model and are not independent semantic acceptance.
 
 Evidence:
 - `docs/milestones/ms4/evidence/phase6-2026-12-01/reranker-measurements.json`
-- `docs/milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md`
-- `docs/milestones/ms4/evidence/release-2026-12-01/cloud-validation-summary.json`
+- `docs/milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md`
+- `services/rag_api/README.md`
+- `experiments/pam/reranker-vertex-ai/README.md`
+- Local read-only receipt: `artifacts/ms4-slides-refresh-2026-12-03/reranker-cloud-check.json`
 
 ### 10. Progress and results survive partial failure
 
@@ -145,19 +168,23 @@ Evidence:
 
 Target: 75 seconds.
 
-We use several layers of evidence. Unit and contract tests cover deterministic logic. Browser tests check navigation, restoration, recovery, and responsive layouts with controlled fixtures. Container integration checks the real Nginx, API and ERE boundary. Pulumi tests check infrastructure configuration. Full CI runs all areas on branch pushes, and release workflows require successful Tests on their exact current main revision. The reviewed main passed all 19 jobs. Backend line coverage was 4,994 of 5,369 lines, 93.02 percent, above the course’s 50 percent requirement. Real-provider and hosted checks are separate bounded runs. These counts and coverage are engineering evidence, not model accuracy.
+We use several layers of evidence. Unit and contract tests cover deterministic logic. Browser tests check navigation, restoration, recovery and responsive layouts with controlled fixtures. Container integration checks the real Nginx, API and ERE boundary. Pulumi tests check infrastructure configuration. Full CI passed on both main and milestone4 at code baseline `6da5ba22f7ca415bf9e219e99bf1c6da07b3f69a`. Backend line coverage was 5,243 of 5,623 lines, 93.24 percent, above the course's 50 percent requirement.
+
+The refreshed local checks include 5,521 API tests, 207 frontend unit tests, 110 browser tests, 121 ERE service tests, 178 RAG tests, 11 HTTP integration tests and 102 Pulumi tests. Four browser live-provider and two default RAG opt-ins were skipped; real-checkpoint parity passed separately. The slide lists selected lanes rather than claiming an exhaustive total. Bounded hosted checks and real-model tests are different evidence classes. Test counts and coverage do not measure model accuracy or establish independent semantic acceptance.
 
 Evidence:
 - `https://harvard-iacs.github.io/2026-AC215/milestone4/`
-- `https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46714974660`
-- `docs/milestones/ms4/evidence/release-2026-12-01/local-validation.json`
+- `https://github.com/harelgabainew/AC215_3_Continents/actions/runs/47135642153`
+- `https://github.com/harelgabainew/AC215_3_Continents/actions/runs/47135620685`
+- `docs/milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md`
+- Local downloaded CI artifact: `artifacts/ms4-sync-2026-12-03/final-backend-coverage/summary.json`
 - `tests/README.md`
 
 ### 12. Local containers and the hosted release
 
 Target: 45 seconds.
 
-The full local profile includes web, API, RAG, Chroma, ingestion, ERE, a Discussion worker and a Claim preparation worker. Credentials and released model weights are one-time prerequisites; routine startup is one command. The submission packaging pass reconciles that full profile with the root instructions. In the deployed application, Firebase hosts the frontend, Cloud Run serves the application services, and Pulumi manages the infrastructure. API and worker use the same immutable image and compatible feature settings. RAG and ERE reject unauthenticated direct requests. Cloud logs confirm actual ERE execution and shadow reranking. Deployment is additional evidence; the MS4 rubric primarily requires the integrated local/container application.
+The full local profile includes web, API, RAG, Chroma, ingestion, ERE, a Discussion worker and a Claim preparation worker. Credentials and released model weights are one-time prerequisites; routine startup is `just ms4-up`, as documented in the root README. In the deployed application, Firebase hosts the frontend, Cloud Run serves the application services, and Pulumi manages the infrastructure. API and worker use the same immutable image and compatible feature settings. RAG and ERE reject unauthenticated direct requests. The December 1 cloud logs recorded ERE execution and then-shadow reranking; the separate December 3 readiness check confirms that cloud reranking is now active. Deployment is additional evidence; the MS4 rubric primarily requires the integrated local/container application.
 
 Evidence:
 - `docs/milestones/ms4/documents/RELEASE_RECORD.md`
@@ -170,7 +197,7 @@ Evidence:
 
 Target: 60 seconds.
 
-The same real cloud test exposes the remaining limitations. Claim evidence took 96.36 seconds, with substantial queueing, followed by 25.27 seconds for assessment. The five-source Discussion took 196.63 seconds. All numerical checks and reports completed, yet classification remained partial. Earlier latency work removed unnecessary stage waits, but did not establish a general end-to-end speedup. ERE is in-sample, and the reranker has regressions. Security scans retain upstream findings for which no fixed version was available in the reviewed scan; available fixes are gated. We keep those findings visible. The next acceptance work should use independent cases and measure both quality and latency.
+The December 1 real cloud test exposes remaining limitations; the durations are historical examples, not new December 3 measurements. Claim evidence took 96.36 seconds, with substantial queueing, followed by 25.27 seconds for assessment. The five-source Discussion took 196.63 seconds. All numerical checks and reports completed, yet classification remained partial. Earlier latency work removed unnecessary stage waits, but did not establish a general end-to-end speedup. ERE is in-sample; the previous reranker checkpoint had diagnostic regressions, and the active release still needs broader evaluation. Upstream dependency advisories remain documented; the refreshed frontend audit found no unexcepted high or critical findings, and available fixes remain gated. We keep those findings visible. The next acceptance work should use independent cases and measure both quality and latency.
 
 Evidence:
 - `docs/milestones/ms4/documents/RELEASE_RECORD.md`
@@ -182,7 +209,7 @@ Evidence:
 
 Target: 30 seconds.
 
-The milestone delivers connected user flows, numerical evidence, bounded recovery, model context, agent reports and a tested deployment path. Our next priorities are independent semantic evaluation, better retrieval and clarification, and latency under realistic usage. The reader should always be able to distinguish what the data support, what a fitted model says, and what remains uncertain. We can now walk through the code or demonstrate the saved examples.
+The milestone delivers connected user flows, numerical evidence, bounded recovery, model context, agent reports and a tested deployment path. Our next priorities are independent semantic evaluation, better retrieval and clarification, and latency under realistic usage. We also need broader evaluation of the active reranker. The reader should always be able to distinguish what the data support, what a fitted model says, and what remains uncertain. We can now walk through the code or demonstrate the saved examples.
 
 Evidence:
 - `docs/milestones/ms4/documents/RELEASE_RECORD.md`

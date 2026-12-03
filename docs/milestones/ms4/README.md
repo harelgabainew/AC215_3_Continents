@@ -3,8 +3,10 @@
 **December 3 update:** [Main/MS4 synchronization, changes and tests](documents/MAIN_SYNC_REVIEW_2026-12-03.md).
 This is the current integration entry point. It distinguishes retained backend
 capabilities, the teammate UI/reranker changes and local/CI verification from the
-December 1 hosted release. The reviewed local PowerPoint is included unchanged;
-its screenshots, test results and shadow-reranking descriptions are dated evidence.
+December 1 hosted release. The presentation has now been refreshed with the
+current interface, active cloud reranker status and December 3 test results.
+Older example measurements retain their dates; see the presentation guide for
+provenance.
 
 **Submission presentation:** [MS4 deck and rehearsal notes](presentation/README.md),
 using the supplied MS3 PowerPoint design. See the [current application design](application-design/README.md)
