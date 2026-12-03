@@ -81,7 +81,10 @@ proof that arbitrary new economic prose will ground correctly.
    manifests and calculation behavior were not changed to make tests pass.
 3. **Current documentation described shadow as universal.** Current entry points
    now distinguish active cloud configuration from deliberately shadow local MS4
-   configuration, and distinguish the new UI from historical screenshots.
+   configuration, and distinguish the new UI from historical screenshots. The
+   newer base-stack `.env.example` active default is preserved; only the explicit
+   full MS4 profile overrides it to shadow. Merging submission packaging must not
+   silently revert the team's newer base default.
 4. **Submission work was absent from main.** The merge brings in the full
    `compose.ms4.yaml` profile, its configuration guard, startup instructions,
    document organization, design records and reviewed presentation.
