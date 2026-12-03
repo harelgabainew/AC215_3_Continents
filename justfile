@@ -11,9 +11,30 @@ default:
 build:
     docker compose build
 
-# Build and start the application, then wait for healthy services.
+# Start the scoped legacy/base stack (no durable workers); use ms4-up for MS4.
 up:
     docker compose up --build -d --wait --wait-timeout 600
+
+# Full MS4 application: matching API/workers, ERE v3 and shadow reranking.
+# One-time prerequisites: .env keys/project/model/ADC and released model files.
+ms4-up:
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere up --build -d --wait --wait-timeout 600 api web discussion_worker ere
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere up --build -d --no-deps claim_preparation_worker
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere exec -T claim_preparation_worker python -c "from pathlib import Path; assert b'antagonist_api.preparation.runtime' in Path('/proc/1/cmdline').read_bytes(); print('Claim polling process is running (no heartbeat healthcheck).')"
+
+ms4-status:
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere ps -a
+
+ms4-logs:
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere logs --tail 50
+
+# Preserve all named volumes and saved jobs.
+ms4-down:
+    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere down
+
+# Render and validate the full profile with placeholders, without provider calls.
+check-ms4-compose:
+    uv run --no-project python scripts/check_ms4_compose.py
 
 # Stop the application, keeping the saved index and model cache.
 down:
@@ -68,7 +89,7 @@ test-lanes:
     uv run --no-project python scripts/test_lanes.py check
 
 # Everything CI runs offline: lint, lane check, backend/frontend tests, Pulumi tests.
-check-all: lint test-lanes test test-infra
+check-all: lint test-lanes check-ms4-compose test test-infra
 
 # Check the running application against real Jev/RAG/FRED argument analysis; requires uv.
 smoke:

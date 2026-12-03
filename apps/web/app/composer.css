@@ -516,3 +516,18 @@ nav.workflow {
   margin: 0 auto 22px;
   padding: 0;
 }
+/* Keep the optional original-post choice compact beneath the paste box. */
+.discussion-main-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.discussion-live .discussion-main-choice input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  flex: none;
+}

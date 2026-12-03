@@ -1,5 +1,14 @@
 # Tests
 
+**December 1 released baseline:** [release evidence](../docs/milestones/ms4/evidence/release-2026-12-01/README.md)
+records the full local suites and exact-main CI, with 93.02% API/backend line
+coverage. Bounded real-provider/cloud runs are separate from offline CI and
+independent semantic acceptance. The submission profile adds
+`just check-ms4-compose` (or `python scripts/check_ms4_compose.py` with Docker
+Compose installed): a credential-free rendered-configuration check in the
+`offline` CI job. It checks full service selection, matching worker settings,
+read-only worker ADC mounts, shadow ranking and loopback ports.
+
 **MS4 publication:** Implemented behavior and remaining original-plan work are
 tracked in [the November 21 reconciliation](../docs/milestones/ms4/documents/STATUS_MS4.md). Published application `56a0c2d`
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance

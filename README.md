@@ -1,5 +1,12 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**December 3 integration:** [Main/MS4 synchronization review](docs/milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md)
+records the teammate UI/progress updates, reranker automation, retained seven-phase
+capabilities and submission packaging. The checked-in cloud RAG configuration uses
+**active** reranking; the full local MS4 profile deliberately retains **shadow**.
+The December 1 release observations below are historical. This synchronization
+uses local tests and CI only; it does not renew hosted acceptance.
+
 **MS4 release, December 1, 2026:** Claim and Discussion now share an evidence-first
 workflow: analyze immediately, inspect independent factual checks, optionally
 clarify unresolved checks once, then read a concise assessment or the two cases
@@ -144,7 +151,7 @@ or available evidence is insufficient, the system requests clarification or abst
 - [Milestone 2 deliverables](#milestone-2-deliverables)
 - [Milestone 3: plan and remaining work](#milestone-3-plan-and-remaining-work)
 
-**November 30 local candidate:** the [opt-in Claim clarification flow](docs/architecture/claim-preparation-flow.md) is implemented, with durable answers, receipt reuse and full range calculations. Its [live acceptance remains open](docs/milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md); defaults and cloud deployment are unchanged.
+**December 1 submission package:** the [presentation and rehearsal guide](docs/milestones/ms4/presentation/README.md) follows the supplied MS3 design. The [current application design](docs/milestones/ms4/application-design/README.md) maps the UI, architecture, data flow, sequence, API and code organization. The [release record](docs/milestones/ms4/documents/RELEASE_RECORD.md) separates deployed checks from outstanding model-quality evaluation.
 
 ## Current capabilities and limits
 
@@ -270,11 +277,14 @@ Exported inference files are restored into `artifacts/` and mounted read-only by
 ## Setup and installation
 
 The [hosted app](https://the-antagonist-513806.web.app) uses Firebase Hosting and
-the Cloud Run API with allowlisted Google sign-in. Deployment/access commands and
-the observed November 11 limits are in the
-[cloud evidence](docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-The following steps instead start the local Compose stack, including its active
-reranker when the released model is restored.
+the Cloud Run API with allowlisted Google sign-in. The [December 1 release
+record](docs/milestones/ms4/documents/RELEASE_RECORD.md) identifies the deployed
+revision, real-provider checks and remaining limits.
+
+The steps below start the **full MS4 local application**: Claim, pasted Discussion,
+both durable workers, recovery, reports, ERE v3 context and shadow reranking.
+The base `docker compose up` / `just up` commands remain scoped diagnostic paths;
+they do not enable this full workflow.
 
 The separate [Sites preview](https://evidence-forum-antagonist.harelgabai.chatgpt.site)
 uses a temporary connection to Harel's local stack.
@@ -322,6 +332,30 @@ Save the file. Keep your key private and do not commit `.env` to GitHub.
 Both keys stay server-side. Jev is required for extraction; disabling it does
 not restore the retired regex grounder.
 
+Reports and supported recovery proposals use Vertex AI, separately from the Jev
+API. Once per machine, install the Google Cloud CLI and authenticate Application
+Default Credentials with an account authorized for your team's Vertex project:
+
+```powershell
+gcloud auth application-default login
+```
+
+Set these non-browser settings in `.env` (use your own absolute ADC path):
+
+```dotenv
+DISCUSSION_VERTEX_PROJECT=your-authorized-project-id
+DISCUSSION_VERTEX_LOCATION=global
+DISCUSSION_GENERATION_MODEL=gemini-3.8-flash
+DISCUSSION_ADC_PATH=C:/Users/your-user/AppData/Roaming/gcloud/application_default_credentials.json
+```
+
+The selected model must be available in that project and location. `gcloud auth
+login` alone does not create ADC. Only the workers mount the ADC file, read-only;
+it is never copied into images or Git. Per-job and daily limits remain enabled
+by default. See the [credential runbook](infra/runbooks/credentials.md) and
+[Discussion setup](infra/runbooks/discussion.md) for provider permissions.
+
+
 ### 3. Download the model
 
 Skip this step if `artifacts/series-reranker-v1/` already contains your model files.
@@ -340,56 +374,60 @@ are in the [model setup guide](docs/milestones/ms2/evidence/harel-2026-10-18/H1-
 
 ### 4. Start the application
 
-If the application is already running, stop it first with `docker compose down`.
-This preserves the index volume while switching to the standalone Chroma service.
-Then run:
+Install `just` once if needed: `winget install --id Casey.Just --exact --source winget --scope user`.
+Reopen the terminal after installation. With the credentials and model restored,
+routine startup is one command:
 
 ```powershell
-docker compose up --build -d --wait --wait-timeout 600
+just ms4-up
 ```
 
-The first start can take several minutes to download dependencies and prepare the
-search index. Later starts reuse the saved index.
-
-Check the services:
+It builds and waits for the healthchecked services, then starts and checks the
+Claim polling process. The Claim worker has no heartbeat healthcheck, so a running
+process alone is not described as proof of successful analysis. Existing volumes
+and jobs are retained. The first start can take several minutes to download
+dependencies and build the metadata index.
 
 ```powershell
-docker compose ps -a
+just ms4-status
 ```
 
-You should see **chroma**, **rag_api**, **api** and **web** marked **healthy**.
-The **ingest** job should show **Exited (0)**, which means it finished successfully.
+Expect **chroma**, **rag_api**, **api**, **web**, **ere** and **discussion_worker**
+to be healthy, **claim_preparation_worker** running, and **ingest** exited with
+code 0. At http://127.0.0.1:8001/ready, the reranker should report
+`available: true` and `mode: shadow`. Shadow mode runs the weights and records the
+proposed ranking while preserving the returned candidate order.
 
-To confirm the model loaded, open http://127.0.0.1:8001/ready in your browser.
-Under `reranker`, look for `available: true` and `mode: active`.
+The [startup runbook](infra/runbooks/startup.md) lists the exact Compose overlays,
+ports, capabilities and a configuration check that needs no credentials.
 
 ### 5. Try your first claim
 
 1. Open **http://127.0.0.1:5175**.
 2. Choose **Single claim**.
 3. Click **Load example**, then **Analyze claim**.
-4. Review the verdict, source observations and calculation. Open **Evidence map**
-   to see how the evidence connects to the claim.
+4. Follow live progress on **Claims & evidence**, then inspect **At a glance**
+   and **View evidence** for each numerical check.
+5. If an interpretation is unresolved, use the optional one-time recovery or
+   continue with the available evidence. **View assessment** gives the short
+   Claim conclusion. For Discussion, paste a thread or load its example, then
+   inspect **Perspectives** for the arbiter and both cases.
 
 If setup fails, see the [troubleshooting guide](infra/runbooks/troubleshooting.md).
 
-**To stop the application:**
+**To stop the full application:**
 
 ```powershell
-docker compose down
+just ms4-down
 ```
 
-This keeps your saved index and model cache for the next start.
+This retains the index, model cache and saved jobs. Do not use `--volumes` when
+preserving these records.
 
 ### Optional: enable statistical context
 
-For on-demand multi-predictor context, set `ERE_MODEL_CONTEXT=true`,
-`ERE_API_URL=http://ere:8003` and `FRED_API_KEY` in the root `.env`.
-The v3 model uses fresh FRED histories. Start or recreate the services:
-
-```powershell
-docker compose --profile ere up --build -d ere api web
-```
+The full `just ms4-up` command already enables ERE v3 on the API, workers and
+ERE service. It uses fresh FRED histories and the key configured in `.env`.
 
 At **http://127.0.0.1:5175**, submit an asserted relationship whose historical
 factual checks all pass. Each statement must identify one verified FRED series.
@@ -400,11 +438,13 @@ dates. **Statistical context** shows the fitted sample and selection result for
 each input. The service uses the common historical window from January 2000
 onward and requires complete observations within that window.
 
-With `ERE_MODEL_CONTEXT=false`, `ERE_ON_DEMAND=true` selects single-predictor v2.
-With both flags disabled, a valid `ERE_BUNDLE_PATH` serves the frozen v1
-CPI-to-unemployment profile. Leave `ERE_API_URL` blank to disable attachment.
-Factual verdicts remain available regardless of statistical context status.
-See the [ERE service guide](services/ere/README.md).
+The UI shows the sample, transformations, equation and selection outcome. This
+is in-sample model context, not causal proof or held-out forecasting performance.
+
+For a scoped legacy/frozen-profile diagnostic, use the separate modes described
+in [the ERE service guide](services/ere/README.md). A frozen bundle is not needed
+by the full MS4 live-fit profile. An ERE failure never reverses a completed factual
+result. Local startup does not deploy or change the hosted application.
 
 ### Optional: shorter commands with just
 
@@ -421,16 +461,17 @@ Reopen your terminal after installation; restart VS Code if it still cannot find
 
 | Command | Action |
 |---|---|
-| `just up` | Build and start the application, waiting for healthy services |
-| `just status` | Show services and the ingestion job |
-| `just logs` | Show recent service logs |
+| `just ms4-up` | Build and start the complete MS4 application |
+| `just up` | Start only the scoped base stack, without durable workers |
+| `just ms4-status` | Show full application services and the ingestion job |
+| `just ms4-logs` | Show full application logs |
 | `just test` | Run every offline backend test lane (API, RAG, model export, offline ERE, ERE service and ERE pipeline steps), then the frontend build checks |
 | `just lint` | Lint Python with ruff; see [Linting, test lanes and coverage](#linting-test-lanes-and-coverage) |
 | `just check-all` | Repeat the offline CI checks locally: lint, lane check, `just test` and the Pulumi tests |
 | `just smoke` | Check the running application against real FRED data; requires uv |
-| `just down` | Stop the application while keeping saved volumes |
+| `just ms4-down` | Stop the full application while keeping saved volumes |
 
-To inspect a command without executing it, use `just --dry-run up`.
+To inspect a command without executing it, use `just --dry-run ms4-up`.
 The original Docker and uv commands remain available.
 
 <details>

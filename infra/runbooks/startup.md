@@ -1,72 +1,80 @@
 # Startup runbook
 
-This procedure is for local Compose. For the separately deployed cloud topology
-and its November 11 evidence, see [cloud operations](../README.md#cloud-operations).
-The recorded cloud RAG ran with reranking off; the active MiniLM defaults below
-are local.
-
-Run commands from the repository root with Docker Desktop using Linux containers.
-Create an ignored root `.env` containing `FRED_API_KEY=your_key_here` and
-`JEV_API_KEY=your_jev_key_here`. Builds,
-initial model download and live observations require network access. No key is
-needed by the browser.
+The full local MS4 profile runs Claim, pasted Discussion, recovery, reports and
+ERE v3. Follow the [root quickstart](../../README.md#setup-and-installation) for
+one-time prerequisites: Docker Desktop/Linux containers, `just`, Jev/FRED keys,
+an authorized Vertex project/model and ADC file, and the released reranker files.
+Never put credentials in Git, images or browser variables.
 
 ```powershell
-docker compose up --build -d
-docker compose ps -a
-python scripts/smoke_test.py
+just ms4-up
+just ms4-status
 ```
 
-Startup proceeds through healthy Chroma, successful one-off ingestion, ready RAG,
-healthy API, then web. Ingestion should exit with code 0; the four persistent
-services (Chroma, RAG, API and web) should be healthy. A first index build can
-take longer than subsequent starts.
+The recipe applies `compose.yaml`, `compose.discussion.yaml`, `compose.vertex.yaml`,
+`compose.preparation.yaml`, `compose.preparation.vertex.yaml`, then `compose.ms4.yaml`.
+The final overlay gives the API and both workers matching preparation, report and
+ERE flags, reviewed generation limits, and shadow reranking. Only the two workers
+mount ADC, read-only. Jev uses its separate API key.
 
-If `just` is installed, `just up` runs Compose with `--wait` and a 600-second
-health timeout. This does not replace the full API readiness and smoke checks.
+Startup builds and waits for `api web discussion_worker ere` and their dependencies.
+Ingestion must exit successfully before RAG starts. It then starts the Claim polling
+worker and verifies its PID 1 command. That worker has no heartbeat healthcheck;
+the process check is not proof of model execution. One command performs both
+stages, without per-start feature edits. Inspect the underlying Compose commands
+with `just --dry-run ms4-up`; they can also run directly without `just`.
 
-| Service | Host address | Container port |
+| Service | Host address | Expected state |
 |---|---|---|
-| Chroma | Internal only; no host port | 8000 |
-| Canonical frontend | http://127.0.0.1:5175 | 8080 |
-| Analysis API / docs | http://127.0.0.1:8002/docs | 8000 |
-| RAG / docs | http://127.0.0.1:8001/docs | 8001 |
-| Optional ERE report service | Internal only; no host port | 8003 |
+| Web | http://127.0.0.1:5175 | Healthy; Nginx same-origin API proxy |
+| API / OpenAPI | http://127.0.0.1:8002/docs | Healthy |
+| RAG | http://127.0.0.1:8001/ready | Healthy; reranker available, shadow |
+| Chroma | Internal port 8000 only | Healthy |
+| ERE | Internal port 8003 only | Healthy on v3 readiness |
+| Discussion worker | No host port | Healthy; SQLite heartbeat |
+| Claim preparation worker | No host port | Running; no heartbeat contract |
+| Ingest | No host port | Exited (0) |
 
-For multi-predictor ERE, set `ERE_MODEL_CONTEXT=true`,
-`ERE_API_URL=http://ere:8003` and `FRED_API_KEY` in `.env`, then run
-`docker compose --profile ere up --build -d`. Use the same flag on API and
-workers when running the Discussion configuration. A passed factual gate and
+The full profile sets the same ERE v3 flags on the API and workers. A passed factual gate and
 one verified FRED series per statement are required. The ERE health check
 probes v3 readiness. A successful fit also requires complete FRED history in
 the common window. See the [service guide](../../services/ere/README.md) for
 the single-predictor v2 and frozen v1 setup.
 
-The browser uses same-origin `/api` through Nginx. Web `/healthz` and API
-`/api/v1/health` are liveness checks. Full API `/api/v1/ready` traverses the
-retrieval/FRED/verifier path, so healthy containers alone do not establish live
-analysis readiness.
+Claim `/api/v1/preparations/capabilities` should enable preparation, single-claim
+recovery and assessment. Discussion `/api/v1/discussions/capabilities` should enable
+Discussion, preparation and synthesis. Capability flags do not establish successful
+provider calls, eligible ERE fitting or completed numerical checks.
 
-Use **Single claim** for backend analysis. **Discussion · Demo** and
-**Screenshot · Demo** are explicit browser demos; there is no fixture/live
-environment switch and failures do not activate demo data.
+Use **Claim ? Load example ? Analyze claim**, inspect the live evidence, then
+**View assessment**. For **Discussion**, paste a thread or load its example and
+follow **Claims & evidence ? Perspectives**. Completed facts survive partial
+failures. Unresolved interpretations offer one optional recovery round and can
+remain explicitly unresolved when continuing.
 
-The optional **Discussion · Live** path uses its own durable job API and worker.
-It is disabled in the normal stack. Follow the [Discussion runbook](discussion.md)
-for the separate Compose override, local owner identity, provider configuration
-and evidence requirements; the two existing demo modes remain separate.
+Web `/healthz` and API `/api/v1/health` are liveness. API `/api/v1/ready` performs a
+small real Jev/RAG/FRED check and may incur provider usage; do not repeatedly call
+it as a free container healthcheck. Shadow reranking computes/logs a proposed order
+but keeps the returned order. Missing weights are explicitly unavailable.
 
-The trained MiniLM reranker runs inside RAG, in `active` mode by default.
-Follow [export/setup](../../services/rag_api/README.md#candidate-reranker), then
-check `/ready.reranker.mode`, `available` and `policy_version`. Missing weights
-preserve ordinary retrieval with an explicit fallback; healthy services alone
-do not prove reranking is applied. Set `off` to roll back or `shadow` to compare.
-The analysis API has no trained artifact settings or mount.
+The local development identity is restricted to loopback. Do not expose these
+ports publicly. Cloud uses Firebase identity and an allowlist instead. Daily and
+per-job bounds remain enabled by default.
 
-`docker compose down` stops the stack and retains named volumes. Avoid
-`--volumes` on the live stack when preserving the Chroma index/model cache.
-For problems, use the [troubleshooting runbook](troubleshooting.md).
+```powershell
+just check-ms4-compose
+just ms4-logs
+just ms4-down
+```
 
-The Single claim path now extracts arguments with Jev. Readiness makes a small
-live Jev/RAG/FRED request; liveness remains local. See the
-[current argument flow](../../docs/architecture/argument-verification-flow.md).
+The configuration check renders `.env.example` with dummy credentials and checks
+the eight services, matching flags, worker-only read-only ADC, shadow mode and
+loopback ports. It requires Docker Compose but no daemon or provider calls and
+runs in full CI. Stopping retains all named volumes, saved jobs, counters and
+model caches; avoid `--volumes` when preserving them.
+
+Plain base Compose / `just up` and older Discussion recipes remain scoped
+diagnostics, not the full MS4 startup path. The [ERE guide](../../services/ere/README.md)
+describes legacy frozen-profile modes; the full v3 profile needs no frozen bundle.
+Cloud deployment is separate: see the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md)
+and component Pulumi guides. See [troubleshooting](troubleshooting.md) for failures.
