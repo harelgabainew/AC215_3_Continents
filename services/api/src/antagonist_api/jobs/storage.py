@@ -157,9 +157,17 @@ class FirestoreDocuments:
             committed = False
             try:
                 values = {}
+                aborted = False
                 for key in keys:
-                    response = self._request("GET", f"/{self.collection}/{quote(key, safe='')}", params={"transaction": transaction}, allowed=(404,))
+                    # 409 ABORTED on a read means another transaction won a lock on
+                    # this document; retry with a fresh transaction, as for a commit.
+                    response = self._request("GET", f"/{self.collection}/{quote(key, safe='')}", params={"transaction": transaction}, allowed=(404, 409))
+                    if response.status_code == 409:
+                        aborted = True
+                        break
                     values[key] = None if response.status_code == 404 else decode(response, firestore_payload)
+                if aborted:
+                    continue
                 writes, result = change(deepcopy(values))
                 operations = []
                 for key, value in writes.items():

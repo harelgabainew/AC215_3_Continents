@@ -234,9 +234,10 @@ def test_token_is_refreshed_after_its_clamped_lifetime_and_never_cached_on_failu
 class FakeFirestore:
     """Minimal in-memory Firestore REST double that records the traffic."""
 
-    def __init__(self, *, commit_statuses=(), rollback_status=200, documents=None, begin_status=200):
+    def __init__(self, *, commit_statuses=(), rollback_status=200, documents=None, begin_status=200, transactional_read_statuses=()):
         self.documents = dict(documents or {})
         self.commit_statuses = list(commit_statuses)
+        self.transactional_read_statuses = list(transactional_read_statuses)
         self.rollback_status = rollback_status
         self.begin_status = begin_status
         self.requests, self.commits, self.rollbacks, self.begins = [], [], [], 0
@@ -257,6 +258,10 @@ class FakeFirestore:
         return self.documents_get(request, path.rsplit("/documents/", 1)[1])
 
     def documents_get(self, request, name):
+        if "transaction" in request.url.params and self.transactional_read_statuses:
+            status = self.transactional_read_statuses.pop(0)
+            if status != 200:
+                return httpx.Response(status, json={"error": {"status": "ABORTED"}})
         document = self.documents.get(name)
         if document is None:
             return httpx.Response(404, json={})
@@ -406,6 +411,33 @@ def test_firestore_retries_a_conflict_with_a_fresh_transaction_and_recomputed_ch
     assert firestore(fake).transact(["a"], change) == 3
     assert [c["transaction"] for c in fake.commits] == ["txn-1", "txn-2", "txn-3"]
     assert json.loads(fake.commits[-1]["writes"][0]["update"]["fields"]["payload"]["stringValue"]) == {"n": 3}
+
+
+def test_firestore_retries_a_lock_conflict_on_a_transactional_read_with_a_fresh_transaction():
+    # A status poll that loses a lock to the worker's write gets 409 ABORTED on a read.
+    fake = FakeFirestore(documents={"jobs/a": stored({"n": 1})}, transactional_read_statuses=[409, 409, 200])
+    seen = []
+    def change(rows):
+        seen.append(rows)
+        return {"a": {"n": 2}}, "done"
+    assert firestore(fake).transact(["a"], change) == "done"
+    assert seen == [{"a": {"n": 1}}], "the change runs only once every read succeeded"
+    assert fake.begins == 3 and [c["transaction"] for c in fake.commits] == ["txn-3"]
+    assert [r["transaction"] for r in fake.rollbacks] == ["txn-1", "txn-2"]
+
+
+def test_firestore_gives_up_after_four_aborted_transactional_reads():
+    fake = FakeFirestore(documents={"jobs/a": stored({"n": 1})}, transactional_read_statuses=[409] * 5)
+    with pytest.raises(StoreUnavailable, match="Discussion storage is busy; retry shortly"):
+        firestore(fake).transact(["a"], lambda rows: ({}, None))
+    assert (fake.begins, fake.commits, len(fake.rollbacks)) == (4, [], 4)
+
+
+def test_firestore_other_transactional_read_errors_are_not_retried():
+    fake = FakeFirestore(documents={"jobs/a": stored({"n": 1})}, transactional_read_statuses=[500])
+    with pytest.raises(StoreUnavailable) as error:
+        firestore(fake).transact(["a"], lambda rows: ({}, None))
+    assert str(error.value) == UNAVAILABLE and fake.begins == 1
 
 
 def test_firestore_begin_transaction_failure_is_sanitized():

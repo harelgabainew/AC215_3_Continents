@@ -661,8 +661,21 @@ class PreparationRepository:
             return deepcopy(value)
         return self._edit(sid, owner, revision, change)
 
+    def _needs_recovery(self, value):
+        return (
+            value["configuration"] != self.configuration
+            and value["status"] in {"queued", "running"}
+        ) or bool(
+            value["lease"] and value["lease"]["deadline"] <= self.clock().isoformat()
+        )
+
     def recover(self, sid, owner):
         value = self.get(sid, owner)
+        # Status polls call this every few seconds. Read without a transaction
+        # unless the session needs repair, so polling does not lock the session
+        # and shared index documents that the worker writes.
+        if not self._needs_recovery(value):
+            return value
 
         def change(value):
             if value["configuration"] != self.configuration and value["status"] in {
