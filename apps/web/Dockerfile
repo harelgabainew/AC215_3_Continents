@@ -49,7 +49,7 @@ RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-
     libssl3=3.5.10-r0 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
-    nginx=1.30.8-r1 \
+    nginx=1.30.8-r2 \
     ssl_client=1.37.0-r32 \
     zlib=1.4-r0
 USER 101
