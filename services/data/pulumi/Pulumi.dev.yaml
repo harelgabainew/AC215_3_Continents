@@ -1,2 +1,3 @@
 config:
   gcp:project: the-antagonist-513806
+  antagonist-data:networkName: antagonist-data-2
