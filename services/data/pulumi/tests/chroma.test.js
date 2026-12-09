@@ -18,6 +18,13 @@ test("Chroma VM is private, tagged, shielded and OS Login only", async () => {
     assert.equal(vm.attachedDisks[0].deviceName, "chroma-data");
     assert.equal(byName("chroma-ip").inputs.addressType, "INTERNAL");
     assert.equal(byName("chroma-ip").inputs.address, "10.20.0.10");
+    assert.equal(byName("chroma-ip").inputs.name, "chroma");
+});
+
+test("a non-default network gets its own address name, so the new address can coexist with the old", async () => {
+    const { byName } = await loadStack({ "gcp:project": "test-project", "antagonist-data:networkName": "antagonist-data-2" });
+    assert.equal(byName("chroma-ip").inputs.name, "antagonist-data-2-chroma");
+    assert.equal(byName("chroma-ip").inputs.address, "10.20.0.10");
 });
 
 test("cloud-init mounts the data disk and runs the pinned image from the Docker Hub proxy", async () => {

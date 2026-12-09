@@ -25,9 +25,12 @@ const region = gcpConfig.get("region") || "us-central1";
 const config = new pulumi.Config();
 const repoRoot = path.resolve(__dirname, "..", "..", "..");
 
+const DEFAULT_NETWORK_NAME = "antagonist-data";
+const networkName = config.get("networkName") || DEFAULT_NETWORK_NAME;
+
 const settings = {
     network: {
-        networkName: config.get("networkName") || "antagonist-data",
+        networkName,
         // Cloud Run Direct VPC egress takes addresses from this range too; /24
         // leaves room for the VM plus the job and API instances.
         subnetCidr: config.get("subnetCidr") || "10.20.0.0/24",
@@ -49,6 +52,10 @@ const settings = {
         zone: config.get("zone") || `${region}-a`,
         diskSizeGb: config.getNumber("diskSizeGb") ?? 10,
         internalIp: config.get("chromaInternalIp") || "10.20.0.10",
+        // Address names are unique per region, and moving to another network
+        // replaces the address. A distinct name for a non-default network lets the
+        // new address exist beside the old one until the old network is deleted.
+        addressName: networkName === DEFAULT_NETWORK_NAME ? "chroma" : `${networkName}-chroma`,
     },
     ingest: {
         jobName: config.get("ingestJobName") || "antagonist-ingest",

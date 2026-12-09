@@ -120,7 +120,7 @@ function createChroma({ project, region, apis, network, registryServer, settings
     // A reserved internal address keeps CHROMA_URL stable across VM replacement.
     const address = new gcp.compute.Address("chroma-ip", {
         project,
-        name: "chroma",
+        name: settings.addressName,
         region,
         addressType: "INTERNAL",
         subnetwork: network.subnetwork.id,
