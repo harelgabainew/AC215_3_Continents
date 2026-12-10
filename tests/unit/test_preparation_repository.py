@@ -174,3 +174,39 @@ def test_evidence_policy_change_prevents_reuse(tmp_path):
     repo.answer(sid, "harel", answer(result), "answer-one")
     publish(repo, sid, missing=False, policy={**POLICY, "vintage": "different-vintage"})
     assert repo.get(sid, "harel")["usable_receipts"] == {}
+
+
+def counting_transactions(repo):
+    calls = []
+    original = repo.documents.transact
+
+    def transact(keys, change):
+        calls.append(list(keys))
+        return original(keys, change)
+
+    repo.documents.transact = transact
+    return calls
+
+
+def test_recover_reads_a_healthy_session_without_a_transaction(tmp_path):
+    # Status polls call recover every few seconds; they must not lock the
+    # session and shared index documents that the worker writes.
+    repo, sid, _ = setup(tmp_path)
+    lease = repo.claim(sid, "harel", 0)
+    calls = counting_transactions(repo)
+    value = repo.recover(sid, "harel")
+    assert calls == []
+    assert value == repo.get(sid, "harel")
+    assert value["status"] == "running" and value["lease"]["token"] == lease["token"]
+
+
+def test_recover_still_repairs_an_expired_worker_lease(tmp_path):
+    repo, sid, now = setup(tmp_path)
+    repo.claim(sid, "harel", 0)
+    now[0] += timedelta(seconds=301)
+    calls = counting_transactions(repo)
+    value = repo.recover(sid, "harel")
+    assert len(calls) == 1
+    assert value["status"] == "failed" and value["error"] == "WORKER_INTERRUPTED"
+    assert value["lease"] is None
+    assert repo.pending()[sid]["status"] == "failed"
