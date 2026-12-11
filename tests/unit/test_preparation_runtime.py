@@ -1,3 +1,4 @@
+# Claim HTTP, storage and worker together, with fake providers.
 """Real HTTP/storage/worker integration with controlled providers, never live calls."""
 
 from types import SimpleNamespace

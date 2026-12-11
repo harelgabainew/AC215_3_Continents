@@ -1,3 +1,4 @@
+# ERE client: handles refusals and bad responses without leaking errors.
 import asyncio
 import base64
 import json

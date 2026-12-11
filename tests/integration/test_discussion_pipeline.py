@@ -1,3 +1,4 @@
+# Integration: one full Discussion job, HTTP to facts, cases, arbiter and restart.
 """One uninterrupted real job pipeline with only external inference/data recorded.
 
 This is offline integration evidence, not a live provider or cloud assertion.

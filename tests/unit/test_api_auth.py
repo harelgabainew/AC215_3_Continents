@@ -1,3 +1,4 @@
+# API sign-in: Firebase token checks, 401/403 responses, health stays open.
 """AUTH_MODE=firebase request authentication, offline.
 
 Tokens are signed with locally generated RSA keys and verified through an injected

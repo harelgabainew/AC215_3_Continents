@@ -1,3 +1,4 @@
+# The API ERE step: shared time budget, dedupe, isolation.
 """Relationship isolation, deduplication and the overall optional-stage budget."""
 
 from copy import deepcopy

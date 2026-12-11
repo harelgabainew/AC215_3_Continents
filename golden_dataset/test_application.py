@@ -1,3 +1,4 @@
+# Golden sentences through the real pipeline with recorded FRED.
 """Repeatable raw-text application regression. Recorded FRED transport, real pipeline.
 
 Run: uv run --project services/api --locked python -m pytest golden_dataset/test_application.py

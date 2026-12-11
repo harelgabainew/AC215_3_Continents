@@ -1,3 +1,4 @@
+# API logs timings and outcomes but never the claim text.
 import hashlib
 import io
 import json

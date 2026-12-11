@@ -1,3 +1,4 @@
+# ERE HTTP service with verified synthetic reports.
 """HTTP service integration with verified synthetic bundles, never live FRED."""
 
 import io

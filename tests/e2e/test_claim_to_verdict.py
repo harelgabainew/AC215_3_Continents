@@ -1,3 +1,4 @@
+# LIVE, opt-in: a real claim from the web proxy to a verdict.
 """Opt-in HTTP end-to-end test through the production web proxy, using real services."""
 
 import os

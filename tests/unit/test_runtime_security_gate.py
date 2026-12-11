@@ -1,3 +1,4 @@
+# Trivy gate: fixable CVEs block, unfixed ones are reported.
 import pytest
 
 from scripts.check_runtime_security import findings

@@ -1,3 +1,4 @@
+# Claim session lifecycle: answers, duplicates, expiry, cancel.
 """Controlled durable lifecycle tests; no model or provider calls."""
 
 from concurrent.futures import ThreadPoolExecutor

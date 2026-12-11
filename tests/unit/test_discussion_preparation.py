@@ -1,3 +1,4 @@
+# Discussion claims use the shared compiler without mixing authors.
 """Controlled shared-engine tests; no live provider or Discussion route activation."""
 
 from copy import deepcopy

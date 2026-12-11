@@ -1,3 +1,4 @@
+# Discussion evaluation tools do not leak answer labels.
 """Evaluation tooling safeguards; synthetic scorer fixtures are not model results."""
 import copy
 import json

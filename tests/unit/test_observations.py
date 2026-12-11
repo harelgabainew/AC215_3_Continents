@@ -1,3 +1,4 @@
+# Fetches only the needed FRED points; missing is not zero.
 from datetime import UTC, datetime
 
 import httpx

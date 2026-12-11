@@ -1,3 +1,4 @@
+# Stage runner: cancel, lost lease, stale revision.
 """Offline edge cases for the stage runner, stage control and repository selection.
 
 The happy-path runner, reservation and recovery behavior is covered by

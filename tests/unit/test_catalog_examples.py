@@ -1,3 +1,4 @@
+# Every generated catalog example runs (the one parametrized test behind ~3,000 cases).
 """Every generated example must ground and execute, with synthetic numbers only."""
 
 import json

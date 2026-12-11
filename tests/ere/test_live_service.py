@@ -1,3 +1,4 @@
+# ERE on-demand fitting with fake FRED data.
 """End-to-end on-demand fitting with a synthetic FRED transport."""
 
 import asyncio

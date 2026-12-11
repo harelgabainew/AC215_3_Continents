@@ -1,3 +1,4 @@
+# Integration: Discussion job store: idempotency, capacity, retention.
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta

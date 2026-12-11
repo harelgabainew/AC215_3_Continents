@@ -1,3 +1,4 @@
+# Integration: API, parser and verifier together; only external services faked.
 """API, parser and verifier together; only the two external services are mocked."""
 
 from unittest.mock import Mock

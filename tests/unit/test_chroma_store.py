@@ -1,3 +1,4 @@
+# Chroma store: chunking, cosine collection, embedding setup.
 import os
 import unittest
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Percentage math and rounding; a zero or negative baseline abstains.
 """Independent arithmetic examples and evidence-boundary tests for new operations."""
 
 from decimal import Decimal

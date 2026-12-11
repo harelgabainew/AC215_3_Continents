@@ -1,3 +1,4 @@
+# Date handling: time zones, leap days, daylight saving.
 """Fixed-clock date semantics and conservative interpretation boundaries."""
 
 from datetime import UTC, datetime

@@ -1,3 +1,4 @@
+# ERE BIC lag and predictor selection on synthetic data.
 """Seeded synthetic diagnostics; no FRED history or causal truth labels."""
 
 import json

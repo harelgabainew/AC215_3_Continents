@@ -1,3 +1,4 @@
+# The CI coverage report renders even when inputs are missing.
 """The coverage report must render every component, and never fail when inputs are missing."""
 import contextlib
 import io

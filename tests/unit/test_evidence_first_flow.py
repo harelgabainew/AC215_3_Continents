@@ -1,3 +1,4 @@
+# Evidence first, then one recovery; completed facts are never replaced.
 """Real job transactions with controlled providers: evidence precedes one recovery."""
 import json
 from pathlib import Path

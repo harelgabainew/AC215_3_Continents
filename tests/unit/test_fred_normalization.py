@@ -1,3 +1,4 @@
+# Cleaning up FRED requests and responses (edge cases).
 """Edge-case checks for FRED metadata and observation normalization.
 
 Complements test_fred.py and test_cleaning.py (happy paths) with malformed

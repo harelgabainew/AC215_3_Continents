@@ -1,3 +1,4 @@
+# ERE FRED snapshot hashing and provenance.
 import json
 
 import httpx

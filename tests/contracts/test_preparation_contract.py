@@ -1,3 +1,4 @@
+# Contract: preparation schema matches; no label leaks.
 import hashlib
 import json
 from pathlib import Path

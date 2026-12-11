@@ -1,3 +1,4 @@
+# Cleaning FRED notes: drops copyright, code and links; splits sentences.
 import unittest
 
 from services.rag_api.cleaning import clean_notes

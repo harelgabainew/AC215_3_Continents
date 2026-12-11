@@ -1,3 +1,4 @@
+# Re-checks the math of 9 recorded live results by hand.
 """Independent arithmetic over nine live results; not extraction-accuracy claims."""
 import json
 from decimal import Decimal

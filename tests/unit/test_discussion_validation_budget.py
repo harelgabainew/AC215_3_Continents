@@ -1,3 +1,4 @@
+# Paid validation keeps a spending cap across runs.
 """Paid validation must preserve reservations and a cumulative cap across runs."""
 import pytest
 

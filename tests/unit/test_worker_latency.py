@@ -1,3 +1,4 @@
+# Workers do not wait needlessly between jobs.
 """No artificial waits between eligible work; leases and user pauses still apply."""
 
 import logging

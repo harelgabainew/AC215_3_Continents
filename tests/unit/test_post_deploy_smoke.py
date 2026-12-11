@@ -1,3 +1,4 @@
+# The smoke-check script itself, against a local fake server.
 """Offline tests for scripts/post_deploy_smoke.py using a local HTTP server."""
 
 import json

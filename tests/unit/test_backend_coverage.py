@@ -1,3 +1,4 @@
+# Coverage gate combines lines (no averaging) and rejects missing reports.
 """The coverage gate must not average percentages or accept missing receipts."""
 import json
 import tempfile

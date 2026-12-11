@@ -1,3 +1,4 @@
+# Resolving "last month" style dates.
 """Active Jev candidate/decoder/compiler checks; synthetic selections, no providers."""
 
 from datetime import UTC, datetime

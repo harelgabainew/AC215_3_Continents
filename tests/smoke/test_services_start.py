@@ -1,3 +1,4 @@
+# LIVE, opt-in: the local Compose services are up.
 """Opt-in live smoke test of the local Compose stack: web, API, RAG and optional ERE.
 
 Start the stack first (``docker compose up --build -d``), then run with

@@ -1,3 +1,4 @@
+# Claim preparation logic and provider boundaries.
 """Preparation semantics and provider boundaries; offline controlled execution."""
 
 from contextlib import contextmanager

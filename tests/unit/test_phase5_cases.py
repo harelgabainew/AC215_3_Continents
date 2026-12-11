@@ -1,3 +1,4 @@
+# Which comments go in the support and oppose cases, and their counts.
 """Case membership, authority and computed coverage with controlled evidence."""
 
 import json

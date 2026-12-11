@@ -1,3 +1,4 @@
+# Discussion input limits and classification checks.
 """Discussion classification: input bounds, span selection and replay validation.
 
 Offline and deterministic. A scripted fake stands in for the model transport and

@@ -1,3 +1,4 @@
+# ERE data checks: missing months, transforms.
 """Offline calendar and transformation checks for the ERE diagnostic."""
 
 from types import SimpleNamespace

@@ -1,3 +1,4 @@
+# Compressed or slow FRED responses do not hang.
 """Failure-boundary regressions found in the merge audit; no live providers."""
 
 import asyncio

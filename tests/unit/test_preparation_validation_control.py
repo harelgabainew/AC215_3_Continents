@@ -1,3 +1,4 @@
+# Paid validation spending is tracked across restarts.
 from datetime import UTC, datetime, timedelta
 
 import pytest

@@ -1,3 +1,4 @@
+# Hard deadlines and cancellation on provider calls.
 """Absolute deadlines/cancellation, including auth, with no real provider calls."""
 import asyncio
 import json

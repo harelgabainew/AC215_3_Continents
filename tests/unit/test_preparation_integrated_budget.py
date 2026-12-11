@@ -1,3 +1,4 @@
+# Preparation budget counters and caps persist.
 from datetime import UTC, datetime, timedelta
 
 import pytest

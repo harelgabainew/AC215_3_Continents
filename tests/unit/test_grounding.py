@@ -1,3 +1,4 @@
+# Grounding keeps unsupported meaning and never invents a series.
 import pytest
 
 from tests.reference.grounding import EXAMPLE, ClaimGrounder

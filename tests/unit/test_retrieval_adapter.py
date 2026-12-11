@@ -1,3 +1,4 @@
+# The API RAG client rejects mismatched metadata or embedding versions.
 import httpx
 import pytest
 

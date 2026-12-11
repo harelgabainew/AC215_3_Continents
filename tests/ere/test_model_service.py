@@ -1,3 +1,4 @@
+# ERE v3 model route through the real numeric code and client.
 """Controlled FRED transport through the real numerical service and typed API client."""
 import asyncio
 import json
