@@ -1,3 +1,4 @@
+# Reranker: file hashes, off/shadow/active modes, ranking rules, release loading.
 """No model downloads: artifact validation, ranking policy, shadow isolation,
 Cloud Storage release swaps and the startup load (fake bucket, metadata server
 and vector store; no network)."""

@@ -1,3 +1,4 @@
+# Level-change math: direction, sign, no change, equality.
 """Independent level-change arithmetic tests; no live providers or model calls."""
 import json
 import unittest

@@ -1,3 +1,4 @@
+# Golden scoring cannot hide wrong verdicts.
 import json
 from urllib.error import HTTPError
 

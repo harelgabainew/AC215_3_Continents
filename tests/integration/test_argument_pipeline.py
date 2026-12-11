@@ -1,3 +1,4 @@
+# Integration: a raw argument end to end with recorded Jev and FRED.
 """Raw arguments through production extraction, compilation and recorded FRED."""
 
 import pytest

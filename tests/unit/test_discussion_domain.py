@@ -1,3 +1,4 @@
+# Discussion rules (dates, roles, sources) without providers.
 """Domain boundaries exercised without inference providers or golden runtime data."""
 import json
 from copy import deepcopy

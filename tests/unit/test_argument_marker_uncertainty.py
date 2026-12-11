@@ -1,3 +1,4 @@
+# An unused connector word does not block a real link.
 """An unused connector answer must not block a separately asserted relationship.
 
 Controlled Jev choice distributions exercise extraction's actual choice validator

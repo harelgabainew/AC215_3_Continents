@@ -1,3 +1,4 @@
+# ERE Vertex pipeline: step edge cases.
 """Edge-case tests for the validate, select and snapshot step entry points (offline).
 
 Complements test_steps.py: bundle error codes surfaced by validate, the

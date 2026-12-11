@@ -1,3 +1,4 @@
+# Decoding quantities and periods from Jev output.
 """Jev model-extraction decoding: quantities, relative periods, answers and errors.
 
 Offline: answers are synthetic one-hot selections and no model or provider runs.

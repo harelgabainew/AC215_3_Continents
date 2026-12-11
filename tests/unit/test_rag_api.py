@@ -1,3 +1,4 @@
+# RAG /search and /ready with a fake store.
 import unittest
 from unittest.mock import Mock, patch
 

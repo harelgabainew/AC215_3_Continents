@@ -1,3 +1,4 @@
+# ERE client timeout limits and failure edges.
 """Failure edges of the bounded ERE client that tests/unit/test_ere_client.py leaves open.
 
 Every failure here must become a typed outcome with no report attached, so that the

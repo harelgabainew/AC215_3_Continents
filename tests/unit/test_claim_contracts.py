@@ -1,3 +1,4 @@
+# Claim request/response models: text limits and validation.
 """Unit tests for the claim and analysis contract models.
 
 These pin the validation rules of ``antagonist_contracts.models`` that a

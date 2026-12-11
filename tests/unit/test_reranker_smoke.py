@@ -1,3 +1,4 @@
+# Reranker diagnostics never call paid inference.
 """Reranker diagnostics must stay independent of paid argument inference."""
 from scripts import smoke_reranker
 

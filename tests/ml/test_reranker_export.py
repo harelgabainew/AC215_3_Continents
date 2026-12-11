@@ -1,3 +1,4 @@
+# Exporting reranker weights with a manifest.
 """Artifact export never mutates experiments or overwrites existing versions."""
 
 import hashlib

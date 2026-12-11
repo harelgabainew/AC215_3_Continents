@@ -1,3 +1,4 @@
+# ERE multi-predictor math and stability check.
 """Independent arithmetic, legacy parity and joint-model checks for Phase 6."""
 
 import copy

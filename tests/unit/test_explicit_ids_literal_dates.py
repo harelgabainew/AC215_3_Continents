@@ -1,3 +1,4 @@
+# Explicit series IDs and written dates in the claim.
 """Direct checks of explicit-series-ID spans and literal source-date candidates.
 
 Offline: pure string parsing against a tiny in-memory catalog; no providers.

@@ -1,3 +1,4 @@
+# Contract: ERE context is tied to the exact facts and cannot change the gate.
 """ERE context is bound to the exact factual checks and cannot change their gate."""
 
 import pytest

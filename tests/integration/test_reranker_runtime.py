@@ -1,3 +1,4 @@
+# Integration: real reranker weights on CPU; skipped without the model files.
 """Opt-in actual CPU checkpoint tests; no network/model download or live Chroma."""
 
 import json

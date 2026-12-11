@@ -1,3 +1,4 @@
+# ERE frozen report loads; tampering is rejected.
 """Report-serving bundles are verified without a scientific runtime."""
 
 import hashlib

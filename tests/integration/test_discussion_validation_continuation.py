@@ -1,3 +1,4 @@
+# Integration: a validation extension keeps the quotas.
 """An explicit finite validation extension preserves real quota semantics."""
 from copy import deepcopy
 from dataclasses import replace

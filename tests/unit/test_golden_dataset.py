@@ -1,3 +1,4 @@
+# Golden-dataset labeling rules, on synthetic series.
 """Rules of golden_dataset/verify_claims.py, on synthetic series (no FRED, no catalog)."""
 
 from datetime import date

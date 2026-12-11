@@ -1,3 +1,4 @@
+# Production code cannot import experiments, tests or golden data.
 """Runtime packages must not depend on retired grounding or experiment code."""
 import ast
 from pathlib import Path

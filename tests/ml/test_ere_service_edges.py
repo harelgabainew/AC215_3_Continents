@@ -1,3 +1,4 @@
+# ERE service edge cases.
 """Edges of the ERE serving app that tests/ere/test_service.py leaves open.
 
 Lane: ere (needs antagonist_ere, FastAPI and the ml artifact loader from services/ere's

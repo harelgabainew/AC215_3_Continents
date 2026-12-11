@@ -1,3 +1,4 @@
+# Contract: ERE schemas cannot claim factual or causal results.
 """Standalone diagnostic contracts cannot claim factual or causal conclusions."""
 
 import json

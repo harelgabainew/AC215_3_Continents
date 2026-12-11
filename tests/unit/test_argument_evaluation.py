@@ -1,3 +1,4 @@
+# The evaluator marks a wrong calculation or wrong period as a failure.
 """Evaluator correctness, not provider/model accuracy."""
 import unittest
 from copy import deepcopy

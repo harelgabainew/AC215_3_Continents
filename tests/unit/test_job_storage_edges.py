@@ -1,3 +1,4 @@
+# Job store (SQLite/Firestore): size limits, atomic writes, 409 retry.
 """Failure, atomicity and boundary behavior of the job document stores.
 
 The happy-path Firestore transaction and token caching are covered by

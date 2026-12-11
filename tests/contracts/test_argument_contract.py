@@ -1,3 +1,4 @@
+# Contract: argument responses validate; bad references rejected.
 import json
 from copy import deepcopy
 from pathlib import Path

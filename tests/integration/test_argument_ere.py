@@ -1,3 +1,4 @@
+# Integration: full pipeline with ERE; ERE never replaces facts.
 """Controlled extraction/FRED inputs through the real factual and ERE workflow.
 
 These tests establish integration behavior, not Jev accuracy or live FRED results.

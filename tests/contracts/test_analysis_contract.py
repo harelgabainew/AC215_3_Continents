@@ -1,3 +1,4 @@
+# Contract: analysis schema matches the model; unknown fields rejected.
 import json
 from pathlib import Path
 

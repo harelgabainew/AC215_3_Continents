@@ -1,3 +1,4 @@
+# Claim assessment route is explicit, idempotent and keeps evidence.
 """Durable Claim assessment routes/worker: no provider work in HTTP handlers."""
 
 from copy import deepcopy

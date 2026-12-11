@@ -1,3 +1,4 @@
+# The evaluator cannot hide wrong percentages or skipped cases.
 import copy
 import unittest
 from unittest.mock import patch

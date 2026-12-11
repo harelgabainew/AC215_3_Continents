@@ -1,3 +1,4 @@
+# RAG logs never include the query text.
 import hashlib
 import io
 import json

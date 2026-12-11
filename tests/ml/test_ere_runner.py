@@ -1,3 +1,4 @@
+# ERE pipeline runs record their provenance and never overwrite.
 """Run provenance and wrong-snapshot rejection, without provider requests."""
 
 import json

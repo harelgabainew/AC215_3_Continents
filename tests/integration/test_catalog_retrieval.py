@@ -1,3 +1,4 @@
+# LIVE, opt-in: all 1,000 series can be retrieved.
 """Live catalog coverage without fetching numerical observations."""
 
 import os

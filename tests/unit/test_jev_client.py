@@ -1,3 +1,4 @@
+# Jev client: no retries, timeouts, no secret leaks.
 """Transport limits, identity validation, credential-safe errors and isolation."""
 
 import json

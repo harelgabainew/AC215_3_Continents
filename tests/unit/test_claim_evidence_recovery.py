@@ -1,3 +1,4 @@
+# One recovery pass keeps good facts and does not refetch FRED.
 """Real Claim routes, storage and workers with controlled initial/recovery providers."""
 from types import SimpleNamespace
 

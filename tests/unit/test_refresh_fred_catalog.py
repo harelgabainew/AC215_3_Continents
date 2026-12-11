@@ -1,3 +1,4 @@
+# Catalog refresh script needs labels for new series.
 import pytest
 
 from scripts.refresh_fred_catalog import carry_stock_flow

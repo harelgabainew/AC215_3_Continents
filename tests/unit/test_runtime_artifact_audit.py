@@ -1,3 +1,4 @@
+# Images cannot contain tests, credentials or labels.
 from scripts.audit_runtime_artifacts import audit, main
 
 

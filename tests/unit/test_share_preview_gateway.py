@@ -1,3 +1,4 @@
+# Old share-preview gateway (historical).
 import json
 
 import httpx

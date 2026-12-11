@@ -1,3 +1,4 @@
+# Integration: catalog, chunks, real Chroma, then search.
 """Catalog -> chunks -> real Chroma -> retrieval, offline with a fake encoder.
 
 The encoder is a deterministic hashed bag of words, so ranking follows word overlap

@@ -1,3 +1,4 @@
+# Deploy gate: only a passing run on the current main commit can deploy.
 """Exact-SHA deployment gate: stale, failed and scoped PR checks fail closed."""
 
 from copy import deepcopy

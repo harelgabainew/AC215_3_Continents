@@ -1,3 +1,4 @@
+# Claim tasks go to Cloud Tasks with a signed identity and no text.
 """Private task dispatch with real signed identities and offline HTTP transports."""
 
 import base64

@@ -1,3 +1,4 @@
+# Threshold and cross-series checks need valid sources.
 """New operation boundaries and inherited evidence safeguards."""
 
 from unittest.mock import Mock

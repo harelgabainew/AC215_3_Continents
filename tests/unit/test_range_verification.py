@@ -1,3 +1,4 @@
+# Range checks look at every point in the interval.
 """Full-interval checks, not endpoint shortcuts. All observations are synthetic."""
 
 import pytest

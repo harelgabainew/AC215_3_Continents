@@ -1,3 +1,4 @@
+# Ingest: build, reuse, resume, fail if incomplete.
 from unittest.mock import Mock
 
 import pytest

@@ -1,3 +1,4 @@
+# Paid replay needs an explicit live flag.
 """Offline checks for the opt-in paid component replay boundary."""
 import json
 import sys

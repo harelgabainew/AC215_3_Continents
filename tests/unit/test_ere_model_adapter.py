@@ -1,3 +1,4 @@
+# v3 model route keeps facts; a failed fact blocks the model.
 """Shared factual pipeline contract, multiple premises and optional failure isolation."""
 import json
 

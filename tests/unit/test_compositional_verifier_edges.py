@@ -1,3 +1,4 @@
+# Verifier edge cases: boundaries, precision, "about" claims.
 """Edge behavior of the exact compositional verifier that the grounding tests do not reach.
 
 Every claim is built by hand from a ``VerificationCheck`` so that each test controls

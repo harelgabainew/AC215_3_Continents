@@ -1,3 +1,4 @@
+# CI: every push runs everything; PR filters stay scoped.
 """Run the real CI area selector and guard automatic push/merge validation."""
 
 import json

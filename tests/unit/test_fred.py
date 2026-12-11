@@ -1,3 +1,4 @@
+# FRED metadata calls and API key handling.
 """Focused, offline checks for the FRED metadata functions."""
 
 import json

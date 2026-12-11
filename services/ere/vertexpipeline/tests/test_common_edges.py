@@ -1,3 +1,4 @@
+# ERE Vertex pipeline: shared helpers.
 """Edge-case tests for ere_pipeline_steps.common (offline).
 
 Covers the parts of the step contract that alerting and secret handling rely on:

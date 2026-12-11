@@ -1,3 +1,4 @@
+# Trace export strips text, URLs and secrets.
 """Adversarial metadata export: no source labels, prose, URLs or secret strings."""
 import json
 from copy import deepcopy

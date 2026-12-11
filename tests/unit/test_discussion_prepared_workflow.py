@@ -1,3 +1,4 @@
+# Discussion v2: wait, partial, restart, reuse.
 """Offline durable v2 workflow; controlled inference and real repository/worker."""
 
 import json

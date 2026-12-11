@@ -1,3 +1,4 @@
+# Integration: a real Chroma in a temporary folder.
 """Real Chroma persistence with an offline fake encoder; no FRED/model download."""
 
 from unittest.mock import patch

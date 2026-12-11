@@ -1,3 +1,4 @@
+# Period labels and month shifting when building a check.
 """Check construction helpers and exact-observation planning.
 
 Offline: ``check_periods`` takes its catalog as an argument, so these tests use a

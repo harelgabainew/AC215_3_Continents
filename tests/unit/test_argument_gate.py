@@ -1,3 +1,4 @@
+# Factual gate: a link passes only if its facts pass; the gate never changes a verdict.
 from copy import deepcopy
 
 import pytest

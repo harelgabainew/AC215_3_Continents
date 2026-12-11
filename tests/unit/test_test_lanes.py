@@ -1,3 +1,4 @@
+# Every test file is in exactly one lane.
 """Every test file has exactly one home in scripts/test_lanes.py."""
 
 import ast

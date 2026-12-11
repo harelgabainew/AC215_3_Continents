@@ -1,3 +1,4 @@
+# Data manifest hashes match on Windows and Linux.
 """Regression checks for portable, fail-closed source-data inventory validation."""
 
 import copy

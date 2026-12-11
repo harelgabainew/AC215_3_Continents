@@ -1,3 +1,4 @@
+# Grounding eval is a regression check, not a model score.
 import json
 from pathlib import Path
 

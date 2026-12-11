@@ -1,3 +1,4 @@
+# Private worker: token identity, routes and CLI.
 """Offline tests for the private stage worker: task identity, HTTP routes and the CLI.
 
 Real RS256 tokens are signed with a throwaway key; no JWKS endpoint, Cloud Tasks,

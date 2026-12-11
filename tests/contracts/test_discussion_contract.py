@@ -1,3 +1,4 @@
+# Contract: Discussion schema and citation ownership.
 import json
 from pathlib import Path
 

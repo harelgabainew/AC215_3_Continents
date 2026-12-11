@@ -1,3 +1,4 @@
+# ERE Vertex pipeline: snapshot, select and validate steps.
 """Offline tests for the ERE Vertex pipeline steps.
 
 No network, GCP or scientific dependencies: urlopen and the ERE runner are

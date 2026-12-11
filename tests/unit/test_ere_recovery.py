@@ -1,3 +1,4 @@
+# After recovery, ERE refits once without replacing unchanged results.
 """Recovery fits the merged facts once, without replacing unchanged receipts."""
 
 import json
