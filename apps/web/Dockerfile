@@ -32,6 +32,7 @@ FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28
 # Alpine's repository keeps only the newest build of each package, so a pin
 # fails the build ("unable to select packages") once Alpine replaces it: move
 # that pin to the version the repository now serves.
+# nginx: 1.30.8-r1 -> r2 on 2026-12-09, -> 1.30.9-r0 on 2026-12-11 (Alpine v3.24 main).
 USER root
 # These unused vendor modules pin the vulnerable nginx version; this app uses
 # only static serving and the built-in HTTP proxy. Keep its unprivileged config.
@@ -49,7 +50,7 @@ RUN apk del nginx-module-geoip nginx-module-image-filter nginx-module-njs nginx-
     libssl3=3.5.10-r0 \
     musl=1.2.6-r3 \
     musl-utils=1.2.6-r3 \
-    nginx=1.30.8-r2 \
+    nginx=1.30.9-r0 \
     ssl_client=1.37.0-r32 \
     zlib=1.4-r0
 USER 101
