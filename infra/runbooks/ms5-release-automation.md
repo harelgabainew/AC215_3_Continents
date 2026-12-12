@@ -15,6 +15,7 @@ not prove successful cloud execution.
 | Scaling | API HPA 1-3 replicas; worker/ERE 1-2; RAG one replica |
 | Discussion state | Dedicated `antagonist-gke-discussion` Firestore database, task queue and reconciliation job |
 | Images/configuration | Existing Cloud Run services; GKE Pulumi reads their live immutable images and configuration |
+| Cloud Run standby | RAG minimum instances is zero and the old API Discussion reconciler is paused; GKE's separate reconciler remains enabled |
 | Model pointer | `gs://the-antagonist-513806-reranker-releases/current.json`; matching `published/<job>.json` must be confirmed |
 | Monthly training | Existing full reranker pipeline on the first at 06:00 UTC; ERE Scheduler stays paused |
 

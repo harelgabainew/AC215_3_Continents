@@ -63,5 +63,79 @@ Main `9c6d922a262397992a535ad139666f2d236da3ce` was merged in
   not a new model promotion.
 
 [Workflow metadata](automation-runs.json) preserves trigger, exact SHA and job
-outcomes. The full code-triggered training run is tracked separately; a running
-pipeline is not a completed training/publication acceptance result.
+outcomes. The completed code-triggered training and publication are recorded
+below, separately from the initial application deployment.
+
+## Current-main handoff verification
+
+Main `e659e7400ab33455874db0f0dd5540d7f5dd1864` includes the follow-up
+[trigger/documentation correction](https://github.com/harelgabainew/AC215_3_Continents/pull/52)
+and [release handoff fix](https://github.com/harelgabainew/AC215_3_Continents/pull/53).
+The intervening teammate standby change in PR #50 is preserved.
+
+A service commit followed immediately by another commit exposed an important
+release boundary: old deployments stopped as stale, while a diff of only the
+latest push could omit their changes. The coordinator now compares against the
+last successful GKE release and dispatches missing service deployments on tested
+current main. Existing failures still block release.
+
+- [Main CI](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48980441783)
+  passed all 23 jobs. Backend coverage remains 93.18%, with the 70% enforced floor.
+- The earlier `f59f80fa` GKE coordinator was deliberately cancelled before
+  deployment so the corrected handoff could be exercised. Its current-main
+  API/RAG recovery deployments succeeded; the prior superseded runs remain
+  historical failed receipts, not permission to deploy old code.
+- [Automatic GKE release](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48980441793)
+  selected baseline `9c6d922a`, automatically dispatched API and RAG on `e659e740`,
+  waited for their successful deployments/smoke checks, then completed Pulumi and
+  GKE smoke checks. The [selected coordinator log](catchup-dispatch-log.txt) and
+  [workflow metadata](catchup-runs.json) show dispatch by `github-actions[bot]`.
+- [Direct cloud receipt](gke-after-catchup.json) confirms health 200, all four
+  deployments ready, the confirmed model loaded, restored HPA bounds, and the
+  intended Cloud Run standby/GKE reconciler settings.
+- A [scheduled model-sync receipt](scheduled-model-sync.json) independently
+  verifies the periodic no-change path. It found the confirmed model already
+  loaded and did not restart RAG.
+
+The release regression suite passed 57 focused tests both locally and in the
+offline API container; a separate real-Git three-commit check reproduced the
+handoff scenario. This concerns deployment coordination, not a change to factual
+verification, model-selection thresholds or causal interpretation.
+
+## Completed code-triggered training and publication
+
+The [training workflow](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443336)
+was triggered by the main push of `9c6d922a262397992a535ad139666f2d236da3ce`.
+It deployed the digest-pinned pipeline through Pulumi and submitted the existing
+full Scheduler configuration. Later release-coordination/documentation changes
+did not change these training inputs.
+
+- All six CPU/GPU training configurations and all **12 Vertex tasks succeeded**.
+  [Workflow receipt](training-run.json) and [Vertex task receipt](training-tasks.json)
+  preserve the source commit, job identity, states and timestamps.
+- The [quality-gate and publication receipt](training-publication.json) records
+  `min_mrr_gain: 0.0`, with a strictly positive gain required for every run.
+  All six passed. The selected `cpu-6ep` model scored MRR@5 **0.9160105**, compared
+  with its pre-training **0.8807305**, on the existing **762 development queries**.
+  This is not held-out semantic acceptance or a comparison with the deployed
+  incumbent. No threshold or evaluation labels were changed.
+- Publication was **confirmed** for job
+  `reranker-9c6d922a2623-48974443336`. The selected weights reproduce the existing
+  `cross-encoder-c870529a20a52977` model and manifest
+  `44c8d0b344fb5fc5efa329214ce43c824f97e55aaa3f143a25802b32c9fcd004`.
+- Completion automatically triggered the
+  [GKE model-sync workflow](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48987218384)
+  via `workflow_run` on tested current main `e659e740`. Its
+  [receipt](model-sync-after-training.json) is **`already_current`**: it verified
+  the confirmed publication and loaded model, correctly avoiding an unnecessary
+  restart. No manual sync was needed for this publication.
+- The [direct post-training cloud check](gke-after-training.json) confirmed health
+  HTTP 200, API/worker/RAG/ERE ready, the published model loaded, the original HPA
+  bounds and the intended standby/reconciler settings.
+
+This proves the automatic trigger -> full training -> gate -> confirmed publication
+-> GKE verification chain. Because the resulting model was identical, it does
+not prove a live replacement with different weights. Changed-manifest rollout,
+unconfirmed publications and pointer-race behavior are covered by the offline
+release regression tests. The authenticated Discussion limitation and controlled
+scaling limits recorded above remain unchanged.

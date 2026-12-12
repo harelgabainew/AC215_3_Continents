@@ -1,0 +1,112 @@
+{
+  "observed_at": "2026-12-12T14:46:02.380363+00:00",
+  "gate": {
+    "pipeline_job": "reranker-9c6d922a2623-48974443336",
+    "run_kind": "full",
+    "metric": "mrr_at_5",
+    "min_mrr_gain": 0.0,
+    "passed": true,
+    "failed_runs": [],
+    "candidate": "cpu-6ep",
+    "decision": "publish",
+    "runs": [
+      {
+        "run": "cpu-3ep",
+        "before": 0.8807305336832896,
+        "after": 0.9140419947506562,
+        "gain": 0.033311461,
+        "passed": true,
+        "evaluation_queries": 762,
+        "weights_sha256": "4f31a2d4615647b2e476ee1be335a80be6dc75f6a1681478a1058b4aa4498cfc"
+      },
+      {
+        "run": "cpu-6ep",
+        "before": 0.8807305336832896,
+        "after": 0.916010498687664,
+        "gain": 0.035279965,
+        "passed": true,
+        "evaluation_queries": 762,
+        "weights_sha256": "c870529a20a52977b7cf4d7aa0712c512c6201cd5860fe1d043437332cd4fa4f"
+      },
+      {
+        "run": "cpu-3ep-repeat",
+        "before": 0.8807305336832896,
+        "after": 0.9140419947506562,
+        "gain": 0.033311461,
+        "passed": true,
+        "evaluation_queries": 762,
+        "weights_sha256": "4f31a2d4615647b2e476ee1be335a80be6dc75f6a1681478a1058b4aa4498cfc"
+      },
+      {
+        "run": "gpu-3ep",
+        "before": 0.8807305336832896,
+        "after": 0.9131671041119861,
+        "gain": 0.03243657,
+        "passed": true,
+        "evaluation_queries": 762,
+        "weights_sha256": "6e2c5517fb641afa548b19b0ba172745dacdaab8bf88fbe5ccb4fe906a77fa53"
+      },
+      {
+        "run": "gpu-6ep",
+        "before": 0.8807305336832896,
+        "after": 0.916010498687664,
+        "gain": 0.035279965,
+        "passed": true,
+        "evaluation_queries": 762,
+        "weights_sha256": "ec495b7a79dfcee56557314b8ee1e5feab6cbadc50a5d5f76a7923b958562ca5"
+      },
+      {
+        "run": "gpu-3ep-repeat",
+        "before": 0.8807305336832896,
+        "after": 0.9131671041119861,
+        "gain": 0.03243657,
+        "passed": true,
+        "evaluation_queries": 762,
+        "weights_sha256": "4079f526052177d64b995163b141959e82a94f7e43b08d39dc08a9885a1bdcce"
+      }
+    ]
+  },
+  "pointer": {
+    "schema": 1,
+    "model_version": "cross-encoder-c870529a20a52977",
+    "manifest_sha256": "44c8d0b344fb5fc5efa329214ce43c824f97e55aaa3f143a25802b32c9fcd004",
+    "prefix": "cross-encoder-c870529a20a52977",
+    "files": [
+      "config.json",
+      "config_sentence_transformers.json",
+      "model.safetensors",
+      "modules.json",
+      "sentence_bert_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "manifest.json"
+    ],
+    "pipeline_job": "reranker-9c6d922a2623-48974443336",
+    "candidate": "cpu-6ep",
+    "mrr_at_5_before": 0.8807305336832896,
+    "mrr_at_5_after": 0.916010498687664,
+    "published_at": "2026-12-12T14:43:27Z"
+  },
+  "publication": {
+    "schema": 1,
+    "model_version": "cross-encoder-c870529a20a52977",
+    "manifest_sha256": "44c8d0b344fb5fc5efa329214ce43c824f97e55aaa3f143a25802b32c9fcd004",
+    "prefix": "cross-encoder-c870529a20a52977",
+    "files": [
+      "config.json",
+      "config_sentence_transformers.json",
+      "model.safetensors",
+      "modules.json",
+      "sentence_bert_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "manifest.json"
+    ],
+    "pipeline_job": "reranker-9c6d922a2623-48974443336",
+    "candidate": "cpu-6ep",
+    "mrr_at_5_before": 0.8807305336832896,
+    "mrr_at_5_after": 0.916010498687664,
+    "published_at": "2026-12-12T14:43:27Z",
+    "status": "confirmed"
+  }
+}

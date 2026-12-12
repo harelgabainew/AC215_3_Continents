@@ -1,0 +1,50 @@
+[
+  {
+    "id": 48980441783,
+    "name": "Tests",
+    "head_sha": "e659e7400ab33455874db0f0dd5540d7f5dd1864",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48980441783",
+    "created_at": "2026-12-12T13:34:32Z",
+    "updated_at": "2026-12-12T13:39:56Z",
+    "actor": "harelgabainew"
+  },
+  {
+    "id": 48980441793,
+    "name": "Deploy GKE apps",
+    "head_sha": "e659e7400ab33455874db0f0dd5540d7f5dd1864",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48980441793",
+    "created_at": "2026-12-12T13:34:32Z",
+    "updated_at": "2026-12-12T13:45:40Z",
+    "actor": "harelgabainew"
+  },
+  {
+    "id": 48980981812,
+    "name": "Deploy API",
+    "head_sha": "e659e7400ab33455874db0f0dd5540d7f5dd1864",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48980981812",
+    "created_at": "2026-12-12T13:40:18Z",
+    "updated_at": "2026-12-12T13:42:48Z",
+    "actor": "github-actions[bot]"
+  },
+  {
+    "id": 48980984561,
+    "name": "Deploy RAG API",
+    "head_sha": "e659e7400ab33455874db0f0dd5540d7f5dd1864",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48980984561",
+    "created_at": "2026-12-12T13:40:19Z",
+    "updated_at": "2026-12-12T13:42:53Z",
+    "actor": "github-actions[bot]"
+  }
+]
