@@ -33,7 +33,7 @@ def test_integrated_allowance_retains_counters_caps_and_expiry(tmp_path, local_o
     policy = IntegratedBudget.authorize(
         docs, now, approval=APPROVAL, fingerprint="frozen"
     )
-    repo = PreparationRepository(docs, clock=lambda: now, budget_policy=policy, unlimited_daily_owner=local_owner)
+    repo = PreparationRepository(docs, clock=lambda: now, budget_policy=policy, unlimited_daily_owner=local_owner, daily_budget_multiplier=2)
     value = repo.create("existing-owner", request(), "integrated-case-one")
     lease = repo.claim(value["id"], "existing-owner", 0)
     call = repo.account(
@@ -54,6 +54,11 @@ def test_integrated_allowance_retains_counters_caps_and_expiry(tmp_path, local_o
         call_id=call,
     )
     assert docs.read("admission")["usage"]["output_tokens"] == 205553
+    ledger = docs.read("admission")
+    ledger["usage"]["input_tokens"] = policy.daily_limits["input_tokens"]
+    docs.transact(["admission"], lambda _: ({"admission": ledger}, None))
+    with pytest.raises(PreparationError, match="BUDGET_EXHAUSTED"):
+        repo.account(value["id"], "existing-owner", 0, lease["token"], {"input_tokens": 1}, provider="jev")
     repeated = IntegratedBudget.authorize(
         docs, now, approval=APPROVAL, fingerprint="frozen"
     )

@@ -18,6 +18,19 @@ from tests.unit.test_preparation import prepare, proposal, request
 from tests.unit.test_preparation_repository import answer, publish, setup
 
 
+def test_claim_runtime_uses_shared_daily_allowance(monkeypatch, tmp_path):
+    from antagonist_api.preparation.runtime import configuration, repository_from_env
+
+    monkeypatch.setenv("DISCUSSION_STORE", "sqlite")
+    monkeypatch.setenv("DISCUSSION_SQLITE_PATH", str(tmp_path / "allowance.sqlite"))
+    monkeypatch.setenv("DISCUSSION_DAILY_BUDGET_MULTIPLIER", "1")
+    original = configuration()
+    monkeypatch.setenv("DISCUSSION_DAILY_BUDGET_MULTIPLIER", "2")
+    repo = repository_from_env()
+    assert repo.daily_budget_multiplier == 2
+    assert repo.configuration != original
+
+
 def client(repo):
     return TestClient(
         create_app(

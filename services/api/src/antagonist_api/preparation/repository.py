@@ -79,9 +79,13 @@ class PreparationRepository:
         configuration="preparation-worker-1",
         budget_policy=None,
         unlimited_daily_owner=None,
+        daily_budget_multiplier=1,
     ):
         self.documents = documents
         self.budget_policy = budget_policy
+        if type(daily_budget_multiplier) is not int or not 1 <= daily_budget_multiplier <= 10:
+            raise ValueError("Invalid DISCUSSION_DAILY_BUDGET_MULTIPLIER")
+        self.daily_budget_multiplier = daily_budget_multiplier
         from ..jobs.storage import SQLiteDocuments
         if unlimited_daily_owner and not isinstance(documents, SQLiteDocuments):
             raise ValueError("Unlimited daily usage requires local SQLite")
@@ -774,7 +778,8 @@ class PreparationRepository:
                         > value.get("budget_limits", LIMITS)["generation_calls"] - 1):
                     raise PreparationError("BUDGET_EXHAUSTED")
             daily_limits = (
-                self.budget_policy.daily_limits if self.budget_policy else DAILY_BUDGETS
+                self.budget_policy.daily_limits if self.budget_policy
+                else {metric: limit * self.daily_budget_multiplier for metric, limit in DAILY_BUDGETS.items()}
             )
             exceeds = any(
                 value["usage"].get(k, 0) + n > value.get("budget_limits", LIMITS)[k] for k, n in delta.items()

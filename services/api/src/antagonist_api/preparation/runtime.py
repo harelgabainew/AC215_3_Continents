@@ -90,6 +90,7 @@ def configuration():
                 "ERE_MODEL_CONTEXT",
                 "ERE_TIMEOUT_SECONDS",
                 "LOCAL_UNLIMITED_DAILY_USAGE",
+                "DISCUSSION_DAILY_BUDGET_MULTIPLIER",
                 "CLAIM_ASSESSMENT_ENABLED",
             )
         )
@@ -111,6 +112,7 @@ def repository_from_env():
         max_active=settings.max_active_jobs,
         max_daily=settings.max_daily_jobs,
         configuration=configuration(),
+        daily_budget_multiplier=settings.daily_budget_multiplier,
         unlimited_daily_owner=settings.development_uid if settings.unlimited_local_daily_usage else None,
     )
 

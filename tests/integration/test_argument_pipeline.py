@@ -9,9 +9,13 @@ from tests.argument_helpers import NOW, RECORDINGS, replay_pipeline
 
 
 @pytest.mark.parametrize("stop", ["deadline", "budget", "lease", "cancel"])
-def test_late_failure_keeps_finished_facts_but_never_bypasses_ownership(monkeypatch, stop):
+@pytest.mark.parametrize("claim", [False, True])
+def test_late_failure_keeps_finished_facts_but_never_bypasses_ownership(monkeypatch, stop, claim):
     from antagonist_api.jobs.repository import JobError
     from antagonist_api.orchestration import argument_pipeline
+    from antagonist_api.preparation.repository import PreparationError
+
+    error_type = PreparationError if claim else JobError
 
     pipeline, _ = replay_pipeline("ARG-006", monkeypatch)
     verify = pipeline.verifier.verify
@@ -24,20 +28,37 @@ def test_late_failure_keeps_finished_facts_but_never_bypasses_ownership(monkeypa
         else:
             code = {"budget": "BUDGET_EXHAUSTED", "lease": "STALE_LEASE", "cancel": "CANCELLED"}[stop]
             def fail(*args, **kwargs):
-                raise JobError(code)
+                raise error_type(code)
             monkeypatch.setattr(pipeline, "context_resolver", fail)
         return result
 
     monkeypatch.setattr(pipeline.verifier, "verify", after_first)
     text = RECORDINGS["graphs"]["ARG-006"]["prediction"]["submitted_text"]
     if stop in {"lease", "cancel"}:
-        with pytest.raises(JobError, match="STALE_LEASE" if stop == "lease" else "CANCELLED"):
+        with pytest.raises(error_type, match="STALE_LEASE" if stop == "lease" else "CANCELLED"):
             pipeline.analyze(text, reference_date="2026-10-18", now=NOW)
         return
     response = pipeline.analyze(text, reference_date="2026-10-18", now=NOW)
     assert [r.verdict for r in response.claim_results] == ["REFUTED"]
     assert [e.status for e in response.executions] == ["verified", "provider_error"]
     assert response.relationships[0].gate != "passed"
+
+
+@pytest.mark.parametrize("claim", [False, True])
+@pytest.mark.parametrize("code", ["BUDGET_EXHAUSTED", "STALE_LEASE", "CANCELLED"])
+def test_extraction_preserves_durable_control_errors(monkeypatch, claim, code):
+    from antagonist_api.jobs.repository import JobError
+    from antagonist_api.preparation.repository import PreparationError
+
+    error_type = PreparationError if claim else JobError
+    pipeline, _ = replay_pipeline("ARG-006", monkeypatch)
+
+    def fail(*args, **kwargs):
+        raise error_type(code)
+
+    monkeypatch.setattr(pipeline, "extractor", fail)
+    with pytest.raises(error_type, match=code):
+        pipeline.analyze("A bounded live claim.", now=NOW)
 
 
 @pytest.mark.parametrize("case", list(RECORDINGS["graphs"]))

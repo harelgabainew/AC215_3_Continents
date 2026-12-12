@@ -21,6 +21,7 @@ from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient, JevSession
 from ..jobs.repository import JobError
 from ..observations import ObservationClient, fred_vintage
+from ..preparation.repository import PreparationError
 from ..retrieval import SeriesRetriever
 from ..verification.quantitative_verifier import (
     QuantitativeVerifier,
@@ -124,6 +125,9 @@ class ArgumentPipeline:
                 raw = (self.extractor(text, call, context=context)
                        if self.extractor is extract else self.extractor(text, call))
                 graph = Argument.model_validate(raw)
+            except (JobError, PreparationError):
+                # Durable quota/lease failures are not invalid model output.
+                raise
             except DependencyUnavailable:
                 LOGGER.info("argument_extraction_failed", extra={"analysis_id": analysis_id,
                     "stage": "extraction", "issue_code": "dependency_unavailable",
@@ -252,12 +256,13 @@ class ArgumentPipeline:
                 except DependencyUnavailable as exc:
                     issue_code = "dependency_unavailable"
                     record.update(status="provider_error", reason=str(exc))
-                except JobError as exc:
+                except (JobError, PreparationError) as exc:
                     # A provider allowance can stop one subclaim after another
                     # has completed. Lease loss and cancellation still propagate.
-                    if exc.code not in {"BUDGET_EXHAUSTED", "RECOVERY_REPORT_BUDGET_RESERVED", "REPORT_BUDGET_RESERVED"}:
+                    code = exc.code if isinstance(exc, JobError) else str(exc)
+                    if code not in {"BUDGET_EXHAUSTED", "RECOVERY_REPORT_BUDGET_RESERVED", "REPORT_BUDGET_RESERVED"}:
                         raise
-                    issue_code = exc.code.lower()
+                    issue_code = code.lower()
                     record.update(status="provider_error", reason="The provider allowance for this analysis is exhausted.")
                 except (ValueError, KeyError, TypeError, IndexError, ValidationError):
                     issue_code = "invalid_interpretation"

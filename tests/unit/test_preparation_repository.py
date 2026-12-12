@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+from antagonist_api.jobs.repository import DAILY_BUDGETS
 from antagonist_api.jobs.storage import SQLiteDocuments
 from antagonist_api.preparation.repository import (
     PreparationError,
@@ -49,6 +50,33 @@ def test_local_claim_owner_has_no_daily_or_personal_history_cap(tmp_path):
         repo.account(session["id"], "harel", 0, lease["token"], {"generation_calls": 8}, provider="vertex")
     with pytest.raises(PreparationError, match="CAPACITY"):
         repo.create("harel", request(), "local-concurrency-check")
+
+
+def test_claim_daily_allowance_keeps_usage_and_per_session_limits(tmp_path):
+    repo, sid, _ = setup(tmp_path)
+    lease = repo.claim(sid, "harel", 0)
+    token = lease["token"]
+    ledger = repo.documents.read("admission")
+    ledger["usage"] = {"input_tokens": DAILY_BUDGETS["input_tokens"]}
+    repo.documents.transact(["admission"], lambda _: ({"admission": ledger}, None))
+    with pytest.raises(PreparationError, match="BUDGET_EXHAUSTED"):
+        repo.account(sid, "harel", 0, token, {"input_tokens": 1}, provider="jev")
+    expanded = PreparationRepository(repo.documents, clock=repo.clock, daily_budget_multiplier=2)
+    expanded.account(sid, "harel", 0, token, {"input_tokens": 100}, provider="jev")
+    assert repo.documents.read("admission")["usage"]["input_tokens"] == DAILY_BUDGETS["input_tokens"] + 100
+    with pytest.raises(PreparationError, match="BUDGET_EXHAUSTED"):
+        expanded.account(sid, "harel", 0, token, {"input_tokens": 250000}, provider="jev")
+    ledger = repo.documents.read("admission")
+    ledger["usage"]["input_tokens"] = 2 * DAILY_BUDGETS["input_tokens"]
+    repo.documents.transact(["admission"], lambda _: ({"admission": ledger}, None))
+    with pytest.raises(PreparationError, match="BUDGET_EXHAUSTED"):
+        expanded.account(sid, "harel", 0, token, {"input_tokens": 1}, provider="jev")
+
+
+@pytest.mark.parametrize("multiplier", [0, 11, 1.5, True])
+def test_claim_rejects_invalid_daily_allowance(tmp_path, multiplier):
+    with pytest.raises(ValueError, match="DISCUSSION_DAILY_BUDGET_MULTIPLIER"):
+        PreparationRepository(SQLiteDocuments(str(tmp_path / "invalid.sqlite")), daily_budget_multiplier=multiplier)
 
 
 def publish(repo, sid, *, missing=True, changed=False, policy=POLICY):
