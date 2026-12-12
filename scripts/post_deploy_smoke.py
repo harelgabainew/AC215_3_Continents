@@ -9,6 +9,8 @@ and are redacted from every line printed.
 
 URLs fall back to WEB_URL, API_URL, RAG_URL, ERE_URL and the timeout to
 SMOKE_TIMEOUT. Exit code is 0 unless a sub-check printed FAIL.
+WEB_API_URL (or --web-api-url) sets the backend expected in the website config
+when it differs from the API service being probed, such as a GKE cutover.
 """
 
 import argparse
@@ -206,6 +208,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--check", required=True, type=check_list, help="comma-separated: " + ",".join(CHECKS))
     for name in CHECKS:
         parser.add_argument(f"--{name}-url", help=f"or {name.upper()}_URL")
+    parser.add_argument("--web-api-url", help="expected website backend (or WEB_API_URL; defaults to API_URL)")
     parser.add_argument("--timeout", type=float, help="seconds per sub-check incl. retries (or SMOKE_TIMEOUT; default 300)")
     return parser
 
@@ -214,6 +217,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     urls = {n: normalize(getattr(args, f"{n}_url") or os.environ.get(f"{n.upper()}_URL") or "") for n in CHECKS}
+    web_api = normalize(args.web_api_url or os.environ.get("WEB_API_URL") or urls["api"])
     try:
         timeout = args.timeout or float(os.environ.get("SMOKE_TIMEOUT") or DEFAULT_TIMEOUT)
     except ValueError:
@@ -223,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     smoke = Smoke(timeout, [rag_token, ere_token])
 
     runners = {
-        "web": lambda: check_web(smoke, urls["web"], urls["api"]),
+        "web": lambda: check_web(smoke, urls["web"], web_api),
         "api": lambda: check_api(smoke, urls["api"], urls["web"]),
         "rag": lambda: (
             check_private_service(smoke, "rag", urls["rag"], "/ready", rag_token, "RAG_ID_TOKEN")

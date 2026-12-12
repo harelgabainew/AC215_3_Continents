@@ -7,11 +7,17 @@ from antagonist_contracts.argument import PreparedArgument
 from ..orchestration.argument_gate import assess_relationships
 
 
+def incomplete_coverage(argument):
+    """Only explicit extraction limits; ordinary partial graphs are expected."""
+    return bool(argument and (argument.status in {"error", "overflow"}
+        or argument.coverage.get("model_assessment") in {"incomplete", "uncertain"}))
+
+
 def unresolved(analysis):
     if not analysis:
         return True
     a = AnalysisResponse.model_validate(analysis)
-    return bool((a.argument and a.argument.status == "error")
+    return bool(incomplete_coverage(a.argument)
         or any(e.status in {"needs_clarification", "provider_error"} for e in a.executions)
         or any(f.verdict == "INSUFFICIENT_EVIDENCE" for f in a.claim_results))
 

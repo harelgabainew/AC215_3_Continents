@@ -8,6 +8,7 @@ from antagonist_contracts.preparation import PreparationContext
 from ..jobs.repository import JobError
 from ..orchestration.argument_gate import assess_relationships
 from ..orchestration.preparation import PreparationEngine
+from ..preparation.evidence_first import incomplete_coverage
 from .preparation import DiscussionPreparationAdapter
 
 
@@ -118,5 +119,6 @@ def recover_source(engine, job, sid, control):
     value["relationships"] = [a.model_dump(mode="json") for a in assess_relationships(old.argument, list(facts.values()))]
     value["warnings"] = [*old.warnings, "One reviewer-requested recovery was attempted. Original wording and unaffected factual receipts were retained."]
     baseline.analysis = refresh(value)
-    baseline.status = "partial" if needs_recovery(baseline) else "completed"
+    baseline.status = "partial" if (needs_recovery(baseline)
+        or incomplete_coverage(baseline.analysis.argument)) else "completed"
     return baseline.model_dump(mode="json")

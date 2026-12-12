@@ -29,9 +29,11 @@ from ..verification.quantitative_verifier import (
 )
 from .argument_gate import assess_relationships
 from .ere_adapter import enrich_relationships
+from .grounding_feedback import grounding_feedback
 
 LOGGER = logging.getLogger(__name__)
 PROMPT_VERSION = "argument-refined-time-2"
+RETRIEVAL_CANDIDATES = 20
 
 
 class ArgumentPipeline:
@@ -122,12 +124,32 @@ class ArgumentPipeline:
                 raw = (self.extractor(text, call, context=context)
                        if self.extractor is extract else self.extractor(text, call))
                 graph = Argument.model_validate(raw)
+            except DependencyUnavailable:
+                LOGGER.info("argument_extraction_failed", extra={"analysis_id": analysis_id,
+                    "stage": "extraction", "issue_code": "dependency_unavailable",
+                    "duration_ms": round((monotonic() - started) * 1000),
+                    "prompt_version": PROMPT_VERSION, "compiler_version": VERSION})
+                raise
             except (ValueError, KeyError, TypeError, IndexError):
+                LOGGER.info("argument_extraction_failed", extra={"analysis_id": analysis_id,
+                    "stage": "extraction", "issue_code": "invalid_argument",
+                    "duration_ms": round((monotonic() - started) * 1000),
+                    "prompt_version": PROMPT_VERSION, "compiler_version": VERSION})
                 raise DependencyUnavailable(
                     "The extracted argument structure could not be validated. Please retry or clarify the wording."
                 ) from None
             raw = graph.model_dump(mode="json")
             for node in raw["statements"]:
+                statement_started = stage_started = monotonic()
+                stage, issue_code, candidate_count = "eligibility", "none", 0
+                stage_durations_ms = {}
+
+                def enter_stage(next_stage, durations=stage_durations_ms):
+                    nonlocal stage, stage_started
+                    current = monotonic()
+                    durations[stage] = round((current - stage_started) * 1000)
+                    stage, stage_started = next_stage, current
+
                 record = dict(
                     statement_id=node["id"], status="needs_clarification", reason=""
                 )
@@ -140,17 +162,21 @@ class ArgumentPipeline:
                         or node["statement_type"] != "historical_numeric"
                         or node["id"] in raw["disjunction"]
                     ):
+                        issue_code = "not_eligible_factual_statement"
                         record.update(
                             status="skipped",
                             reason="Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
                         )
                     elif node["negated"]:
+                        issue_code = "negation_requires_review"
                         record["reason"] = (
                             "Explicit negation needs review; it is not converted to the opposite comparison."
                         )
                     else:
+                        enter_stage("context")
                         resolved = self.context_resolver(raw, node, call)
                         if resolved["status"] != "resolved":
+                            issue_code = "context_unresolved"
                             record["reason"] = resolved["reason"]
                         else:
                             query = resolved["query"]
@@ -159,7 +185,9 @@ class ArgumentPipeline:
                                 source_context=resolved["source_context"],
                             )
                             check_budget()
-                            candidates = retriever.retrieve(query, top_k=10)
+                            enter_stage("retrieval")
+                            candidates = retriever.retrieve(query, top_k=RETRIEVAL_CANDIDATES)
+                            candidate_count = len(candidates)
                             for candidate in candidates:
                                 rank = candidate.reranking
                                 if rank and rank.status == "applied":
@@ -170,35 +198,29 @@ class ArgumentPipeline:
                                     "failed",
                                 }:
                                     reranking_unavailable = True
+                            enter_stage("grounding")
                             compiled, policy = self.grounder(
                                 query, candidates, context, raw, node, resolved, call
                             )
                             if not policy["eligible"]:
-                                kinds = ", ".join(
-                                    str(issue["kind"]) for issue in policy["issues"]
-                                )
-                                unsupported = {"unsupported_scope", "unsupported_calculation"} & {
-                                    issue["kind"] for issue in policy["issues"]
-                                }
-                                record["reason"] = (
-                                    "This statement requires a scope or calculation the verifier does not support ("
-                                    + kinds + "). Additional user context alone cannot enable that calculation."
-                                    if unsupported else
-                                    "The claim could not be safely grounded (" + kinds
-                                    + "). Clarify its measure, dates or calculation."
-                                )
+                                issue_code = "grounding_ineligible"
+                                record["reason"] = grounding_feedback(policy)
                             else:
+                                enter_stage("claim_validation")
                                 check_budget()
                                 claim = ClaimSpec.model_validate(compiled["claim"])
                                 claim.claim_id = node["id"]
                                 issue = claim_problem(claim)
-                                result = (
-                                    abstain(claim, issue)
-                                    if issue
-                                    else self.verifier.verify(
-                                        claim, observations.observations(claim)
-                                    )
-                                )
+                                if issue:
+                                    issue_code = "invalid_claim"
+                                    result = abstain(claim, issue)
+                                else:
+                                    enter_stage("observations")
+                                    evidence = observations.observations(claim)
+                                    enter_stage("verification")
+                                    result = self.verifier.verify(claim, evidence)
+                                    if result.verdict == "INSUFFICIENT_EVIDENCE":
+                                        issue_code = "insufficient_evidence"
                                 result.selected_series = next(
                                     (
                                         c
@@ -220,20 +242,32 @@ class ArgumentPipeline:
                                     result_id=node["id"],
                                 )
                 except DependencyUnavailable as exc:
+                    issue_code = "dependency_unavailable"
                     record.update(status="provider_error", reason=str(exc))
                 except JobError as exc:
                     # A provider allowance can stop one subclaim after another
                     # has completed. Lease loss and cancellation still propagate.
                     if exc.code not in {"BUDGET_EXHAUSTED", "RECOVERY_REPORT_BUDGET_RESERVED", "REPORT_BUDGET_RESERVED"}:
                         raise
+                    issue_code = exc.code.lower()
                     record.update(status="provider_error", reason="The provider allowance for this analysis is exhausted.")
                 except (ValueError, KeyError, TypeError, IndexError, ValidationError):
+                    issue_code = "invalid_interpretation"
                     # Model ambiguity is not a false statement; never expose provider payloads.
                     record.update(
                         status="needs_clarification",
                         reason="The selected interpretation could not be validated. Clarify this claim.",
                     )
                 executions.append(StatementExecution(**record))
+                stage_durations_ms[stage] = round((monotonic() - stage_started) * 1000)
+                LOGGER.info("argument_statement_completed", extra={
+                    "analysis_id": analysis_id, "statement_id": node["id"],
+                    "stage": stage, "status": record["status"], "issue_code": issue_code,
+                    "candidate_count": candidate_count, "requested_candidates": RETRIEVAL_CANDIDATES,
+                    "stage_durations_ms": stage_durations_ms,
+                    "duration_ms": round((monotonic() - statement_started) * 1000),
+                    "prompt_version": PROMPT_VERSION, "compiler_version": VERSION,
+                })
             graph.provenance.update(
                 prompt_version=PROMPT_VERSION,
                 compiler_version=VERSION,
@@ -283,6 +317,9 @@ class ArgumentPipeline:
                 "analysis_id": analysis_id,
                 "statement_count": len(executions),
                 "result_count": len(results),
+                "extraction_status": graph.status,
+                "coverage_assessment": graph.coverage.get("model_assessment")
+                if graph.coverage.get("model_assessment") in {"complete", "incomplete", "uncertain"} else "unreported",
                 "duration_ms": round((monotonic() - started) * 1000),
             },
         )

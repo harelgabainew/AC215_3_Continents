@@ -1,5 +1,36 @@
 # Argument verification: implemented flow
 
+**December 12 reliability update:** the shared executor
+requests twenty metadata candidates while retaining exact-ID supplements and the
+existing five-candidate reranker scoring window. Derived year-over-year percentages
+use percentage units, independent of native thousands/millions scaling; contradictory
+derived-rate scaling is withheld. Explicit incomplete/uncertain extraction or
+overflow keeps Claim/Discussion results partial, including after recovery, without
+discarding completed factual checks. Ordinary `partial` graph status and an
+uncertified completeness flag alone do not imply an omitted claim. Recovery still
+does not generally add missing Discussion propositions.
+
+Final prompts receive each source's extraction coverage, uncertainties and existing
+vintage warnings. They distinguish evidence about current revised observations from
+the truth of an original release, without reconstructing historical releases or
+assuming revisions caused a discrepancy. Structured argument logs identify the
+last reached stage, outcome code, candidate count, versions and durations without
+raw request text. No public contract, threshold, factual gate or ERE model changes.
+
+**December 12 follow-up:** known grounding blockers now produce
+specific clarification text from recorded issue details. The Jev question/compiler
+path (`jev-separated-layers-v3-bounded-ranges`) connects highest/lowest statements to
+the existing range verifier. This is a whole-interval check, never an endpoint
+substitute. It requires one unscaled measure, two source-resolved dates, clear
+boundary inclusion and tie semantics, and 2–120 monthly or quarterly observations.
+An explicitly excluded start advances one observation; bare `since` is unresolved.
+Ordinary extrema permit ties; explicit strict records do not. Year-over-year readings
+include prior-year observations for every month. Missing years, ambiguous measures,
+unbounded records and unsupported continuous paths remain unresolved. Non-range
+questions, the 0.65 grounding threshold, retry count and public schemas are unchanged.
+The small prompt-deduplication experiment did not meet its acceptance gate and was
+not adopted. See the [release validation record](../milestones/ms4/documents/SURGICAL_RELIABILITY_RELEASE_2026-12-12.md).
+
 **Phase 6 addition:** after the existing factual gate, `ERE_MODEL_CONTEXT=true`
 selects the v3 mapper using each actual verified check's series. Jointly asserted
 premises may yield up to three distinct predictors; repeated series are deduplicated

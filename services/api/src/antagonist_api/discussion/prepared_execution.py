@@ -17,6 +17,7 @@ from ..observations import ObservationClient, fred_vintage
 from ..orchestration.argument_gate import assess_relationships
 from ..orchestration.ere_adapter import enrich_relationships
 from ..orchestration.verification_context import VerificationContext
+from ..preparation.evidence_first import incomplete_coverage
 from ..preparation.repository import execution_fingerprint
 from ..verification.quantitative_verifier import QuantitativeVerifier
 from .preparation import DiscussionPreparationAdapter
@@ -101,6 +102,7 @@ def execute_source(engine, job, sid, control):
         warnings=["Preparation and stance are interpretations. Factual checks do not establish causation."])
     record.reused_statement_ids = reused
     record.status = "completed" if (prepared.status in {"ready", "not_verifiable"}
+        and not incomplete_coverage(graph)
         and record.classification.status == "complete" and all(e.status == "verified" for e in executions)
         and all(m.binding_status != "unmatched" for m in bound)) else "partial"
     return DiscussionSourceRecord.model_validate(record.model_dump()).model_dump(mode="json")

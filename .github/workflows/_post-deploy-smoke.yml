@@ -44,12 +44,15 @@ jobs:
           fi
           has() { [[ ",$CHECKS," == *",$1,"* ]]; }
           web_url=''
+          web_api_url=''
           api_url=''
           rag_url=''
           ere_url=''
           # The web check reads the API url and the api check uses the web url as its CORS origin.
           if has web || has api; then
             web_url="$(pulumi stack output url --stack "$PULUMI_STACK" --cwd apps/pulumi)"
+            # The site may intentionally use GKE while this deploy updates Cloud Run.
+            web_api_url="$(pulumi stack output apiUrl --stack "$PULUMI_STACK" --cwd apps/pulumi)"
             api_url="$(pulumi stack output url --stack "$PULUMI_STACK" --cwd services/api/pulumi)"
           fi
           if has rag; then
@@ -63,6 +66,7 @@ jobs:
           fi
           {
             echo "web_url=$web_url"
+            echo "web_api_url=$web_api_url"
             echo "api_url=$api_url"
             echo "rag_url=$rag_url"
             echo "ere_url=$ere_url"
@@ -106,6 +110,7 @@ jobs:
         env:
           CHECKS: ${{ inputs.checks }}
           WEB_URL: ${{ steps.outputs.outputs.web_url }}
+          WEB_API_URL: ${{ steps.outputs.outputs.web_api_url }}
           API_URL: ${{ steps.outputs.outputs.api_url }}
           RAG_URL: ${{ steps.outputs.outputs.rag_url }}
           ERE_URL: ${{ steps.outputs.outputs.ere_url }}

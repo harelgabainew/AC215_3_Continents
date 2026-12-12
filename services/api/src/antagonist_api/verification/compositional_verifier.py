@@ -63,6 +63,11 @@ def verify_check(claim, evidence):
     by_key = {(o.series_id, o.date): o for o in evidence}
     def stop(code, message):
         return abstain(claim, Reason(code=code, message=message), evidence)
+    # A derived year-over-year rate is already in percent, regardless of the
+    # count/currency scale of the underlying observations.
+    if check.left.transform == "yoy" and check.kind in {"value", "change"}:
+        if Fraction(check.scale) != 1 or (check.kind == "change" and check.measure == "absolute"):
+            return stop("UNIT_MISMATCH", "Derived rates require an unscaled percentage value or an explicit percent/percentage-point change.")
     if len(by_key) != len(evidence) or len({o.observation_id for o in evidence}) != len(evidence):
         return stop("INVALID_EVIDENCE", "Evidence series/date pairs and identifiers must be unique.")
     if set(by_key) != set(required):
@@ -120,7 +125,7 @@ def verify_check(claim, evidence):
                 continue
             if check.kind == "value":
                 value = read(left, check.periods[0], check.left)
-                if check.measure == "absolute":
+                if check.measure == "absolute" and check.left.transform == "level":
                     value *= unit_scale(catalog[left]) / Fraction(check.scale)
                 holds = predicate(value, check.operator, check.quantity)
                 outcomes.append(holds)

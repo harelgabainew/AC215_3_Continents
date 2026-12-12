@@ -25,6 +25,7 @@ from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient
 from ..orchestration.argument_pipeline import ArgumentPipeline
 from ..orchestration.verification_context import VerificationContext
+from ..preparation.evidence_first import incomplete_coverage
 
 LOGGER = logging.getLogger(__name__)
 WARNINGS = [
@@ -219,6 +220,7 @@ class DiscussionEngine:
                 else:
                     mention.binding_status = "unmatched"
             if (record.classification.status != "complete"
+                or incomplete_coverage(graph)
                 or any(m.binding_status == "unmatched" for m in record.mentions)
                 or any(e.status == "provider_error" for e in record.analysis.executions)):
                 record.status = "partial"

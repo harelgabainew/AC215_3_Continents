@@ -1,5 +1,29 @@
 # Analysis API
 
+**December 12 reliability changes:** derived year-over-year
+percentages no longer inherit the underlying series' count/currency scale.
+Explicit incomplete/uncertain extraction and overflow remain partial through
+Claim and Discussion completion and recovery; completed facts are retained.
+Coverage-only Discussion omissions do not create a new recovery capability.
+Final writer packets carry source-owned coverage, uncertainties and existing
+vintage warnings (`discussion-cases-15`, `discussion-grounded-roles-8`,
+`claim-assessment-6`). The argument executor requests twenty metadata candidates;
+this does not expand the reranker's five-candidate scoring window. Structured
+stage diagnostics omit raw text and credentials. Public schemas, thresholds,
+ERE behavior and retry limits are unchanged. Existing stored reports are not
+rewritten; runtime fingerprints already distinguish changed implementations.
+
+**December 12 follow-up:** grounding failures now explain
+known missing fields or unsupported operations using the recorded issue details.
+The first-pass Jev path can select the existing `range_high`/`range_low` checker
+for highest/lowest statements. It requires one measure, explicit boundary/target
+dates and clear inclusion semantics; bare `since` remains a clarification.
+The checker covers every intervening observation, allows ordinary ties and requires
+2–120 monthly or quarterly observations. Source-defined year-over-year ranges also
+require each month's prior-year baseline. No dates are inferred for undated headlines.
+Prompt deduplication was tested and rejected; production prompts retain their
+existing shared instructions. The 0.65 grounding threshold and bounded retry stay unchanged.
+
 **MS4 release:** deployment revisions, enabled settings and hosted acceptance are
 recorded in the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md).
 The dated Phase 3–6 notes below retain their original checkpoint status.

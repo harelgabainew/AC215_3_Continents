@@ -55,7 +55,7 @@ def test_main_ci_pushes_have_no_path_filter():
 def test_pushes_and_manual_runs_select_every_area(event, extra, tmp_path, monkeypatch):
     values, summary = select_areas(event, [], tmp_path, monkeypatch, **extra)
     assert all(values[area] == "true" for area in ("backend", "data", "frontend", "lint", "infrastructure"))
-    assert len(values["pulumi-matrix"]) == 7
+    assert len(values["pulumi-matrix"]) == 9
     assert values["skipped"] == ""
     assert "skipped" not in summary
 
@@ -64,6 +64,8 @@ def test_pushes_and_manual_runs_select_every_area(event, extra, tmp_path, monkey
     (["backend-services", "lint-python"], {"backend", "lint"}, []),
     (["frontend-web"], {"frontend"}, []),
     (["pulumi-data"], {"infrastructure"}, ["services/data/pulumi"]),
+    (["pulumi-gke"], {"infrastructure"}, ["infra/gke/pulumi"]),
+    (["pulumi-gke-apps"], {"infrastructure"}, ["infra/gke-apps/pulumi"]),
     ([], set(), []),  # Markdown-only PR; its push still runs everything.
 ])
 def test_pr_area_filters_remain_scoped(matched, enabled, programs, tmp_path, monkeypatch):
@@ -76,7 +78,7 @@ def test_pr_area_filters_remain_scoped(matched, enabled, programs, tmp_path, mon
 def test_shared_wiring_pr_selects_every_area(tmp_path, monkeypatch):
     values, _ = select_areas("pull_request", ["shared-root"], tmp_path, monkeypatch)
     assert all(values[area] == "true" for area in ("backend", "data", "frontend", "lint", "infrastructure"))
-    assert len(values["pulumi-matrix"]) == 7
+    assert len(values["pulumi-matrix"]) == 9
 
 
 def test_reranker_environment_checks_run_without_a_merged_pr_gate():

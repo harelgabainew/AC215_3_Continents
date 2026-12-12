@@ -1,6 +1,7 @@
 """Source and calculation questions for the pinned two-stage Jev protocol."""
 
 import json
+import re
 from itertools import combinations
 
 from antagonist_ml.catalog import CATALOG, ROOT
@@ -27,6 +28,11 @@ CALCULATIONS["prior_year_level"] = dict(
 CALCULATIONS["unsupported"] = dict(
     form="other", view0="level", view1="level", aggregation="other"
 )
+for _form in ("range_high", "range_low"):
+    for _view in ("level", "yoy"):
+        CALCULATIONS[f"{_form}_{_view}"] = dict(
+            form=_form, view0=_view, view1="level", aggregation="observation"
+        )
 
 
 def catalog():
@@ -40,6 +46,8 @@ def choice(instructions, options):
 
 
 def build_request(text, candidate_context, reference_date, time_zone="UTC"):
+    # A routing hint exposes existing range operations; it never selects a verdict.
+    range_hint = bool(re.search(r"\b(?:highest|lowest)\b", text, re.IGNORECASE))
     metadata = {}
     for row in candidate_context:
         sid = row["series_id"]
@@ -232,6 +240,8 @@ def build_request(text, candidate_context, reference_date, time_zone="UTC"):
     descriptions = {}
     for name, mapping in CALCULATIONS.items():
         form, view = (mapping["form"], mapping["view0"])
+        if form.startswith("range_") and not range_hint:
+            continue
         descriptions[name] = {
             "form": form,
             "interpretation": {
@@ -239,6 +249,8 @@ def build_request(text, candidate_context, reference_date, time_zone="UTC"):
                 "cross": "Compare two different metrics at ONE stated period; no numeric difference amount.",
                 "value": "Compare a metric at ONE stated period with a number, zero/sign or binary value.",
                 "change": "Calculate an amount of change between a baseline and target, then compare its magnitude with a number.",
+                "range_high": "The target is the highest value across every observation in a bounded interval, not just higher than the starting value.",
+                "range_low": "The target is the lowest value across every observation in a bounded interval, not just lower than the starting value.",
                 "other": "Cannot preserve the complete claim with a supported calculation.",
             }[form],
             "metric_reading": {
@@ -279,4 +291,37 @@ def build_request(text, candidate_context, reference_date, time_zone="UTC"):
             "unresolved": "No first metric was selected.",
         },
     )
+    if range_hint:
+        questions["scope"]["criteria"]["single"] += " Includes a bounded highest/lowest assertion."
+        questions["scope"]["criteria"]["continuous"] = (
+            "Requires a continuously monotonic path (e.g. increased every month); "
+            "a highest/lowest value within a bounded interval is single, not continuous."
+        )
+        questions["calculation"]["instructions"] += (
+            " Highest/lowest requires range_high/range_low over the whole interval. "
+            "Never replace it with an endpoint comparison or discard an additional amount. "
+            "An all-time record without a bounded interval is unsupported."
+        )
+        questions["comparison_target"]["instructions"] += (
+            " For a range, identify the period described as highest/lowest; the other "
+            "period is the interval boundary. In 'in August, highest since May', August "
+            "is the target even though it is mentioned first."
+        )
+        questions["range_bounds"] = choice(
+            "Does the source include or exclude the starting observation in its range? "
+            "Use inclusive for an explicitly inclusive interval (including its start, "
+            "or from X through Y); exclusive for explicitly after/excluding its start. "
+            "Bare 'since' without clarification is unresolved. Never infer missing "
+            "years or a publication date from the reference clock.",
+            {"inclusive": "Include the starting observation.",
+             "exclusive": "Begin with the observation immediately after the stated start.",
+             "unresolved": "The interval boundary is unclear or not applicable."},
+        )
+        questions["range_ties"] = choice(
+            "For ordinary highest/lowest, ties are allowed. Choose strict only if the "
+            "source explicitly requires strictly above/below every earlier value; "
+            "do not infer strictness from highest/lowest alone.",
+            {"allowed": "Equal extrema count.", "strict": "Must be strictly above/below every earlier value.",
+             "unresolved": "Tie semantics are unresolved or not applicable."},
+        )
     return {"state": state, "questions": questions}

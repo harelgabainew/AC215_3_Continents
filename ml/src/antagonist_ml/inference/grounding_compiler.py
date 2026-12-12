@@ -9,7 +9,11 @@ from datetime import date
 
 from antagonist_contracts import ClaimSpec, VerificationMetric
 from antagonist_ml.catalog import CATALOG
-from antagonist_ml.inference.check_periods import observation_day, required_observations
+from antagonist_ml.inference.check_periods import (
+    observation_day,
+    range_periods,
+    required_observations,
+)
 from antagonist_ml.inference.time_resolution import observation_date, resolve_period
 from antagonist_ml.periods import ANNUAL_MEAN
 
@@ -17,7 +21,7 @@ from . import jev_questions as v3
 from .check_construction import make_check, period, shift
 from .model_extraction import decode_extraction
 
-VERSION = "jev-separated-layers-v2-last-month"
+VERSION = "jev-separated-layers-v3-bounded-ranges"
 
 
 def decode(payload, request):
@@ -134,6 +138,11 @@ def compile_frame(frame, request):
         "used_components"
     ]
     form = pick("form")
+    is_range = form in {"range_high", "range_low"}
+    if "range_bounds" in d and not is_range:
+        return {"status": "unsupported_calculation", "reason": "range_calculation_required", "claim": None}
+    if is_range:
+        required += ["comparison_target", "range_bounds", "range_ties"]
     if (
         form in ("compare", "cross")
         and pick("aggregation") != "year_over_year_endpoints"
@@ -220,6 +229,35 @@ def compile_frame(frame, request):
             "calendar_notes": [],
         }
     periods = [normalize_period(p, {**meta, "id": sid}) for p in stated]
+    if is_range:
+        if (pick("period_count") != "two" or len(periods) != 2
+                or pick("comparison_target") not in {"p0", "p1"}):
+            return {"status": "unresolved_selection", "reason": "range periods", "claim": None}
+        if pick("range_bounds") not in {"inclusive", "exclusive"}:
+            return {"status": "unresolved_selection", "reason": "range boundary", "claim": None}
+        if pick("range_ties") not in {"allowed", "strict"}:
+            return {"status": "unresolved_selection", "reason": "range ties", "claim": None}
+        if (e["quantity"] is not None or e["scale"] != "1" or len(left.series) != 1
+                or left.magnitude):
+            return {"status": "unresolved_selection", "reason": "range measure or amount", "claim": None}
+        if pick("comparison_target") == "p0":
+            periods.reverse()
+        check = make_check(form, left, None, periods,
+                           "higher" if form == "range_high" else "lower")
+        check.range_ties = pick("range_ties")
+        # Reuse the existing calendar and 120-period bound before expanding data.
+        try:
+            interval = range_periods(check, CATALOG["series"])
+            if pick("range_bounds") == "exclusive":
+                check.periods = [interval[1], interval[-1]]
+                range_periods(check, CATALOG["series"])
+        except ValueError:
+            return {"status": "unsupported_calculation", "reason": "range calendar", "claim": None}
+        claim = ClaimSpec(**base, verification_check=check, operator=check.operator,
+                          period_a=observation_day(sid, check.periods[0], CATALOG["series"]),
+                          period_b=observation_day(sid, check.periods[-1], CATALOG["series"]))
+        return {"status": "constructed", "claim": claim.model_dump(mode="json"),
+                "weak_fields": weak, "calendar_notes": []}
     if (
         form in ("compare", "cross")
         and pick("aggregation") != "year_over_year_endpoints"

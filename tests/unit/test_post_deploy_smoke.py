@@ -91,7 +91,7 @@ def servers():
 
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
-    for name in ("WEB_URL", "API_URL", "RAG_URL", "ERE_URL", "SMOKE_TIMEOUT", "RAG_ID_TOKEN", "ERE_ID_TOKEN"):
+    for name in ("WEB_URL", "WEB_API_URL", "API_URL", "RAG_URL", "ERE_URL", "SMOKE_TIMEOUT", "RAG_ID_TOKEN", "ERE_ID_TOKEN"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("RAG_ID_TOKEN", TOKEN)
     monkeypatch.setenv("ERE_ID_TOKEN", ERE_TOKEN)
@@ -152,6 +152,30 @@ def test_web_api_base_url_mismatch_fails(servers, capsys):
     assert code == 1
     assert "FAIL web: GET /app-config.json" in out
     assert "apiBaseUrl" in out
+
+
+@pytest.mark.parametrize("source", ["argument", "environment"])
+def test_web_cutover_keeps_cloud_run_api_checks(servers, capsys, monkeypatch, source):
+    main, ere = servers
+    gke = "https://gke.example"
+    main.route("GET", "/app-config.json", (200, {}, json.dumps(good_config(gke))))
+    args = all_args(main, ere, "web,api")
+    if source == "argument":
+        args += ["--web-api-url", gke + "/"]
+    else:
+        monkeypatch.setenv("WEB_API_URL", gke + "/")
+    code, out = run(capsys, *args)
+    assert code == 0, out
+    assert "SUMMARY: 6 passed, 0 failed, 0 skipped" in out
+    assert any(path == "/api/v1/health" for _, path, _ in main.requests)
+
+
+def test_web_cutover_still_rejects_wrong_config(servers, capsys):
+    main, ere = servers
+    code, out = run(capsys, *all_args(main, ere, "web,api"), "--web-api-url", "https://gke.example")
+    assert code == 1
+    assert "FAIL web: GET /app-config.json" in out
+    assert out.count("PASS api:") == 4
 
 
 def test_web_trailing_slash_is_normalized(servers, capsys):

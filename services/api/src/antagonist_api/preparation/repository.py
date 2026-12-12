@@ -614,11 +614,14 @@ class PreparationRepository:
                     value["analysis"] = checked.model_dump(mode="json")
             complete = expected <= value["usable_receipts"].keys()
             fully_ready = value["result"]["status"] == "ready"
+            from .evidence_first import unresolved
+            recovery_unresolved = value.get("recovery_attempted") and unresolved(value.get("analysis"))
+            retained_evidence = value.get("recovery_attempted") and (value.get("analysis") or {}).get("claim_results")
             value.update(
                 status="completed"
-                if complete and fully_ready and error is None
+                if complete and fully_ready and error is None and not recovery_unresolved
                 else "partial_evidence"
-                if value["usable_receipts"]
+                if value["usable_receipts"] or retained_evidence
                 else "failed",
                 lease=None,
                 error=error,

@@ -55,6 +55,12 @@ def ground(query, candidates, context, argument, node, resolved, call):
                 "none": "No two-operand comparison or target unresolved.",
             },
         )
+        if "range_bounds" in request["questions"]:
+            q["instructions"] += (
+                " For highest/lowest, the TARGET is the period carrying that description; "
+                "the other period starts the interval. In 'in August, highest since May', "
+                "August is the target (first mention). Keep source mention order."
+            )
         check = {"state": second["state"], "questions": {"comparison_target": q}}
         correction = call(check, "role_check")
         picked(correction, check)
