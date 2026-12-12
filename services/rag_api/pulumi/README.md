@@ -44,12 +44,24 @@ for the approved v1 model, build command, state access and rollback gates.
 
 ## Automatic reranker releases (optional)
 
+December 12, 2026 release correction: the live service was still using the
+December 2 image override even after the data stack built a patched image.
+`Pulumi.dev.yaml` now follows the data stack's immutable image and retains
+`rerankerMode: active` and the existing release URI. The confirmed live release
+at inspection was `cross-encoder-c870529a20a52977`, manifest
+`44c8d0b344fb5fc5efa329214ce43c824f97e55aaa3f143a25802b32c9fcd004`.
+Check that both Cloud Run and GKE load the confirmed pointer after rollout,
+and inspect the deployed OS packages; a green deployment alone did not expose
+the stale image. There is no baked v1 fallback in the normal data image: a failed
+release load remains visible and can leave retrieval using its original order.
+The historical model-image restoration option above is still supported.
+
 December 2, 2026: `Pulumi.dev.yaml` sets it to
 `gs://the-antagonist-513806-reranker-releases` (created by the reranker stack's
 Pulumi update 4), with `imageDigest` moved to an image that contains the release
 loader and the same v1 checkpoint. It takes effect when CI deploys this stack.
-No release has been published yet, so instances report `error_type: not_found`
-and keep the baked model until the pipeline publishes one.
+At that date no release had been published, so instances reported
+`error_type: not_found` and kept the baked model until the pipeline published one.
 
 Set `rerankerReleaseUri` (`gs://BUCKET` or `gs://BUCKET/PREFIX`, no trailing
 slash) to let the service load reranker weights that the training pipeline

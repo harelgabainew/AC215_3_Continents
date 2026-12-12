@@ -20,7 +20,11 @@ error alert and two disabled Cloud Run Discussion policies. None covered GKE.
 The existing email notification channel was enabled. The local two-policy GKE
 preview was blocked by `secretmanager.versions.access`: the application Pulumi
 program reads live provider secret versions even during a targeted preview.
-**No GKE alerts were deployed by this change and no delivery test was sent.**
+That local preview applied nothing. The subsequent authorized release used the
+existing GitHub deployment identity: [GKE release c502e05c](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49010767545)
+passed, and a direct Cloud Monitoring read confirmed both GKE policies enabled
+and attached to the existing enabled email channel. No email delivery test was
+sent; policy activation and end-to-end email receipt are separate evidence.
 
 With the existing authorized deployment identity, preview only the policies:
 

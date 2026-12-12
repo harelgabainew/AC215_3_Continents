@@ -7,11 +7,12 @@ config:
   # keep one instance warm until January 4, 2027. Cold starts measured 50 to 62 s
   # outlast the API's 60 s RAG timeout, so set minInstances: 1 again before the
   # site goes back to Cloud Run. See README.md, Operations and cost.
-  # Same original verified checkpoint (manifest and version below) rebuilt with
-  # the cloudrun-reranker target from main 72683ba, which adds the reranker
-  # release loader; tag reranker-release-72683ba, December 2, 2026. Replaces the
-  # reviewed MS4 image sha256:7b4aa74d8c6a3c4e7433ee286bd59cbdb6f1f00734bc1105bedf5db6b2d79977.
-  antagonist-rag:imageDigest: us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:66573681589fa2310779924841c7d75a22e2436abbabfebfad9073fb760d4c34
+  # December 12 release correction: follow the data stack's fresh immutable
+  # image so code and OS security updates reach Cloud Run and GKE. The December
+  # 2 baked-model pin (66573681..., from main 72683ba) prevented those updates.
+  # The active model now comes from the confirmed pipeline release below;
+  # /ready must report that release as available after deployment. Historical
+  # baked v1 provenance remains in Git and the December 2 handoff documentation.
   # active applies the reranker's order (the baked v1 model, or a pipeline
   # release once one loads). Changed from shadow on December 2, 2026 at the
   # request of the operator of GitHub account pamelafahimhlaing, so the first
@@ -19,8 +20,6 @@ config:
   # recorded team decision, and not the runbook's same-policy parity gate for
   # active; set shadow to record the model's order without applying it.
   antagonist-rag:rerankerMode: active
-  antagonist-rag:rerankerManifestSha256: a2bb6c11462ecee6cf96f3e23c8d97f9661f30a2a2e56a6c554dc72c5c5f47d1
-  antagonist-rag:rerankerModelVersion: cross-encoder-16cd8f0835fdc919
   # Releases published by the reranker pipeline (experiments/pam/reranker-vertex-ai,
   # output releasesRoot); each new instance loads current.json once at startup.
   antagonist-rag:rerankerReleaseUri: gs://the-antagonist-513806-reranker-releases
