@@ -42,7 +42,9 @@ Smoke checks reject unauthenticated access but do not replace signed-in checks.
 Relevant changes under the reranker package, frozen data/retrieval inputs,
 ML/contracts, catalog/chunking or RAG preprocessing trigger `Train and publish
 reranker` on main. Documentation, evidence and tests alone do not spend training
-compute. Existing Pulumi builds and pins CPU/GPU images and deploys the full
+compute. Workflow-only edits run CI without starting training; manual dispatch
+can exercise orchestration. The catalog schema/fingerprint helper is included
+because the trainer imports it through the catalog loader. Existing Pulumi builds and pins CPU/GPU images and deploys the full
 pipeline. The workflow submits the deployed Scheduler request to Vertex, labelled
 with the source commit; retrying the workflow resumes its deterministic job ID.
 

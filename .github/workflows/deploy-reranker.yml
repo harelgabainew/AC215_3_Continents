@@ -14,11 +14,12 @@ on:
       - 'configs/catalog.yaml'
       - 'configs/chunking_policy.yaml'
       - 'configs/fred_catalog.json'
+      - 'configs/fred_catalog_schema.py'
       - 'services/rag_api/catalog.py'
       - 'services/rag_api/chunking.py'
       - 'services/rag_api/cleaning.py'
       - 'scripts/run_reranker_pipeline.py'
-      - '.github/workflows/deploy-reranker.yml'
+      # Workflow-only edits run CI; dispatch manually to exercise orchestration.
       - '!**/*.md'
       - '!**/evidence/**'
       - '!**/tests/**'

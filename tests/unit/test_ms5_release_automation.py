@@ -126,3 +126,15 @@ def test_gke_deploy_waits_before_pulumi_and_training_does_not_run_on_prs():
     assert "pull_request" not in training["on"]
     assert training["jobs"]["train"]["needs"] == "pipeline"
     assert workflow("sync-gke-reranker.yml")["on"]["schedule"]
+
+
+def test_training_triggers_include_transitive_catalog_code_without_retraining_for_evidence():
+    paths = workflow("deploy-reranker.yml")["on"]["push"]["paths"]
+    for changed in ("configs/fred_catalog_schema.py", "configs/fred_catalog.json",
+                    "experiments/harel/semantic-grounding-2026-10/data/development.jsonl",
+                    "experiments/pam/reranker-vertex-ai/train_reranker.py"):
+        assert selected(changed, paths), changed
+    for changed in (".github/workflows/deploy-reranker.yml", "docs/milestones/ms5/README.md",
+                    "experiments/pam/reranker-vertex-ai/tests/test_training.py",
+                    "experiments/pam/reranker-vertex-ai/evidence/vertex/receipt.json"):
+        assert not selected(changed, paths), changed

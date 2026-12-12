@@ -7,7 +7,7 @@ They do not establish completion of the course video, blog, forms or submission.
 | Requirement | Implementation | Verification status |
 |---|---|---|
 | Backend coverage at least 70% | CI gate, combiner defaults, local recipe | Main CI passed: 93.18%; 60% fails and exactly 70% passes boundary tests |
-| API integration on every PR | Browser -> Nginx -> actual FastAPI/ERE, recorded providers | PR #51 and main passed; Markdown-only PRs are included by the workflow |
+| API integration on every PR | Browser -> Nginx -> actual FastAPI/ERE, recorded providers | PR #51, main and the initial documentation/evidence-only revision of PR #52 passed |
 | Separate training tests in CI | Locked CPU Docker job and reranker Pulumi matrix | 72 pipeline/package tests and two mock infrastructure tests passed locally and in CI |
 | Main releases deploy to GKE | Wait for exact-SHA full CI and applicable service deployments | Automatic main-push deployment and live readiness checks passed |
 | Code/data-triggered training and model refresh | Existing full Vertex pipeline; confirmed publication and GKE manifest checks | Strict positive MRR@5 threshold unchanged; cloud automation receipt pending |

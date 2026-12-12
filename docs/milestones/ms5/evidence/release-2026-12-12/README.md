@@ -42,6 +42,11 @@ Main `9c6d922a262397992a535ad139666f2d236da3ce` was merged in
 - [Backend coverage](automation-coverage.json) is 5,342/5,733 lines, **93.18%**;
   the enforced minimum is now **70%**. Coverage itself is unchanged from the
   pre-change baseline; this release strengthens enforcement.
+- [Documentation/evidence-only PR check](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399)
+  passed at `b86cb8ab`. API integration ran and passed even though backend,
+  training and infrastructure suites were skipped by their area filters.
+  [Receipt](documentation-pr-ci.json). Later commits on PR #52 add a catalog
+  trigger correction; this receipt specifically describes its initial docs-only revision.
 - [Automatic GKE deployment](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443310)
   ran on the main push after exact-commit CI. Pulumi and rollout, health,
   authentication-boundary, CORS, RAG and ERE checks passed.

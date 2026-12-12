@@ -8292,6 +8292,13 @@
       "bytes": 2295
     },
     {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/documentation-pr-ci.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "19bf8c5dfd38ad839f692b7a26eaa1bddcd05134d9999dee67b23c1b4aa5bfa8",
+      "bytes": 4512
+    },
+    {
       "path": "docs/milestones/ms5/evidence/release-2026-12-12/gke-after-release.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
