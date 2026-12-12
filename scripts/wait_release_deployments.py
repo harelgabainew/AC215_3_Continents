@@ -1,7 +1,7 @@
 """Wait for exact-commit service deployments before GKE copies their images.
 
-Read the existing push filters instead of maintaining a second path list.
-Missing, failed, cancelled or stale dependencies never authorize a rollout.
+Read the existing push filters and changes since the last successful GKE release.
+Dispatch missing current-main dependencies; failed or stale runs never authorize rollout.
 """
 
 import argparse
@@ -67,7 +67,7 @@ def expected_workflows(changed, root=ROOT):
     return expected
 
 
-def dependencies_ready(runs, expected, sha):
+def latest_service_runs(runs, sha):
     latest = {}
     for run in runs:
         filename = run.get("path", "").split("@", 1)[0].rsplit("/", 1)[-1]
@@ -77,6 +77,11 @@ def dependencies_ready(runs, expected, sha):
             continue
         if filename not in latest or (run["id"], run.get("run_attempt", 1)) > (latest[filename]["id"], latest[filename].get("run_attempt", 1)):
             latest[filename] = run
+    return latest
+
+
+def dependencies_ready(runs, expected, sha):
+    latest = latest_service_runs(runs, sha)
     # Also wait for actual same-SHA manual/extra deployments, even if not predicted.
     waiting = set(expected) - latest.keys()
     for filename, run in latest.items():
@@ -87,29 +92,61 @@ def dependencies_ready(runs, expected, sha):
     return sorted(waiting)
 
 
+def release_base(runs, is_ancestor):
+    """A superseded, failed or unrelated run cannot advance the release baseline."""
+    for run in sorted(runs, key=lambda row: (row.get("updated_at", ""), row["id"]), reverse=True):
+        sha = run.get("head_sha", "")
+        if (run.get("head_branch") == "main" and run.get("event") in {"push", "workflow_dispatch"}
+                and run.get("status") == "completed" and run.get("conclusion") == "success"
+                and re.fullmatch(r"[a-f0-9]{40}", sha) and is_ancestor(sha)):
+            return sha
+    return None
+
+
+def missing_dispatches(runs, expected, sha, dispatched):
+    # The caller checks current-main CI before dispatching this fixed allowlist.
+    if not expected <= set(DEPENDENCIES):
+        raise ValueError("Unexpected deployment workflow")
+    dependencies_ready(runs, expected, sha)  # Existing failures require investigation, not blind retries.
+    return sorted(expected - latest_service_runs(runs, sha).keys() - dispatched)
+
+
+def changes_since(before, sha, root=ROOT):
+    command = ["git", "diff", "--name-only", "--no-renames", before, sha] if before else ["git", "ls-files"]
+    return subprocess.check_output(command, cwd=root, text=True).splitlines()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wait-seconds", type=int, default=7200)
-    parser.add_argument("--before", default=os.environ.get("BEFORE", ""))
     args = parser.parse_args()
     sha, repository, token = (os.environ[key] for key in ("GITHUB_SHA", "GITHUB_REPOSITORY", "GH_TOKEN"))
     if os.environ.get("GITHUB_REF") != "refs/heads/main":
         raise SystemExit("GKE releases must run on main")
-    before = args.before
-    if not before or before == "0" * 40:
-        before = subprocess.check_output(["git", "rev-parse", sha + "^"], cwd=ROOT, text=True).strip()
-    if not re.fullmatch(r"[a-f0-9]{40}", before):
-        raise ValueError("Invalid before SHA")
-    changed = subprocess.check_output(["git", "diff", "--name-only", "--no-renames", before, sha], cwd=ROOT, text=True).splitlines()
+    def fetch(path, body=None):
+        request = Request("https://api.github.com" + path,
+                          data=json.dumps(body).encode() if body is not None else None,
+                          headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                                   "Content-Type": "application/json"})
+        with urlopen(request, timeout=30) as response:
+            raw = response.read()
+            return json.loads(raw) if raw else {}
+
+    def is_ancestor(candidate):
+        return subprocess.run(["git", "merge-base", "--is-ancestor", candidate, sha], cwd=ROOT,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+
+    history = fetch(f"/repos/{repository}/actions/workflows/deploy-gke-apps.yml/runs?branch=main&status=success&per_page=100")
+    before = release_base(history["workflow_runs"], is_ancestor)
+    # No known deployed ancestor: reconcile all tracked inputs instead of silently
+    # assuming the parent commit was deployed. This also covers rewritten history.
+    changed = changes_since(before, sha)
     expected = expected_workflows(changed)
+    print("Release baseline: " + (before or "none; reconcile all tracked inputs"), flush=True)
     print("Required service deployments: " + ", ".join(sorted(expected)), flush=True)
 
-    def fetch(path):
-        request = Request("https://api.github.com" + path, headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"})
-        with urlopen(request, timeout=30) as response:
-            return json.load(response)
-
     deadline = time.monotonic() + args.wait_seconds
+    dispatched = set()
     while True:
         ci_ready = readiness(fetch, repository, sha)
         query = urlencode({"head_sha": sha, "branch": "main", "per_page": 100})
@@ -117,6 +154,14 @@ def main():
         if result.get("total_count", 0) > 100:
             raise ValueError("Too many release runs to safely evaluate one page")
         waiting = dependencies_ready(result["workflow_runs"], expected, sha)
+        if ci_ready:
+            for workflow in missing_dispatches(result["workflow_runs"], expected, sha, dispatched):
+                # Refuse a newly superseded coordinator before dispatching a main release.
+                if not readiness(fetch, repository, sha):
+                    break
+                fetch(f"/repos/{repository}/actions/workflows/{workflow}/dispatches", {"ref": "main"})
+                dispatched.add(workflow)
+                print("Dispatched missing current-main dependency: " + workflow, flush=True)
         if ci_ready and not waiting:
             break
         if time.monotonic() >= deadline:

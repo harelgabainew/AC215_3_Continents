@@ -24,6 +24,12 @@ jobs:
   dependencies:
     runs-on: ubuntu-latest
     timeout-minutes: 125
+    concurrency:
+      group: gke-release-dependencies-${{ github.sha }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      actions: write # Dispatch only missing, allowlisted current-main deployments.
     outputs:
       ingest: ${{ steps.wait.outputs.ingest }}
     steps:
@@ -38,7 +44,6 @@ jobs:
         id: wait
         env:
           GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ github.event.before }}
           FORCE_INGEST: ${{ inputs.ingest }}
         run: python -m scripts.wait_release_deployments
   apps:
