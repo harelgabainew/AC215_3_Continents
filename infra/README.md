@@ -40,6 +40,12 @@ selector/verdict Makefile targets have been removed.
 [Firebase auth](../services/auth/pulumi/README.md),
 [API](../services/api/pulumi/README.md) and
 [Firebase Hosting](../apps/pulumi/README.md).
+
+**Proposed · December 11, 2026.** A side-by-side GKE Autopilot copy of the API,
+Discussion worker, Chroma, RAG and ERE is defined in [infra/gke](gke/pulumi/README.md)
+(cluster) and [infra/gke-apps](gke-apps/pulumi/README.md) (workloads), deployed by the
+manual **Deploy GKE** and **Deploy GKE apps** workflows. The site calls it only while
+the Hosting stack's `apiUrlOverride` is set; otherwise users stay on Cloud Run.
 The [November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 observed these deployments, a live factual API result, sign-in/readiness in the
 hosted browser and correlated API/RAG Cloud Logging entries. These are dated

@@ -23,6 +23,20 @@ const gcpConfig = new pulumi.Config("gcp");
 const project = gcpConfig.require("project");
 
 const config = new pulumi.Config();
+// Optional: serve another API origin instead of the API stack's URL, e.g. the
+// GKE copy's (infra/gke-apps). Remove it to serve the API stack's URL again.
+const apiUrlOverride = config.get("apiUrlOverride");
+if (apiUrlOverride !== undefined) {
+    let parsed;
+    try {
+        parsed = new URL(apiUrlOverride);
+    } catch {
+        throw new pulumi.RunError(`apiUrlOverride must be an https:// origin, not ${JSON.stringify(apiUrlOverride)}.`);
+    }
+    if (parsed.protocol !== "https:" || parsed.pathname !== "/" || parsed.search || parsed.hash || parsed.username || parsed.password) {
+        throw new pulumi.RunError(`apiUrlOverride must be an https:// origin with no path, not ${JSON.stringify(apiUrlOverride)}.`);
+    }
+}
 // Fully qualified stack names, e.g. `organization/antagonist-auth/dev`.
 const auth = new pulumi.StackReference(config.require("authStack"));
 const api = new pulumi.StackReference(config.require("apiStack"));
@@ -106,7 +120,8 @@ const deployScriptHash = crypto.createHash("sha256").update(fs.readFileSync(depl
 // not blocked as third-party storage. All values are public: the API key only
 // identifies the project to Firebase.
 const firebaseConfig = auth.requireOutput("firebaseConfig");
-const apiUrl = api.requireOutput("url").apply((url) => String(url).replace(/\/+$/, ""));
+const apiUrl = (apiUrlOverride ? pulumi.output(apiUrlOverride) : api.requireOutput("url"))
+    .apply((url) => String(url).replace(/\/+$/, ""));
 const appConfig = pulumi.all([firebaseConfig, apiUrl]).apply(([firebase, apiBaseUrl]) => ({
     apiBaseUrl,
     firebase: {
@@ -160,6 +175,7 @@ const deploy = new command.local.Command(
 exports.url = `https://${siteId}.web.app`;
 exports.altUrl = `https://${siteId}.firebaseapp.com`;
 exports.apiUrl = apiUrl;
+exports.apiUrlSource = apiUrlOverride ? "apiUrlOverride" : "apiStack";
 // Public runtime config, as served at /app-config.json. Not a secret, even if
 // the auth stack marks the API key as one.
 exports.appConfig = pulumi.unsecret(appConfig);

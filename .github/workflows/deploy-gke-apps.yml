@@ -1,0 +1,30 @@
+# Deploys the GKE copy's workloads (infra/gke-apps/pulumi), then optionally runs the GKE
+# ingest job and smoke-checks the GKE API and in-cluster RAG (infra/gke-apps/pulumi/post-deploy.sh).
+# Started by hand only: no push trigger and no production workflow calls it. Run it after a
+# production API or data deploy to move the GKE copy to the same images, with ingest when
+# index inputs changed. It reuses _pulumi-up.yml unchanged; that workflow's concurrency group
+# is per working directory, so this never queues behind or blocks a production deploy.
+name: Deploy GKE apps
+on:
+  workflow_dispatch:
+    inputs:
+      ingest:
+        description: Run the GKE ingest job after deploying (needed after index inputs change)
+        type: boolean
+        default: false
+      smoke:
+        description: Smoke-check the GKE API and in-cluster RAG after deploying
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+jobs:
+  apps:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: infra/gke-apps/pulumi
+      # Both inputs are booleans, so only "true" or "false" reaches the shell.
+      post-deploy: INGEST=${{ inputs.ingest }} SMOKE=${{ inputs.smoke }} bash post-deploy.sh
+    secrets: inherit

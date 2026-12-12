@@ -1,0 +1,17 @@
+{
+  "name": "antagonist-gke-apps-pulumi",
+  "private": true,
+  "description": "Pulumi program for the workloads of the side-by-side GKE copy.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --check rag.js && node --check live.js && node --check identity.js && node --check discussion.js && node --check gateway.js && node --check workload.js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@pulumi/gcp": "^8.41.1",
+    "@pulumi/kubernetes": "^4.35.2",
+    "@pulumi/pulumi": "^3.274.1"
+  }
+}

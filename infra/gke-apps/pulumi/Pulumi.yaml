@@ -1,0 +1,6 @@
+name: antagonist-gke-apps
+description: Workloads of the side-by-side GKE copy (API and Discussion worker so far), with their own Discussion resources and a public Gateway. Reads production; changes none of it.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

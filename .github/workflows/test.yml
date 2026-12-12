@@ -110,6 +110,12 @@ jobs:
             pulumi-infra-ci:
               - 'infra/ci/pulumi/**'
               - '!**/*.md'
+            pulumi-gke:
+              - 'infra/gke/pulumi/**'
+              - '!**/*.md'
+            pulumi-gke-apps:
+              - 'infra/gke-apps/pulumi/**'
+              - '!**/*.md'
             # Ruff and the test-lane check.
             lint-python:
               - '**/*.{py,ipynb}'
@@ -129,7 +135,8 @@ jobs:
           PULUMI = [("api", "services/api/pulumi"), ("rag-api", "services/rag_api/pulumi"),
                     ("data", "services/data/pulumi"), ("auth", "services/auth/pulumi"),
                     ("ere", "services/ere/pulumi"), ("apps", "apps/pulumi"),
-                    ("infra-ci", "infra/ci/pulumi")]
+                    ("infra-ci", "infra/ci/pulumi"), ("gke", "infra/gke/pulumi"),
+                    ("gke-apps", "infra/gke-apps/pulumi")]
           matched = json.loads(os.environ.get("MATCHED") or "[]")
           areas = {name.split("-", 1)[0] for name in matched}
           # Every push (including merges), manual run and shared wiring change runs all.
