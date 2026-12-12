@@ -1,0 +1,18 @@
+# Deploys the GKE foundation stack (VPC, Cloud NAT, node account, Autopilot cluster, namespace).
+# Started by hand only: no push trigger, so a merge never changes the cluster, and no
+# production workflow calls it. It reuses _pulumi-up.yml unchanged; that workflow's
+# concurrency group is per working directory, so this never queues behind or blocks a
+# production deploy.
+name: Deploy GKE foundation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+jobs:
+  gke:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: infra/gke/pulumi
+    secrets: inherit

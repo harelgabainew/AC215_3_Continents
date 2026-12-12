@@ -6,3 +6,6 @@ config:
   gcp:billingProject: the-antagonist-513806
   antagonist-web:authStack: pamelafahimhlaing-gmail-com-org/antagonist-auth/dev
   antagonist-web:apiStack: pamelafahimhlaing-gmail-com-org/antagonist-api/dev
+  # Phase 5 cutover: the site calls the GKE copy (infra/gke-apps gkeUrl). Remove
+  # this line and run `pulumi up` to go back to Cloud Run.
+  antagonist-web:apiUrlOverride: https://antagonist-gke.endpoints.the-antagonist-513806.cloud.goog

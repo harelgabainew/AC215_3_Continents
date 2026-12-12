@@ -1,0 +1,6 @@
+name: antagonist-gke
+description: GKE Autopilot cluster for the side-by-side GKE copy of the backend, on its own VPC. Creates only new resources; no other stack reads or changes them yet.
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm

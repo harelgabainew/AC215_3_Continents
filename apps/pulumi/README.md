@@ -147,6 +147,8 @@ release; nothing is uploaded or released.
   earlier release. This takes effect immediately. The next `pulumi up` that
   changes the site deploys over it.
 - Or check out an older commit and run `pulumi up` here.
+- After a cutover with `apiUrlOverride`, `pulumi config rm apiUrlOverride` and
+  `pulumi up` serve the API stack's URL again. Only `/app-config.json` changes.
 
 ## Configuration
 
@@ -156,6 +158,7 @@ release; nothing is uploaded or released.
 | `gcp:userProjectOverride`, `gcp:billingProject` | `true`, the project | Quota project for user credentials |
 | `authStack` | required | Fully qualified auth stack name; provides `firebaseConfig` |
 | `apiStack` | required | Fully qualified API stack name; provides `url` |
+| `apiUrlOverride` | unset | An `https://` origin the site calls instead of the API stack's `url`, such as the GKE copy's `gkeUrl` ([infra/gke-apps](../../infra/gke-apps/pulumi/README.md)) |
 | `siteId` | the project ID | Existing Hosting site (the default site's ID is the project ID) |
 | `webDir` | `../web` | The `apps/web` directory, relative to this one |
 
@@ -163,6 +166,7 @@ Outputs:
 
 - `url` and `altUrl`: `https://<site>.web.app` and `https://<site>.firebaseapp.com`;
 - `apiUrl`: the API URL the site calls;
+- `apiUrlSource`: `apiStack`, or `apiUrlOverride` while the override is set;
 - `appConfig`: the served `/app-config.json`;
 - `release`: the Hosting release name, e.g. `sites/<site>/releases/<id>`.
 

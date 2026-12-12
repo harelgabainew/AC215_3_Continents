@@ -1,0 +1,17 @@
+{
+  "name": "antagonist-gke-pulumi",
+  "private": true,
+  "description": "Pulumi program for the GKE Autopilot cluster of the side-by-side GKE copy, on its own VPC.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --check index.js && node --check network.js && node --check cluster.js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@pulumi/gcp": "^8.41.1",
+    "@pulumi/kubernetes": "^4.35.2",
+    "@pulumi/pulumi": "^3.274.1"
+  }
+}

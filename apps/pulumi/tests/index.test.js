@@ -228,6 +228,31 @@ test("configuration errors fail before any resource is created", async () => {
     assert.equal(missingLock.registrations.filter((item) => item.type === "command:local:Command").length, 0);
 });
 
+test("apiUrlOverride replaces the API stack's url in app-config, redeploying without a rebuild", async () => {
+    const web = makeWeb("override");
+    const config = { ...baseConfig, "antagonist-web:webDir": web.dir };
+    const base = await run(config);
+    assert.equal(base.outputs.apiUrlSource, "apiStack");
+    const result = await run({ ...config, "antagonist-web:apiUrlOverride": "https://gke.example.cloud.goog/" });
+    assert.equal(result.error, undefined);
+    assert.equal(result.outputs.apiUrl, "https://gke.example.cloud.goog");
+    assert.equal(result.outputs.apiUrlSource, "apiUrlOverride");
+    assert.equal(result.outputs.appConfig.apiBaseUrl, "https://gke.example.cloud.goog");
+    assert.equal(JSON.parse(result.byName("deploy").inputs.environment.APP_CONFIG).apiBaseUrl, "https://gke.example.cloud.goog");
+    assert.deepEqual(result.outputs.appConfig.firebase, base.outputs.appConfig.firebase);
+    assert.deepEqual(result.byName("build").inputs.triggers, base.byName("build").inputs.triggers);
+    assert.notDeepEqual(result.byName("deploy").inputs.triggers, base.byName("deploy").inputs.triggers);
+});
+
+test("an apiUrlOverride that is not an https origin fails before any resource is created", async () => {
+    const web = makeWeb("override-errors");
+    for (const value of ["http://gke.example.cloud.goog", "https://gke.example.cloud.goog/api", "https://gke.example.cloud.goog/?a=1", "gke.example.cloud.goog", ""]) {
+        const result = await run({ ...baseConfig, "antagonist-web:webDir": web.dir, "antagonist-web:apiUrlOverride": value });
+        assert.match(result.error || "", /apiUrlOverride must be an https:\/\/ origin/, value);
+        assert.equal(result.registrations.length, 0, value);
+    }
+});
+
 test("old Node.js versions only warn", async () => {
     const web = makeWeb("node-version");
     const config = { ...baseConfig, "antagonist-web:webDir": web.dir };
