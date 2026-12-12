@@ -9,6 +9,7 @@ import base64
 import json
 import os
 import re
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -17,7 +18,7 @@ from urllib.request import Request, urlopen
 
 
 def command_json(*args):
-    return json.loads(subprocess.check_output(args, text=True))
+    return json.loads(subprocess.check_output([shutil.which(args[0]) or args[0], *args[1:]], text=True))
 
 
 def pipeline_request(scheduler, project, region, sha):
@@ -35,7 +36,7 @@ def pipeline_request(scheduler, project, region, sha):
 
 
 def request(method, url, body=None):
-    token = subprocess.check_output(["gcloud", "auth", "print-access-token"], text=True).strip()
+    token = subprocess.check_output([shutil.which("gcloud") or "gcloud", "auth", "print-access-token"], text=True).strip()
     req = Request(url, data=json.dumps(body).encode() if body is not None else None,
                   headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}, method=method)
     with urlopen(req, timeout=60) as response:

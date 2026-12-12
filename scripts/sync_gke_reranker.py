@@ -7,13 +7,15 @@ Vertex publications. It never trains, changes thresholds or rewrites pointers.
 import argparse
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
 
 def run(*args):
-    return subprocess.check_output(args, text=True)
+    return subprocess.check_output([shutil.which(args[0]) or args[0], *args[1:]], text=True)
 
 
 def release_identity(pointer):
@@ -82,7 +84,10 @@ def main():
 
     def rollout(digest):
         patch = {"spec": {"template": {"metadata": {"annotations": {"antagonist/model-manifest": digest}}}}}
-        run("kubectl", "-n", args.namespace, "patch", "deployment", "rag", "--type=merge", "-p", json.dumps(patch))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "patch.json"
+            path.write_text(json.dumps(patch), encoding="utf-8")
+            run("kubectl", "-n", args.namespace, "patch", "deployment", "rag", "--type=merge", "--patch-file", str(path))
         print(run("kubectl", "-n", args.namespace, "rollout", "status", "deployment/rag", "--timeout=15m"), flush=True)
 
     result = synchronize(lambda: read_json("current.json"), lambda job: read_json("published/" + job + ".json"), read_ready, rollout)

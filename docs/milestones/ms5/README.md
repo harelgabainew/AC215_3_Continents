@@ -11,10 +11,11 @@ They do not establish completion of the course video, blog, forms or submission.
 | Separate training tests in CI | Locked CPU Docker job and reranker Pulumi matrix | Initial local: 72 pipeline/package tests and two mock infrastructure tests pass |
 | Main releases deploy to GKE | Wait for exact-SHA full CI and applicable service deployments | Automatic cloud receipt pending publication |
 | Code/data-triggered training and model refresh | Existing full Vertex pipeline; confirmed publication and GKE manifest checks | Strict positive MRR@5 threshold unchanged; cloud automation receipt pending |
-| Scaling and authenticated Claim/Discussion | Bounded live demonstration and hosted checks | In progress; receipts added after observation |
+| Scaling and authenticated Claim/Discussion | Bounded live demonstration and hosted checks | Scaling and Claim baseline passed; Discussion final report in progress |
 | Actual deployment and coverage gaps | Runbook and dated untested-code inventory | Baseline main 264d50c4, December 12 |
 
-See the [release runbook](../../../infra/runbooks/ms5-release-automation.md) and
+See the [live baseline evidence](evidence/release-2026-12-12/README.md),
+[release runbook](../../../infra/runbooks/ms5-release-automation.md) and
 [coverage gaps](UNTESTED_CODE.md). The hosted website uses GKE: API, worker, Chroma,
 RAG and ERE in namespace `antagonist`, with active reranking. Cloud Run remains
 the image/configuration source read by the GKE Pulumi stack.
