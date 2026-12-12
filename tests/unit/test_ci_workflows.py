@@ -55,7 +55,7 @@ def test_main_ci_pushes_have_no_path_filter():
 def test_pushes_and_manual_runs_select_every_area(event, extra, tmp_path, monkeypatch):
     values, summary = select_areas(event, [], tmp_path, monkeypatch, **extra)
     assert all(values[area] == "true" for area in ("backend", "data", "frontend", "lint", "infrastructure"))
-    assert len(values["pulumi-matrix"]) == 9
+    assert len(values["pulumi-matrix"]) == 10
     assert values["skipped"] == ""
     assert "skipped" not in summary
 
@@ -66,6 +66,7 @@ def test_pushes_and_manual_runs_select_every_area(event, extra, tmp_path, monkey
     (["pulumi-data"], {"infrastructure"}, ["services/data/pulumi"]),
     (["pulumi-gke"], {"infrastructure"}, ["infra/gke/pulumi"]),
     (["pulumi-gke-apps"], {"infrastructure"}, ["infra/gke-apps/pulumi"]),
+    (["pulumi-reranker"], {"infrastructure"}, ["experiments/pam/reranker-vertex-ai/pulumi"]),
     ([], set(), []),  # Markdown-only PR; its push still runs everything.
 ])
 def test_pr_area_filters_remain_scoped(matched, enabled, programs, tmp_path, monkeypatch):
@@ -78,7 +79,7 @@ def test_pr_area_filters_remain_scoped(matched, enabled, programs, tmp_path, mon
 def test_shared_wiring_pr_selects_every_area(tmp_path, monkeypatch):
     values, _ = select_areas("pull_request", ["shared-root"], tmp_path, monkeypatch)
     assert all(values[area] == "true" for area in ("backend", "data", "frontend", "lint", "infrastructure"))
-    assert len(values["pulumi-matrix"]) == 9
+    assert len(values["pulumi-matrix"]) == 10
 
 
 def test_reranker_environment_checks_run_without_a_merged_pr_gate():
@@ -94,5 +95,7 @@ def test_coverage_and_browser_checks_still_feed_the_final_gate():
     jobs = workflow("test.yml")["jobs"]
     assert {"lint", "offline", "ere-offline", "backend-coverage",
             "frontend-browser", "frontend-integration"} <= set(jobs["tests-passed"]["needs"])
-    assert any("--floor 50" in step.get("run", "") for step in jobs["backend-coverage"]["steps"])
+    assert any("--floor 70" in step.get("run", "") for step in jobs["backend-coverage"]["steps"])
+    assert "reranker-pipeline" in jobs["tests-passed"]["needs"]
+    assert "github.event_name == 'pull_request'" in jobs["frontend-integration"]["if"]
     assert "always()" in jobs["tests-passed"]["if"]

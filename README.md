@@ -1,5 +1,11 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**December 12 deployment:** the hosted website routes to **GKE**, with API, durable
+Discussion worker, RAG/Chroma and ERE in cluster. Cloud Run remains the image and
+configuration source for GKE releases. Start with the [MS5 engineering record](docs/milestones/ms5/README.md)
+and [release automation runbook](infra/runbooks/ms5-release-automation.md). The dated
+notes below retain their original deployment and validation scope.
+
 **December 3 integration:** [Main/MS4 synchronization review](docs/milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md)
 records the teammate UI/progress updates, reranker automation, retained seven-phase
 capabilities and submission packaging. The checked-in cloud RAG configuration uses

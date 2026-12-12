@@ -35,6 +35,17 @@ class CoverageGateTests(unittest.TestCase):
         self.assertEqual(result["backend"]["percent"], 25)
         self.assertFalse(result["passed"])
 
+    def test_default_floor_rejects_sixty_and_accepts_exactly_seventy(self):
+        for covered, expected in [(6, False), (7, True)]:
+            for report, _manifest in self.documents.values():
+                for lines in report["files"].values():
+                    lines["executed_lines"] = list(range(1, covered + 1))
+                    lines["missing_lines"] = list(range(covered + 1, 11))
+            self.write()
+            result = combine(self.root)
+            self.assertEqual(result["required_floor"], 70)
+            self.assertEqual(result["passed"], expected)
+
     def test_shared_coverage_cannot_rescue_backend_floor(self):
         path = "packages/contracts/src/antagonist_contracts/models.py"
         for report, manifest in self.documents.values():

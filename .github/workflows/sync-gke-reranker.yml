@@ -1,0 +1,49 @@
+name: Sync published reranker to GKE
+on:
+  workflow_run:
+    workflows: ['Train and publish reranker']
+    types: [completed]
+    branches: [main]
+  schedule:
+    # Covers models published by the existing monthly Vertex scheduler too.
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+jobs:
+  sync:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    # Serialize model syncs without evicting a pending application deployment.
+    # The model annotation is independently owned; Pulumi ignores that field.
+    concurrency:
+      group: gke-reranker-sync
+      cancel-in-progress: false
+    env:
+      KUBECONFIG: ${{ runner.temp }}/gke-model-sync.config
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require tested current main before using cloud credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/require_release_ci.py --wait-seconds 3600
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+        with:
+          install_components: gke-gcloud-auth-plugin
+      - name: Connect to the application cluster
+        run: gcloud container clusters get-credentials antagonist-gke --region us-central1 --project the-antagonist-513806
+      - name: Load and verify the confirmed release
+        run: python -m scripts.sync_gke_reranker
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gke-model-sync
+          path: artifacts/gke-model-sync.json
+          if-no-files-found: warn

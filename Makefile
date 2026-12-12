@@ -24,7 +24,7 @@ lint:
 test-lanes:
 	uv run --no-project python scripts/test_lanes.py check
 
-PULUMI_DIRS = services/api/pulumi services/rag_api/pulumi services/data/pulumi services/auth/pulumi services/ere/pulumi apps/pulumi infra/ci/pulumi
+PULUMI_DIRS = services/api/pulumi services/rag_api/pulumi services/data/pulumi services/auth/pulumi services/ere/pulumi apps/pulumi infra/ci/pulumi infra/gke/pulumi infra/gke-apps/pulumi experiments/pam/reranker-vertex-ai/pulumi
 
 test-infra:
 	set -e; for dir in $(PULUMI_DIRS); do \

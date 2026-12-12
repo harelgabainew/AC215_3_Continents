@@ -1,5 +1,13 @@
 # Reranker Vertex AI
 
+**December 12 current status:** full Vertex job `3405441017371951104` succeeded on
+December 11 and published a confirmed release. Both Cloud Run and GKE loaded
+`cross-encoder-c870529a20a52977` at the December 12 baseline inspection.
+[MS5 automation](../../../infra/runbooks/ms5-release-automation.md) adds code/data
+triggers and GKE synchronization while preserving the existing strict positive
+MRR@5 gain gate. The historical statements below describe their dates; this
+development-data comparison is not independent held-out model acceptance.
+
 **Status: completed on Vertex AI · run by Pam · pipeline job `3861054446666514432`, November 12, 2026 (UTC).**
 All six training runs and the comparison succeeded. Every run is logged in W&B.
 

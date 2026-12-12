@@ -1,5 +1,14 @@
 # The Antagonist: current technical architecture
 
+**December 12 deployment:** Firebase Hosting now calls the GKE HTTPS gateway.
+API, Discussion worker, Chroma, RAG and ERE run in namespace `antagonist` on
+`antagonist-gke` (`us-central1`). RAG uses active reranking and loads the confirmed
+GCS release at startup. GKE has its own Firestore database, task queue and Chroma
+volume. Cloud Run services remain deployed as the source of image/configuration
+for Pulumi GKE releases. See the [current runbook](../../infra/runbooks/ms5-release-automation.md)
+and [MS5 verification record](../milestones/ms5/README.md). Historical entries below
+do not override this topology.
+
 **December 3 synchronization:** [review and validation](../milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md).
 The API, grounding, agents and ERE calculations retain the seven-phase release
 implementation. The frontend adds live checkpoints and reorganized evidence;
@@ -71,7 +80,7 @@ hosted acceptance checks have not run.
 | Web | Single-person argument input; parent/subclaim review; selected evidence; separate statistical context and provenance; local Nginx proxy or Firebase Hosting with runtime API configuration and Google sign-in |
 | Analysis API | Backend-only Jev extraction, source context, per-statement RAG, typed compilation, FRED calls, deterministic verdicts, factual gates and bounded optional ERE calls |
 | Jev 1.14.0 | Hosted structured extraction; never a source of observed numerical evidence or truth verdicts |
-| RAG API | Metadata search and frozen embeddings; optional project-trained cross-encoder reranking (active locally with restored weights, off in the recorded cloud deployment) |
+| RAG API | Metadata search and frozen embeddings; project-trained cross-encoder reranking (active in the current GKE and Cloud Run deployment) |
 | Chroma | Persistent index of 1,000 series descriptions, 1,288 chunks; no numerical histories |
 | FRED | Exact observations acquired on demand, with dates, vintage and source provenance |
 | ERE service | Optional frozen CPI-to-unemployment report by default; opt-in on-demand historical fits for eligible pairs. Neither mode assesses relationship validity. |
@@ -103,8 +112,8 @@ Pulumi stacks implement [data/Chroma](../../services/data/pulumi/README.md),
 [ERE](../../services/ere/pulumi/README.md),
 [Firebase auth](../../services/auth/pulumi/README.md),
 [API](../../services/api/pulumi/README.md) and
-[Firebase Hosting](../../apps/pulumi/README.md). In this topology the browser calls
-the configured Cloud Run API directly; it does not use the local Nginx proxy.
+[Firebase Hosting](../../apps/pulumi/README.md). The browser calls
+the configured GKE API gateway directly; it does not use the local Nginx proxy.
 The API verifies Firebase ID tokens and an email allowlist when authentication
 is enabled. Backend clients support Cloud Run identity tokens for private
 downstream services. Sign-in is access control, not saved analysis/history.

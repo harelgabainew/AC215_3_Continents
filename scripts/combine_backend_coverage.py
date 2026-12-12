@@ -21,7 +21,7 @@ def normalize_path(value: str) -> str:
     return name
 
 
-def combine(directory: Path, floor: float = 50) -> dict:
+def combine(directory: Path, floor: float = 70) -> dict:
     files: dict[str, dict] = {}
     revisions = set()
     for component in PREFIXES:
@@ -73,10 +73,10 @@ def combine(directory: Path, floor: float = 50) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--floor", type=float, default=50)
+    parser.add_argument("--floor", type=float, default=70)
     args = parser.parse_args()
-    if not 50 <= args.floor <= 100:
-        parser.error("The required backend coverage floor must be between 50 and 100.")
+    if not 70 <= args.floor <= 100:
+        parser.error("The required backend coverage floor must be between 70 and 100.")
     try:
         summary = combine(args.directory, args.floor)
     except (ValueError, KeyError, TypeError, OSError) as exc:

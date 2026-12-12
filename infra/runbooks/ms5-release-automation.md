@@ -1,0 +1,87 @@
+# MS5 release automation and live verification
+
+Maintained December 12, 2026. Execution status is in the
+[MS5 record](../../docs/milestones/ms5/README.md). Workflow definitions alone do
+not prove successful cloud execution.
+
+## Actual deployment
+
+| Surface | Location / responsibility |
+|---|---|
+| Website | https://the-antagonist-513806.web.app; Firebase Hosting and Google sign-in |
+| Browser API | https://antagonist-gke.endpoints.the-antagonist-513806.cloud.goog |
+| Kubernetes | Project `the-antagonist-513806`, cluster `antagonist-gke`, `us-central1`, namespace `antagonist` |
+| Workloads | API, Discussion worker, RAG, ERE deployments; persistent Chroma StatefulSet; ingest CronJob template |
+| Scaling | API HPA 1-3 replicas; worker/ERE 1-2; RAG one replica |
+| Discussion state | Dedicated `antagonist-gke-discussion` Firestore database, task queue and reconciliation job |
+| Images/configuration | Existing Cloud Run services; GKE Pulumi reads their live immutable images and configuration |
+| Model pointer | `gs://the-antagonist-513806-reranker-releases/current.json`; matching `published/<job>.json` must be confirmed |
+| Monthly training | Existing full reranker pipeline on the first at 06:00 UTC; ERE Scheduler stays paused |
+
+## Application release
+
+1. Every push runs full Tests. Backend line coverage must reach 70%; shared code
+   coverage cannot compensate for a lower backend result. Every PR also runs
+   browser/proxy/API integration, including documentation-only PRs.
+2. Existing path-filtered Cloud Run and Hosting workflows deploy only after a
+   successful full Tests run for the current main SHA.
+3. `Deploy GKE apps` starts on main pushes, derives required service workflows
+   from their actual push-path filters and waits for those exact-SHA runs and CI.
+   Missing, failed, cancelled or superseded releases block deployment.
+4. GKE Pulumi copies live images/configuration. Index-input changes select ingest.
+   Post-deploy waits for API/worker/RAG/ERE rollouts and performs public
+   auth/CORS/health and in-cluster readiness checks.
+
+Manual recovery: dispatch `deploy-gke-apps.yml` on current tested main. Set
+`ingest=true` when repairing the index. Manual dispatch normally compares the
+commit with its parent; explicitly select ingest for a multi-commit index change.
+Smoke checks reject unauthenticated access but do not replace signed-in checks.
+
+## Training and publication
+
+Relevant changes under the reranker package, frozen data/retrieval inputs,
+ML/contracts, catalog/chunking or RAG preprocessing trigger `Train and publish
+reranker` on main. Documentation, evidence and tests alone do not spend training
+compute. Existing Pulumi builds and pins CPU/GPU images and deploys the full
+pipeline. The workflow submits the deployed Scheduler request to Vertex, labelled
+with the source commit; retrying the workflow resumes its deterministic job ID.
+
+The existing pipeline prepares data, trains six CPU/GPU configurations, compares,
+gates and publishes. Its strict positive MRR@5 gain threshold is unchanged.
+Publication confirms Cloud Run readiness first. This development-set gate is
+not independent held-out acceptance or a comparison against the deployed model.
+
+`Sync published reranker to GKE` runs after a successful training workflow and
+on a nominal 15-minute schedule, covering monthly publications too. It requires
+current-main CI, checks the pointer against its confirmed publication and compares
+GKE's loaded model/manifest. A changed model rolls RAG by updating one pod-template
+annotation, then verifies the actual loaded manifest. Pending, rejected or
+mismatched publications never authorize rollout; unchanged releases are no-ops.
+Pulumi ignores the annotation owned by model synchronization, keeping it separate
+from image/configuration updates.
+
+GitHub scheduled runs may be delayed; this is not a 15-minute delivery guarantee.
+See [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Failures stay visible and the next sync retries. A training observation timeout
+retains the Vertex job for investigation; it does not cancel paid work. If GKE
+cannot load a confirmed release, synchronization fails. It does not rewrite the
+global pointer or roll back Cloud Run.
+
+## Recovery and evidence
+
+- Application rollback: revert the faulty commit on main, then use full CI and
+  normal deployment. Do not bypass the current-main guard with an old run.
+  Temporary Kubernetes rollbacks must be reconciled with source/Pulumi afterward.
+- Model recovery: follow the existing [model runbook](phase6-model-rollout.md) and
+  publication rollback procedure. Restore a validated pointer and its matching
+  confirmed receipt, then dispatch `sync-gke-reranker.yml`. Keep the threshold.
+- Retain Actions URLs, exact SHA, coverage summary, Vertex job ID, model-sync
+  receipt and selected GKE images/readiness. Exclude tokens, keys and personal data.
+- Scaling demonstration: capture the original HPA/deployment, temporarily raise
+  API minimum replicas from one to two, wait for two ready replicas and successful
+  public health requests, then restore original minimum/count in a finally block.
+  This proves replica scaling and service continuity, not CPU-load-driven
+  autoscaling or a capacity benchmark.
+- Authenticated checks: normal Google sign-in; explicit-date Claim and a small
+  Discussion; inspect numerical receipts/final reports and reopen durable links.
+  Record semantic limitations separately. These are bounded smoke checks.

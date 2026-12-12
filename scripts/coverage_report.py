@@ -232,7 +232,7 @@ def backend_floor(backend: dict) -> str:
         return "report missing"
     if not summary or "passed" not in summary:
         return "gate summary missing"
-    floor = summary.get("required_floor", 50)
+    floor = summary.get("required_floor", 70)
     floor_text = f"{floor:g}" if isinstance(floor, (int, float)) else str(floor)
     return f"✅ ≥ {floor_text}%" if summary["passed"] else f"❌ < {floor_text}%"
 
