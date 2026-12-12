@@ -75,9 +75,9 @@ and `CHROMA_URL` is unset.
 
 When `authStack` is set, it reads the [auth stack](../../auth/pulumi/README.md)
 outputs and sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` (the stack's
-`audience`) and `AUTH_ALLOWED_EMAILS` (its `allowedEmails`, comma-separated).
+`audience`), `AUTH_ACCESS_POLICY` (its `accessPolicy`, defaulting to `allowlist` for older stacks) and `AUTH_ALLOWED_EMAILS` (its `allowedEmails`, comma-separated).
 `/api/v1/ready`, `/api/v1/examples` and `/api/v1/analyze` then require a Firebase
-ID token from a verified, allowlisted Google account. `/api/v1/health` and the
+ID token from a verified Google account. The `allowlist` policy additionally requires email membership; `public` admits any verified Google account. `/api/v1/health` and the
 generated `/docs`, `/redoc` and `/openapi.json` remain public at the application
 layer. Cloud Run's IAM check accepts only Google identity
 tokens for granted accounts and would reject every Firebase token before the API
@@ -157,8 +157,8 @@ Remove-Item Env:\API_TOKEN
 ```
 
 `/api/v1/health` stays open for Cloud Run's probes. To change who has access,
-edit `allowedEmails` and run `pulumi up` in the auth stack, then `pulumi up` here:
-`AUTH_ALLOWED_EMAILS` changes, so a new revision rolls out. Tokens are bearer
+edit `accessPolicy` or (under `allowlist`) `allowedEmails` and run `pulumi up` in the auth stack, then `pulumi up` here:
+The access environment changes, so a new revision rolls out. Tokens are bearer
 credentials; tester.js never prints them.
 
 ### Calling the service
@@ -185,7 +185,7 @@ works only without `authStack`.
 | `dataStack` | unset | Fully qualified data stack name; adds Direct VPC egress with the Chroma client tag and sets `CHROMA_URL`. Subnet must be in `gcp:region` |
 | `serviceName` | `antagonist-api` | Cloud Run service and secret name prefix |
 | `repositoryId` | `antagonist` | Artifact Registry repository |
-| `authStack` | unset | Fully qualified auth stack name; sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` and `AUTH_ALLOWED_EMAILS` |
+| `authStack` | unset | Fully qualified auth stack name; sets `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` `AUTH_ACCESS_POLICY` and `AUTH_ALLOWED_EMAILS` |
 | `corsOrigins` | `["*"]` | Browser origins allowed by CORS (`CORS_ALLOWED_ORIGINS`); `*` allows any, `[]` sends no CORS headers |
 | `allowUnauthenticated` | `true` with `authStack`, else `false` | Grants `roles/run.invoker` to `allUsers`. With `authStack`, `false` makes Cloud Run reject Firebase tokens (warning); without it, `true` leaves the API fully open |
 | `minInstances` / `maxInstances` | `0` / `3` | Autoscaling bounds |

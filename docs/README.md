@@ -1,5 +1,7 @@
 # Documentation index
 
+**December 12 public access follow-up:** [access policy, missing-report explanation and demo comparison](engineering/public-access-discussion-2026-12-12.md).
+
 **December 12 UI integration:** [scope, compatibility fixes and local verification](engineering/ui-integration-2026-12-12.md)
 records the merge of Martin's UI onto the current MS5 backend and release baseline.
 

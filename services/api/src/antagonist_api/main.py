@@ -40,8 +40,8 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(title="The Antagonist", version="0.1.0")
     app.state.pipeline = pipeline if pipeline is not None else ArgumentPipeline()
-    # AUTH_MODE=firebase requires a Firebase ID token from an allowlisted Google
-    # account on every route except /api/v1/health; unset, nothing is checked.
+    # AUTH_MODE=firebase verifies Google sign-in and applies AUTH_ACCESS_POLICY.
+    # Health remains public; unset AUTH_MODE preserves local development behavior.
     app.state.authenticator = (
         authenticator if authenticator is not None else Authenticator(AuthSettings.from_env())
     )

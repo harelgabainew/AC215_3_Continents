@@ -6,6 +6,61 @@ import {
   caseCoverage,
 } from '../discussion-fixtures.mjs';
 
+test('withheld cases explain citation rejection and the dependent comparison', async ({
+  page,
+}) => {
+  const job = completedDiscussion();
+  job.status = 'partial';
+  job.result.case_coverage = caseCoverage(job, {
+    post: 'support',
+    comment_1: 'oppose',
+  });
+  for (const [name, status, code] of [
+    ['support', 'rejected', 'uncited_number_rejected'],
+    ['arbiter', 'unavailable', 'case_unavailable'],
+  ]) {
+    job.result.roles[name] = {
+      ...job.result.roles[name],
+      status,
+      error_code: code,
+      headline: null,
+      summary: [],
+      conclusion: [],
+      contributions: [],
+    };
+  }
+  await page.route('**/api/v1/preparations/capabilities', (r) =>
+    r.fulfill({ json: { enabled: false } }),
+  );
+  await page.route('**/api/v1/ready', (r) =>
+    r.fulfill({ json: { ready: true, mode: 'live' } }),
+  );
+  await page.route('**/api/v1/discussions**', (r) =>
+    r.fulfill({
+      json: r.request().url().endsWith('/capabilities')
+        ? { ...capabilities, synthesis_enabled: true }
+        : job,
+    }),
+  );
+  await page.goto(`/app?discussion=${job.job_id}`);
+  await page
+    .getByRole('navigation', { name: 'Discussion workflow' })
+    .getByRole('button', { name: 'Perspectives', exact: true })
+    .click();
+  await expect(page.locator('#discussion-role-support')).toContainText(
+    'a number that could not be matched to its cited evidence',
+  );
+  await expect(page.locator('#discussion-role-arbiter')).toContainText(
+    'The comparison needs both cases',
+  );
+  await expect(
+    page.getByRole('region', { name: 'Established', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('The report could not be generated.', { exact: true }),
+  ).toHaveCount(0);
+});
+
 test('Claim shows evidence first and loads its assessment inline across refreshes', async ({
   page,
 }) => {

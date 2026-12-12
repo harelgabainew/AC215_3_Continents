@@ -147,6 +147,43 @@ def test_disabled_authenticator_returns_none():
     assert Authenticator(AuthSettings()).check(None) is None
 
 
+@pytest.fixture
+def public_api(pipeline):
+    settings = AuthSettings.from_env({
+        "AUTH_MODE": "firebase", "FIREBASE_PROJECT_ID": PROJECT,
+        "AUTH_ACCESS_POLICY": "public",
+    })
+    auth = Authenticator(settings, FirebaseVerifier(PROJECT, key_for=key_for))
+    return TestClient(create_app(pipeline, authenticator=auth, allowed_origins=[]))
+
+
+def test_public_access_admits_verified_google_accounts_without_allowlist(public_api):
+    for email in ["new-user@example.com", "another@gmail.com"]:
+        headers = bearer(token(email=email))
+        assert public_api.get("/api/v1/examples", headers=headers).status_code == 200
+        assert public_api.post("/api/v1/analyze", json=ANALYZE_BODY, headers=headers).status_code == 200
+
+
+def test_public_access_preserves_verified_owner_identity():
+    auth = Authenticator(AuthSettings("firebase", PROJECT, access_policy="public"),
+                         FirebaseVerifier(PROJECT, key_for=key_for))
+    for uid in ["owner-one", "owner-two"]:
+        assert auth.check(f"Bearer {token(sub=uid, email='new@example.com')}")["sub"] == uid
+
+
+@pytest.mark.parametrize("policy", ["all", "*", "disabled", "pubic", " "])
+def test_unknown_access_policy_fails_configuration(policy):
+    with pytest.raises(ValueError, match="AUTH_ACCESS_POLICY"):
+        AuthSettings.from_env({"AUTH_ACCESS_POLICY": policy})
+
+
+def test_public_policy_does_not_warn_about_an_unused_allowlist(caplog):
+    settings = AuthSettings.from_env({"AUTH_MODE": "firebase", "FIREBASE_PROJECT_ID": PROJECT,
+                                      "AUTH_ACCESS_POLICY": " Public "})
+    assert settings.access_policy == "public"
+    assert "auth_allowlist_empty" not in caplog.text
+
+
 # 2. Enabled mode without a token
 
 
@@ -232,6 +269,21 @@ UNAUTHENTICATED_CASES = {
     ),
     "oversized": (lambda: bearer(_oversized()), "token_too_large"),
 }
+
+
+@pytest.mark.parametrize("case", list(UNAUTHENTICATED_CASES))
+def test_public_access_still_rejects_invalid_tokens(public_api, case):
+    headers, _ = UNAUTHENTICATED_CASES[case]
+    headers = headers() if callable(headers) else headers
+    assert_unauthenticated(public_api.get("/api/v1/examples", headers=headers))
+
+
+@pytest.mark.parametrize("overrides", [
+    {"email_verified": False}, {"email_verified": "true"}, {"email": ...}, {"email": " "},
+    {"firebase": {"sign_in_provider": "password"}}, {"firebase": {"sign_in_provider": "anonymous"}},
+])
+def test_public_access_still_requires_verified_google_email(public_api, overrides):
+    assert_forbidden(public_api.get("/api/v1/examples", headers=bearer(token(**overrides))))
 
 
 @pytest.mark.parametrize("case", list(UNAUTHENTICATED_CASES))

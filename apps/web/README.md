@@ -608,25 +608,21 @@ that a worker or generation provider is configured or deployed.
    classifier uses the main post as context); the importer does not infer
    nesting. **Edit discussion and start a new job** reopens the submitted
    discussion as text in the same box.
-   The box opens with the example discussion (**Load example** restores it): an
-   editable early-2020 discussion of consumer spending (PCE) and industrial
-   production, using US FRED series. It has a post linking two facts with
-   "therefore", a supporting reply with a further fact, an opposing reply whose
-   claim the data refute, a value preference and a causal question. Its
-   statements use forms the verifier grounds directly (a direction or a percent
-   change between two named months), so it needs no clarification. Two local
-   live runs on 2026-12-12 both finished without a recovery review: four checks
-   resolved (three supported, one refuted), the link got statistical context
-   and all three reports were written. It replaced a CPI/unemployment example
-   whose reply stating explicit values ("from 13.2 percent … to 11.0 percent")
-   needed clarification, and whose CPI/UNRATE link got no statistical context
-   because those series have a missing month in their history. Its reference date (2026-11-05 UTC) and
-   reply targets are kept while its text matches the example. New text uses today
-   and the browser’s time zone. Edits to a saved discussion keep its reference
-   date and time zone. The example loads input from
-   `features/input/discussion-example.json`; no request or result is created until
-   **Analyze live discussion** is clicked. Provider availability and extraction
-   still determine the actual result.
+   The box opens with an editable early-2020 discussion of consumer spending
+   (PCE) and industrial production (**Load example** restores it). The post
+   explicitly claims that falling spending caused lower production; one reply
+   agrees about the production decline and another claims production increased.
+   The example separates factual direction checks from the unproven causal link.
+   Its reference date is 2026-11-05 UTC. Reply targets and reference date are kept
+   while its text matches the example; new text uses today and the browser's time
+   zone. Edits to a saved discussion keep its reference date and time zone.
+   Input comes from `features/input/discussion-example.json`; results always come
+   from a new live job after **Analyze discussion**. Provider availability,
+   extraction, attribution and report guards still determine the actual outcome.
+   The earlier five-contribution version and its two local live runs are recorded
+   in the UI merge at `3bc2cc20`; those historical results do not guarantee future
+   runs. See the [public access and demo review](../../docs/engineering/public-access-discussion-2026-12-12.md)
+   for the subsequent hosted comparison and remaining limits.
 2. **Analyze live discussion** submits directly. Newly typed input uses today
    and the browser's time zone. Raw input is bounded to 64 KiB UTF-8 and 10,000 lexical tokens. The
    browser checks the server's advertised bounds (currently at most five

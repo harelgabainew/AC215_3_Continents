@@ -6,8 +6,48 @@ import {
   discussionStatusSummary,
   discussionStatusTitle,
   failedStepsNotice,
+  reportUnavailableReason,
 } from '../features/discussion/status-copy.ts';
 import { discussionJob, role } from './discussion-fixtures.mjs';
+
+test('report failures distinguish withheld prose from a missing dependent comparison', () => {
+  assert.match(
+    reportUnavailableReason({
+      status: 'unavailable',
+      error_code: 'BUDGET_EXHAUSTED',
+    }),
+    /usage limit.*not a verdict/,
+  );
+  assert.match(
+    reportUnavailableReason({
+      status: 'rejected',
+      error_code: 'inference_kind_upgrade_rejected',
+    }),
+    /cause-and-effect wording.*extracted argument/,
+  );
+  assert.match(
+    reportUnavailableReason({
+      status: 'rejected',
+      error_code: 'uncited_number_rejected',
+    }),
+    /number.*cited evidence.*withheld/,
+  );
+  assert.match(
+    reportUnavailableReason({
+      status: 'unavailable',
+      error_code: 'case_unavailable',
+    }),
+    /comparison needs both cases/,
+  );
+  assert.match(
+    reportUnavailableReason({ status: 'rejected', error_code: 'future_guard' }),
+    /evidence or format checks/,
+  );
+  assert.equal(
+    reportUnavailableReason({ status: 'unavailable' }),
+    'The report could not be completed.',
+  );
+});
 
 test('finished jobs never read as still processing', () => {
   for (const status of ['completed', 'partial', 'failed', 'cancelled']) {

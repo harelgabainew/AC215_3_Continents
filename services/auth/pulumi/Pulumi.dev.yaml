@@ -1,4 +1,5 @@
 config:
+  antagonist-auth:accessPolicy: public
   gcp:project: the-antagonist-513806
   # Identity Platform and Firebase management APIs need a quota project when
   # called with user credentials (gcloud application-default login).

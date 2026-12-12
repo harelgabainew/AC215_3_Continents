@@ -166,7 +166,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8002/api/v1/analyze -Conten
 ```
 
 With `AUTH_MODE=firebase`, `/api/v1/ready`, `/api/v1/examples` and
-`/api/v1/analyze` need a Firebase ID token from an allowlisted Google account
+`/api/v1/analyze` need a Firebase ID token from a verified Google account admitted by the configured access policy
 (see [auth](../auth/pulumi/README.md)). `/api/v1/health`, `/docs`,
 `/redoc` and `/openapi.json` are not protected by this application dependency.
 For the Cloud Run deployment:
@@ -223,7 +223,7 @@ claim is not checked; `reasons` explains abstentions. The full response is in th
 [cloud deployment evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/analyze-response.json).
 Sign-in errors use `{"error": {"code": ..., "message": ...}}`: 401
 `UNAUTHENTICATED` without a valid token and 403 `FORBIDDEN` for an account not on
-the allowlist or without a verified Google email/provider. A public-key retrieval
+the allowlist when that policy is selected, or without a verified Google email/provider. A public-key retrieval
 failure returns 503 `DEPENDENCY_UNAVAILABLE`.
 Interactive schema docs are served at `/docs` (locally http://127.0.0.1:8002/docs).
 
@@ -237,7 +237,8 @@ only reads its environment. API docs: http://127.0.0.1:8002/docs.
 |---|---|
 | `AUTH_MODE` | Blank disables user authentication; `firebase` enables Firebase ID-token checks. `AUTH_ENABLED` is not read. |
 | `FIREBASE_PROJECT_ID` | Required with Firebase mode; fixes the accepted token audience and issuer. RS256 signatures use Google's cached public keys. |
-| `AUTH_ALLOWED_EMAILS` | Comma-separated, case-insensitive verified Google email allowlist; an empty list admits nobody. |
+| `AUTH_ACCESS_POLICY` | `allowlist` (default) or `public`; public admits every verified Google account, still requiring a valid Firebase token. |
+| `AUTH_ALLOWED_EMAILS` | Comma-separated, case-insensitive email list, used only under `allowlist`; an empty list admits nobody under that policy. |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated browser origins for direct API access; permits GET/POST and authorization/content/request-ID headers, and exposes `X-Request-ID`. Not needed for the same-origin Compose proxy. |
 | `RAG_API_URL`, `RAG_AUTH` | Metadata-service origin; `RAG_AUTH=google-id-token` obtains a cached metadata-server ID token with that HTTPS origin as audience. |
 | `ERE_API_URL`, `ERE_AUTH` | Optional report-service origin; `ERE_AUTH=google-id-token` uses a separate cached metadata-server ID token for that HTTPS origin. Blank URL disables report attachment. |

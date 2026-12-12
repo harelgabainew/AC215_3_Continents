@@ -7,10 +7,10 @@
 // SDK). The API verifies that token on each request:
 //   issuer   https://securetoken.google.com/<project>
 //   audience <project>
-// and then checks the user's verified email against `allowedEmails`.
+// and then applies accessPolicy to the user's verified Google email.
 //
-// Any Google account can complete sign-in and receive a token; the allowlist is
-// what grants access. This stack owns that list and publishes it as an output for
+// Public access admits all verified Google accounts; allowlist access admits only
+// allowedEmails. This stack owns the policy and publishes it as an output for
 // the API stack, so access is changed here with `pulumi config` + `pulumi up`.
 //
 // Firebase was already added to the project and Identity Platform was already
@@ -36,11 +36,15 @@ const webAppName = config.get("webAppName") || "antagonist-web";
 // Google accounts allowed to use the API. Set with, for example:
 //   pulumi config set --path 'allowedEmails[0]' someone@gmail.com
 const allowedEmails = (config.getObject("allowedEmails") || []).map((email) => String(email).trim().toLowerCase());
+const accessPolicy = config.get("accessPolicy") || "allowlist";
+if (!["allowlist", "public"].includes(accessPolicy)) {
+    throw new pulumi.RunError("accessPolicy must be allowlist or public");
+}
 const invalid = allowedEmails.filter((email) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
 if (invalid.length > 0) {
     throw new pulumi.RunError(`allowedEmails has entries that are not email addresses: ${invalid.join(", ")}`);
 }
-if (allowedEmails.length === 0) {
+if (accessPolicy === "allowlist" && allowedEmails.length === 0) {
     pulumi.log.warn("allowedEmails is empty: users can sign in, but the API will admit no one.");
 }
 
@@ -120,6 +124,7 @@ exports.projectId = project;
 exports.issuer = `https://securetoken.google.com/${project}`;
 exports.audience = project;
 exports.allowedEmails = allowedEmails;
+exports.accessPolicy = accessPolicy;
 exports.authorizedDomains = authorizedDomains;
 exports.googleProvider = google.enabled;
 // Paste into the frontend's initializeApp(...).

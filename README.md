@@ -168,7 +168,7 @@ statistical context remain separate. Backend `JEV_API_KEY` is required alongside
 [current flow](docs/architecture/argument-verification-flow.md) and
 [integration evidence](docs/milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
 
-The hosted app uses Firebase Google sign-in and an API email allowlist. Saved Claim and Discussion sessions remain owner-scoped; this
+The hosted app uses Firebase Google sign-in. Public access admits any verified Google account; the optional API allowlist remains available for restricted deployments. Saved Claim and Discussion sessions remain owner-scoped; this
 access gate does not create a social profile or shared workspace. Local Compose and hosted deployment are separate configurations; see
 the [auth stack](services/auth/pulumi/README.md) and
 [web deployment guide](apps/pulumi/README.md).

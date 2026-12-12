@@ -108,7 +108,7 @@ python -m antagonist_api.discussion_worker --healthcheck
 
 Local operation requires SQLite plus an explicit `DISCUSSION_DEVELOPMENT_UID`;
 that identity is rejected on Cloud Run or with Firestore. Hosted API requests
-require the existing Firebase verifier and allowlist. The CLI healthcheck reads a
+require the existing Firebase verifier and configured access policy. Saved jobs remain owner-scoped in public access mode. The CLI healthcheck reads a
 durable heartbeat, including while a provider stage is running. The cloud worker
 entrypoint is `antagonist_api.discussion_worker:app`; reconciliation can also run
 once with `python -m antagonist_api.discussion_worker --reconcile`.

@@ -41,7 +41,7 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
   await form
     .getByLabel('Paste the post and comments')
     .fill(
-      'Alice: Prices rose.\nA second paragraph.\n\nBob: I disagree 😊.\n\nAlice: Why?',
+      'Alice: Prices rose.\nA second paragraph.\n\nBob: I disagree ðŸ˜Š.\n\nAlice: Why?',
     );
   await expect(form.locator('.paste-box')).toContainText('3 contributions');
   await expect(
@@ -62,7 +62,7 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
       {
         id: 'comment_1',
         author: 'Bob',
-        text: 'I disagree 😊.',
+        text: 'I disagree ðŸ˜Š.',
         reply_to: null,
       },
       { id: 'comment_2', author: 'Alice', text: 'Why?', reply_to: null },
@@ -123,7 +123,7 @@ test('editing a saved comments-only discussion keeps every source', async ({
     main_post: { id: 'post', author: 'Post author' },
     focus: { source_id: 'post' },
   });
-  expect(sent[1].comments).toHaveLength(4);
+  expect(sent[1].comments).toHaveLength(2);
 });
 
 test('the contribution warning appears only above the limit', async ({
@@ -166,8 +166,8 @@ test('the box draws a chat while typing and never changes the text', async ({
   const box = form.getByLabel('Paste the post and comments');
   const bubbles = form.locator('.chat-bubble');
   // The example discussion is there by default.
-  await expect(box).toContainText('Participant D:');
-  await expect(bubbles).toHaveCount(5);
+  await expect(box).toContainText('Participant B:');
+  await expect(bubbles).toHaveCount(3);
   // Emptied: the placeholder is drawn as a faded chat.
   await box.fill('');
   await expect(form.locator('.paste-box.is-empty .chat-bubble')).toHaveCount(3);
@@ -221,8 +221,8 @@ test('the example is editable text and token overflow is stopped before any job'
   const form = await open(page);
   await form.getByRole('button', { name: 'Load example', exact: true }).click();
   const box = form.getByLabel('Paste the post and comments');
-  await expect(box).toContainText('Participant D:');
-  await expect(form.locator('.chat-bubble')).toHaveCount(5);
+  await expect(box).toContainText('Participant B:');
+  await expect(form.locator('.chat-bubble')).toHaveCount(3);
   await page.screenshot({
     path: test.info().outputPath('paste-input.png'),
     fullPage: true,

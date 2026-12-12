@@ -3,32 +3,20 @@
   "main_post": {
     "id": "post",
     "author": "Post author",
-    "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020; therefore, industrial production fell from March 2020 to April 2020.",
+    "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020, which caused industrial production to fall from March 2020 to April 2020.",
     "reply_to": null
   },
   "comments": [
     {
       "id": "comment_1",
       "author": "Participant A",
-      "text": "Agreed, and industrial production had already fallen from February 2020 to March 2020.",
+      "text": "I agree that industrial production fell from March 2020 to April 2020.",
       "reply_to": "post"
     },
     {
       "id": "comment_2",
       "author": "Participant B",
-      "text": "That's not true. Personal consumption expenditures increased from March 2020 to April 2020.",
-      "reply_to": "post"
-    },
-    {
-      "id": "comment_3",
-      "author": "Participant C",
-      "text": "Protecting workers' incomes should come before protecting factory output.",
-      "reply_to": "post"
-    },
-    {
-      "id": "comment_4",
-      "author": "Participant D",
-      "text": "Does that establish a causal link?",
+      "text": "I disagree: industrial production increased from March 2020 to April 2020.",
       "reply_to": "post"
     }
   ],
