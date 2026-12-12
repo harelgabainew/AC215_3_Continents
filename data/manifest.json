@@ -8263,6 +8263,13 @@
       "bytes": 192172
     },
     {
+      "path": "docs/milestones/ms5/evidence/ms4-review-2026-12-12/verification.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "387c46148098d9d0864c87ec8acea7acb8ff84a728817ba3f6125eaff6189354",
+      "bytes": 8517
+    },
+    {
       "path": "docs/milestones/ms5/evidence/release-2026-12-12/automation-ci.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
