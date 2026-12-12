@@ -7,6 +7,8 @@ type Role = { status: string; error_code?: string | null };
 
 /** Explain the recorded outcome without exposing rejected generated prose. */
 export function reportUnavailableReason(role: Role): string {
+  if (role.error_code === 'BUDGET_EXHAUSTED')
+    return 'An analysis usage limit was reached before this report could run. This is not a verdict on the discussion.';
   if (role.error_code === 'uncited_number_rejected')
     return 'The generated report included a number that could not be matched to its cited evidence, so it was withheld.';
   if (role.error_code === 'inference_kind_upgrade_rejected')

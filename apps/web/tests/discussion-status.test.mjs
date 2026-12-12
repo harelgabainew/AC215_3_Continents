@@ -13,6 +13,13 @@ import { discussionJob, role } from './discussion-fixtures.mjs';
 test('report failures distinguish withheld prose from a missing dependent comparison', () => {
   assert.match(
     reportUnavailableReason({
+      status: 'unavailable',
+      error_code: 'BUDGET_EXHAUSTED',
+    }),
+    /usage limit.*not a verdict/,
+  );
+  assert.match(
+    reportUnavailableReason({
       status: 'rejected',
       error_code: 'inference_kind_upgrade_rejected',
     }),
