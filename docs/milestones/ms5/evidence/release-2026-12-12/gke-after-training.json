@@ -1,0 +1,129 @@
+{
+  "observed_at": "2026-12-12T14:46:22.605677+00:00",
+  "checkout_sha": "e659e7400ab33455874db0f0dd5540d7f5dd1864",
+  "api": "https://antagonist-gke.endpoints.the-antagonist-513806.cloud.goog",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "deployments": [
+    {
+      "name": "api",
+      "ready": 1,
+      "desired": 1,
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:5036d05d4f7c2d2f7aebe7cd43f2f9badf90ae4ec9d0a462b77b3bda4bab7d1e"
+      ]
+    },
+    {
+      "name": "ere",
+      "ready": 1,
+      "desired": 1,
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-ere/ere@sha256:f9590770e7c26177ad9e6cdeab37ac2cfe9cd4c692fd36775950a8d71d699e0c"
+      ]
+    },
+    {
+      "name": "rag",
+      "ready": 1,
+      "desired": 1,
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist-data/rag@sha256:66573681589fa2310779924841c7d75a22e2436abbabfebfad9073fb760d4c34"
+      ]
+    },
+    {
+      "name": "worker",
+      "ready": 1,
+      "desired": 1,
+      "images": [
+        "us-central1-docker.pkg.dev/the-antagonist-513806/antagonist/api@sha256:5036d05d4f7c2d2f7aebe7cd43f2f9badf90ae4ec9d0a462b77b3bda4bab7d1e"
+      ]
+    }
+  ],
+  "hpas": [
+    {
+      "name": "api",
+      "min": 1,
+      "max": 3,
+      "current": 1
+    },
+    {
+      "name": "ere",
+      "min": 1,
+      "max": 2,
+      "current": 1
+    },
+    {
+      "name": "worker",
+      "min": 1,
+      "max": 2,
+      "current": 1
+    }
+  ],
+  "rag": {
+    "ready": true,
+    "count": 1000,
+    "chunk_count": 1288,
+    "document_version": "sentence-notes120-overlap1-v3",
+    "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+    "catalog_fingerprint": "bd24b432f27fdb5b90fa50e2f489a6916122533190d36a55ec27ce1014c6182f",
+    "reranker": {
+      "mode": "active",
+      "available": true,
+      "model_version": "cross-encoder-c870529a20a52977",
+      "policy_version": "preserve-rules-dollar-basis-v2",
+      "error_type": null,
+      "counts": {
+        "compared": 10,
+        "skipped": 10
+      },
+      "document_policy": "retrieved-document-1",
+      "retrieval_document_version": "sentence-notes120-overlap1-v3",
+      "model_document_version": "sentence-notes120-overlap1-v3",
+      "release": {
+        "configured": true,
+        "source": "release",
+        "model_version": "cross-encoder-c870529a20a52977",
+        "manifest_sha256": "44c8d0b344fb5fc5efa329214ce43c824f97e55aaa3f143a25802b32c9fcd004",
+        "pipeline_job": "3405441017371951104",
+        "loaded_at": "2026-12-12T01:29:23Z",
+        "last_checked_at": "2026-12-12T01:29:23Z",
+        "error_type": null,
+        "revision": "rag-86686949fd-r2lq4"
+      }
+    }
+  },
+  "ere": {
+    "ready": true,
+    "profile_id": "martin-monthly-cpi-unrate-diagnostic-v1",
+    "run_id": "70d49a24e01625f893ff82c8e52e31caa8cc960574d955bc37a5f17baf2ca892",
+    "report_sha256": "88f46775b0faa218a85cf7a7f22a1e8190f59b906a48e53084f31e541fd7db01",
+    "mode": "frozen_diagnostic"
+  },
+  "confirmed_release": {
+    "manifest_sha256": "44c8d0b344fb5fc5efa329214ce43c824f97e55aaa3f143a25802b32c9fcd004",
+    "model_version": "cross-encoder-c870529a20a52977",
+    "pipeline_job": "reranker-9c6d922a2623-48974443336",
+    "loaded_in_gke": true
+  },
+  "cloud_run_rag": {
+    "min_scale": "0",
+    "ready_revision": "antagonist-rag-00018-lxr"
+  },
+  "schedulers": [
+    {
+      "name": "projects/the-antagonist-513806/locations/us-central1/jobs/antagonist-gke-reconcile",
+      "state": "ENABLED"
+    },
+    {
+      "name": "projects/the-antagonist-513806/locations/us-central1/jobs/antagonist-api-discussion-reconcile",
+      "state": "PAUSED"
+    },
+    {
+      "name": "projects/the-antagonist-513806/locations/us-central1/jobs/reranker-vertex-ai-run",
+      "state": "ENABLED"
+    }
+  ]
+}

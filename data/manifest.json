@@ -8285,6 +8285,14 @@
       "records": 3
     },
     {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/catchup-runs.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "8d50bf50fba9bd61e9e80775b939a40e36b10e5b6e25cf9296209615e99ff5cd",
+      "bytes": 1661,
+      "records": 4
+    },
+    {
       "path": "docs/milestones/ms5/evidence/release-2026-12-12/discussion-summary.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
@@ -8299,11 +8307,32 @@
       "bytes": 4512
     },
     {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/gke-after-catchup.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "05a26c805c8c16de61a6cb4ebd25f9218fc006e26d8dc76e887ddebbf66a58cf",
+      "bytes": 3868
+    },
+    {
       "path": "docs/milestones/ms5/evidence/release-2026-12-12/gke-after-release.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
       "sha256": "a967c2efcb8cb76dbc7dab557bd8988139e448473cfe4fb75f04447674bb1e74",
       "bytes": 3089
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/gke-after-training.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f458ffa4fa21dfabfc1b04a3ca924cdf61c4579d957b473322e6ea457452ff8a",
+      "bytes": 3882
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/model-sync-after-training.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "7d7e872333a89929186220526d54a06b0f66556abfd2b99f0943d8777e84727a",
+      "bytes": 4095
     },
     {
       "path": "docs/milestones/ms5/evidence/release-2026-12-12/model-sync-baseline.json",
@@ -8326,6 +8355,34 @@
       "sha256": "114d2962f601efe0f3e1794d206a3420cefb8c7256364043778e3e798bb3070b",
       "bytes": 15929,
       "records": 6
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/scheduled-model-sync.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "755d6e006daf0cf316923a20b5cd601a4f630a4901fcfb962a0497eb20d76603",
+      "bytes": 572
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/training-publication.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "e88e65cb2a9fae3f6685055caaafc47ad1f702e5256d543b841f42f134a5ea35",
+      "bytes": 3537
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/training-run.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "efabfabbe141eb792bfa266b7c4d95ad9f3bc5ad0357ceeafa93b11f8b64ee61",
+      "bytes": 8024
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/training-tasks.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "ef052798a5522baa11d744c3c763cad33657d34007bd6e3402e3e31d110889b3",
+      "bytes": 4388
     },
     {
       "path": "experiments/harel/argument-decomposition-2026-11-04/freeze.json",

@@ -1,0 +1,146 @@
+{
+  "name": "projects/98041580027/locations/us-central1/pipelineJobs/reranker-9c6d922a2623-48974443336",
+  "state": "PIPELINE_STATE_SUCCEEDED",
+  "startTime": "2026-12-12T12:47:09.944895Z",
+  "endTime": "2026-12-12T14:44:49.383087Z",
+  "error": null,
+  "observed_at": "2026-12-12T14:45:47.232319+00:00",
+  "tasks": [
+    {
+      "taskName": "publish",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T14:40:54.207651Z",
+      "endTime": "2026-12-12T14:44:48.973369Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/358557553635885056"
+        }
+      }
+    },
+    {
+      "taskName": "train-gpu",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:50:25.530616Z",
+      "endTime": "2026-12-12T12:58:54.341513Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/1239714968228593664"
+        }
+      }
+    },
+    {
+      "taskName": "guard",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:47:11.082640Z",
+      "endTime": "2026-12-12T12:50:25.093900Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/5213015739476213760"
+        }
+      }
+    },
+    {
+      "taskName": "condition-1",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T14:40:53.792335Z",
+      "endTime": "2026-12-12T14:44:49.183086Z",
+      "error": null,
+      "executorDetail": {}
+    },
+    {
+      "taskName": "train-gpu-3",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:50:25.536926Z",
+      "endTime": "2026-12-12T12:58:54.327499Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/3643511269337595904"
+        }
+      }
+    },
+    {
+      "taskName": "train-cpu-2",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:50:25.525303Z",
+      "endTime": "2026-12-12T14:34:03.865169Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/7004322491262828544"
+        }
+      }
+    },
+    {
+      "taskName": "train-cpu-3",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:50:25.714323Z",
+      "endTime": "2026-12-12T13:47:24.813606Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/7693373234250514432"
+        }
+      }
+    },
+    {
+      "taskName": "gate",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T14:37:29.037450Z",
+      "endTime": "2026-12-12T14:40:53.474183Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/5213437951941279744"
+        }
+      }
+    },
+    {
+      "taskName": "compare",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T14:34:04.298745Z",
+      "endTime": "2026-12-12T14:37:28.493383Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/1365112070353190912"
+        }
+      }
+    },
+    {
+      "taskName": "train-gpu-2",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:50:25.530431Z",
+      "endTime": "2026-12-12T13:00:25.905471Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/7919679115525881856"
+        }
+      }
+    },
+    {
+      "taskName": "train-cpu",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:50:25.470530Z",
+      "endTime": "2026-12-12T13:46:13.344348Z",
+      "error": null,
+      "executorDetail": {
+        "containerDetail": {
+          "mainJob": "projects/98041580027/locations/us-central1/customJobs/4154669827044147200"
+        }
+      }
+    },
+    {
+      "taskName": "reranker-9c6d922a2623-48974443336",
+      "state": "SUCCEEDED",
+      "startTime": "2026-12-12T12:47:10.598767Z",
+      "endTime": "2026-12-12T14:44:49.364792Z",
+      "error": null,
+      "executorDetail": {}
+    }
+  ]
+}

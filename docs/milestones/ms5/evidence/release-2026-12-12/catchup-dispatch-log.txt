@@ -1,0 +1,5 @@
+2026-12-12T13:34:43.5791028Z Release baseline: 9c6d922a262397992a535ad139666f2d236da3ce
+2026-12-12T13:34:43.5792113Z Required service deployments: deploy-api.yml, deploy-rag.yml
+2026-12-12T13:40:18.4437365Z Dispatched missing current-main dependency: deploy-api.yml
+2026-12-12T13:40:19.9806756Z Dispatched missing current-main dependency: deploy-rag.yml
+2026-12-12T13:43:06.7181318Z All required deployments succeeded; GKE ingest=false

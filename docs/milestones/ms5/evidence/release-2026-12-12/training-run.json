@@ -1,0 +1,250 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-12T12:30:40Z",
+  "databaseId": 48974443336,
+  "event": "push",
+  "headSha": "9c6d922a262397992a535ad139666f2d236da3ce",
+  "jobs": [
+    {
+      "completedAt": "2026-12-12T12:46:32Z",
+      "conclusion": "success",
+      "databaseId": 150632470025,
+      "name": "pipeline / up",
+      "startedAt": "2026-12-12T12:30:42Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-12T12:30:44Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-12T12:30:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:30:49Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-12T12:30:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:38:00Z",
+          "conclusion": "success",
+          "name": "Require full CI for this main commit",
+          "number": 3,
+          "startedAt": "2026-12-12T12:30:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:04Z",
+          "conclusion": "success",
+          "name": "Free disk space",
+          "number": 4,
+          "startedAt": "2026-12-12T12:38:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:05Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 5,
+          "startedAt": "2026-12-12T12:39:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:06Z",
+          "conclusion": "success",
+          "name": "Run google-github-actions/auth@v2",
+          "number": 6,
+          "startedAt": "2026-12-12T12:39:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:29Z",
+          "conclusion": "success",
+          "name": "Run google-github-actions/setup-gcloud@v2",
+          "number": 7,
+          "startedAt": "2026-12-12T12:39:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:33Z",
+          "conclusion": "success",
+          "name": "Install dependencies",
+          "number": 8,
+          "startedAt": "2026-12-12T12:39:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:34Z",
+          "conclusion": "success",
+          "name": "Unit tests (skipped when the project has no test script)",
+          "number": 9,
+          "startedAt": "2026-12-12T12:39:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:39:34Z",
+          "conclusion": "success",
+          "name": "Recheck tested main immediately before apply",
+          "number": 10,
+          "startedAt": "2026-12-12T12:39:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:27Z",
+          "conclusion": "success",
+          "name": "Pulumi up",
+          "number": 11,
+          "startedAt": "2026-12-12T12:39:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:27Z",
+          "conclusion": "skipped",
+          "name": "Post-deploy",
+          "number": 12,
+          "startedAt": "2026-12-12T12:46:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:28Z",
+          "conclusion": "success",
+          "name": "Stack outputs summary",
+          "number": 13,
+          "startedAt": "2026-12-12T12:46:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:28Z",
+          "conclusion": "success",
+          "name": "Post Run google-github-actions/auth@v2",
+          "number": 24,
+          "startedAt": "2026-12-12T12:46:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:28Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 25,
+          "startedAt": "2026-12-12T12:46:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:28Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 26,
+          "startedAt": "2026-12-12T12:46:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:28Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-12-12T12:46:28Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443336/job/150632470025"
+    },
+    {
+      "completedAt": "2026-12-12T14:44:57Z",
+      "conclusion": "success",
+      "databaseId": 150637271394,
+      "name": "train",
+      "startedAt": "2026-12-12T12:46:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-12T12:46:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-12T12:46:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:42Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-12T12:46:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:43Z",
+          "conclusion": "success",
+          "name": "Require current tested main before starting a paid training run",
+          "number": 3,
+          "startedAt": "2026-12-12T12:46:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:46:43Z",
+          "conclusion": "success",
+          "name": "Run google-github-actions/auth@v2",
+          "number": 4,
+          "startedAt": "2026-12-12T12:46:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T12:47:06Z",
+          "conclusion": "success",
+          "name": "Run google-github-actions/setup-gcloud@v2",
+          "number": 5,
+          "startedAt": "2026-12-12T12:46:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T14:44:51Z",
+          "conclusion": "success",
+          "name": "Submit and observe the existing full pipeline",
+          "number": 6,
+          "startedAt": "2026-12-12T12:47:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T14:44:53Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 7,
+          "startedAt": "2026-12-12T14:44:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T14:44:53Z",
+          "conclusion": "success",
+          "name": "Post Run google-github-actions/auth@v2",
+          "number": 13,
+          "startedAt": "2026-12-12T14:44:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T14:44:53Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 14,
+          "startedAt": "2026-12-12T14:44:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-12T14:44:53Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-12-12T14:44:53Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443336/job/150637271394"
+    }
+  ],
+  "status": "completed",
+  "updatedAt": "2026-12-12T14:44:58Z",
+  "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443336"
+}
