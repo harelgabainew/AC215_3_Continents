@@ -8263,7 +8263,57 @@
       "bytes": 192172
     },
     {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/automation-ci.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "f4c984c325206f0ba9988995516c3aea59366df3e153d0b5aa809d6bce5fd3fb",
+      "bytes": 7437
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/automation-coverage.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a7aef3dd38ff0ebfa9020e1b299b36c5496bcda27696c3f507d2cbd5dc35a907",
+      "bytes": 816
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/automation-runs.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "31e824e02caeadd66e5fa56deecc8823cc846b61ae693ca7118bf0967f83d448",
+      "bytes": 13481,
+      "records": 3
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/discussion-summary.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "d5653bebfde58ab522e59982644f418a10a7537366dae7086230a31a96290e8f",
+      "bytes": 2295
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/documentation-pr-ci.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "19bf8c5dfd38ad839f692b7a26eaa1bddcd05134d9999dee67b23c1b4aa5bfa8",
+      "bytes": 4512
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/gke-after-release.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "a967c2efcb8cb76dbc7dab557bd8988139e448473cfe4fb75f04447674bb1e74",
+      "bytes": 3089
+    },
+    {
       "path": "docs/milestones/ms5/evidence/release-2026-12-12/model-sync-baseline.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "fde738f3142e025358dfd42730680892f8d67730ff32d1540e405596c38a37fd",
+      "bytes": 217
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/model-sync-workflow.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
       "sha256": "fde738f3142e025358dfd42730680892f8d67730ff32d1540e405596c38a37fd",

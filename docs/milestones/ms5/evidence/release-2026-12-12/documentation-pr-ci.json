@@ -1,0 +1,122 @@
+{
+  "conclusion": "success",
+  "databaseId": 48976238399,
+  "event": "pull_request",
+  "headSha": "b86cb8ab9e66ee6217c258092f5a37ff916551ed",
+  "jobs": [
+    {
+      "name": "changes",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-12T12:49:56Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638252476"
+    },
+    {
+      "name": "data-integrity",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-12T12:50:16Z",
+      "completedAt": "2026-12-12T12:50:29Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638314354"
+    },
+    {
+      "name": "frontend-integration",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-12T12:50:14Z",
+      "completedAt": "2026-12-12T12:54:04Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638314437"
+    },
+    {
+      "name": "infrastructure (${{ matrix.dir }})",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638315559"
+    },
+    {
+      "name": "offline",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638315597"
+    },
+    {
+      "name": "reranker-pipeline",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638315755"
+    },
+    {
+      "name": "frontend-browser",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316233"
+    },
+    {
+      "name": "frontend-coverage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316275"
+    },
+    {
+      "name": "ere-offline",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316395"
+    },
+    {
+      "name": "frontend-security",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316586"
+    },
+    {
+      "name": "coverage-report",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:07Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316596"
+    },
+    {
+      "name": "lint",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:06Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316631"
+    },
+    {
+      "name": "backend-coverage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "startedAt": "2026-12-12T12:50:07Z",
+      "completedAt": "2026-12-12T12:50:07Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150638316849"
+    },
+    {
+      "name": "tests-passed",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-12T12:54:06Z",
+      "completedAt": "2026-12-12T12:54:08Z",
+      "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399/job/150639491377"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48976238399"
+}

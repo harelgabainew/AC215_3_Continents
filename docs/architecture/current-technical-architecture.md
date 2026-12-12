@@ -3,7 +3,8 @@
 **December 12 deployment:** Firebase Hosting now calls the GKE HTTPS gateway.
 API, Discussion worker, Chroma, RAG and ERE run in namespace `antagonist` on
 `antagonist-gke` (`us-central1`). RAG uses active reranking and loads the confirmed
-GCS release at startup. GKE has its own Firestore database, task queue and Chroma
+GCS release at startup. Hosted ERE on-demand model context is enabled. GKE has
+its own Firestore database, task queue and Chroma
 volume. Cloud Run services remain deployed as the source of image/configuration
 for Pulumi GKE releases. See the [current runbook](../../infra/runbooks/ms5-release-automation.md)
 and [MS5 verification record](../milestones/ms5/README.md). Historical entries below
@@ -85,7 +86,7 @@ hosted acceptance checks have not run.
 | FRED | Exact observations acquired on demand, with dates, vintage and source provenance |
 | ERE service | Optional frozen CPI-to-unemployment report by default; opt-in on-demand historical fits for eligible pairs. Neither mode assesses relationship validity. |
 | Discussion job API/worker | Owner-scoped admission, immutable input/configuration, durable stages, per-source reuse of factual verification, polling and cancellation; optional generated roles |
-| Discussion storage/dispatch | SQLite plus local dispatcher in the optional Compose override; named Firestore, Cloud Tasks and private Cloud Run worker on the `dev` API stack since November 29, 2026 |
+| Discussion storage/dispatch | SQLite and local dispatcher in Compose; dedicated Firestore/Cloud Tasks and GKE worker for the hosted website; the earlier Cloud Run deployment remains available |
 
 Docker Compose still starts Chroma, one-off ingestion, RAG, API and web using
 healthchecks. The original index and model artifacts are unchanged by argument

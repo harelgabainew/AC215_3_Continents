@@ -42,7 +42,9 @@ Smoke checks reject unauthenticated access but do not replace signed-in checks.
 Relevant changes under the reranker package, frozen data/retrieval inputs,
 ML/contracts, catalog/chunking or RAG preprocessing trigger `Train and publish
 reranker` on main. Documentation, evidence and tests alone do not spend training
-compute. Existing Pulumi builds and pins CPU/GPU images and deploys the full
+compute. Workflow-only edits run CI without starting training; manual dispatch
+can exercise orchestration. The catalog schema/fingerprint helper is included
+because the trainer imports it through the catalog loader. Existing Pulumi builds and pins CPU/GPU images and deploys the full
 pipeline. The workflow submits the deployed Scheduler request to Vertex, labelled
 with the source commit; retrying the workflow resumes its deterministic job ID.
 
@@ -72,8 +74,7 @@ global pointer or roll back Cloud Run.
 - Application rollback: revert the faulty commit on main, then use full CI and
   normal deployment. Do not bypass the current-main guard with an old run.
   Temporary Kubernetes rollbacks must be reconciled with source/Pulumi afterward.
-- Model recovery: follow the existing [model runbook](phase6-model-rollout.md) and
-  publication rollback procedure. Restore a validated pointer and its matching
+- Model recovery: follow the existing [reranker publication and rollback procedure](../../experiments/pam/reranker-vertex-ai/README.md#release-gate-and-rag-releases). Restore a validated pointer and its matching
   confirmed receipt, then dispatch `sync-gke-reranker.yml`. Keep the threshold.
 - Retain Actions URLs, exact SHA, coverage summary, Vertex job ID, model-sync
   receipt and selected GKE images/readiness. Exclude tokens, keys and personal data.

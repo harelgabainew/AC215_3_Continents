@@ -6,15 +6,15 @@ They do not establish completion of the course video, blog, forms or submission.
 
 | Requirement | Implementation | Verification status |
 |---|---|---|
-| Backend coverage at least 70% | CI gate, combiner defaults, local recipe | Boundary regression: 60% fails, exactly 70% passes; final CI pending |
-| API integration on every PR | Browser -> Nginx -> actual FastAPI/ERE, recorded providers | Includes Markdown-only PRs; live checks separate |
-| Separate training tests in CI | Locked CPU Docker job and reranker Pulumi matrix | Initial local: 72 pipeline/package tests and two mock infrastructure tests pass |
-| Main releases deploy to GKE | Wait for exact-SHA full CI and applicable service deployments | Automatic cloud receipt pending publication |
+| Backend coverage at least 70% | CI gate, combiner defaults, local recipe | Main CI passed: 93.18%; 60% fails and exactly 70% passes boundary tests |
+| API integration on every PR | Browser -> Nginx -> actual FastAPI/ERE, recorded providers | PR #51, main and the initial documentation/evidence-only revision of PR #52 passed |
+| Separate training tests in CI | Locked CPU Docker job and reranker Pulumi matrix | 72 pipeline/package tests and two mock infrastructure tests passed locally and in CI |
+| Main releases deploy to GKE | Wait for exact-SHA full CI and applicable service deployments | Automatic main-push deployment and live readiness checks passed |
 | Code/data-triggered training and model refresh | Existing full Vertex pipeline; confirmed publication and GKE manifest checks | Strict positive MRR@5 threshold unchanged; cloud automation receipt pending |
-| Scaling and authenticated Claim/Discussion | Bounded live demonstration and hosted checks | Scaling and Claim baseline passed; Discussion final report in progress |
-| Actual deployment and coverage gaps | Runbook and dated untested-code inventory | Baseline main 264d50c4, December 12 |
+| Scaling and authenticated Claim/Discussion | Bounded live demonstration and hosted checks | API 1 -> 2 -> 1, health 200 throughout; Claim and all Discussion stages completed; unresolved checks remain explicit |
+| Actual deployment and coverage gaps | Runbook and dated untested-code inventory | Live topology checked after release 9c6d922a; original 264d50c4 coverage inventory retained |
 
-See the [live baseline evidence](evidence/release-2026-12-12/README.md),
+See the [live release evidence](evidence/release-2026-12-12/README.md),
 [release runbook](../../../infra/runbooks/ms5-release-automation.md) and
 [coverage gaps](UNTESTED_CODE.md). The hosted website uses GKE: API, worker, Chroma,
 RAG and ERE in namespace `antagonist`, with active reranking. Cloud Run remains

@@ -1,0 +1,249 @@
+[
+    {
+        "name":  "Tests",
+        "run_id":  48974443238,
+        "head_sha":  "9c6d922a262397992a535ad139666f2d236da3ce",
+        "event":  "push",
+        "status":  "completed",
+        "conclusion":  "success",
+        "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238",
+        "created_at":  "2026-12-12T12:30:39Z",
+        "updated_at":  "2026-12-12T12:37:50Z",
+        "jobs":  [
+                     {
+                         "name":  "changes",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:42Z",
+                         "completedAt":  "2026-12-12T12:30:44Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632469656"
+                     },
+                     {
+                         "name":  "offline",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:37:14Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491374"
+                     },
+                     {
+                         "name":  "ere-offline",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:32:30Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491396"
+                     },
+                     {
+                         "name":  "data-integrity",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:30:59Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491404"
+                     },
+                     {
+                         "name":  "lint",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:02Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491414"
+                     },
+                     {
+                         "name":  "reranker-pipeline",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:32:32Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491428"
+                     },
+                     {
+                         "name":  "frontend-security",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:32:17Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491437"
+                     },
+                     {
+                         "name":  "frontend-browser",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:34:20Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491449"
+                     },
+                     {
+                         "name":  "frontend-coverage",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:49Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491469"
+                     },
+                     {
+                         "name":  "infrastructure (experiments/pam/reranker-vertex-ai/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:08Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491537"
+                     },
+                     {
+                         "name":  "infrastructure (services/ere/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:36Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491552"
+                     },
+                     {
+                         "name":  "infrastructure (services/auth/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:22Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491553"
+                     },
+                     {
+                         "name":  "frontend-integration",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:34:05Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491565"
+                     },
+                     {
+                         "name":  "infrastructure (services/data/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:07Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491569"
+                     },
+                     {
+                         "name":  "infrastructure (apps/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:34Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491570"
+                     },
+                     {
+                         "name":  "infrastructure (infra/ci/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:31Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491573"
+                     },
+                     {
+                         "name":  "infrastructure (services/rag_api/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:03Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491574"
+                     },
+                     {
+                         "name":  "infrastructure (infra/gke-apps/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:46Z",
+                         "completedAt":  "2026-12-12T12:31:17Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491583"
+                     },
+                     {
+                         "name":  "infrastructure (infra/gke/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:31:01Z",
+                         "completedAt":  "2026-12-12T12:31:17Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491585"
+                     },
+                     {
+                         "name":  "infrastructure (services/api/pulumi)",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:31:03Z",
+                         "completedAt":  "2026-12-12T12:31:30Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150632491621"
+                     },
+                     {
+                         "name":  "backend-coverage",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:37:16Z",
+                         "completedAt":  "2026-12-12T12:37:29Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150634487301"
+                     },
+                     {
+                         "name":  "tests-passed",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:37:31Z",
+                         "completedAt":  "2026-12-12T12:37:35Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150634559899"
+                     },
+                     {
+                         "name":  "coverage-report",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:37:31Z",
+                         "completedAt":  "2026-12-12T12:37:49Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443238/job/150634559934"
+                     }
+                 ]
+    },
+    {
+        "name":  "Deploy GKE apps",
+        "run_id":  48974443310,
+        "head_sha":  "9c6d922a262397992a535ad139666f2d236da3ce",
+        "event":  "push",
+        "status":  "completed",
+        "conclusion":  "success",
+        "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443310",
+        "created_at":  "2026-12-12T12:30:40Z",
+        "updated_at":  "2026-12-12T12:39:54Z",
+        "jobs":  [
+                     {
+                         "name":  "dependencies",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:30:42Z",
+                         "completedAt":  "2026-12-12T12:38:13Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443310/job/150632470074"
+                     },
+                     {
+                         "name":  "apps / up",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:38:16Z",
+                         "completedAt":  "2026-12-12T12:39:53Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48974443310/job/150634776184"
+                     }
+                 ]
+    },
+    {
+        "name":  "Sync published reranker to GKE",
+        "run_id":  48975361411,
+        "head_sha":  "9c6d922a262397992a535ad139666f2d236da3ce",
+        "event":  "workflow_dispatch",
+        "status":  "completed",
+        "conclusion":  "success",
+        "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48975361411",
+        "created_at":  "2026-12-12T12:40:34Z",
+        "updated_at":  "2026-12-12T12:41:46Z",
+        "jobs":  [
+                     {
+                         "name":  "sync",
+                         "status":  "completed",
+                         "conclusion":  "success",
+                         "startedAt":  "2026-12-12T12:40:37Z",
+                         "completedAt":  "2026-12-12T12:41:45Z",
+                         "url":  "https://github.com/harelgabainew/AC215_3_Continents/actions/runs/48975361411/job/150635467450"
+                     }
+                 ]
+    }
+]

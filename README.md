@@ -546,10 +546,10 @@ proof that the selected production weights ran.
 - **Test lanes:** [scripts/test_lanes.py](scripts/test_lanes.py) decides which test
   files run in which Docker test image. `just test-lanes` fails if a test file belongs
   to no lane or to two. The `lint` CI job runs the same check.
-- **Pulumi tests:** each of the seven Pulumi programs has tests that run without cloud
+- **Pulumi tests:** each of the ten Pulumi programs has tests that run without cloud
   credentials. `just test-infra` runs them all; CI runs one `infrastructure (<dir>)`
   job per program.
-- **Coverage:** the backend floor of 50% still gates CI. On pull requests the
+- **Coverage:** the backend floor of 70% gates CI. On pull requests the
   `coverage-report` job also renders backend, frontend and Pulumi coverage, with the
   lowest-covered backend files, into the job summary and a comment on same-repo pull requests.
   It reports; only the backend floor fails a build.

@@ -1,0 +1,84 @@
+{
+  "schema_version": "discussion-2.0",
+  "job_id": "8333fd9a140d621fb5a62c05f4607737",
+  "input_revision": "bf93d0ad0f5eb59dc83cb4db440658db2fca037b7ecd089e2fa6dd4c267fb84c",
+  "revision": 180,
+  "status": "partial",
+  "created_at": "2026-12-12T12:18:22.410979Z",
+  "updated_at": "2026-12-12T12:22:04.667255Z",
+  "error_code": null,
+  "receipt_sha256": "ae267f1c875b11fe584eb0947f177685ddee81344ac3734e4166dae1eff6a214",
+  "all_stages_completed": true,
+  "stage_count": 14,
+  "roles": {
+    "support": {
+      "status": "completed",
+      "headline": {
+        "text": "The author links rising consumer prices to falling unemployment in mid-2020.",
+        "citation_ids": [
+          "source:post"
+        ]
+      },
+      "model": "gemini-3.8-flash",
+      "prompt_version": "discussion-cases-15",
+      "error_code": null,
+      "semantic_status": "not_evaluated"
+    },
+    "oppose": {
+      "status": "completed",
+      "headline": {
+        "text": "Participant B claims the unemployment rate increased, but data contradict that position.",
+        "citation_ids": [
+          "source:comment_2",
+          "claim:comment_2:C1"
+        ]
+      },
+      "model": "gemini-3.8-flash",
+      "prompt_version": "discussion-cases-15",
+      "error_code": null,
+      "semantic_status": "not_evaluated"
+    },
+    "arbiter": {
+      "status": "completed",
+      "headline": {
+        "text": "Data confirm both monthly changes, but their connection was not assessed.",
+        "citation_ids": [
+          "claim:post:C1",
+          "claim:post:C2",
+          "relationship:post:L1"
+        ]
+      },
+      "model": "gemini-3.8-flash",
+      "prompt_version": "discussion-cases-15",
+      "error_code": null,
+      "semantic_status": "not_evaluated"
+    }
+  },
+  "checks": [
+    {
+      "id": "discussion.checks.SUPPORTED",
+      "numerator": 2,
+      "denominator": 4
+    },
+    {
+      "id": "discussion.checks.REFUTED",
+      "numerator": 1,
+      "denominator": 4
+    },
+    {
+      "id": "discussion.checks.INSUFFICIENT_EVIDENCE",
+      "numerator": 0,
+      "denominator": 4
+    },
+    {
+      "id": "discussion.checks.unexecuted",
+      "numerator": 1,
+      "denominator": 4
+    },
+    {
+      "id": "discussion.checks.withheld",
+      "numerator": 0,
+      "denominator": 4
+    }
+  ]
+}
