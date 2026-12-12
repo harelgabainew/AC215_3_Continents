@@ -14,7 +14,13 @@ config:
   antagonist-api:discussionDatabase: antagonist-api-discussion-jobs
   antagonist-api:discussionEnabled: true
   antagonist-api:discussionDispatchEnabled: true
-  antagonist-api:discussionReconcilerPaused: false
+  # Standby since December 11, 2026 (requested by the operator of GitHub account
+  # pamelafahimhlaing): the site calls the GKE copy (infra/gke-apps), so the
+  # per-minute reconciler no longer wakes this worker. Before the site goes back
+  # to Cloud Run, set discussionReconcilerPaused to false and remove
+  # discussionStandby. Only the Scheduler job changes; the services' env does not.
+  antagonist-api:discussionReconcilerPaused: true
+  antagonist-api:discussionStandby: true
   antagonist-api:discussionSynthesisEnabled: true
   antagonist-api:discussionGenerationProvider: vertex
   antagonist-api:discussionGenerationModel: gemini-3.8-flash
