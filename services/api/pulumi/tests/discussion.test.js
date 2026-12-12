@@ -40,6 +40,16 @@ test("preparation requires full dispatch, hosted generation and adequate worker 
     assert.equal(settings.preparationGenerationCalls, 8);
 });
 
+test("a standby copy may pause its reconciler with preparation on, but still needs dispatch", () => {
+    const ready = {discussionInfrastructure:true, discussionEnabled:true, discussionPreparationEnabled:true, claimPreparationEnabled:true,
+        discussionDispatchEnabled:true, discussionGenerationProvider:'vertex', discussionGenerationModel:'reviewed-model'};
+    assert.throws(() => readDiscussionSettings(config({...ready, discussionReconcilerPaused:true}),context), /unpaused reconciler/);
+    const standby = readDiscussionSettings(config({...ready, discussionReconcilerPaused:true, discussionStandby:true}),context);
+    assert.equal(standby.reconcilerPaused, true);
+    assert.equal(standby.preparation, true);
+    assert.throws(() => readDiscussionSettings(config({...ready, discussionDispatchEnabled:false, discussionReconcilerPaused:true, discussionStandby:true}),context), /dispatch/);
+});
+
 test("Phase 5 remains opt-in and requires the existing hosted execution prerequisites", () => {
     assert.throws(() => readDiscussionSettings(config({phase5ReportsEnabled:true}),context), /require discussionInfrastructure/);
     assert.throws(() => readDiscussionSettings(config({discussionInfrastructure:true, phase5ReportsEnabled:true}),context), /synthesis/);

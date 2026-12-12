@@ -30,7 +30,10 @@ function readDiscussionSettings(config, { authStackName, serviceName }) {
     if (!provision) return { provision: false, enabled: false, synthesis: false };
     if (!authStackName) throw new Error("Hosted Discussion requires authStack; development identities are local only.");
     if (preparation && !enabled) throw new Error("Discussion preparation requires discussionEnabled.");
-    if ((preparation || claimPreparation) && (!(config.getBoolean("discussionDispatchEnabled") ?? false) || (config.getBoolean("discussionReconcilerPaused") ?? true))) {
+    // Standby: users are served by another copy (infra/gke-apps), so no jobs reach
+    // this one and its reconciler may pause. Unpause it before users return.
+    const standby = config.getBoolean("discussionStandby") ?? false;
+    if ((preparation || claimPreparation) && (!(config.getBoolean("discussionDispatchEnabled") ?? false) || ((config.getBoolean("discussionReconcilerPaused") ?? true) && !standby))) {
         throw new Error("Preparation requires enabled dispatch and an unpaused reconciler.");
     }
     const prefix = config.get("discussionName") || `${serviceName}-discussion`;

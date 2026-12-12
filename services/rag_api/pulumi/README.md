@@ -140,8 +140,8 @@ already loaded. The startup probe allows 240 s, but cold starts were measured at
 timeout is 60 s, so a startup download makes it more likely that the first request
 after scale-from-zero exceeds that timeout. A new revision replaces all
 instances, so none keeps an older release. An idle instance does no background
-work, which suits `minInstances` 0 (the stack default; the `dev` stack sets 1
-until January 4, 2027, see [Operations and cost](#operations-and-cost)).
+work, which suits `minInstances` 0 (the stack default, and the `dev` stack's while
+it is a standby; see [Operations and cost](#operations-and-cost)).
 
 ## What `pulumi up` creates
 
@@ -284,7 +284,7 @@ curl -X POST "$(pulumi stack output url)/search" \
 | `gcp:region` | `us-central1` | Must match the data stack's region |
 | `dataStack` | required | Fully qualified data stack name |
 | `serviceName` | `antagonist-rag` | Cloud Run service name |
-| `minInstances` / `maxInstances` | `0` / `2` | Autoscaling bounds; `dev` sets `minInstances` to `1` until January 4, 2027 |
+| `minInstances` / `maxInstances` | `0` / `2` | Autoscaling bounds; set `minInstances` to `1` on `dev` before the site uses Cloud Run RAG again |
 | `cpu` / `memory` | `2` / `8Gi` | Container limits; see the memory note above |
 | `concurrency` | `10` | Requests per instance |
 | `requestTimeout` | `120s` | Above the API's 60 s per-search timeout |
@@ -310,13 +310,16 @@ service's `ignoreChanges` option).
 - Cloud Run bills only while instances run; with `minInstances` 0 an idle service
   costs nothing, but each request after idling pays a cold start. See the
   [Cloud Run pricing](https://cloud.google.com/run/pricing) page.
-- Warm instance on `dev` (decision by Pam, November 28, 2026):
-  [Pulumi.dev.yaml](Pulumi.dev.yaml) sets `minInstances` to `1` so the first
-  request after idling stops timing out (see
-  [Startup and probes](#startup-and-probes)). It stays on until grades are out
-  on January 4, 2027; delete the setting after that to return to scale-to-zero.
-  The cost is estimated at about US$2 a day for 2 vCPU and 8 GiB kept idle. That
-  figure is an estimate and has not been checked against the billing report.
+- Standby on `dev` since December 11, 2026: the site calls the GKE copy
+  ([infra/gke-apps](../../../infra/gke-apps/pulumi/README.md)), so
+  [Pulumi.dev.yaml](Pulumi.dev.yaml) no longer sets `minInstances` and the service
+  scales to zero. This was requested by the operator of GitHub account
+  pamelafahimhlaing and replaces Pam's November 28, 2026 decision to keep one
+  instance warm until January 4, 2027, estimated at about US$2 a day for 2 vCPU
+  and 8 GiB kept idle (not checked against the billing report). The warm instance
+  existed because the first request after idling timed out (see
+  [Startup and probes](#startup-and-probes)); set `minInstances: 1` again before
+  the site goes back to Cloud Run.
 - Billing: the project is charged to Pam's course credit. At 90% of that credit
   she will ask Martin and Harel to switch the project to their billing account
   (`gcloud billing projects link <project> --billing-account=<their account>`).
