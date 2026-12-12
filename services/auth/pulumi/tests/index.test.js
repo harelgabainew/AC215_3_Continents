@@ -32,6 +32,24 @@ const one = (result, type) => {
 };
 const emails = (list) => ({ "antagonist-auth:allowedEmails": JSON.stringify(list) });
 
+test("access policy defaults to allowlist and public access is explicit", () => {
+    assert.equal(run(emails(["a@x.com"])).outputs.accessPolicy, "allowlist");
+    const result = run({ "antagonist-auth:accessPolicy": "public" });
+    assert.ok(result.ok, result.error);
+    assert.equal(result.outputs.accessPolicy, "public");
+    assert.deepEqual(result.outputs.allowedEmails, []);
+    assert.deepEqual(result.warnings, []);
+    assert.equal(one(result, "gcp:identityplatform/config:Config").inputs.signIn.anonymous.enabled, false);
+});
+
+test("unknown access policies fail before deployment", () => {
+    for (const value of ["all", "*", "pubic"]) {
+        const result = run({ "antagonist-auth:accessPolicy": value });
+        assert.equal(result.ok, false);
+        assert.match(result.error, /accessPolicy must be allowlist or public/);
+    }
+});
+
 test("allowedEmails are trimmed, lowercased and published as an output", () => {
     const result = run(emails(["  Alice@Example.COM ", "bob@Gmail.com"]));
     assert.ok(result.ok, result.error);

@@ -23,6 +23,7 @@ import {
   type Side,
 } from './case-flow';
 import type { ReportId } from './screening';
+import { reportUnavailableReason } from './status-copy';
 
 type Result = DiscussionResult & {
   case_coverage: NonNullable<DiscussionResult['case_coverage']>;
@@ -446,7 +447,7 @@ function Report({
             : 'This case is not available.'}
         </Heading>
         <p className="cf-lead">
-          The report could not be generated. Completed factual checks remain
+          {reportUnavailableReason(role)} Completed factual checks remain
           available in Results.
         </p>
       </>

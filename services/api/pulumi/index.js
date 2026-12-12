@@ -283,13 +283,14 @@ if (dataStackName) {
 }
 
 // ---- Sign-in (Firebase) ----------------------------------------------------
-// The auth stack owns the Firebase project and the email allowlist. Changing the
-// list there changes AUTH_ALLOWED_EMAILS here, which rolls out a new revision.
+// The auth stack owns the Firebase project and access policy. A policy change
+// rolls out a new API revision; old auth stacks retain allowlist behavior.
 let authEnvs = [];
 if (authStackName) {
     const auth = new pulumi.StackReference(authStackName);
     authEnvs = [
         { name: "AUTH_MODE", value: "firebase" },
+        { name: "AUTH_ACCESS_POLICY", value: auth.getOutput("accessPolicy").apply((policy) => policy || "allowlist") },
         { name: "FIREBASE_PROJECT_ID", value: auth.requireOutput("audience") },
         { name: "AUTH_ALLOWED_EMAILS", value: auth.requireOutput("allowedEmails").apply((list) => list.join(",")) },
     ];

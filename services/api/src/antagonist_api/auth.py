@@ -1,9 +1,11 @@
-"""Firebase ID-token authentication with an email allowlist (AUTH_MODE=firebase).
+"""Firebase ID-token authentication with an explicit access policy.
 
 The frontend signs users in with Google through Firebase Authentication and sends
 the Firebase ID token as `Authorization: Bearer <token>`. Each protected request is
 admitted only if the token is a valid RS256 Firebase ID token for this project and
-its verified Google email is in AUTH_ALLOWED_EMAILS. With AUTH_MODE unset (Compose,
+its Google email is verified. AUTH_ACCESS_POLICY=public admits all such accounts;
+the default allowlist policy additionally requires AUTH_ALLOWED_EMAILS membership.
+With AUTH_MODE unset (Compose,
 tests) nothing is checked. Token text never appears in logs or responses.
 """
 
@@ -47,6 +49,7 @@ class AuthSettings:
     mode: str | None = None
     project_id: str | None = None
     allowed_emails: frozenset[str] = frozenset()
+    access_policy: str = "allowlist"
 
     @classmethod
     def from_env(cls, env=None):
@@ -62,9 +65,12 @@ class AuthSettings:
             for email in (env.get("AUTH_ALLOWED_EMAILS") or "").split(",")
             if email.strip()
         )
-        if mode and not allowed:
+        policy = (env.get("AUTH_ACCESS_POLICY") or "allowlist").strip().lower()
+        if policy not in {"allowlist", "public"}:
+            raise ValueError("AUTH_ACCESS_POLICY must be allowlist or public")
+        if mode and policy == "allowlist" and not allowed:
             LOGGER.warning("auth_allowlist_empty")
-        return cls(mode, project_id, allowed)
+        return cls(mode, project_id, allowed, policy)
 
 
 class FirebaseVerifier:
@@ -143,8 +149,8 @@ class Authenticator:
         if provider != SIGN_IN_PROVIDER:
             raise _forbidden("wrong_provider", "Sign in with a Google account.")
         email = claims.get("email")
-        if claims.get("email_verified") is not True or not isinstance(email, str):
+        if claims.get("email_verified") is not True or not isinstance(email, str) or not email.strip():
             raise _forbidden("email_unverified", "A verified Google account email is required.")
-        if email.strip().lower() not in self.settings.allowed_emails:
+        if self.settings.access_policy != "public" and email.strip().lower() not in self.settings.allowed_emails:
             raise _forbidden("not_allowed")
         return claims

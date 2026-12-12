@@ -1,5 +1,5 @@
 # Deploys the auth stack and then the API stack; auth has no Docker image, so only its Pulumi program triggers this.
-name: Deploy auth and refresh API allowlist
+name: Deploy auth and refresh API access policy
 on:
   push:
     branches: [main]
@@ -20,7 +20,7 @@ jobs:
       working-directory: services/auth/pulumi
     secrets: inherit
   api:
-    # The API copies allowedEmails into AUTH_ALLOWED_EMAILS, so it must redeploy after an allowlist change.
+    # The API copies the auth access policy and allowlist, so it must redeploy after either changes.
     needs: auth
     uses: ./.github/workflows/_pulumi-up.yml
     with:

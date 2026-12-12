@@ -4,6 +4,19 @@ import { contributionGaps } from '../evidence/coverage.ts';
 type Status = DiscussionJob['status'];
 type Stage = { id: string; status?: string; error_code?: string | null };
 type Role = { status: string; error_code?: string | null };
+
+/** Explain the recorded outcome without exposing rejected generated prose. */
+export function reportUnavailableReason(role: Role): string {
+  if (role.error_code === 'uncited_number_rejected')
+    return 'The generated report included a number that could not be matched to its cited evidence, so it was withheld.';
+  if (role.error_code === 'inference_kind_upgrade_rejected')
+    return 'The report used cause-and-effect wording that did not match the extracted argument, so it was withheld.';
+  if (role.error_code === 'case_unavailable')
+    return 'The comparison needs both cases. At least one case was unavailable or did not pass the evidence checks.';
+  if (role.status === 'rejected')
+    return 'The generated report did not pass the evidence or format checks, so it was withheld.';
+  return 'The report could not be completed.';
+}
 type Source = SourceRecord;
 /** The fields this copy reads; a full DiscussionJob satisfies it. */
 export interface StatusJob {

@@ -6,8 +6,8 @@ Deployment evidence: the `dev` stack API's sign-in gate (401 without a token,
 This is not a new sign-in check or acceptance by every allowlisted account.
 
 Pulumi JavaScript program (project `antagonist-auth`) that sets up Firebase
-Authentication (Identity Platform) with **Google sign-in only**, and owns the list
-of Google accounts that may use the API. [index.js](index.js) holds configuration
+Authentication (Identity Platform) with **Google sign-in only**, and owns the access policy
+for Google accounts that may use the API. [index.js](index.js) holds configuration
 and resources.
 
 ## How sign-in and access work
@@ -19,19 +19,22 @@ and resources.
 3. The frontend calls the API with `Authorization: Bearer <ID token>`.
 4. The API verifies the token (signature against Google's published keys, issuer
    `https://securetoken.google.com/<project>`, audience `<project>`, expiry), then
-   admits the request only if the token's `email` is in `allowedEmails` and
-   `email_verified` is true.
+   requires `email_verified=true` and the Google provider. With `accessPolicy=public`,
+   every such account is admitted; `allowlist` additionally requires `allowedEmails` membership.
 
-Any Google account can complete step 1 and get a token. **The allowlist is what
-grants access**, and it lives in this stack's config:
+Any Google account can complete step 1 and get a token. The hosted `dev` config
+uses **`accessPolicy: public`**. Sign-in is still required and saved jobs stay private
+to their owner. To restrict a deployment again, set `accessPolicy` to `allowlist`
+and configure its emails:
 
 ```sh
+pulumi config set accessPolicy allowlist
 pulumi config set --path 'allowedEmails[0]' someone@gmail.com
 pulumi config set --path 'allowedEmails[1]' another@gmail.com
 pulumi up
 ```
 
-The list is published as the `allowedEmails` output for the API stack to read.
+The policy and list are published as `accessPolicy` and `allowedEmails` outputs for the API stack to read.
 Emails are stored lowercased.
 
 ### API side
@@ -40,12 +43,12 @@ The API enforces this when its stack sets `authStack` (see the
 [API stack README](../../api/pulumi/README.md)):
 
 - The API stack passes `AUTH_MODE=firebase`, `FIREBASE_PROJECT_ID` (this stack's
-  `audience`) and `AUTH_ALLOWED_EMAILS` (this stack's `allowedEmails`) to the API.
+  `audience`), `AUTH_ACCESS_POLICY` and `AUTH_ALLOWED_EMAILS` to the API.
 - [main.py](../../api/src/antagonist_api/main.py) applies
   [auth.py](../../api/src/antagonist_api/auth.py) to `/api/v1/ready`,
   `/api/v1/examples` and `/api/v1/analyze`:
   - no token, or an invalid or expired one: 401 with `WWW-Authenticate: Bearer`;
-  - a valid token whose verified Google email isn't on the list: 403;
+  - an unverified/non-Google account, or an email outside an enabled allowlist: 403;
   - Google's signing keys unreachable: 503.
 - `/api/v1/health` and the generated `/docs`, `/redoc` and `/openapi.json` have
   no application-layer sign-in check.
@@ -54,7 +57,8 @@ The API enforces this when its stack sets `authStack` (see the
   and would reject every Firebase token before the app saw it, so the app's own
   check replaces it.
 
-Changing the list is `pulumi up` here, then `pulumi up` in the API stack. The
+Changing the access policy/list is `pulumi up` here, then `pulumi up` in the API stack.
+Main releases automate this sequence and then refresh GKE, which copies the API environment. The
 environment variable changes, so a new API revision rolls out.
 
 ### Optional extra gates
@@ -120,6 +124,7 @@ pulumi import gcp:identityplatform/config:Config auth projects/the-antagonist-51
 
 pulumi config set googleClientId <client-id>.apps.googleusercontent.com
 pulumi config set --secret googleClientSecret <client-secret>
+pulumi config set accessPolicy allowlist
 pulumi config set --path 'allowedEmails[0]' <you>@gmail.com
 
 pulumi preview     # review the changes to the imported config before applying
@@ -153,7 +158,8 @@ shared.
 | `gcp:userProjectOverride`, `gcp:billingProject` | `true`, the project | Quota project for user credentials |
 | `googleClientId` | required | Web OAuth client ID |
 | `googleClientSecret` | required (secret) | Web OAuth client secret |
-| `allowedEmails` | empty | Google accounts the API admits; empty admits no one (warning) |
+| `accessPolicy` | `allowlist` | `public` admits any verified Google account; checked-in `dev` uses public |
+| `allowedEmails` | empty | Used under `allowlist`; empty admits no one (warning) |
 | `authorizedDomains` | empty | Extra domains allowed to host sign-in, e.g. the frontend's |
 | `webAppName` | `antagonist-web` | Firebase web app display name |
 
@@ -161,7 +167,7 @@ Outputs:
 
 - `projectId`;
 - `issuer` and `audience`, for the API's token check;
-- `allowedEmails`, `authorizedDomains` and `googleProvider`;
+- `accessPolicy`, `allowedEmails`, `authorizedDomains` and `googleProvider`;
 - `firebaseConfig`: `apiKey`, `authDomain`, `projectId` and `appId`, for the
   frontend.
 
@@ -169,7 +175,7 @@ Outputs:
 
 - Google sign-in on Identity Platform is free up to 50,000 monthly active users.
 - Users appear under **Firebase console → Authentication → Users**. Removing an
-  email from `allowedEmails` stops API access once both stacks are updated
+  email from `allowedEmails` under the `allowlist` policy stops API access once both stacks are updated
   (`pulumi up` here, then in the API stack). Tokens already issued stay valid for
   up to an hour but are refused by the allowlist check. It doesn't delete the
   Firebase user; disable or delete that in the console if needed.
