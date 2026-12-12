@@ -32,7 +32,7 @@ def model_service():
     return create_app(artifact_dir="",fred_api_key="fixture-key",
         fred_transport=httpx.MockTransport(fred),today=lambda:date(2020,1,2)), values
 
-
+""" Integration test: It sends two predictors through the real ERE API route using simulated FRED data. Lines 42–45 verify that the fit completes, retains both predictors, and recovers their expected positive and negative signs."""
 def test_actual_joint_fit_traverses_client_and_versioned_response(caplog):
     app, values = model_service()
     caplog.set_level(logging.INFO, logger="antagonist_ere.model")

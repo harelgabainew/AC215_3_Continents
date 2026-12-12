@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { isLiveAnalysis } from '../api/contracts.ts';
+import { compareClaimWithModel } from '../features/workspace/ere-claim-comparison.ts';
 import { loadComponent } from './render-component.mjs';
 const fixture = JSON.parse(
   await readFile(
@@ -20,14 +21,24 @@ test('versioned model receipt renders meaning and retains independent factual ch
   const body = fresh();
   assert.ok(isLiveAnalysis(body));
   const html = renderToStaticMarkup(
-    createElement(Evidence, { assessment: body.relationships[0] }),
+    createElement(Evidence, {
+      assessment: body.relationships[0],
+      claimResults: body.claim_results,
+    }),
   );
   for (const text of [
-    'Model fitted',
-    'Retained in model',
-    'negative long-run estimate',
-    'not a correlation coefficient',
-    'Inputs and transformations',
+    'Historical model flow',
+    'Different measures',
+    'Helped explain',
+    'opposite direction',
+    'Claimed level fell',
+    'monthly growth (%)',
+    '4 other inputs held fixed',
+    'Data and transformations',
+    'When it grew faster',
+    'it tended to grow more slowly',
+    'over the following months, on balance',
+    'association, not causation',
     'Report SHA-256',
   ])
     assert.ok(html.includes(text), text);
@@ -35,6 +46,60 @@ test('versioned model receipt renders meaning and retains independent factual ch
     body.claim_results.map((x) => x.verdict),
     ['SUPPORTED', 'SUPPORTED'],
   );
+});
+
+test('direction comparison uses the verified quantity and dates', () => {
+  const body = fresh();
+  const {
+    request,
+    response: { result: fit },
+  } = body.relationships[0].ere_model;
+  const compare = () => compareClaimWithModel(fit, request, body.claim_results);
+  assert.equal(compare().comparison.state, 'different-measures');
+  assert.equal(compare().outcome.direction, 'lower');
+
+  // Exercise level-based comparisons without altering the saved API fixture.
+  for (const variable of fit.variables) variable.transform = 'level';
+  const input = fit.explanatory[0];
+  assert.equal(compare().comparison.state, 'different');
+  input.direction = 'positive';
+  assert.equal(compare().comparison.state, 'aligned');
+
+  const outcome = body.claim_results[1].claim.verification_check;
+  outcome.periods.reverse();
+  outcome.operator = 'higher';
+  assert.equal(compare().comparison.state, 'aligned');
+  outcome.periods[0] = '2020-05';
+  assert.equal(compare().comparison.state, 'different-periods');
+  outcome.operator = 'same';
+  assert.equal(compare().comparison.state, 'unclear-movement');
+
+  input.direction = null;
+  assert.equal(compare().comparison.state, 'no-estimate');
+  input.relevant = false;
+  assert.equal(compare().comparison.state, 'left-out');
+});
+
+test('partially comparable joint inputs never get an overall directional match', () => {
+  const body = fresh();
+  const {
+    request,
+    response: { result: fit },
+  } = body.relationships[0].ere_model;
+  for (const variable of fit.variables) variable.transform = 'level';
+  fit.explanatory[0].direction = 'positive';
+  const reply = structuredClone(body.claim_results[0]);
+  reply.claim.claim_id = 'C3';
+  reply.claim.verification_check.left.series = ['RSAFS'];
+  request.premise_statement_ids.push('C3');
+  request.predictors.push('RSAFS');
+  body.claim_results.push(reply);
+  fit.explanatory.push({ series_id: 'RSAFS', relevant: false });
+  const compare = () =>
+    compareClaimWithModel(fit, request, body.claim_results).comparison;
+  assert.deepEqual(compare(), { state: 'partial', aligned: 1, different: 0 });
+  Object.assign(fit.explanatory[1], { relevant: true, direction: 'negative' });
+  assert.deepEqual(compare(), { state: 'mixed', aligned: 1, different: 1 });
 });
 
 test('new model guard rejects changed source identities, mixed versions and impossible summaries', () => {

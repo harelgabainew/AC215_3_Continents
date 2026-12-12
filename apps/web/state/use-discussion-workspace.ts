@@ -12,12 +12,13 @@ import {
   cancelDiscussion,
   getDiscussion,
   getDiscussionCapabilities,
-  readSavedDiscussion,
-  saveDiscussionId,
+  linkedDiscussionId,
+  linkDiscussion,
   submitDiscussion,
   newDiscussionSubmissionKey,
   updateDiscussionPreparation,
 } from '@/api/discussion-client';
+import { forgetHistory, recordHistory } from '@/api/history';
 import { handOffToResults } from '@/features/workspace/checkpoint/handoff';
 import {
   flyToResults,
@@ -32,7 +33,12 @@ import {
   processedIds,
 } from '@/features/discussion/screening';
 
-/** Only the opaque job ID is stored. Source text and tokens are never persisted by this hook. */
+/**
+ * The open job is linked in the address (`?discussion=<id>`), so a plain
+ * `/app` starts at the input step. Request history (api/history.ts) keeps the
+ * job ID and a short preview of the first post in localStorage. Tokens and
+ * full discussion text are never persisted.
+ */
 export function useDiscussionWorkspace() {
   const [capabilities, setCapabilities] =
     useState<DiscussionCapabilities | null>(null);
@@ -40,16 +46,29 @@ export function useDiscussionWorkspace() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
-  const [jobId, setJobId] = useState<string | null>(() =>
-    readSavedDiscussion(),
-  );
+  const [jobId, setJobId] = useState<string | null>(() => linkedDiscussionId());
   const [draft, setDraft] = useState<DiscussionRequest | null>(null);
   const operation = useRef<AbortController | null>(null);
   const generation = useRef(0);
   const submissionKey = useRef<{ input: string; key: string } | null>(null);
   const actionKeys = useRef(new Map<string, string>());
   const latest = useRef<DiscussionJob | null>(null);
-  // A job whose Claims & evidence was being read when Perspectives began.
+  /** A job the reader cancelled: once it stops, return to its input. */
+  const returnOnStop = useRef<string | null>(null);
+  /** Like Claim: a cancelled job returns to its input, ready to edit. */
+  function backToInput(stopped: DiscussionJob) {
+    returnOnStop.current = null;
+    generation.current++;
+    operation.current?.abort();
+    setDraft(stopped.request);
+    setJob(null);
+    setJobId(null);
+    linkDiscussion(null);
+    submissionKey.current = null;
+    setError('');
+    setBusy(false);
+  }
+  // A job whose Results were being read when Perspectives began.
   const [heldOnEvidence, setHeldOnEvidence] = useState<string | null>(null);
   useEffect(() => {
     latest.current = job;
@@ -86,6 +105,13 @@ export function useDiscussionWorkspace() {
       try {
         const next = await getDiscussion(jobId!, controller.signal);
         if (controller.signal.aborted || generation.current !== epoch) return;
+        if (
+          returnOnStop.current === next.job_id &&
+          terminalDiscussion(next.status)
+        ) {
+          backToInput(next);
+          return;
+        }
         const apply = () => {
           setJob((previous) => acceptDiscussionRevision(previous, next));
           setError('');
@@ -147,7 +173,9 @@ export function useDiscussionWorkspace() {
           e instanceof ApiError &&
           [401, 403, 404, 410].includes(e.status ?? 0)
         ) {
-          saveDiscussionId(null);
+          // 401 is an expired sign-in: the job itself may still be served.
+          if (e.status !== 401) forgetHistory('discussion', jobId!);
+          linkDiscussion(null);
           setJobId(null);
         }
         // Stop on errors. An explicit refresh avoids unbounded retries or overwriting known evidence.
@@ -184,7 +212,18 @@ export function useDiscussionWorkspace() {
       if (controller.signal.aborted || generation.current !== epoch) return;
       setJob(next);
       setJobId(next.job_id);
-      saveDiscussionId(next.job_id);
+      linkDiscussion(next.job_id);
+      const posts = [
+        ...(next.request.main_post ? [next.request.main_post] : []),
+        ...next.request.comments,
+      ];
+      recordHistory({
+        kind: 'discussion',
+        id: next.job_id,
+        text: posts[0]?.text ?? '',
+        posts: posts.length,
+        expiresAt: next.expires_at,
+      });
       setDraft(null);
     } catch (e) {
       if (!controller.signal.aborted && generation.current === epoch)
@@ -199,6 +238,7 @@ export function useDiscussionWorkspace() {
   }
   async function cancel() {
     if (!job || busy || terminalDiscussion(job.status)) return;
+    returnOnStop.current = job.job_id;
     operation.current?.abort();
     const controller = new AbortController();
     operation.current = controller;
@@ -207,11 +247,20 @@ export function useDiscussionWorkspace() {
     setError('');
     try {
       const next = await cancelDiscussion(job.job_id, controller.signal);
+      if (
+        !controller.signal.aborted &&
+        epoch === generation.current &&
+        terminalDiscussion(next.status)
+      ) {
+        backToInput(next);
+        return;
+      }
       if (!controller.signal.aborted && epoch === generation.current) {
         setJob((previous) => acceptDiscussionRevision(previous, next));
         setRefresh((n) => n + 1);
       }
     } catch (e) {
+      returnOnStop.current = null;
       if (!controller.signal.aborted && epoch === generation.current)
         setError(
           e instanceof Error
@@ -229,7 +278,7 @@ export function useDiscussionWorkspace() {
     setDraft(job?.request ?? null);
     setJob(null);
     setJobId(null);
-    saveDiscussionId(null);
+    linkDiscussion(null);
     submissionKey.current = null;
     setError('');
     setBusy(false);

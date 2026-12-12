@@ -61,7 +61,7 @@ test('editing input and starting again cannot retain a previous verdict', () => 
   assert.equal(reset.liveContext.originalText, '');
 });
 
-test('a submitted claim waits on Claims & evidence until its result arrives', () => {
+test('a submitted claim waits on Results until its result arrives', () => {
   const pending = reduce(initialWorkflow, { type: 'live-pending' });
   assert.equal(pending.step, 1);
   assert.equal(pending.liveAnalysis, null);

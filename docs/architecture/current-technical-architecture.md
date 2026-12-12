@@ -68,7 +68,7 @@ hosted acceptance checks have not run.
 
 | Component | Current responsibility |
 | --- | --- |
-| Web | Single-person argument input; parent/subclaim review; selected evidence; separate statistical context and provenance; local Nginx proxy or Firebase Hosting with runtime API configuration and Google sign-in |
+| Web | Public landing page at `/` and analysis workspace at `/app`; argument input, claim review, selected evidence and statistical context; local Nginx proxy or Firebase Hosting with workspace API configuration and Google sign-in |
 | Analysis API | Backend-only Jev extraction, source context, per-statement RAG, typed compilation, FRED calls, deterministic verdicts, factual gates and bounded optional ERE calls |
 | Jev 1.14.0 | Hosted structured extraction; never a source of observed numerical evidence or truth verdicts |
 | RAG API | Metadata search and frozen embeddings; optional project-trained cross-encoder reranking (active locally with restored weights, off in the recorded cloud deployment) |

@@ -1,5 +1,4 @@
 import { ApiError, request } from './client.ts';
-import { apiUrl } from './session.ts';
 import {
   isDiscussionCapabilities,
   isDiscussionJob,
@@ -16,22 +15,29 @@ export function newDiscussionSubmissionKey(): string {
     byte.toString(16).padStart(2, '0'),
   ).join('');
 }
-export const discussionStorageKey = () =>
-  `antagonist:discussion:${apiUrl('discussions')}`;
-export function readSavedDiscussion(): string | null {
-  try {
-    const id = sessionStorage.getItem(discussionStorageKey());
-    return id && /^[a-f0-9]{32}$/.test(id) ? id : null;
-  } catch {
-    return null;
-  }
+/**
+ * Like a Claim's `?preparation=`, the open discussion job is carried in the
+ * address: `/app?discussion=<id>` resumes it on reload or from a link, and a
+ * plain `/app` always starts at the input step.
+ */
+export const DISCUSSION_PARAM = 'discussion';
+export function linkedDiscussionId(): string | null {
+  if (typeof window === 'undefined') return null;
+  const id = new URLSearchParams(window.location.search).get(DISCUSSION_PARAM);
+  return id && /^[a-f0-9]{32}$/.test(id) ? id : null;
 }
-export function saveDiscussionId(id: string | null): void {
+/** One job per address: linking a discussion unlinks any Claim session. */
+export function linkDiscussion(id: string | null): void {
   try {
-    if (id) sessionStorage.setItem(discussionStorageKey(), id);
-    else sessionStorage.removeItem(discussionStorageKey());
+    const url = new URL(window.location.href);
+    if (id) {
+      url.searchParams.set(DISCUSSION_PARAM, id);
+      url.searchParams.delete('preparation');
+    } else url.searchParams.delete(DISCUSSION_PARAM);
+    if (url.href !== window.location.href)
+      window.history.replaceState(window.history.state, '', url);
   } catch {
-    /* Private mode may disallow storage. The current view still works. */
+    /* The current view still works if the browser blocks URL updates. */
   }
 }
 const validId = (id: string) => {

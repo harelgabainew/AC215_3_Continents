@@ -234,6 +234,10 @@ unavailable or error states; each claim retains its own factual result.
   predictors, signed model quantities and observed co-movement are not a causal
   conclusion or an independently tested forecast. Missing series data stays
   missing. The frozen CPI → UNRATE profile remains a legacy fallback.
+- **History is per browser.** The **History** tab lists the last 10 jobs submitted
+  in this browser, with a short text preview kept in `localStorage`. It does not
+  sync across devices, and entries disappear when the server's job expires
+  (24 hours for a Claim, 7 days for a Discussion by default).
 - **Release activation is explicit.** New preparation/report/ERE capabilities
   require matched API, worker and web versions and the configured feature flags.
   See the release record for observed hosted status, rather than treating code
@@ -403,14 +407,14 @@ ports, capabilities and a configuration check that needs no credentials.
 
 ### 5. Try your first claim
 
-1. Open **http://127.0.0.1:5175**.
+1. Open **http://127.0.0.1:5175** and choose **Open app**.
 2. Choose **Single claim**.
 3. Click **Load example**, then **Analyze claim**.
 4. Follow live progress on **Claims & evidence**, then inspect **At a glance**
    and **View evidence** for each numerical check.
 5. If an interpretation is unresolved, use the optional one-time recovery or
-   continue with the available evidence. **View assessment** gives the short
-   Claim conclusion. For Discussion, paste a thread or load its example, then
+   continue with the available evidence. The short Claim assessment loads below
+   the evidence. For Discussion, paste a thread or load its example, then
    inspect **Perspectives** for the arbiter and both cases.
 
 If setup fails, see the [troubleshooting guide](infra/runbooks/troubleshooting.md).
@@ -429,7 +433,7 @@ preserving these records.
 The full `just ms4-up` command already enables ERE v3 on the API, workers and
 ERE service. It uses fresh FRED histories and the key configured in `.env`.
 
-At **http://127.0.0.1:5175**, submit an asserted relationship whose historical
+At **http://127.0.0.1:5175/app**, submit an asserted relationship whose historical
 factual checks all pass. Each statement must identify one verified FRED series.
 V3 fits up to three distinct premise series jointly against the conclusion’s
 series. For example, use the claim that PCE fell by more than 10 percent and
@@ -672,7 +676,7 @@ and inspect the evidence behind the result.
 
 ### 1. Enter a claim
 
-Open **http://127.0.0.1:5175**, choose **Claim**, and paste this into the
+Open **http://127.0.0.1:5175/app**, choose **Claim**, and paste this into the
 argument field, or click
 **Load example**:
 
@@ -738,7 +742,8 @@ optional ERE reports add separate statistical context while relationship validit
 remains unassessed. Single Claim has a concise, cited assessment. The
 **Discussion** tab has its own durable job/report workflow, with supporting and
 opposing cases and an arbiter comparison. The input screen no longer offers demo
-tabs. The [release record](docs/milestones/ms4/documents/RELEASE_RECORD.md) identifies
+tabs. A **History** tab reopens recent Claim and Discussion jobs submitted in the
+same browser until they expire; it is stored in the browser, not on the server. The [release record](docs/milestones/ms4/documents/RELEASE_RECORD.md) identifies
 which source, configuration and hosted checks have actually been deployed.
 
 ## Architecture

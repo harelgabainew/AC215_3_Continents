@@ -10,6 +10,10 @@ async function ready(page) {
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
+  // Keep Claim on the stubbed analyze route; never start a real preparation.
+  await page.route('**/api/v1/preparations/capabilities', (route) =>
+    route.fulfill({ json: { enabled: false } }),
+  );
   await page.route('**/api/v1/discussions/capabilities', (route) =>
     route.fulfill({ json: capabilities }),
   );
@@ -23,7 +27,7 @@ test('claim coverage keeps the original cards, exact evidence and relationship l
   await page.route('**/api/v1/analyze', (route) =>
     route.fulfill({ json: response }),
   );
-  await page.goto('/');
+  await page.goto('/app');
   await page.locator('#live-claim').fill(response.submitted_text);
   await page
     .getByRole('button', { name: 'Analyze claim', exact: true })
@@ -74,7 +78,7 @@ test('claim coverage keeps the original cards, exact evidence and relationship l
   const workflow = page.getByRole('navigation', { name: 'Analysis workflow' });
   await expect(workflow.getByRole('button')).toHaveCount(2);
   await expect(
-    workflow.getByRole('button', { name: 'Claims & evidence' }),
+    workflow.getByRole('button', { name: 'Results', exact: true }),
   ).toHaveAttribute('aria-current', 'step');
 });
 
@@ -98,13 +102,13 @@ test('discussion tags stay on original comments and organized drawers preserve s
   await page.route(`**/api/v1/discussions/${job.job_id}`, (route) =>
     route.fulfill({ json: job }),
   );
-  await page.goto('/');
+  await page.goto('/app');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await page
     .getByLabel('Paste the post and comments')
     .fill(asText(job.request));
   await page
-    .getByRole('button', { name: 'Analyze live discussion', exact: true })
+    .getByRole('button', { name: 'Analyze discussion', exact: true })
     .click();
   // A finished discussion opens on Perspectives; its evidence is one step back.
   await expect(
@@ -112,7 +116,7 @@ test('discussion tags stay on original comments and organized drawers preserve s
   ).toBeVisible();
   await page
     .getByRole('navigation', { name: 'Discussion workflow' })
-    .getByRole('button', { name: 'Claims & evidence', exact: true })
+    .getByRole('button', { name: 'Results', exact: true })
     .click();
   await expect(
     page.getByRole('region', { name: 'Evidence coverage', exact: true }),
@@ -121,6 +125,11 @@ test('discussion tags stay on original comments and organized drawers preserve s
   await expect(card.locator('.discussion-original')).toHaveText(
     comment.source.text,
   );
+  // The thread stays quiet; the full classification lives in Details.
+  await expect(card).not.toContainText('Language flag unknown');
+  await page
+    .getByRole('button', { name: 'Review contribution comment_1', exact: true })
+    .click();
   for (const tag of [
     'Opposes main post',
     'Opinion',
@@ -128,8 +137,12 @@ test('discussion tags stay on original comments and organized drawers preserve s
     'Language flag unknown',
   ])
     await expect(
-      card.getByRole('list', { name: 'Comment classification' }),
+      page
+        .getByRole('dialog')
+        .getByRole('list', { name: 'Comment classification' }),
     ).toContainText(tag);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(
     page.getByRole('heading', { name: 'Discussion overview', exact: true }),
   ).toHaveCount(0);

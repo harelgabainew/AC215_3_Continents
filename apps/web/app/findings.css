@@ -1,89 +1,329 @@
-/* Approved option A. Scoped to report screens; input and evidence retain their layout. */
-.discussion-results .discussion-role.finding-card,
+/* Findings in Claim results. */
+.claim-assessment {
+  width: min(92%, 960px);
+  margin: 28px auto 0;
+}
 .claim-assessment .finding-card {
   display: block;
   padding: 26px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   margin: 0 0 20px;
-}
-.discussion-results .discussion-role.finding-lead,
-.claim-assessment .finding-lead {
-  border-top: 3px solid #344941;
-}
-.finding-card .finding-card-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.finding-card .finding-eyebrow {
-  color: #737b84;
-  font-size: 0.6875rem;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.finding-card-heading .finding-eyebrow {
-  margin: 0;
 }
 .finding-card h2.finding-title,
 .finding-card > h2 {
-  color: #25282c;
-  font-size: 1.5rem;
-  line-height: 1.35;
-  font-weight: 500;
-  letter-spacing: -0.45px;
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: 1.85rem;
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   margin-bottom: 16px;
 }
-.finding-case h2.finding-title {
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
 .finding-card .finding-copy {
-  color: #535e66;
+  color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.75;
   margin: 0 0 12px;
 }
-.finding-card .finding-section-label {
-  margin: 22px 0 8px;
+.assessment-headline {
+  margin: 0 0 10px;
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.25;
 }
-.finding-metrics {
+.finding-card .assessment-progress .finding-copy {
+  margin-bottom: 0;
+}
+.assessment-progress-bar {
+  position: relative;
+  height: 6px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--parchment);
+}
+.assessment-progress-bar progress {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.assessment-progress-bar::before {
+  display: block;
+  width: 34%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--positive);
+  content: '';
+  animation: assessment-progress 1.8s ease-in-out infinite;
+}
+@keyframes assessment-progress {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assessment-progress-bar::before {
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--positive-border) 0 14px,
+      var(--parchment) 14px 20px
+    );
+    animation: none;
+  }
+}
+/* Assessment: the generated reading over the argument's three layers. */
+.claim-assessment .assessment-card {
+  padding: 26px 28px 16px;
+  border-radius: 16px;
+}
+.assessment-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 24px;
-  border-top: 1px solid var(--border);
-  padding-top: 18px;
-  margin: 20px 0;
-  color: #66717b;
-  font-size: 0.78rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
 }
-.finding-metrics strong {
-  color: #303b43;
+.finding-card h2.assessment-kicker {
+  margin: 0;
+  color: var(--bronze-dark);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.assessment-made {
+  color: var(--meta);
+  font-size: 0.76rem;
+}
+.claim-assessment .assessment-headline {
+  margin: 12px 0 0;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
   font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.claim-assessment .assessment-progress {
+  margin-top: 10px;
+}
+.assessment-layers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px 26px;
+  margin: 22px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.assessment-layer {
+  --layer-ink: var(--ink-soft);
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 15px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-subtle);
+}
+.assessment-layer[data-tone='positive'] {
+  --layer-ink: var(--positive);
+  border-color: var(--positive-border);
+  background: var(--positive-surface);
+}
+.assessment-layer[data-tone='negative'] {
+  --layer-ink: var(--negative);
+  border-color: var(--negative-border);
+  background: var(--negative-surface);
+}
+.assessment-layer[data-tone='warning'] {
+  --layer-ink: var(--warning);
+  border-color: var(--warning-border);
+  background: var(--warning-surface);
+}
+.assessment-layer[data-tone='open'] {
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface);
+}
+/* Read left to right: facts, then reasoning, then historical data. */
+.assessment-layer:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -19px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--border-strong);
+  border-right: 2px solid var(--border-strong);
+  content: '';
+  transform: translateY(-50%) rotate(45deg);
+}
+.assessment-layer-label {
+  color: var(--meta);
+  font-family: var(--font-code);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.assessment-layer-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--layer-ink);
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.assessment-layer-mark {
+  display: grid;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--layer-ink);
+  color: var(--surface);
+}
+.assessment-layer[data-tone='open'] .assessment-layer-mark {
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+}
+.assessment-layer-note {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.assessment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.assessment-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.assessment-chip[data-tone] {
+  padding-inline-start: 4px;
+}
+.assessment-chip > i {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--positive);
+  color: var(--surface);
+}
+.assessment-chip[data-tone='negative'] > i {
+  background: var(--negative);
+}
+.assessment-chip[data-tone='warning'] > i {
+  background: var(--warning);
+}
+button.assessment-chip {
+  cursor: pointer;
+}
+button.assessment-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+/* The generated reading: each sentence with the evidence it cites. */
+.assessment-reading {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.assessment-reading > li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 10px;
+}
+.assessment-number {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--parchment);
+  color: var(--bronze-dark);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+}
+.finding-card .assessment-reading .finding-copy {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.assessment-reading .assessment-chips {
+  grid-column: 2;
+  margin-top: 7px;
+}
+.assessment-card > div > .assessment-chips {
+  margin-top: 10px;
 }
 .finding-card .finding-details {
   border-top: 1px solid var(--border);
-  padding-top: 16px;
+  padding-top: 10px;
   margin-top: 18px;
-  color: #66717b;
+  color: var(--muted);
   font-size: 0.8rem;
 }
-.finding-details > summary,
-.finding-original > summary {
+.finding-details > summary {
   cursor: pointer;
+}
+.claim-assessment .finding-details > summary {
+  display: flex;
+  width: fit-content;
+  min-height: 32px;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  list-style: none;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.claim-assessment .finding-details > summary::-webkit-details-marker {
+  display: none;
+}
+.claim-assessment .finding-details > summary > svg {
+  transition: transform var(--motion) var(--ease);
+}
+.claim-assessment .finding-details[open] > summary > svg {
+  transform: rotate(90deg);
 }
 .finding-details[open] > summary {
   margin-bottom: 18px;
-}
-.finding-details .citation-row {
-  margin-top: 14px;
-  gap: 10px 16px;
 }
 .finding-details .finding-provenance {
   margin-top: 18px;
@@ -93,51 +333,22 @@
   font-size: 0.78rem;
   margin-top: 10px;
 }
-.claim-assessment .finding-original,
-.discussion-results .finding-original {
-  padding: 18px 22px;
-  margin: 18px 0;
-  color: #66717b;
-  font-size: 0.85rem;
-}
-.finding-original blockquote {
-  margin: 16px 0 0;
-  color: #303b43;
-  line-height: 1.65;
-}
-.finding-card .case-coverage {
-  margin-top: 18px;
-}
-.discussion-results .discussion-cases:has(.finding-card) {
-  gap: 18px;
-}
-.discussion-results .finding-card {
-  min-width: 0;
-}
-.finding-card .case-check-summary {
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-  margin-bottom: 18px;
-}
-.finding-card .case-coverage > details {
-  font-size: 0.8rem;
-}
 .finding-card .evidence-coverage {
   margin: 16px 0;
 }
 @media (max-width: 760px) {
-  .discussion-results .discussion-role.finding-card,
   .claim-assessment .finding-card {
     padding: 21px;
   }
+  .assessment-layers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .assessment-layer:not(:last-child)::after {
+    content: none;
+  }
   .finding-card h2.finding-title,
   .finding-card > h2 {
-    font-size: 1.3rem;
-  }
-  .finding-case h2.finding-title {
-    font-size: 1.1rem;
-  }
-  .finding-card .finding-card-heading {
-    flex-wrap: wrap;
+    font-size: 1.65rem;
   }
 }

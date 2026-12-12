@@ -22,7 +22,7 @@ async function showArgument(page, example) {
   await page.route('**/api/v1/analyze', (route) =>
     route.fulfill({ json: response }),
   );
-  await page.goto('/');
+  await page.goto('/app');
   await page
     .getByLabel('Economic claim', { exact: true })
     .fill(response.submitted_text);
@@ -49,7 +49,7 @@ test('claim identifiers and icon-only verdicts are centered and the labels open 
     await expect(status).toHaveCSS('border-radius', '50%');
     await expect(status).toHaveCSS(
       'background-color',
-      result.verdict === 'SUPPORTED' ? 'rgb(36, 116, 67)' : 'rgb(179, 40, 50)',
+      result.verdict === 'SUPPORTED' ? 'rgb(45, 90, 67)' : 'rgb(158, 71, 59)',
     );
     await expect(tooltip).not.toBeVisible();
     await expect(
@@ -126,7 +126,7 @@ test('the paired layout follows the extracted direction when the premise appears
     name: 'Factual checks unresolved',
   });
   await expect(status).toHaveText('?');
-  await expect(status).toHaveCSS('background-color', 'rgb(149, 80, 24)');
+  await expect(status).toHaveCSS('background-color', 'rgb(117, 85, 33)');
   const first = await page.locator('#claim-card-C1').boundingBox();
   const second = await page.locator('#claim-card-C2').boundingBox();
   const edge = await relationship.boundingBox();
@@ -272,7 +272,7 @@ test('zero claims and independent claims never acquire an invented link', async 
   });
   await expect(clarification).toHaveText('?');
   await expect(clarification).toHaveCSS('color', 'rgb(255, 255, 255)');
-  await expect(clarification).toHaveCSS('background-color', 'rgb(149, 80, 24)');
+  await expect(clarification).toHaveCSS('background-color', 'rgb(117, 85, 33)');
   await page.getByRole('button', { name: 'View evidence for C1' }).click();
   await expect(page.getByRole('dialog')).toContainText('Needs clarification');
   await page.keyboard.press('Escape');

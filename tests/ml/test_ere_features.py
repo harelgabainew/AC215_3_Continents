@@ -31,7 +31,7 @@ def assert_rejected(code, call):
         call()
     assert error.value.code == code
 
-
+# It removes April 2003 and checks that ERE raises missing_month. That prevents May from treating March as its one-month lag.
 def test_missing_month_is_rejected_before_lagging_can_compress_time():
     frame = monthly_frame().drop(pd.Timestamp("2003-04-01"))
     assert_rejected("missing_month", lambda: validate_monthly_frame(frame))

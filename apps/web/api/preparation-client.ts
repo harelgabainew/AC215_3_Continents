@@ -120,6 +120,7 @@ export function acceptPreparation(
   if (!previous || previous.id !== next.id || next.revision > previous.revision)
     return next;
   if (next.revision < previous.revision) return previous;
+  if (previous.assessment && !next.assessment) return previous;
   if (previous.work === 'assess' && next.work !== 'assess') return previous;
   if (previous.work === 'execute' && next.work === 'prepare') return previous;
   if (previous.work === next.work) {

@@ -10,8 +10,17 @@ and `single_claim_recovery: true`, new Claims create a durable preparation sessi
 with `evidence_first: true`. Its worker first runs the existing
 [argument verifier](argument-verification-flow.md), without the preparation proposal
 gate. The approved loading and evidence views appear immediately. Disabled
-preparation continues to use `/analyze`; historical preparation sessions retain
-their original flow. Discussion has a separate
+preparation continues to use `/analyze`. Open `/app` to start a new Claim or
+`/app?preparation=...` to reopen a specific session. A saved Claim link shows
+a plain status while its session loads. The screening animation runs for new submissions.
+Once evidence is available, **Your input** and **Results** stay available in the
+step bar as you scroll. Switching views keeps the Claim draft and the current
+result in the workspace.
+**Cancel calculations** returns to Step 1 with the original input preserved.
+For an active durable session, the browser waits for the session ID and
+confirms cancellation with the server before returning. With `/analyze`, it
+aborts the browser request.
+Historical preparation sessions retain their original flow. Discussion has a separate
 [capability and durable job flow](discussion-preparation-flow.md).
 
 After initial evidence, `POST /api/v1/preparations/{id}/recover` accepts optional
@@ -26,20 +35,22 @@ That recovery increment itself added no Single Claim agent. See the
 ## Optional assessment after evidence (Phase 5)
 
 With `CLAIM_ASSESSMENT_ENABLED=true`, new sessions persist `assessment_enabled`
-and capabilities advertise `assessment`. From the evidence screen, the explicit
-Assessment action calls `POST /api/v1/preparations/{id}/assessment` with the current
-revision and idempotency key. The existing worker handles `work=assess`, building
+and capabilities advertise `assessment`. The browser renders the Claim results
+first, then calls `POST /api/v1/preparations/{id}/assessment` with the current
+revision and idempotency key. If recovery is available, it waits for the decision
+to keep the available evidence or for recovery to finish. While `work=assess`
+is queued or running, the results stay visible above an indeterminate progress
+bar. The existing worker builds
 an authoritative Claim packet from original input, analysis, preparation/recovery
 receipts and factual/ERE limits. The result is two cited sentences, not two invented
 Discussion cases. The UI also retains a computed factual summary.
 
 One existing generation call is reserved for assessment; the eight-call session
 ceiling is unchanged. Refresh and repeated actions reuse the stored result for the
-same evidence fingerprint. Recovery clears that association; lease/revision and
-fingerprint checks block stale publication. Cancellation or provider/validation
-failure returns to the evidence status and records an unavailable/rejected
-assessment without changing facts. The flag is default-off for cloud and enabled
-locally for review. [Implementation, tests and limits](../milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
+same evidence fingerprint. Recovery clears that association. Lease, revision and
+fingerprint checks block stale publication. A cancelled or failed assessment
+records its outcome in the same results view alongside the facts. The flag is
+default-off for cloud and enabled locally for review. [Implementation, tests and limits](../milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
 
 ## Historical preparation-first flow
 

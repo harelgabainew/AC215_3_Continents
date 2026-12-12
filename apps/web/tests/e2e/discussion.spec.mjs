@@ -24,13 +24,13 @@ async function open(page, cap = capabilities) {
   await page.route('**/api/v1/discussions/capabilities', (route) =>
     route.fulfill({ json: cap }),
   );
-  await page.goto('/');
+  await page.goto('/app');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await expect(
     page.getByText(
       cap.enabled
-        ? 'Live discussion service enabled'
-        : 'Live discussion is disabled',
+        ? 'Discussion service enabled'
+        : 'Discussion analysis is disabled',
       { exact: true },
     ),
   ).toBeVisible();
@@ -57,7 +57,7 @@ test('live mode is explicit and disabled capabilities cannot submit or create li
     reason: 'Discussion service is not configured.',
   });
   await expect(
-    page.getByRole('button', { name: 'Analyze live discussion' }),
+    page.getByRole('button', { name: 'Analyze discussion' }),
   ).toBeDisabled();
   expect(mutations).toEqual([]);
 });
@@ -112,7 +112,7 @@ test('submit freezes attributed input, shows server stages and partial facts, an
   });
   await open(page);
   await fill(page);
-  await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await page.getByRole('button', { name: 'Analyze discussion' }).click();
   await expect(
     page.getByRole('heading', {
       name: 'Checking the discussion…',
@@ -140,19 +140,54 @@ test('submit freezes attributed input, shows server stages and partial facts, an
     .click();
   await expect(page.getByRole('dialog')).toContainText('Unemployment Rate');
   await page.keyboard.press('Escape');
+  // Cancelling works like Claim: once stopped, back to the editable input.
   await page
-    .getByRole('button', { name: 'Cancel server job', exact: true })
+    .getByRole('button', { name: 'Cancel calculations', exact: true })
     .click();
   await expect(
-    page.getByRole('heading', { name: 'Analysis cancelled', exact: true }),
+    page.getByRole('heading', {
+      name: 'Check the facts behind an argument',
+      exact: true,
+    }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Every contribution', exact: true }),
-  ).toBeVisible();
+  await expect(page.getByLabel('Paste the post and comments')).not.toBeEmpty();
   expect(cancelled).toBe(true);
   const stopped = gets;
   await page.waitForTimeout(2000);
   expect(gets).toBe(stopped);
+});
+test('a plain /app starts at the input step; only the job link reopens the last discussion', async ({
+  page,
+}) => {
+  const job = asPasted(completedDiscussion());
+  await page.route('**/api/v1/discussions', (route) =>
+    route.fulfill({ status: 202, json: job }),
+  );
+  await page.route(`**/api/v1/discussions/${job.job_id}`, (route) =>
+    route.fulfill({ json: job }),
+  );
+  await open(page, { ...capabilities, synthesis_enabled: true });
+  await fill(page);
+  await page.getByRole('button', { name: 'Analyze discussion' }).click();
+  const perspectives = page.getByRole('heading', {
+    name: 'Compare the cases',
+    exact: true,
+  });
+  await expect(perspectives).toBeVisible();
+  await expect(page).toHaveURL(`/app?discussion=${job.job_id}`);
+
+  await page.goto('/app');
+  await expect(
+    page.getByRole('tab', { name: 'Claim', exact: true }),
+  ).toHaveAttribute('aria-selected', 'true');
+  await expect(
+    page.getByRole('button', { name: 'Your input', exact: true }),
+  ).toHaveAttribute('aria-current', 'step');
+  await expect(perspectives).toHaveCount(0);
+  await expect(page).toHaveURL('/app');
+
+  await page.goBack();
+  await expect(perspectives).toBeVisible();
 });
 test('refresh resumes the same job, citations retain ownership, edits start a clean revision, and narrow layout stays usable', async ({
   page,
@@ -181,7 +216,7 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   );
   await open(page, { ...capabilities, synthesis_enabled: true });
   await fill(page);
-  await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await page.getByRole('button', { name: 'Analyze discussion' }).click();
   // A finished discussion opens on Perspectives, its end result.
   await expect(
     page.getByRole('heading', { name: 'Compare the cases', exact: true }),
@@ -193,16 +228,34 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await expect(
     page.getByRole('heading', { name: 'Compare the cases', exact: true }),
   ).toBeVisible();
-  await page
-    .getByRole('navigation', { name: 'Discussion workflow' })
-    .getByRole('button', { name: 'Claims & evidence', exact: true })
-    .click();
-  await expect(
-    page.getByRole('heading', {
-      name: 'What does the evidence say?',
-      exact: true,
+  const results = steps(page).getByRole('button', {
+    name: 'Results',
+    exact: true,
+  });
+  const yourInput = steps(page).getByRole('button', {
+    name: 'Your input',
+    exact: true,
+  });
+  const resultsHeading = page.getByRole('heading', {
+    name: 'What does the evidence say?',
+    exact: true,
+  });
+  await results.click();
+  await expect(resultsHeading).toBeVisible();
+  await page.evaluate(() =>
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: 'instant',
     }),
-  ).toBeVisible();
+  );
+  await expect(yourInput).toBeInViewport({ ratio: 1 });
+  await yourInput.click();
+  await expect(yourInput).toHaveAttribute('aria-current', 'step');
+  await expect(
+    page.getByRole('region', { name: 'Original discussion' }),
+  ).toContainText(job.request.comments[0].text);
+  await results.click();
+  await expect(resultsHeading).toBeVisible();
   expect(submits).toBe(1);
   expect(readinessCalls).toBe(beforeReload);
   // A finished job keeps its stage record under Details, not at the top.
@@ -213,9 +266,7 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
   await expect(page.locator('.discussion-more')).toContainText(
     'arbiter report: accepted',
   );
-  expect(await page.evaluate(() => Object.values(sessionStorage))).toContain(
-    job.job_id,
-  );
+  await expect(page).toHaveURL(`/app?discussion=${job.job_id}`);
   // Both of the post's claims were checked, so its uncertain extraction is
   // kept in the details rather than flagged on the card.
   await expect(page.locator('#discussion-source-post')).not.toContainText(
@@ -295,11 +346,10 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
     page.getByRole('dialog').getByText('source:post', { exact: true }),
   ).toBeVisible();
   await page.keyboard.press('Escape');
-  // A check a case cites opens its evidence straight from the card.
+  // A fact on the arbiter's scale opens its evidence straight from the card.
   await page
-    .getByRole('region', { name: 'Supporting case' })
-    .locator('.pv-cite')
-    .first()
+    .getByRole('region', { name: 'Arbiter assessment' })
+    .locator('.pv-weight', { hasText: 'Inflation' })
     .click();
   await expect(page.getByRole('dialog')).toContainText('Consumer Price Index');
   await page.keyboard.press('Escape');
@@ -340,7 +390,7 @@ test('refresh resumes the same job, citations retain ownership, edits start a cl
     asText(job.request),
   );
   await expect(
-    page.getByRole('heading', { name: 'Every contribution', exact: true }),
+    page.getByRole('heading', { name: 'Checked discussion', exact: true }),
   ).toHaveCount(0);
   await page.getByRole('button', { name: 'Load example', exact: true }).click();
   await expect(page.getByLabel('Paste the post and comments')).toHaveValue(
@@ -368,7 +418,7 @@ for (const status of ['pending', 'unavailable']) {
     );
     await open(page, { ...capabilities, synthesis_enabled: true });
     await fill(page);
-    await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+    await page.getByRole('button', { name: 'Analyze discussion' }).click();
     // With the evidence assembled, the discussion moves on to Perspectives.
     await expect(
       page.getByRole('heading', {
@@ -434,7 +484,7 @@ test('invalid status response cannot replace verified evidence or create generat
   );
   await open(page);
   await fill(page);
-  await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await page.getByRole('button', { name: 'Analyze discussion' }).click();
   const results = page.getByRole('heading', {
     name: 'Results so far · 2 of 2',
     exact: true,
@@ -479,7 +529,7 @@ test('Load example fills editable live input only and submits that exact discuss
   );
   expect(submissions).toEqual([]);
   await expect(
-    page.getByRole('heading', { name: 'Every contribution', exact: true }),
+    page.getByRole('heading', { name: 'Checked discussion', exact: true }),
   ).toHaveCount(0);
   await page.screenshot({
     path: test.info().outputPath('discussion-input-example.png'),
@@ -487,7 +537,7 @@ test('Load example fills editable live input only and submits that exact discuss
     animations: 'disabled',
   });
   await page
-    .getByRole('button', { name: 'Analyze live discussion', exact: true })
+    .getByRole('button', { name: 'Analyze discussion', exact: true })
     .click();
   await expect(page.getByRole('alert')).toContainText(
     'Discussion request could not be completed',
@@ -522,7 +572,7 @@ async function runThrough(page, jobs) {
   );
   await open(page, { ...capabilities, synthesis_enabled: true });
   await fill(page);
-  await page.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await page.getByRole('button', { name: 'Analyze discussion' }).click();
   return at;
 }
 const steps = (page) =>
@@ -573,9 +623,9 @@ test('a watched checkpoint carries on into Perspectives, with the switch at hand
     name: 'Perspectives (in progress)',
   });
   await expect(perspectives).toHaveAttribute('aria-current', 'step');
-  // Claims & evidence is one click away, finished, pointing back.
+  // Results are one click away.
   await steps(page)
-    .getByRole('button', { name: 'Claims & evidence', exact: true })
+    .getByRole('button', { name: 'Results', exact: true })
     .click();
   await expect(
     page.getByRole('heading', { name: 'What does the evidence say?' }),

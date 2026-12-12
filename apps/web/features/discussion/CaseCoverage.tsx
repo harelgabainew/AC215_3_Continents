@@ -6,12 +6,15 @@ export default function CaseCoverage({
   sources,
   onCitation,
   compact = false,
+  counts = true,
 }: {
   coverage: NonNullable<DiscussionResult['case_coverage']>;
   side: 'support' | 'oppose' | 'arbiter';
   sources: DiscussionResult['sources'];
   onCitation: (id: string) => void;
   compact?: boolean;
+  /** The arbiter's check pills; off where the counts are already shown. */
+  counts?: boolean;
 }) {
   const group = side === 'arbiter' ? 'discussion' : side;
   const metric = (name: string) =>
@@ -23,7 +26,7 @@ export default function CaseCoverage({
   );
   return (
     <div className="case-coverage">
-      {(!compact || side === 'arbiter') && (
+      {counts && (!compact || side === 'arbiter') && (
         <div className="case-check-summary" aria-label="Factual check coverage">
           <span className="fact-pill">
             {count('checks.SUPPORTED')} supported

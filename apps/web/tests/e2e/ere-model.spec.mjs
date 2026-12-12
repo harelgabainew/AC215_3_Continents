@@ -38,7 +38,7 @@ for (const available of [true, false]) {
       r.fulfill({ json: { enabled: false } }),
     );
     await page.route('**/api/v1/analyze', (r) => r.fulfill({ json: body }));
-    await page.goto('/');
+    await page.goto('/app');
     await page.locator('#live-claim').fill(body.submitted_text);
     await page
       .getByRole('button', { name: 'Analyze claim', exact: true })
@@ -52,21 +52,33 @@ for (const available of [true, false]) {
     const context = page.getByRole('region', {
       name: 'Statistical context for L1',
     });
-    await expect(context).toBeVisible();
+    await expect(context).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     const relationship = page.getByRole('article', {
       name: 'Asserted relationship L1',
     });
-    const label = available ? 'Historical pattern found' : 'Model unavailable';
+    const label = available ? 'Claim input kept in model' : 'Model unavailable';
     const result = relationship.getByRole('button', {
       name: label,
       exact: true,
     });
     await expect(result).toHaveText(available ? '' : '?');
-    await expect(result).toHaveCSS('color', 'rgb(255, 255, 255)');
+    await expect(result).toHaveCSS(
+      'color',
+      available ? 'rgb(45, 90, 67)' : 'rgb(255, 255, 255)',
+    );
     await expect(result).toHaveCSS(
       'background-color',
-      available ? 'rgb(36, 116, 67)' : 'rgb(149, 80, 24)',
+      available ? 'rgb(255, 255, 255)' : 'rgb(117, 85, 33)',
     );
+    // The node carries the model's reading in Statistical context's words.
+    const finding = relationship.locator('.argument-relationship-finding');
+    if (available) {
+      await expect(relationship).toHaveAttribute('data-tone', 'found');
+      await expect(finding).toHaveText('Helped explain opposite direction');
+    } else {
+      await expect(relationship).toHaveAttribute('data-tone', 'not-evaluated');
+      await expect(finding).toHaveCount(0);
+    }
     const card = await relationship.boundingBox();
     for (const part of [relationship.locator('.argument-link-route'), result]) {
       const box = await part.boundingBox();
@@ -80,7 +92,9 @@ for (const available of [true, false]) {
     else await result.hover();
     await expect(tooltip).toContainText(label);
     if (available) {
-      await expect(result.locator('.lucide-check')).toBeVisible();
+      await expect(
+        result.locator('.lucide-chart-no-axes-combined'),
+      ).toBeVisible();
       await expect(result).toHaveAccessibleDescription('No causation implied.');
       await expect(tooltip).toContainText('No causation implied.');
     }
@@ -99,20 +113,88 @@ for (const available of [true, false]) {
       await expect(explanation).toContainText('Factual checks passed');
       await page.keyboard.press('Escape');
       await expect(infoButton).toBeFocused();
-      await expect(context.locator('.ere-model-takeaway')).toHaveText(
-        'Past values of Personal Consumption Expenditures helped the model explain Industrial Production: Total Index.',
-      );
-      await expect(context.locator('.ere-model-result')).toContainText(
-        'The model’s long-run estimate pairs higher monthly growth in Personal Consumption Expenditures with lower monthly growth in Industrial Production: Total Index.',
-      );
-      await expect(context).toContainText(
-        'Causation requires separate evidence.',
+      const flow = context.getByRole('figure', {
+        name: 'Historical model flow',
+      });
+      await expect(flow).toHaveCSS('border-top-width', '0px');
+      await expect(flow).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      await expect(
+        flow.getByText('Claim input', { exact: true }),
+      ).toBeVisible();
+      await expect(flow.getByText('Output', { exact: true })).toBeVisible();
+      const inputs = flow.getByRole('list', { name: 'Claim inputs' });
+      await expect(inputs).toContainText('Personal Consumption Expenditures');
+      await expect(inputs).toContainText('Helped explain');
+      await expect(inputs).toContainText('opposite direction');
+      await expect(inputs).toContainText('When it grew faster');
+      await expect(inputs).toContainText('monthly growth (%)');
+      const output = flow.locator('.ere-flow-outcome');
+      await expect(output).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(output).toContainText('Industrial Production: Total Index');
+      await expect(output).toContainText('it tended to grow more slowly');
+      await expect(output).toContainText('monthly growth (%)');
+      await expect(flow).not.toContainText('Claimed level fell');
+      const comparison = context.getByRole('region', {
+        name: 'Claim and model comparison',
+      });
+      await expect(comparison).toBeHidden();
+      const inputBox = await inputs.locator('.ere-flow-node').boundingBox();
+      const outputBox = await output.boundingBox();
+      if (info.project.name === 'mobile') {
+        // A narrow card reads top to bottom: input, link, output.
+        expect(inputBox.y + inputBox.height).toBeLessThan(outputBox.y);
+      } else {
+        expect(inputBox.x + inputBox.width).toBeLessThan(outputBox.x);
+        expect(inputBox.y + inputBox.height / 2).toBeCloseTo(
+          outputBox.y + outputBox.height / 2,
+        );
+      }
+      const links = flow.locator('.ere-flow-connections[data-drawn]');
+      await expect(links).toHaveAttribute('data-drawn', '1');
+      expect(
+        await links.evaluate((canvas) => {
+          const pixels = canvas
+            .getContext('2d')
+            .getImageData(0, 0, canvas.width, canvas.height).data;
+          return pixels.some((value, index) => index % 4 === 3 && value > 0);
+        }),
+      ).toBe(true);
+      const firstHeight = await links.evaluate((canvas) => canvas.height);
+      const outputOffset = () =>
+        output.evaluate((element) => element.offsetTop);
+      const firstOutputOffset = await outputOffset();
+
+      const controls = flow.getByText('4 other inputs held fixed');
+      await expect(
+        flow.getByRole('list', { name: 'Other model inputs' }),
+      ).toBeHidden();
+      await controls.click();
+      const controlList = flow.getByRole('list', {
+        name: 'Other model inputs',
+      });
+      await expect(controlList).toBeVisible();
+      await expect(
+        controlList.getByText('same direction').first(),
+      ).toBeVisible();
+      await expect
+        .poll(() => links.evaluate((canvas) => canvas.height))
+        .toBeGreaterThan(firstHeight);
+      // Held-fixed inputs feed the output as stubs, not as claim links.
+      await expect(links).toHaveAttribute('data-drawn', '1');
+      expect(await outputOffset()).toBe(firstOutputOffset);
+      await controls.click();
+      await expect(controlList).toBeHidden();
+      await expect(context.locator('.ere-model-scope')).toContainText(
+        'association, not causation',
       );
       await expect(context.locator('.ere-model-scope')).toContainText(
         /315 monthly observations.*Aug 2000.*Oct 2026/,
       );
       await expect(context.getByText('Long-run model quantities')).toBeHidden();
       await context.getByText('Model details', { exact: true }).click();
+      await expect(comparison).toBeVisible();
+      await expect(comparison).toContainText('Different measures');
+      await expect(comparison).toContainText('Claimed level fell');
       const sample = context.getByText(/2000-08-01 to 2026-10-01/);
       await expect(sample).toBeVisible();
       await expect(context).toContainText('monthly change (%)');

@@ -55,18 +55,13 @@ test('discussion clarification, partial facts, refresh and selective reuse', asy
     }
     return route.fulfill({ json: current });
   });
-  await page.addInitScript(
-    (jid) =>
-      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', jid),
-    initial.job_id,
-  );
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
   await page.route('**/api/v1/preparations/capabilities', (route) =>
     route.fulfill({ json: { enabled: false } }),
   );
-  await page.goto('/');
+  await page.goto(`/app?discussion=${initial.job_id}`);
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await expect(
     page.getByRole('heading', {
@@ -74,9 +69,7 @@ test('discussion clarification, partial facts, refresh and selective reuse', asy
     }),
   ).toBeVisible();
   // Reviewing a tab must navigate without starting a paid verification action.
-  await page
-    .getByRole('button', { name: 'Claims & evidence', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Results', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'What does the evidence say?' }),
   ).toBeVisible();
@@ -195,12 +188,7 @@ test('system failures with no questions open the approved evidence cards', async
         : current,
     });
   });
-  await page.addInitScript(
-    (id) =>
-      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', id),
-    current.job_id,
-  );
-  await page.goto('/');
+  await page.goto(`/app?discussion=${current.job_id}`);
   await expect(
     page.getByRole('heading', { name: 'What does the evidence say?' }),
   ).toBeVisible();
@@ -281,18 +269,13 @@ test('no supplied main post offers a generated topic without inventing a partici
       });
     return route.fulfill({ json: current });
   });
-  await page.addInitScript(
-    (jid) =>
-      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', jid),
-    current.job_id,
-  );
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
   await page.route('**/api/v1/preparations/capabilities', (route) =>
     route.fulfill({ json: { enabled: false } }),
   );
-  await page.goto('/');
+  await page.goto(`/app?discussion=${current.job_id}`);
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   await expect(
     page.getByRole('heading', { name: 'Review the discussion topic' }),

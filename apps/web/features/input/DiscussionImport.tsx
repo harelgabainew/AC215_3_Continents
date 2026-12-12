@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState, type SyntheticEvent } from 'react';
+import { useMemo, useState, type ReactNode, type SyntheticEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import {
   isDiscussionRequest,
@@ -23,61 +23,62 @@ export type DiscussionInputProps = {
   /** A submitted discussion being edited for a new job, or null. */
   initial: DiscussionRequest | null;
   onSubmit: (input: DiscussionRequest) => Promise<void>;
+  /** Service status, shown beside the submit button. */
+  status?: ReactNode;
 };
 
 /**
  * A discussion as "Name: comment" text, plus the parts text cannot carry:
- * its rows with reply targets, its reference date and its time zone.
+ * its rows with reply targets, its reference date, time zone and comparison.
  */
 function draftFrom(request: DiscussionRequest) {
   const sources = [
     ...(request.main_post ? [request.main_post] : []),
     ...request.comments,
   ];
+  const topic =
+    request.focus && !request.focus.source_id ? request.focus.text : null;
+  const focusMode = request.facts_only
+    ? 'facts'
+    : topic !== null
+      ? 'topic'
+      : request.main_post
+        ? 'main'
+        : 'infer';
   return {
     text: sources.map((s) => `${s.author}: ${s.text}`).join('\n\n'),
     rows: sources.map((s) => ({ ...s, included: true, origins: [] })),
     reference: request.reference_date ?? '',
     timeZone: request.time_zone,
+    focusMode,
+    topic: topic ?? '',
   };
 }
-type Draft = ReturnType<typeof draftFrom>;
 const browserTimeZone = () =>
   new Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 /**
  * Discussion input: paste or write the discussion in one box, then analyze
- * it. Contributions are split locally (see discussion-import.ts); users can
- * include an original post or ask for a shared topic. No separate review step.
+ * it. Contributions are split locally (see discussion-import.ts). The first
+ * contribution is the original post for a new discussion.
  */
 export default function DiscussionImport({
   capabilities,
   busy,
   initial,
   onSubmit,
+  status,
 }: DiscussionInputProps) {
   // The box opens with the example, or with the submitted discussion being
   // edited. That draft's rows (reply targets), date and time zone are used
   // while its text is unchanged; other text uses today and this browser's
   // time zone, except an edited job, which keeps its own date and zone.
-  const [start] = useState(() => draftFrom(initial ?? DISCUSSION_EXAMPLE));
-  const [raw, setRaw] = useState(start.text);
-  const kept = useRef<Draft | null>(start);
-  const [focusMode, setFocusMode] = useState<
-    'infer' | 'main' | 'topic' | 'facts'
-  >(
-    !initial
-      ? 'main'
-      : initial.facts_only
-        ? 'facts'
-        : initial.focus && !initial.focus.source_id
-          ? 'topic'
-          : initial.main_post
-            ? 'main'
-            : 'infer',
+  const [draft, setDraft] = useState(() =>
+    draftFrom(initial ?? DISCUSSION_EXAMPLE),
   );
-  const topic =
-    initial?.focus && !initial.focus.source_id ? initial.focus.text : '';
+  const [raw, setRaw] = useState(draft.text);
+  const { focusMode, topic } = draft;
+  const saved = draft.text === raw ? draft : null;
   const modern = !!capabilities?.preparation_enabled;
   const [error, setError] = useState('');
   const maxSources = Math.min(5, capabilities?.limits.max_sources ?? 5);
@@ -89,7 +90,21 @@ export default function DiscussionImport({
     totalTokens:
       capabilities?.limits.max_total_tokens ?? CLASSIFIER_LIMITS.totalTokens,
   };
-  const invalid = rawProblem(raw);
+  const { rows, invalid } = useMemo(() => {
+    try {
+      if (saved) {
+        const invalid = rawProblem(raw);
+        return { rows: invalid ? null : saved.rows, invalid };
+      }
+      return { rows: parseDiscussion(raw), invalid: null };
+    } catch (failure) {
+      return { rows: null, invalid: (failure as Error).message };
+    }
+  }, [raw, saved]);
+  const contributionProblem =
+    rows && rows.length > maxSources
+      ? `This discussion has ${rows.length} contributions. Remove ${rows.length - maxSources} to meet the limit of ${maxSources}.`
+      : null;
 
   function inputRequest(
     rows: DraftSource[],
@@ -137,8 +152,6 @@ export default function DiscussionImport({
   }
   /** Service limits, stated in terms of the text so it can be fixed in place. */
   function sizeProblem(rows: DraftSource[]): string | null {
-    if (rows.length > maxSources)
-      return `This discussion has ${rows.length} contributions. Analyze at most ${maxSources} at a time${modern ? '' : `: the main post and ${maxSources - 1} comments`}. Remove some from the text.`;
     const chars = (row: DraftSource) => Array.from(row.text.trim()).length;
     if (
       rows.some((row) => chars(row) > maxChars) ||
@@ -148,18 +161,15 @@ export default function DiscussionImport({
     return tokenProblem(rows, tokenLimits);
   }
   function loadExample() {
-    const draft = draftFrom(DISCUSSION_EXAMPLE);
-    kept.current = draft;
-    setRaw(draft.text);
-    setFocusMode('main');
+    const example = draftFrom(DISCUSSION_EXAMPLE);
+    setDraft(example);
+    setRaw(example.text);
     setError('');
   }
   async function analyze(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !capabilities?.enabled || invalid) return;
+    if (busy || !capabilities?.enabled || !rows || contributionProblem) return;
     try {
-      const draft = kept.current?.text === raw ? kept.current : null;
-      const rows = draft?.rows ?? parseDiscussion(raw);
       const problem = sizeProblem(rows);
       if (problem) {
         setError(problem);
@@ -167,8 +177,8 @@ export default function DiscussionImport({
       }
       const payload = inputRequest(
         rows,
-        draft?.reference ?? initial?.reference_date ?? '',
-        draft?.timeZone ?? initial?.time_zone ?? browserTimeZone(),
+        saved?.reference ?? initial?.reference_date ?? '',
+        saved?.timeZone ?? initial?.time_zone ?? browserTimeZone(),
       );
       if (!isDiscussionRequest(payload))
         throw new Error(
@@ -200,40 +210,28 @@ export default function DiscussionImport({
               'Post author: The original economic argument…\n\nAlex: I agree because…\n\nSam: I see it differently…'
             }
           />
-          {modern && (
-            <label className="discussion-main-choice">
-              <input
-                type="checkbox"
-                checked={focusMode === 'main'}
-                onChange={(event) =>
-                  setFocusMode(event.target.checked ? 'main' : 'infer')
-                }
-              />{' '}
-              First contribution is the original post
-            </label>
-          )}
-          <p className="demo-note">
-            {modern
-              ? `Up to ${maxSources} contributions at a time.${focusMode === 'infer' ? ' We will suggest a shared topic from all comments.' : ' Uncheck if you only have comments.'}`
-              : `The first contribution is the main post; up to ${maxSources - 1} comments can follow.`}
-          </p>
-          {raw && invalid && (
+          {raw && (invalid || contributionProblem) && (
             <p className="notice error" role="alert">
-              {invalid}
+              {invalid || contributionProblem}
             </p>
           )}
-          <div className="input-bottom">
-            <button
-              type="submit"
-              className="primary"
-              disabled={!raw.trim() || !!invalid || busy}
-            >
-              {busy ? 'Submitting discussion…' : 'Analyze live discussion'}{' '}
-              <ArrowRight size={17} />
-            </button>
-          </div>
         </section>
       </fieldset>
+      {/* Outside the fieldset so the status's Retry stays usable while the
+          service is unavailable. */}
+      <div className="input-bottom input-submit">
+        {status}
+        <button
+          type="submit"
+          className="primary"
+          disabled={
+            !capabilities?.enabled || !rows || !!contributionProblem || busy
+          }
+        >
+          {busy ? 'Submitting discussion…' : 'Analyze discussion'}{' '}
+          <ArrowRight size={17} />
+        </button>
+      </div>
       {error && (
         <p role="alert" className="notice error">
           {error}

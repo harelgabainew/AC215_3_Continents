@@ -303,7 +303,7 @@ test('render retains every source, distinct facts, all relationships, unavailabl
   const j = discussionJob();
   const html = render(j);
   for (const expected of [
-    'Original discussion',
+    'The post under debate',
     'Comment author',
     'I disagree',
     'No extracted proposition',

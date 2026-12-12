@@ -56,7 +56,7 @@ export function flyToResults(flights: Flight[], update: () => void) {
 }
 
 /**
- * Apply the update that completes Claims & evidence and opens Perspectives,
+ * Apply the update that completes Results and opens Perspectives,
  * keeping the scene in place while the page around it changes: the live
  * Perspectives flow (or a case-coverage checkpoint) takes the evidence
  * checkpoint's position on screen. Without this, scroll anchoring would
@@ -110,7 +110,7 @@ export function watchingCheckpoint(): boolean {
 }
 
 /**
- * Switch between Claims & evidence and Perspectives: the content slides in
+ * Switch between Results and Perspectives: the content slides in
  * from the side of the step it belongs to while the sticky switch stays put.
  * `after` runs once the new view is rendered (to restore its scroll).
  */

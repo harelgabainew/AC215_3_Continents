@@ -12,7 +12,7 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
   );
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible({ timeout: 180_000 });
@@ -53,7 +53,7 @@ test('opt-in real Jev, RAG, FRED and ERE diagnostic through the browser proxy', 
   await expect(context).toContainText('Causation is not established');
   await expect(
     page.getByRole('button', {
-      name: 'No pattern found in this fit',
+      name: 'Claim input left out of model',
       exact: true,
     }),
   ).toBeVisible();

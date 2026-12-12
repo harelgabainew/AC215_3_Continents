@@ -9,11 +9,11 @@
  */
 
 const VIEW_BOX = '0 0 740 300';
-const ACCENT = '#138a84';
-const INK = '#1d232b';
+const ACCENT = 'var(--cp-accent)';
+const INK = 'var(--foreground)';
 const SKIN = '#ebc8a8';
-const UNIFORM = '#3c4a5b';
-const UNIFORM_DARK = '#2a3340';
+const UNIFORM = 'var(--selection)';
+const UNIFORM_DARK = 'var(--foreground)';
 
 /** Rounded rectangle as a path, so the housing can cut out its window. */
 function roundedRect(x: number, y: number, w: number, h: number, r: number) {
@@ -43,19 +43,30 @@ export function CheckpointBack() {
     <svg {...svgProps}>
       <defs>
         <linearGradient id="cp-interior" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#e3e9ee" />
-          <stop offset="1" stopColor="#d3dce3" />
+          <stop offset="0" stopColor="var(--surface-subtle)" />
+          <stop offset="1" stopColor="var(--border)" />
         </linearGradient>
       </defs>
-      <path d="M0 288.5H740" stroke="#dfe3e7" strokeWidth="1.5" />
+      <path d="M0 288.5H740" stroke="var(--border)" strokeWidth="1.5" />
       <g className="cp-detail">
-        <path d="M54 0V19M166 0V19" stroke="#b9bfc6" strokeWidth="1.5" />
-        <rect x="26" y="19" width="168" height="26" rx="5" fill="#30353c" />
+        <path
+          d="M54 0V19M166 0V19"
+          stroke="var(--border-strong)"
+          strokeWidth="1.5"
+        />
+        <rect
+          x="26"
+          y="19"
+          width="168"
+          height="26"
+          rx="5"
+          fill="var(--ink-soft)"
+        />
         <text
           x="110"
           y="36"
           textAnchor="middle"
-          fill="#fff"
+          fill="var(--surface)"
           fontSize="10.5"
           fontWeight="600"
           letterSpacing="1.7"
@@ -71,9 +82,20 @@ export function CheckpointBack() {
         rx="8"
         fill="url(#cp-interior)"
       />
-      <path d="M32 258V288M560 258V288" stroke="#b3b9c0" strokeWidth="6" />
-      <rect x="0" y="244" width="590" height="14" rx="7" fill="#3a414b" />
-      <g className="cp-detail" fill="#555e69">
+      <path
+        d="M32 258V288M560 258V288"
+        stroke="var(--border-strong)"
+        strokeWidth="6"
+      />
+      <rect
+        x="0"
+        y="244"
+        width="590"
+        height="14"
+        rx="7"
+        fill="var(--ink-soft)"
+      />
+      <g className="cp-detail" fill="var(--muted)">
         {ROLLERS.map((x) => (
           <circle key={x} cx={x} cy="251.5" r="3.3" />
         ))}
@@ -81,7 +103,7 @@ export function CheckpointBack() {
       <path
         className="cp-belt-surface"
         d="M0 245.4H586"
-        stroke="#7d8691"
+        stroke="var(--meta)"
         strokeWidth="1.6"
         strokeDasharray="3 9"
       />
@@ -114,10 +136,14 @@ export function CheckpointFront() {
             width="2.6"
             height="2.6"
             fill="none"
-            stroke="#9aa1a9"
+            stroke="var(--meta)"
             strokeWidth="0.7"
           />
-          <path d="M6.5 3.1H12" stroke="#c4c9cf" strokeWidth="0.9" />
+          <path
+            d="M6.5 3.1H12"
+            stroke="var(--border-strong)"
+            strokeWidth="0.9"
+          />
         </pattern>
       </defs>
 
@@ -126,7 +152,7 @@ export function CheckpointFront() {
         <path
           className="cp-detail"
           d="M318 72H352L300 250H266Z"
-          fill="#fff"
+          fill="var(--surface)"
           fillOpacity="0.2"
         />
         <XrayObjects />
@@ -151,7 +177,11 @@ export function CheckpointFront() {
         </g>
       </g>
 
-      <g className="cp-curtain cp-detail" fill="#4a525c" fillOpacity="0.26">
+      <g
+        className="cp-curtain cp-detail"
+        fill="var(--ink-soft)"
+        fillOpacity="0.26"
+      >
         {[269.5, 272.6, 275.7, 278.8].map((x) => (
           <rect key={x} x={x} y="72" width="2.3" height="160" rx="1" />
         ))}
@@ -160,8 +190,8 @@ export function CheckpointFront() {
       <path
         d={HOUSING_PATH}
         fillRule="evenodd"
-        fill="#e9ecf0"
-        stroke="#c3c9d0"
+        fill="var(--parchment)"
+        stroke="var(--border-strong)"
         strokeWidth="1.5"
       />
       <rect
@@ -175,13 +205,27 @@ export function CheckpointFront() {
       <path
         className="cp-detail"
         d="M278 50H302M278 55H302"
-        stroke="#c3c9d0"
+        stroke="var(--border-strong)"
         strokeWidth="2"
         strokeLinecap="round"
       />
       <circle className="cp-light" cx="519" cy="52" r="4.2" fill={ACCENT} />
-      <rect x="268" y="270" width="22" height="18" rx="2" fill="#c8cdd3" />
-      <rect x="502" y="270" width="22" height="18" rx="2" fill="#c8cdd3" />
+      <rect
+        x="268"
+        y="270"
+        width="22"
+        height="18"
+        rx="2"
+        fill="var(--border-strong)"
+      />
+      <rect
+        x="502"
+        y="270"
+        width="22"
+        height="18"
+        rx="2"
+        fill="var(--border-strong)"
+      />
 
       <Officer />
     </svg>
@@ -295,24 +339,41 @@ function Officer() {
       />
       <rect x="626" y="236" width="10" height="47" fill={UNIFORM_DARK} />
       <rect x="644" y="236" width="10" height="47" fill={UNIFORM_DARK} />
-      <rect x="620" y="280" width="17" height="7" rx="3.5" fill="#1b2129" />
-      <rect x="642" y="280" width="17" height="7" rx="3.5" fill="#1b2129" />
+      <rect
+        x="620"
+        y="280"
+        width="17"
+        height="7"
+        rx="3.5"
+        fill="var(--foreground)"
+      />
+      <rect
+        x="642"
+        y="280"
+        width="17"
+        height="7"
+        rx="3.5"
+        fill="var(--foreground)"
+      />
       <rect x="634" y="148" width="12" height="14" fill="#ddb08f" />
       <path
         d="M614 170Q614 160 624 159H656Q666 160 666 170L662 242H618Z"
         fill={UNIFORM}
       />
-      <path d="M630 159L640 171L650 159Z" fill="#f3f5f7" />
-      <path d="M638 169H642L644.5 196L640 201L635.5 196Z" fill="#222a35" />
+      <path d="M630 159L640 171L650 159Z" fill="var(--background)" />
+      <path
+        d="M638 169H642L644.5 196L640 201L635.5 196Z"
+        fill="var(--foreground)"
+      />
       <g className="cp-detail" fill={UNIFORM_DARK}>
         <rect x="615" y="159.5" width="12" height="4" rx="2" />
         <rect x="653" y="159.5" width="12" height="4" rx="2" />
       </g>
       <path
         d="M651 177H659V182Q659 187 655 189Q651 187 651 182Z"
-        fill="#d4a03c"
+        fill="var(--warning-border)"
       />
-      <rect x="618" y="229" width="44" height="7" fill="#222a35" />
+      <rect x="618" y="229" width="44" height="7" fill="var(--foreground)" />
       <rect
         x="636"
         y="229.6"
@@ -320,14 +381,14 @@ function Officer() {
         height="5.8"
         rx="1"
         fill="none"
-        stroke="#d4a03c"
+        stroke="var(--warning-border)"
         strokeWidth="1.4"
       />
 
       {/* Clipboard arm, clipboard and the occasional very long checklist. */}
       <path
         d="M614 166L609 199"
-        stroke="#34414f"
+        stroke="var(--selection)"
         strokeWidth="9"
         strokeLinecap="round"
       />
@@ -338,8 +399,8 @@ function Officer() {
             y="206"
             width="15"
             height="77"
-            fill="#fff"
-            stroke="#aeb5bd"
+            fill="var(--surface)"
+            stroke="var(--border-strong)"
             strokeWidth="0.8"
           />
           <rect
@@ -356,8 +417,8 @@ function Officer() {
             y="281"
             width="68"
             height="6"
-            fill="#fff"
-            stroke="#aeb5bd"
+            fill="var(--surface)"
+            stroke="var(--border-strong)"
             strokeWidth="0.8"
           />
           <rect
@@ -371,8 +432,8 @@ function Officer() {
             cx="530"
             cy="282.5"
             r="4.6"
-            fill="#fff"
-            stroke="#aeb5bd"
+            fill="var(--surface)"
+            stroke="var(--border-strong)"
             strokeWidth="0.8"
           />
           <circle
@@ -380,23 +441,44 @@ function Officer() {
             cy="282.5"
             r="1.6"
             fill="none"
-            stroke="#aeb5bd"
+            stroke="var(--border-strong)"
             strokeWidth="0.8"
           />
         </g>
       </g>
-      <rect x="592" y="180" width="25" height="32" rx="2.5" fill="#b48558" />
-      <rect x="595.5" y="185" width="18" height="24.5" rx="1" fill="#fff" />
-      <rect x="600" y="177.5" width="9" height="5.5" rx="1.5" fill="#8b9097" />
+      <rect
+        x="592"
+        y="180"
+        width="25"
+        height="32"
+        rx="2.5"
+        fill="var(--bronze)"
+      />
+      <rect
+        x="595.5"
+        y="185"
+        width="18"
+        height="24.5"
+        rx="1"
+        fill="var(--surface)"
+      />
+      <rect
+        x="600"
+        y="177.5"
+        width="9"
+        height="5.5"
+        rx="1.5"
+        fill="var(--meta)"
+      />
       <path
         d="M598.5 190H610.5M598.5 194.5H610.5M598.5 199H606.5"
-        stroke="#c4c9cf"
+        stroke="var(--border-strong)"
         strokeWidth="1.3"
       />
       <path
         className="cp-note"
         d="M598.5 203.5H608.5"
-        stroke="#4d545c"
+        stroke="var(--muted)"
         strokeWidth="1.3"
       />
       <circle cx="608" cy="202" r="4.6" fill={SKIN} />
@@ -404,13 +486,20 @@ function Officer() {
       <g className="cp-head">
         <ellipse cx="663" cy="133" rx="4" ry="6" fill="#ddb08f" />
         <circle cx="640" cy="130" r="24" fill={SKIN} />
-        <path d="M616 112C616 90 664 90 664 112Z" fill="#2d3744" />
-        <rect x="615" y="109" width="50" height="8" rx="2" fill="#222a35" />
+        <path d="M616 112C616 90 664 90 664 112Z" fill="var(--selection)" />
+        <rect
+          x="615"
+          y="109"
+          width="50"
+          height="8"
+          rx="2"
+          fill="var(--foreground)"
+        />
         <path
           d="M617 116L595 121Q596 124.5 605 124L623 118.5Z"
-          fill="#1b2129"
+          fill="var(--foreground)"
         />
-        <circle cx="640" cy="102" r="3.6" fill="#d4a03c" />
+        <circle cx="640" cy="102" r="3.6" fill="var(--warning-border)" />
         <g
           className="cp-brows"
           stroke="#3a2e27"
@@ -440,7 +529,12 @@ function Officer() {
               <circle cx="648" cy="135" r="2.3" />
             </g>
           </g>
-          <g stroke={INK} strokeWidth="2.4" fill="#fff" fillOpacity="0.35">
+          <g
+            stroke={INK}
+            strokeWidth="2.4"
+            fill="var(--surface)"
+            fillOpacity="0.35"
+          >
             <circle cx="627" cy="134" r="10.5" />
             <circle cx="651" cy="134" r="10.5" />
           </g>
@@ -470,12 +564,12 @@ function Officer() {
                 r="11"
                 fill={ACCENT}
                 fillOpacity="0.14"
-                stroke="#4d545c"
+                stroke="var(--muted)"
                 strokeWidth="3"
               />
               <path
                 d="M666 248A7 7 0 0 1 671 244.5"
-                stroke="#fff"
+                stroke="var(--surface)"
                 strokeWidth="1.6"
                 fill="none"
                 strokeLinecap="round"
@@ -484,7 +578,7 @@ function Officer() {
           </g>
           <path
             d="M666 166L669 219"
-            stroke="#2f3b49"
+            stroke="var(--selection)"
             strokeWidth="9"
             strokeLinecap="round"
           />

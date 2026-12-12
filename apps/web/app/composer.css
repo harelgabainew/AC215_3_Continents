@@ -6,12 +6,9 @@
   gap: 14px;
   min-width: 0;
 }
-.live-claim > .live-connection {
-  margin-bottom: 4px;
-}
 /*
  * Compose box: the shared frame of the Claim and Discussion inputs. A bar
- * (label, Load example) over a grey canvas where each voice is an avatar and
+ * (label, Load example) over a parchment canvas where each voice is an avatar and
  * a white bubble: one bubble for a claim, one per contribution for a
  * discussion (drawn by ChatPasteBox).
  */
@@ -19,17 +16,18 @@
   display: grid;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #dcdfe3;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(20 24 28 / 0.04);
+  background: var(--surface);
+  box-shadow: 0 12px 28px -22px
+    color-mix(in srgb, var(--shadow-ink) 32%, transparent);
   transition:
     border-color 150ms,
     box-shadow 150ms;
 }
 .compose-box:has(textarea:focus) {
-  border-color: #b7c0cc;
-  box-shadow: 0 0 0 3px rgb(101 123 152 / 0.12);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-shadow);
 }
 .compose-bar {
   display: flex;
@@ -38,12 +36,13 @@
   justify-content: space-between;
   gap: 12px;
   padding: 5px 12px 5px 16px;
-  border-bottom: 1px solid #eef0f2;
-  background: #fafbfc;
+  border-bottom: 1px solid var(--surface-subtle);
+  background: var(--surface);
 }
 .compose-label {
   margin: 0;
-  color: #8b9097;
+  color: var(--bronze-dark);
+  font-family: var(--font-code);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -56,16 +55,21 @@
 }
 .compose-bar .text-button {
   padding: 4px 2px;
+  color: var(--bronze-dark);
   font-size: 0.8rem;
+  font-weight: 600;
+}
+.compose-bar .text-button:hover {
+  color: var(--foreground);
 }
 .compose-canvas {
-  background: #f6f7f9;
+  background: var(--parchment);
 }
 .compose-bubble {
-  border: 1px solid #e3e6ea;
+  border: 1px solid var(--border);
   border-radius: 4px 14px 14px;
-  background: #fff;
-  box-shadow: 0 1px 1px rgb(29 35 43 / 4%);
+  background: var(--surface);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--shadow-ink) 4%, transparent);
 }
 .compose-avatar .source-avatar {
   width: 30px;
@@ -98,7 +102,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.7;
   resize: vertical;
@@ -113,7 +117,7 @@
   outline: none;
 }
 .live-claim .claim-text::placeholder {
-  color: #a3a8af;
+  color: var(--meta);
 }
 .source-card {
   position: relative;
@@ -121,22 +125,22 @@
   padding: 14px 16px 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   transition:
     border-color 150ms,
     box-shadow 150ms;
 }
 .source-card:hover {
-  border-color: #d9dce0;
+  border-color: var(--border);
 }
 .source-card.is-main {
-  border-color: #dcdfe3;
-  box-shadow: 0 1px 2px rgb(20 24 28 / 0.04);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 4%, transparent);
 }
 .source-card:focus-within,
 .source-card.is-main:focus-within {
-  border-color: #b7c0cc;
-  box-shadow: 0 0 0 3px rgb(101 123 152 / 0.12);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--focus-shadow);
 }
 .source-card-head {
   display: flex;
@@ -152,7 +156,7 @@
 .source-card-who h2,
 .source-card-who .source-card-label {
   margin: 0;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -166,35 +170,35 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #eef1f5;
-  color: #4a5a70;
+  background: var(--author-surface, var(--parchment));
+  color: var(--author-ink, var(--ink-soft));
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.03em;
 }
 .source-avatar.is-main {
-  background: #292c30;
-  color: #fff;
+  background: var(--selection);
+  color: var(--surface);
 }
-.source-avatar.tone-0 {
-  background: #e7eef8;
-  color: #39598a;
+:is(.source-avatar, .chat-name).tone-0 {
+  --author-surface: #ebe5dd;
+  --author-ink: var(--muted);
 }
-.source-avatar.tone-1 {
-  background: #e7f3ea;
-  color: #386b43;
+:is(.source-avatar, .chat-name).tone-1 {
+  --author-surface: var(--positive-surface);
+  --author-ink: var(--positive);
 }
-.source-avatar.tone-2 {
-  background: #f8ede2;
-  color: #885625;
+:is(.source-avatar, .chat-name).tone-2 {
+  --author-surface: #f3e7d0;
+  --author-ink: var(--bronze-dark);
 }
-.source-avatar.tone-3 {
-  background: #efe9f7;
-  color: #634d89;
+:is(.source-avatar, .chat-name).tone-3 {
+  --author-surface: var(--negative-surface);
+  --author-ink: var(--negative);
 }
-.source-avatar.tone-4 {
-  background: #e3f2f2;
-  color: #2c6969;
+:is(.source-avatar, .chat-name).tone-4 {
+  --author-surface: #e6ebdf;
+  --author-ink: #48573a;
 }
 :is(.discussion-live, .live-claim) .source-text {
   display: block;
@@ -207,7 +211,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.65;
   resize: vertical;
@@ -225,14 +229,14 @@
   outline: none;
 }
 :is(.discussion-live, .live-claim) .source-text:disabled {
-  color: #8a8f96;
+  color: var(--meta);
 }
 .source-text::placeholder {
-  color: #a8acb2;
+  color: var(--meta);
 }
 .source-count {
   margin-left: auto;
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
@@ -242,7 +246,7 @@
   text-align: right;
 }
 .source-count.over {
-  color: #b0453a;
+  color: var(--negative);
 }
 .input-options {
   display: grid;
@@ -256,7 +260,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 0;
-  color: #5f656d;
+  color: var(--muted);
   font-size: 0.85rem;
   list-style: none;
   cursor: pointer;
@@ -269,8 +273,8 @@
   width: 7px;
   height: 7px;
   margin: 0 3px 0 1px;
-  border-right: 1.5px solid #9298a0;
-  border-bottom: 1.5px solid #9298a0;
+  border-right: 1.5px solid var(--meta);
+  border-bottom: 1.5px solid var(--meta);
   transform: rotate(-45deg);
   transition: transform 150ms;
 }
@@ -278,10 +282,10 @@
   transform: rotate(45deg);
 }
 .input-option > summary:hover {
-  color: #25282c;
+  color: var(--foreground);
 }
 .input-option > summary span {
-  color: #999da3;
+  color: var(--meta);
   font-size: 0.75rem;
 }
 .input-option-grid {
@@ -310,13 +314,14 @@
   margin-top: 4px;
   padding-top: 16px;
 }
-.live-claim .input-submit {
+/* Status (when shown) sits left; the action is always on the right. */
+:is(.discussion-live, .live-claim) .input-submit {
   justify-content: flex-end;
 }
 .input-budget {
   display: grid;
   gap: 6px;
-  color: #8c9096;
+  color: var(--meta);
   font-size: 0.75rem;
 }
 .budget-bar {
@@ -325,17 +330,17 @@
   height: 3px;
   overflow: hidden;
   border-radius: 2px;
-  background: #eceef1;
+  background: var(--parchment);
 }
 .budget-bar > span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #8f99a6;
+  background: var(--bronze);
   transition: width 200ms;
 }
 .budget-bar.over > span {
-  background: #b0453a;
+  background: var(--negative);
 }
 @media (max-width: 760px) {
   .source-card {
@@ -358,33 +363,31 @@
     margin-left: 0;
   }
 }
-/* Compact task heading; the longer explanation follows the input. */
-.step-0 .page-heading.input-hero {
+/* Every stage (input, progress, results) opens with the breadcrumb and then
+   the same centered title, so switching stages moves neither. */
+.workspace .page-heading.stage-heading {
+  display: block;
+  max-width: 760px;
+  margin: 14px auto 29px;
   text-align: center;
 }
-.step-0 .page-heading .input-title {
-  font-size: clamp(1.65rem, 3.5vw, 2.25rem);
-  letter-spacing: -1px;
-  line-height: 1.2;
+.workspace .page-heading.stage-heading h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.2rem);
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
 }
-.step-0 .page-heading.input-hero .input-explainer {
+.workspace .page-heading.stage-heading p {
   max-width: 540px;
   margin: 10px auto 0;
-  color: #5f646b;
+  color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
-.input-about {
-  max-width: 650px;
-  margin: 28px auto 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-.input-about p {
-  color: #5f646b;
-  font-size: 0.875rem;
-  line-height: 1.7;
+/* Service status sits left of the submit button, out of the way. */
+.input-submit > .live-connection {
+  margin: 0 auto 0 0;
 }
 .input-panel .input-tabs {
   align-self: center;
@@ -402,8 +405,8 @@
   max-width: min(280px, 80vw);
   padding: 7px 10px;
   border-radius: 5px;
-  background: #24282d;
-  color: #fff;
+  background: var(--foreground);
+  color: var(--surface);
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.45;
@@ -427,107 +430,226 @@
   animation: none;
 }
 
-/* Step navigation: numbered dots joined by short lines. */
+/* The steps are a breadcrumb that says where the reader is, set in the same
+   mono eyebrow type as panel labels so the Claim/Discussion switch stays the
+   main control. It stays pinned while reviewing a long response; the page-
+   coloured backing only shows when content scrolls under it. */
 nav.workflow {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 0;
+  margin: 22px auto 0;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  backdrop-filter: blur(6px);
 }
 .workflow .workflow-step {
   gap: 8px;
-  padding: 6px 4px;
-  border-bottom: 0;
-  color: #8a8d93;
-  font-size: 0.85rem;
+  min-height: 36px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--meta);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--motion) var(--ease);
+}
+/* A hairline between crumbs; it belongs to the later step's button. */
+.workflow .workflow-step + .workflow-step {
+  margin-left: 10px;
+}
+.workflow .workflow-step + .workflow-step::before {
+  content: '';
+  flex: none;
+  width: 26px;
+  height: 1px;
+  margin-right: 2px;
+  background: var(--border-strong);
+}
+.workflow .workflow-step.done + .workflow-step::before {
+  background: var(--positive-border);
 }
 .workflow .workflow-step > span {
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid #d5d8dd;
-  border-radius: 50%;
-  background: #fff;
-  color: #8a8d93;
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-.workflow .workflow-step + .workflow-step::before {
-  content: '';
-  width: 36px;
-  height: 1.5px;
-  margin-right: 6px;
-  border-radius: 1px;
-  background: #dfe2e6;
-}
-.workflow .workflow-step.current {
-  border-bottom: 0;
-  color: #25282c;
-}
-.workflow .workflow-step.current b {
+  min-width: 12px;
+  height: 14px;
+  color: var(--border-strong);
+  font-size: inherit;
   font-weight: 500;
 }
-.workflow .workflow-step.current > span {
-  border-color: #292c30;
-  background: #292c30;
-  color: #fff;
+.workflow .workflow-step > span svg {
+  width: 12px;
+  height: 12px;
+}
+.workflow .workflow-step b {
+  position: relative;
+  padding: 6px 0;
+  font-weight: 500;
 }
 .workflow .workflow-step.done > span {
-  border-color: #b8dcc0;
-  background: #eef7f0;
-  color: #2f6b3b;
+  color: var(--positive);
 }
-.workflow .workflow-step.done + .workflow-step::before {
-  background: #b8dcc0;
+.workflow .workflow-step.current {
+  color: var(--foreground);
 }
-.workflow .workflow-step:not(:disabled):hover {
-  color: #25282c;
+.workflow .workflow-step.current > span {
+  color: var(--bronze-dark);
 }
-/* Under the mode switch on the input screen. */
-.input-panel nav.workflow {
-  margin: 0 auto 18px;
-  padding: 0;
+.workflow .workflow-step.current b {
+  font-weight: 650;
+}
+.workflow .workflow-step.current b::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--selection);
+}
+.workflow .workflow-step:not(:disabled, .current):hover {
+  color: var(--foreground);
+}
+.workflow .workflow-step:disabled {
+  opacity: 0.6;
 }
 @media (max-width: 760px) {
   nav.workflow {
-    gap: 4px;
-    justify-content: center;
+    flex-wrap: nowrap;
+    padding-inline: 6px;
   }
   .workflow .workflow-step {
-    font-size: 0.8rem;
+    gap: 6px;
+    letter-spacing: 0.04em;
+  }
+  .workflow .workflow-step + .workflow-step {
+    margin-left: 6px;
   }
   .workflow .workflow-step + .workflow-step::before {
-    width: 16px;
-    margin-right: 4px;
-  }
-  /* Phones: dots for every step, a visible label only for the current one.
-     Other labels stay readable by screen readers and keep the button names. */
-  .workflow .workflow-step:not(.current) b {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    width: 12px;
   }
 }
-/* The stepper sits between each screen's heading and its content. */
-nav.workflow {
-  margin: 0 auto 22px;
-  padding: 0;
+@media (pointer: coarse) {
+  .workflow .workflow-step {
+    min-height: 44px;
+  }
 }
-/* Keep the optional original-post choice compact beneath the paste box. */
-.discussion-main-choice {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  color: var(--muted);
+/* History tab: a compact list of recent requests, one row each. */
+.request-history {
   font-size: 0.875rem;
 }
-.discussion-live .discussion-main-choice input[type='checkbox'] {
-  width: 1rem;
-  height: 1rem;
+.history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--meta);
+  font-size: 0.8rem;
+}
+.history-head .text-button {
   padding: 0;
+  font-size: 0.8rem;
+}
+.history-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.history-list li + li {
+  border-top: 1px solid var(--border);
+}
+.history-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  text-align: left;
+}
+.history-item:hover {
+  background: var(--surface-subtle);
+}
+.history-item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.history-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--bronze-dark);
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.history-kind.is-discussion {
+  color: var(--selection);
+}
+.history-kind svg {
+  width: 13px;
+  height: 13px;
   flex: none;
+}
+.history-text {
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.history-meta {
+  color: var(--meta);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.history-note {
+  margin: 10px 0 0;
+  color: var(--meta);
+  font-size: 0.75rem;
+}
+.request-history.is-empty {
+  padding: 22px 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.request-history.is-empty p {
+  margin: 0;
+}
+.request-history.is-empty .history-note {
+  margin-top: 4px;
+}
+/* Narrow screens: type and time on one line, the preview below. */
+@media (max-width: 560px) {
+  .history-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+  }
+  .history-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
 }

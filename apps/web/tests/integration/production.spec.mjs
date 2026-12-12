@@ -5,7 +5,7 @@ test('Nginx forwards analysis and rechecks to the real API and verifier', async 
 }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();

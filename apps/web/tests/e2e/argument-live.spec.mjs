@@ -9,7 +9,7 @@ test('opt-in real Jev, RAG and FRED argument through the browser proxy', async (
     process.env.LIVE_ARGUMENT_SMOKE !== '1',
     'Explicit credentialed smoke only',
   );
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible({ timeout: 180_000 });
