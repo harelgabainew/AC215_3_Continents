@@ -185,6 +185,8 @@ jobs:
           python-version: '3.13'
       - name: Install pinned ruff
         run: python -m pip install ruff==0.17.6
+      - name: Validate workflow syntax and expression contexts
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.7@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9
       - name: Ruff lint (rules in ruff.toml)
         run: ruff check --output-format=github .
       - name: Every test file belongs to exactly one test lane

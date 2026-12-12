@@ -1,5 +1,12 @@
 # Tests
 
+**December 12 MS5:** backend line coverage is enforced at **70%**; browser/proxy/API
+integration runs on every PR. The separate Vertex reranker training and publication
+suite runs as `reranker-pipeline` in an offline, locked CPU image (72 tests at the
+initial local check). Ten Pulumi programs have mock tests. See the
+[release runbook](../infra/runbooks/ms5-release-automation.md) for cloud verification.
+These offline checks do not prove live model quality or deployment success.
+
 **December 1 released baseline:** [release evidence](../docs/milestones/ms4/evidence/release-2026-12-01/README.md)
 records the full local suites and exact-main CI, with 93.02% API/backend line
 coverage. Bounded real-provider/cloud runs are separate from offline CI and
@@ -47,7 +54,7 @@ browser suites in a pinned image. Pulumi programs use Node's test runner with Pu
 mocks. Docker and Compose provide the locked test images, and Trivy scans the web image.
 
 **Coverage.** CI measures line coverage of the API, RAG and ERE serving code and
-fails the `backend-coverage` job below 50%. `coverage-report` posts one table for
+fails the `backend-coverage` job below 70%. `coverage-report` posts one table for
 backend, frontend and Pulumi coverage on each pull request. On November 25, 2026 the
 report on pull request #23 (commit `cc1017c`) showed 95.1% backend line coverage
 (3,255 of 3,421 lines): API 94.8%, RAG 96.3% and ERE 97.8%, with the frontend at
@@ -61,7 +68,7 @@ the lane check) and Node 22 (Pulumi tests), and `coverage` needs `uv`.
 ```powershell
 just check-all          # or: make check-all. Ruff, lane check, every offline Docker lane, the frontend gate, Pulumi tests
 just test-api           # one lane; also test-rag, test-ml, test-ml-ere, test-ere, test-ere-pipeline
-just coverage           # backend coverage for the API, RAG and ERE, with the 50% floor
+just coverage           # backend coverage for the API, RAG and ERE, with the 70% floor
 make test-web-browser   # browser workflow and visual checks in the pinned Playwright image
 ```
 
@@ -154,7 +161,7 @@ files report why they skipped instead of passing silently, for example
 | `lint` | Ruff check as above |
 | `test-lanes` | `scripts/test_lanes.py check` |
 | `test` | The `api`, `rag`, `ml`, `ml-ere`, `ere` and `ere-pipeline` lanes in Docker, then `docker compose build web` (frontend checks) |
-| `test-infra` | `npm ci` and `npm run --if-present test` in all seven Pulumi projects |
+| `test-infra` | `npm ci` and `npm run --if-present test` in all ten Pulumi projects |
 | `check-all` | `lint`, `test-lanes`, `test` and `test-infra`: the offline Python, frontend build and Pulumi checks CI runs. It does not run the browser suites, coverage floor, data-integrity or image-scan jobs |
 
 Only the `justfile` has one recipe per lane: `test-api`, `test-rag`, `test-ml`,
@@ -178,10 +185,10 @@ readable missing-line output and a source-hash/test-result manifest. Dependencie
 remain in component locks; there is no root test environment.
 
 CI collects API/RAG/ERE reports and runs
-`python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 50`.
+`python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 70`.
 The required denominator is executable API runtime + RAG runtime + ERE serving
 lines, including files not imported by tests. Shared contracts and ML runtime are
-reported separately and cannot compensate for a backend aggregate below 50%.
+reported separately and cannot compensate for a backend aggregate below 70%.
 Only training/offline scientific modules and infrastructure are omitted; the
 precise patterns are in the runner. Shared files are merged by executable-line
 union with matching source hashes, never by averaging service percentages.
@@ -210,7 +217,7 @@ only, and the comment step cannot fail the job.
 
 | Input | Source | Enforcement |
 |---|---|---|
-| Backend (API, RAG, ERE) | `backend-coverage-*` artifacts and `summary.json` from `combine_backend_coverage.py` | Line floor of 50% stays enforced in `backend-coverage`, not here |
+| Backend (API, RAG, ERE) | `backend-coverage-*` artifacts and `summary.json` from `combine_backend_coverage.py` | Line floor of 70% stays enforced in `backend-coverage`, not here |
 | Frontend | `npm run test:coverage` in `apps/web` (Node built-in coverage, `lcov.info`), uploaded by the `frontend-coverage` job, which also runs the contract, format, lint and type checks | None; informational |
 | Pulumi programs | `pulumi-coverage-<slug>` artifacts, one `lcov.info` per `infrastructure` matrix leg, produced by `node --experimental-test-coverage` over `tests/*.test.js` (skipped for a directory without such files) | None; the step is `continue-on-error` |
 
@@ -235,8 +242,11 @@ Every Pulumi project has `npm test` using Pulumi mocks and no cloud credentials.
 | `services/ere/pulumi` | `ere` |
 | `apps/pulumi` (web hosting) | `apps` |
 | `infra/ci/pulumi` | `infra-ci` |
+| `infra/gke/pulumi` | `gke` |
+| `infra/gke-apps/pulumi` | `gke-apps` |
+| `experiments/pam/reranker-vertex-ai/pulumi` | `reranker` |
 
-The CI `infrastructure` job is a matrix over these seven directories, so its checks
+The CI `infrastructure` job is a matrix over these ten directories, so its checks
 appear as `infrastructure (<dir>)`, for example `infrastructure (apps/pulumi)`. Locally,
 `just test-infra` or `make test-infra` runs `npm ci --ignore-scripts` and
 `npm run --if-present test` in each. The reusable
@@ -349,15 +359,15 @@ The [CI workflow](../.github/workflows/test.yml) defines `lint`, `data-integrity
 `offline`, `ere-offline`, `backend-coverage`, `infrastructure` (a matrix, see
 [Pulumi program tests](#pulumi-program-tests)), `frontend-coverage`, `frontend-browser`,
 `frontend-integration`, `frontend-security` and `coverage-report`, plus the `changes`
-and `tests-passed` jobs. On pull requests, `changes` runs each test job only when
+`reranker-pipeline` and `tests-passed` jobs. Every PR runs `frontend-integration`,
+including Markdown-only PRs. Other PR jobs run when
 files it builds or tests changed (backend, data, frontend, lint or a Pulumi
 directory), and the coverage comment marks unchanged areas as skipped. Manual runs
 and edits to shared wiring run everything. Every branch/tag push also runs every
 area, including branches without PRs and the final `main` commit after a merge.
 There is no merged-PR lookup or test skip on pushes. A push on an open PR branch
-therefore gets a full push run and the filtered PR run. Markdown-only PRs skip
-test jobs; pushes do not. Both `test.yml` and `reranker-training.yml` count as
-shared wiring for PR filtering. `tests-passed` is the
+therefore gets a full push run and the filtered PR run. Release workflow changes
+also select all areas. Pushes select every job. `tests-passed` is the
 single check to require in branch protection. See
 [CONTRIBUTING.md](../CONTRIBUTING.md#validation-before-publication).
 
@@ -365,7 +375,7 @@ The November 26 follow-up is checked locally by
 `tests/unit/test_ci_workflows.py`. It executes the workflow's actual Python area
 selector for branch pushes, direct/merge pushes, tag pushes, manual runs and PR
 filters; it also guards the unrestricted push triggers and coverage/browser gate
-wiring. The API test image copies the two workflow definitions only in its test
+wiring. The API test image copies workflow definitions only in its test
 stage. Run `uv run --project services/api --locked python -m pytest -q tests/unit/test_ci_workflows.py`
 from the repository root. These regression checks do not submit GitHub jobs or
 establish branch protection. Historical CI/coverage receipts keep their original

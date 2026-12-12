@@ -22,10 +22,10 @@ jobs:
     concurrency:
       group: gke-reranker-sync
       cancel-in-progress: false
-    env:
-      KUBECONFIG: ${{ runner.temp }}/gke-model-sync.config
     steps:
       - uses: actions/checkout@v4
+      - name: Isolate Kubernetes credentials for this job
+        run: echo "KUBECONFIG=$RUNNER_TEMP/gke-model-sync.config" >> "$GITHUB_ENV"
       - name: Require tested current main before using cloud credentials
         env:
           GH_TOKEN: ${{ github.token }}
