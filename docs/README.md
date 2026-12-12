@@ -1,159 +1,40 @@
 # Documentation index
 
-**December 12 MS4 review closure:** [local fixes, tests and cloud blocker](milestones/ms5/MS4_REVIEW_CLOSURE_2026-12-12.md).
-Includes [offline startup](../demo/offline/README.md), [confidence/security](engineering/ms4-review-safeguards.md)
-and [GKE alert operations](../infra/runbooks/gke-alerts.md).
-
-**December 12 MS2 feedback review:** [submitted-commit comparison and lessons for MS5](milestones/ms5/MS2_FEEDBACK_REVIEW_2026-12-12.md).
-Separates addressed feedback from unverified presentation and submission follow-through.
-
-**December 12 final-submission QA:** [course requirements, test results, container fix and submission checklist](milestones/ms5/FINAL_QA_2026-12-12.md).
-Local candidate; distinguishes deployed main from pending changes and unverified deliverables.
-
-**December 12 local AI-economy example:** [four perspectives, source checks and presentation guide](engineering/ai-economy-demo-2026-12-12.md).
-Includes a small correction separating speaker stance from proposition-level uncertainty.
-
-**December 12 public access follow-up:** [access policy, missing-report explanation and demo comparison](engineering/public-access-discussion-2026-12-12.md).
-
-**December 12 UI integration:** [scope, compatibility fixes and local verification](engineering/ui-integration-2026-12-12.md)
-records the merge of Martin's UI onto the current MS5 backend and release baseline.
-
-**December 12:** [MS5 engineering status](milestones/ms5/README.md),
-[actual GKE deployment and release procedures](../infra/runbooks/ms5-release-automation.md),
-and [coverage gaps](milestones/ms5/UNTESTED_CODE.md). Earlier checkpoint notes below
-are historical; use the MS5 evidence record for current execution status.
-
-**December 3 synchronization:** start with the [main/MS4 review](milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md).
-It covers the new UI and checkpoints, reranker automation and active cloud
-configuration, the comments-only input repair, and the retained submission package.
-The full local profile remains shadow. Validation for this pass is local and CI;
-earlier cloud observations and the PowerPoint remain dated December 1 evidence.
-
-**Current release and submission, December 1:** start with the
-[release record](milestones/ms4/documents/RELEASE_RECORD.md),
-[current application design](milestones/ms4/application-design/README.md),
-[MS3-style submission deck and notes](milestones/ms4/presentation/README.md), and
-[full local startup](../infra/runbooks/startup.md). Claim/Discussion preparation,
-reports and ERE v3 were enabled and exercised in the hosted release; reranking is
-shadow. Earlier dated checkpoint notes below describe their original validation
-scope, not the current deployment inventory. Independent semantic acceptance
-and ERE held-out evaluation remain open.
-
-**December 1 Phase 6:** [Implementation and measured limitations](milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md),
-[pinned ERE adoption](milestones/ms4/documents/PHASE6_ERE_BRANCH_REVIEW.md),
-[reranker comparison](milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md), and
-[independent rollout/rollback](../infra/runbooks/phase6-model-rollout.md).
-Local validation and existing-cloud inspection are separate; hosted v3 acceptance
-remains pending deployment. Earlier status notes retain their dated scope.
-
-**December 1 branch preparation:** [Checks, publication scope and deployment handoff](milestones/ms4/documents/PHASE5_BRANCH_READINESS.md). No commit or push yet.
-
-**Latest review candidate:** Harel selected A. [Finding-first implementation and fresh validation](milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md) records the redesigned Assessment/Perspectives, prompt changes, preserved workflow and remaining classification limits. Implemented locally; awaiting his review, not pushed or deployed.
-
-**December 1 Phase 5 local implementation:** [Cases, coverage and Claim assessment](milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md)
-adds source-specific supporting/opposing cases, computed coverage, an arbiter
-comparison and a durable two-sentence Claim assessment. The evidence-first and
-optional recovery flow is preserved. Offline suites and bounded real-provider
-checks passed after documented fixes; uncertain classification and general semantic
-limits remain. Enabled locally for review, default-off for cloud; not pushed or
-deployed. Earlier dated status notes below retain their historical scope.
-
-**Phase 4 local candidate:** [Shared Discussion preparation and cloud execution definitions](architecture/discussion-preparation-flow.md) are implemented behind default-off flags. Offline validation is complete; real-provider/cloud acceptance is deferred at Harel's request. [Branch publication and local handoff](milestones/ms4/documents/PHASE4_PUBLICATION_HANDOFF.md) records passing CI at `210ff44`; no cloud deployment is implied.
-
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/documents/STATUS_MS4.md).
-Discussion Live is published with passing CI; ERE research, independent evaluation,
-production monitoring, cloud validation and submission work remain partial/open.
-This does not change existing team assignments or the finished MS3 audit.
-
-**Maintained guide · reconciled November 12, 2026 against `main` at `7c8cf18`.**
-This source/documentation pass is not a new runtime or cloud test.
-The initial November 4 documentation review inspected
-`f1ca95c980204439a7258d7d0b641edbd41e0105`; that commit adds the MS3 plan without
-changing application code. The subsequent [readiness review](engineering/test-coverage-review-2026-11-04.md)
-records the test/CI fixes and actual executed checks. Documentation review alone
-is not a runtime test run.
-
-## Start here
-
-**November 29 Discussion cloud deployment:** Discussion, dispatch and synthesis are
-enabled on the `dev` API stack. Start with the
-[deployment record](milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).
-Hosted acceptance checks, the semantic gate and broader model-quality acceptance
-remain open.
-
-**November 21 Discussion Live follow-up:** the [current workflow](architecture/discussion-verification-flow.md)
-and [release evidence](milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
-record the enabled bounded local preview, matching UI, real Load example, five
-actual development jobs with all 15 report roles completed, and residual wording
-and interpretation limitations. Earlier failed attempts are preserved. See the
-[operations runbook](../infra/runbooks/discussion.md) and
-[existing-team cloud handoff](../infra/runbooks/discussion-cloud-handoff.md).
-Cloud state/IAM access, hosted execution and broader model-quality acceptance
-remain open. Existing demos are preserved.
-
-**MS4 planning, November 16:** the [implementation plan](milestones/ms4/documents/PLAN_MS4.md)
-and [collected requirements](milestones/ms4/documents/MS4_NOTES.md) now describe the requested
-next milestone. They are proposals and inputs, not changes to the implemented
-architecture or new validation evidence.
-
-1. [Root README](../README.md): what runs, setup, examples and dated validation.
-2. [Current architecture](architecture/current-technical-architecture.md) and
-   [verification flow](architecture/claim-verification-flow.md): implemented boundaries.
-3. [MS3 plan](milestones/ms3/PLAN_ms3_v2.md): remaining MS3 forecasting/cloud/explanation work; argument integration has its own implementation record.
-4. [Project tracker](PROJECT_TRACKER.md) and [team map](team/README.md): status,
-   responsibilities, open decisions and handoffs.
-5. [Agent guide](../AGENTS.md), [contributing](../CONTRIBUTING.md) and
-   [tests](../tests/README.md): working conventions and relevant validation.
-
-Current argument behavior is documented in the [argument flow](architecture/argument-verification-flow.md);
-MS2 walkthroughs are historical references.
-Optional ERE context is implemented in the [service](../services/ere/README.md)
-and recorded in [stage 3 evidence](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md);
-held-out forecasting remains unfinished. The
-[November 11 cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-records deployed services, Firebase sign-in/Hosting, live API calls, correlated
-logs and a successful Vertex ERE pipeline. Cloud MiniLM reranking is off;
-W&B tracking and Vertex MiniLM training remain open.
-The [Martin review handoff](milestones/ms3/ERE_MARTIN_REVIEW.md) explains the
-notebook-to-application changes, evidence and remaining modeling decisions.
-
-New local candidate: [Claim preparation and clarification](architecture/claim-preparation-flow.md), with [Phase 3 implementation/validation evidence](milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md). Default off; live acceptance is still open.
+Start with the [root quickstart](../README.md#setup-and-installation). Current
+guides describe implemented behavior; milestone records preserve dated evidence.
 
 ## Current implementation and operations
 
-| Guide | Responsibility |
-|---|---|
-| [Technical architecture](architecture/current-technical-architecture.md) | Active services, modules, storage and interfaces |
-| [Verification flow](architecture/claim-verification-flow.md) | Jev extraction, typed grounding, observations, independent verdicts and relationship gates |
-| [Discussion flow](architecture/discussion-verification-flow.md) | Source attribution, durable stages, complete evidence, optional cases/arbiter, partial results and release limits |
-| [Contracts](../packages/contracts/README.md) | Executable schema authority, generated consumers and compatibility |
-| [Frontend](../apps/web/README.md), [API](../services/api/README.md), [RAG](../services/rag_api/README.md), [ML](../ml/README.md) | Component behavior, commands and implementation limits |
-| [Cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md), [web deployment](../apps/pulumi/README.md), [auth](../services/auth/pulumi/README.md), [Vertex pipeline](../services/ere/vertexpipeline/README.md) | Dated deployed resources, access, ERE workflow and remaining training/serving limits |
-| [Environment](engineering/environment-setup.md) | Per-project locks, toolchains and platform notes |
-| [Startup](../infra/runbooks/startup.md), [troubleshooting](../infra/runbooks/troubleshooting.md), [restore](../infra/runbooks/restore.md), [credentials](../infra/runbooks/credentials.md) | Implemented local procedures |
-| [Discussion operations](../infra/runbooks/discussion.md) | Optional worker/SQLite startup, Vertex credentials, redacted traces, cloud preparation and rollback |
-| [Test guide](../tests/README.md) and [script inventory](../scripts/README.md) | Actual checks, opt-ins and evidence limits |
-| [Research index](research/README.md) | Model/data cards, dated evaluation and reproducibility |
-| [Current data inventory](data-inventory.md) and [versioning guide](../data/README.md) | Exact observed datasets/artifacts, Git integrity checks, DVC recovery and publication status |
+| Topic | Authoritative guide |
+| --- | --- |
+| Deployment and request diagrams | [System overview](architecture/system-overview.md) |
+| Architecture and boundaries | [Technical architecture](architecture/current-technical-architecture.md), [Claim verification](architecture/claim-verification-flow.md), [Discussion](architecture/discussion-verification-flow.md) |
+| Offline demonstration | [Fixture scope and startup](../demo/offline/README.md) |
+| Live local application | [Startup runbook](../infra/runbooks/startup.md), [credentials](../infra/runbooks/credentials.md) |
+| Tests and contribution | [Test guide](../tests/README.md), [contributing](../CONTRIBUTING.md) |
+| Contracts and data | [Contract guide](../packages/contracts/README.md), [data inventory](../data/README.md) |
+| Release and rollback | [GKE release automation](../infra/runbooks/ms5-release-automation.md) |
+| Monitoring | [GKE alerts](../infra/runbooks/gke-alerts.md) |
+| Confidence, authentication and history | [Safeguards](engineering/ms4-review-safeguards.md) |
+| Demonstration example | [AI and the economy](engineering/ai-economy-demo-2026-12-12.md) |
+| Active training | [Training workspace index](../experiments/README.md) |
 
-## Requirements, active planning and history
+## Requirements, review and history
 
-| Guide | Responsibility |
-|---|---|
-| [SRS](SRS.md) | Requirements, phase/status mapping and original requirement identities |
-| [Project guide](PROJECT_GUIDE.md) | Collaboration, implementation and handoff workflow |
-| [Tracker](PROJECT_TRACKER.md) | Current task status and evidence; historical boards remain recoverable |
-| [MS3 index](milestones/ms3/README.md) | Current plan, method decision and earlier plan versions |
-| [Harel's completed audit](milestones/ms3/audit/README.md) | Sole MS3 plan review, original reasoning and pinned review target; optional discussion record |
-| [UI decisions](product/ui-decisions.md) | Current live/demo behavior and accepted interface decisions |
-| [Decision records](decisions/README.md) | Dated rationale, supersession and genuine open confirmations |
-| [Milestone records](milestones/README.md) | Historical evidence and future candidate scope |
-| [Experiments](../experiments/README.md) | Isolated investigations with original findings and limitations |
-| [Archive policy](archive/README.md), [meetings](meetings/README.md), [references](references/README.md) | Provenance, recorded decisions and source material |
+- [MS5 engineering and submission evidence](milestones/ms5/README.md)
+- [MS4 application design](milestones/ms4/application-design/README.md) and
+  [presentation](milestones/ms4/presentation/README.md)
+- [Milestone index](milestones/README.md), [project tracker](PROJECT_TRACKER.md)
+  and [team responsibilities](team/README.md)
+- [Finished MS3 plan audit](milestones/ms3/audit/README.md) and its pinned baseline
+- [Historical research archive](../archive/README.md)
+- [Phase 1 safety audit](engineering/v1-consolidation-phase1-2026-12-12.md)
+- [V1 consolidation changes and verification](engineering/v1-consolidation-phase2-2026-12-12.md)
+- [Full local QA, fixes and live-check limits](engineering/v1-full-qa-2026-12-12.md)
 
-The October 16/17 integration reports, MS2 presentation notes and earlier model
-experiments are historical records. Start from maintained guides for current
-commands; use a report's pinned checkout to reproduce its original behavior.
+Earlier status banners and historical README versions remain at the archive tag.
+They are not current deployment claims. No presentation, rubric deliverable or
+teammate approval is inferred from this documentation consolidation.
 
 ## Documentation maintenance
 

@@ -1,9 +1,0 @@
-{
-  "status": "interrupted",
-  "recorded_at": "2026-11-19T22:04:42.144944+00:00",
-  "reason": "First full 14B case took275.96seconds and failed source-ID validation. Root stopped its own pipeline during boundedrepair and selected existing smaller model for separate complete candidate run; no accuracy comparison claimed.",
-  "completed_receipts": 1,
-  "successful_transport_receipts": 1,
-  "accepted_roles": 0,
-  "next_run": "reports-03; unchanged evidence-01; contextual reference enums and promptv2"
-}

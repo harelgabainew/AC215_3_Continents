@@ -1,8 +1,0 @@
-{
-  "status": "interrupted",
-  "recorded_at": "2026-11-19T21:58:06.023345+00:00",
-  "reason": "Repeated local constrained-decoding grammar failure: number of repetitions exceeds sane defaults. No valid full report obtained. Root stopped its own runner processes before further role attempts.",
-  "receipts": 3,
-  "successful_receipts": 0,
-  "next_change": "Remove min/max string lengths from provider grammar only; preserve full application validation. Rerun into new directory from identical evidence records."
-}

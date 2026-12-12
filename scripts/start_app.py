@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIVE_FILES = ["compose.yaml", "compose.discussion.yaml", "compose.vertex.yaml",
-    "compose.preparation.yaml", "compose.preparation.vertex.yaml", "compose.ms4.yaml"]
+    "compose.preparation.yaml", "compose.preparation.vertex.yaml", "compose.live.yaml"]
 
 
 def mode():
@@ -25,10 +25,11 @@ def mode():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=["offline", "live"], help="Override environment/file mode explicitly")
     parser.add_argument("--scope", choices=["base", "full"], default="full")
     parser.add_argument("--action", choices=["up", "down", "status", "logs", "smoke"], default="up")
     args = parser.parse_args()
-    selected = mode()
+    selected = args.mode or mode()
     files = ["compose.offline.yaml"] if selected == "offline" else LIVE_FILES if args.scope == "full" else ["compose.yaml"]
     command = ["docker", "compose", *[part for file in files for part in ("-f", file)]]
     if selected == "live" and args.scope == "full":

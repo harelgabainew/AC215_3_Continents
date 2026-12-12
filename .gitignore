@@ -1,13 +1,39 @@
-# TODO — Milestone 2 · Owner: Pam (with Harel) · Tracker: MS2-005
-# Purpose: keep secrets, bulk data, vector stores, and model weights out of git (Guide §6.4, §8.2; REQ-NFR-002).
-# For MS2: review and extend once real toolchains are chosen (D03).
-#
-# NOTE: the minimal rules below are included deliberately, ahead of real implementation, so that the
-# first `git add` cannot capture secrets or bulk artifacts. Each rule is required by the project documents.
+# Local secrets and generated artifacts. Commit templates and external pointers.
 
 .env
 .env.*
 !.env.example
+
+.credentials/
+.secrets/
+.gcloud/
+application_default_credentials.json
+google-adc.json
+credentials.json
+*service-account*.json
+*service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Index stores and raw checkpoints belong in volumes/GCS/Artifact Registry.
+.chroma/
+chroma_db/
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.ckpt
 
 services/rag_api/chroma/
 artifacts/*

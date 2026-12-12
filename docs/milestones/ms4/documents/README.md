@@ -155,7 +155,7 @@ sharing the evidence package, followed by an arbiter. The first implementation
 checkpoint is a classification/attribution experiment. The design includes a short TA explanation and
 proposed role inputs, outputs, decision rules and evaluation checks.
 
-**November 19 discussion experiment:** [the isolated implementation and first live run](../../../../experiments/harel/ms4-discussion-classification-2026-11-19/README.md)
+**November 19 discussion experiment:** [the isolated implementation and first live run](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-classification-2026-11-19/README.md)
 classify six synthetic discussions through real Jev, with frozen development
 labels, source attribution, bounded calls and 27 offline checks. Stance matched
 19/24 comments; all 23 expected proposition spans were recovered with four extra
@@ -163,7 +163,7 @@ mentions and one attribution error. Content-taxonomy mismatches and uncertain
 stance need review. This is not independent acceptance evidence; no production
 discussion endpoint, case builder, arbiter or UI was added.
 
-**November 19 discussion v2 comparison:** [the follow-up experiment](../../../../experiments/harel/ms4-discussion-classification-v2-2026-11-19/README.md)
+**November 19 discussion v2 comparison:** [the follow-up experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-classification-v2-2026-11-19/README.md)
 aligns classification definitions and improves attribution/metadata handling.
 Both versions were run on the same 14 discussions and 56 comments: stance matches
 improved from 47/56 to 53/56, and exact content-type sets from 22/56 to 46/56.

@@ -7,9 +7,9 @@ applicable Cloud Run deploys; `run_reranker_pipeline.py` submits/resumes the dep
 full Vertex specification; `sync_gke_reranker.py` verifies confirmed publication
 and the actual loaded GKE model. See the [runbook](../infra/runbooks/ms5-release-automation.md).
 
-`check_ms4_compose.py` renders the full local submission profile with placeholder
+`check_live_compose.py` renders the full local provider profile with placeholder
 credentials, checks its service/feature/credential-mount/port boundaries, and
-performs no provider calls. Run `just check-ms4-compose`; full CI runs it too.
+performs no provider calls. Run `just check-live-compose`; full CI runs it too.
 
 Phase 5 adds `review_phase5_offline.py` for controlled case/coverage review and
 `evaluate_phase5_live.py` for explicitly opted-in, bounded local API/provider
@@ -39,8 +39,6 @@ provides shortcuts for common local runtime and validation commands.
 | `smoke_argument_ere.py` | Live two-claim argument through Jev, RAG, FRED, factual gates and the HTTP ERE service; asserts exact metrics and preserved limits | Running web/API/RAG and enabled ERE; backend Jev/FRED credentials |
 | `share_preview_gateway.py` | Authenticated, bounded temporary bridge from Sites to the local stack; see [sharing runbook](../infra/runbooks/share-preview.md) | Local stack and separately configured tunnel; token supplied at a hidden prompt |
 | `smoke_arguments.py` | Live production pipeline, including amount, annual-mean and cross-series checks | Jev/FRED credentials and running RAG |
-| `archive/ms2/smoke_grounding_time.py` | Historical regex-grounding diagnostics; current top-level filename exits with migration guidance | Use its original checkout |
-| `archive/ms2/smoke_calculations.py` | Historical MS2 calculation/grammar smoke; use `smoke_arguments.py` for the current pipeline | Use its original checkout |
 | `smoke_reranker_active.py` | Verify active HTTP retrieval ordering, candidate preservation and concurrency against saved checkpoint predictions | Running RAG and local evaluation output |
 | `smoke_reranker.py` | Capture shadow-off retrieval baseline, then compare searches and concurrent requests in shadow mode | Running RAG |
 | `prepare_reranker_evaluation.py` | Prepare frozen candidate documents from saved experiment predictions for CPU evaluation | None; requires local experiment run outputs |
@@ -76,9 +74,9 @@ component testers and their authentication prerequisites; the
 records executed checks separately. No smoke command alone establishes a result.
 
 Live smoke scripts can save recorded evidence with `--output`. Such files are
-test records, never application fallback data. `export_ms2_evidence.py` is a
-comment-only historical scaffold and does not export anything. New argument smoke
-commands are implemented. The offline ERE snapshot/select entrypoint is a package
+test records, never application fallback data. The unused MS2 exporter and retired
+parser smokes are preserved through [the archive](../archive/README.md).
+The offline ERE snapshot/select entrypoint is a package
 module, `antagonist_ml.ere.runner`, rather than a top-level script; its
 [locked commands](../ml/README.md#offline-ere-pilot) use `--project ml --extra ere`.
 Snapshot acquisition needs FRED access; selection consumes a hash-checked local
@@ -101,8 +99,7 @@ separate `antagonist_ml.training.export_reranker` module. See the
 [reranker report](../docs/milestones/ms2/reranker-active.md)
 for exact commands, required local files and before/after ordering.
 
-MS2 parser-specific `smoke_grounding_time.py` and `smoke_calculations.py` are
-retired with actionable replacement messages; originals are in `archive/ms2/`.
+MS2 parser-specific smokes are retired; originals are linked from the archive.
 `evaluate_baseline.py` explicitly evaluates the test-only MS2 reference grounder.
 
 ## Discussion trace export and runtime artifact boundary

@@ -96,6 +96,6 @@ Deploy/rebuild API and frontend together because the live consumer expects schem
 
 This vocabulary and grammar were developed using the existing team golden set. The result is **development regression performance**, not 93.68% accuracy on unseen users or independently sampled claims. General natural-language access to all 1,000 series is not established. Unqualified economic names use the reviewed conventional U.S. definitions; other qualifiers must be explicitly recognized. The extended path remains a bounded interpreter, not a general language model.
 
-Outside-catalog classification is still unfinished. The correct next work is a reviewed coverage/absence policy and fresh human-written evaluation, not mapping every unresolved sentence to `OUT_OF_SCOPE`. The original research remains available in [Harel's experiment directory](../experiments/harel/golden-grounding-2026-10-18/README.md).
+Outside-catalog classification is still unfinished. The correct next work is a reviewed coverage/absence policy and fresh human-written evaluation, not mapping every unresolved sentence to `OUT_OF_SCOPE`. The original research remains available in [Harel's experiment directory](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/golden-grounding-2026-10-18/README.md).
 
 Local application: **http://127.0.0.1:5175/**. Review the code, report and remaining coverage gap alongside the integration commit.

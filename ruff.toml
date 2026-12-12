@@ -7,7 +7,6 @@ extend-exclude = [
     "experiments",       # research evidence; not imported by production code
     "docs",              # copied source snapshots kept as dated evidence
     "artifacts",
-    "scripts/archive",   # retired scripts kept for history
     "**/.venv",
     "**/node_modules",
 ]

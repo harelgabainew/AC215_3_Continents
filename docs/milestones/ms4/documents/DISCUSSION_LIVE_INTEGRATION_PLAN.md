@@ -41,10 +41,10 @@ Primary implementation authorities are the [current architecture](../../../archi
 
 Experimental evidence is useful but not production acceptance:
 
-- [Classification V3 findings](../../../../experiments/harel/ms4-discussion-classification-v3-2026-11-19/FINDINGS.md): V3b recovered 83/83 expected spans in authored development cases, with extra mentions and classification errors remaining. These cases have been used for development.
-- [Verification findings](../../../../experiments/harel/ms4-discussion-verification-2026-11-19/FINDINGS.md): real provider checks and separate completed/blocked/unsupported ERE outcomes were observed. Preserve the original provider failure in the main-run denominator; a successful follow-up is separate evidence.
-- [Synthesis findings](../../../../experiments/harel/ms4-discussion-synthesis-2026-11-19/FINDINGS.md): three discussions, fifteen sources and sixteen mentions were retained; only one numerical verdict was established. The three synthesis examples produced no completed ERE computation.
-- All nine final role outputs passed structural validation, but **every role and all three assembled reports need semantic revision**. Independent human acceptance remains pending. See the [semantic review](../../../../experiments/harel/ms4-discussion-synthesis-2026-11-19/SEMANTIC_REVIEW.md) and [review copies](../../../../experiments/harel/ms4-discussion-synthesis-2026-11-19/REVIEW.md).
+- [Classification V3 findings](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-classification-v3-2026-11-19/FINDINGS.md): V3b recovered 83/83 expected spans in authored development cases, with extra mentions and classification errors remaining. These cases have been used for development.
+- [Verification findings](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-verification-2026-11-19/FINDINGS.md): real provider checks and separate completed/blocked/unsupported ERE outcomes were observed. Preserve the original provider failure in the main-run denominator; a successful follow-up is separate evidence.
+- [Synthesis findings](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-synthesis-2026-11-19/FINDINGS.md): three discussions, fifteen sources and sixteen mentions were retained; only one numerical verdict was established. The three synthesis examples produced no completed ERE computation.
+- All nine final role outputs passed structural validation, but **every role and all three assembled reports need semantic revision**. Independent human acceptance remains pending. See the [semantic review](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-synthesis-2026-11-19/SEMANTIC_REVIEW.md) and [review copies](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-synthesis-2026-11-19/REVIEW.md).
 - The synthesis run used local Ollama/Qwen2.5 14B. Nine full generations plus nine context probes took 1,571.992 seconds across three discussions. This excludes earlier interrupted trials and is not a production latency benchmark. The 146 passing offline experiment tests establish their recorded scope, not production readiness.
 
 ## 3. User workflow and interpretation rules
@@ -366,7 +366,7 @@ A successful HTTP response and stable retrieval scores cannot establish stable q
 
 ## 16. Implementation checklist and acceptance gates
 
-Update this table as implementation proceeds, linking actual evidence. Use statuses such as planned, in progress, implemented locally, tested offline, verified with real providers, verified in staging and released. Do not collapse these into a single ambiguous `done` flag. The [experimental progress table](../../../../experiments/harel/ms4-discussion-verification-2026-11-19/STATUS.md) remains historical experiment evidence.
+Update this table as implementation proceeds, linking actual evidence. Use statuses such as planned, in progress, implemented locally, tested offline, verified with real providers, verified in staging and released. Do not collapse these into a single ambiguous `done` flag. The [experimental progress table](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/ms4-discussion-verification-2026-11-19/STATUS.md) remains historical experiment evidence.
 
 | ID | Work package | Depends on | Exit evidence | Status, November 21 follow-up |
 |---|---|---|---|---|

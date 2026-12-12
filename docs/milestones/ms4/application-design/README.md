@@ -134,13 +134,13 @@ sequenceDiagram
   participant Worker
   participant Providers as Jev / RAG / FRED
   participant ERE
-  Person->>UI: Paste argument; Analyze claim
+  Person->>UI: Paste argument and analyze claim
   UI->>API: POST preparations (evidence_first)
   API->>Store: Save owner-scoped session
   API-->>UI: Session ID and queued status
   Worker->>Store: Claim revision and lease
   Worker->>Providers: Extract, ground, acquire observations
-  Worker->>Worker: Verify facts; retain receipts and gates
+  Worker->>Worker: Verify facts and retain receipts and gates
   opt Passed gate and eligible series
     Worker->>ERE: Versioned historical fit
     ERE-->>Worker: Model context or explicit unavailability
@@ -152,12 +152,12 @@ sequenceDiagram
   end
   opt User elects one recovery round
     UI->>API: POST recover (expected revision and context)
-    Worker->>Worker: Recompute affected checks; retain unchanged receipts
+    Worker->>Worker: Recompute affected checks and retain unchanged receipts
   end
   Person->>UI: View assessment
   UI->>API: POST assessment
   Worker->>Worker: Generate/validate cited report
-  Worker->>Store: Save report; facts unchanged
+  Worker->>Store: Save report with facts unchanged
   API-->>UI: Polled saved result
 ```
 

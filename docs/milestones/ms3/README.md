@@ -53,21 +53,21 @@ retain explicit gates; debate agents remain optional. This is a draft
 requested by Harel. His audit is finished; the draft's method choices and
 implementation still need the evidence and decisions specified in the plan.
 
-The November 4 [argument decomposition experiment plan](../../../experiments/harel/argument-decomposition-2026-11-04/PLAN.md)
+The November 4 [argument decomposition experiment plan](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-2026-11-04/PLAN.md)
 develops the extraction and asserted-inference representation using a bounded
 ASPIC+-inspired design. Harel deferred further single-claim tuning; its
-[working baseline is frozen](../../../experiments/harel/SINGLE_CLAIM_BASELINE.md).
-The [isolated 50-example evaluation](../../../experiments/harel/argument-decomposition-2026-11-04/README.md)
+[working baseline is frozen](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/SINGLE_CLAIM_BASELINE.md).
+The [isolated 50-example evaluation](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-2026-11-04/README.md)
 now records raw extraction, supplied-span diagnostics and remaining failures. It
 does not itself establish production acceptance. The later integration promoted
 the selected refined pipeline and has its own evidence above.
-The [follow-up experiment](../../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md)
+The [follow-up experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-v2-2026-11-04/README.md)
 adds edge-case evaluation and per-statement Jev schema construction through actual
 RAG, with separate development/reserved results and remaining failures.
 
 The [Jev integration proposal](JEV_INTEGRATION_PLAN.md) maps contract, model adapter,
 retrieval, orchestration, UI and deployment changes. Its prerequisite
-[live FRED handoff test](../../../experiments/harel/argument-fred-handoff-2026-11-04/README.md)
+[live FRED handoff test](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-fred-handoff-2026-11-04/README.md)
 verified 144 eligible saved schemas with independent arithmetic and offline replay;
 this does not enable discussion requests in the application.
 

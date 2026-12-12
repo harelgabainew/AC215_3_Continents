@@ -389,7 +389,7 @@ positive baseline; percentage points differ from percent change. Legacy amount
 precision and compositional `about` checks have their own explicit policies.
 All alternative readings must agree. A CPI level is not an inflation rate unless
 a reviewed transformation supplies that meaning. See [calculation rules](architecture/ms2-claim-verification-flow.md#5-calculation-rules-with-examples)
-and [verification code](../services/api/src/antagonist_api/verification).
+and [verification code](https://github.com/harelgabainew/AC215_3_Continents/tree/0dc571633e6d042c8a032e385db939a6a3936d94/services/api/src/antagonist_api/verification).
 
 ### 7.4 Fixture versus real evidence
 

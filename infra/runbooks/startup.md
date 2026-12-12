@@ -1,28 +1,41 @@
 # Startup runbook
 
-The full local MS4 profile runs Claim, pasted Discussion, recovery, reports and
-ERE v3. Follow the [root quickstart](../../README.md#setup-and-installation) for
-one-time prerequisites: Docker Desktop/Linux containers, `just`, Jev/FRED keys,
+The full local live-provider profile runs Claim, pasted Discussion, recovery, reports and
+ERE v3. One-time prerequisites are Docker Desktop/Linux containers, `uv`, `just`, Jev/FRED keys,
 an authorized Vertex project/model and ADC file, and the released reranker files.
 Never put credentials in Git, images or browser variables.
 
+For the credential-free examples use `just up`; this runbook covers `just up-live`.
+Copy `.env.example` to `.env` only if you do not already have a local file. Set
+`FRED_API_KEY`, `JEV_API_KEY`, `DISCUSSION_VERTEX_PROJECT`,
+`DISCUSSION_VERTEX_LOCATION`, `DISCUSSION_GENERATION_MODEL` and
+`DISCUSSION_ADC_PATH` for your authorized provider setup. Run
+`gcloud auth application-default login` to create ADC; ordinary CLI login alone
+does not create it. The two workers mount that file read-only.
+
+Restore the released reranker into `artifacts/series-reranker-v1/`, including
+`manifest.json`, model/tokenizer files and licenses. The
+[model download/checksum guide](../../docs/milestones/ms2/evidence/harel-2026-10-18/H1-model-handoff.md#2-download-and-restore-powershell)
+describes that frozen local checkpoint. Cloud uses its separately published GCS
+release; this local profile deliberately retains shadow ordering.
+
 ```powershell
-just ms4-up
-just ms4-status
+just up-live
+just status live
 ```
 
-The recipe applies `compose.yaml`, `compose.discussion.yaml`, `compose.vertex.yaml`,
-`compose.preparation.yaml`, `compose.preparation.vertex.yaml`, then `compose.ms4.yaml`.
+The recipe explicitly selects live providers and applies `compose.yaml`, `compose.discussion.yaml`, `compose.vertex.yaml`,
+`compose.preparation.yaml`, `compose.preparation.vertex.yaml`, then `compose.live.yaml`.
 The final overlay gives the API and both workers matching preparation, report and
 ERE flags, reviewed generation limits, and shadow reranking. Only the two workers
 mount ADC, read-only. Jev uses its separate API key.
 
 Startup builds and waits for `api web discussion_worker ere` and their dependencies.
 Ingestion must exit successfully before RAG starts. It then starts the Claim polling
-worker and verifies its PID 1 command. That worker has no heartbeat healthcheck;
+worker. That worker has no heartbeat healthcheck;
 the process check is not proof of model execution. One command performs both
 stages, without per-start feature edits. Inspect the underlying Compose commands
-with `just --dry-run ms4-up`; they can also run directly without `just`.
+with `just --dry-run up-live`; they can also run directly without `just`.
 
 | Service | Host address | Expected state |
 |---|---|---|
@@ -60,13 +73,13 @@ it as a free container healthcheck. Shadow reranking computes/logs a proposed or
 but keeps the returned order. Missing weights are explicitly unavailable.
 
 The local development identity is restricted to loopback. Do not expose these
-ports publicly. Cloud uses Firebase identity and an allowlist instead. Daily and
+ports publicly. Cloud uses Firebase identity and owner-scoped reports instead. Daily and
 per-job bounds remain enabled by default.
 
 ```powershell
-just check-ms4-compose
-just ms4-logs
-just ms4-down
+just check-live-compose
+just logs live
+just teardown live
 ```
 
 The configuration check renders `.env.example` with dummy credentials and checks
@@ -75,8 +88,8 @@ loopback ports. It requires Docker Compose but no daemon or provider calls and
 runs in full CI. Stopping retains all named volumes, saved jobs, counters and
 model caches; avoid `--volumes` when preserving them.
 
-Plain base Compose / `just up` and older Discussion recipes remain scoped
-diagnostics, not the full MS4 startup path. The [ERE guide](../../services/ere/README.md)
+Plain base Compose and older Discussion recipes remain scoped diagnostics.
+`just up` runs the separate offline demonstration. The [ERE guide](../../services/ere/README.md)
 describes legacy frozen-profile modes; the full v3 profile needs no frozen bundle.
 Cloud deployment is separate: see the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md)
 and component Pulumi guides. See [troubleshooting](troubleshooting.md) for failures.

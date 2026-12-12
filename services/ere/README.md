@@ -49,9 +49,10 @@ remain required for reproducing the fitted report.
 
 The standalone v2 endpoint runs the same ADF, lag-order BIC and backward
 predictor-block selection as the notebook. It does not need the frozen bundle.
-The application calls v1 by default. Enable the
-[on-demand web path](../../README.md#optional-enable-statistical-context) to use
-v2 with eligible relationships and the default historical window. The
+Without on-demand flags, the application uses the frozen v1 path. The full
+[live startup profile](../../infra/runbooks/startup.md) enables v3 model context;
+the API also retains v2 for eligible relationships and the default historical
+window. The
 [routing handoff](../../docs/team/ERE_ROUTING_HANDOFF.md) explains eligibility and
 why factual claim dates do not bound the fit.
 

@@ -1,6 +1,6 @@
 # Tests
 
-**Offline reviewer boot:** `just up` / `just ms4-up` now default to bundled
+**Offline reviewer boot:** `just up` / `just up` now default to bundled
 examples without provider keys. Startup runs real HTTP/worker/persistence smoke
 checks. CI's `frontend-integration` job also boots this stack and runs desktop/mobile
 example/history checks with `OFFLINE_DEMO=1`. These checks use cached receipts;
@@ -18,7 +18,7 @@ These offline checks do not prove live model quality or deployment success.
 records the full local suites and exact-main CI, with 93.02% API/backend line
 coverage. Bounded real-provider/cloud runs are separate from offline CI and
 independent semantic acceptance. The submission profile adds
-`just check-ms4-compose` (or `python scripts/check_ms4_compose.py` with Docker
+`just check-live-compose` (or `python scripts/check_live_compose.py` with Docker
 Compose installed): a credential-free rendered-configuration check in the
 `offline` CI job. It checks full service selection, matching worker settings,
 read-only worker ADC mounts, shadow ranking and loopback ports.
@@ -103,7 +103,7 @@ just lint        # or: make lint
 - Rules: `E4`, `E7`, `E9`, `F`, `B`, `I` and `UP` for Python 3.12. `B905` is ignored
   because `zip(strict=...)` would change behavior on unequal lengths. First-party
   import roots are listed under `[lint.isort]`.
-- Excluded: `experiments`, `docs`, `artifacts`, `scripts/archive`, virtualenvs and
+- Excluded: `experiments`, `docs`, `artifacts`, virtualenvs and
   `node_modules`.
 - `E402` is ignored for `scripts/*.py`, `golden_dataset/test_application.py`, the
   `explore_fred_metadata.ipynb` notebook and `tests/frontend_integration/api.py`,
@@ -662,7 +662,7 @@ an independent quality benchmark. `scripts/smoke_reranker.py` separately compare
 real HTTP retrieval results before/after shadow activation and exercises concurrent calls.
 See the [reranker validation and commands](../docs/milestones/ms2/reranker-shadow.md).
 
-`scripts/smoke_reranker_active.py` checks active HTTP retrieval order against saved checkpoint predictions, candidate preservation and concurrency. Full Jev/FRED analysis is checked by `smoke_test.py` and `smoke_arguments.py`; historical combined scripts are in `scripts/archive/ms2/`. Its inputs and limitations are in the active validation report.
+`scripts/smoke_reranker_active.py` checks active HTTP retrieval order against saved checkpoint predictions, candidate preservation and concurrency. Full Jev/FRED analysis is checked by `smoke_test.py` and `smoke_arguments.py`; historical combined scripts are linked from [the archive](../archive/README.md). Its inputs and limitations are in the active validation report.
 
 ## Jev argument integration (November 4)
 

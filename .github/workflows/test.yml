@@ -41,11 +41,11 @@ jobs:
           filters: |
             # Shared CI and test wiring: any change runs every area.
             shared-root:
-              - '{.github/workflows/test.yml,.github/workflows/reranker-training.yml,pytest.ini,ruff.toml,compose*.yaml,docker-compose.yml,.dockerignore,.env.example,justfile,Makefile}'
+              - '{.github/workflows/test.yml,.github/workflows/reranker-training.yml,pytest.ini,ruff.toml,compose*.yaml,docker-compose.yml,.dockerignore,.gitignore,.env.example,justfile,Makefile}'
             shared-release:
               - '.github/workflows/{deploy-*,sync-gke-reranker,_pulumi-up}.yml'
             shared-scripts:
-              - 'scripts/{test_lanes,run_backend_coverage,combine_backend_coverage,coverage_report,check_ms4_compose}.py'
+              - 'scripts/{test_lanes,run_backend_coverage,combine_backend_coverage,coverage_report,check_live_compose}.py'
             # API, RAG, ERE and ml test images: their COPY sources and lanes.
             backend-services:
               - 'services/{api,rag_api,ere}/**'
@@ -64,7 +64,6 @@ jobs:
               - 'golden_dataset/**'
             backend-scripts:
               - 'scripts/**'
-              - '!scripts/archive/**'
               - '!**/*.md'
             backend-ere-evidence:
               - 'docs/milestones/ms3/evidence/ere-stage1-2026-11-06/**'
@@ -252,7 +251,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Full MS4 local Compose contract (no credentials)
-        run: python scripts/check_ms4_compose.py
+        run: python scripts/check_live_compose.py
       - name: API, contracts, grounding and verifier
         run: |
           docker build --target tests -f services/api/Dockerfile -t antagonist-api-tests .

@@ -114,7 +114,7 @@ export async function main(argv = process.argv.slice(2)) {
         type: 'string',
         default: path.join(
           repository,
-          'experiments/harel/ms4-discussion-synthesis-2026-11-19/inputs-v2/cases.json',
+          'tests/fixtures/discussion-evaluation/cases.json',
         ),
       },
       'base-url': { type: 'string', default: 'http://localhost:5176' },

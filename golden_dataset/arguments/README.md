@@ -27,7 +27,7 @@ The JSON is authoritative; the readable view is derived from it.
 Frozen SHA-256 (exact bytes):
 `83ec381882fff5974a0777ced5259111d24e28e9ef3a0df3d0d2199e2cbfe757`.
 
-See the [experiment and measured failures](../../experiments/harel/argument-decomposition-2026-11-04/README.md)
+See the [experiment and measured failures](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-2026-11-04/README.md)
 for evaluation commands, the raw-versus-supplied-span distinction and full evidence.
 Do not rewrite labels or rerun the dataset builder to improve a score. Review
 ambiguous labels with the team and publish any changes as a new dataset version
@@ -43,4 +43,4 @@ fixes one date-role authoring error before schema outputs; graph labels remain u
 [natural-v1.json](natural-v1.json) adds twelve later frozen natural-language metric
 probes, including two unsupported-qualifier controls. These sets are agent-authored
 and not independently reviewed or family-disjoint. Results and stage-specific
-limitations are in the [follow-up experiment](../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md).
+limitations are in the [follow-up experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-v2-2026-11-04/README.md).

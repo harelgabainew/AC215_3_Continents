@@ -11,8 +11,8 @@ exact-byte copy of the original run.
 
 **Prepared for Martin · November 6, 2026 · review pending.** Harel
 requested this handoff after the local integration checks. Your
-[notebook](../../../experiments/martin/predictor_selection_design.ipynb) and
-[FRED helper](../../../experiments/martin/helpers.py) at source commit
+[notebook](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/martin/predictor_selection_design.ipynb) and
+[FRED helper](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/martin/helpers.py) at source commit
 `6ae860e126fc0d278be5be0d76c2adbb6c171512` were preserved. Production imports no
 experiment code. This document does not record your approval, reopen an audit,
 or establish cloud deployment or milestone completion.

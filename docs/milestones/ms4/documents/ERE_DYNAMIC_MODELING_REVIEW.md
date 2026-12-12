@@ -619,7 +619,7 @@ The original report SHA256 is `5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8
 |---|---|
 | [README](../../../../README.md), [documentation map](../../../README.md), [current architecture](../../../architecture/current-technical-architecture.md) | Entry points and implementation/planning distinctions |
 | [Argument flow](../../../architecture/argument-verification-flow.md), [routing handoff](../../../team/ERE_ROUTING_HANDOFF.md) | Factual gates and relationship scope |
-| [Martin's notebook](../../../../experiments/martin/predictor_selection_design.ipynb) | Original method and authorship; no production import |
+| [Martin's notebook](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/martin/predictor_selection_design.ipynb) | Original method and authorship; no production import |
 | [Pilot config](../../../../configs/ere_pilot.yaml) | Fixed seven-series profile and selection parameters |
 | [Features](../../../../ml/src/antagonist_ml/ere/features.py), [selection](../../../../ml/src/antagonist_ml/ere/selection.py) | Calendar, transformations, lag/BIC and block-selection implementation |
 | [History](../../../../ml/src/antagonist_ml/ere/history.py), [runner](../../../../ml/src/antagonist_ml/ere/runner.py), [artifact loader](../../../../ml/src/antagonist_ml/ere/artifacts.py) | Acquisition, immutable provenance, replay and serving validation |

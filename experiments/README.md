@@ -1,14 +1,19 @@
-# experiments — personal investigations
+# Active training workspaces
 
-Personal research and training history. The [MS3 draft](../docs/milestones/ms3/PLAN_ms3_v2.md)
-identifies proposed next investigations; an experiment folder is not evidence
-that its capability is deployed.
+These two directories remain at their established paths because Docker, CI and
+Vertex/Pulumi use them. Serving code does not import them.
 
-Martin's predictor-selection prototype now has a tested package, frozen-report
-service and optional application attachment. The original notebook/helper remain
-here unchanged; [the review handoff](../docs/milestones/ms3/ERE_MARTIN_REVIEW.md)
-maps them to the maintained implementation and records its limits.
+- [Frozen retrieval/training recipe](harel/semantic-grounding-2026-10/README.md):
+  shared retrieval implementation, immutable development data, original trainer
+  and its evaluation/provenance records. Run `just test-training`.
+- [Vertex reranker pipeline](pam/reranker-vertex-ai/README.md): maintained cloud
+  training, comparison, release gate, publication and Pulumi configuration. Run
+  `just test-training-pipeline`; cloud operations follow its runbook.
 
-Personal sandboxes for **Harel**, **Pam**, and **Martin**. Runtime code must never import from here. Promote reusable code into `ml/` or a service, with tests.
+Inactive notebooks, prototype placeholders, prompt iterations and raw experiment
+receipts were removed from the working tree during v1 consolidation. Their
+original contents, authorship and hashes remain in the
+[archive index](../archive/README.md). They are not runtime fallback data.
 
-Use one dated folder per experiment, e.g. `harel/2026-10-08-series-baseline/`, containing a note with: question, data, environment/command, result, limitations, next action. Large inputs and weights stay outside git.
+Do not add model weights or personal scratch output here. Use ignored
+`artifacts/` for local work and versioned external storage for published models.

@@ -4,10 +4,8 @@ From a fresh checkout, with Docker, uv and just installed:
 
 ```powershell
 just up
-# Equivalent offline scope:
-just ms4-up
 just smoke
-just ms4-down
+just teardown
 ```
 
 Open http://127.0.0.1:5175/app and choose a bundled example. Set `OFFLINE_PORT`
@@ -43,5 +41,6 @@ development identity; it is loopback-only and must not be exposed publicly.
 The normal UI history list remains browser/account scoped; cloud job payloads
 are stored separately in Firestore. No cross-device history index is implied.
 
-For providers, set `ANTAGONIST_MODE=live` and follow the root README's keys,
-Vertex credentials and model setup. Use the same mode when stopping that stack.
+For providers, follow the [live startup guide](../../infra/runbooks/startup.md)
+and use `just up-live` / `just teardown live`. `just up` always selects fixtures;
+direct script invocation still supports `ANTAGONIST_MODE` for automation.

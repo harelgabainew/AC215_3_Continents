@@ -11,8 +11,8 @@ and November 4 evidence below retain their dates; use the
 [current flow](../../architecture/argument-verification-flow.md) for runtime behavior.
 
 **Status: implemented integration slice, November 4, 2026.** Harel requested a real FRED/calculation
-handoff test before integration. The [handoff experiment](../../../experiments/harel/argument-fred-handoff-2026-11-04/README.md)
-records that test; the [extraction/schema experiment](../../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md)
+handoff test before integration. The [handoff experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-fred-handoff-2026-11-04/README.md)
+records that test; the [extraction/schema experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-v2-2026-11-04/README.md)
 records model quality. The [implementation record](evidence/argument-integration-live-2026-11-04/README.md)
 distinguishes implemented behavior, regression replays and live checks.
 It supplements, rather than replaces, [PLAN_ms3_v2.md](PLAN_ms3_v2.md).

@@ -43,9 +43,9 @@ The contract at inspection was 0.9.0; the integrated application is now 0.10.0. 
 
 ## 1. What arrived and what it establishes
 
-- [Notebook](../../../experiments/martin/predictor_selection_design.ipynb): eight
+- [Notebook](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/martin/predictor_selection_design.ipynb): eight
   code cells with saved outputs, using Python 3.14.7 according to notebook metadata.
-- [FRED helper](../../../experiments/martin/helpers.py): direct current-vintage
+- [FRED helper](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/martin/helpers.py): direct current-vintage
   series fetching; credentials supplied through environment or a hidden prompt.
 - [Martin's observations](audit/audit-martin.md): an in-progress audit, including
   concerns about causal interpretation and scaling. This is additional authored

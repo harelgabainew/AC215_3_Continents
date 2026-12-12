@@ -1,6 +1,6 @@
 # Additional argument edge cases
 
-See [edge-v1.json](edge-v1.json) for authoritative annotations and [the experiment](../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md) for provenance and scores. These agent-authored examples are not independently reviewed.
+See [edge-v1.json](edge-v1.json) for authoritative annotations and [the experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-v2-2026-11-04/README.md) for provenance and scores. These agent-authored examples are not independently reviewed.
 
 ## EDGE-001 — zero / development
 

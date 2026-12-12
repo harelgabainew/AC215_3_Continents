@@ -1,3 +1,0 @@
-# TODO — Milestone 2 · Owner: Pam · Reviewers: Harel, Martin · D09 · REQ-NFR-009/010
-# Purpose: documented resource bounds: input length (contract limit 8,000 chars), retrieval K,
-# provider retries, processing timeouts. Set values only after initial measurement.

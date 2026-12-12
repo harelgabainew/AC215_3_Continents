@@ -24,4 +24,5 @@ The [test guide](../README.md) also documents:
   recorded Jev/FRED responses and controlled retrieval.
 
 Offline browser checks cannot establish live provider availability. Generated
-agent arguments and synthesis remain future capabilities, outside this coverage.
+Claim assessments and Discussion Support, Refute and Arbiter reports are
+implemented, but this HTTP smoke suite does not validate their live quality.

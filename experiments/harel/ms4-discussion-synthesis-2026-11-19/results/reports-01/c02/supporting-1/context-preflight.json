@@ -1,8 +1,0 @@
-{
-  "message_bytes": 12208,
-  "schema_bytes": 3867,
-  "max_output_tokens": 3200,
-  "template_reserve": 1024,
-  "token_upper_bound": 20299,
-  "context": 32768
-}

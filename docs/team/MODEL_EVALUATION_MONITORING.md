@@ -53,7 +53,7 @@ Graph annotations describe the speaker's assertions, not their causal validity.
 
 ### Experiments, scoring code and measured results
 
-Start with [the refined argument experiment](../../experiments/harel/argument-decomposition-v2-2026-11-04/README.md).
+Start with [the refined argument experiment](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-v2-2026-11-04/README.md).
 Its directory contains `evaluate_all_edges.py`, `evaluate_grounding.py`,
 `evaluate_natural.py`, `results/summary.json`, evidence archive and freeze records.
 The original comparison is in `experiments/harel/argument-decomposition-2026-11-04/`.
@@ -65,7 +65,7 @@ November 4 results:
   separately handled correctly. Reserved ordinary edges: **16/19**.
 - Final reviewed-metric candidate: **70/72 supported meanings**, and **90/92 total
   outcomes**, versus **60/72** and **80/92** for the old grounder on identical inputs.
-- Read [NATURAL_METRICS.md](../../experiments/harel/argument-decomposition-v2-2026-11-04/NATURAL_METRICS.md)
+- Read [NATURAL_METRICS.md](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/argument-decomposition-v2-2026-11-04/NATURAL_METRICS.md)
   for these final numbers. That candidate was selected using observed regression
   results; there was no new untouched holdout after selection.
 
@@ -75,7 +75,7 @@ that interpretation experiment. Its 74 eligible schemas on the original set
 are coverage, not measured accuracy: complete schema references were absent.
 
 For a useful negative result, open
-[jev-grounding-v4-2026-11-04/README.md](../../experiments/harel/jev-grounding-v4-2026-11-04/README.md).
+[jev-grounding-v4-2026-11-04/README.md](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/jev-grounding-v4-2026-11-04/README.md).
 The richer prompt constructed many valid schemas but regressed on semantic/date
 roles. Its golden final exact score was 128/174 versus the previous v3's 140/174.
 The report explicitly says not to promote that richer prompt. Valid JSON or a

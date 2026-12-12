@@ -12,7 +12,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  workers: 2,
+  // Offline desktop/mobile runs share one development account and SQLite store.
+  // Serialize them so the real per-account admission limit is not a test race.
+  workers: process.env.OFFLINE_DEMO ? 1 : 2,
   reporter: [['list'], ['html', { open: 'never' }]],
   snapshotPathTemplate:
     '{testDir}/snapshots/{projectName}/{platform}/{arg}{ext}',

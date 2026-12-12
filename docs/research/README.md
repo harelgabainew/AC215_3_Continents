@@ -25,7 +25,7 @@ pipeline, not a held-out evaluation. Cloud RAG disables MiniLM; W&B/Vertex
 MiniLM training and an end-to-end cloud ERE request are not recorded as complete.
 
 Jev development experiments and production regression/live checks are linked in
-[Harel’s experiments](../../experiments/harel/README.md) and the
+[Harel’s experiments](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/experiments/harel/README.md) and the
 [integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
 They do not establish a fresh independent extraction acceptance score.
 Martin's monthly predictor-selection method now has a

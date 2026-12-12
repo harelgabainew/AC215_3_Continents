@@ -6,7 +6,7 @@ Node 22.23.3 for the frontend build. Python dependencies use the committed uv lo
 frontend dependencies use `apps/web/package-lock.json` and `npm ci`. See the
 component Dockerfiles for exact pinned image versions/digests.
 
-**Current implementation · reconciled November 12, 2026.** Dated host/test
+**Current setup · reconciled December 12, 2026.** Dated host/test
 findings below remain historical validation, not tests rerun by this documentation
 pass. Jev runs from the API environment. ERE has a locked scientific extra in
 `ml`, a lightweight serving project in `services/ere`, and an isolated KFP project
@@ -18,14 +18,21 @@ Vertex ERE snapshot/select/validate workflow. The
 [November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
 records cloud execution, not a fresh check: cloud RAG had reranking off, and the
 pipeline was in-sample ERE selection, not MiniLM training or held-out forecasting.
-W&B tracking, a Vertex MiniLM training run and independent bulk recovery remain
-unfinished.
+That November snapshot does not describe today's deployment. Use the
+[current architecture](../architecture/current-technical-architecture.md) and
+[release runbook](../../infra/runbooks/ms5-release-automation.md) for current
+training, model publication and GKE behavior.
 
 ## Complete local stack
 
-From the repository root, put `FRED_API_KEY` and `JEV_API_KEY` in the ignored `.env`, then follow the
-[startup runbook](../../infra/runbooks/startup.md). Docker builds and the first
-embedding-model download need network access. Live analysis requires backend Jev/FRED access.
+From the repository root, run `just up` for the credential-free offline application.
+It uses bundled receipts, requires no `.env` or model download, and abstains on
+inputs outside its recorded examples. First builds need network access for locked
+dependencies; cached images can start with `ANTAGONIST_BUILD=false`.
+
+For real provider calls, configure the ignored `.env`, Jev/FRED access, Vertex ADC
+and the released reranker as described in the
+[startup runbook](../../infra/runbooks/startup.md), then run `just up-live`.
 
 The optional root [justfile](../../justfile) wraps these commands: `just up`,
 `just status`, `just test`, `just smoke`, and `just down`. `just test` runs every
@@ -33,7 +40,7 @@ offline backend test lane in Docker (API, RAG, ML, ML ERE, ERE service and ERE
 pipeline steps; the Compose test services have no network) and then builds the
 frontend. Use `just --dry-run up` to inspect the startup command. Compose remains the runtime, and uv/npm remain the
 dependency managers. Installation instructions are in the
-[root README](../../README.md#optional-shorter-commands-with-just).
+[root README](../../README.md#setup-and-installation).
 
 ## Frontend development
 
@@ -88,7 +95,9 @@ uvx ruff@0.17.6 check .
 `just lint` (or `make lint`) runs the same command. `just test-lanes` runs
 `scripts/test_lanes.py check`, which fails when a test file belongs to no Docker test
 lane or to two. `just test-infra` runs the Pulumi program tests, which need Node and
-no cloud credentials. Before opening a pull request, `just check-all` (or
+no cloud credentials. Run them in Linux/WSL for CI parity; the ERE bundle test
+creates a symlink, which requires additional privileges on native Windows.
+Before opening a pull request, `just check-all` (or
 `make check-all`) runs lint, the lane check, `just test` and the Pulumi tests: the
 offline checks CI runs, not the browser, integration, security, data-integrity or live checks. The
 [test guide](../../tests/README.md) lists each check and its evidence limits.

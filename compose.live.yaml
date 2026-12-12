@@ -1,0 +1,44 @@
+# Full live local application. Apply after the Discussion, Vertex and preparation
+# overlays (see `just up-live`). This is local configuration, not a cloud rollout.
+x-live-environment: &live-environment
+  CLAIM_PREPARATION_ENABLED: "true"
+  DISCUSSION_PREPARATION_ENABLED: "true"
+  DISCUSSION_SYNTHESIS_ENABLED: "true"
+  PHASE5_REPORTS_ENABLED: "true"
+  CLAIM_ASSESSMENT_ENABLED: "true"
+  DISCUSSION_GENERATION_PROVIDER: vertex
+  DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS: "8192"
+  DISCUSSION_GENERATION_CONTEXT_TOKENS: "131072"
+  ERE_API_URL: http://ere:8003
+  ERE_MODEL_CONTEXT: "true"
+  ERE_ON_DEMAND: "true"
+  ERE_TIMEOUT_SECONDS: "35"
+
+services:
+  api:
+    environment:
+      <<: *live-environment
+    depends_on:
+      ere:
+        condition: service_healthy
+  discussion_worker:
+    environment:
+      <<: *live-environment
+    depends_on:
+      ere:
+        condition: service_healthy
+  claim_preparation_worker:
+    environment:
+      <<: *live-environment
+    depends_on:
+      ere:
+        condition: service_healthy
+  ere:
+    environment:
+      ERE_MODEL_CONTEXT: "true"
+      ERE_ON_DEMAND: "true"
+      ERE_ACQUISITION_TIMEOUT_SECONDS: "25"
+  rag_api:
+    environment:
+      # The release diagnostic contains regressions; do not silently promote it.
+      RERANKER_MODE: shadow

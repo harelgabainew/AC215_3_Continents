@@ -12,9 +12,9 @@ paths out of them.
 | `chunking_policy.yaml` | Metadata document/chunk policy | `services/rag_api/chunking.py` and shared compatibility metadata |
 | `ere_pilot.yaml` | Experimental seven-series ADF/BIC selection profile; its validated frozen report supplies optional application context, with scientific release approval still pending | Offline `antagonist_ml.ere.runner` snapshot/select commands; exported profile validated by the report service |
 
-`grounding_model.yaml`, `retrieval.yaml` and `limits.yaml` are unused comment-only
-scaffolds. They do not select a trained grounder or configure current retrieval
-or resource limits. Embedding/index constants live in
+The unused comment-only grounding, retrieval and limits scaffolds were removed;
+their original versions remain at the [archive tag](../archive/README.md).
+Embedding/index constants live in
 `services/rag_api/chroma_store.py`; executable contracts and individual clients
 currently define their own bounds. Runtime environment inputs are documented in
 [credentials and configuration](../infra/runbooks/credentials.md).

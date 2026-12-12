@@ -1,7 +1,0 @@
-﻿{
-    "status":  "interrupted",
-    "reason":  "Three completed outputs failed redundant source/mention ownership references; stop bulk generation for an explicit v3 contract with single citation IDs and deterministic metadata. Semantic criticisms remain separate. No raw output rewritten or accepted.",
-    "interrupted_at":  "2026-11-19T22:27:17.1602620Z",
-    "completed_cases":  0,
-    "complete_run":  false
-}
