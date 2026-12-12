@@ -1,16 +1,41 @@
 """Deterministic case membership and counts with explicit populations."""
 
+import re
+
 from antagonist_contracts.cases import CaseCoverage, CaseMembership, CoverageMetric
+
+
+def source_stance_uncertain(classification):
+    """Sentence-level uncertainty does not override a separate source decision.
+
+    Unknown stance diagnostics remain conservative. The two excluded forms are
+    the classifier's recorded per-proposition fields, not source stance fields.
+    """
+    for issue in classification.uncertainties:
+        field = issue.partition(": ")[0].strip().lower()
+        if "stance" in field and not re.fullmatch(
+            r"attributes:stance_[1-9]\d*|[a-z][a-z0-9_-]*:c[1-9]\d*:stance", field
+        ):
+            return True
+    return False
+
+
+def mention_stance_uncertain(classification, mention, number):
+    fields = {issue.partition(": ")[0].strip().lower() for issue in classification.uncertainties}
+    return mention.stance == "unclear" or bool(fields & {
+        f"attributes:stance_{number}", f"{mention.id}:stance".lower(),
+    })
 
 
 def membership(source, main_id):
     c = source.classification
     stance = c.stance if c.status != "unavailable" else "unavailable"
-    uncertain = any("stance" in u.lower() for u in c.uncertainties)
+    uncertain = source_stance_uncertain(c)
     if uncertain:
         stance = "unclear"
-    points = {side: [m.id for m in source.mentions if m.attribution == "self"
-        and m.endorsement == "asserted" and m.stance == label]
+    points = {side: [m.id for number, m in enumerate(source.mentions, 1) if m.attribution == "self"
+        and m.endorsement == "asserted" and m.stance == label
+        and not mention_stance_uncertain(c, m, number)]
         for side, label in (("support", "supports"), ("oppose", "refutes"))}
     sides = []
     reason = "Shared context; no unambiguous side assignment."

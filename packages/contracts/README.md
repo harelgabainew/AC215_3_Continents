@@ -1,5 +1,11 @@
 # Shared contracts
 
+**Offline review mode:** Discussion source records accept current-schema analyses
+labelled `fixture` as well as `live`, retaining all source/reference invariants.
+This changes a Python validator, not the exported analysis mode enum or schema
+version. The frontend accepts fixtures only in an explicit offline session;
+production providers never load demo fixtures.
+
 **Phase 6 additive contract:** `ere_model.py` defines `ere-service-3.0` and
 `ere-model-fit-1`; `ere_model_mapping.py` maps independently verified source-owned
 checks to at most three distinct predictors. The outer AnalysisResponse remains

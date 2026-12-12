@@ -4,6 +4,8 @@
 # reranker, ingest.py and so on does not re-download it. `runtime` adds all the
 # service code on top of `deps`.
 FROM python:3.14-slim AS deps
+# Bump after OS security review: an unchanged apt RUN reuses old packages.
+ARG OS_SECURITY_REFRESH=2026-12-12
 # Refresh distro security fixes; runtime installs use uv, not global pip/setuptools.
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
     && python -m pip uninstall -y pip setuptools

@@ -1,3 +1,4 @@
+import { isOfflineSession } from './session.ts';
 import { isLiveAnalysis, type LiveAnalysis } from './contracts.ts';
 import type { AnalyzeRequest } from './generated/analyze_request.ts';
 import {
@@ -251,7 +252,11 @@ export async function checkReadiness(signal: AbortSignal): Promise<void> {
     signal,
     READINESS_TIMEOUT_MS,
   );
-  if (!isRecord(body) || body.ready !== true || body.mode !== 'live') {
+  if (
+    !isRecord(body) ||
+    body.ready !== true ||
+    !(body.mode === 'live' || (isOfflineSession() && body.mode === 'fixture'))
+  ) {
     throw new ApiError(
       'The service has not confirmed that live analysis is ready.',
       response.status,

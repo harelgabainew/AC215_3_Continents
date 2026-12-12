@@ -1,5 +1,11 @@
 # Analysis API
 
+**MS4 review candidate:** [configurable abstention, distributed request limits,
+proxy trust and saved-history boundaries](../../docs/engineering/ms4-review-safeguards.md).
+Defaults preserve the 0.65 interpretation threshold. The separate `offline`
+Docker target serves labelled bundled examples; the production `runtime` image
+does not contain demo fixtures. Hosted API startup requires Firebase authentication.
+
 **December 12 reliability changes:** derived year-over-year
 percentages no longer inherit the underlying series' count/currency scale.
 Explicit incomplete/uncertain extraction and overflow remain partial through

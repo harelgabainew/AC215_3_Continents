@@ -2,24 +2,36 @@
   "schema_version": "discussion-1.0",
   "main_post": {
     "id": "post",
-    "author": "Post author",
-    "text": "Personal consumption expenditures fell by more than 10 percent from March 2020 to April 2020, which caused industrial production to fall from March 2020 to April 2020.",
+    "author": "Alex (debate host)",
+    "text": "The United States should accelerate AI adoption.",
     "reply_to": null
   },
   "comments": [
     {
       "id": "comment_1",
-      "author": "Participant A",
-      "text": "I agree that industrial production fell from March 2020 to April 2020.",
+      "author": "Maya (startup founder)",
+      "text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026. I support accelerating AI adoption to help businesses produce more per hour.",
       "reply_to": "post"
     },
     {
       "id": "comment_2",
-      "author": "Participant B",
-      "text": "I disagree: industrial production increased from March 2020 to April 2020.",
+      "author": "Leo (economist)",
+      "text": "The U.S. unemployment rate was 4.0 percent in November 2026. I support accelerating AI adoption with retraining rather than restrictions.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_3",
+      "author": "Nadia (worker advocate)",
+      "text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026. I oppose accelerating AI adoption; protecting workers should come first.",
+      "reply_to": "post"
+    },
+    {
+      "id": "comment_4",
+      "author": "Owen (household advocate)",
+      "text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026. I oppose accelerating AI adoption; affordable household bills should come first.",
       "reply_to": "post"
     }
   ],
-  "reference_date": "2026-11-05",
+  "reference_date": "2026-12-12",
   "time_zone": "UTC"
 }

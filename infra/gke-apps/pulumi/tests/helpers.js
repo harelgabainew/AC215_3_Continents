@@ -81,6 +81,7 @@ const LIVE_JOBS = {
 const DATA_OUTPUTS = { chromaImage: CHROMA_IMAGE };
 
 const GKE_OUTPUTS = {
+    clusterName: "antagonist-gke",
     namespace: "antagonist",
     clusterEndpoint: "203.0.113.10",
     clusterCaCertificate: "Y2EtZGF0YQ==",

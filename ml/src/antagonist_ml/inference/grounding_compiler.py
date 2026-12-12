@@ -19,6 +19,7 @@ from antagonist_ml.periods import ANNUAL_MEAN
 
 from . import jev_questions as v3
 from .check_construction import make_check, period, shift
+from .confidence import minimum_probability
 from .model_extraction import decode_extraction
 
 VERSION = "jev-separated-layers-v3-bounded-ranges"
@@ -158,7 +159,7 @@ def compile_frame(frame, request):
         required += ["change_baseline", "change_direction"]
     if pick("aggregation") == "year_over_year_endpoints":
         required += ["change_direction"]
-    weak = [k for k in dict.fromkeys(required) if d[k]["probability"] < 0.65]
+    weak = [k for k in dict.fromkeys(required) if d[k]["probability"] < minimum_probability()]
 
     def metric(i):
         view = pick(f"view{i}")
@@ -413,7 +414,7 @@ def eligibility(compiled, frame, request):
     if compiled.get("weak_fields"):
         add("confidence", compiled["weak_fields"])
     fit = frame["decisions"].get("definition_fit")
-    if fit and (fit["choice"] != "yes" or fit["probability"] < 0.65):
+    if fit and (fit["choice"] != "yes" or fit["probability"] < minimum_probability()):
         add("definition", fit)
     selected = set(frame["metric0"]) | (
         set(frame["metric1"]) if check and check["kind"] == "cross" else set()

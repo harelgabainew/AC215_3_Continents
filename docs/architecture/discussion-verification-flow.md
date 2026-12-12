@@ -82,6 +82,13 @@ unbound; they do not become another speaker's evidence. Source citations establi
 what someone said. Claim citations point to factual executions, which can abstain.
 Relationships retain factual gates separately from ERE's narrow in-sample context.
 
+Case membership uses uncertainty about the speaker's overall stance. A separately
+uncertain proposition-to-target stance does not erase a clear overall position.
+For mixed speakers, only confidently assigned individual points enter either case.
+Both uncertainty levels remain explicit in the generation evidence packet; unknown
+stance diagnostics still withhold assignment. This changes neither classifier
+confidence thresholds nor factual verdicts.
+
 The main target retains its full text and descriptive/normative/mixed/unclear kind.
 Normative positions cannot become numerical verdicts. Generated reports must cover
 every source and cite a source-qualified registry. Server validation rejects

@@ -7,6 +7,7 @@ from antagonist_ml.catalog import ROOT
 
 from . import argument_prompts as prompts
 from .argument_extraction import TRIM
+from .confidence import minimum_probability
 from .literal_dates import candidates as literal_dates
 
 
@@ -75,7 +76,7 @@ def resolve_context(argument, node, call):
                 d = prompts.picked(call(request, "context_complete_dates"), request)[
                     "dates"
                 ]
-                if d["choice"] == "none" or d["probability"] < 0.65:
+                if d["choice"] == "none" or d["probability"] < minimum_probability():
                     return {
                         "status": "unresolved",
                         "reason": "Complete inherited date phrase unresolved",
@@ -132,7 +133,7 @@ def resolve_context(argument, node, call):
             ]
             == trimmed
         )
-        if any(v["probability"] < 0.65 for v in d.values()):
+        if any(v["probability"] < minimum_probability() for v in d.values()):
             check = {
                 "state": {
                     "target": node["text"],
@@ -154,7 +155,7 @@ def resolve_context(argument, node, call):
             answer = prompts.picked(call(check, "confirm_context_" + kind), check)[
                 "faithful"
             ]
-            if answer["choice"] != "yes" or answer["probability"] < 0.65:
+            if answer["choice"] != "yes" or answer["probability"] < minimum_probability():
                 return {"status": "unresolved", "reason": "Context confirmation failed"}
     query = node["text"]
     rewrites = []

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/api/client';
+import { newSubmissionKey } from '@/api/submission-key';
 import { forgetHistory, recordHistory } from '@/api/history';
 import {
   acceptPreparation,
@@ -92,7 +93,7 @@ export function usePreparation() {
     setError('');
     const signature = JSON.stringify([path, body]);
     if (!retryKey.current || retryKey.current.signature !== signature)
-      retryKey.current = { signature, key: crypto.randomUUID() };
+      retryKey.current = { signature, key: newSubmissionKey() };
     try {
       const next = await preparationRequest(
         path,

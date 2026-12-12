@@ -84,7 +84,8 @@ test('modern example submits directly with its known main post and no mandatory 
   await expect.poll(() => sent.length).toBe(1);
   expect(sent[0].evidence_first).toBe(true);
   expect(sent[0].main_post.id).toBe('post');
-  expect(sent[0].comments).toHaveLength(2);
+  expect(sent[0].comments).toHaveLength(4);
+  expect(sent[0].reference_date).toBe('2026-12-12');
   expect(sent[0].suggest_focus).toBe(false);
 });
 

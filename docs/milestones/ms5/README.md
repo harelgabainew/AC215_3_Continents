@@ -1,5 +1,18 @@
 # MS5 engineering and deployment
 
+**MS4 review fixes:** [implementation and verification report](MS4_REVIEW_CLOSURE_2026-12-12.md).
+Confidence safeguards, offline startup and API/history checks are verified locally.
+GKE alert deployment is blocked by the current deployment identity's secret-read permission.
+
+**Prior feedback:** [MS2 feedback reconciliation](MS2_FEEDBACK_REVIEW_2026-12-12.md)
+compares the supplied submission commit with main and records the remaining
+evidence, presentation and final-packaging checks.
+
+**Latest local QA:** [final-submission review](FINAL_QA_2026-12-12.md) and
+[fresh coverage gaps](QA_COVERAGE_GAPS_2026-12-12.md). Coverage is 93.22% for the
+local candidate; its AI-demo and container-security changes are not yet deployed.
+The release table below preserves the earlier main/cloud evidence.
+
 Maintained record, December 12, 2026. These changes address engineering gaps in the
 [official MS5 requirements](https://harvard-iacs.github.io/2026-AC215/milestone5/).
 They do not establish completion of the course video, blog, forms or submission.

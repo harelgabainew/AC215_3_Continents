@@ -1,5 +1,11 @@
 # Antagonist frontend
 
+**Offline review:** root `just up` / `just ms4-up` default to a labelled,
+credential-free fixture application. The explicit offline runtime config allows
+fixture responses; normal live sessions continue to reject them. See
+[startup/provenance](../../demo/offline/README.md) and
+[history/security boundaries](../../docs/engineering/ms4-review-safeguards.md).
+
 **MS4 release:** the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md)
 identifies the merged source, hosted deployment and actual browser checks.
 The dated implementation notes below preserve their original checkpoint status.
@@ -608,18 +614,20 @@ that a worker or generation provider is configured or deployed.
    classifier uses the main post as context); the importer does not infer
    nesting. **Edit discussion and start a new job** reopens the submitted
    discussion as text in the same box.
-   The box opens with an editable early-2020 discussion of consumer spending
-   (PCE) and industrial production (**Load example** restores it). The post
-   explicitly claims that falling spending caused lower production; one reply
-   agrees about the production decline and another claims production increased.
-   The example separates factual direction checks from the unproven causal link.
-   Its reference date is 2026-11-05 UTC. Reply targets and reference date are kept
+   The box opens with an editable AI-economy debate (**Load example** restores
+   it): a post proposing faster AI adoption, two supporting comments about
+   productivity and employment, and two opposing comments about worker protection
+   and electricity costs. Its introduction labels the voices as fictional and
+   disappears when the example is edited. These facts do not establish AI causation.
+   Its reference date is 2026-12-12 UTC. Reply targets and reference date are kept
    while its text matches the example; new text uses today and the browser's time
    zone. Edits to a saved discussion keep its reference date and time zone.
    Input comes from `features/input/discussion-example.json`; results always come
    from a new live job after **Analyze discussion**. Provider availability,
    extraction, attribution and report guards still determine the actual outcome.
-   The earlier five-contribution version and its two local live runs are recorded
+   See the [AI-economy example and presentation guide](../../docs/engineering/ai-economy-demo-2026-12-12.md)
+   for real local runs and their remaining extraction limits. The earlier
+   five-contribution version and its two local live runs are recorded
    in the UI merge at `3bc2cc20`; those historical results do not guarantee future
    runs. See the [public access and demo review](../../docs/engineering/public-access-discussion-2026-12-12.md)
    for the subsequent hosted comparison and remaining limits.

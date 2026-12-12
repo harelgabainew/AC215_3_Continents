@@ -63,6 +63,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [signInError, setSignInError] = useState('');
   const [notice, setNotice] = useState('');
+  const [offline, setOffline] = useState(false);
   const session = useRef<FirebaseSession | null>(null);
 
   useEffect(() => {
@@ -86,7 +87,12 @@ export default function AuthGate({ children }: { children: ReactNode }) {
       }
       if (cancelled) return;
       if (!config.firebase) {
-        configureApiSession({ apiBaseUrl: config.apiBaseUrl, getToken: null });
+        configureApiSession({
+          apiBaseUrl: config.apiBaseUrl,
+          getToken: null,
+          offline: config.offline === true,
+        });
+        setOffline(config.offline === true);
         setState({ status: 'open' });
         return;
       }
@@ -183,7 +189,19 @@ export default function AuthGate({ children }: { children: ReactNode }) {
   // Render nothing while the configuration loads, so no API request can start
   // before the session knows its origin and token provider.
   if (state.status === 'loading') return null;
-  if (state.status === 'open') return children;
+  if (state.status === 'open')
+    return (
+      <>
+        {offline && (
+          <output className="notice block">
+            Offline demonstration — load an example to explore cached evidence
+            and reports. No live sources or new model inference. Edited inputs
+            may be unavailable.
+          </output>
+        )}
+        {children}
+      </>
+    );
   if (state.status === 'signed-in')
     return (
       <AccountContext.Provider value={{ email: state.email, signOut }}>

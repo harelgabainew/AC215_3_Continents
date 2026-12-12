@@ -19,7 +19,8 @@ from antagonist_contracts.discussion import (
     DiscussionSourceRecord,
     DiscussionTarget,
 )
-from antagonist_ml.inference.discussion_classification import THRESHOLD, classify_source
+from antagonist_ml.inference.confidence import minimum_probability
+from antagonist_ml.inference.discussion_classification import classify_source
 
 from ..errors import DependencyUnavailable
 from ..extraction.jev_client import JevClient
@@ -165,11 +166,21 @@ class DiscussionEngine:
                 item = classify_source(body, index, lambda question, name: context.call_jev(provider_call, question, name))
             fields = {key: item[key] for key in ("status", "stance", "relevance", "content_types", "inflammatory_present", "target_kind")}
             fields["uncertainties"] = [f"{u['field']}: {u['reason']}" for u in item["uncertainties"]]
+            choices = item["decisions"]["classification"]
+            # Preserve raw choices in the checkpoint, but never publish a weak
+            # selected label as a settled source classification.
+            for field in ("stance", "relevance"):
+                if choices[field]["probability"] < minimum_probability():
+                    fields[field] = "unclear"
+            fields["content_types"] = [kind for kind in fields["content_types"]
+                if choices["type_" + kind]["probability"] >= minimum_probability()]
+            if choices["inflammatory"]["probability"] < minimum_probability():
+                fields["inflammatory_present"] = None
             if request.facts_only:
                 fields.update(stance="unclear", relevance="unclear")
             # Low-confidence target classification is not a certified kind.
             target_choice = item["decisions"]["classification"].get("target_kind")
-            if target_choice and target_choice["probability"] < THRESHOLD:
+            if target_choice and target_choice["probability"] < minimum_probability():
                 fields["target_kind"] = "unclear"
             mentions = []
             source_ids = {s.id for s in request.sources}
@@ -177,7 +188,7 @@ class DiscussionEngine:
                 attrs = item["decisions"].get("attributes", {})
                 own = (claim["attribution"] == "self" and claim["attributed_source_id"] == sid
                        and claim["endorsement"] == "asserted"
-                       and all(attrs.get(f"{field}_{number}", {}).get("probability", 0) >= THRESHOLD
+                       and all(attrs.get(f"{field}_{number}", {}).get("probability", 0) >= minimum_probability()
                                for field in ("owner", "endorsement")))
                 mentions.append(DiscussionMention(**{k: claim[k] for k in
                     ("id", "source_id", "text", "start", "end", "attribution", "endorsement", "stance")},

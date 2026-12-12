@@ -37,7 +37,10 @@ def create_app(
     discussion_repository=None,
     preparation_repository=None,
     preparation_enabled=None,
+    rate_limiter=None,
 ) -> FastAPI:
+    from antagonist_ml.inference.confidence import minimum_probability
+    minimum_probability()  # Reject invalid policy before admitting requests.
     app = FastAPI(title="The Antagonist", version="0.1.0")
     app.state.pipeline = pipeline if pipeline is not None else ArgumentPipeline()
     # AUTH_MODE=firebase verifies Google sign-in and applies AUTH_ACCESS_POLICY.
@@ -45,6 +48,10 @@ def create_app(
     app.state.authenticator = (
         authenticator if authenticator is not None else Authenticator(AuthSettings.from_env())
     )
+    if authenticator is None and (os.getenv("K_SERVICE") or os.getenv("FUNCTION_TARGET")) and not app.state.authenticator.settings.mode:
+        raise ValueError("Hosted API requires AUTH_MODE=firebase")
+    from .rate_limit import install_rate_limit
+    install_rate_limit(app, limiter=rate_limiter)
     add_request_logging(app, frozenset({"/api/v1/health", "/api/v1/ready"}))
     from .routes.preparations import install_preparation_routes
     install_preparation_routes(app, repository=preparation_repository, enabled=preparation_enabled, settings=discussion_settings)
@@ -56,7 +63,7 @@ def create_app(
             allow_origins=origins,
             allow_methods=["GET", "POST"],
             allow_headers=["Authorization", "Content-Type", REQUEST_ID_HEADER, "Idempotency-Key"],
-            expose_headers=[REQUEST_ID_HEADER],
+            expose_headers=[REQUEST_ID_HEADER, "Retry-After"],
             max_age=600,
         )
 

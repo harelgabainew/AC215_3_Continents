@@ -31,6 +31,7 @@ const { createGateway, endpointsName } = require("./gateway");
 const { createWorkload } = require("./workload");
 const { createChroma, createIngest, createRag } = require("./rag");
 const { createEre } = require("./ere");
+const { createMonitoring } = require("./monitoring");
 
 const gcpConfig = new pulumi.Config("gcp");
 const project = gcpConfig.require("project");
@@ -153,6 +154,11 @@ const discussion = createDiscussion({
     api: apiAccount,
     worker: workerAccount,
 });
+const alerts = createMonitoring({
+    project, region, cluster: gke.requireOutput("clusterName"), namespace, queue: discussion.queue,
+    settings: { enabled: config.getBoolean("alertsEnabled") ?? false,
+        channels: config.getObject("notificationChannels") || [] },
+});
 
 // ---- Cloud Run RAG and ERE, while the GKE callers still use them -------------------
 const invokers = [];
@@ -192,6 +198,7 @@ const ereOverrides = settings.ere === "cluster" ? { ERE_API_URL: ere.url, ERE_AU
 
 // ---- Environment: the live list with the GKE path's own values ----------------------
 const discussionOverrides = {
+    JEV_MIN_PROBABILITY: String(config.getNumber("jevMinProbability") ?? 0.65),
     ...ragOverrides,
     ...ereOverrides,
     DISCUSSION_FIRESTORE_DATABASE: discussion.database.name,
@@ -207,7 +214,14 @@ const discussionOverrides = {
 };
 const apiEnv = containerEnv({
     project, container: liveApi, secretName: "api-env",
-    overrides: { ...discussionOverrides, K_SERVICE: "antagonist-gke-api" },
+    overrides: { ...discussionOverrides, K_SERVICE: "antagonist-gke-api",
+        API_RATE_LIMIT_ENABLED: "true",
+        API_ACCOUNT_REQUESTS_PER_WINDOW: String(config.getNumber("accountRequestsPerMinute") ?? 20),
+        API_IP_REQUESTS_PER_WINDOW: String(config.getNumber("ipRequestsPerMinute") ?? 60),
+        API_RATE_WINDOW_SECONDS: "60",
+        // Global external Gateway appends client IP and LB IP; trust only GFE peers.
+        API_PROXY_HOPS: "2", API_TRUSTED_PROXY_CIDRS: "130.211.0.0/22,35.191.0.0/16",
+        UVICORN_PROXY_HEADERS: "false" },
 });
 const workerEnv = containerEnv({
     project, container: liveWorker, secretName: "worker-env",
@@ -268,3 +282,4 @@ exports.ere = settings.ere;
 exports.ereImage = ere ? ere.deployment.spec.template.spec.containers[0].image : undefined;
 exports.ereBundle = ere ? ere.bundle.apply((b) => `gs://${b.bucket} ${b.mountOptions}`.trim()) : undefined;
 exports.components = components;
+exports.alertPolicies = alerts.map((alert) => alert.name);

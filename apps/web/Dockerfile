@@ -5,6 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY apps/web ./
 COPY tests/fixtures/jev/responses.json /app/tests/fixtures/jev/responses.json
 COPY tests/fixtures/ere-model-analysis.json /app/tests/fixtures/ere-model-analysis.json
+COPY demo/offline/fixtures/claim.json /app/demo/offline/fixtures/claim.json
 COPY packages/contracts/schemas /app/packages/contracts/schemas
 COPY packages/contracts/examples/preparation_result.*.json /app/packages/contracts/examples/
 COPY packages/contracts/examples/discussion_job.*.json /app/packages/contracts/examples/

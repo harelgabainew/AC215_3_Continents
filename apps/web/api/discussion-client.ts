@@ -10,12 +10,7 @@ import {
 } from './discussion-contracts.ts';
 
 export const DISCUSSION_REQUEST_TIMEOUT_MS = 30_000;
-/** getRandomValues also works on the isolated HTTP Docker hostname. */
-export function newDiscussionSubmissionKey(): string {
-  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
-}
+export { newSubmissionKey as newDiscussionSubmissionKey } from './submission-key.ts';
 /**
  * Like a Claim's `?preparation=`, the open discussion job is carried in the
  * address: `/app?discussion=<id>` resumes it on reload or from a link, and a

@@ -8,6 +8,7 @@ import antagonist_contracts
 import antagonist_ml
 
 PUBLIC_CONFIG = {
+    "JEV_MIN_PROBABILITY": "0.65",
     "PHASE5_REPORTS_ENABLED": "false",
     "DISCUSSION_GENERATION_PROVIDER": "disabled", "DISCUSSION_GENERATION_MODEL": "",
     "DISCUSSION_GENERATION_BASE_URL": "", "DISCUSSION_VERTEX_PROJECT": "",

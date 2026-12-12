@@ -1,5 +1,8 @@
 # Untested code inventory
 
+For the latest local candidate, see the [December 12 fresh inventory](QA_COVERAGE_GAPS_2026-12-12.md).
+The measurements below are preserved for their original main revision.
+
 Derived from the existing CI coverage artifacts for main 264d50c4; no new test execution.
 Function names below have no covered executable body line. Other modules can have partially tested functions.
 Offline training/scientific-only omissions and infrastructure are outside the runtime coverage denominator.

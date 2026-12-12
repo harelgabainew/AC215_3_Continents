@@ -1,0 +1,2818 @@
+{
+  "request": {
+    "schema_version": "discussion-2.0",
+    "main_post": {
+      "id": "post",
+      "author": "Alex (debate host)",
+      "text": "The United States should accelerate AI adoption.",
+      "reply_to": null
+    },
+    "comments": [
+      {
+        "id": "comment_1",
+        "author": "Maya (startup founder)",
+        "text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026. I support accelerating AI adoption to help businesses produce more per hour.",
+        "reply_to": "post"
+      },
+      {
+        "id": "comment_2",
+        "author": "Leo (economist)",
+        "text": "The U.S. unemployment rate was 4.0 percent in November 2026. I support accelerating AI adoption with retraining rather than restrictions.",
+        "reply_to": "post"
+      },
+      {
+        "id": "comment_3",
+        "author": "Nadia (worker advocate)",
+        "text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026. I oppose accelerating AI adoption; protecting workers should come first.",
+        "reply_to": "post"
+      },
+      {
+        "id": "comment_4",
+        "author": "Owen (household advocate)",
+        "text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026. I oppose accelerating AI adoption; affordable household bills should come first.",
+        "reply_to": "post"
+      }
+    ],
+    "focus": {
+      "text": "The United States should accelerate AI adoption.",
+      "source_id": "post",
+      "kind": "unclear"
+    },
+    "facts_only": false,
+    "context": [],
+    "suggest_focus": false,
+    "evidence_first": true,
+    "reference_date": "2026-12-12",
+    "time_zone": "UTC"
+  },
+  "result": {
+    "case_coverage": {
+      "version": "case-coverage-1",
+      "evidence_revision": "61479e5605292d21d90eb7840134ea829b6e28f84bb43779c295b9348b36a6c4",
+      "main_source_id": "post",
+      "target_origin": "main_post",
+      "memberships": [
+        {
+          "source_id": "post",
+          "is_main_post": true,
+          "stance": "supports",
+          "support_mention_ids": [
+            "post:C1"
+          ],
+          "oppose_mention_ids": [],
+          "sides": [
+            "support"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "comment_1",
+          "is_main_post": false,
+          "stance": "supports",
+          "support_mention_ids": [
+            "comment_1:C2"
+          ],
+          "oppose_mention_ids": [],
+          "sides": [
+            "support"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "comment_2",
+          "is_main_post": false,
+          "stance": "supports",
+          "support_mention_ids": [
+            "comment_2:C2"
+          ],
+          "oppose_mention_ids": [],
+          "sides": [
+            "support"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "comment_3",
+          "is_main_post": false,
+          "stance": "refutes",
+          "support_mention_ids": [],
+          "oppose_mention_ids": [
+            "comment_3:C2"
+          ],
+          "sides": [
+            "oppose"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        },
+        {
+          "source_id": "comment_4",
+          "is_main_post": false,
+          "stance": "refutes",
+          "support_mention_ids": [],
+          "oppose_mention_ids": [
+            "comment_4:C2"
+          ],
+          "sides": [
+            "oppose"
+          ],
+          "reason": "Expressed stance, independent of factual status and tone."
+        }
+      ],
+      "metrics": [
+        {
+          "id": "stance.supports",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 2,
+          "denominator": 4
+        },
+        {
+          "id": "stance.refutes",
+          "unit": "comments",
+          "member_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 2,
+          "denominator": 4
+        },
+        {
+          "id": "stance.mixed",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "stance.neutral",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "stance.unclear",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "stance.unavailable",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.sources",
+          "unit": "sources",
+          "member_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4",
+            "post"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4",
+            "post"
+          ],
+          "numerator": 5,
+          "denominator": 5
+        },
+        {
+          "id": "discussion.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 4,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.content.argument",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 4,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 4,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 4,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.content.reaction",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 1,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [
+            "comment_1:C1",
+            "comment_2:C1",
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1",
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 4,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1",
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1",
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1",
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1",
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 4
+        },
+        {
+          "id": "discussion.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "discussion.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.sources",
+          "unit": "sources",
+          "member_ids": [
+            "comment_1",
+            "comment_2",
+            "post"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4",
+            "post"
+          ],
+          "numerator": 3,
+          "denominator": 5
+        },
+        {
+          "id": "support.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "support.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.content.argument",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "support.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "support.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "support.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.content.reaction",
+          "unit": "comments",
+          "member_ids": [
+            "comment_1"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2"
+          ],
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [
+            "comment_1:C1",
+            "comment_2:C1"
+          ],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1:C1",
+            "comment_2:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "support.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "support.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.sources",
+          "unit": "sources",
+          "member_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4",
+            "post"
+          ],
+          "numerator": 2,
+          "denominator": 5
+        },
+        {
+          "id": "oppose.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.content.argument",
+          "unit": "comments",
+          "member_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.content.opinion",
+          "unit": "comments",
+          "member_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3",
+            "comment_4"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "population_ids": [
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 2,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [
+            "comment_3:C1",
+            "comment_4:C1"
+          ],
+          "numerator": 0,
+          "denominator": 2
+        },
+        {
+          "id": "oppose.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "oppose.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.sources",
+          "unit": "sources",
+          "member_ids": [
+            "post"
+          ],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4",
+            "post"
+          ],
+          "numerator": 1,
+          "denominator": 5
+        },
+        {
+          "id": "main_post.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.opinion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "main_post.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.sources",
+          "unit": "sources",
+          "member_ids": [],
+          "population_ids": [
+            "comment_1",
+            "comment_2",
+            "comment_3",
+            "comment_4",
+            "post"
+          ],
+          "numerator": 0,
+          "denominator": 5
+        },
+        {
+          "id": "shared.tone.flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.tone.not_flagged",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.tone.unknown",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.argument",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.factual_assertion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.opinion",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.question",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.content.reaction",
+          "unit": "comments",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.SUPPORTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.REFUTED",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.INSUFFICIENT_EVIDENCE",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.unexecuted",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.checks.withheld",
+          "unit": "checks",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.passed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.failed",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.unresolved",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.unsupported",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.gates.withheld",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        },
+        {
+          "id": "shared.statistical_context",
+          "unit": "relationships",
+          "member_ids": [],
+          "population_ids": [],
+          "numerator": 0,
+          "denominator": 0
+        }
+      ]
+    },
+    "schema_version": "discussion-2.0",
+    "target": {
+      "source_id": "post",
+      "author": "Alex (debate host)",
+      "text": "The United States should accelerate AI adoption.",
+      "kind": "unclear"
+    },
+    "facts_only": false,
+    "sources": [
+      {
+        "source": {
+          "id": "post",
+          "author": "Alex (debate host)",
+          "text": "The United States should accelerate AI adoption.",
+          "reply_to": null
+        },
+        "classification": {
+          "status": "complete",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "normative",
+          "uncertainties": []
+        },
+        "mentions": [
+          {
+            "id": "post:C1",
+            "source_id": "post",
+            "text": "The United States should accelerate AI adoption",
+            "start": 0,
+            "end": 47,
+            "attribution": "self",
+            "attributed_source_id": "post",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "4db93589-06a2-53f0-bcfe-11950229234a",
+          "execution_mode": "live",
+          "submitted_text": "The United States should accelerate AI adoption.",
+          "snapshot_id": null,
+          "model_version": null,
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "The United States should accelerate AI adoption.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "The United States should accelerate AI adoption",
+                "start": 0,
+                "end": 47,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": ".",
+                  "start": 47,
+                  "end": 48
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v3-refined",
+              "mode": "raw",
+              "inapplicable_decisions": [],
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v3-bounded-ranges",
+              "model_calls": 5,
+              "input_tokens": 5030,
+              "output_tokens": 635
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-12-12T16:55:05.409174Z",
+            "reference_date": "2026-12-12",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "comment_1",
+          "author": "Maya (startup founder)",
+          "text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026. I support accelerating AI adoption to help businesses produce more per hour.",
+          "reply_to": "post"
+        },
+        "classification": {
+          "status": "complete",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion",
+            "reaction"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": []
+        },
+        "mentions": [
+          {
+            "id": "comment_1:C1",
+            "source_id": "comment_1",
+            "text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026",
+            "start": 0,
+            "end": 111,
+            "attribution": "self",
+            "attributed_source_id": "comment_1",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          },
+          {
+            "id": "comment_1:C2",
+            "source_id": "comment_1",
+            "text": "I support accelerating AI adoption to help businesses produce more per hour",
+            "start": 113,
+            "end": 188,
+            "attribution": "self",
+            "attributed_source_id": "comment_1",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "bound",
+            "statement_id": "C2"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "4690c028-12df-5124-8d82-5b07c260dd07",
+          "execution_mode": "live",
+          "submitted_text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026. I support accelerating AI adoption to help businesses produce more per hour.",
+          "snapshot_id": null,
+          "model_version": "cross-encoder-c870529a20a52977",
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [
+            {
+              "claim": {
+                "claim_id": "C1",
+                "claim_text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026",
+                "metric": "Nonfarm Business Sector: Labor Productivity (Output per Hour) for All Workers",
+                "series_id": "OPHNFB",
+                "geography": "As defined by the FRED series",
+                "period_a": "2026-04-01",
+                "period_b": "2026-07-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "higher",
+                "claimed_quantity": null,
+                "claimed_quantity_unit": null,
+                "unit": "Index 2017=100",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v3-bounded-ranges",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "compare",
+                  "left": {
+                    "series": [
+                      "OPHNFB"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2026Q2",
+                    "2026Q3"
+                  ],
+                  "operator": "higher",
+                  "quantity": null,
+                  "measure": "absolute",
+                  "scale": "1",
+                  "direction": 1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "SUPPORTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "OPHNFB:2026-04-01",
+                  "series_id": "OPHNFB",
+                  "date": "2026-04-01",
+                  "value": "120.862",
+                  "units": "Index 2017=100",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-12-12T16:55:21.443096Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Quarterly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/OPHNFB",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                },
+                {
+                  "observation_id": "OPHNFB:2026-07-01",
+                  "series_id": "OPHNFB",
+                  "date": "2026-07-01",
+                  "value": "122.317",
+                  "units": "Index 2017=100",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-12-12T16:55:21.443096Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Quarterly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/OPHNFB",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "OPHNFB 2026Q2, 2026Q3: 122.317 higher 120.862 â€” holds",
+                "expression": "OPHNFB 2026Q2, 2026Q3: 122.317 higher 120.862 â€” holds",
+                "result": "1.455",
+                "unit": "Index 2017=100",
+                "evidence_ids": [
+                  "OPHNFB:2026-04-01",
+                  "OPHNFB:2026-07-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is supported. OPHNFB 2026Q2, 2026Q3: 122.317 higher 120.862 â€” holds The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is supported. OPHNFB 2026Q2, 2026Q3: 122.317 higher 120.862 â€” holds",
+              "selected_series": {
+                "series_id": "OPHNFB",
+                "title": "Nonfarm Business Sector: Labor Productivity (Output per Hour) for All Workers",
+                "units": "Index 2017=100",
+                "frequency": "Quarterly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "provider": "FRED",
+                "chunk_id": "OPHNFB#0",
+                "score": 0.25975537,
+                "score_type": "cosine distance (lower is closer)",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/OPHNFB",
+                "reranking": {
+                  "status": "applied",
+                  "model_version": "cross-encoder-c870529a20a52977",
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": -11.04842472076416,
+                  "original_rank": 1,
+                  "rank": 1
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v3-bounded-ranges"
+              }
+            }
+          ],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026. I support accelerating AI adoption to help businesses produce more per hour.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026",
+                "start": 0,
+                "end": 111,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              },
+              {
+                "text": "I support accelerating AI adoption to help businesses produce more per hour",
+                "start": 113,
+                "end": 188,
+                "id": "C2",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": ". ",
+                  "start": 111,
+                  "end": 113
+                },
+                {
+                  "text": ".",
+                  "start": 188,
+                  "end": 189
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "groups:coverage",
+              "spans:end_1"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v3-refined",
+              "mode": "raw",
+              "inapplicable_decisions": [],
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v3-bounded-ranges",
+              "model_calls": 9,
+              "input_tokens": 37960,
+              "output_tokens": 3908
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is supported. OPHNFB 2026Q2, 2026Q3: 122.317 higher 120.862 â€” holds",
+              "resolved_text": "U.S. nonfarm business labor productivity increased from the second quarter of 2026 to the third quarter of 2026",
+              "source_context": {},
+              "result_id": "C1"
+            },
+            {
+              "statement_id": "C2",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-12-12T16:55:05.409174Z",
+            "reference_date": "2026-12-12",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "completed",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "comment_2",
+          "author": "Leo (economist)",
+          "text": "The U.S. unemployment rate was 4.0 percent in November 2026. I support accelerating AI adoption with retraining rather than restrictions.",
+          "reply_to": "post"
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "supports",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "spans:slot_3: duplicate_source_span",
+            "claims: initial_count_retained_mismatch",
+            "classification:type_argument: low_selected_probability",
+            "spans:start_3: low_selected_probability",
+            "spans:end_3: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "comment_2:C1",
+            "source_id": "comment_2",
+            "text": "The U.S. unemployment rate was 4.0 percent in November 2026",
+            "start": 0,
+            "end": 59,
+            "attribution": "self",
+            "attributed_source_id": "comment_2",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          },
+          {
+            "id": "comment_2:C2",
+            "source_id": "comment_2",
+            "text": "I support accelerating AI adoption with retraining rather than restrictions",
+            "start": 61,
+            "end": 136,
+            "attribution": "self",
+            "attributed_source_id": "comment_2",
+            "endorsement": "asserted",
+            "stance": "supports",
+            "binding_status": "bound",
+            "statement_id": "C2"
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "cce1dda5-3d2f-5781-9b87-e923b7907821",
+          "execution_mode": "live",
+          "submitted_text": "The U.S. unemployment rate was 4.0 percent in November 2026. I support accelerating AI adoption with retraining rather than restrictions.",
+          "snapshot_id": null,
+          "model_version": "cross-encoder-c870529a20a52977",
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [
+            {
+              "claim": {
+                "claim_id": "C1",
+                "claim_text": "The U.S. unemployment rate was 4.0 percent in November 2026",
+                "metric": "Unemployment Rate",
+                "series_id": "UNRATE",
+                "geography": "United States",
+                "period_a": "2026-11-01",
+                "period_b": "2026-11-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "about",
+                "claimed_quantity": "4.0",
+                "claimed_quantity_unit": "absolute",
+                "unit": "Percent",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v3-bounded-ranges",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "value",
+                  "left": {
+                    "series": [
+                      "UNRATE"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2026-11"
+                  ],
+                  "operator": "about",
+                  "quantity": "4.0",
+                  "measure": "absolute",
+                  "scale": "1",
+                  "direction": 1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "SUPPORTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "UNRATE:2026-11-01",
+                  "series_id": "UNRATE",
+                  "date": "2026-11-01",
+                  "value": "4",
+                  "units": "Percent",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED / U.S. Bureau of Labor Statistics",
+                  "acquired_at": "2026-12-12T16:55:32.463335Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "United States",
+                  "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "UNRATE 2026-11: 4 about 4.0 â€” holds",
+                "expression": "UNRATE 2026-11: 4 about 4.0 â€” holds",
+                "result": "4",
+                "unit": "Percent",
+                "evidence_ids": [
+                  "UNRATE:2026-11-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is supported. UNRATE 2026-11: 4 about 4.0 â€” holds The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is supported. UNRATE 2026-11: 4 about 4.0 â€” holds",
+              "selected_series": {
+                "series_id": "UNRATE",
+                "title": "Unemployment Rate",
+                "units": "Percent",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "chunk_id": "UNRATE#0",
+                "score": 0.0,
+                "score_type": "reviewed metric alias match",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/UNRATE",
+                "reranking": {
+                  "status": "applied",
+                  "model_version": "cross-encoder-c870529a20a52977",
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": -8.140321731567383,
+                  "original_rank": 1,
+                  "rank": 1
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v3-bounded-ranges"
+              }
+            }
+          ],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "The U.S. unemployment rate was 4.0 percent in November 2026. I support accelerating AI adoption with retraining rather than restrictions.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "The U.S. unemployment rate was 4.0 percent in November 2026",
+                "start": 0,
+                "end": 59,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              },
+              {
+                "text": "I support accelerating AI adoption with retraining rather than restrictions",
+                "start": 61,
+                "end": 136,
+                "id": "C2",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "complete",
+              "outside_statement_spans": [
+                {
+                  "text": ". ",
+                  "start": 59,
+                  "end": 61
+                },
+                {
+                  "text": ".",
+                  "start": 136,
+                  "end": 137
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "count:count",
+              "groups:coverage",
+              "spans:end_1",
+              "spans:end_2"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v3-refined",
+              "mode": "raw",
+              "inapplicable_decisions": [],
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v3-bounded-ranges",
+              "model_calls": 9,
+              "input_tokens": 34210,
+              "output_tokens": 3409
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is supported. UNRATE 2026-11: 4 about 4.0 â€” holds",
+              "resolved_text": "The U.S. unemployment rate was 4.0 percent in November 2026",
+              "source_context": {},
+              "result_id": "C1"
+            },
+            {
+              "statement_id": "C2",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-12-12T16:55:05.409174Z",
+            "reference_date": "2026-12-12",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "partial",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "comment_3",
+          "author": "Nadia (worker advocate)",
+          "text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026. I oppose accelerating AI adoption; protecting workers should come first.",
+          "reply_to": "post"
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "refutes",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "classification:type_reaction: low_selected_probability",
+            "spans:start_2: low_selected_probability",
+            "spans:end_2: low_selected_probability",
+            "attributes:stance_3: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "comment_3:C1",
+            "source_id": "comment_3",
+            "text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026",
+            "start": 0,
+            "end": 82,
+            "attribution": "self",
+            "attributed_source_id": "comment_3",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          },
+          {
+            "id": "comment_3:C2",
+            "source_id": "comment_3",
+            "text": "oppose accelerating AI adoption",
+            "start": 86,
+            "end": 117,
+            "attribution": "self",
+            "attributed_source_id": "comment_3",
+            "endorsement": "asserted",
+            "stance": "refutes",
+            "binding_status": "unmatched",
+            "statement_id": null
+          },
+          {
+            "id": "comment_3:C3",
+            "source_id": "comment_3",
+            "text": "protecting workers should come first",
+            "start": 119,
+            "end": 155,
+            "attribution": "self",
+            "attributed_source_id": "comment_3",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "unmatched",
+            "statement_id": null
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "d3fea3b0-1219-5e37-b153-44b81b988c9c",
+          "execution_mode": "live",
+          "submitted_text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026. I oppose accelerating AI adoption; protecting workers should come first.",
+          "snapshot_id": null,
+          "model_version": "cross-encoder-c870529a20a52977",
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [
+            {
+              "claim": {
+                "claim_id": "C1",
+                "claim_text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026",
+                "metric": "All Employees, Total Nonfarm",
+                "series_id": "PAYEMS",
+                "geography": "United States",
+                "period_a": "2026-10-01",
+                "period_b": "2026-11-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "lower",
+                "claimed_quantity": null,
+                "claimed_quantity_unit": null,
+                "unit": "Thousands of Persons",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v3-bounded-ranges",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "compare",
+                  "left": {
+                    "series": [
+                      "PAYEMS"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2026-10",
+                    "2026-11"
+                  ],
+                  "operator": "lower",
+                  "quantity": null,
+                  "measure": "absolute",
+                  "scale": "1",
+                  "direction": -1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "SUPPORTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "PAYEMS:2026-10-01",
+                  "series_id": "PAYEMS",
+                  "date": "2026-10-01",
+                  "value": "159215",
+                  "units": "Thousands of Persons",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED / U.S. Bureau of Labor Statistics",
+                  "acquired_at": "2026-12-12T16:55:42.828586Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "United States",
+                  "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                },
+                {
+                  "observation_id": "PAYEMS:2026-11-01",
+                  "series_id": "PAYEMS",
+                  "date": "2026-11-01",
+                  "value": "159209",
+                  "units": "Thousands of Persons",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED / U.S. Bureau of Labor Statistics",
+                  "acquired_at": "2026-12-12T16:55:42.828586Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Seasonally Adjusted",
+                  "geography": "United States",
+                  "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "PAYEMS 2026-10, 2026-11: 159209 lower 159215 â€” holds",
+                "expression": "PAYEMS 2026-10, 2026-11: 159209 lower 159215 â€” holds",
+                "result": "-6",
+                "unit": "Thousands of Persons",
+                "evidence_ids": [
+                  "PAYEMS:2026-10-01",
+                  "PAYEMS:2026-11-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is supported. PAYEMS 2026-10, 2026-11: 159209 lower 159215 â€” holds The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is supported. PAYEMS 2026-10, 2026-11: 159209 lower 159215 â€” holds",
+              "selected_series": {
+                "series_id": "PAYEMS",
+                "title": "All Employees, Total Nonfarm",
+                "units": "Thousands of Persons",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Seasonally Adjusted",
+                "provider": "FRED / U.S. Bureau of Labor Statistics",
+                "chunk_id": "PAYEMS#2",
+                "score": 0.24624622,
+                "score_type": "cosine distance (lower is closer)",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/PAYEMS",
+                "reranking": {
+                  "status": "applied",
+                  "model_version": "cross-encoder-c870529a20a52977",
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": -6.363781452178955,
+                  "original_rank": 1,
+                  "rank": 2
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v3-bounded-ranges"
+              }
+            }
+          ],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026. I oppose accelerating AI adoption; protecting workers should come first.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026",
+                "start": 0,
+                "end": 82,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              },
+              {
+                "text": "I oppose accelerating AI adoption",
+                "start": 84,
+                "end": 117,
+                "id": "C2",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "incomplete",
+              "outside_statement_spans": [
+                {
+                  "text": ". ",
+                  "start": 82,
+                  "end": 84
+                },
+                {
+                  "text": "; protecting workers should come first.",
+                  "start": 117,
+                  "end": 156
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "count:count",
+              "model flagged incomplete/uncertain clause coverage",
+              "spans:end_2",
+              "spans:start_2"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v3-refined",
+              "mode": "raw",
+              "inapplicable_decisions": [],
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v3-bounded-ranges",
+              "model_calls": 9,
+              "input_tokens": 34066,
+              "output_tokens": 3519
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is supported. PAYEMS 2026-10, 2026-11: 159209 lower 159215 â€” holds",
+              "resolved_text": "Total U.S. nonfarm payroll employment decreased from October 2026 to November 2026",
+              "source_context": {},
+              "result_id": "C1"
+            },
+            {
+              "statement_id": "C2",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-12-12T16:55:05.409174Z",
+            "reference_date": "2026-12-12",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "partial",
+        "error_code": null
+      },
+      {
+        "source": {
+          "id": "comment_4",
+          "author": "Owen (household advocate)",
+          "text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026. I oppose accelerating AI adoption; affordable household bills should come first.",
+          "reply_to": "post"
+        },
+        "classification": {
+          "status": "partial",
+          "stance": "refutes",
+          "relevance": "relevant",
+          "content_types": [
+            "argument",
+            "factual_assertion",
+            "opinion"
+          ],
+          "inflammatory_present": false,
+          "target_kind": "unclear",
+          "uncertainties": [
+            "spans:end_2: low_selected_probability",
+            "spans:start_3: low_selected_probability"
+          ]
+        },
+        "mentions": [
+          {
+            "id": "comment_4:C1",
+            "source_id": "comment_4",
+            "text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026",
+            "start": 0,
+            "end": 111,
+            "attribution": "self",
+            "attributed_source_id": "comment_4",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "bound",
+            "statement_id": "C1"
+          },
+          {
+            "id": "comment_4:C2",
+            "source_id": "comment_4",
+            "text": "I oppose accelerating AI adoption",
+            "start": 113,
+            "end": 146,
+            "attribution": "self",
+            "attributed_source_id": "comment_4",
+            "endorsement": "asserted",
+            "stance": "refutes",
+            "binding_status": "bound",
+            "statement_id": "C2"
+          },
+          {
+            "id": "comment_4:C3",
+            "source_id": "comment_4",
+            "text": "affordable household bills should come first",
+            "start": 148,
+            "end": 192,
+            "attribution": "self",
+            "attributed_source_id": "comment_4",
+            "endorsement": "asserted",
+            "stance": "neutral",
+            "binding_status": "unmatched",
+            "statement_id": null
+          }
+        ],
+        "preparation": null,
+        "reused_statement_ids": [],
+        "analysis": {
+          "schema_version": "0.10.0",
+          "analysis_id": "c194874a-dea4-539a-902d-b9ec8eec0a09",
+          "execution_mode": "live",
+          "submitted_text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026. I oppose accelerating AI adoption; affordable household bills should come first.",
+          "snapshot_id": null,
+          "model_version": "cross-encoder-c870529a20a52977",
+          "verifier_version": "fred-calculations-5",
+          "catalog_version": "fred-calculations-5",
+          "claim_results": [
+            {
+              "claim": {
+                "claim_id": "C1",
+                "claim_text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026",
+                "metric": "Average Price: Electricity per Kilowatt-Hour in U.S. City Average",
+                "series_id": "APU000072610",
+                "geography": "As defined by the FRED series",
+                "period_a": "2025-11-01",
+                "period_b": "2026-11-01",
+                "aggregation": "Exact observation comparison",
+                "transformation": "absolute_change",
+                "comparison_basis": "point",
+                "operator": "higher",
+                "claimed_quantity": null,
+                "claimed_quantity_unit": null,
+                "unit": "U.S. Dollars",
+                "unresolved_fields": [],
+                "parser_version": "jev-separated-layers-v3-bounded-ranges",
+                "resolved_periods": [],
+                "temporal_issue": null,
+                "verification_check": {
+                  "kind": "compare",
+                  "left": {
+                    "series": [
+                      "APU000072610"
+                    ],
+                    "transform": "level",
+                    "magnitude": false,
+                    "daily": null
+                  },
+                  "right": null,
+                  "periods": [
+                    "2025-11",
+                    "2026-11"
+                  ],
+                  "operator": "higher",
+                  "quantity": null,
+                  "measure": "absolute",
+                  "scale": "1",
+                  "direction": 1,
+                  "range_ties": null
+                }
+              },
+              "eligibility": "in_scope",
+              "verdict": "SUPPORTED",
+              "reasons": [],
+              "observations": [
+                {
+                  "observation_id": "APU000072610:2025-11-01",
+                  "series_id": "APU000072610",
+                  "date": "2025-11-01",
+                  "value": "0.189",
+                  "units": "U.S. Dollars",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-12-12T16:55:55.976984Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Not Seasonally Adjusted",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/APU000072610",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                },
+                {
+                  "observation_id": "APU000072610:2026-11-01",
+                  "series_id": "APU000072610",
+                  "date": "2026-11-01",
+                  "value": "0.194",
+                  "units": "U.S. Dollars",
+                  "source": "FRED series/observations API",
+                  "provider": "FRED",
+                  "acquired_at": "2026-12-12T16:55:55.976984Z",
+                  "realtime_start": "2026-12-12",
+                  "realtime_end": "2026-12-12",
+                  "frequency": "Monthly",
+                  "seasonal_adjustment": "Not Seasonally Adjusted",
+                  "geography": "As defined by the FRED series",
+                  "source_url": "https://fred.stlouisfed.org/series/APU000072610",
+                  "snapshot_id": null,
+                  "vintage_date": null
+                }
+              ],
+              "calculation": {
+                "operation": "APU000072610 2025-11, 2026-11: 0.194 higher 0.189 â€” holds",
+                "expression": "APU000072610 2025-11, 2026-11: 0.194 higher 0.189 â€” holds",
+                "result": "0.005",
+                "unit": "U.S. Dollars",
+                "evidence_ids": [
+                  "APU000072610:2025-11-01",
+                  "APU000072610:2026-11-01"
+                ],
+                "interpretation": "All reviewed readings agree: the claim is supported. APU000072610 2025-11, 2026-11: 0.194 higher 0.189 â€” holds The numeric result displays the first reading; all readings above determine the verdict."
+              },
+              "explanation": "All reviewed readings agree: the claim is supported. APU000072610 2025-11, 2026-11: 0.194 higher 0.189 â€” holds",
+              "selected_series": {
+                "series_id": "APU000072610",
+                "title": "Average Price: Electricity per Kilowatt-Hour in U.S. City Average",
+                "units": "U.S. Dollars",
+                "frequency": "Monthly",
+                "seasonal_adjustment": "Not Seasonally Adjusted",
+                "provider": "FRED",
+                "chunk_id": "APU000072610#0",
+                "score": 0.24120092,
+                "score_type": "cosine distance (lower is closer)",
+                "embedding_revision": "914f7f89142e33e77833254d9c9b90c3cef7303b",
+                "source_url": "https://fred.stlouisfed.org/series/APU000072610",
+                "reranking": {
+                  "status": "applied",
+                  "model_version": "cross-encoder-c870529a20a52977",
+                  "policy_version": "preserve-rules-dollar-basis-v2",
+                  "score": 1.6954845190048218,
+                  "original_rank": 1,
+                  "rank": 1
+                },
+                "snapshot_id": null
+              },
+              "grounding": {
+                "model": "jev-1.14.0",
+                "prompt_version": "argument-refined-time-2",
+                "implementation": "jev",
+                "version": "jev-separated-layers-v3-bounded-ranges"
+              }
+            }
+          ],
+          "argument": {
+            "schema_version": "argument-1.0",
+            "submitted_text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026. I oppose accelerating AI adoption; affordable household bills should come first.",
+            "status": "partial",
+            "statements": [
+              {
+                "text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026",
+                "start": 0,
+                "end": 111,
+                "id": "C1",
+                "assertion_mode": "asserted",
+                "statement_type": "historical_numeric",
+                "negated": false,
+                "date_context": "self",
+                "subject_context": "self"
+              },
+              {
+                "text": "I oppose accelerating AI adoption",
+                "start": 113,
+                "end": 146,
+                "id": "C2",
+                "assertion_mode": "asserted",
+                "statement_type": "non_quantitative",
+                "negated": false,
+                "date_context": "none",
+                "subject_context": "self"
+              }
+            ],
+            "links": [],
+            "disjunction": [],
+            "coverage": {
+              "model_assessment": "incomplete",
+              "outside_statement_spans": [
+                {
+                  "text": ". ",
+                  "start": 111,
+                  "end": 113
+                },
+                {
+                  "text": "; affordable household bills should come first.",
+                  "start": 146,
+                  "end": 193
+                }
+              ],
+              "completeness_certified": false,
+              "reason": "All source spans retained; semantic completeness requires evaluation/review."
+            },
+            "uncertainties": [
+              "model flagged incomplete/uncertain clause coverage",
+              "spans:end_2"
+            ],
+            "provenance": {
+              "model": "jev-1.14.0",
+              "adapter": "argument-v3-refined",
+              "mode": "raw",
+              "inapplicable_decisions": [
+                "joint_relation_C2:marker"
+              ],
+              "prompt_version": "argument-refined-time-2",
+              "compiler_version": "jev-separated-layers-v3-bounded-ranges",
+              "model_calls": 9,
+              "input_tokens": 41805,
+              "output_tokens": 4078
+            }
+          },
+          "executions": [
+            {
+              "statement_id": "C1",
+              "status": "verified",
+              "reason": "All reviewed readings agree: the claim is supported. APU000072610 2025-11, 2026-11: 0.194 higher 0.189 â€” holds",
+              "resolved_text": "The average price of electricity per kilowatt-hour in U.S. cities increased from November 2025 to November 2026",
+              "source_context": {},
+              "result_id": "C1"
+            },
+            {
+              "statement_id": "C2",
+              "status": "skipped",
+              "reason": "Only asserted historical numerical claims outside OR alternatives can use the factual verifier.",
+              "resolved_text": null,
+              "source_context": {},
+              "result_id": null
+            }
+          ],
+          "relationships": [],
+          "warnings": [
+            "Extraction may omit or misinterpret a claim. Review the extracted statements against your original argument.",
+            "Factual verdicts concern individual claims. Optional statistical context is an in-sample diagnostic; it does not establish the asserted relationship, causation, the asserted relationship's direction or forecast accuracy.",
+            "FRED observations use the current acquisition vintage and may include revisions; user reference dates do not request historical releases."
+          ],
+          "time_context": {
+            "analyzed_at": "2026-12-12T16:55:05.409174Z",
+            "reference_date": "2026-12-12",
+            "time_zone": "UTC",
+            "reference_source": "user_supplied",
+            "week_starts_on": "Monday",
+            "observation_policy": "exact_periods"
+          }
+        },
+        "status": "partial",
+        "error_code": null
+      }
+    ],
+    "citations": [
+      {
+        "id": "source:post",
+        "kind": "source",
+        "source_id": "post",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Alex (debate host): original contribution"
+      },
+      {
+        "id": "claim:post:C1",
+        "kind": "claim",
+        "source_id": "post",
+        "analysis_id": "4db93589-06a2-53f0-bcfe-11950229234a",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "post / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "source:comment_1",
+        "kind": "source",
+        "source_id": "comment_1",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Maya (startup founder): original contribution"
+      },
+      {
+        "id": "claim:comment_1:C1",
+        "kind": "claim",
+        "source_id": "comment_1",
+        "analysis_id": "4690c028-12df-5124-8d82-5b07c260dd07",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "comment_1 / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "claim:comment_1:C2",
+        "kind": "claim",
+        "source_id": "comment_1",
+        "analysis_id": "4690c028-12df-5124-8d82-5b07c260dd07",
+        "statement_id": "C2",
+        "relationship_id": null,
+        "label": "comment_1 / C2: factual execution (may be unresolved)"
+      },
+      {
+        "id": "source:comment_2",
+        "kind": "source",
+        "source_id": "comment_2",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Leo (economist): original contribution"
+      },
+      {
+        "id": "claim:comment_2:C1",
+        "kind": "claim",
+        "source_id": "comment_2",
+        "analysis_id": "cce1dda5-3d2f-5781-9b87-e923b7907821",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "comment_2 / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "claim:comment_2:C2",
+        "kind": "claim",
+        "source_id": "comment_2",
+        "analysis_id": "cce1dda5-3d2f-5781-9b87-e923b7907821",
+        "statement_id": "C2",
+        "relationship_id": null,
+        "label": "comment_2 / C2: factual execution (may be unresolved)"
+      },
+      {
+        "id": "source:comment_3",
+        "kind": "source",
+        "source_id": "comment_3",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Nadia (worker advocate): original contribution"
+      },
+      {
+        "id": "claim:comment_3:C1",
+        "kind": "claim",
+        "source_id": "comment_3",
+        "analysis_id": "d3fea3b0-1219-5e37-b153-44b81b988c9c",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "comment_3 / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "source:comment_4",
+        "kind": "source",
+        "source_id": "comment_4",
+        "analysis_id": null,
+        "statement_id": null,
+        "relationship_id": null,
+        "label": "Owen (household advocate): original contribution"
+      },
+      {
+        "id": "claim:comment_4:C1",
+        "kind": "claim",
+        "source_id": "comment_4",
+        "analysis_id": "c194874a-dea4-539a-902d-b9ec8eec0a09",
+        "statement_id": "C1",
+        "relationship_id": null,
+        "label": "comment_4 / C1: factual execution (may be unresolved)"
+      },
+      {
+        "id": "claim:comment_4:C2",
+        "kind": "claim",
+        "source_id": "comment_4",
+        "analysis_id": "c194874a-dea4-539a-902d-b9ec8eec0a09",
+        "statement_id": "C2",
+        "relationship_id": null,
+        "label": "comment_4 / C2: factual execution (may be unresolved)"
+      }
+    ],
+    "roles": {
+      "support": {
+        "report_version": "case-3",
+        "headline": {
+          "text": "Supporters back accelerating AI adoption to increase productivity alongside low unemployment.",
+          "citation_ids": [
+            "source:post",
+            "source:comment_1",
+            "source:comment_2"
+          ]
+        },
+        "status": "completed",
+        "role": "support",
+        "summary": [
+          {
+            "text": "Supporters favor faster AI adoption to help businesses produce more per hour, proposing retraining programs alongside expansion.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "claim:comment_1:C2",
+              "source:comment_2",
+              "claim:comment_2:C2"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "Data confirm that labor productivity rose in 2026 and unemployment held at 4.0 percent in November, though opponents highlight falling employment and higher electricity prices. The connection between these trends and AI policy was not assessed, and parts of the supporters' statements remain unchecked.",
+            "citation_ids": [
+              "source:comment_1",
+              "claim:comment_1:C1",
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "claim:comment_3:C1",
+              "claim:comment_4:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-16",
+        "error_code": null,
+        "evidence_revision": "61479e5605292d21d90eb7840134ea829b6e28f84bb43779c295b9348b36a6c4",
+        "input_tokens": 13705,
+        "output_tokens": 3370,
+        "semantic_status": "not_evaluated"
+      },
+      "oppose": {
+        "report_version": "case-3",
+        "headline": {
+          "text": "Opponents urge caution on AI to protect jobs and keep household bills down.",
+          "citation_ids": [
+            "source:comment_3",
+            "source:comment_4"
+          ]
+        },
+        "status": "completed",
+        "role": "oppose",
+        "summary": [
+          {
+            "text": "Nadia opposes faster AI adoption to protect workers, pointing to a decline in nonfarm payroll employment from October to November 2026. Owen also opposes acceleration, arguing that affordable household utility bills should come first as city electricity prices rose.",
+            "citation_ids": [
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "source:comment_4",
+              "claim:comment_4:C1",
+              "claim:comment_4:C2"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "Data confirm both the monthly payroll employment drop and the annual rise in electricity prices, but any connection to AI adoption was not assessed. In addition, parts of each speaker's statement remain unchecked.",
+            "citation_ids": [
+              "claim:comment_3:C1",
+              "claim:comment_4:C1",
+              "source:comment_3",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-16",
+        "error_code": null,
+        "evidence_revision": "61479e5605292d21d90eb7840134ea829b6e28f84bb43779c295b9348b36a6c4",
+        "input_tokens": 13704,
+        "output_tokens": 1599,
+        "semantic_status": "not_evaluated"
+      },
+      "arbiter": {
+        "report_version": "case-3",
+        "headline": {
+          "text": "Economic data hold on both sides, but links to AI policy remain unassessed.",
+          "citation_ids": [
+            "claim:comment_1:C1",
+            "claim:comment_2:C1",
+            "claim:comment_3:C1",
+            "claim:comment_4:C1"
+          ]
+        },
+        "status": "completed",
+        "role": "arbiter",
+        "summary": [
+          {
+            "text": "Supporters favor accelerating AI adoption by citing rising labor productivity and low unemployment, while opponents highlight falling payroll employment and rising electricity prices. The two sides emphasize competing priorities, balancing potential efficiency gains against protections for workers and household budgets.",
+            "citation_ids": [
+              "source:post",
+              "source:comment_1",
+              "source:comment_2",
+              "source:comment_3",
+              "source:comment_4"
+            ]
+          }
+        ],
+        "contributions": [],
+        "conclusion": [
+          {
+            "text": "Data confirm all cited figures for productivity, unemployment, payroll employment, and electricity rates. However, the connection between these economic trends and AI adoption has not been assessed, and parts of each speaker's statement remain unchecked.",
+            "citation_ids": [
+              "source:comment_1",
+              "claim:comment_1:C1",
+              "source:comment_2",
+              "claim:comment_2:C1",
+              "source:comment_3",
+              "claim:comment_3:C1",
+              "source:comment_4",
+              "claim:comment_4:C1"
+            ]
+          }
+        ],
+        "model": "gemini-3.8-flash",
+        "prompt_version": "discussion-cases-16",
+        "error_code": null,
+        "evidence_revision": "61479e5605292d21d90eb7840134ea829b6e28f84bb43779c295b9348b36a6c4",
+        "input_tokens": 14426,
+        "output_tokens": 1940,
+        "semantic_status": "not_evaluated"
+      }
+    },
+    "evidence_revision": "61479e5605292d21d90eb7840134ea829b6e28f84bb43779c295b9348b36a6c4",
+    "warnings": [
+      "Supplied author labels identify sources, not authenticated people.",
+      "Classification and expressed stance are model interpretations, not factual verdicts.",
+      "Only exactly bound, self-asserted mentions receive attributed factual checks. Unbound engine outputs remain separate.",
+      "Opinions, reactions, false and unresolved claims remain part of the discussion.",
+      "ERE is optional in-sample statistical context; relationship validity and causation remain unassessed.",
+      "Generated interpretations are fallible. Structural acceptance is not independent semantic validation."
+    ]
+  }
+}

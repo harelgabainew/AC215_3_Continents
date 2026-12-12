@@ -1,5 +1,8 @@
 # The Antagonist: Evidence-Grounded Economic Claim Checking
 
+**December 12 final-submission QA (local candidate):** [requirements review, fresh tests, security refresh and remaining submission work](docs/milestones/ms5/FINAL_QA_2026-12-12.md).
+The AI-economy example and QA fixes are not yet published or deployed.
+
 **December 12 deployment:** the hosted website routes to **GKE**, with API, durable
 Discussion worker, RAG/Chroma and ERE in cluster. Cloud Run remains the image and
 configuration source for GKE releases. Start with the [MS5 engineering record](docs/milestones/ms5/README.md)
@@ -286,15 +289,27 @@ Exported inference files are restored into `artifacts/` and mounted read-only by
 
 ## Setup and installation
 
-The [hosted app](https://the-antagonist-513806.web.app) uses Firebase Hosting and
-the Cloud Run API with allowlisted Google sign-in. The [December 1 release
-record](docs/milestones/ms4/documents/RELEASE_RECORD.md) identifies the deployed
-revision, real-provider checks and remaining limits.
+The [hosted app](https://the-antagonist-513806.web.app) uses Firebase Hosting,
+Google sign-in and the GKE API. Public sign-in still requires a verified Google
+account; public access does not make saved jobs public. See the
+[release automation runbook](infra/runbooks/ms5-release-automation.md) for the
+current deployment. The [December 1 release record](docs/milestones/ms4/documents/RELEASE_RECORD.md)
+preserves the earlier Cloud Run deployment evidence.
 
-The steps below start the **full MS4 local application**: Claim, pasted Discussion,
+**Credential-free start:** install Docker, uv and just, then run `just up` or
+`just ms4-up`. Both default to a labelled offline demonstration at
+`http://127.0.0.1:5175/app`, with bundled Claim/Discussion examples, cached evidence,
+saved reports and automatic smoke checks. No `.env`, FRED/Jev keys, Google
+credentials or reranker download is required. Initial image/dependency builds
+need network access; with cached images, set `ANTAGONIST_BUILD=false` for a
+network-free restart. The API container has no external network route.
+See [offline scope and provenance](demo/offline/README.md).
+
+The steps below are for **live-provider mode**: set `ANTAGONIST_MODE=live`
+explicitly in `.env` or your shell. They start Claim, pasted Discussion,
 both durable workers, recovery, reports, ERE v3 context and shadow reranking.
-The base `docker compose up` / `just up` commands remain scoped diagnostic paths;
-they do not enable this full workflow.
+In live mode, `just up` and direct `docker compose up` remain base-stack diagnostics;
+`just ms4-up` enables the full workflow. A failed live request never falls back to fixtures.
 
 The separate [Sites preview](https://evidence-forum-antagonist.harelgabai.chatgpt.site)
 uses a temporary connection to Harel's local stack.
@@ -389,10 +404,11 @@ Reopen the terminal after installation. With the credentials and model restored,
 routine startup is one command:
 
 ```powershell
+$env:ANTAGONIST_MODE = 'live'
 just ms4-up
 ```
 
-It builds and waits for the healthchecked services, then starts and checks the
+It builds and waits for the healthchecked services, then starts the
 Claim polling process. The Claim worker has no heartbeat healthcheck, so a running
 process alone is not described as proof of successful analysis. Existing volumes
 and jobs are retained. The first start can take several minutes to download
@@ -471,8 +487,8 @@ Reopen your terminal after installation; restart VS Code if it still cannot find
 
 | Command | Action |
 |---|---|
-| `just ms4-up` | Build and start the complete MS4 application |
-| `just up` | Start only the scoped base stack, without durable workers |
+| `just ms4-up` | Offline demo; full provider stack with `ANTAGONIST_MODE=live` |
+| `just up` | Offline demo; scoped base stack with `ANTAGONIST_MODE=live` |
 | `just ms4-status` | Show full application services and the ingestion job |
 | `just ms4-logs` | Show full application logs |
 | `just test` | Run every offline backend test lane (API, RAG, model export, offline ERE, ERE service and ERE pipeline steps), then the frontend build checks |

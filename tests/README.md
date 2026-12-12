@@ -1,5 +1,12 @@
 # Tests
 
+**Offline reviewer boot:** `just up` / `just ms4-up` now default to bundled
+examples without provider keys. Startup runs real HTTP/worker/persistence smoke
+checks. CI's `frontend-integration` job also boots this stack and runs desktop/mobile
+example/history checks with `OFFLINE_DEMO=1`. These checks use cached receipts;
+`tests/e2e` live-provider checks remain separate, opt-in and are not model-quality
+proof. See [scope/provenance](../demo/offline/README.md).
+
 **December 12 MS5:** backend line coverage is enforced at **70%**; browser/proxy/API
 integration runs on every PR. The separate Vertex reranker training and publication
 suite runs as `reranker-pipeline` in an offline, locked CPU image (72 tests at the

@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-12",
+  "status": "uncommitted_local_candidate",
+  "base_commit": "00094b1e746faf21abee816003dd487b24a7db64",
+  "remote_ci_run": false,
+  "application_deployed": false,
+  "tests": [
+    {
+      "check": "api",
+      "passed": 5716,
+      "skipped": 0,
+      "command": "docker run --rm --network none antagonist-ms4-closure-api:final python scripts/test_lanes.py run api",
+      "local_log": "api-final.log",
+      "log_sha256": "d6447592c0f0afbe6067a4473f69d929ad22797d842abb56f799ca1f93a4a913"
+    },
+    {
+      "check": "frontend-unit-and-build",
+      "passed": 233,
+      "skipped": 0,
+      "command": "OFFLINE_PORT=5187 just ms4-up (Docker WEB_GATE=full)",
+      "local_log": "offline-final.log",
+      "log_sha256": "2452fcf0cd8fc751d41f864bc9629a2f4e93e50406e495cde485a12ecb39a599"
+    },
+    {
+      "check": "browser-regression",
+      "passed": 156,
+      "skipped": 6,
+      "command": "docker run --rm --init --ipc=host antagonist-ms4-closure-browser:final",
+      "local_log": "browser-final.log",
+      "log_sha256": "18233a4dd6acaf2074f632854669dc51bee8e4ec56e463e8c743771c6250ff45"
+    },
+    {
+      "check": "offline-browser",
+      "passed": 2,
+      "skipped": 0,
+      "command": "OFFLINE_DEMO=1 PLAYWRIGHT_BASE_URL=http://web:8080 playwright test tests/e2e/offline-demo.spec.mjs --workers=1 --retries=0",
+      "local_log": "offline-browser-confirmed.log",
+      "log_sha256": "355a8dc410c87a8811675b54ef91b4f15b1b57d45f03e015dbaee004cc9d7323"
+    },
+    {
+      "check": "gke-resource-graph",
+      "passed": 25,
+      "skipped": 0,
+      "command": "npm test (infra/gke-apps/pulumi)",
+      "local_log": "gke-tests-2.log",
+      "log_sha256": "4740d1d154cdca0faca1ac55c470234409fad8057e03af52fedffce337e3a3d0"
+    },
+    {
+      "check": "ci-workflows",
+      "passed": 45,
+      "skipped": 0,
+      "command": "pytest tests/unit/test_ci_workflows.py tests/unit/test_ms5_release_automation.py",
+      "local_log": "ci-final.log",
+      "log_sha256": "6ba08ea505c6048ba23285cb4fd9e3dc1850a87d533eb3914a9db60213c7a9af"
+    },
+    {
+      "check": "security-and-confidence",
+      "passed": 110,
+      "skipped": 0,
+      "command": "pytest tests/unit/test_api_rate_limit.py tests/unit/test_api_auth.py tests/unit/test_saved_history_firestore.py tests/unit/test_jev_confidence_policy.py",
+      "local_log": "final-targeted.log",
+      "log_sha256": "bfddadb540ae43698eb38cbfb13938efeb6cb8ae5c21dfaefbbcc2f7b28daa29"
+    }
+  ],
+  "offline": {
+    "clean_source_boot": true,
+    "provider_credentials_required": false,
+    "runtime_provider_network": false,
+    "initial_image_build_requires_downloads": true,
+    "uses_cached_receipts_not_embedding_inference": true,
+    "restart_receipt": {
+      "restart_persistence": "passed",
+      "payload_hashes": {
+        "claim": "4de20e878a83175aeb3098d221c245b406c16375d4d9fe04f3626def59ee942b",
+        "discussion": "243f9b4091f2f6baca5bf7f7b3d49f846eb7677121d6cedadb0f79dab04d1aee"
+      },
+      "isolation": "provider_credentials_absent; outbound_connection_blocked"
+    }
+  },
+  "cloud": {
+    "gke_alerts_deployed": false,
+    "notification_delivery_tested": false,
+    "blocker": "Pulumi preview: secretmanager.versions.access denied",
+    "anonymous_api_checks": {
+      "api_origin": "https://antagonist-gke.endpoints.the-antagonist-513806.cloud.goog",
+      "anonymous_history": 401,
+      "anonymous_claim": 401
+    }
+  },
+  "confidence": {
+    "default_min_probability": 0.65,
+    "threshold_changed": false,
+    "new_statistical_calibration_claimed": false
+  },
+  "application_source_sha256": {
+    ".github/workflows/test.yml": "3f10d7529b4a0b08e212f565eb6e0d1a84d59fd3f6b4a1c82ccb21ddf56079ad",
+    "apps/web/api/client.ts": "8e897a2a957731bd57ed7492bda4a9efc2d9a835648e3ada880dbe9b36b9a20d",
+    "apps/web/api/contracts.ts": "d9cbd2011fbd04bd090a87212629ebbd660623fac8bd7f6746f4f7cb884c9fbd",
+    "apps/web/api/discussion-client.ts": "82a29d0ee387a4ea68638db8bc5fc260e9e5e06d4eba22ff92a96a2530eec6b7",
+    "apps/web/api/runtime-config.ts": "94729ea0e49ae6f9052b314c6e0557efb10e79373338c2e33c28e77a247b389a",
+    "apps/web/api/session.ts": "883ea47c587d64b56cc767c347cb7dd73c827ae82699d1c91b3d35e00a5e398f",
+    "apps/web/api/submission-key.ts": "2c89c6ea9e6c6a2dbf847d70ea5aeeb4c8bf9e64745cec53b1f8cae8622246a2",
+    "apps/web/features/auth/AuthGate.tsx": "8bba472321b4248d9aaba4d2807c984425dc44ac39cd455ec1cd62ecf01c6468",
+    "apps/web/features/input/AuthorAvatar.tsx": "546b790e42e0069ce6c0945f44e71a01504d91acc7d198990e927a3bdbb6565a",
+    "apps/web/features/input/DiscussionImport.tsx": "10ad93ce30cb7ef414d109b5c0adc88a35f363e540144a6cf60216c4f8eb9741",
+    "apps/web/state/use-preparation.ts": "ccb7c5560a3922bf31a78f6c1894d8347d82ad7c6283004f5438988f718bc9b0",
+    "compose.discussion.yaml": "8b84c0ec0be44bf7b4bd668221d516f2887f572d2515c7b153167e9610cdf0b4",
+    "compose.offline.yaml": "e88ecf5ad5353c4d987bddc58f3097bc4f59a0614a6790e05a6aaab1e19e3481",
+    "compose.yaml": "928776d43da4c34437a48ced1694a1bc6276df8db1e95f184a8c89dada2a0e4c",
+    "demo/offline/app.py": "55ccd9975a9a31c11d199f83926d1f77a6100c24834d9cfadf160b23d5e0b93e",
+    "demo/offline/smoke.py": "e1126010c4e6aecb38f531d713459239ac1ec5438e17ecc8ef005db0debe989b",
+    "infra/gke-apps/pulumi/Pulumi.dev.yaml": "c8ced82921c01122dd9233eda981a29fc54eaa2ccf958aaffbab8b36f5158a68",
+    "infra/gke-apps/pulumi/index.js": "b955a1ce3b17e7f95c4bc32d8208c4c31a7e1fffee444247a3d75358ab2e6a64",
+    "infra/gke-apps/pulumi/monitoring.js": "699c021ff47d731256b790c9e7f5b70df43ce2f518780b98599e42c0be07b8cc",
+    "infra/gke-apps/pulumi/tests/helpers.js": "8cfd79e38d30780a799c13c7a4b6a2dc6028712850466e541588b49b84672a7c",
+    "infra/gke-apps/pulumi/tests/index.test.js": "682b0e9d2b3ffc25075e0e50dc5ef094fe4cc1005a01a8da2f568762ee611cb6",
+    "ml/src/antagonist_ml/inference/argument_context.py": "0ff717b1d3befaf4b0bbdeed854d3c36413e345412f9c2788e0957da5b34b8f8",
+    "ml/src/antagonist_ml/inference/argument_extraction.py": "39ae4245450949c781979c0240a0bea30f10f5d5ef01eea302ebe30cfec80a43",
+    "ml/src/antagonist_ml/inference/confidence.py": "a295fcc2231178111259ac227f7318220610645bd8be7506c268a912b4f2e65d",
+    "ml/src/antagonist_ml/inference/discussion_classification.py": "89d1cb92547c662c7308698df3e8af42022b9a0420d36be2ce44f31e33fa0839",
+    "ml/src/antagonist_ml/inference/grounding_compiler.py": "c90a14156e2ca6e6c3946788862724bdb37803b508a1e2b0879d9449d31ebb2e",
+    "ml/src/antagonist_ml/inference/jev_grounding.py": "7d7cc2f4d751f6f244bb61f9a22c12d9b0a70012c93fe0c9f5393bf7660857a8",
+    "ml/src/antagonist_ml/inference/preparation.py": "f2ccff9f5d7c4bcb648cf46a006c0d1ddf33f203976bb7396c20b3f9af6e1c6e",
+    "packages/contracts/src/antagonist_contracts/discussion.py": "154d3cdebaa711771feb094af4028aa36b4e130d3e7660cf68bab449608b39c6",
+    "scripts/start_app.py": "d074b28190948563af3fb33cb6c01a30464dc37f2bb62b2e8914220363b818da",
+    "services/api/src/antagonist_api/discussion/case_prompt.py": "ddf1d3c64eaa026f7c2b60ff41bc94ac8a93ee7c7598efc027f710130b3c41f1",
+    "services/api/src/antagonist_api/discussion/cases.py": "4739420132b47ab7371c6f1eed4fcbbd3896e94bfc599a7078fac06b04c1331d",
+    "services/api/src/antagonist_api/discussion/engine.py": "2539bf9ed5b48ae48472cfc2c8360749ed8e31be0fb3b0bc7a74c4c2e0b8b365",
+    "services/api/src/antagonist_api/discussion/generation.py": "a99ddf3d08485e8a3232e11a2b0d08582dc5f7463b4437334f28aa7872d0223b",
+    "services/api/src/antagonist_api/jobs/versioning.py": "659028f7e65315333bbd93fe79d5864b7fb0f37081af1c9991456437820f7f48",
+    "services/api/src/antagonist_api/main.py": "8c48ad3afd4d5b1001a24610f7a09c4b21246447cf890d35bc971eba37fd4003",
+    "services/api/src/antagonist_api/orchestration/argument_pipeline.py": "fbff729fffd3f13e568a772dff2ab40f3fe0b257ef5b5bebd83377ce0debd42a",
+    "services/api/src/antagonist_api/preparation/runtime.py": "8c7e524717678cf1dda90cb1cbeaa999ad192101fc516a4e4581e374ad4abd0d",
+    "services/api/src/antagonist_api/rate_limit.py": "07cbc9f3d86e4ba29e7cee6aceb21a2b277d0bfd0766560bfff19579ce8b7cb1"
+  },
+  "offline_browser_spec_sha256": "5bab1be32ef3d51ba8e4aae82f30e92f85a986d132a46eb39204059716829497",
+  "notes": [
+    "Counts overlap and must not be summed.",
+    "Six default browser skips: four live-provider cases and two offline cases run separately.",
+    "Firestore adapter verification used a controlled transport, not live GCP.",
+    "GKE definitions passed mock resource tests but preview and deployment remain blocked."
+  ]
+}

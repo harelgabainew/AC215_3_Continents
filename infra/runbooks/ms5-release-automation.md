@@ -79,6 +79,13 @@ global pointer or roll back Cloud Run.
 
 ## Recovery and evidence
 
+- OS package refresh: API, RAG, ERE and ML Dockerfiles declare
+  `OS_SECURITY_REFRESH` before their `apt-get upgrade` layer. Bump its default
+  after a security review so cached builds actually acquire current fixes; an
+  unchanged upgrade command can reuse old packages. Rebuild, run the runtime
+  packaging audit and `scripts/check_runtime_security.py`, then run affected
+  tests. Record remaining unfixable findings. Use the normal gated release and
+  check deployed package versions; rebuilding locally does not patch GKE.
 - Application rollback: revert the faulty commit on main, then use full CI and
   normal deployment. Do not bypass the current-main guard with an old run.
   Temporary Kubernetes rollbacks must be reconciled with source/Pulumi afterward.

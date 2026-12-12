@@ -53,7 +53,7 @@ jobs:
               - '!**/*.md'
               - '!**/*.ipynb'
             backend-shared:
-              - '{ml,packages/contracts,configs}/**'
+              - '{ml,packages/contracts,configs,demo}/**'
               - '!**/*.md'
               - '!**/*.ipynb'
             backend-tests:
@@ -441,6 +441,23 @@ jobs:
           docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml logs --no-color > artifacts/frontend-integration/containers.log
           docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml cp browser:/app/apps/web/playwright-report artifacts/frontend-integration/ || true
           docker compose -p antagonist-frontend-check -f tests/frontend_integration/compose.yaml cp browser:/app/apps/web/test-results artifacts/frontend-integration/ || true
+      - name: Credential-free offline startup and durable report smoke
+        env:
+          ANTAGONIST_MODE: offline
+          WEB_GATE: build
+        run: python3 scripts/start_app.py
+      - name: Offline examples and saved history in desktop and mobile browsers
+        run: >-
+          docker run --rm --init --ipc=host --network antagonist-offline_browser
+          -e PLAYWRIGHT_BASE_URL=http://web:8080 -e OFFLINE_DEMO=1
+          antagonist-frontend-check-browser
+          npx playwright test tests/e2e/offline-demo.spec.mjs --workers=1
+      - name: Collect offline startup logs
+        if: always()
+        run: |
+          mkdir -p artifacts/frontend-integration
+          docker compose -f compose.offline.yaml logs --no-color > artifacts/frontend-integration/offline.log
+          docker compose -f compose.offline.yaml down
       - uses: actions/upload-artifact@v4
         if: always()
         with:

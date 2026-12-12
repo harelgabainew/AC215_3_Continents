@@ -9,6 +9,38 @@ const HOST = "antagonist-gke.endpoints.test-project.cloud.goog";
 const DEPLOYMENT = "kubernetes:apps/v1:Deployment";
 const envOf = (deployment) => Object.fromEntries(deployment.spec.template.spec.containers[0].env.map((e) => [e.name, e.value ?? e.valueFrom]));
 
+test("GKE alerts follow the actual queue and container logs with selected channels", async () => {
+    const channel = "projects/test-project/notificationChannels/test";
+    const { input, byType, outputs } = await loadStack({
+        "antagonist-gke-apps:alertsEnabled": true,
+        "antagonist-gke-apps:notificationChannels": [channel],
+    });
+    assert.equal(byType("gcp:monitoring/alertPolicy:AlertPolicy").length, 2);
+    const delay = input("gke-dispatch-delay");
+    assert.equal(delay.enabled, true);
+    assert.deepEqual(delay.notificationChannels, [channel]);
+    assert.match(delay.conditions[0].conditionThreshold.filter, /queue_id="antagonist-gke-discussion"/);
+    assert.equal(delay.conditions[0].conditionThreshold.thresholdValue, 300000);
+    const error = input("gke-service-errors");
+    const filter = error.conditions[0].conditionMatchedLog.filter;
+    assert.match(filter, /resource.type="k8s_container"/);
+    assert.match(filter, /cluster_name="antagonist-gke"/);
+    assert.match(filter, /namespace_name="antagonist"/);
+    assert.doesNotMatch(filter, /cloud_run_revision/);
+    assert.equal(error.alertStrategy.notificationRateLimit.period, "300s");
+    assert.equal(outputs.alertPolicies.length, 2);
+    const env = envOf(input("api", DEPLOYMENT));
+    assert.equal(env.API_RATE_LIMIT_ENABLED, "true");
+    assert.equal(env.API_PROXY_HOPS, "2");
+    assert.equal(env.UVICORN_PROXY_HEADERS, "false");
+});
+
+test("enabled alerts cannot silently have no recipient", () => {
+    const { createMonitoring } = require("../monitoring");
+    assert.throws(() => createMonitoring({project: "test-project", settings: {enabled: true, channels: []}}), /notificationChannels/);
+    assert.throws(() => createMonitoring({project: "test-project", settings: {enabled: true, channels: ["projects/other/notificationChannels/x"]}}), /notificationChannels/);
+});
+
 test("planEnv replaces and appends overrides and separates secret references", () => {
     const plan = planEnv(
         [

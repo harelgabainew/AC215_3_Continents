@@ -4,6 +4,7 @@ import type {
   ClaimSpec as WireClaimSpec,
 } from './generated/analysis_response.ts';
 import { validEREAssessment } from './ere-contract.ts';
+import { isOfflineSession } from './session.ts';
 export type {
   Calculation,
   Observation,
@@ -25,7 +26,7 @@ export type LiveAnalysis = Omit<
   'claim_results' | 'schema_version' | 'execution_mode' | 'warnings'
 > & {
   schema_version: '0.10.0';
-  execution_mode: 'live';
+  execution_mode: 'live' | 'fixture';
   claim_results: ClaimResult[];
   warnings: string[];
 };
@@ -131,7 +132,10 @@ export function isLiveAnalysis(value: unknown): value is LiveAnalysis {
   if (
     !record(value) ||
     value.schema_version !== '0.10.0' ||
-    value.execution_mode !== 'live' ||
+    !(
+      value.execution_mode === 'live' ||
+      (isOfflineSession() && value.execution_mode === 'fixture')
+    ) ||
     !string(value.analysis_id) ||
     !value.analysis_id.trim() ||
     !string(value.submitted_text) ||

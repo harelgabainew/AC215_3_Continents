@@ -3,6 +3,7 @@
 from . import jev_questions as semantic
 from .argument_context import reviewed_mentions
 from .argument_prompts import choice, picked
+from .confidence import minimum_probability
 from .grounding_compiler import compile_frame, decode, eligibility
 
 
@@ -46,7 +47,7 @@ def ground(query, candidates, context, argument, node, resolved, call):
     }
     b = call(second, "calculation")
     role = picked(b, second).get("comparison_target")
-    if role and role["probability"] < 0.65:
+    if role and role["probability"] < minimum_probability():
         q = choice(
             "Identify the TARGET operand described by higher/lower/unchanged, using the claim and resolved source periods. In rose/fell FROM A TO B, or rose/fell BETWEEN A AND B, the target is B (second mention). In A was lower/higher THAN B the target is A (first mention). For a cross-series comparison X below Y, the target is X (first metric). Equal comparisons may use either with consistent assembly. For a one-period threshold there is no comparison target.",
             {

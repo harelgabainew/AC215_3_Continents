@@ -10,6 +10,43 @@
   gap: 18px;
   min-width: 0;
 }
+.discussion-example {
+  padding: 4px 2px 0;
+  color: var(--ink-soft);
+}
+.discussion-example .discussion-example-kicker {
+  margin: 0 0 6px;
+  color: var(--meta);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.discussion-example h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.25;
+}
+.discussion-example p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.discussion-example ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.discussion-example li {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  font-size: 0.75rem;
+}
 /*
  * Chat field (features/input/ChatPasteBox) inside the shared compose box
  * (composer.css): the textarea on top, a mirror of its text underneath. Both

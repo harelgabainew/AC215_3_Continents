@@ -1,5 +1,18 @@
 # Documentation index
 
+**December 12 MS4 review closure:** [local fixes, tests and cloud blocker](milestones/ms5/MS4_REVIEW_CLOSURE_2026-12-12.md).
+Includes [offline startup](../demo/offline/README.md), [confidence/security](engineering/ms4-review-safeguards.md)
+and [GKE alert operations](../infra/runbooks/gke-alerts.md).
+
+**December 12 MS2 feedback review:** [submitted-commit comparison and lessons for MS5](milestones/ms5/MS2_FEEDBACK_REVIEW_2026-12-12.md).
+Separates addressed feedback from unverified presentation and submission follow-through.
+
+**December 12 final-submission QA:** [course requirements, test results, container fix and submission checklist](milestones/ms5/FINAL_QA_2026-12-12.md).
+Local candidate; distinguishes deployed main from pending changes and unverified deliverables.
+
+**December 12 local AI-economy example:** [four perspectives, source checks and presentation guide](engineering/ai-economy-demo-2026-12-12.md).
+Includes a small correction separating speaker stance from proposition-level uncertainty.
+
 **December 12 public access follow-up:** [access policy, missing-report explanation and demo comparison](engineering/public-access-discussion-2026-12-12.md).
 
 **December 12 UI integration:** [scope, compatibility fixes and local verification](engineering/ui-integration-2026-12-12.md)

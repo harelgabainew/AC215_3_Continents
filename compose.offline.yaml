@@ -1,0 +1,39 @@
+name: antagonist-offline
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+      target: offline
+    environment:
+      ANTAGONIST_MODE: offline
+      OFFLINE_SQLITE_PATH: /data/offline.sqlite3
+      CLAIM_ASSESSMENT_ENABLED: 'true'
+      JEV_MIN_PROBABILITY: ${JEV_MIN_PROBABILITY:-0.65}
+    volumes:
+      - offline-data:/data
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: runtime
+      args:
+        WEB_GATE: ${WEB_GATE:-full}
+    ports: ['127.0.0.1:${OFFLINE_PORT:-5175}:8080']
+    networks: [default, browser]
+    volumes:
+      - ./demo/offline/app-config.json:/usr/share/nginx/html/app-config.json:ro
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  offline-data:
+networks:
+  browser: {}
+  default:
+    internal: true

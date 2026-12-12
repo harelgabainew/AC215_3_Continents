@@ -36,6 +36,9 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
   const sent = await capture(page);
   const form = await open(page);
   await expect(
+    form.getByRole('complementary', { name: 'About this example' }),
+  ).toBeVisible();
+  await expect(
     page.getByRole('button', { name: 'Enter separately' }),
   ).toHaveCount(0);
   await form
@@ -44,6 +47,9 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
       'Alice: Prices rose.\nA second paragraph.\n\nBob: I disagree ðŸ˜Š.\n\nAlice: Why?',
     );
   await expect(form.locator('.paste-box')).toContainText('3 contributions');
+  await expect(
+    form.getByRole('complementary', { name: 'About this example' }),
+  ).toHaveCount(0);
   await expect(
     form.getByRole('button', { name: 'Review comments' }),
   ).toHaveCount(0);
@@ -120,10 +126,14 @@ test('editing a saved comments-only discussion keeps every source', async ({
   await expect.poll(() => sent.length).toBe(2);
   expect(sent[1]).toMatchObject({
     suggest_focus: false,
-    main_post: { id: 'post', author: 'Post author' },
+    main_post: { id: 'post', author: 'Alex (debate host)' },
     focus: { source_id: 'post' },
   });
-  expect(sent[1].comments).toHaveLength(2);
+  expect(sent[1].comments).toHaveLength(4);
+  expect(sent[1].reference_date).toBe('2026-12-12');
+  await expect(
+    form.getByRole('complementary', { name: 'About this example' }),
+  ).toBeVisible();
 });
 
 test('the contribution warning appears only above the limit', async ({
@@ -166,8 +176,15 @@ test('the box draws a chat while typing and never changes the text', async ({
   const box = form.getByLabel('Paste the post and comments');
   const bubbles = form.locator('.chat-bubble');
   // The example discussion is there by default.
-  await expect(box).toContainText('Participant B:');
-  await expect(bubbles).toHaveCount(3);
+  await expect(box).toContainText('Owen (household advocate):');
+  await expect(bubbles).toHaveCount(5);
+  await expect(form.locator('.chat-avatar')).toHaveText([
+    'AH',
+    'MF',
+    'LE',
+    'NA',
+    'OA',
+  ]);
   // Emptied: the placeholder is drawn as a faded chat.
   await box.fill('');
   await expect(form.locator('.paste-box.is-empty .chat-bubble')).toHaveCount(3);
@@ -221,8 +238,16 @@ test('the example is editable text and token overflow is stopped before any job'
   const form = await open(page);
   await form.getByRole('button', { name: 'Load example', exact: true }).click();
   const box = form.getByLabel('Paste the post and comments');
-  await expect(box).toContainText('Participant B:');
-  await expect(form.locator('.chat-bubble')).toHaveCount(3);
+  await expect(box).toContainText('Owen (household advocate):');
+  await expect(form.locator('.chat-bubble')).toHaveCount(5);
+  await expect(
+    form.getByRole('complementary', { name: 'About this example' }),
+  ).toContainText('fictional');
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
   await page.screenshot({
     path: test.info().outputPath('paste-input.png'),
     fullPage: true,

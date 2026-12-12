@@ -35,7 +35,7 @@ def configuration():
     from antagonist_contracts import assessment as assessment_contracts
     from antagonist_contracts import models
     from antagonist_contracts import preparation as contracts
-    from antagonist_ml.inference import check_periods, preparation
+    from antagonist_ml.inference import check_periods, confidence, preparation
 
     from .. import observations
     from ..orchestration import (
@@ -58,6 +58,7 @@ def configuration():
             for m in (
                 models,
                 check_periods,
+                confidence,
                 orchestration,
                 argument_gate,
                 argument_pipeline,
@@ -81,6 +82,7 @@ def configuration():
                 "DISCUSSION_GENERATION_PROVIDER",
                 "DISCUSSION_GENERATION_MODEL",
                 "JEV_MODEL",
+                "JEV_MIN_PROBABILITY",
                 "DISCUSSION_GENERATION_MAX_OUTPUT_TOKENS",
                 "DISCUSSION_GENERATION_CONTEXT_TOKENS",
                 "ERE_API_URL",

@@ -157,7 +157,15 @@ class ArgumentPipeline:
                     # A later deadline must not discard already completed facts.
                     # Remaining statements receive their own unavailable result.
                     check_budget()
-                    if (
+                    routing_fields = {node["id"] + "_" + name for name in ("type", "mode", "negated")}
+                    uncertain_routing = any(
+                        issue.partition(":")[2] in routing_fields
+                        for issue in raw.get("uncertainties", [])
+                    )
+                    if uncertain_routing:
+                        issue_code = "classification_uncertain"
+                        record["reason"] = "The statement's factual type or assertion scope is uncertain. Clarify what is being asserted before verification."
+                    elif (
                         node["assertion_mode"] != "asserted"
                         or node["statement_type"] != "historical_numeric"
                         or node["id"] in raw["disjunction"]

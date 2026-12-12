@@ -13,6 +13,7 @@ export interface FirebaseWebConfig {
 }
 
 export interface RuntimeConfig {
+  offline?: boolean;
   /** '' means same-origin `/api/v1/...`. */
   apiBaseUrl: string;
   firebase: FirebaseWebConfig | null;
@@ -80,9 +81,16 @@ function parseFirebase(value: unknown): FirebaseWebConfig | null {
 export function parseRuntimeConfig(value: unknown): RuntimeConfig {
   if (!isRecord(value))
     throw new RuntimeConfigError('The configuration must be a JSON object.');
+  if (value.offline !== undefined && typeof value.offline !== 'boolean')
+    throw new RuntimeConfigError('offline must be a boolean.');
+  if (value.offline && (value.firebase || value.apiBaseUrl))
+    throw new RuntimeConfigError(
+      'Offline examples require a local same-origin API without Firebase.',
+    );
   return {
     apiBaseUrl: parseApiBaseUrl(value.apiBaseUrl),
     firebase: parseFirebase(value.firebase),
+    ...(value.offline ? { offline: true } : {}),
   };
 }
 

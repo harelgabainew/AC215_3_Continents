@@ -19,7 +19,7 @@ export default function AuthorAvatar({
   name: string;
   main?: boolean;
 }) {
-  const words = name.trim().split(/\s+/).filter(Boolean);
+  const words = name.match(/[\p{L}\p{N}]+/gu) ?? [];
   const final = words.length > 1 ? (words.at(-1) ?? '') : '';
   // "Participant A" reads better as "A" than as initials shared with "Post author".
   const initials =

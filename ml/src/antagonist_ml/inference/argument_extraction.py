@@ -3,6 +3,7 @@
 from antagonist_contracts.argument import Argument
 
 from . import argument_prompts as v1
+from .confidence import minimum_probability
 
 MODEL = v1.MODEL
 ADAPTER = "argument-v3-refined"
@@ -31,7 +32,7 @@ def extract(text, call, *, context=None):
     def ask(request, tag, *, incoming_relation=False):
         decisions = v1.picked(call(request, tag), request)
         for key, decision in decisions.items():
-            if decision["probability"] >= 0.65:
+            if decision["probability"] >= minimum_probability():
                 continue
             # envelope() does not consume a marker when no incoming link exists.
             # Do not let that unused answer block an unrelated, explicit link.
@@ -40,7 +41,7 @@ def extract(text, call, *, context=None):
                 incoming_relation
                 and key == "marker"
                 and decisions["link"]["choice"] == "none"
-                and decisions["link"]["probability"] >= 0.65
+                and decisions["link"]["probability"] >= minimum_probability()
             ):
                 inapplicable_decisions.append(tag + ":" + key)
             else:

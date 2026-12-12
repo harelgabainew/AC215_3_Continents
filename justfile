@@ -11,26 +11,23 @@ default:
 build:
     docker compose build
 
-# Start the scoped legacy/base stack (no durable workers); use ms4-up for MS4.
+# Start the credential-free offline demo; ANTAGONIST_MODE=live selects the base stack.
 up:
-    docker compose up --build -d --wait --wait-timeout 600
+    uv run --no-project --python 3.13 python scripts/start_app.py --scope base
 
-# Full MS4 application: matching API/workers, ERE v3 and shadow reranking.
-# One-time prerequisites: .env keys/project/model/ADC and released model files.
+# Offline demo by default; ANTAGONIST_MODE=live selects the full MS4 provider stack.
 ms4-up:
-    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere up --build -d --wait --wait-timeout 600 api web discussion_worker ere
-    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere up --build -d --no-deps claim_preparation_worker
-    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere exec -T claim_preparation_worker python -c "from pathlib import Path; assert b'antagonist_api.preparation.runtime' in Path('/proc/1/cmdline').read_bytes(); print('Claim polling process is running (no heartbeat healthcheck).')"
+    uv run --no-project --python 3.13 python scripts/start_app.py
 
 ms4-status:
-    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere ps -a
+    uv run --no-project --python 3.13 python scripts/start_app.py --action status
 
 ms4-logs:
-    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere logs --tail 50
+    uv run --no-project --python 3.13 python scripts/start_app.py --action logs
 
 # Preserve all named volumes and saved jobs.
 ms4-down:
-    docker compose -f compose.yaml -f compose.discussion.yaml -f compose.vertex.yaml -f compose.preparation.yaml -f compose.preparation.vertex.yaml -f compose.ms4.yaml --profile discussion --profile preparation --profile ere down
+    uv run --no-project --python 3.13 python scripts/start_app.py --action down
 
 # Render and validate the full profile with placeholders, without provider calls.
 check-ms4-compose:
@@ -38,15 +35,15 @@ check-ms4-compose:
 
 # Stop the application, keeping the saved index and model cache.
 down:
-    docker compose down
+    uv run --no-project --python 3.13 python scripts/start_app.py --scope base --action down
 
 # Show running services and the completed ingestion job.
 status:
-    docker compose ps -a
+    uv run --no-project --python 3.13 python scripts/start_app.py --scope base --action status
 
 # Show the latest 50 log lines from each service.
 logs:
-    docker compose logs --tail 50
+    uv run --no-project --python 3.13 python scripts/start_app.py --scope base --action logs
 
 # Run the API, contract, grounding and verifier tests in Docker.
 test-api:
@@ -93,7 +90,7 @@ check-all: lint test-lanes check-ms4-compose test test-infra
 
 # Check the running application against real Jev/RAG/FRED argument analysis; requires uv.
 smoke:
-    uv run --project services/api --locked python scripts/smoke_test.py
+    uv run --no-project --python 3.13 python scripts/start_app.py --action smoke
 
 # Opt-in durable local Discussion. Stores jobs in a named SQLite volume.
 discussion-up:

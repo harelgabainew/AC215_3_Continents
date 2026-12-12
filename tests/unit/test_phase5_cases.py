@@ -8,7 +8,11 @@ from pydantic import ValidationError
 
 from antagonist_api.discussion.cases import build_coverage
 from antagonist_api.discussion.engine import assemble_records
-from antagonist_api.discussion.generation import generate_role, messages_for
+from antagonist_api.discussion.generation import (
+    evidence_view,
+    generate_role,
+    messages_for,
+)
 from antagonist_contracts.cases import CoverageMetric
 from antagonist_contracts.discussion import DiscussionRequest, DiscussionResult
 from tests.unit.test_discussion_domain import Control, Generator
@@ -62,6 +66,54 @@ def test_mixed_counts_only_assigned_points_and_unknown_keeps_context(monkeypatch
     assert metrics["discussion.checks.SUPPORTED"].denominator == 6
     source.mentions[1].endorsement = "rejected"
     assert build_coverage(record).memberships[1].sides == ["support"]
+
+
+@pytest.mark.parametrize("stance, side", [("supports", "support"), ("refutes", "oppose")])
+@pytest.mark.parametrize("issue", [
+    "attributes:stance_1: low_selected_probability",
+    "a:C1:stance: model_selected_unclear",
+])
+def test_sentence_stance_uncertainty_does_not_erase_speaker_position(monkeypatch, stance, side, issue):
+    record = case_record(monkeypatch)
+    source = record.sources[1]
+    source.classification.stance = stance
+    source.classification.status = "partial"
+    source.classification.uncertainties = [issue]
+    before = source.model_dump()
+    member = build_coverage(record).memberships[1]
+    assert member.stance == stance and member.sides == [side]
+    view = evidence_view(record)["sources"][1]
+    assert view["writing_scope"]["stance_interpretation"] == stance
+    assert view["mentions"][0]["stance_interpretation"] == "uncertain"
+    assert source.model_dump() == before
+
+
+@pytest.mark.parametrize("issue", [
+    "classification:stance: low_selected_probability",
+    "stance: model_selected_unclear",
+    "unknown_stage:stance: new_uncertainty",
+])
+def test_source_stance_uncertainty_still_withholds_case_assignment(monkeypatch, issue):
+    record = case_record(monkeypatch)
+    record.sources[1].classification.uncertainties = [issue]
+    member = build_coverage(record).memberships[1]
+    assert member.stance == "unclear" and member.sides == []
+    assert evidence_view(record)["sources"][1]["writing_scope"]["stance_interpretation"] == "uncertain"
+
+
+def test_mixed_source_only_assigns_points_with_confident_stance(monkeypatch):
+    record = case_record(monkeypatch)
+    source = record.sources[1]
+    source.classification.stance = "mixed"
+    source.mentions[0].stance = "supports"
+    source.mentions[1].stance = "refutes"
+    source.classification.uncertainties = ["attributes:stance_1: low_selected_probability"]
+    member = build_coverage(record).memberships[1]
+    assert member.stance == "mixed" and member.sides == ["oppose"]
+    assert member.support_mention_ids == []
+    assert member.oppose_mention_ids == [source.mentions[1].id]
+    source.classification.uncertainties.append(source.mentions[1].id + ":stance: model_selected_unclear")
+    assert build_coverage(record).memberships[1].sides == []
 
 
 def test_packet_primary_assignments_change_but_original_evidence_does_not(monkeypatch):

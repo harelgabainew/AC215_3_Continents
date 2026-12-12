@@ -12,8 +12,9 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from antagonist_ml.inference.argument_prompts import choice, picked, tokens
 
+from .confidence import minimum_probability
+
 VERSION = "discussion-live-v2"
-THRESHOLD = 0.65
 MAX_COMMENTS = 4
 MAX_CLAIMS = 6
 MAX_SOURCE_TOKENS = 240
@@ -375,7 +376,7 @@ def _compile_item(discussion, index, decisions):
         raise ValueError("Decision stages do not match count and retained spans")
     for stage, selected in decisions.items():
         for key, decision in selected.items():
-            if decision["probability"] < THRESHOLD:
+            if decision["probability"] < minimum_probability():
                 uncertainties.append({"field": f"{stage}:{key}", "reason": "low_selected_probability", "probability": decision["probability"]})
     if uncertainties:
         item["status"] = "partial"

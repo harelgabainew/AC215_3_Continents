@@ -1,4 +1,6 @@
 FROM python:3.13-slim AS runtime
+# Bump after OS security review: an unchanged apt RUN reuses old packages.
+ARG OS_SECURITY_REFRESH=2026-12-12
 # Refresh distro security fixes; runtime installs use uv, not global pip/setuptools.
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
     && python -m pip uninstall -y pip setuptools

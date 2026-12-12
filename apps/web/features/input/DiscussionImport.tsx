@@ -56,6 +56,7 @@ function draftFrom(request: DiscussionRequest) {
 }
 const browserTimeZone = () =>
   new Intl.DateTimeFormat().resolvedOptions().timeZone;
+const exampleDraft = draftFrom(DISCUSSION_EXAMPLE);
 
 /**
  * Discussion input: paste or write the discussion in one box, then analyze
@@ -79,6 +80,10 @@ export default function DiscussionImport({
   const [raw, setRaw] = useState(draft.text);
   const { focusMode, topic } = draft;
   const saved = draft.text === raw ? draft : null;
+  const showingExample =
+    raw === exampleDraft.text &&
+    saved?.reference === exampleDraft.reference &&
+    saved?.timeZone === exampleDraft.timeZone;
   const modern = !!capabilities?.preparation_enabled;
   const [error, setError] = useState('');
   const maxSources = Math.min(5, capabilities?.limits.max_sources ?? 5);
@@ -197,6 +202,25 @@ export default function DiscussionImport({
     >
       <fieldset disabled={busy || !capabilities?.enabled}>
         <section className="discussion-paste">
+          {showingExample && (
+            <aside
+              className="discussion-example"
+              aria-label="About this example"
+            >
+              <p className="discussion-example-kicker">The AI economy debate</p>
+              <h3>AI boom: better jobs or bigger bills?</h3>
+              <p>
+                Four fictional voices. Two for faster adoption, two against.
+                Explore their arguments using economic data available in
+                December 2026.
+              </p>
+              <ul aria-label="Topics in this discussion">
+                <li>Productivity</li>
+                <li>Jobs &amp; retraining</li>
+                <li>Household costs</li>
+              </ul>
+            </aside>
+          )}
           <ChatPasteBox
             id="discussion-paste-text"
             label="Paste the post and comments"

@@ -24,11 +24,12 @@ from antagonist_ml.catalog import CATALOG
 
 from .argument_prompts import choice, picked
 from .check_periods import observation_day, required_observations
+from .confidence import minimum_probability
 from .explicit_ids import explicit_series_ids
 from .literal_dates import candidates as literal_dates
 
 VERSION = "reviewed-preparation-2"
-REVIEW_THRESHOLD = 0.65  # Application heuristic; not calibrated factual confidence.
+
 FIELDS = {
     "metric": "The full economic definition, including real/nominal, population, country, frequency, adjustment, index versus inflation. A missing metric may remain unknown; do not substitute another definition.",
     "periods": "The target and baseline periods, their roles and frequency, using only this source and its explicitly linked context. Do not use publication date as observation date. A missing year may remain missing.",
@@ -214,7 +215,7 @@ def accepted(review):
     return (
         review is not None
         and review.choice == "yes"
-        and review.selected_probability >= REVIEW_THRESHOLD
+        and review.selected_probability >= minimum_probability()
     )
 
 

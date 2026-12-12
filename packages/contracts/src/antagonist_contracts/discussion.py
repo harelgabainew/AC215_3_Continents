@@ -174,8 +174,8 @@ class DiscussionSourceRecord(Contract):
                     raise ValueError("Numerical result requires the same ready asserted predicate")
         if self.analysis is not None and self.analysis.submitted_text != self.source.text:
             raise ValueError("Analysis must preserve its source text")
-        if self.analysis is not None and (self.analysis.execution_mode != "live" or self.analysis.schema_version != "0.10.0"):
-            raise ValueError("Discussion requires the current live analysis contract")
+        if self.analysis is not None and (self.analysis.execution_mode not in {"live", "fixture"} or self.analysis.schema_version != "0.10.0"):
+            raise ValueError("Discussion requires the current live or explicitly labelled fixture analysis contract")
         nodes = {s.id: s for s in self.analysis.argument.statements} if self.analysis and self.analysis.argument else {}
         ids = set()
         for m in self.mentions:

@@ -111,7 +111,7 @@ def test_observation_transport_stops_a_continuously_dripping_body(cancel):
                     self.wfile.write(b" " * 100)
                     self.wfile.flush()
                     time.sleep(0.02)
-            except (BrokenPipeError, ConnectionResetError):
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                 closed.set()
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Slow)
