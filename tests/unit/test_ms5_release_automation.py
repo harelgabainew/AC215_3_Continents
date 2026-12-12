@@ -3,7 +3,6 @@
 import base64
 import io
 import json
-import subprocess
 from copy import deepcopy
 
 import pytest
@@ -11,7 +10,6 @@ import pytest
 from scripts.run_reranker_pipeline import pipeline_request
 from scripts.sync_gke_reranker import confirmed, synchronize
 from scripts.wait_release_deployments import (
-    changes_since,
     dependencies_ready,
     expected_workflows,
     missing_dispatches,
@@ -145,36 +143,19 @@ def test_training_triggers_include_transitive_catalog_code_without_retraining_fo
         assert not selected(changed, paths), changed
 
 
-def test_superseded_code_commit_is_carried_into_later_documentation_release(tmp_path):
-    def git(*args):
-        return subprocess.check_output(["git", *args], cwd=tmp_path, text=True).strip()
-
-    git("init", "-q")
-    git("config", "user.name", "Release Test")
-    git("config", "user.email", "release-test@example.invalid")
-    source = tmp_path / "services/api/src/main.py"
-    source.parent.mkdir(parents=True)
-    source.write_text("version = 1\n")
-    docs = tmp_path / "README.md"
-    docs.write_text("Initial\n")
-    git("add", ".")
-    git("commit", "-qm", "Deployed baseline")
-    baseline = git("rev-parse", "HEAD")
-    source.write_text("version = 2\n")
-    git("commit", "-qam", "Code change")
-    superseded = git("rev-parse", "HEAD")
-    docs.write_text("Documentation update\n")
-    git("commit", "-qam", "Docs only")
-    current = git("rev-parse", "HEAD")
+def test_superseded_code_commit_is_carried_into_later_documentation_release():
+    baseline, superseded, current = "b" * 40, "c" * 40, SHA
+    # The observed sequence: deployed baseline -> code commit -> docs commit.
+    # Git runs on the release runner; the offline API image deliberately has no Git.
+    changes = {baseline: ["services/api/src/main.py", "README.md"], superseded: ["README.md"]}
     history = [release_run("deploy-gke-apps.yml", head_sha=baseline),
                release_run("deploy-gke-apps.yml", id=2, head_sha=superseded, conclusion="failure")]
     base = release_base(history, lambda candidate: candidate in {baseline, superseded})
     assert base == baseline
-    assert expected_workflows(changes_since(superseded, current, tmp_path)) == set()
-    required = expected_workflows(changes_since(base, current, tmp_path))
+    assert expected_workflows(changes[superseded]) == set()
+    required = expected_workflows(changes[base])
     assert required == {"deploy-api.yml"}
     assert missing_dispatches([release_run(head_sha=superseded)], required, current, set()) == ["deploy-api.yml"]
-    assert set(changes_since(None, current, tmp_path)) == {"README.md", "services/api/src/main.py"}
 
 
 def test_release_baseline_ignores_non_main_and_non_ancestor_successes():
