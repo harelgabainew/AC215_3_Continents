@@ -308,8 +308,9 @@ pulumi config set paused true && pulumi up  # stop the monthly runs; runCommand 
 pulumi stack output schedule                # "0 6 1 * * Etc/UTC" or "paused (on demand only)"
 ```
 
-This change is in the stack configuration only; the schedule exists in Google
-Cloud after the next `pulumi up` of this stack (no CI job deploys it).
+The schedule is managed by this Pulumi stack. The MS5 `Train and publish
+reranker` workflow now deploys it after relevant main changes; the existing monthly
+Scheduler trigger remains enabled. Manual `pulumi up` remains available.
 
 #### One job at a time
 
@@ -335,8 +336,9 @@ several minutes before every run's training starts.
   repeated 5xx or network errors), the step fails with `guard_unavailable` and
   nothing trains.
 - The pipeline account's Vertex AI User role includes listing and reading
-  pipeline jobs; no grant was added. The `pipeline_name` filter and the
-  `{{$.pipeline_job_resource_name}}` placeholder have not been run on Vertex yet.
+  pipeline jobs; no grant was added. The filter and resource-name placeholder
+  were unverified at the December 2 checkpoint; the December 11 full job
+  `3405441017371951104` subsequently completed the guard and publication.
 
 ```bash
 gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.error_code="pipeline_already_running"' --project <project> --limit 10

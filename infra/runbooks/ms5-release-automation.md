@@ -72,8 +72,7 @@ global pointer or roll back Cloud Run.
 - Application rollback: revert the faulty commit on main, then use full CI and
   normal deployment. Do not bypass the current-main guard with an old run.
   Temporary Kubernetes rollbacks must be reconciled with source/Pulumi afterward.
-- Model recovery: follow the existing [model runbook](phase6-model-rollout.md) and
-  publication rollback procedure. Restore a validated pointer and its matching
+- Model recovery: follow the existing [reranker publication and rollback procedure](../../experiments/pam/reranker-vertex-ai/README.md#release-gate-and-rag-releases). Restore a validated pointer and its matching
   confirmed receipt, then dispatch `sync-gke-reranker.yml`. Keep the threshold.
 - Retain Actions URLs, exact SHA, coverage summary, Vertex job ID, model-sync
   receipt and selected GKE images/readiness. Exclude tokens, keys and personal data.
