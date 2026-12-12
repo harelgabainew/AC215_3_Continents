@@ -1,6 +1,8 @@
 # Developer and validation commands
 
-MS5 release helpers: `wait_release_deployments.py` waits for exact-commit CI and
+MS5 release helpers: `wait_release_deployments.py` carries changes forward from
+the last successful GKE release, dispatches missing current-main dependencies,
+and waits for exact-commit CI and
 applicable Cloud Run deploys; `run_reranker_pipeline.py` submits/resumes the deployed
 full Vertex specification; `sync_gke_reranker.py` verifies confirmed publication
 and the actual loaded GKE model. See the [runbook](../infra/runbooks/ms5-release-automation.md).

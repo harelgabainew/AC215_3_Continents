@@ -1,6 +1,7 @@
 """Release boundaries: exact dependencies, rejected candidates and loaded models."""
 
 import base64
+import io
 import json
 from copy import deepcopy
 
@@ -11,6 +12,8 @@ from scripts.sync_gke_reranker import confirmed, synchronize
 from scripts.wait_release_deployments import (
     dependencies_ready,
     expected_workflows,
+    missing_dispatches,
+    release_base,
     selected,
 )
 from tests.unit.test_ci_workflows import select_areas, workflow
@@ -138,3 +141,82 @@ def test_training_triggers_include_transitive_catalog_code_without_retraining_fo
                     "experiments/pam/reranker-vertex-ai/tests/test_training.py",
                     "experiments/pam/reranker-vertex-ai/evidence/vertex/receipt.json"):
         assert not selected(changed, paths), changed
+
+
+def test_superseded_code_commit_is_carried_into_later_documentation_release():
+    baseline, superseded, current = "b" * 40, "c" * 40, SHA
+    # The observed sequence: deployed baseline -> code commit -> docs commit.
+    # Git runs on the release runner; the offline API image deliberately has no Git.
+    changes = {baseline: ["services/api/src/main.py", "README.md"], superseded: ["README.md"]}
+    history = [release_run("deploy-gke-apps.yml", head_sha=baseline),
+               release_run("deploy-gke-apps.yml", id=2, head_sha=superseded, conclusion="failure")]
+    base = release_base(history, lambda candidate: candidate in {baseline, superseded})
+    assert base == baseline
+    assert expected_workflows(changes[superseded]) == set()
+    required = expected_workflows(changes[base])
+    assert required == {"deploy-api.yml"}
+    assert missing_dispatches([release_run(head_sha=superseded)], required, current, set()) == ["deploy-api.yml"]
+
+
+def test_release_baseline_ignores_non_main_and_non_ancestor_successes():
+    runs = [release_run("deploy-gke-apps.yml"),
+            release_run("deploy-gke-apps.yml", id=2, head_sha="b" * 40),
+            release_run("deploy-gke-apps.yml", id=3, head_branch="feature")]
+    assert release_base(runs, lambda sha: sha == SHA) == SHA
+    assert release_base(runs, lambda sha: False) is None
+
+
+def test_missing_dispatch_does_not_duplicate_queued_or_just_dispatched_runs():
+    assert missing_dispatches([release_run(status="queued")], {"deploy-api.yml"}, SHA, set()) == []
+    assert missing_dispatches([], {"deploy-api.yml"}, SHA, {"deploy-api.yml"}) == []
+
+
+def test_missing_dispatch_does_not_retry_failed_or_unlisted_workflows():
+    with pytest.raises(ValueError, match="did not succeed"):
+        missing_dispatches([release_run(conclusion="failure")], {"deploy-api.yml"}, SHA, set())
+    with pytest.raises(ValueError, match="Unexpected"):
+        missing_dispatches([], {"unlisted.yml"}, SHA, set())
+
+
+def test_only_dependency_coordinator_can_dispatch_workflows():
+    config = workflow("deploy-gke-apps.yml")
+    assert config["jobs"]["dependencies"]["permissions"] == {"contents": "read", "actions": "write"}
+    assert config["permissions"]["actions"] == "read"
+
+
+def test_coordinator_waits_for_ci_dispatch_visibility_and_success(tmp_path, monkeypatch):
+    from scripts import wait_release_deployments as coordinator
+
+    output = tmp_path / "outputs"
+    for key, value in {"GITHUB_SHA": SHA, "GITHUB_REPOSITORY": "owner/repo", "GH_TOKEN": "test-token",
+                       "GITHUB_REF": "refs/heads/main", "GITHUB_OUTPUT": str(output)}.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.delenv("FORCE_INGEST", raising=False)
+    monkeypatch.setattr("sys.argv", ["wait_release_deployments"])
+    monkeypatch.setattr(coordinator, "release_base", lambda runs, ancestor: "b" * 40)
+    monkeypatch.setattr(coordinator, "changes_since", lambda before, sha: ["services/api/src/main.py"])
+    monkeypatch.setattr(coordinator.time, "sleep", lambda seconds: None)
+    ci_checks, listings, dispatches = [], [], []
+
+    def ready(*args):
+        ci_checks.append(True)
+        return len(ci_checks) > 1
+
+    def response(request, **kwargs):
+        if request.data is not None:
+            assert len(ci_checks) >= 3  # Pending CI, passed CI, immediate current-main recheck.
+            assert request.full_url.endswith("/deploy-api.yml/dispatches")
+            dispatches.append(json.loads(request.data))
+            return io.BytesIO(b"")  # GitHub's successful empty 204 response.
+        if "/actions/workflows/deploy-gke-apps.yml/runs?" in request.full_url:
+            return io.BytesIO(b'{"workflow_runs": []}')
+        listings.append(True)
+        runs = [] if len(listings) < 4 else [release_run()]
+        return io.BytesIO(json.dumps({"total_count": len(runs), "workflow_runs": runs}).encode())
+
+    monkeypatch.setattr(coordinator, "readiness", ready)
+    monkeypatch.setattr(coordinator, "urlopen", response)
+    coordinator.main()
+    assert dispatches == [{"ref": "main"}]
+    assert len(listings) == 4  # Includes a poll before the dispatched run becomes visible.
+    assert output.read_text() == "ingest=false\n"

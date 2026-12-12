@@ -25,16 +25,23 @@ not prove successful cloud execution.
    browser/proxy/API integration, including documentation-only PRs.
 2. Existing path-filtered Cloud Run and Hosting workflows deploy only after a
    successful full Tests run for the current main SHA.
-3. `Deploy GKE apps` starts on main pushes, derives required service workflows
-   from their actual push-path filters and waits for those exact-SHA runs and CI.
-   Missing, failed, cancelled or superseded releases block deployment.
+3. `Deploy GKE apps` starts on main pushes and compares the tested main commit
+   with the last successful GKE release, including changes from intervening
+   superseded commits. It derives required service workflows from their actual
+   push-path filters and waits for exact-SHA runs. After CI passes, missing
+   allowlisted service workflows are dispatched on current main. Queued runs are
+   reused; failed/cancelled runs block deployment rather than being blindly retried.
+   With no deployed ancestor in the recent successful history, all tracked inputs
+   are reconciled. Only the dependency job has `actions: write`; it has no cloud
+   identity permission. [GitHub supports workflow dispatch using GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token).
 4. GKE Pulumi copies live images/configuration. Index-input changes select ingest.
    Post-deploy waits for API/worker/RAG/ERE rollouts and performs public
    auth/CORS/health and in-cluster readiness checks.
 
 Manual recovery: dispatch `deploy-gke-apps.yml` on current tested main. Set
-`ingest=true` when repairing the index. Manual dispatch normally compares the
-commit with its parent; explicitly select ingest for a multi-commit index change.
+`ingest=true` when repairing the index. Both push and manual releases compare
+against the last successful GKE release; index changes across that interval
+select ingest automatically.
 Smoke checks reject unauthenticated access but do not replace signed-in checks.
 
 ## Training and publication
