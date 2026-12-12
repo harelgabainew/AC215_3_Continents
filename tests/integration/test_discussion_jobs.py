@@ -101,6 +101,33 @@ def test_daily_limits_default_on_and_local_flag_parses():
     assert not settings.daily_usage_exempt("someone-else")
 
 
+def test_bounded_daily_allowance_keeps_usage_and_per_job_limits(repo):
+    from antagonist_api.jobs.repository import DAILY_BUDGETS
+    job = create(repo)
+    control = StageControl(repo, repo.claim(job.job_id))
+    ledger = repo.documents.read("admission")
+    ledger["usage"] = {"input_tokens": DAILY_BUDGETS["input_tokens"]}
+    repo.documents.transact(["admission"], lambda _: ({"admission": ledger}, None))
+    with pytest.raises(JobError, match="BUDGET_EXHAUSTED"):
+        control.begin_call("jev", {"jev_calls": 1, "input_tokens": 100})
+    repo.settings = replace(repo.settings, daily_budget_multiplier=2)
+    control.begin_call("jev", {"jev_calls": 1, "input_tokens": 100})
+    assert repo.documents.read("admission")["usage"]["input_tokens"] == DAILY_BUDGETS["input_tokens"] + 100
+    with pytest.raises(JobError, match="BUDGET_EXHAUSTED"):
+        control.begin_call("jev", {"input_tokens": 250000})
+    ledger = repo.documents.read("admission")
+    ledger["usage"]["input_tokens"] = 2 * DAILY_BUDGETS["input_tokens"]
+    repo.documents.transact(["admission"], lambda _: ({"admission": ledger}, None))
+    with pytest.raises(JobError, match="BUDGET_EXHAUSTED"):
+        control.begin_call("jev", {"input_tokens": 1})
+
+
+@pytest.mark.parametrize("value", ["0", "11", "unlimited", "1.5"])
+def test_daily_allowance_rejects_unbounded_or_invalid_settings(value):
+    with pytest.raises(ValueError):
+        DiscussionSettings.from_env({"DISCUSSION_DAILY_BUDGET_MULTIPLIER": value})
+
+
 def test_provider_reservations_survive_crash_and_are_never_blindly_replayed(repo):
     job = create(repo)
     claimed = repo.claim(job.job_id)

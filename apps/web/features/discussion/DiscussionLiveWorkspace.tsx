@@ -491,8 +491,8 @@ export default function DiscussionLiveWorkspace({
               </div>
             )}
             {notices}
-            {/* A finished job hides its status block; failed steps still say why. */}
-            {finished && failure && (
+            {/* Show operating limits during recovery too, before a failed retry. */}
+            {failure && (
               <div className="notice error dcp-failure" role="alert">
                 <strong>{failure.title}</strong>
                 <p>{failure.detail}</p>

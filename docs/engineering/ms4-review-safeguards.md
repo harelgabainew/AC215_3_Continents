@@ -1,8 +1,9 @@
 # Milestone 4 review safeguards
 
-Local candidate, December 12, 2026. These changes are not a published application
-release. See the [closure report](../milestones/ms5/MS4_REVIEW_CLOSURE_2026-12-12.md)
-for measured checks and the remaining deployment limit.
+Maintained December 12, 2026. The initial changes reached GKE in
+[release c502e05c](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49010767545).
+The [closure report](../milestones/ms5/MS4_REVIEW_CLOSURE_2026-12-12.md) preserves
+the preceding local checks and its then-unresolved deployment permission limit.
 
 ## Confidence and routing
 
@@ -51,6 +52,18 @@ available after a limit is reached. Invalid authentication cannot start provider
 work; store failure fails admission closed with 503. These are application
 submission limits, not a replacement for load-balancer DDoS protection. Daily
 provider budgets and per-job caps remain in force.
+
+The release check found the shared Discussion daily ledger at 1,493,201 of its
+1,500,000 input-token allowance after 16 jobs. New source classifications could
+not reserve their calls. `DISCUSSION_DAILY_BUDGET_MULTIPLIER` now supports a finite
+operator allowance (integer 1–10, default 1). Harel's earlier authorization to
+increase the demo allowance is applied as GKE `dailyBudgetMultiplier: 2`, equally
+on API and worker: daily input/output allowances are 3,000,000/400,000 tokens and
+generation calls 60. Actual counters, the 20-job daily ceiling, per-job caps,
+concurrency and per-account/IP admission are preserved. No counters are reset.
+The operating configuration is included in the job fingerprint. Validation-only
+policies remain separately bounded. The UI shows quota failures during recovery
+and distinguishes missing analysis from finding no factual claim.
 
 The GKE global external Gateway appends client and load-balancer addresses to
 `X-Forwarded-For`. Only configured GFE peer ranges are trusted, and the client is

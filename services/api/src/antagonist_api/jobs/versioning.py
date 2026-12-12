@@ -38,6 +38,7 @@ def runtime_manifest(settings, env=None):
     config["preparation_enabled"] = settings.preparation_enabled
     config["preparation_generation_calls"] = settings.preparation_generation_calls
     config["max_daily_jobs"] = settings.max_daily_jobs
+    config["daily_budget_multiplier"] = settings.daily_budget_multiplier
     config["unlimited_local_daily_usage"] = settings.unlimited_local_daily_usage
     from ..catalog import CATALOG, POLICY
     manifest = {"source_sha256": sources, "configuration": config,

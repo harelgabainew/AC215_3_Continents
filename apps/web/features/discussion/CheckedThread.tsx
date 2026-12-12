@@ -222,7 +222,11 @@ function ThreadLine({
           ) : (
             !s.preparation && (
               <span className="thread-note">
-                {checks.length ? 'Not fact-checked' : 'No factual claim'}
+                {s.error_code || s.status === 'error'
+                  ? 'Analysis unavailable'
+                  : checks.length
+                    ? 'Not fact-checked'
+                    : 'No factual claim'}
               </span>
             )
           )}
@@ -320,6 +324,8 @@ export default function CheckedThread({
                     </span>
                   ))}
                 </>
+              ) : sources.some((s) => s.error_code || s.status === 'error') ? (
+                'Analysis incomplete; no factual results available'
               ) : (
                 'No factual claims found'
               )}

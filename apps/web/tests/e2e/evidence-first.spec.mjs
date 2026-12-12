@@ -55,6 +55,46 @@ async function defaults(page) {
   );
 }
 
+test('daily quota failure is explained during recovery, without a no-facts verdict', async ({
+  page,
+}) => {
+  await defaults(page);
+  const job = waiting();
+  for (const source of job.result.sources) {
+    Object.assign(source, {
+      analysis: null,
+      mentions: [],
+      status: 'error',
+      error_code: 'classification_unavailable',
+    });
+  }
+  Object.assign(job.stages[0], {
+    status: 'failed',
+    error_code: 'BUDGET_EXHAUSTED',
+  });
+  await page.route('**/api/v1/discussions**', (r) =>
+    r.fulfill({
+      json: r.request().url().endsWith('/capabilities')
+        ? { ...capabilities, preparation_enabled: true }
+        : job,
+    }),
+  );
+  await page.goto(`/app?discussion=${job.job_id}`);
+  await expect(
+    page.getByRole('region', { name: 'Optional recovery' }),
+  ).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('daily usage limit');
+  await expect(
+    page.getByRole('region', { name: 'Evidence coverage' }),
+  ).toContainText('Analysis incomplete');
+  await expect(page.getByText('No factual claim', { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByText('No factual claims found', { exact: true }),
+  ).toHaveCount(0);
+});
+
 test('modern example submits directly with its known main post and no mandatory review', async ({
   page,
 }) => {

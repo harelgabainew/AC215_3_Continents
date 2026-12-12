@@ -324,7 +324,8 @@ class JobRepository:
             lease = self._owned_lease(job, attempt, now)
             if job.get("validation_budget_policy_sha256") is not None and self.budget_policy is None:
                 raise JobError("VALIDATION_BUDGET_POLICY_REQUIRED")
-            daily_limits = self.budget_policy.limits(job) if self.budget_policy is not None else DAILY_BUDGETS
+            daily_limits = (self.budget_policy.limits(job) if self.budget_policy is not None
+                else {metric: limit * self.settings.daily_budget_multiplier for metric, limit in DAILY_BUDGETS.items()})
             daily_exempt = self.settings.daily_usage_exempt(job["owner"]) and self.budget_policy is None
             delta = dict(amounts)
             if finish:

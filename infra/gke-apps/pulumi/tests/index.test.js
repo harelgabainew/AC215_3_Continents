@@ -388,6 +388,11 @@ test("maxDailyJobs caps both callers below production's limit", async () => {
     for (const name of ["api", "worker"]) assert.equal(envOf(input(name, DEPLOYMENT)).DISCUSSION_MAX_DAILY_JOBS, "5");
 });
 
+test("bounded daily allowance is identical on API and worker", async () => {
+    const { input } = await loadStack({ "antagonist-gke-apps:dailyBudgetMultiplier": "2" });
+    for (const name of ["api", "worker"]) assert.equal(envOf(input(name, DEPLOYMENT)).DISCUSSION_DAILY_BUDGET_MULTIPLIER, "2");
+});
+
 function plain(value) {
     if (value && typeof value === "object" && value["4dabf18193072939515e22adb298388d"]) return plain(value.value);
     return value;

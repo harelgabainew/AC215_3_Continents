@@ -199,6 +199,7 @@ const ereOverrides = settings.ere === "cluster" ? { ERE_API_URL: ere.url, ERE_AU
 // ---- Environment: the live list with the GKE path's own values ----------------------
 const discussionOverrides = {
     JEV_MIN_PROBABILITY: String(config.getNumber("jevMinProbability") ?? 0.65),
+    DISCUSSION_DAILY_BUDGET_MULTIPLIER: String(config.getNumber("dailyBudgetMultiplier") ?? 1),
     ...ragOverrides,
     ...ereOverrides,
     DISCUSSION_FIRESTORE_DATABASE: discussion.database.name,

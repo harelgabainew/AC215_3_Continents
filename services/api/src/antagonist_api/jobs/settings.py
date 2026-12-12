@@ -40,12 +40,15 @@ class DiscussionSettings:
     lease_seconds: int = 120
     max_active_jobs: int = 2
     max_daily_jobs: int = 20
+    daily_budget_multiplier: int = 1
     unlimited_local_daily_usage: bool = False
     max_attempts: int = 2
     preparation_enabled: bool = False
     preparation_generation_calls: int = 8
 
     def __post_init__(self):
+        if type(self.daily_budget_multiplier) is not int or not 1 <= self.daily_budget_multiplier <= 10:
+            raise ValueError("Invalid DISCUSSION_DAILY_BUDGET_MULTIPLIER")
         if self.unlimited_local_daily_usage and (self.store != "sqlite" or not self.development_uid):
             raise ValueError("Unlimited daily usage requires a local SQLite development identity")
 
@@ -87,6 +90,7 @@ class DiscussionSettings:
             lease_seconds=integer(env,"DISCUSSION_LEASE_SECONDS",120,30,300),
             max_active_jobs=integer(env,"DISCUSSION_MAX_ACTIVE_JOBS",2,1,20),
             max_daily_jobs=integer(env,"DISCUSSION_MAX_DAILY_JOBS",20,1,10000),
+            daily_budget_multiplier=integer(env,"DISCUSSION_DAILY_BUDGET_MULTIPLIER",1,1,10),
             unlimited_local_daily_usage=unlimited,
             max_attempts=integer(env,"DISCUSSION_MAX_ATTEMPTS",2,1,3),
         )
