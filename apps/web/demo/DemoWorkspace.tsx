@@ -15,9 +15,7 @@ export default function DemoWorkspace({
       <div className="page-heading">
         <div>
           <p className="eyebrow">
-            {step === 1
-              ? 'Claims & evidence'
-              : 'One question · One shared evidence pool'}
+            {step === 1 ? 'Results' : 'One question · One shared evidence pool'}
           </p>
           <h1 ref={headingRef} tabIndex={-1}>
             {step === 1 ? 'What does the evidence say?' : analysis.question}

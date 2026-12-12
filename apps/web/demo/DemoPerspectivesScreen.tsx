@@ -218,7 +218,7 @@ export default function DemoPerspectivesScreen({
       <div className="bottom-nav">
         <button className="secondary" onClick={() => go(1)}>
           <ArrowLeft size={16} />
-          Back to claims & evidence
+          Back to Results
         </button>
         <button
           className="primary"

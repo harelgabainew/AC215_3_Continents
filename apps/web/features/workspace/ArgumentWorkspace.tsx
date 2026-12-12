@@ -20,7 +20,7 @@ import ArgumentDecomposition, {
   statementStatus,
 } from './ArgumentDecomposition';
 
-import { ArrowRight, Pencil, Plus, Quote } from 'lucide-react';
+import { Pencil, Plus, Quote } from 'lucide-react';
 import {
   Sheet,
   SheetContent,
@@ -37,7 +37,6 @@ type ArgumentProps = Omit<LiveWorkspaceProps, 'response' | 'onNavigate'> & {
     actions: ReactNode;
     checks: Record<string, PreparedCheckDisplay>;
     emptyMessage?: string;
-    onAssessment?: () => void;
   };
 };
 /** One speaker, one parent argument; selection never changes factual results. */
@@ -175,7 +174,8 @@ export default function ArgumentWorkspace({
     );
   return (
     <div className="argument-workspace">
-      <div className="page-heading">
+      {stepper}
+      <div className="page-heading stage-heading">
         <div>
           <h1 ref={headingRef} tabIndex={-1}>
             What does the evidence say?
@@ -183,7 +183,6 @@ export default function ArgumentWorkspace({
           {context.question && <p>{context.question}</p>}
         </div>
       </div>
-      {stepper}
       <section className="panel argument-parent source-card is-main">
         <div className="source-card-head">
           <span className="source-avatar is-main" aria-hidden="true">
@@ -281,17 +280,6 @@ export default function ArgumentWorkspace({
         onEvidence={setSelected}
       />
       {preparationControls?.actions}
-      {preparationControls?.onAssessment && (
-        <section className="argument-perspectives input-bottom">
-          <button
-            className="secondary"
-            disabled={preparationControls.busy}
-            onClick={preparationControls.onAssessment}
-          >
-            View assessment <ArrowRight size={15} />
-          </button>
-        </section>
-      )}
       <Sheet
         open={selected !== null}
         onOpenChange={(open) => {

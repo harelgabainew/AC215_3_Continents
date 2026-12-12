@@ -197,7 +197,7 @@ export const PERSPECTIVE_CAPTIONS: readonly string[] = [
 const stageOf = (job: Pick<DiscussionJob, 'stages'>, id: string) =>
   job.stages.find((s) => s.id === id)?.status;
 
-/** Claims & evidence is complete once the evidence record is assembled. */
+/** Results is complete once the evidence record is assembled. */
 export function evidenceDone(job: PhaseJob): boolean {
   return !!job.result && stageOf(job, 'assemble') === 'completed';
 }

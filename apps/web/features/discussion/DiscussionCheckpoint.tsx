@@ -188,7 +188,7 @@ const SCREENING_TONE = {
 } as const;
 
 /**
- * Claims & evidence while it is being produced: one tray per contribution;
+ * Results while they are being produced: one tray per contribution;
  * once every contribution is processed, they are gathered into one
  * discussion folder while the evidence is assembled.
  */
@@ -304,7 +304,7 @@ export function PerspectivesCheckpoint({ job }: { job: DiscussionJob }) {
         state: REPORT_LABELS[entry.state],
       }))}
       captions={PERSPECTIVE_CAPTIONS}
-      note="Each report opens below as soon as it is ready. The checked evidence stays in Claims & evidence."
+      note="Each report opens below as soon as it is ready. The checked evidence stays in Results."
     />
   );
 }

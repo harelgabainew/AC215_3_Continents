@@ -1,6 +1,7 @@
 'use client';
 import LiveWorkspace from '@/features/workspace/LiveWorkspace';
 import LivePending from '@/features/workspace/LivePending';
+import WorkspaceBrand from '@/features/workspace/WorkspaceBrand';
 import { AlertCircle, ArrowRight, Check } from 'lucide-react';
 
 import DemoEvidenceDrawer from '@/demo/DemoEvidenceDrawer';
@@ -60,7 +61,7 @@ export default function Workspace() {
       mode === 'claim' &&
       step === 0,
   );
-  // On the input screen the steps sit under the Claim/Discussion switch.
+  // Every screen shows the steps first, so they stay put between screens.
   const stepper = (
     <nav className="workflow" aria-label="Analysis workflow">
       {stages.map((s, i) => (
@@ -95,9 +96,7 @@ export default function Workspace() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand" aria-label="Antagonist">
-          antagonist<span>.</span>
-        </div>
+        <WorkspaceBrand />
         <AccountControl>{null}</AccountControl>
       </header>
       <main
@@ -167,7 +166,7 @@ export default function Workspace() {
       </main>
       <DemoEvidenceDrawer workspace={workspace} />
       <footer>
-        <span>Antagonist</span>
+        <span>The Antagonist</span>
         {mode !== 'claim' && mode !== 'discussion_live' && (
           <span>
             Illustrative data · scripted analysis · not live fact checks

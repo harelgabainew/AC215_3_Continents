@@ -52,7 +52,7 @@ test('a joint fit names the outcome and reports each input separately', async ()
     new URL('../features/workspace/EREModelSummary.tsx', import.meta.url),
   );
   const props = {
-    outcome: 'Industrial Production',
+    outcome: { name: 'Industrial Production', measure: 'monthly growth (%)' },
     frequency: 'monthly',
     sample: { start: '2000-08-01', end: '2026-10-01', observations: 315 },
     inputs: [
@@ -60,23 +60,22 @@ test('a joint fit names the outcome and reports each input separately', async ()
         seriesId: 'PCE',
         name: 'Personal Consumption Expenditures',
         retained: true,
+        direction: 'positive',
       },
       { seriesId: 'CPIAUCSL', name: 'Consumer Price Index', retained: false },
     ],
   };
   const mixed = renderToStaticMarkup(createElement(Summary, props));
+  assert.match(mixed, /aria-label="Historical model flow"/);
   assert.match(
     mixed,
-    /1 of 2 inputs helped the model explain Industrial Production/,
+    /data-status="positive"[^]*Personal Consumption Expenditures[^]*Helped explain[^]*same direction/,
   );
   assert.match(
     mixed,
-    /Personal Consumption Expenditures<\/strong><span[^>]+>Kept in model/,
+    /data-status="omitted"[^]*Consumer Price Index[^]*Did not help explain/,
   );
-  assert.match(
-    mixed,
-    /Consumer Price Index<\/strong><span[^>]+>Left out of model/,
-  );
+  assert.match(mixed, /Industrial Production/);
 
   const none = renderToStaticMarkup(
     createElement(Summary, {
@@ -84,14 +83,8 @@ test('a joint fit names the outcome and reports each input separately', async ()
       inputs: props.inputs.map((input) => ({ ...input, retained: false })),
     }),
   );
-  assert.match(
-    none,
-    /None of the 2 inputs improved the model of Industrial Production enough to be kept/,
-  );
-  assert.match(
-    none,
-    /A different model or time period could find a relationship/,
-  );
+  assert.equal(none.match(/data-status="omitted"/g)?.length, 2);
+  assert.match(none, /Industrial Production/);
 });
 
 test('a series ambiguity shows the clarification alongside the model status', () => {

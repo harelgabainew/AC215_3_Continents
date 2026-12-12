@@ -249,6 +249,102 @@ export function completedDiscussion() {
   return job;
 }
 
+const CHECK_STATUSES = [
+  'SUPPORTED',
+  'REFUTED',
+  'INSUFFICIENT_EVIDENCE',
+  'unexecuted',
+  'withheld',
+];
+const GATES = ['passed', 'failed', 'unresolved', 'unsupported', 'withheld'];
+const byCodePoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+/**
+ * Case coverage for a fixture job, keyed as services/api discussion/cases.py
+ * keys it (checks and links only). `sides` maps a source id to 'support' or
+ * 'oppose'; unmapped sources take no side.
+ */
+export function caseCoverage(job, sides) {
+  const { result } = job;
+  const metrics = [];
+  const add = (id, unit, population, members) =>
+    metrics.push({
+      id,
+      unit,
+      population_ids: [...population].sort(byCodePoint),
+      member_ids: [...members].sort(byCodePoint),
+      numerator: members.length,
+      denominator: population.length,
+    });
+  for (const group of ['discussion', 'support', 'oppose']) {
+    const checks = new Map();
+    const links = new Map();
+    for (const s of result.sources) {
+      if (group !== 'discussion' && sides[s.source.id] !== group) continue;
+      if (!s.analysis) continue;
+      const bound = new Set(
+        s.mentions
+          .filter((m) => m.binding_status === 'bound')
+          .map((m) => m.statement_id),
+      );
+      const facts = new Map(
+        s.analysis.claim_results.map((f) => [f.claim.claim_id, f]),
+      );
+      for (const e of s.analysis.executions) {
+        if (e.status === 'skipped') continue;
+        checks.set(
+          `${s.source.id}:${e.statement_id}`,
+          bound.has(e.statement_id)
+            ? (facts.get(e.statement_id)?.verdict ?? 'unexecuted')
+            : 'withheld',
+        );
+      }
+      for (const l of s.analysis.relationships)
+        links.set(
+          `${s.source.id}:${l.link_id}`,
+          l.required_statement_ids.every((id) => bound.has(id))
+            ? l.gate
+            : 'withheld',
+        );
+    }
+    for (const status of CHECK_STATUSES)
+      add(
+        `${group}.checks.${status}`,
+        'checks',
+        [...checks.keys()],
+        [...checks].filter(([, v]) => v === status).map(([k]) => k),
+      );
+    for (const gate of GATES)
+      add(
+        `${group}.gates.${gate}`,
+        'relationships',
+        [...links.keys()],
+        [...links].filter(([, v]) => v === gate).map(([k]) => k),
+      );
+    add(`${group}.statistical_context`, 'relationships', [...links.keys()], []);
+  }
+  return {
+    version: 'case-coverage-1',
+    evidence_revision: result.evidence_revision,
+    main_source_id: job.request.main_post?.id ?? null,
+    target_origin: 'main_post',
+    memberships: result.sources.map((s) => {
+      const side = sides[s.source.id];
+      return {
+        source_id: s.source.id,
+        is_main_post: s.source.id === job.request.main_post?.id,
+        stance: side === 'support' ? 'supports' : side ? 'refutes' : 'neutral',
+        sides: side ? [side] : [],
+        support_mention_ids: [],
+        oppose_mention_ids: [],
+        reason: side
+          ? 'Expressed stance, independent of factual status and tone.'
+          : 'Shared context; no unambiguous side assignment.',
+      };
+    }),
+    metrics,
+  };
+}
+
 /** A discussion as the paste box holds it: "Name: text" per contribution. */
 export const asText = (request) =>
   [request.main_post, ...request.comments]

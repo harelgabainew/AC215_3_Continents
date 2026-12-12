@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-const fixture = async (name) =>
-  JSON.parse(
+const fixture = async (name) => {
+  const prepared = JSON.parse(
     await readFile(
       new URL(
         `../../../../packages/contracts/examples/preparation_result.${name}.json`,
@@ -11,6 +11,9 @@ const fixture = async (name) =>
       'utf8',
     ),
   );
+  // Browser fixtures use the same opaque 32-character ID as the API.
+  return { ...prepared, id: '0123456789abcdef0123456789abcdef' };
+};
 
 test('clarification stays on input, partial evidence and refreshed answers retain original wording', async ({
   page,
@@ -88,7 +91,7 @@ test('clarification stays on input, partial evidence and refreshed answers retai
     }
     return route.fulfill({ json: current });
   });
-  await page.goto('/');
+  await page.goto('/app');
   await page.locator('#live-claim').fill(partial.request.source.text);
   await page
     .getByRole('button', { name: 'Analyze claim', exact: true })
@@ -108,6 +111,7 @@ test('clarification stays on input, partial evidence and refreshed answers retai
       .getByRole('button', { name: 'Needs clarification', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Clarify unresolved claims' }).click();
+  await expect(page).toHaveURL(`/app?preparation=${partial.id}`);
   await page.reload();
   await expect(
     page.getByRole('heading', { name: 'What does the evidence say?' }),
@@ -134,8 +138,6 @@ for (const status of ['failed', 'not_verifiable', 'cancelled', 'expired']) {
     page,
   }) => {
     const p = await fixture(status);
-    // Shareable URLs use the same opaque 32-hex identity as the real API.
-    p.id = '0123456789abcdef0123456789abcdef';
     const session = {
       schema_version: 'claim-preparation-session-1',
       id: p.id,
@@ -162,7 +164,7 @@ for (const status of ['failed', 'not_verifiable', 'cancelled', 'expired']) {
           : session,
       });
     });
-    await page.goto(`/?preparation=${p.id}`);
+    await page.goto(`/app?preparation=${p.id}`);
     await expect(
       page.getByRole('heading', { name: 'What does the evidence say?' }),
     ).toBeVisible();
@@ -170,7 +172,7 @@ for (const status of ['failed', 'not_verifiable', 'cancelled', 'expired']) {
       p.request.source.text,
     );
     await expect(
-      page.getByRole('button', { name: '2 Claim & evidence' }),
+      page.getByRole('button', { name: 'Results', exact: true }),
     ).toBeEnabled();
     await page.reload();
     await expect(

@@ -1,7 +1,7 @@
 'use client';
 import type { LiveAnalysis } from '@/api/contracts';
 import { isAbortError, submitSingleClaim } from '@/api/client';
-import { readSavedDiscussion } from '@/api/discussion-client';
+import { restorableDiscussionId } from '@/api/discussion-client';
 import { handOffToResults } from '@/features/workspace/checkpoint/handoff';
 import {
   analyze,
@@ -31,7 +31,7 @@ export type LiveRequest =
   | { kind: 'loading'; text: string }
   | { kind: 'failed'; text: string; message: string };
 
-const claimStages = ['Your input', 'Claims & evidence'];
+const claimStages = ['Your input', 'Results'];
 const demoStages = [...claimStages, 'Perspectives'];
 const phaseLabels = [
   'Preparing discussion',
@@ -49,10 +49,10 @@ export function useWorkspace() {
   const [storageReady, setStorageReady] = useState(false);
   useEffect(() => {
     let mounted = true;
-    // Resolve browser persistence before mounting a costly Single claim readiness probe.
+    // Resolve linked or legacy discussions before mounting Claim readiness.
     void Promise.resolve().then(() => {
       if (!mounted) return;
-      if (readSavedDiscussion())
+      if (restorableDiscussionId())
         dispatch({ type: 'mode', mode: 'discussion_live' });
       setStorageReady(true);
     });
@@ -73,7 +73,7 @@ export function useWorkspace() {
     go(1);
   };
   // The claim request lives here, not in the input form, so it survives the
-  // move to Claims & evidence while the result is pending.
+  // move to Results while the request is pending.
   const [liveRequest, setLiveRequest] = useState<LiveRequest>({
     kind: 'idle',
   });

@@ -1,5 +1,8 @@
 # Documentation index
 
+**December 12 UI integration:** [scope, compatibility fixes and local verification](engineering/ui-integration-2026-12-12.md)
+records the merge of Martin's UI onto the current MS5 backend and release baseline.
+
 **December 12:** [MS5 engineering status](milestones/ms5/README.md),
 [actual GKE deployment and release procedures](../infra/runbooks/ms5-release-automation.md),
 and [coverage gaps](milestones/ms5/UNTESTED_CODE.md). Earlier checkpoint notes below

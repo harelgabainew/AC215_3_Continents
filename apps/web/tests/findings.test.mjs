@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isPreparationSession } from '../api/preparation-client.ts';
+import {
+  acceptPreparation,
+  isPreparationSession,
+} from '../api/preparation-client.ts';
 import { isDiscussionJob } from '../api/discussion-contracts.ts';
 import { discussionJob, completedDiscussion } from './discussion-fixtures.mjs';
 
@@ -63,6 +66,22 @@ test('finding-first Claim rejects missing or unregistered headline evidence and 
   assert.equal(isPreparationSession(value), true);
   value.assessment.status = 'rejected';
   assert.equal(isPreparationSession(value), false);
+});
+
+test('an earlier evidence response cannot clear the assessment for the same revision', () => {
+  const value = session();
+  const before = { ...value, work: 'execute', assessment: null };
+  const unavailable = {
+    ...before,
+    assessment: {
+      status: 'unavailable',
+      evidence_fingerprint: 'f'.repeat(64),
+      error_code: 'BUDGET_EXHAUSTED',
+    },
+  };
+  assert.equal(acceptPreparation(unavailable, before), unavailable);
+  const recovered = { ...before, revision: value.revision + 1 };
+  assert.equal(acceptPreparation(unavailable, recovered), recovered);
 });
 
 test('finding-first Discussion validates headline ownership and legacy compact reports', () => {

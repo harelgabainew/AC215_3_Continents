@@ -1,4 +1,10 @@
-import { ArrowRight, Check, FileSearch, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChartNoAxesCombined,
+  Check,
+  FileSearch,
+  X,
+} from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { ClaimResult } from '@/api/contracts';
 import { verdictDisplay } from '@/api/contracts';
@@ -16,13 +22,12 @@ import {
 import type { PreparedCheckDisplay } from '@/features/evidence/preparation-view';
 import ReviewInfo from '@/features/evidence/ReviewInfo';
 import ERERelationshipEvidence from './ERERelationshipEvidence';
-
-const gates = {
-  passed: 'Factual checks passed',
-  failed: 'Factual checks failed',
-  unresolved: 'Factual checks unresolved',
-  unsupported: 'Factual gate unsupported',
-};
+import {
+  gates,
+  relationshipFinding,
+  relationshipStatus,
+  type RelationshipTone,
+} from './relationship-reading';
 
 const statementModes = {
   asserted: '',
@@ -186,11 +191,18 @@ function VerdictIcon({
   tone,
   symbol,
   detail,
-}: ReturnType<typeof statementStatus> & { detail?: string }) {
+  model = false,
+}: ReturnType<typeof statementStatus> & { detail?: string; model?: boolean }) {
   const [open, setOpen] = useState(false);
   const tooltipId = useId();
   const control = useRef<HTMLDivElement>(null);
-  const Icon = tone === 'supported' ? Check : tone === 'refuted' ? X : null;
+  const Icon = model
+    ? ChartNoAxesCombined
+    : tone === 'supported'
+      ? Check
+      : tone === 'refuted'
+        ? X
+        : null;
 
   useEffect(() => {
     if (!open) return;
@@ -222,7 +234,7 @@ function VerdictIcon({
     >
       <button
         type="button"
-        className={'argument-verdict-icon ' + tone}
+        className={'argument-verdict-icon ' + (model ? 'model-context' : tone)}
         aria-label={label}
         aria-describedby={detail ? tooltipId : undefined}
         onPointerEnter={(event) => {
@@ -307,14 +319,6 @@ const relationLabels = {
   contrast: 'Contrast',
 };
 
-type RelationshipTone = 'found' | 'not-found' | 'not-evaluated';
-
-const relationshipIcons = {
-  found: { tone: 'supported', symbol: '✓' },
-  'not-found': { tone: 'refuted', symbol: '×' },
-  'not-evaluated': { tone: 'insufficient', symbol: '?' },
-};
-
 const relationshipInterpretation: Record<RelationshipTone, string> = {
   found:
     'At least one input helped explain the outcome in the fitted historical data. See Statistical context for each input’s result.',
@@ -323,55 +327,6 @@ const relationshipInterpretation: Record<RelationshipTone, string> = {
   'not-evaluated':
     'There is no completed model fit for this relationship. The claim badges still show the individual factual checks.',
 };
-
-function relationshipStatus(assessment?: RelationshipAssessment): {
-  label: string;
-  tone: RelationshipTone;
-  summary?: string;
-} {
-  if (!assessment)
-    return { label: 'Factual gate unavailable', tone: 'not-evaluated' };
-  if (assessment.gate !== 'passed')
-    return { label: gates[assessment.gate], tone: 'not-evaluated' };
-
-  if (assessment.ere_status === 'completed') {
-    const fitted = assessment.ere_model?.response.result;
-    if (fitted) {
-      const total = fitted.explanatory.length;
-      const retained = fitted.explanatory.filter(
-        (input) => input.relevant,
-      ).length;
-      if (total > 1)
-        return {
-          label: retained
-            ? 'Historical pattern found'
-            : 'No pattern found in this fit',
-          tone: retained > 0 ? 'found' : 'not-found',
-          summary: `${retained} of ${total} inputs retained.`,
-        };
-    }
-    const retained =
-      fitted?.explanatory[0]?.relevant ??
-      assessment.ere_live?.response.result?.claim_predictor_retained ??
-      assessment.ere_response?.result?.predictor_retained;
-    if (typeof retained === 'boolean')
-      return {
-        label: retained
-          ? 'Historical pattern found'
-          : 'No pattern found in this fit',
-        tone: retained ? 'found' : 'not-found',
-      };
-  }
-
-  const availability = {
-    completed: 'Model unavailable',
-    unavailable: 'Model unavailable',
-    blocked: 'Model not run',
-    unsupported: 'Model not supported',
-    error: 'Model could not complete',
-  };
-  return { label: availability[assessment.ere_status], tone: 'not-evaluated' };
-}
 
 function RelationshipCard({
   link,
@@ -391,6 +346,8 @@ function RelationshipCard({
       ? 'Denied inference'
       : 'Denied ' + relation.toLowerCase();
   const status = relationshipStatus(assessment);
+  const finding = relationshipFinding(status.tone, assessment);
+  const FindingIcon = finding?.Icon;
   const tooltipDetail =
     status.tone === 'not-evaluated'
       ? undefined
@@ -416,6 +373,7 @@ function RelationshipCard({
     <article
       className="argument-relationship-card"
       aria-label={label + ' ' + link.id}
+      data-tone={status.tone}
     >
       <h3 className="sr-only">{label}</h3>
       <div className="argument-link-route">
@@ -441,7 +399,9 @@ function RelationshipCard({
         <VerdictIcon
           label={status.label}
           detail={tooltipDetail}
-          {...relationshipIcons[status.tone]}
+          tone="insufficient"
+          symbol="?"
+          model={status.tone !== 'not-evaluated'}
         />
         <ReviewInfo
           label="Relationship details"
@@ -483,6 +443,17 @@ function RelationshipCard({
           )}
         </ReviewInfo>
       </div>
+      {finding && (
+        <p className="argument-relationship-finding">
+          <strong>{finding.said}</strong>{' '}
+          {finding.how && (
+            <span>
+              {FindingIcon && <FindingIcon size={14} aria-hidden="true" />}
+              {finding.how}
+            </span>
+          )}
+        </p>
+      )}
     </article>
   );
 }

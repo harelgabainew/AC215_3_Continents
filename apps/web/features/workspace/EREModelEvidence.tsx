@@ -1,9 +1,12 @@
 import type {
-  EREExplanatory,
+  ClaimResult,
   EREModelFit,
+  EREModelRequest,
   ERESeries,
 } from '@/api/generated/analysis_response';
-import EREModelSummary from './EREModelSummary';
+import EREClaimComparison from './EREClaimComparison';
+import EREModelSummary, { type ModelInput } from './EREModelSummary';
+import { compareClaimWithModel } from './ere-claim-comparison';
 
 const transforms = {
   level: 'observed level',
@@ -11,174 +14,187 @@ const transforms = {
   period_percentage_change: 'change from previous period (%)',
 };
 
-function describeLongRunEstimate(
-  item: EREExplanatory,
-  fit: EREModelFit,
-  name: (id: string) => string,
-  frequency: string,
-) {
-  if (!item.relevant) return;
-  if (item.direction_reason === 'zero_effect')
-    return 'The model estimated no long-run change in the outcome for this input.';
-  if (!item.direction)
-    return 'The model could not reliably estimate a long-run direction for this input.';
-
-  const term = fit.equation.terms.find(
-    (term) => term.series_id === item.series_id,
-  );
-  if (!term) return;
-  const measure = (
-    series: ERESeries,
-    direction: 'higher' | 'lower',
-    label: string,
-  ) =>
-    series.transform === 'level'
-      ? `a ${direction} level of ${label}`
-      : `${direction} ${frequency} growth in ${label}`;
-  const input = measure(
-    term,
-    'higher',
-    fit.explanatory.length > 1 ? 'this series' : name(item.series_id),
-  );
-  const outcome = measure(
-    fit.equation.target,
-    item.direction === 'positive' ? 'higher' : 'lower',
-    name(fit.equation.target.series_id),
-  );
-  return `The model’s long-run estimate pairs ${input} with ${outcome}.`;
-}
-
 export default function EREModelEvidence({
   fit,
+  request,
+  claimResults,
   name,
-  compact = false,
 }: {
   fit: EREModelFit;
+  request: EREModelRequest;
+  claimResults?: ReadonlyArray<ClaimResult>;
   name: (id: string) => string;
-  compact?: boolean;
 }) {
   const target = fit.equation.target;
+  const outputName = name(target.series_id);
   const frequency = ({ MS: 'monthly', QS: 'quarterly', YS: 'annual' } as const)[
     fit.sample.frequency
   ];
+  const measure = (transform?: ERESeries['transform']) =>
+    transform === 'level'
+      ? 'Observed level'
+      : transform
+        ? `${frequency} growth (%)`
+        : undefined;
+  const kind = (transform?: ERESeries['transform']) =>
+    transform === 'level' ? ('level' as const) : ('change' as const);
+  const claim =
+    claimResults && compareClaimWithModel(fit, request, claimResults);
+  const variables = new Map(
+    fit.variables.map((variable) => [variable.series_id, variable]),
+  );
+  const inputs: ModelInput[] = fit.explanatory.map((item) => ({
+    seriesId: item.series_id,
+    name: name(item.series_id),
+    measure: measure(variables.get(item.series_id)?.transform),
+    kind: kind(variables.get(item.series_id)?.transform),
+    retained: item.relevant,
+    direction: item.direction,
+    zero: item.direction_reason === 'zero_effect',
+  }));
+  const { ar_stable: stable, effect_denominator: denominator } =
+    fit.diagnostics;
+  const controls: ModelInput[] = fit.variables
+    .filter(
+      (variable) =>
+        variable.series_id !== target.series_id &&
+        !request.predictors.includes(variable.series_id),
+    )
+    .map((variable) => {
+      const term = fit.equation.terms.find(
+        (term) => term.series_id === variable.series_id,
+      );
+      // The service uses this same long-run calculation for the claim inputs.
+      const estimate =
+        term && stable && denominator > 1e-6
+          ? term.coefficients.reduce(
+              (sum, coefficient) => sum + coefficient,
+              0,
+            ) / denominator
+          : NaN;
+      const label = variable.variable.replaceAll('_', ' ');
+      return {
+        seriesId: variable.series_id,
+        name: `${label[0].toUpperCase()}${label.slice(1)} (${variable.series_id})`,
+        measure: measure(variable.transform),
+        kind: kind(variable.transform),
+        retained: !!term,
+        direction:
+          Number.isFinite(estimate) && estimate !== 0
+            ? estimate > 0
+              ? 'positive'
+              : 'negative'
+            : null,
+        zero: estimate === 0,
+      };
+    });
+
   return (
-    <>
-      {compact ? (
-        <EREModelSummary
-          outcome={name(target.series_id)}
-          frequency={frequency}
-          sample={fit.sample}
-          inputs={fit.explanatory.map((item) => ({
-            seriesId: item.series_id,
-            name: name(item.series_id),
-            retained: item.relevant,
-            estimate: describeLongRunEstimate(item, fit, name, frequency),
-          }))}
-        />
-      ) : (
-        <>
-          <p className="small-label">
-            Model fitted · {fit.sample.observations} {frequency} observations ·{' '}
-            {fit.sample.start} to {fit.sample.end}
-          </p>
-          {fit.explanatory.map((item) => (
-            <div key={item.series_id}>
-              <p className="ere-verdict">
-                <span className={`fact-pill${item.relevant ? ' is-ok' : ''}`}>
-                  {item.relevant ? 'Retained in model' : 'Not retained'}
-                </span>
-                <strong>
-                  {name(item.series_id)} → {name(target.series_id)}
-                </strong>
-              </p>
-              <p>
-                {!item.relevant
-                  ? 'This selection procedure did not retain this indicator after considering the other inputs. That does not establish that no relationship exists.'
-                  : item.direction
-                    ? `The fitted model has a ${item.direction} long-run estimate for this input. This describes the transformed series over the fitted history.`
-                    : item.direction_reason === 'zero_effect'
-                      ? 'The estimated long-run quantity is zero in this fitted model.'
-                      : 'The indicator was retained, but a reliable long-run direction cannot be reported because the fitted dynamics are unstable or too close to a unit root.'}
-              </p>
-            </div>
-          ))}
-          <p className="small-label">
-            This is an in-sample model result, not a correlation coefficient,
-            causal proof or forecast test. It does not establish the argument’s
-            reasoning or test only the dates in the claim.
-          </p>
-        </>
-      )}
-      <details className="live-disclosure ere-details">
-        <summary>Model details</summary>
-        <dl>
-          {compact && (
-            <>
-              <dt>Fitted data</dt>
-              <dd>
-                {fit.sample.start} to {fit.sample.end} ·{' '}
-                {fit.sample.observations} {frequency} observations
-              </dd>
-            </>
+    <EREModelSummary
+      outcome={{
+        name: outputName,
+        measure: measure(target.transform),
+        kind: kind(target.transform),
+      }}
+      frequency={frequency}
+      sample={fit.sample}
+      inputs={inputs}
+      controls={controls}
+      details={
+        <details className="live-disclosure ere-details">
+          <summary>Model details</summary>
+          {claim && (
+            <EREClaimComparison
+              claim={claim}
+              inputs={inputs}
+              outputName={outputName}
+            />
           )}
-          <dt>Target</dt>
-          <dd>
-            {name(target.series_id)} · {transforms[target.transform]}
-          </dd>
-          <dt>Data vintage</dt>
-          <dd>{fit.data_vintage}</dd>
-          <dt>Selected lags</dt>
-          <dd>
-            {fit.diagnostics.selected_lags} {frequency} periods
-          </dd>
-          <dt>Method</dt>
-          <dd>{fit.method_version}</dd>
-          <dt>Evaluation</dt>
-          <dd>In sample; uncertainty and held-out forecasting not evaluated</dd>
-          <dt>Equation</dt>
-          <dd>{fit.equation.text}</dd>
-        </dl>
-        <h5>Inputs and transformations</h5>
-        <ul>
-          {fit.variables.map((v) => (
-            <li key={v.variable}>
-              {name(v.series_id)} · {transforms[v.transform]} · {v.units} ·{' '}
-              {v.seasonal_adjustment} ·{' '}
-              {v.aggregation === 'native'
-                ? 'native observation periods'
-                : `${v.aggregation} within each model period`}
-            </li>
-          ))}
-        </ul>
-        <h5>Long-run model quantities</h5>
-        <ul>
-          {fit.explanatory.map((item) => (
-            <li key={item.series_id}>
-              {name(item.series_id)}:{' '}
-              {item.long_run_effect == null
-                ? 'not reported'
-                : item.long_run_effect.toPrecision(5)}
-            </li>
-          ))}
-        </ul>
-        <p className="small-label">
-          Each quantity is the sum of predictor lag coefficients divided by one
-          minus the sum of target lag coefficients. Units are target transformed
-          units per predictor transformed unit, holding other model inputs
-          fixed. Retention is not a significance test.
-        </p>
-        <dl>
-          <dt>Final BIC</dt>
-          <dd>{fit.diagnostics.bic.toFixed(2)}</dd>
-          <dt>AR dynamics</dt>
-          <dd>
-            {fit.diagnostics.ar_stable ? 'Stable' : 'Unstable'} (radius{' '}
-            {fit.diagnostics.ar_spectral_radius.toPrecision(5)})
-          </dd>
-          <dt>Report SHA-256</dt>
-          <dd>{fit.diagnostics.report_sha256}</dd>
-        </dl>
-      </details>
-    </>
+          <h5>Long-run estimates</h5>
+          <div className="ere-table-scroll">
+            <table className="ere-estimates">
+              <thead>
+                <tr>
+                  <th scope="col">Input</th>
+                  <th scope="col">In model</th>
+                  <th scope="col">Long-run effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fit.explanatory.map((item) => (
+                  <tr key={item.series_id}>
+                    <th scope="row">{name(item.series_id)}</th>
+                    <td>{item.relevant ? 'Kept' : 'Left out'}</td>
+                    <td>
+                      {item.long_run_effect == null
+                        ? 'Not reported'
+                        : item.long_run_effect.toPrecision(5)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="small-label">
+            Each effect is the sum of the input’s lag coefficients divided by
+            one minus the sum of the target’s own lag coefficients, in target
+            units per input unit, holding other model inputs fixed. Retention is
+            not a significance test.
+          </p>
+          <h5>Fit</h5>
+          <dl>
+            <dt>Fitted data</dt>
+            <dd>
+              {fit.sample.start} to {fit.sample.end} · {fit.sample.observations}{' '}
+              {frequency} observations
+            </dd>
+            <dt>Target</dt>
+            <dd>
+              {outputName} · {transforms[target.transform]}
+            </dd>
+            <dt>Selected lags</dt>
+            <dd>
+              {fit.diagnostics.selected_lags} {frequency} periods
+            </dd>
+            <dt>Final BIC</dt>
+            <dd>{fit.diagnostics.bic.toFixed(2)}</dd>
+            <dt>AR dynamics</dt>
+            <dd>
+              {stable ? 'Stable' : 'Unstable'} (radius{' '}
+              {fit.diagnostics.ar_spectral_radius.toPrecision(5)})
+            </dd>
+            <dt>Evaluation</dt>
+            <dd>
+              In sample; uncertainty and held-out forecasting not evaluated
+            </dd>
+          </dl>
+          <h5>Equation</h5>
+          <p className="ere-equation">
+            <code>{fit.equation.text}</code>
+          </p>
+          <h5>Data and transformations</h5>
+          <ul>
+            {fit.variables.map((v) => (
+              <li key={v.variable}>
+                {name(v.series_id)} · {transforms[v.transform]} · {v.units} ·{' '}
+                {v.seasonal_adjustment} ·{' '}
+                {v.aggregation === 'native'
+                  ? 'native observation periods'
+                  : `${v.aggregation} within each model period`}
+              </li>
+            ))}
+          </ul>
+          <h5>Reproducibility</h5>
+          <dl className="ere-provenance">
+            <dt>Method</dt>
+            <dd>{fit.method_version}</dd>
+            <dt>Data vintage</dt>
+            <dd>{fit.data_vintage}</dd>
+            <dt>Report SHA-256</dt>
+            <dd>{fit.diagnostics.report_sha256}</dd>
+          </dl>
+        </details>
+      }
+    />
   );
 }

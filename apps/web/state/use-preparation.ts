@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { ApiError } from '@/api/client';
+import { forgetHistory, recordHistory } from '@/api/history';
 import {
   acceptPreparation,
   preparationRequest,
@@ -7,28 +9,24 @@ import {
 } from '@/api/preparation-client';
 import { handOffToResults } from '@/features/workspace/checkpoint/handoff';
 
-const SAVED = 'antagonist.claim-preparation.v1';
 const waiting = (s: PreparationSession) =>
   s.status === 'queued' || s.status === 'running';
-function saved(): string | null {
-  try {
-    const linked = new URLSearchParams(window.location.search).get(
-      'preparation',
-    );
-    if (linked && /^[a-f0-9]{32}$/.test(linked)) return linked;
-    return sessionStorage.getItem(SAVED);
-  } catch {
-    return null;
-  }
+function linkedPreparationId(): string | null {
+  if (typeof window === 'undefined') return null;
+  const id = new URLSearchParams(window.location.search).get('preparation');
+  return id && /^[a-f0-9]{32}$/.test(id) ? id : null;
 }
 
 export function usePreparation() {
-  const [id, setId] = useState<string | null>(saved);
+  const [id, setId] = useState(linkedPreparationId);
+  const [submittedId, setSubmittedId] = useState<string | null>(null);
   const [session, setSession] = useState<PreparationSession | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [refresh, setRefresh] = useState(0);
   const controller = useRef<AbortController | null>(null);
+  const polling = useRef<AbortController | null>(null);
+  const creating = useRef<Promise<PreparationSession | undefined> | null>(null);
   const retryKey = useRef<{ signature: string; key: string } | null>(null);
   const latest = useRef<PreparationSession | null>(null);
   useEffect(() => {
@@ -37,47 +35,54 @@ export function usePreparation() {
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
     try {
-      if (id) sessionStorage.setItem(SAVED, id);
-      else sessionStorage.removeItem(SAVED);
       const url = new URL(window.location.href);
-      if (id) url.searchParams.set('preparation', id);
-      else url.searchParams.delete('preparation');
-      window.history.replaceState(null, '', url);
+      if (url.searchParams.get('preparation') === id) return;
+      if (id) {
+        url.searchParams.set('preparation', id);
+        // One job per address, so a reload reopens this Claim.
+        url.searchParams.delete('discussion');
+      } else url.searchParams.delete('preparation');
+      window.history.replaceState(window.history.state, '', url);
     } catch {
-      /* Server ownership still protects refresh. */
+      /* The current analysis remains usable if the browser blocks URL updates. */
     }
   }, [id]);
   useEffect(() => {
     if (!id) return;
     const abort = new AbortController();
+    polling.current = abort;
     let timer: ReturnType<typeof setTimeout> | undefined;
     async function poll() {
       try {
         const next = await preparationRequest(`/${id}`, abort.signal);
         if (abort.signal.aborted) return;
         const apply = () => {
+          if (abort.signal.aborted) return;
           setSession((old) => acceptPreparation(old, next));
           setError('');
         };
-        // The first analysis replaces the claim-screening scene.
-        if (next.analysis && !latest.current?.analysis) handOffToResults(apply);
+        if (id === submittedId && next.analysis && !latest.current?.analysis)
+          handOffToResults(apply);
         else apply();
         if (waiting(next)) timer = setTimeout(() => void poll(), 1500);
       } catch (e) {
-        if (!abort.signal.aborted)
-          setError(
-            e instanceof Error
-              ? e.message
-              : 'Status is unavailable. Reconnect to resume.',
-          );
+        if (abort.signal.aborted) return;
+        if (e instanceof ApiError && [403, 404, 410].includes(e.status ?? 0))
+          forgetHistory('claim', id!);
+        setError(
+          e instanceof Error
+            ? e.message
+            : 'Status is unavailable. Reconnect to resume.',
+        );
       }
     }
     void poll();
     return () => {
       abort.abort();
       clearTimeout(timer);
+      polling.current = null;
     };
-  }, [id, refresh]);
+  }, [id, refresh, submittedId]);
 
   async function send(path: string, body: unknown, idempotent = false) {
     if (controller.current) return;
@@ -97,8 +102,18 @@ export function usePreparation() {
       );
       if (abort.signal.aborted) return;
       setSession((old) => acceptPreparation(old, next));
+      if (!path) {
+        setSubmittedId(next.id);
+        recordHistory({
+          kind: 'claim',
+          id: next.id,
+          text: next.request.source.text,
+          expiresAt: next.expires_at,
+        });
+      }
       setId(next.id);
       setRefresh((n) => n + 1);
+      return next;
     } catch (e) {
       if (!abort.signal.aborted)
         setError(
@@ -113,24 +128,48 @@ export function usePreparation() {
       }
     }
   }
+
+  async function start(
+    text: string,
+    referenceDate: string,
+    evidenceFirst = false,
+  ) {
+    const creation = send(
+      '',
+      {
+        source: { id: 'claim', text },
+        reference_date: referenceDate || new Date().toLocaleDateString('en-CA'),
+        time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        ...(evidenceFirst ? { evidence_first: true } : {}),
+      },
+      true,
+    );
+    creating.current = creation;
+    try {
+      return await creation;
+    } finally {
+      if (creating.current === creation) creating.current = null;
+    }
+  }
+
+  const cancelSession = (active: PreparationSession) =>
+    send(`/${active.id}/cancel`, { expected_revision: active.revision });
+
+  async function cancelCalculations() {
+    // A creation request can already have queued work before the browser receives its ID.
+    const active = session ?? (await creating.current);
+    if (!active) return null;
+    return waiting(active) ? cancelSession(active) : active;
+  }
+
   return {
     session,
     busy,
     error,
     restoring: !!id && !session,
+    resuming: !!id && id !== submittedId,
     reconnect: () => setRefresh((n) => n + 1),
-    start: (text: string, referenceDate: string, evidenceFirst = false) =>
-      send(
-        '',
-        {
-          source: { id: 'claim', text },
-          reference_date:
-            referenceDate || new Date().toLocaleDateString('en-CA'),
-          time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-          ...(evidenceFirst ? { evidence_first: true } : {}),
-        },
-        true,
-      ),
+    start,
     recover: (context: string) =>
       session &&
       send(
@@ -164,9 +203,8 @@ export function usePreparation() {
         expected_revision: session.revision,
         allow_partial: partial,
       }),
-    cancel: () =>
-      session &&
-      send(`/${session.id}/cancel`, { expected_revision: session.revision }),
+    cancel: () => session && cancelSession(session),
+    cancelCalculations,
     retry: () =>
       session &&
       send(
@@ -176,8 +214,11 @@ export function usePreparation() {
       ),
     reset: () => {
       controller.current?.abort();
+      polling.current?.abort();
       controller.current = null;
+      creating.current = null;
       retryKey.current = null;
+      setSubmittedId(null);
       setId(null);
       setSession(null);
       setBusy(false);

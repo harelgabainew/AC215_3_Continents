@@ -5,7 +5,7 @@ const three =
   'CPIAUCSL rose from January 2005 to February 2005 because UNRATE fell from March 2005 to April 2005. PAYEMS rose from May 2005 to June 2005.';
 const single = 'UNRATE rose from January 2019 to June 2019.';
 async function submit(page, text) {
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();

@@ -16,22 +16,55 @@ export function newDiscussionSubmissionKey(): string {
     byte.toString(16).padStart(2, '0'),
   ).join('');
 }
-export const discussionStorageKey = () =>
+/**
+ * Like a Claim's `?preparation=`, the open discussion job is carried in the
+ * address: `/app?discussion=<id>` resumes it on reload or from a link, and a
+ * plain `/app` starts at the input step after any legacy session is migrated.
+ */
+export const DISCUSSION_PARAM = 'discussion';
+export function linkedDiscussionId(): string | null {
+  if (typeof window === 'undefined') return null;
+  const id = new URLSearchParams(window.location.search).get(DISCUSSION_PARAM);
+  return id && /^[a-f0-9]{32}$/.test(id) ? id : null;
+}
+const legacyDiscussionKey = () =>
   `antagonist:discussion:${apiUrl('discussions')}`;
-export function readSavedDiscussion(): string | null {
+/** Explicit links take precedence over the old, API-scoped session bookmark. */
+export function restorableDiscussionId(): string | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  if (params.has(DISCUSSION_PARAM) || params.has('preparation'))
+    return linkedDiscussionId();
   try {
-    const id = sessionStorage.getItem(discussionStorageKey());
+    const id = sessionStorage.getItem(legacyDiscussionKey());
     return id && /^[a-f0-9]{32}$/.test(id) ? id : null;
   } catch {
     return null;
   }
 }
-export function saveDiscussionId(id: string | null): void {
+/** Consume only this bookmark, after an authorized read or a permanent rejection. */
+export function clearLegacyDiscussion(id: string): boolean {
   try {
-    if (id) sessionStorage.setItem(discussionStorageKey(), id);
-    else sessionStorage.removeItem(discussionStorageKey());
+    const key = legacyDiscussionKey();
+    if (sessionStorage.getItem(key) !== id) return false;
+    sessionStorage.removeItem(key);
+    return true;
   } catch {
-    /* Private mode may disallow storage. The current view still works. */
+    return false;
+  }
+}
+/** One job per address: linking a discussion unlinks any Claim session. */
+export function linkDiscussion(id: string | null): void {
+  try {
+    const url = new URL(window.location.href);
+    if (id) {
+      url.searchParams.set(DISCUSSION_PARAM, id);
+      url.searchParams.delete('preparation');
+    } else url.searchParams.delete(DISCUSSION_PARAM);
+    if (url.href !== window.location.href)
+      window.history.replaceState(window.history.state, '', url);
+  } catch {
+    /* The current view still works if the browser blocks URL updates. */
   }
 }
 const validId = (id: string) => {

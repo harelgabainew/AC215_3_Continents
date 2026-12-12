@@ -4,6 +4,9 @@ import { LIVE_EXAMPLE } from '../../api/client.ts';
 
 // Deterministic browser fixtures; these never enter the application bundle.
 async function prepare(page, respond = (text) => receipt({}, text)) {
+  await page.route('**/api/v1/preparations/capabilities', (route) =>
+    route.fulfill({ json: { enabled: false } }),
+  );
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
@@ -12,7 +15,7 @@ async function prepare(page, respond = (text) => receipt({}, text)) {
     expect(body.input_type).toBe('single_claim');
     await route.fulfill({ json: respond(body.text) });
   });
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
@@ -51,7 +54,7 @@ test('a pending readiness check survives mode and step changes', async ({
   );
   const started = page.waitForRequest('**/api/v1/ready');
   try {
-    await page.goto('/');
+    await page.goto('/app');
     const readiness = await started;
     await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
     await page.getByRole('tab', { name: 'Claim', exact: true }).click();
@@ -172,6 +175,9 @@ test('visual baseline: input, claim review, evidence map and drawer', async ({
   page,
 }) => {
   await prepare(page);
+  await expect(
+    page.getByText('How Antagonist works', { exact: true }),
+  ).toHaveCount(0);
   await expect(page).toHaveScreenshot('input.png', { fullPage: true });
   await page.locator('#live-claim').fill(REFERENCE_CLAIM);
   await analyze(page);
@@ -273,7 +279,7 @@ test('new investigation stays in live mode and clears the previous result', asyn
     '',
   );
   await expect(
-    page.getByRole('button', { name: 'Claims & evidence', exact: true }),
+    page.getByRole('button', { name: 'Results', exact: true }),
   ).toBeDisabled();
 });
 

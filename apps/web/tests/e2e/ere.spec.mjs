@@ -5,10 +5,14 @@ async function analyze(page, response) {
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
+  // Keep Claim on the stubbed analyze route; never start a real preparation.
+  await page.route('**/api/v1/preparations/capabilities', (route) =>
+    route.fulfill({ json: { enabled: false } }),
+  );
   await page.route('**/api/v1/analyze', (route) =>
     route.fulfill({ json: response }),
   );
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
@@ -41,12 +45,17 @@ test('contextual model evidence stays separate from factual verdicts and fits th
   const context = page.getByRole('region', {
     name: 'Statistical context for L1',
   });
-  await expect(context.locator('.ere-model-takeaway')).toHaveText(
-    /Past values of Consumer Price Index.*didn’t improve the model of Unemployment Rate enough to be kept\./,
+  const flow = context.getByRole('figure', { name: 'Historical model flow' });
+  await expect(flow.getByRole('list', { name: 'Claim inputs' })).toContainText(
+    'Consumer Price Index',
   );
-  await expect(context.locator('.ere-model-scope')).toContainText(
-    'A different model or time period could find a relationship.',
+  await expect(flow).toContainText('Did not help explain');
+  await expect(flow.locator('.ere-flow-outcome')).toContainText(
+    'Unemployment Rate',
   );
+  await expect(
+    context.getByRole('region', { name: 'Claim and model comparison' }),
+  ).toHaveCount(0);
   const method = context.getByRole('button', { name: 'How this works' });
   await method.focus();
   await page.keyboard.press('Enter');
@@ -63,10 +72,15 @@ test('contextual model evidence stays separate from factual verdicts and fits th
     name: 'Asserted relationship L1',
   });
   const finding = relationship.getByRole('button', {
-    name: 'No pattern found in this fit',
+    name: 'Claim input left out of model',
   });
-  await expect(finding.locator('.lucide-x')).toBeVisible();
-  await expect(finding).toHaveCSS('background-color', 'rgb(179, 40, 50)');
+  await expect(finding.locator('.lucide-chart-no-axes-combined')).toBeVisible();
+  await expect(finding).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(finding).toHaveCSS('color', 'rgb(158, 71, 59)');
+  await expect(relationship).toHaveAttribute('data-tone', 'not-found');
+  await expect(
+    relationship.locator('.argument-relationship-finding'),
+  ).toHaveText('Did not help explain left out of the model');
   await finding.click();
   await expect(relationship.getByRole('tooltip')).toContainText(
     'No causation implied.',
