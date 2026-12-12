@@ -11,7 +11,7 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
     ['Alex', 'Does that establish a causal link?'],
     ['Drew', 'I disagree.'],
   ];
-  await page.goto('/');
+  await page.goto('/app');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   const form = page.locator('.discussion-import');
   await form
@@ -22,7 +22,7 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
       response.request().method() === 'POST' &&
       response.url().endsWith('/api/v1/discussions'),
   );
-  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await form.getByRole('button', { name: 'Analyze discussion' }).click();
   const response = await submission;
   expect(response.status()).toBe(202);
   const created = await response.json();
@@ -33,7 +33,7 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
     ]),
   ).toEqual(sources);
   // Finished: the checkpoint is gone and the result is shown (Perspectives
-  // when cases were generated, otherwise Claims & evidence).
+  // when cases were generated, otherwise Results).
   await expect(
     page.getByRole('heading', {
       name: /^(What does the evidence say\?|Compare the cases)$/,
@@ -70,7 +70,7 @@ test('pasted five-source batch survives real HTTP, durable worker assembly and j
   ).toBe(true);
   await page.reload();
   // Finished: the checkpoint is gone and the result is shown (Perspectives
-  // when cases were generated, otherwise Claims & evidence).
+  // when cases were generated, otherwise Results).
   await expect(page.locator('.discussion-checkpoint')).toHaveCount(0);
   await expect(
     page.getByRole('heading', {

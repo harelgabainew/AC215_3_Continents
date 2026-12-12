@@ -71,7 +71,7 @@ test('modern example submits directly with its known main post and no mandatory 
       json: { detail: 'Controlled submission capture' },
     });
   });
-  await page.goto('/');
+  await page.goto('/app');
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   const form = page.locator('.discussion-import');
   await form.getByRole('button', { name: 'Load example', exact: true }).click();
@@ -79,7 +79,7 @@ test('modern example submits directly with its known main post and no mandatory 
     page.getByRole('heading', { name: 'Review the discussion' }),
   ).toHaveCount(0);
   await form
-    .getByRole('button', { name: 'Analyze live discussion', exact: true })
+    .getByRole('button', { name: 'Analyze discussion', exact: true })
     .click();
   await expect.poll(() => sent.length).toBe(1);
   expect(sent[0].evidence_first).toBe(true);
@@ -103,7 +103,7 @@ test('Claim starts on the earlier evidence loading screen without a preparation 
     prepared++;
     return r.abort();
   });
-  await page.goto('/');
+  await page.goto('/app');
   await page
     .locator('#live-claim')
     .fill(discussionJob().request.main_post.text);
@@ -161,13 +161,8 @@ test('running discussion stays on evidence, then one recovery leads to perspecti
     }
     return r.fulfill({ json: current });
   });
-  await page.addInitScript(
-    (id) =>
-      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', id),
-    current.job_id,
-  );
-  await page.goto('/');
-  // Before the evidence record exists, Claims & evidence shows the screening scene.
+  await page.goto(`/app?discussion=${current.job_id}`);
+  // Before the evidence record exists, Results shows the screening scene.
   await expect(
     page.getByRole('heading', {
       name: 'Checking the discussion…',
@@ -186,10 +181,10 @@ test('running discussion stays on evidence, then one recovery leads to perspecti
     page.getByRole('button', { name: 'Compare the cases', exact: true }),
   ).toBeDisabled();
   await page
-    .getByLabel('Correction or context for Post author (optional)')
+    .getByLabel('Hint for Post author (optional)')
     .fill('Use the monthly observations for the dates stated.');
   await page
-    .getByRole('button', { name: 'Try selected comments once', exact: true })
+    .getByRole('button', { name: 'Re-check once', exact: true })
     .click();
   await expect(
     page.getByRole('heading', { name: 'Compare the cases', exact: true }),

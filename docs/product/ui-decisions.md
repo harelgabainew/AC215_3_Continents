@@ -1,5 +1,14 @@
 # Current UI decisions
 
+**December 12 Perspectives order (Martin):** for case-coverage reports, Martin
+chose a top-to-bottom flow (target under debate, supporting and opposing cases,
+then the arbiter's ruling) over the arbiter-first order. Harel's MS4 audit
+recommended carrying arbiter-first forward
+([audit](../milestones/ms4/audit/audit-harel.md)); this records Martin's decision
+for this view, not team agreement. The ruling's Established / Still open /
+Rejected columns come from the coverage record and checks. Frontend only; local,
+not deployed. See `apps/web/features/discussion/CaseFlow.tsx`.
+
 **November 30 local implementation:** Harel approved the revised MS4 Phase 2 HTML
 and authorized implementation. Claim evidence retains the original argument,
 subclaim cards and relationship panel, with At a glance and organized evidence
@@ -38,7 +47,7 @@ Current work allocation is in the [team map](../team/README.md).
 | Interpretation and calculation | Render authoritative API fields and evidence IDs; no browser recalculation of live truth |
 | Verdicts and classification | Supported, Refuted, Insufficient evidence and eligibility-specific notices. Discussion tags separately describe stance, overlapping content types and inflammatory language; uncertain/unavailable fields remain explicit. These tags are not factual verdicts. |
 | Statistical context | Neutral ERE panel after exact metric/gate checks; expandable fitted/claim windows, controls, lags, BIC history, limitations and artifact provenance; errors preserve factual results |
-| Perspectives | Discussion supports optional arbiter/supporting/opposing reports, arbiter first, with evidence citations and explicit unavailable states. Report text/layout is unchanged in Phase 2. Single claim still shows the Discussion-only notice. |
+| Perspectives | Discussion supports optional arbiter/supporting/opposing reports with evidence citations and explicit unavailable states. Case-coverage reports read top to bottom: target, both cases, then the arbiter's ruling with outcome columns computed from the checks (December 12, Martin's decision; earlier phases placed the arbiter first). Single claim still shows the Discussion-only notice. |
 | Discussion and screenshot | Local November 30 increment: paste the post/comments together, review authors/boundaries/main post and select within existing limits, then submit one attributed batch. Structured entry remains available. Jev classification and per-source verification are unchanged. Clarification, independent comparison focus and no-target mode remain planned; screenshot/demo code is separate and no automated OCR is implemented. |
 | Errors | HTTP/network/validation failures stay distinct from verdicts; no automatic demo fallback. Readiness/analysis browser deadlines are 180/330 seconds with separate cancellation; the API bounds analysis at 310 seconds. |
 | Recovery and persistence | Claim state is held in memory. Discussion retains an opaque job ID in session storage and can resume its authorized job. There is no account analysis history. |

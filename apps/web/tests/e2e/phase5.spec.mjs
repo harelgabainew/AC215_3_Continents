@@ -3,18 +3,20 @@ import {
   discussionJob,
   completedDiscussion,
   capabilities,
+  caseCoverage,
 } from '../discussion-fixtures.mjs';
 
-test('Claim assessment is explicit, keeps evidence, and restores without another call', async ({
+test('Claim shows evidence first and loads its assessment inline across refreshes', async ({
   page,
 }) => {
   const analysis = discussionJob().result.sources[0].analysis;
   let assessmentCalls = 0;
+  let claimCalls = 0;
   let current = {
     schema_version: 'claim-preparation-session-1',
     id: 'e'.repeat(32),
     revision: 0,
-    status: 'completed',
+    status: 'running',
     work: 'prepare',
     request: {
       source: { id: 'claim', text: analysis.submitted_text },
@@ -29,7 +31,7 @@ test('Claim assessment is explicit, keeps evidence, and restores without another
     error: null,
     expires_at: '2026-12-10T00:00:00Z',
     usage: {},
-    analysis,
+    analysis: null,
     recovery_attempted: false,
     assessment_enabled: true,
     assessment: null,
@@ -42,7 +44,18 @@ test('Claim assessment is explicit, keeps evidence, and restores without another
       return r.fulfill({
         json: { enabled: true, single_claim_recovery: true, assessment: true },
       });
-    if (r.request().method() === 'POST') {
+    if (
+      r.request().method() === 'POST' &&
+      r.request().url().endsWith('/preparations')
+    )
+      claimCalls++;
+    if (
+      r.request().method() === 'POST' &&
+      r.request().url().endsWith('/assessment')
+    ) {
+      expect(current.status).toBe('completed');
+      expect(r.request().postDataJSON()).toEqual({ expected_revision: 0 });
+      expect(r.request().headers()['idempotency-key']).toBeTruthy();
       assessmentCalls++;
       current = {
         ...current,
@@ -58,18 +71,68 @@ test('Claim assessment is explicit, keeps evidence, and restores without another
     }
     return r.fulfill({ json: current });
   });
-  await page.goto('/?preparation=' + current.id);
-  await expect(
-    page.getByRole('heading', { name: 'What does the evidence say?' }),
-  ).toBeVisible();
-  expect(assessmentCalls).toBe(0);
-  // The forward action belongs at the bottom, as in the approved evidence flow.
+  await page.goto('/app');
   await page
-    .getByRole('button', { name: 'View assessment', exact: true })
+    .getByRole('textbox', { name: 'Economic claim' })
+    .fill(analysis.submitted_text);
+  await page
+    .getByRole('button', { name: 'Analyze claim', exact: true })
     .click();
+  await expect(page.locator('.live-pending .checkpoint')).toBeVisible();
+  expect(assessmentCalls).toBe(0);
+  current = { ...current, status: 'completed', analysis };
+  const evidenceHeading = page.getByRole('heading', {
+    name: 'What does the evidence say?',
+  });
+  const workflow = page.getByRole('navigation', { name: 'Analysis workflow' });
+  const yourInput = workflow.getByRole('button', {
+    name: 'Your input',
+    exact: true,
+  });
+  const results = workflow.getByRole('button', {
+    name: 'Results',
+    exact: true,
+  });
+  const input = page.getByRole('textbox', { name: 'Economic claim' });
+  const panel = page.getByRole('region', { name: 'Claim assessment' });
+  const progress = panel.getByRole('progressbar', {
+    name: 'Assessment progress',
+  });
+  const evidence = page.getByRole('region', { name: 'Claim review' });
+  await expect(evidenceHeading).toBeVisible();
+  await expect(evidence).toBeVisible();
+  await expect(progress).toBeVisible();
+  await expect(progress).not.toHaveAttribute('aria-valuenow', /./);
+  await expect(workflow.getByRole('button')).toHaveCount(2);
+  await expect.poll(() => assessmentCalls).toBe(1);
+  await page.evaluate(() =>
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: 'instant',
+    }),
+  );
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  for (const button of [yourInput, results]) {
+    await expect(button).toBeInViewport({ ratio: 1 });
+    expect((await button.locator('b').boundingBox()).width).toBeGreaterThan(24);
+  }
+  await yourInput.click();
+  await expect(input).toHaveValue(analysis.submitted_text);
   await expect(
-    page.getByText('Preparing a short assessment from your existing evidence…'),
-  ).toBeVisible();
+    page.getByRole('button', { name: 'Analyze claim', exact: true }),
+  ).toBeDisabled();
+  await results.click();
+  await expect(progress).toBeVisible();
+
+  await page.reload();
+  await expect(evidence).toBeVisible();
+  await expect(progress).toBeVisible();
+  await evidence
+    .getByRole('button', { name: /^View evidence for/ })
+    .first()
+    .click();
+  const drawer = page.getByRole('dialog', { name: /^Evidence for/ });
+  await expect(drawer).toBeVisible();
   current = {
     ...current,
     status: 'completed',
@@ -99,46 +162,52 @@ test('Claim assessment is explicit, keeps evidence, and restores without another
     },
   };
   await expect(
-    page.getByText('The factual checks do not establish causality.'),
+    page
+      .locator('.claim-assessment')
+      .getByText('The factual checks do not establish causality.'),
   ).toBeVisible();
+  await expect(drawer).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(
-    page.getByRole('heading', {
+    panel.getByRole('heading', {
       name: 'Facts checked; the connection remains open.',
     }),
   ).toBeVisible();
-  await page.reload();
-  await expect(
-    page.getByText('The factual checks do not establish causality.'),
-  ).toBeVisible();
-  await page
-    .getByRole('button', { name: 'Back to Claims & evidence', exact: true })
+  await expect(evidenceHeading).toBeVisible();
+  await expect(progress).toHaveCount(0);
+  await panel
+    .getByRole('button', { name: 'Original argument', exact: true })
     .click();
   await expect(
-    page.getByRole('heading', { name: 'What does the evidence say?' }),
-  ).toBeVisible();
+    page.getByRole('dialog', { name: 'Original argument' }),
+  ).toContainText(analysis.submitted_text);
+  await page.keyboard.press('Escape');
   await page.reload();
   await expect(
-    page.getByRole('heading', { name: 'What does the evidence say?' }),
+    panel.getByText('The factual checks do not establish causality.'),
   ).toBeVisible();
+  await expect(evidenceHeading).toBeVisible();
   // Visiting the input is navigation, not deletion of the saved analysis.
-  await page
-    .getByRole('navigation', { name: 'Analysis workflow' })
-    .getByRole('button', { name: 'Your input', exact: true })
-    .click();
+  await yourInput.click();
   await expect(
     page.getByRole('heading', { name: 'Check the facts behind an argument' }),
   ).toBeVisible();
-  await expect(
-    page.getByRole('textbox', { name: 'Economic claim' }),
-  ).toHaveValue(analysis.submitted_text);
-  await page
-    .getByRole('button', { name: '2 Claims & evidence', exact: true })
-    .click();
+  await expect(input).toHaveValue(analysis.submitted_text);
+  const draft = 'A revised economic claim for a future check.';
+  await input.fill(draft);
+  await results.click();
   await expect(page.locator('.argument-parent')).toContainText(
     analysis.submitted_text,
   );
-  expect(assessmentCalls).toBe(1);
-  await page.getByRole('button', { name: '3 Assessment', exact: true }).click();
+  await expect(
+    panel.getByRole('heading', {
+      name: 'Facts checked; the connection remains open.',
+    }),
+  ).toBeVisible();
+  await yourInput.click();
+  await expect(input).toHaveValue(draft);
+  await results.click();
+  expect(claimCalls).toBe(1);
   expect(assessmentCalls).toBe(1);
   expect(
     await page.evaluate(
@@ -147,26 +216,14 @@ test('Claim assessment is explicit, keeps evidence, and restores without another
   ).toBe(false);
 });
 
-test('Compact cases keep arbiter first, computed coverage and original sources', async ({
+test('Compact cases flow from the post through both cases into the ruling', async ({
   page,
 }) => {
   const job = completedDiscussion();
-  job.result.case_coverage = {
-    version: 'case-coverage-1',
-    evidence_revision: job.result.evidence_revision,
-    main_source_id: job.request.main_post.id,
-    target_origin: 'main_post',
-    memberships: job.result.sources.map((s, i) => ({
-      source_id: s.source.id,
-      is_main_post: i === 0,
-      stance: i === 0 ? 'supports' : 'refutes',
-      sides: [i === 0 ? 'support' : 'oppose'],
-      support_mention_ids: [],
-      oppose_mention_ids: [],
-      reason: 'Expressed position; factual status remains separate.',
-    })),
-    metrics: [],
-  };
+  job.result.case_coverage = caseCoverage(job, {
+    post: 'support',
+    comment_1: 'oppose',
+  });
   for (const role of Object.values(job.result.roles)) {
     role.report_version = 'case-3';
     role.headline = {
@@ -177,11 +234,6 @@ test('Compact cases keep arbiter first, computed coverage and original sources',
     role.conclusion = role.conclusion.slice(0, 1);
     role.contributions = [];
   }
-  await page.addInitScript(
-    (id) =>
-      sessionStorage.setItem('antagonist:discussion:/api/v1/discussions', id),
-    job.job_id,
-  );
   await page.route('**/api/v1/preparations/capabilities', (r) =>
     r.fulfill({ json: { enabled: false } }),
   );
@@ -195,18 +247,48 @@ test('Compact cases keep arbiter first, computed coverage and original sources',
         : job,
     }),
   );
-  await page.goto('/');
+  await page.goto(`/app?discussion=${job.job_id}`);
   await page
     .getByRole('navigation', { name: 'Discussion workflow' })
     .getByRole('button', { name: 'Perspectives', exact: true })
     .click();
-  await expect(page.locator('.discussion-role').first()).toHaveAttribute(
-    'aria-label',
+  // Read top to bottom: the post, both cases, then the arbiter's ruling.
+  expect(
+    await page
+      .locator('.cf-flow section[aria-label]:not(.cf-col)')
+      .evaluateAll((all) => all.map((el) => el.getAttribute('aria-label'))),
+  ).toEqual([
+    'Under debate',
+    'Supporting case',
+    'Opposing case',
     'Arbiter assessment',
-  );
+  ]);
   await expect(
     page.getByText('Assessment of every contribution', { exact: true }),
   ).toHaveCount(0);
+  // The ruling's columns come from the checks, not from the report text.
+  const ruling = page.getByRole('region', { name: 'Arbiter assessment' });
+  await expect(
+    ruling.getByRole('region', { name: 'Established' }),
+  ).toContainText('unemployment rose from March 2020 to March 2021');
+  await expect(
+    ruling.getByRole('region', { name: 'Still open' }),
+  ).toContainText('The post’s “therefore”');
+  await expect(ruling.getByRole('region', { name: 'Rejected' })).toContainText(
+    'Inflation rose from January 2020 to January 2021',
+  );
+  await expect(
+    page
+      .getByRole('region', { name: 'Supporting case' })
+      .getByLabel('How this case came out'),
+  ).toHaveText(/1 of 2 facts hold.*The link is not tested.*1 refuted/);
+  // A checked claim opens its evidence.
+  await ruling
+    .getByRole('region', { name: 'Rejected' })
+    .getByRole('button', { name: /Inflation rose/ })
+    .click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
   await page
     .getByRole('region', { name: 'Supporting case' })
     .getByText('Contributions to this case', { exact: true })

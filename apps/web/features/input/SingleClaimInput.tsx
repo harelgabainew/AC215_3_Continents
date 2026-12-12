@@ -13,6 +13,7 @@ type SingleClaimInputProps = {
   onSubmit: (text: string) => void;
   referenceDate: string;
   onReferenceDate: (value: string) => void;
+  disabled?: boolean;
 } & (
   | { preparation: true; connection?: never; onRetryConnection?: never }
   | {
@@ -32,9 +33,11 @@ export default function SingleClaimInput({
   preparation = false,
   connection = { kind: 'ready' },
   onRetryConnection,
+  disabled = false,
 }: SingleClaimInputProps) {
   const textarea = useRef<HTMLTextAreaElement>(null);
-  const canSubmit = !!text.trim() && text.length <= MAX_CLAIM_LENGTH;
+  const canSubmit =
+    !disabled && !!text.trim() && text.length <= MAX_CLAIM_LENGTH;
 
   function updateText(value: string) {
     onChange(value);
@@ -46,47 +49,6 @@ export default function SingleClaimInput({
 
   return (
     <div className="live-claim">
-      <div className="live-connection row spread">
-        <div className="row status-badges">
-          <StatusBadge
-            live
-            tone={
-              connection.kind === 'ready'
-                ? 'on'
-                : connection.kind === 'unavailable'
-                  ? 'off'
-                  : undefined
-            }
-            label={
-              connection.kind === 'checking'
-                ? 'Checking…'
-                : connection.kind === 'ready'
-                  ? preparation
-                    ? 'Preparation enabled'
-                    : 'Analysis ready'
-                  : 'Analysis unavailable'
-            }
-            detail={
-              connection.kind === 'checking'
-                ? 'Checking live analysis…'
-                : connection.kind === 'ready'
-                  ? preparation
-                    ? 'Interpretation and evidence checks begin after submission.'
-                    : 'Live analysis ready'
-                  : connection.message
-            }
-          />
-        </div>
-        {connection.kind === 'unavailable' && (
-          <button
-            type="button"
-            className="text-button"
-            onClick={onRetryConnection}
-          >
-            Retry connection
-          </button>
-        )}
-      </div>
       {/* The compose box shared with Discussion: one voice, one bubble. */}
       <section className="compose-box claim-box">
         <div className="compose-bar">
@@ -153,6 +115,47 @@ export default function SingleClaimInput({
         </details>
       </div>
       <div className="input-bottom input-submit">
+        <div className="live-connection row spread">
+          <div className="row status-badges">
+            <StatusBadge
+              live
+              tone={
+                connection.kind === 'ready'
+                  ? 'on'
+                  : connection.kind === 'unavailable'
+                    ? 'off'
+                    : undefined
+              }
+              label={
+                connection.kind === 'checking'
+                  ? 'Checking…'
+                  : connection.kind === 'ready'
+                    ? preparation
+                      ? 'Preparation enabled'
+                      : 'Analysis ready'
+                    : 'Analysis unavailable'
+              }
+              detail={
+                connection.kind === 'checking'
+                  ? 'Checking live analysis…'
+                  : connection.kind === 'ready'
+                    ? preparation
+                      ? 'Interpretation and evidence checks begin after submission.'
+                      : 'Live analysis ready'
+                    : connection.message
+              }
+            />
+          </div>
+          {connection.kind === 'unavailable' && (
+            <button
+              type="button"
+              className="text-button"
+              onClick={onRetryConnection}
+            >
+              Retry connection
+            </button>
+          )}
+        </div>
         <button
           type="button"
           className="primary"

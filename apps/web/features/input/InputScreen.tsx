@@ -1,11 +1,18 @@
 'use client';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { isDemoMode } from '@/state/workflow';
-import { ArrowRight, FileText, Link2, MessageSquare } from 'lucide-react';
+import {
+  ArrowRight,
+  FileText,
+  History,
+  Link2,
+  MessageSquare,
+} from 'lucide-react';
 
 import type { WorkspaceState } from '@/state/use-workspace';
+import RequestHistory from './RequestHistory';
 
 export default function InputScreen({
   workspace,
@@ -16,7 +23,7 @@ export default function InputScreen({
   workspace: WorkspaceState;
   discussionContent?: ReactNode;
   claimContent?: ReactNode;
-  /** Step navigation, shown under the mode switch. */
+  /** Step navigation, shown above the title at the same place as on results. */
   stepper?: ReactNode;
 }) {
   const {
@@ -36,10 +43,15 @@ export default function InputScreen({
     changeMode,
     phaseLabels,
   } = workspace;
+  // History is a view over the input screen, not a workflow mode: leaving it
+  // returns to the current Claim or Discussion input unchanged.
+  const [showHistory, setShowHistory] = useState(false);
+  const demo = !showHistory && isDemoMode(mode);
 
   return (
     <>
-      <div className="page-heading input-hero">
+      {stepper}
+      <div className="page-heading stage-heading input-hero">
         <div>
           <h1 ref={headingRef} tabIndex={-1} className="input-title">
             Check the facts behind an argument
@@ -52,7 +64,13 @@ export default function InputScreen({
       <div className="input-grid">
         <section className="panel input-panel">
           <fieldset disabled={busy}>
-            <Tabs value={mode} onValueChange={changeMode}>
+            <Tabs
+              value={showHistory ? 'history' : mode}
+              onValueChange={(value) => {
+                setShowHistory(value === 'history');
+                if (value !== 'history' && value !== mode) changeMode(value);
+              }}
+            >
               <TabsList className="input-tabs">
                 <TabsTrigger
                   value="claim"
@@ -85,8 +103,22 @@ export default function InputScreen({
                     its factual checks and the cases for and against the post.
                   </span>
                 </TabsTrigger>
+                <TabsTrigger
+                  value="history"
+                  aria-describedby="input-tab-history-tip"
+                >
+                  <History />
+                  History
+                  <span
+                    className="tab-tooltip"
+                    id="input-tab-history-tip"
+                    aria-hidden="true"
+                  >
+                    Reopen a claim or discussion you submitted in this browser,
+                    until its results expire.
+                  </span>
+                </TabsTrigger>
               </TabsList>
-              {stepper}
               <TabsContent value="discussion">
                 <label className="field-label" htmlFor="discussion">
                   Discussion text
@@ -98,14 +130,18 @@ export default function InputScreen({
                   maxLength={15000}
                 />
               </TabsContent>
-              <TabsContent value="claim">
+              {/* Kept mounted so a draft survives a look at History. */}
+              <TabsContent value="claim" keepMounted>
                 {mode === 'claim' && storageReady && claimContent}
               </TabsContent>
-              <TabsContent value="discussion_live">
+              <TabsContent value="discussion_live" keepMounted>
                 {mode === 'discussion_live' && discussionContent}
               </TabsContent>
+              <TabsContent value="history">
+                {showHistory && <RequestHistory />}
+              </TabsContent>
             </Tabs>
-            {isDemoMode(mode) && (
+            {demo && (
               <details className="context-options">
                 <summary>
                   Question & source <span>optional</span>
@@ -142,7 +178,7 @@ export default function InputScreen({
               </details>
             )}
           </fieldset>
-          {isDemoMode(mode) &&
+          {demo &&
             (busy ? (
               <div className="processing" aria-live="polite">
                 <div className="row spread">
@@ -172,16 +208,6 @@ export default function InputScreen({
             ))}
         </section>
       </div>
-      <details className="input-about input-option">
-        <summary>How Antagonist works</summary>
-        <p>
-          Antagonist separates economic claims from opinions and reasoning, then
-          checks supported measures against published FRED data. You can inspect
-          each calculation and its sources. Missing information or unavailable
-          evidence stays visible. In a discussion, supporting and opposing cases
-          bring the evidence together for an arbiter’s assessment.
-        </p>
-      </details>
     </>
   );
 }

@@ -7,22 +7,32 @@ export type TokenProvider = () => Promise<string | null>;
 
 let apiBaseUrl = '';
 let tokenProvider: TokenProvider | null = null;
+let accountId: string | null = null;
 const expiredListeners = new Set<() => void>();
 
 /** `baseUrl` is an already validated origin without a trailing slash, or '' for same-origin. */
 export function configureApiSession(options: {
   apiBaseUrl?: string;
   getToken?: TokenProvider | null;
+  /** The signed-in account's stable ID; scopes browser-side request history. */
+  accountId?: string | null;
 }): void {
   if (options.apiBaseUrl !== undefined)
     apiBaseUrl = options.apiBaseUrl.replace(/\/+$/, '');
   if (options.getToken !== undefined) tokenProvider = options.getToken;
+  if (options.accountId !== undefined) accountId = options.accountId;
 }
 
 /** Restores same-origin requests without authentication. */
 export function resetApiSession(): void {
   apiBaseUrl = '';
   tokenProvider = null;
+  accountId = null;
+}
+
+/** Null when no sign-in gate is configured or nobody is signed in. */
+export function getAccountId(): string | null {
+  return accountId;
 }
 
 export function apiUrl(path: string): string {

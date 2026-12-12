@@ -30,7 +30,7 @@ export function preparedCheckDisplay(
     return {
       label: 'Needs clarification',
       reason:
-        'A detail is needed to check this statement. You can answer it in Input & clarification.',
+        'A detail is needed to check this statement. You can answer it in Your input.',
       status: 'clarification',
     };
   if (predicate?.status === 'skipped')

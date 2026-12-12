@@ -13,6 +13,7 @@ export default defineConfig(({ mode, isPreview }) => {
     },
   };
   return {
+    assetsInclude: ['**/landing/content.html'],
     css: { postcss: { plugins: [tailwindcss()] } },
     // The exported app is static; preview serves dist/client with the same API proxy.
     plugins: isPreview ? [] : [vinext()],

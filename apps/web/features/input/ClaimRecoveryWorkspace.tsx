@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, CircleHelp } from 'lucide-react';
 import type { WorkspaceState } from '@/state/use-workspace';
 import type { usePreparation } from '@/state/use-preparation';
 import type { ClaimResult, LiveAnalysis } from '@/api/contracts';
@@ -12,11 +12,19 @@ import InputScreen from './InputScreen';
 import SingleClaimInput from './SingleClaimInput';
 import ClaimAssessmentView from './ClaimAssessmentView';
 
-type ClaimView = 'input' | 'evidence' | 'assessment';
+type ClaimView = 'input' | 'evidence';
+const assessmentReadyStatuses = [
+  'completed',
+  'partial_evidence',
+  'failed',
+  'cancelled',
+  'not_verifiable',
+];
+
 function savedView(key: string): ClaimView {
   try {
-    const view = sessionStorage.getItem(`antagonist.claim-view:${key}`);
-    if (view === 'input' || view === 'assessment') return view;
+    if (sessionStorage.getItem(`antagonist.claim-view:${key}`) === 'input')
+      return 'input';
   } catch {
     /* Navigation still works when storage is unavailable. */
   }
@@ -30,40 +38,36 @@ export default function ClaimRecoveryWorkspace({
   workspace: WorkspaceState;
   state: ReturnType<typeof usePreparation>;
 }) {
-  const { session, busy, error } = state;
+  const { session, busy, error, assess } = state;
   const [context, setContext] = useState('');
   const [dismissed, setDismissed] = useState<string | null>(null);
+  const [cancelPhase, setCancelPhase] = useState<'idle' | 'pending' | 'failed'>(
+    'idle',
+  );
   const [choice, setChoice] = useState<{
     key: string;
     view: ClaimView;
   } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const restoredDraft = useRef<string | null>(null);
+  const assessmentAttempt = useRef<string | null>(null);
   const working = !!session && ['queued', 'running'].includes(session.status);
   const analysis = session?.analysis as LiveAnalysis | null | undefined;
-  const viewKey = session ? `${session.id}:${session.revision}` : '';
+  const sessionId = session?.id ?? '';
+  const viewKey = session ? `${sessionId}:${session.revision}` : '';
   const view =
-    choice?.key === viewKey
+    choice?.key === sessionId
       ? choice.view
       : !session
         ? 'input'
         : savedView(viewKey);
   const setView = (view: ClaimView) => {
-    setChoice({ key: viewKey, view });
+    setChoice({ key: sessionId, view });
     try {
       sessionStorage.setItem(`antagonist.claim-view:${viewKey}`, view);
     } catch {
       /* Optional navigation preference, not server evidence. */
     }
-  };
-  const showingAssessment = !!session && view === 'assessment';
-  const step = !session || view === 'input' ? 0 : showingAssessment ? 2 : 1;
-  useEffect(() => {
-    heading.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [viewKey, view]);
-  const openAssessment = () => {
-    setView('assessment');
-    if (!session?.assessment) void state.assess();
   };
   const unresolved =
     !analysis ||
@@ -72,72 +76,139 @@ export default function ClaimRecoveryWorkspace({
       ['needs_clarification', 'provider_error'].includes(e.status),
     ) ||
     analysis.claim_results.some((f) => f.verdict === 'INSUFFICIENT_EVIDENCE');
+  const eligible =
+    !!session &&
+    !session.recovery_attempted &&
+    ['partial_evidence', 'failed'].includes(session.status) &&
+    unresolved;
+  const waitingForRecovery = eligible && dismissed !== session.id;
+  // The checks the panel offers to retry, named by the claim's own words.
+  const openChecks = [
+    ...(analysis?.executions ?? [])
+      .filter((e) =>
+        ['needs_clarification', 'provider_error'].includes(e.status),
+      )
+      .map((e) => ({
+        id: e.statement_id,
+        claim:
+          analysis?.argument?.statements.find((s) => s.id === e.statement_id)
+            ?.text ?? e.statement_id,
+        reason: e.reason,
+      })),
+    ...(analysis?.claim_results ?? [])
+      .filter((f) => f.verdict === 'INSUFFICIENT_EVIDENCE')
+      .map((f) => ({
+        id: f.claim.claim_id,
+        claim: f.claim.claim_text,
+        reason: f.explanation,
+      })),
+  ];
+  const assessmentEnabled =
+    !!session?.assessment_enabled &&
+    session.request.evidence_first === true &&
+    !!(analysis || session.preparation);
+  const assessmentRunning = working && session.work === 'assess';
+  const cancelling = cancelPhase === 'pending';
+  const showPending =
+    cancelPhase !== 'idle' ||
+    (!session && busy) ||
+    state.restoring ||
+    (working && !assessmentRunning && !analysis && !session.recovery_attempted);
+  const step =
+    (showPending && !state.restoring) || (session && view === 'evidence')
+      ? 1
+      : 0;
+  const { setLiveText, setLiveReferenceDate } = workspace;
+  useEffect(() => {
+    if (!state.resuming || !session || restoredDraft.current === session.id)
+      return;
+    restoredDraft.current = session.id;
+    setLiveText(session.request.source.text);
+    setLiveReferenceDate(session.request.reference_date);
+  }, [session, setLiveReferenceDate, setLiveText, state.resuming]);
+  useEffect(() => {
+    (heading.current ?? workspace.headingRef.current)?.focus({
+      preventScroll: true,
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [showPending, sessionId, view, workspace.headingRef]);
+  const shouldStartAssessment =
+    assessmentEnabled &&
+    !session.assessment &&
+    !waitingForRecovery &&
+    assessmentReadyStatuses.includes(session.status);
+  const assessmentError =
+    assessmentRunning || shouldStartAssessment ? error : '';
+  // Reopening a saved result must not start new model work.
+  const autoStartAssessment = shouldStartAssessment && !state.resuming;
+  useEffect(() => {
+    if (
+      view !== 'evidence' ||
+      !autoStartAssessment ||
+      cancelPhase !== 'idle' ||
+      busy ||
+      error ||
+      assessmentAttempt.current === viewKey
+    )
+      return;
+    assessmentAttempt.current = viewKey;
+    void assess();
+  }, [assess, busy, cancelPhase, error, autoStartAssessment, view, viewKey]);
   const reset = () => {
     state.reset();
+    assessmentAttempt.current = null;
     setContext('');
     setDismissed(null);
     setChoice(null);
+    setCancelPhase('idle');
   };
+  async function leavePending() {
+    if (state.restoring) {
+      reset();
+      return;
+    }
+    setCancelPhase('pending');
+    const stopped = await state.cancelCalculations();
+    if (stopped === null) {
+      setCancelPhase('idle');
+      return;
+    }
+    if (!stopped) {
+      setCancelPhase('failed');
+      return;
+    }
+    workspace.setLiveText(stopped.request.source.text);
+    if (state.resuming)
+      workspace.setLiveReferenceDate(stopped.request.reference_date);
+    reset();
+  }
   const stepper = (
     <nav className="workflow" aria-label="Analysis workflow">
       <button
         className={`workflow-step ${step === 0 ? 'current' : 'done'}`}
         aria-current={step === 0 ? 'step' : undefined}
-        disabled={busy || working}
-        onClick={() => {
-          if (session) workspace.setLiveText(session.request.source.text);
-          setView('input');
-        }}
+        disabled={showPending}
+        onClick={() => setView('input')}
       >
-        <span>{step > 0 ? <Check size={14} /> : 1}</span>
+        <span aria-hidden="true">{step > 0 ? <Check size={14} /> : 1}</span>
         <b>Your input</b>
       </button>
       <button
-        className={`workflow-step ${step === 1 ? 'current' : step === 2 ? 'done' : ''}`}
+        className={`workflow-step ${step === 1 ? 'current' : ''}`}
         aria-current={step === 1 ? 'step' : undefined}
-        disabled={!session}
+        disabled={showPending || !session}
         onClick={() => setView('evidence')}
       >
-        <span>{step > 1 ? <Check size={14} /> : 2}</span>
-        <b>Claims &amp; evidence</b>
+        <span aria-hidden="true">2</span>
+        <b>Results</b>
       </button>
-      {session?.assessment_enabled && (
-        <button
-          className={`workflow-step ${showingAssessment ? 'current' : ''}`}
-          aria-current={showingAssessment ? 'step' : undefined}
-          disabled={
-            busy ||
-            (working && session.work !== 'assess') ||
-            (!analysis && !session.preparation)
-          }
-          onClick={openAssessment}
-        >
-          <span>3</span>
-          <b>Assessment</b>
-        </button>
-      )}
     </nav>
   );
-  if (session && showingAssessment)
-    return (
-      <ClaimAssessmentView
-        session={session}
-        stepper={stepper}
-        onBack={() => setView('evidence')}
-        headingRef={heading}
-        onCancel={() => void state.cancel()}
-        error={error}
-      />
-    );
-  if (
-    (!session && busy) ||
-    state.restoring ||
-    (working && !analysis && !session?.recovery_attempted)
-  )
+  if (showPending)
     return (
       <LivePending
         request={
-          error
+          error && cancelPhase === 'idle'
             ? {
                 kind: 'failed',
                 text: session?.request.source.text ?? workspace.liveText,
@@ -149,15 +220,21 @@ export default function ClaimRecoveryWorkspace({
               }
         }
         headingRef={heading}
-        onCancel={() => (session ? void state.cancel() : reset())}
+        onCancel={() => void leavePending()}
         onRetry={state.reconnect}
         stepper={stepper}
+        showScreening={!state.resuming && cancelPhase === 'idle'}
+        restoring={state.restoring}
+        cancelling={cancelling}
+        cancelFailed={cancelPhase === 'failed'}
         status={
-          state.restoring
-            ? 'Reopening your analysis'
-            : session?.status === 'queued'
-              ? 'Waiting to start'
-              : undefined
+          cancelling
+            ? 'Cancelling calculations'
+            : state.restoring
+              ? 'Reopening your analysis'
+              : session?.status === 'queued'
+                ? 'Waiting to start'
+                : undefined
         }
       />
     );
@@ -175,6 +252,7 @@ export default function ClaimRecoveryWorkspace({
             )}
             <SingleClaimInput
               preparation
+              disabled={busy || working}
               text={workspace.liveText}
               onChange={workspace.setLiveText}
               referenceDate={workspace.liveReferenceDate}
@@ -190,14 +268,9 @@ export default function ClaimRecoveryWorkspace({
     );
   const prepared = preparationView(session);
   const response = analysis ?? prepared.response;
-  const eligible =
-    !session.recovery_attempted &&
-    !working &&
-    ['partial_evidence', 'failed'].includes(session.status) &&
-    unresolved;
   const actions = (
     <>
-      {error && (
+      {error && !assessmentError && (
         <div className="notice error" role="alert">
           {error}{' '}
           <button className="text-button" onClick={state.reconnect}>
@@ -220,58 +293,66 @@ export default function ClaimRecoveryWorkspace({
           </button>
         </section>
       )}
-      {eligible && dismissed !== session.id && (
+      {waitingForRecovery && (
         <section
-          className="source-card recovery-review"
+          className="recovery-review"
           aria-label="Optional claim recovery"
         >
-          <h2>Some checks need another look</h2>
-          <p>
-            Keep the evidence below, or clarify the unresolved checks and try
-            them once. Completed checks will stay unchanged.
-          </p>
-          <ul>
-            {analysis?.executions
-              ?.filter((e) =>
-                ['needs_clarification', 'provider_error'].includes(e.status),
-              )
-              .map((e) => (
-                <li key={e.statement_id}>
-                  <strong>
-                    {analysis.argument?.statements.find(
-                      (s) => s.id === e.statement_id,
-                    )?.text ?? e.statement_id}
-                  </strong>
-                  <p>{e.reason}</p>
+          <div className="recovery-head">
+            <span className="recovery-icon" aria-hidden="true">
+              <CircleHelp size={18} />
+            </span>
+            <div>
+              <h2>
+                {openChecks.length === 1
+                  ? 'One check couldn’t be finished'
+                  : openChecks.length
+                    ? `${openChecks.length} checks couldn’t be finished`
+                    : 'Some checks couldn’t be finished'}
+              </h2>
+              <p>
+                Everything else is ready below. Re-check{' '}
+                {openChecks.length === 1 ? 'it' : 'them'} once, with an optional
+                hint, or keep the results as they are.
+              </p>
+            </div>
+          </div>
+          {openChecks.length > 0 && (
+            <ul className="recovery-checks">
+              {openChecks.map((c) => (
+                <li key={c.id}>
+                  <q>{c.claim}</q> <span>{c.reason}</span>
                 </li>
               ))}
-          </ul>
-          <label htmlFor="claim-recovery-context">
-            Clarification for unresolved checks (optional)
-          </label>
+            </ul>
+          )}
           <textarea
             id="claim-recovery-context"
+            aria-label="Hint for the unresolved checks (optional)"
             maxLength={2000}
             value={context}
             onChange={(e) => setContext(e.target.value)}
-            placeholder="For example, the intended measure, dates or calculation..."
+            placeholder="Optional hint, such as the measure or dates meant…"
           />
-          <div className="row">
-            <button
-              className="primary"
-              disabled={busy}
-              onClick={() => setDismissed(session.id)}
-            >
-              Keep available evidence
-            </button>
+          <div className="recovery-actions">
             <button
               className="secondary"
               disabled={busy}
               onClick={() => void state.recover(context)}
             >
-              Try unresolved checks once
+              Re-check once
+            </button>
+            <button
+              className="primary"
+              disabled={busy}
+              onClick={() => setDismissed(session.id)}
+            >
+              Keep these results
             </button>
           </div>
+          <p className="recovery-note">
+            A hint only guides the re-check. Finished checks stay as they are.
+          </p>
         </section>
       )}
       {eligible && dismissed === session.id && (
@@ -279,7 +360,7 @@ export default function ClaimRecoveryWorkspace({
           Review unresolved checks
         </button>
       )}
-      {session.recovery_attempted && !working && (
+      {session.recovery_attempted && (!working || assessmentRunning) && (
         <section
           className="source-card claim-recovery-outcome"
           aria-label="Claim recovery outcome"
@@ -354,6 +435,26 @@ export default function ClaimRecoveryWorkspace({
           </details>
         </section>
       )}
+      {assessmentEnabled && (
+        <ClaimAssessmentView
+          key={viewKey}
+          session={session}
+          response={response}
+          loading={assessmentRunning || (autoStartAssessment && !error)}
+          waitingForChecks={
+            waitingForRecovery || (working && !assessmentRunning)
+          }
+          error={assessmentError}
+          busy={busy}
+          onCancel={assessmentRunning ? () => void state.cancel() : undefined}
+          onRetry={assessmentRunning ? state.reconnect : () => void assess()}
+          onGenerate={
+            shouldStartAssessment && state.resuming
+              ? () => void assess()
+              : undefined
+          }
+        />
+      )}
     </>
   );
   return (
@@ -373,14 +474,7 @@ export default function ClaimRecoveryWorkspace({
         checks: analysis ? {} : prepared.checks,
         actions,
         busy: busy || working,
-        onAssessment:
-          session.assessment_enabled && (analysis || session.preparation)
-            ? openAssessment
-            : undefined,
-        onEdit: () => {
-          workspace.setLiveText(session.request.source.text);
-          setView('input');
-        },
+        onEdit: () => setView('input'),
         emptyMessage: !response.argument?.statements.length
           ? 'No factual result is available yet. Your original argument is preserved.'
           : undefined,

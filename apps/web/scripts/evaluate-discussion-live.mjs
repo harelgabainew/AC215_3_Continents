@@ -198,13 +198,6 @@ export async function main(argv = process.argv.slice(2)) {
     // The paste box submits the browser's time zone.
     timezoneId: input.time_zone,
   });
-  if (inspectJob)
-    await context.addInitScript((jobId) => {
-      sessionStorage.setItem(
-        'antagonist:discussion:/api/v1/discussions',
-        jobId,
-      );
-    }, inspectJob);
   const page = await context.newPage();
   page.setDefaultTimeout(15000);
   const pending = new Set();
@@ -288,11 +281,17 @@ export async function main(argv = process.argv.slice(2)) {
     );
   });
   try {
-    await page.goto(base.href, { waitUntil: 'domcontentloaded' });
+    // An existing job opens through its link; a new run starts at the app.
+    const start = inspectJob
+      ? new URL(`/app?discussion=${inspectJob}`, base)
+      : base;
+    await page.goto(start.href, { waitUntil: 'domcontentloaded' });
+    const openApp = page.getByRole('link', { name: 'Open app', exact: true });
+    if (await openApp.isVisible()) await openApp.click();
     if (!inspectJob) {
       await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
       await page
-        .getByText('Live discussion service enabled', { exact: true })
+        .getByText('Discussion service enabled', { exact: true })
         .waitFor();
       // The UI has one paste box: "Name: text" per contribution, the first
       // being the main post. It cannot set reply targets or a reference date.
@@ -327,7 +326,7 @@ export async function main(argv = process.argv.slice(2)) {
       });
       if (fatal) throw fatal;
       await page
-        .getByRole('button', { name: 'Analyze live discussion', exact: true })
+        .getByRole('button', { name: 'Analyze discussion', exact: true })
         .click();
     }
     while (!latest || !terminal.has(latest.status)) {

@@ -4,6 +4,13 @@
 identifies the merged source, hosted deployment and actual browser checks.
 The dated implementation notes below preserve their original checkpoint status.
 
+**December 12 Perspectives flow (local, frontend only):** case-coverage reports
+(`case_coverage`) now read top to bottom in `features/discussion/CaseFlow.tsx`:
+the target under debate, the supporting and opposing cases, then the arbiter's
+ruling. Martin chose ruling-last for this view, replacing the earlier
+arbiter-first order (see [UI decisions](../../docs/product/ui-decisions.md)).
+No API, contract or prompt changed. Not pushed or deployed.
+
 **Phase 6:** the existing relationship panel reads additive `ere_model` results,
 showing retention and a scoped signed model estimate, with transformations,
 window, equation and diagnostics under Model details. Legacy ERE records still
@@ -23,10 +30,10 @@ or deployed.
 
 **December 1 Phase 5:** Discussion Perspectives renders compact `case-2` reports,
 arbiter first, with computed coverage and expandable source evidence. Old reports
-retain their reader. New enabled evidence-first Claim sessions offer a third
-Assessment step with two cited sentences and a deterministic factual summary;
-the capability/session flag controls availability. Reopening results does not
-generate again; recovery invalidates the prior assessment. Citation drawers and
+retain their reader. Phase 5 added a durable Claim assessment with two cited
+sentences and a deterministic factual summary. The capability and session flag
+control availability. Reopening results uses the saved assessment, and recovery
+invalidates the prior assessment. Citation drawers and
 desktop/mobile flows were tested. See the [implementation report](../../docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
 No new frontend dependency, Dockerfile change or build-time feature flag is needed.
 
@@ -48,7 +55,7 @@ tracked in [the November 21 reconciliation](../../docs/milestones/ms4/documents/
 passed all GitHub Tests jobs; cloud deployment and independent model acceptance
 remain separate. The detailed component commands below remain authoritative.
 
-`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. **Discussion · Live** (the **Discussion** tab) is a separate structured discussion/job workflow, enabled by the backend's capability response. The input screen offers two tabs, **Claim** (Single claim) and **Discussion**; the original demo code remains in `demo/`. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
+`apps/web` is the canonical frontend used by Docker Compose, CI and Firebase Hosting. It keeps the complete review workspace while using the Antagonist API for one person's argument and its independently checked subclaims. **Discussion · Live** (the **Discussion** tab) is a separate structured discussion/job workflow, enabled by the backend's capability response. The input screen offers three tabs: **Claim** (Single claim), **Discussion** and **History** (see [Request history](#request-history)); the original demo code remains in `demo/`. The previous frontend is recoverable from Git at `a9f62a7:apps/web-legacy`; the original external MVP is unchanged.
 
 The integrated interface was committed before restructuring (`26120bc`), with pre-refactor desktop/mobile screenshot baselines in `03a18a7`. The approved cleanup removed 53 unused UI templates, their unused dependencies and obsolete layout CSS. Six active UI primitives and the reserved `navigation-menu.tsx` remain. See the [component decisions and CSS cleanup](../../docs/engineering/frontend-component-review.md). The pre-cleanup baseline is `e5d11b3`.
 
@@ -70,7 +77,7 @@ Live results never pass through the demo calculations, scripted cases or synthes
 Additional supporting directories:
 
 - `lib/` contains the shared `cn()` class-name helper used by UI components. It combines conditional classes with `clsx` and resolves conflicting Tailwind utilities with `tailwind-merge`.
-- `public/` contains directly served assets: the favicon and pinned fonts, plus their licenses, documentation and hash manifest. The manifest records asset identities; `app/fonts.css` controls font loading.
+- `public/` contains directly served assets, including the shared wordmark emblem and the local font files, licenses, and manifests. Workspace font loading uses the landing page’s font definitions with fallbacks from `app/fonts.css`.
 - `scripts/` contains development tools: `contracts.mjs` generates/checks API types against the shared schemas, and `audit.mjs` checks dependency advisories under the documented exception policy.
 
 The empty `hooks/` directory was removed. Custom hooks remain beside their responsibilities in `state/` and `demo/`; React does not require a dedicated hooks directory. `state/workflow.ts` defines coupled transitions, `use-workspace.ts` coordinates the workspace and demo interactions, `use-live-workspace.ts` handles live review/editing, and `live-types.ts` defines the live workspace interface. This state is held in browser memory and is not persisted across reloads.
@@ -115,11 +122,11 @@ Keep `tests/`, including `tests/e2e/snapshots/`: these are test code and version
 
 The host's `node_modules/` is excluded from Docker build inputs. The build stage installs its own dependencies, and the browser-test stage includes them. The final Nginx image contains no `node_modules/` directory, although the exported browser JavaScript includes the library code the application needs.
 
-The approved dependency cleanup is recorded in the component review. Interface fonts are pinned locally in `public/fonts/`, with licenses and hashes, so builds and browsers do not need Google Fonts access to preserve the validated typography.
+The approved dependency cleanup is recorded in the component review. The workspace shares the landing page’s Plus Jakarta Sans, Cormorant Garamond, and JetBrains Mono fonts. The font files and licenses are served locally, so builds and browsers do not need Google Fonts access. The workspace uses its palette through `app/workspace-theme.css`.
 
-The opt-in [Claim preparation flow](../../docs/architecture/claim-preparation-flow.md) uses `PreparationWorkspace`, `use-preparation` and `api/preparation-client.ts`, with the approved `ArgumentWorkspace` evidence presentation. Capability discovery preserves the legacy flow when disabled. Genuine questions stay on input; completed/partial executions and failed outcomes open evidence, including after refresh. Partial execution is explicit; switching tabs only navigates. Discussion likewise exposes prepared/unavailable checks in its existing contribution cards. See the [UI restoration record](../../docs/milestones/ms4/documents/PHASE34_UI_FLOW_RESTORATION.md). Session URLs/sessionStorage contain only a server-owned opaque ID. The API and generated session/result guards validate replies; stale polls cannot replace newer revisions. See the [Phase 3 report](../../docs/milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md) before enabling: live review-policy acceptance remains open.
+The opt-in [Claim preparation flow](../../docs/architecture/claim-preparation-flow.md) uses `PreparationWorkspace`, `use-preparation` and `api/preparation-client.ts`, with the approved `ArgumentWorkspace` evidence presentation. Capability discovery preserves the legacy flow when disabled. Genuine questions stay on input; completed/partial executions and failed outcomes open evidence, including after refresh. Partial execution is explicit; switching tabs only navigates. Discussion likewise exposes prepared/unavailable checks in its existing contribution cards. See the [UI restoration record](../../docs/milestones/ms4/documents/PHASE34_UI_FLOW_RESTORATION.md). A Claim session link carries the server-owned opaque ID. Opening `/app` always starts at the input step; `/app?preparation=...` resumes the linked Claim and `/app?discussion=...` the linked Discussion. Submitting either replaces the other's link, so a reload reopens the latest job. The API and generated session/result guards validate replies; stale polls cannot replace newer revisions. See the [Phase 3 report](../../docs/milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md) before enabling: live review-policy acceptance remains open.
 
-## Current integration: one person's argument → Claims & evidence
+## Current integration: one person's argument → Results
 
 The **Single claim** tab accepts one person's argument with multiple subclaims.
 It sends `{ "text": "…", "input_type": "single_claim" }` to `POST /api/v1/analyze`,
@@ -159,15 +166,12 @@ and Insufficient evidence an exclamation mark on amber.
 Needs clarification, Not checked and Check unavailable distinguish interpretation,
 unsupported claims and dependency failures. Empty, overflow and extraction-error
 responses remain editable. The extraction may be partial; the interface keeps
-its uncertainty visible. The relationship icon shows a green check when the
-historical fit retained an input and a red cross when it retained none.
-An amber question mark shows that no fit was completed. Hover, focus or tap
-the icon for the model finding, including retention counts for joint fits,
-or the factual gate or model status. Completed results include a causation
-note. The info button provides the original connective, factual gate details and limits on
-interpreting the fit. **Statistical context** displays the underlying result
-and expandable model details. In-sample selection describes historical patterns.
-Establishing causation or validating the stated inference requires separate evidence.
+its uncertainty visible. A chart icon marks a completed historical fit, and an
+amber question mark shows that the fit is unavailable. Hover, focus or tap the
+icon for the selection result, including retention counts for joint fits.
+The info button provides the original connective, factual gate details and
+limits on interpreting the fit. Establishing causation or validating the stated
+inference requires separate evidence.
 
 The panel labels predictor retention as in-sample model selection, with no causal
 or overall argument verdict. Its expandable evidence shows predictor and target
@@ -185,10 +189,14 @@ local context; the source page is not fetched. Cancellation aborts the browser
 request and lets the API stop subsequent work; an in-flight provider call can
 continue until its bounded timeout.
 
-The standard Claim flow ends at **Claims & evidence**. When enabled, the
-evidence-first recovery workflow offers a separate **Assessment** step.
-Discussion provides the case comparison through its job and role-result
-interface described below. The Discussion · Demo code and related WebMCP
+The Claim flow shows the evidence and **Assessment** on the same results page.
+When enabled, the assessment starts after the evidence is displayed. An
+indeterminate progress bar appears beneath the checks while the assessment runs.
+For unresolved checks, the assessment follows the choice to keep the available
+evidence or the completion of the optional recovery round. Refresh resumes the
+pending request or displays the saved result. Discussion provides the case
+comparison through its job and role-result interface described below. The
+Discussion · Demo code and related WebMCP
 tools have no input tab. The historical compatibility view reads older
 non-argument claim receipts.
 
@@ -212,12 +220,17 @@ action. Both input modes share a compact task heading; the longer explanation is
 under **How Antagonist works**, below the input. Reference-date/time-zone controls
 remain connected and collapsed by default.
 
-Statistical context leads with which inputs helped explain the named outcome in
-the fitted history, with a per-input breakdown for multiple inputs. Available
-long-run estimates describe the direction in the model’s actual levels or
-growth rates. The sample and interpretation appear with the finding. The
-info button explains the method, and **Model details** keeps the exact sample,
-transforms, lags, controls and provenance.
+**Statistical context** shows the fitted period above a left-to-right diagram.
+Green and red dotted paths meet at the model output and mark positive and negative
+long-run associations. Muted paths stop short for inputs the model left out.
+Kept inputs with a zero or unavailable estimate have their own labels. Expand
+**Other model inputs** to see how the controls connect to the same output.
+
+**Model details** includes the claim comparison for signed model results,
+alongside the sample, transforms, estimates, lags, controls and provenance.
+The comparison checks supported rises or falls in the same level measures over
+the same claimed periods. It identifies when the claim and model use different
+quantities, such as levels and growth rates.
 
 The documented CPI example
 (`CPIAUCSL increased by more than 0.4 percent from May 2020 to June 2020; therefore, UNRATE fell from May 2020 to June 2020.`)
@@ -234,6 +247,38 @@ are never replaced by nearby dates; a historical reference date does not request
 an old data vintage. Jev can abstain on unresolved wording. The [MS2 time guide](../../docs/milestones/ms2/grounding-time-context.md)
 describes the retired grammar, not a guarantee of current model coverage.
 
+## Request history
+
+The **History** tab lists the last 10 Claim and Discussion jobs submitted in this
+browser, newest first: type, submission time and a preview of the submitted text
+(a discussion shows its first post and number of contributions). Selecting a row
+reopens the job through its link: `/app?preparation=<id>` for a Claim,
+`/app?discussion=<id>` for a Discussion. Leaving History returns to the current
+input; drafts are kept.
+
+Reopening a saved Claim only reads its recorded evidence and assessment. If no
+assessment was saved, **Generate assessment** explicitly starts one; new Claim
+submissions still generate it automatically after checks and any recovery choice.
+
+This is a browser-only feature; the API was not changed. It has no endpoint that
+lists a user's jobs, so `api/history.ts` records each newly accepted job in
+`localStorage` under a key scoped to the API URL and the signed-in Firebase UID.
+Each entry stores the job ID, a whitespace-collapsed preview of at most 140
+characters, the submission time and the server's `expires_at`; full text, results
+and tokens are not stored. Entries are removed when `expires_at` passes (Claim
+sessions default to 24 hours, Discussion jobs to 7 days), when the server answers
+403/404/410 for them, or when the user selects **Clear**. Consequences:
+
+- History does not follow the user to another browser or device, and clearing site
+  data removes it.
+- The owner check still happens on the server; another account's IDs are not shown
+  and could not be opened.
+- Requests from the legacy synchronous Claim path (`POST /api/v1/analyze`) have no
+  job ID and are not recorded.
+
+A cross-device history needs an owner-scoped list endpoint; see the
+[MS4 audit implementation plan](../../docs/milestones/ms4/documents/MS4_AUDIT_IMPLEMENTATION_PLAN.md).
+
 ## Feature support and remaining backend gaps
 
 | Feature                         | Current behavior                                                               | Remaining work                                              |
@@ -243,6 +288,7 @@ describes the retired grammar, not a guarantee of current model coverage.
 | Relationship assessment         | Factual gates and optional contextual ERE selection diagnostic                 | Held-out forecasting, uncertainty and causal assessment     |
 | Discussion · Live               | Attributed input, durable job polling/cancel, source evidence and role reports | Configured worker/provider and separate semantic acceptance |
 | Discussion · Demo               | No input tab; demo code and optional WebMCP tools remain                       | Illustrative only; not live fact checks                     |
+| Request history                 | Last 10 jobs in this browser; previews in `localStorage`; reopen until expiry  | Owner-scoped list endpoint for cross-device history         |
 | Source URLs                     | Local context and safe outgoing link                                           | Fetching and source verification                            |
 | Generated explanations          | Deterministic explanations from verified calculations                          | Evidence-grounded narrative generation                      |
 
@@ -255,7 +301,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5176. To check a built version, run `npm run build` then `npm start`. Both local servers forward `/api/v1` to the backend. Set the server-side `API_PROXY_TARGET` environment variable before starting if the API uses another address. No FRED credentials belong in this frontend.
+Open [the landing page](http://127.0.0.1:5176) and choose **Open app**, or go directly to [the analysis workspace](http://127.0.0.1:5176/app). To check a built version, run `npm run build` then `npm start`. Both local servers forward `/api/v1` to the backend. Set the server-side `API_PROXY_TARGET` environment variable before starting if the API uses another address. No FRED credentials belong in this frontend.
 
 `npm start` uses Vite's local preview server. The Compose/container runtime serves
 exported `dist/client` files through unprivileged Nginx on port 8080, with
@@ -265,9 +311,31 @@ serves those static files directly, without Nginx or an API rewrite; runtime
 configuration points the browser to the Cloud Run API with CORS and Firebase
 sign-in. Browser assets contain no backend provider credentials.
 
+### Landing page
+
+The landing page uses the design from
+[Harel's Google Sites embed](https://sites.google.com/view/the-antagonist-empirical-disco/full-page-embed).
+Edit `landing/content.html` for the page and `public/landing/landing.js` for the
+results explorer. The explorer uses `public/landing/sample-results.js` to show
+excerpts from saved provider runs of the workspace's **Load example** inputs.
+The observations, outcomes, and report summaries come from the
+[December 1 Claim run](../../docs/milestones/ms4/evidence/phase7-2026-12-01/live-after/claim-with-assessment.json)
+and the [November 21 Discussion run](../../docs/milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/browser-live-example-v6-01/latest-job.json).
+
+Open `/app` to run a new check against FRED. Existing saved Claim links at
+`/?preparation=...` open in the workspace.
+
+Run these commands from `apps/web` to rebuild the local stylesheet after editing
+`landing/styles.css`, utility classes, or the theme.
+
+```sh
+npm exec --yes --package=tailwindcss@3.4.17 -- tailwindcss -c landing/tailwind.config.cjs -i landing/styles.css -o landing/landing.css
+npm run format -- landing/landing.css
+```
+
 ### Runtime configuration and sign-in
 
-At startup the app fetches `/app-config.json` once (`cache: 'no-store'`). A
+At startup the workspace fetches `/app-config.json` once (`cache: 'no-store'`). A
 deployment can write this file at the site root; both keys are optional:
 
 ```json
@@ -332,7 +400,7 @@ The input screen no longer offers the Discussion · Demo or Screenshot · Demo t
 screens below remain in `demo/`; only the optional WebMCP `analyze_demo_discussion` tool,
 which has not been exercised in a browser exposing that API, still opens them.
 
-1. In **Claims & evidence**, read each claim's verdict, explanation and evidence values together. Open an evidence row for calculations and provenance, or expand the original comments. Edit wording or exclude a claim from perspectives here. Filters and the **Evidence map** offer alternate ways to inspect the same analysis.
+1. In **Results**, read each claim's verdict, explanation and evidence values together. Open an evidence row for calculations and provenance, or expand the original comments. Edit wording or exclude a claim from perspectives here. Filters and the **Evidence map** offer alternate ways to inspect the same analysis.
 2. Open **Compare the cases**. Both scripted cases receive the same included evidence IDs. Click a citation to inspect the corresponding evidence, or a claim in the synthesis to return directly to its explanation. Swap positions to demonstrate that display order does not change synthesis.
 3. Start a new discussion.
 
@@ -377,7 +445,7 @@ and historical reference dates. Eight screenshots per operating system cover inp
 claim review, map and drawer. These browser tests intercept the API with explicit
 test responses.
 
-CI compares Linux screenshots in the pinned Playwright 1.64.1 Noble image, matching the package version. Windows references preserve the original pre-refactor appearance. Run the same container checks locally from the repository root:
+CI compares Linux screenshots in the pinned Playwright 1.64.1 Noble image, matching the package version. Windows references cover the same screens on the local Windows browser. Run the same container checks locally from the repository root:
 
 ```sh
 docker build --target browser-tests -f apps/web/Dockerfile -t antagonist-browser-tests .
@@ -458,7 +526,7 @@ the old picker remains recoverable at `a9f62a7:apps/web-legacy/src/components/Ex
 
 ## Counterpoint design
 
-Antagonist uses a neutral, typography-led interface. The demo Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Discussion → Claims & evidence → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
+Antagonist uses a neutral, typography-led interface. The demo Perspectives screen centers the question above two equal argument columns, with an inline synthesis below. Citations and the shared-source control open an accessible evidence sheet without leaving the comparison. Limitations and the claim breakdown are available on demand. The three-step workflow is Your input → Results → Perspectives. Each claim shows its verdict, explanation and evidence together; original comments and detailed provenance stay available on demand. The evidence map remains available. Stage transitions, the evidence sheet, claim disclosure and swapping argument positions use restrained motion; reduced-motion preferences disable movement. The name in the app and page metadata is Antagonist.
 
 The Nginx base remains pinned to the October 19 `stable-alpine` digest (nginx
 1.30.6, Alpine 3.24.2); the registry still resolved that digest on November 4.
@@ -532,38 +600,45 @@ that a worker or generation provider is configured or deployed.
    `app/composer.css`) are shared with the Single claim box, which shows the
    claim as one bubble. This is a local draft splitter,
    not a platform scraper or an LLM interpretation. Quoted lines and fenced text
-   stay inside their contribution. With preparation enabled, **First contribution
-   is the original post** defaults on for the bundled example. Uncheck it for
-   comments only: every contribution remains a comment, and the backend suggests
-   an unattributed shared topic. Older services still require the first post.
+   stay inside their contribution. In a new discussion, the first contribution
+   is the original post. Editing a saved comments-only discussion preserves its
+   comparison settings and keeps each contribution as a comment.
    Duplicate display names do not merge identities. Leading/trailing whitespace
    is removed before submission. Reply targets stay null (the existing
    classifier uses the main post as context); the importer does not infer
    nesting. **Edit discussion and start a new job** reopens the submitted
    discussion as text in the same box.
    The box opens with the example discussion (**Load example** restores it): an
-   editable historical CPI/unemployment discussion,
-   using US FRED series, dated factual assertions, an opposing assertion, a value
-   preference and a causal question. Its reference date (2026-11-05 UTC) and
-   reply targets are kept while its text is unchanged; any other text uses today
-   and the browser's time zone. The factual periods
-   remain May–June 2020. It loads input only from
+   editable early-2020 discussion of consumer spending (PCE) and industrial
+   production, using US FRED series. It has a post linking two facts with
+   "therefore", a supporting reply with a further fact, an opposing reply whose
+   claim the data refute, a value preference and a causal question. Its
+   statements use forms the verifier grounds directly (a direction or a percent
+   change between two named months), so it needs no clarification. Two local
+   live runs on 2026-12-12 both finished without a recovery review: four checks
+   resolved (three supported, one refuted), the link got statistical context
+   and all three reports were written. It replaced a CPI/unemployment example
+   whose reply stating explicit values ("from 13.2 percent … to 11.0 percent")
+   needed clarification, and whose CPI/UNRATE link got no statistical context
+   because those series have a missing month in their history. Its reference date (2026-11-05 UTC) and
+   reply targets are kept while its text matches the example. New text uses today
+   and the browser’s time zone. Edits to a saved discussion keep its reference
+   date and time zone. The example loads input from
    `features/input/discussion-example.json`; no request or result is created until
    **Analyze live discussion** is clicked. Provider availability and extraction
    still determine the actual result.
-2. **Analyze live discussion** submits directly. The optional original-post
-   checkbox adds no review screen or reference-date field: typed input uses today and the browser's
-   time zone. Raw input is bounded to 64 KiB UTF-8 and 10,000 lexical tokens. The
+2. **Analyze live discussion** submits directly. Newly typed input uses today
+   and the browser's time zone. Raw input is bounded to 64 KiB UTF-8 and 10,000 lexical tokens. The
    browser checks the server's advertised bounds (currently at most five
    contributions, 240 lexical tokens/source, 600 total, 8,000 characters/source,
-   16,000 total), using the same token rule as admission, and reports a breach
-   in place so the text can be shortened; nothing is truncated or submitted.
-   The backend independently enforces these limits. With preparation enabled,
-   v2 requests infer a comparison topic unless the example's main post is used.
+   16,000 total), using the same token rule as admission. A contribution count
+   above the limit shows a warning while editing and blocks submission. The
+   app preserves the full text so the discussion can be shortened in place.
+   The backend independently enforces these limits.
 3. Submit with an idempotency key. The browser polls the returned owned job with
    bounded backoff. Detailed stage counts and IDs remain under
    **Processing details**; counts are not time estimates. No simulated progress runs.
-   While the job runs, **Claims & evidence** shows the Single claim checkpoint
+   While the job runs, **Results** shows the Single claim checkpoint
    scene with one tray per contribution
    (`features/discussion/DiscussionCheckpoint.tsx`). Each tray moves when that
    contribution's own stages change: waiting, identifying statements, checking
@@ -584,9 +659,10 @@ that a worker or generation provider is configured or deployed.
    finishes. A job without Perspectives (facts only, case generation off, or
    nothing analyzed) keeps the evidence checkpoint until it ends. The
    checkpoint leaves when the job finishes; a finished job with reports opens
-   on Perspectives. On the results page the step bar sticks to the top and
-   switches between **Claims & evidence** and **Perspectives** (a short slide;
-   each view keeps its scroll position). Each step shows its phase apart from
+   on Perspectives. On the results page the step bar stays visible when you scroll.
+   **Your input** opens the submitted discussion, **Results** returns to the factual
+   checks, and **Perspectives** opens the reports. The two result views keep their
+   scroll positions when switching. Each step shows its phase apart from
    which one is open: a check when done, a pulsing ring while it is prepared.
    A finished job whose steps failed says why above the results; the
    service's daily usage limit is named and resets at 00:00 UTC.
@@ -601,7 +677,7 @@ that a worker or generation provider is configured or deployed.
    could not run, or uncertain extraction that left a claim without a result.
    Uncertain tag fields keep their own marks, and the raw status stays in the
    source details.
-   The finished **Claims & evidence** view follows the Single claim pane: one
+   The finished **Results** view follows the Single claim pane: one
    summary line (contributions, statements checked, outcome counts), then a
    hairline-separated list where each contribution shows its author, text, tags
    and verdict rows; a verdict row opens the exact calculation in the evidence
@@ -621,7 +697,23 @@ that a worker or generation provider is configured or deployed.
    opens in the evidence drawer. Rejected/unavailable role prose is not
    displayed. Generated interpretation carries its semantic review status;
    structural acceptance is not an accuracy measurement. Coverage reports
-   (`case_coverage`) keep their earlier layout.
+   (`case_coverage`) use their own flow (`features/discussion/CaseFlow.tsx`,
+   derivations in `case-flow.ts`). The target under debate is quoted with its
+   checked statements underlined and each assessed link (such as "therefore")
+   highlighted, using the server's spans. The supporting and opposing cases
+   show the report headline and summary, the participants the coverage record
+   assigned to that side, and each side's own checks; a link is drawn as
+   premise → connective → conclusion. A strip at the foot of each case
+   summarizes its checks and links, and lines carry each outcome into the
+   arbiter's ruling. The ruling shows the arbiter's headline and summary above
+   three columns built from the coverage metrics, never from report text:
+   **Established** (supported checks), **Still open** (every assessed link,
+   since the checks never test reasoning, plus insufficient or unexecuted
+   checks) and **Rejected** (refuted checks). Attribution-withheld checks are
+   left out. Colour means evidence outcome only; the sides are told apart by
+   position and icon. On narrow screens the cases stack and the lines are not
+   drawn. Claims and links open their evidence in the drawer, and the full
+   reports open from **Read the case** and **Read the full assessment**.
 
 The paste increment is part of the `feat/ms4-frontend-cleanup` branch delivery;
 cloud deployment is separate. It uses the existing
@@ -641,10 +733,17 @@ Each status/create/cancel request has a 30-second deadline; the server job has i
 own persisted budget. Closing/switching a tab stops browser requests, not server
 work. **Cancel server job** requests actual server cancellation and preserves
 completed evidence. Status updates poll automatically while the job runs and pause after a request error; **Reconnect** resumes them without starting paid work.
-Only an opaque job ID is kept in tab-scoped `sessionStorage`, scoped to the API
-URL. Reload resumes that job through authorization; no discussion text or token
-is written to browser storage by this workflow. Permission/expired-job failures
-clear the inaccessible saved identifier. Terminal jobs can be edited into a new
+The open job is linked in the address as `/app?discussion=<id>`. Reload or the
+link resumes that job through authorization. A plain `/app` first recovers any
+legacy API-scoped `sessionStorage` bookmark once: after a successful authorized
+read, it moves the job into the URL and History and removes the old bookmark.
+Explicit Claim or Discussion links take precedence. A 401 retains the bookmark
+for sign-in recovery; 403/404/410 remove it. Subsequent plain `/app` visits start
+at the input step. No token or full
+discussion text is written to browser storage; [Request history](#request-history)
+keeps the job ID and a preview of at most 140 characters of the first post in
+`localStorage`. Permission/expired-job failures remove the inaccessible job link;
+an expired sign-in retains it for reconnecting. Terminal jobs can be edited into a new
 submission; previous reports are removed from that editing view.
 
 `api/discussion-contracts.ts` validates exact source/mention ownership, Unicode
@@ -688,6 +787,6 @@ to restore an existing job and capture its current UI with zero submissions.
 Use `--load-example` with a case whose input exactly matches the shipped example
 to test that affordance. The driver clicks **Load example**, reads every populated
 field and refuses submission if it differs from the selected case. It also checks
-the actual POST body. Evidence captures include both **Claims & evidence** and
+the actual POST body. Evidence captures include both **Results** and
 **Perspectives**, on desktop and mobile; `loaded-example.json` records the input
 read from the UI. This mode cannot be combined with `--inspect-job`.

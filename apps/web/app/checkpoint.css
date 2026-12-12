@@ -11,7 +11,7 @@
  * form the static scene.
  */
 .checkpoint {
-  --cp-accent: #138a84;
+  --cp-accent: var(--positive);
   width: min(92%, 960px);
   margin: 0 auto;
   padding: 16px 22px 18px;
@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #566273;
+  color: var(--muted);
   font-size: 0.7rem;
   font-weight: 550;
   letter-spacing: 0.055em;
@@ -43,7 +43,7 @@
   margin: 12px auto 0;
   overflow: hidden;
   border-radius: 10px;
-  background: linear-gradient(#f8fafb, #f1f4f6);
+  background: linear-gradient(var(--surface-subtle), var(--parchment));
 }
 .checkpoint-stage {
   container: cp-stage / inline-size;
@@ -58,7 +58,7 @@
   height: 100%;
 }
 .checkpoint-layer text {
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 /* Boarding-pass card holding the submitted claim; resting inside the scanner. */
@@ -72,10 +72,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(var(--u) * 30);
   overflow: hidden;
-  border: 1px solid #cfd6dd;
+  border: 1px solid var(--border-strong);
   border-radius: calc(var(--u) * 5);
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(29 35 43 / 8%);
+  background: var(--surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 8%, transparent);
   transform-origin: 50% 100%;
   animation: cp-card-arrive 3s both;
 }
@@ -88,7 +88,7 @@
     calc(var(--u) * 11);
 }
 .checkpoint-card-label {
-  color: #566273;
+  color: var(--muted);
   font-size: max(7.5px, calc(var(--u) * 9));
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -98,7 +98,7 @@
 .checkpoint-card-text {
   display: -webkit-box;
   overflow: hidden;
-  color: #242b36;
+  color: var(--foreground);
   font-size: max(10px, calc(var(--u) * 12.6));
   font-weight: 500;
   line-height: 1.3;
@@ -111,17 +111,17 @@
 .checkpoint-card-stub {
   display: block;
   padding: calc(var(--u) * 10) calc(var(--u) * 8);
-  border-left: 1.5px dashed #cfd6dd;
+  border-left: 1.5px dashed var(--border-strong);
 }
 .checkpoint-card-stub > span {
   display: block;
   height: 100%;
   background: repeating-linear-gradient(
-    #3a414b 0 1.5px,
+    var(--ink-soft) 0 1.5px,
     transparent 1.5px 3.5px,
-    #3a414b 3.5px 4.5px,
+    var(--ink-soft) 3.5px 4.5px,
     transparent 4.5px 6px,
-    #3a414b 6px 8.5px,
+    var(--ink-soft) 6px 8.5px,
     transparent 8.5px 10px
   );
   opacity: 0.75;
@@ -130,7 +130,7 @@
   max-width: 52ch;
   min-height: 3em;
   margin: 14px auto 0;
-  color: #4d545c;
+  color: var(--ink-soft);
   font-size: 0.98rem;
   line-height: 1.5;
   text-align: center;

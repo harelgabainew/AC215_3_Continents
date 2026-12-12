@@ -46,6 +46,8 @@ recovery and assessment. Discussion `/api/v1/discussions/capabilities` should en
 Discussion, preparation and synthesis. Capability flags do not establish successful
 provider calls, eligible ERE fitting or completed numerical checks.
 
+Choose **Open app** from the landing page or open http://127.0.0.1:5175/app.
+
 Use **Claim ? Load example ? Analyze claim**, inspect the live evidence, then
 **View assessment**. For **Discussion**, paste a thread or load its example and
 follow **Claims & evidence ? Perspectives**. Completed facts survive partial

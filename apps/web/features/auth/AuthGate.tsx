@@ -14,6 +14,7 @@ import {
 import type { Auth } from 'firebase/auth';
 import { AlertCircle } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import WorkspaceBrand from '@/features/workspace/WorkspaceBrand';
 
 import { AccountContext } from './account-context';
 import { authErrorCode, describeSignInError } from './sign-in-errors';
@@ -46,9 +47,7 @@ function GateShell({ children }: { children: ReactNode }) {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand" aria-label="Antagonist">
-          antagonist<span>.</span>
-        </div>
+        <WorkspaceBrand />
       </header>
       <main className="workspace step-0">{children}</main>
     </div>
@@ -117,6 +116,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
       });
       const stopAuth = sdk.onAuthStateChanged(auth, (user) => {
         if (cancelled) return;
+        configureApiSession({ accountId: user?.uid ?? null });
         setState(
           user
             ? { status: 'signed-in', email: user.email ?? 'Signed in' }

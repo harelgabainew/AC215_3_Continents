@@ -65,7 +65,7 @@ export function workflowReducer(
     case 'live-clear':
       return { ...state, liveAnalysis: null, step: 0 };
     case 'live-pending':
-      // A submitted claim moves to Claims & evidence while its result is pending.
+      // A submitted claim moves to Results while the request is pending.
       if (state.mode !== 'claim') return state;
       return { ...state, analysis: null, liveAnalysis: null, step: 1 };
     case 'live-result':

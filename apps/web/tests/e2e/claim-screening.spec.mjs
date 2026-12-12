@@ -7,7 +7,7 @@ async function open(page, claim = REFERENCE_CLAIM) {
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
@@ -164,7 +164,7 @@ test('a failure keeps retry, and retry restarts screening with the same claim', 
     REFERENCE_CLAIM,
   );
   await page
-    .getByRole('button', { name: 'Cancel request', exact: true })
+    .getByRole('button', { name: 'Cancel calculations', exact: true })
     .click();
   await expect(scene(page)).toHaveCount(0);
   await expect(page.locator('#live-claim')).toHaveValue(REFERENCE_CLAIM);
@@ -180,7 +180,7 @@ test('a resubmitted claim replaces the previous one on the card', async ({
     REFERENCE_CLAIM,
   );
   await page
-    .getByRole('button', { name: 'Cancel request', exact: true })
+    .getByRole('button', { name: 'Cancel calculations', exact: true })
     .click();
   const next = 'Real GDP fell from 2019 to 2020.';
   await page.locator('#live-claim').fill(next);

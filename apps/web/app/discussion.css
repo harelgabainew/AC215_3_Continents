@@ -10,9 +10,6 @@
   gap: 18px;
   min-width: 0;
 }
-.discussion-paste .demo-note {
-  margin: 0;
-}
 /*
  * Chat field (features/input/ChatPasteBox) inside the shared compose box
  * (composer.css): the textarea on top, a mirror of its text underneath. Both
@@ -50,7 +47,7 @@
   border-radius: 0;
   background: transparent;
   color: transparent;
-  caret-color: #30353c;
+  caret-color: var(--ink-soft);
   resize: none;
 }
 .discussion-live .chat-field textarea:focus {
@@ -61,7 +58,7 @@
   color: transparent;
 }
 .chat-field textarea::selection {
-  background: rgb(19 138 132 / 22%);
+  background: color-mix(in srgb, var(--focus) 22%, transparent);
 }
 .chat-layer {
   position: absolute;
@@ -78,7 +75,7 @@
 /* Positioned so it paints above the bubbles drawn before it. */
 .chat-mirror {
   position: relative;
-  color: #30353c;
+  color: var(--ink-soft);
 }
 .chat-bubble,
 .chat-avatar {
@@ -88,33 +85,19 @@
   left: 16px;
 }
 .chat-name {
+  color: var(--author-ink, var(--ink-soft));
   -webkit-text-stroke: 0.35px currentColor;
-}
-.chat-name.tone-0 {
-  color: #39598a;
-}
-.chat-name.tone-1 {
-  color: #386b43;
-}
-.chat-name.tone-2 {
-  color: #885625;
-}
-.chat-name.tone-3 {
-  color: #634d89;
-}
-.chat-name.tone-4 {
-  color: #2c6969;
 }
 /* Empty: the placeholder conversation, faded. */
 .paste-box.is-empty .chat-mirror {
-  color: #a3a8af;
+  color: var(--meta);
 }
 .paste-box.is-empty .chat-name {
   opacity: 0.6;
 }
 .paste-box.is-empty .chat-bubble {
   border-style: dashed;
-  background: rgb(255 255 255 / 55%);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
   box-shadow: none;
 }
 .paste-box.is-empty .chat-avatar {
@@ -127,11 +110,11 @@
   min-width: 0;
 }
 .discussion-live select {
-  border: 1px solid #dedfe2;
+  border: 1px solid var(--border-strong);
   padding: 13px 16px;
-  background: white;
+  background: var(--surface);
   border-radius: 6px;
-  color: #3c434d;
+  color: var(--ink-soft);
   font: inherit;
 }
 .discussion-input,
@@ -163,12 +146,12 @@
   gap: 8px;
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px dashed #eaecef;
-  color: #80858c;
+  border-top: 1px dashed var(--border);
+  color: var(--meta);
   font-size: 0.78rem;
 }
 .discussion-input fieldset:disabled .source-card {
-  background: #fafafa;
+  background: var(--surface-subtle);
 }
 .discussion-live .discussion-status {
   padding: 16px 0;
@@ -255,7 +238,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px 24px;
   font-size: 0.8rem;
-  color: #727b88;
+  color: var(--muted);
 }
 .discussion-stages li {
   display: flex;
@@ -287,12 +270,12 @@
   margin: 8px 0;
 }
 .discussion-narrative p {
-  color: #727b88;
+  color: var(--muted);
   line-height: 1.9;
 }
 .discussion-role details {
   font-size: 0.875rem;
-  color: #727b88;
+  color: var(--muted);
 }
 .discussion-role details > article {
   padding: 8px 0 14px;
@@ -345,36 +328,36 @@
   align-items: baseline;
 }
 .discussion-progress-label {
-  color: #5f656d;
+  color: var(--muted);
   font-size: 0.8rem;
 }
 .discussion-progress-value {
   margin-left: auto;
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 .discussion-progress [data-slot='progress-track'] {
   height: 4px;
-  background: #eceef1;
+  background: var(--parchment);
 }
 .discussion-progress [data-slot='progress-indicator'] {
   border-radius: inherit;
-  background: #5f7a99;
+  background: var(--bronze);
 }
 .discussion-progress.is-completed [data-slot='progress-indicator'] {
-  background: #3f8a50;
+  background: var(--positive);
 }
 .discussion-progress.is-partial [data-slot='progress-indicator'] {
-  background: #e0832a;
+  background: var(--bronze);
 }
 .discussion-progress:is(.is-failed, .is-expired)
   [data-slot='progress-indicator'] {
-  background: #b0453a;
+  background: var(--negative);
 }
 .discussion-progress:is(.is-cancelled, .is-cancel_requested)
   [data-slot='progress-indicator'] {
-  background: #9aa0a8;
+  background: var(--meta);
 }
 
 /*
@@ -401,7 +384,7 @@
   gap: 4px 14px;
 }
 .dcp-count {
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
@@ -426,7 +409,7 @@
   position: absolute;
   inset: calc(var(--u) * 62) 0 calc(var(--u) * 8);
   border-radius: calc(var(--u) * 4);
-  background: #c5cdd5;
+  background: var(--border-strong);
 }
 .discussion-checkpoint .dcp-card {
   left: calc(var(--u) * 6);
@@ -467,10 +450,10 @@
   bottom: 0;
   left: 0;
   height: calc(var(--u) * 22);
-  border-top: 1px solid #e4e8ec;
+  border-top: 1px solid var(--border);
   border-radius: calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 6)
     calc(var(--u) * 6);
-  background: linear-gradient(#d3d9df, #b9c2cb);
+  background: linear-gradient(var(--border), var(--border-strong));
   clip-path: polygon(0 0, 100% 0, 98.5% 100%, 1.5% 100%);
 }
 
@@ -526,14 +509,16 @@
   left: calc(var(--u) * 181);
   width: calc(var(--u) * 34);
   height: calc(var(--u) * 26);
-  border: 1px solid #cfd6dd;
+  border: 1px solid var(--border-strong);
   border-radius: calc(var(--u) * 4);
   background:
-    linear-gradient(#c4c9cf, #c4c9cf) calc(var(--u) * 5) calc(var(--u) * 7) /
-      calc(var(--u) * 22) 1.5px no-repeat,
-    linear-gradient(#c4c9cf, #c4c9cf) calc(var(--u) * 5) calc(var(--u) * 12) /
-      calc(var(--u) * 15) 1.5px no-repeat,
-    #fff;
+    linear-gradient(var(--border-strong), var(--border-strong))
+      calc(var(--u) * 5) calc(var(--u) * 7) / calc(var(--u) * 22) 1.5px
+      no-repeat,
+    linear-gradient(var(--border-strong), var(--border-strong))
+      calc(var(--u) * 5) calc(var(--u) * 12) / calc(var(--u) * 15) 1.5px
+      no-repeat,
+    var(--surface);
   animation: dcp-tucked 30s infinite both;
 }
 .dcp-tucked-q {
@@ -556,9 +541,9 @@
   top: calc(100% * (234 - var(--i) * 8) / 300);
   width: calc(100% * 47 / 740);
   height: calc(100% * 10 / 300);
-  border-top: 1px solid #e4e8ec;
+  border-top: 1px solid var(--border);
   border-radius: 1px 1px calc(var(--u) * 3) calc(var(--u) * 3);
-  background: linear-gradient(#d3d9df, #b9c2cb);
+  background: linear-gradient(var(--border), var(--border-strong));
   clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
   animation: dcp-stack-in 0.45s 0.6s cubic-bezier(0.3, 0, 0.2, 1) both;
   transition: opacity 0.5s;
@@ -572,11 +557,11 @@
   width: calc(var(--u) * 4.4);
   height: calc(var(--u) * 4.4);
   border-radius: 50%;
-  background: #6b737d;
+  background: var(--muted);
   transform: translate(-50%, -50%);
 }
 .dcp-stacked.has-gaps::after {
-  background: #d08a2f;
+  background: var(--bronze);
 }
 .dcp-more {
   --u: calc(100cqw / 740);
@@ -585,10 +570,10 @@
   left: calc(100% * 8 / 740);
   top: calc(100% * 103 / 300);
   padding: calc(var(--u) * 2) calc(var(--u) * 7);
-  border: 1px solid #cfd6dd;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: #fff;
-  color: #566273;
+  background: var(--surface);
+  color: var(--muted);
   font-size: max(7px, calc(var(--u) * 8.5));
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -610,10 +595,10 @@
   flex-direction: column;
   gap: calc(var(--u) * 7);
   padding: calc(var(--u) * 12) calc(var(--u) * 12);
-  border: 1px solid #d9c08a;
+  border: 1px solid var(--warning-border);
   border-radius: calc(var(--u) * 2) calc(var(--u) * 6) calc(var(--u) * 5)
     calc(var(--u) * 5);
-  background: #f3e5c0;
+  background: var(--warning-surface);
 }
 .dcp-folder::before {
   content: '';
@@ -622,23 +607,23 @@
   left: -1px;
   width: calc(var(--u) * 78);
   height: calc(var(--u) * 10);
-  border: 1px solid #d9c08a;
+  border: 1px solid var(--warning-border);
   border-bottom: 0;
   border-radius: calc(var(--u) * 4) calc(var(--u) * 4) 0 0;
-  background: #f3e5c0;
+  background: var(--warning-surface);
 }
 .dcp-folder .checkpoint-card-label {
-  color: #8a6d35;
+  color: var(--bronze-dark);
 }
 .dcp-folder-avatars {
   display: flex;
 }
 .dcp-folder-avatars .source-avatar {
   margin-right: calc(var(--u) * -4);
-  box-shadow: 0 0 0 1.5px #f3e5c0;
+  box-shadow: 0 0 0 1.5px var(--warning-surface);
 }
 .dcp-folder-count {
-  color: #6f5a30;
+  color: var(--bronze-dark);
   font-size: max(9px, calc(var(--u) * 11));
   font-weight: 500;
 }
@@ -737,9 +722,9 @@
   align-items: center;
   gap: 8px;
   padding: 4px 12px 4px 4px;
-  border: 1px solid #e6e8eb;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: white;
+  background: var(--surface);
   transition:
     border-color 300ms,
     background 300ms,
@@ -758,7 +743,7 @@
 .dcp-roster-name {
   max-width: 22ch;
   overflow: hidden;
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.76rem;
   font-weight: 550;
   text-overflow: ellipsis;
@@ -768,7 +753,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.7rem;
 }
 .dcp-roster-item:is(.is-done, .is-gaps) .dcp-roster-state::before {
@@ -776,14 +761,14 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7d8691;
+  background: var(--meta);
 }
 .dcp-roster-item.is-gaps .dcp-roster-state::before {
-  background: #d08a2f;
+  background: var(--bronze);
 }
 .dcp-roster-item.is-active {
-  border-color: #9fd0cc;
-  background: #f1f8f7;
+  border-color: var(--positive-border);
+  background: var(--positive-surface);
 }
 .dcp-roster-item.is-active .dcp-roster-state {
   color: var(--cp-accent);
@@ -794,7 +779,7 @@
 .dcp-next {
   max-width: 62ch;
   margin: 4px auto 0;
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.8rem;
   line-height: 1.5;
   text-align: center;
@@ -841,193 +826,288 @@
 }
 
 /*
- * Finished evidence view, after the Single claim pane: one summary line, then
- * a quiet list of contributions separated by hairlines. Each row is the
- * avatar beside its name, the text, small tags and verdict rows (the claim
- * pane's "✓ Supported" line); each verdict row opens its evidence.
+ * Results: the discussion drawn as the input chat (CheckedThread), checked in
+ * place. Each checked statement is underlined in its verdict colour with a
+ * number; under the bubble, the same numbers give the verdicts. Hovering a
+ * verdict lights its words in the bubble.
  */
-.dc-list {
-  display: grid;
+.checked-thread {
+  --thread-supported: var(--positive);
+  --thread-refuted: var(--negative);
+  --thread-open: var(--bronze);
   min-width: 0;
 }
-.dc-summary {
+.checked-thread .compose-bar {
+  min-height: 46px;
+  padding-block: 8px;
+}
+.checked-thread-summary {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.checked-thread .compose-bar h2.compose-label {
+  margin: 0;
+}
+/* One sentence: how much was checked and how it came out. */
+.thread-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-.dc-summary h2 {
+  gap: 2px 12px;
   margin: 0;
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.dc-summary-line {
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.8rem;
 }
-.dc-counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  margin: 0 0 0 auto;
-  padding: 0;
+.thread-summary span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--ink-soft);
+}
+.thread-summary span::before {
+  width: 7px;
+  height: 7px;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--thread-open);
+  content: '';
+}
+.thread-summary [data-status='supported']::before {
+  background: var(--thread-supported);
+}
+.thread-summary [data-status='refuted']::before {
+  background: var(--thread-refuted);
+}
+.thread-lines {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 18px 18px 20px 16px;
   list-style: none;
-  color: #6a727c;
-  font-size: 0.78rem;
 }
-.dc-counts strong {
-  margin-right: 4px;
-  color: #30353c;
-  font-weight: 600;
-}
-.dc-counts .is-supported strong {
-  color: #2f7a45;
-}
-.dc-counts .is-refuted strong {
-  color: #b0453a;
-}
-.discussion-live .dc-row {
+.thread-line {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 14px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border);
-}
-.dc-body {
-  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
   gap: 8px;
+  scroll-margin-top: 80px;
+}
+.thread-line .compose-avatar {
+  padding-top: 2px;
+}
+.thread-body {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
   min-width: 0;
 }
-.dc-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-}
-.dc-author {
-  color: #25282c;
-  font-size: 0.92rem;
-  font-weight: 500;
-}
-.dc-position {
-  color: #8b9097;
-  font-size: 0.75rem;
-}
-.dc-row .discussion-original {
+.thread-bubble {
+  max-width: 100%;
   margin: 0;
-  color: #25282c;
-  font-size: 1rem;
-  line-height: 1.65;
+  padding: 6px 12px;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+  line-height: 1.75;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
-.dc-checks {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.thread-line.is-main .thread-bubble {
+  border-color: var(--border-strong);
 }
-.dc-check {
-  display: grid;
-  width: calc(100% + 16px);
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 14px;
-  margin-left: -8px;
-  padding: 5px 8px;
-  border: 0;
-  border-radius: 6px;
+/* A checked statement, where it was said. */
+.thread-mark {
+  --mark-ink: var(--thread-open);
+  padding: 0 1px;
+  border-radius: 3px;
   background: transparent;
-  color: #4d545c;
-  font: inherit;
-  font-size: 0.87rem;
-  line-height: 1.5;
-  text-align: left;
+  color: inherit;
+  text-decoration: underline 2px
+    color-mix(in srgb, var(--mark-ink) 65%, transparent);
+  text-underline-offset: 4px;
+  transition: background-color 150ms;
 }
-.dc-check:hover {
-  background: #f5f6f8;
-  color: #25282c;
+.thread-mark[data-status='supported'] {
+  --mark-ink: var(--thread-supported);
+  text-decoration-color: var(--thread-supported);
 }
-.dc-check .verdict {
-  white-space: nowrap;
+.thread-mark[data-status='refuted'] {
+  --mark-ink: var(--thread-refuted);
+  /* Faded brick reads as orange on white; a full, redder line reads as refuted. */
+  text-decoration-color: color-mix(in srgb, var(--negative), #b42318 40%);
 }
-.dc-check svg {
-  align-self: center;
-  color: #a0a5ac;
+.thread-mark::after {
+  display: inline-grid;
+  width: 14px;
+  height: 14px;
+  margin-left: 3px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mark-ink);
+  color: var(--surface);
+  content: attr(data-ref);
+  font-family: var(--font-code);
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 0.35em;
 }
-.dc-note {
-  margin: 0;
-  color: #80858c;
-  font-size: 0.85rem;
+.thread-mark[data-active] {
+  background: color-mix(in srgb, var(--mark-ink) 14%, transparent);
 }
-.dc-foot {
+/* One quiet line under the bubble: verdict chips, a stance word, Details. */
+.thread-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
-  color: #80858c;
+  gap: 4px 10px;
+  width: 100%;
+  padding-left: 4px;
+  color: var(--meta);
   font-size: 0.76rem;
 }
-.dc-head .dc-details {
+.thread-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.thread-check {
+  --check-ink: var(--thread-open);
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px 2px 3px;
+  border: 1px solid color-mix(in srgb, var(--check-ink) 30%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--check-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+}
+.thread-check:not(:has(.thread-ref)) {
+  padding-left: 9px;
+}
+.thread-check[data-status='supported'] {
+  --check-ink: var(--thread-supported);
+}
+.thread-check[data-status='refuted'] {
+  --check-ink: var(--thread-refuted);
+}
+.thread-check:hover,
+.thread-check:focus-visible {
+  border-color: var(--check-ink);
+  background: color-mix(in srgb, var(--check-ink) 7%, var(--surface));
+}
+.thread-ref {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--check-ink);
+  color: var(--surface);
+  font-family: var(--font-code);
+  font-size: 0.58rem;
+  font-weight: 600;
+}
+.thread-check-claim {
+  overflow: hidden;
+  max-width: 32ch;
+  color: var(--ink-soft);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thread-context {
+  --check-ink: var(--muted);
+  padding-left: 9px;
+  font-weight: 500;
+}
+.thread-stance {
+  color: var(--muted);
+}
+.thread-stance[data-stance='supports'] {
+  color: var(--positive);
+}
+.thread-stance[data-stance='refutes'] {
+  color: var(--negative);
+}
+.thread-flag {
+  color: var(--warning);
+}
+.thread-note {
+  color: var(--meta);
+  font-style: italic;
+}
+.thread-meta .thread-details {
   margin-left: auto;
   padding: 0;
-  font-size: 0.78rem;
+  color: var(--meta);
+  font-size: 0.76rem;
+  opacity: 0.8;
 }
-/* Tags sit tight under the text instead of in their own band. */
-.dc-row .classification-tags {
-  gap: 5px;
-  margin: 0;
+.thread-line:hover .thread-details,
+.thread-meta .thread-details:focus-visible {
+  opacity: 1;
 }
-.dc-row .classification-tags .fact-pill {
-  padding: 1px 8px;
-  font-size: 0.68rem;
+.thread-meta .thread-details:hover {
+  color: var(--foreground);
+}
+/* Uncertain extraction: a small dot on Details, explained in its tooltip. */
+.thread-meta .thread-details[data-flag]::before {
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: var(--warning);
+  content: '';
 }
 .discussion-results .discussion-more {
   margin-top: 4px;
 }
 .dc-more-title {
   margin: 18px 0 8px;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 @media (max-width: 760px) {
-  .discussion-live .dc-row {
-    grid-template-columns: 30px minmax(0, 1fr);
-    gap: 10px;
-  }
-  .dc-counts {
-    margin-left: 0;
-  }
-  .dc-check {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 0;
-  }
-  .dc-check .verdict {
-    grid-column: 1 / -1;
+  .thread-lines {
+    padding: 14px 12px 18px 10px;
   }
 }
 
 /* Report badges in the checkpoint (the result view styles its own in review.css). */
 .discussion-checkpoint .role-avatar.is-support {
-  background: #eef7f0;
-  color: #2f6b3b;
+  background: var(--positive-surface);
+  color: var(--positive);
 }
 .discussion-checkpoint .role-avatar.is-oppose {
-  background: #fdf0ee;
-  color: #9b3b2f;
+  background: var(--negative-surface);
+  color: var(--negative);
 }
 .discussion-checkpoint .role-avatar.is-arbiter {
-  background: #292c30;
-  color: #fff;
+  background: var(--foreground);
+  color: var(--surface);
 }
 /*
- * Claims & evidence complete: the page moves to Perspectives
+ * Results complete: the page moves to Perspectives
  * (features/discussion/flight.ts). The discussion folder in the scanner
  * opens into the original conversation at the top of the Perspectives flow
  * while the rest of the scene clears. A case-coverage job keeps its
@@ -1044,7 +1124,7 @@
   animation: cp-vt-out 220ms ease-out both;
 }
 .dcp-switching .dcp-folder,
-.dcp-switching .pv-flow.is-live .chat-transcript-box {
+.dcp-switching .pv-flow.is-live .pv-debated {
   view-transition-name: dcp-discussion;
 }
 .dcp-switching::view-transition-group(dcp-discussion) {
@@ -1063,7 +1143,7 @@
 .dcp-switching::view-transition-new(root) {
   animation: cp-vt-rise 420ms 150ms cubic-bezier(0.2, 0, 0, 1) both;
 }
-/* While Perspectives is prepared, Claims & evidence points to it. */
+/* While Perspectives is prepared, Results points to it. */
 .dcp-elsewhere {
   display: flex;
   flex-wrap: wrap;
@@ -1071,14 +1151,14 @@
   justify-content: space-between;
   gap: 8px 16px;
   padding: 12px 16px;
-  border: 1px solid #d5e8e6;
+  border: 1px solid var(--positive-border);
   border-radius: 10px;
-  background: #f3f9f8;
-  color: #3c4f4d;
+  background: var(--positive-surface);
+  color: var(--ink-soft);
   font-size: 0.85rem;
 }
 .dcp-elsewhere .text-button {
-  color: #1d6f6a;
+  color: var(--positive);
   font-size: 0.85rem;
 }
 
@@ -1109,7 +1189,7 @@
   max-width: 100%;
   margin: 0;
   padding: 5px 11px;
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.7;
   white-space: pre-wrap;
@@ -1119,70 +1199,154 @@
   display: grid;
   min-width: 0;
 }
-.pv-target {
-  margin: 10px 0 0;
-  color: #4d545c;
-  font-size: 0.88rem;
+/* What is argued about: the post (or topic), quoted. */
+.pv-debated {
+  display: grid;
+  gap: 8px;
+  padding: 16px 22px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--parchment);
 }
+.pv-debated-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pv-debated-by {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.pv-debated-by .source-avatar {
+  width: 22px;
+  height: 22px;
+  font-size: 0.55rem;
+}
+.pv-debated-text {
+  margin: 0;
+}
+.pv-debated-text p {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: pretty;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+}
+.pv-debated-text p::before {
+  content: '“';
+}
+.pv-debated-text p::after {
+  content: '”';
+}
+
+/*
+ * Connectors. The post forks into the two cases; each case then runs its own
+ * line into the arbiter: green from the supporting case, red from the
+ * opposing one. Lines sit on the card centres (25% − 6px and 75% + 6px, half
+ * the 24px gap), which the packet keyframes follow.
+ */
 .pv-fork,
 .pv-merge {
   position: relative;
   height: 36px;
 }
-.pv-fork::before,
-.pv-fork::after,
-.pv-merge::before,
-.pv-merge::after {
+.pv-fork::before {
   content: '';
   position: absolute;
-  border: 0 solid #c6ccd3;
-}
-.pv-fork::before {
   top: 0;
-  left: 50%;
-  height: 12px;
-  border-left-width: 1.5px;
+  left: calc(50% - 1px);
+  height: 13px;
+  border-left: 2px solid var(--border-strong);
 }
-.pv-fork::after {
+.pv-branch,
+.pv-drop {
+  position: absolute;
+  border: 0 solid var(--positive);
+}
+.pv-branch.is-oppose,
+.pv-drop.is-oppose {
+  border-color: var(--negative);
+}
+.pv-fork .pv-branch {
   top: 12px;
-  right: calc(25% - 6px);
   bottom: 5px;
-  left: calc(25% - 6px);
-  border-width: 1.5px 1.5px 0;
-  border-radius: 10px 10px 0 0;
+  border-top-width: 2px;
 }
-.pv-merge::before {
-  top: 0;
-  right: calc(25% - 6px);
-  left: calc(25% - 6px);
-  height: 18px;
-  border-width: 0 1.5px 1.5px;
-  border-radius: 0 0 10px 10px;
+.pv-fork .pv-branch.is-support {
+  right: 50%;
+  left: calc(25% - 7px);
+  border-left-width: 2px;
+  border-top-left-radius: 10px;
 }
-.pv-merge::after {
-  top: 18px;
-  bottom: 5px;
+.pv-fork .pv-branch.is-oppose {
+  right: calc(25% - 7px);
   left: 50%;
-  border-left-width: 1.5px;
+  border-right-width: 2px;
+  border-top-right-radius: 10px;
+}
+.pv-merge .pv-branch {
+  top: 0;
+  height: 18px;
+  border-bottom-width: 2px;
+}
+.pv-merge .pv-branch.is-support {
+  right: calc(50% + 3px);
+  left: calc(25% - 7px);
+  border-left-width: 2px;
+  border-bottom-left-radius: 10px;
+}
+.pv-merge .pv-branch.is-oppose {
+  right: calc(25% - 7px);
+  left: calc(50% + 3px);
+  border-right-width: 2px;
+  border-bottom-right-radius: 10px;
+}
+.pv-drop {
+  top: 16px;
+  bottom: 5px;
+  border-left-width: 2px;
+}
+.pv-drop.is-support {
+  left: calc(50% - 5px);
+}
+.pv-drop.is-oppose {
+  left: calc(50% + 3px);
 }
 .pv-arrow {
   position: absolute;
   bottom: 0;
   width: 0;
   height: 0;
-  border-top: 5px solid #b5bcc5;
+  border-top: 6px solid var(--positive);
   border-right: 4px solid transparent;
   border-left: 4px solid transparent;
   transform: translateX(-50%);
 }
-.pv-arrow.is-left {
-  left: calc(25% - 6px + 0.75px);
+.pv-arrow.is-oppose {
+  border-top-color: var(--negative);
 }
-.pv-arrow.is-right {
-  left: calc(75% + 6px - 0.75px);
+.pv-fork .pv-arrow.is-support {
+  left: calc(25% - 6px);
 }
-.pv-arrow.is-center {
-  left: calc(50% + 0.75px);
+.pv-fork .pv-arrow.is-oppose {
+  left: calc(75% + 6px);
+}
+.pv-merge .pv-arrow.is-support {
+  left: calc(50% - 4px);
+}
+.pv-merge .pv-arrow.is-oppose {
+  left: calc(50% + 4px);
 }
 .pv-cases {
   display: grid;
@@ -1190,178 +1354,334 @@
   align-items: stretch;
   gap: 24px;
 }
+
+/*
+ * Each side wears its colour, from the avatar to the card: green argues for,
+ * red against. The arbiter takes the colour of the side the checked facts
+ * favour (lean-*), amber when they are split.
+ */
 .pv-flow .pv-card {
+  --side: var(--meta);
+  --side-surface: var(--surface-subtle);
+  --side-border: var(--border);
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px 20px 12px;
-  border: 1px solid #dcdfe3;
+  gap: 12px;
+  padding: 0 22px 14px;
+  overflow: hidden;
+  border: 1px solid var(--side-border);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(20 24 28 / 0.04);
+  background: color-mix(in srgb, var(--side-surface) 70%, var(--surface));
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 4%, transparent);
+}
+.pv-flow .pv-card.is-support {
+  --side: var(--positive);
+  --side-surface: var(--positive-surface);
+  --side-border: var(--positive-border);
+}
+.pv-flow .pv-card.is-oppose {
+  --side: var(--negative);
+  --side-surface: var(--negative-surface);
+  --side-border: var(--negative-border);
 }
 .pv-flow .pv-card.is-arbiter {
-  background: #f6f7f9;
+  --side: var(--foreground);
+  --side-surface: var(--parchment);
+  --side-border: var(--border-strong);
+}
+.pv-flow .pv-card.is-arbiter.lean-for {
+  --side: var(--positive);
+  --side-surface: var(--positive-surface);
+  --side-border: var(--positive-border);
+}
+.pv-flow .pv-card.is-arbiter.lean-against {
+  --side: var(--negative);
+  --side-surface: var(--negative-surface);
+  --side-border: var(--negative-border);
+}
+.pv-flow .pv-card.is-arbiter.lean-split {
+  --side: var(--warning);
+  --side-surface: var(--warning-surface);
+  --side-border: var(--warning-border);
+}
+.pv-flow .pv-card.is-arbiter:not([aria-busy]) {
+  border-width: 1.5px;
+  box-shadow: 0 12px 30px -18px color-mix(in srgb, var(--side) 55%, transparent);
 }
 .pv-kicker {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  margin: 0 -22px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--side-border);
+  background: var(--side-surface);
 }
-.pv-kicker .source-avatar {
+.pv-flow .pv-card .pv-kicker .role-avatar {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: var(--side);
+  color: var(--surface);
+}
+.pv-flow .pv-card .pv-kicker .role-avatar svg {
+  width: 16px;
+  height: 16px;
+}
+.pv-speaker {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.pv-speaker strong {
+  color: var(--side);
+  font-size: 1rem;
+  font-weight: 650;
+}
+.pv-speaker span {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+/* Who in the thread is on this side. */
+.pv-side {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 6px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.pv-side-label {
+  margin-right: 12px;
+}
+.pv-side .source-avatar {
   width: 26px;
   height: 26px;
+  margin-left: -6px;
+  box-shadow: 0 0 0 2px var(--side-surface);
+  font-size: 0.6rem;
+}
+.pv-side-more {
+  margin-left: 6px;
+}
+/* The arbiter's reading of the scale, as a stamp. */
+.pv-lean {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--side);
+  color: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .pv-headline {
-  margin: 0;
-  color: #25282c;
-  font-size: 1.1rem;
+  margin: 6px 0 0;
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: 1.45rem;
   font-weight: 500;
   letter-spacing: -0.005em;
-  line-height: 1.4;
+  line-height: 1.22;
+  text-wrap: pretty;
 }
 .pv-card.is-arbiter .pv-headline {
-  font-size: 1.22rem;
+  font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+  line-height: 1.18;
 }
 .pv-headline.is-long {
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 .pv-card.is-arbiter .pv-headline.is-long {
-  font-size: 1.08rem;
+  font-size: 1.4rem;
 }
 .pv-lead {
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  color: #4d545c;
+  color: var(--ink-soft);
   font-size: 0.9rem;
   line-height: 1.6;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-}
-.pv-cited {
-  display: grid;
-  gap: 2px;
-  margin: 2px 0 0;
-  padding: 8px 0 0;
-  border-top: 1px solid #eef0f2;
-  list-style: none;
-}
-.pv-cite {
-  display: grid;
-  width: calc(100% + 12px);
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px;
-  margin-left: -6px;
-  padding: 5px 6px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #30353c;
-  font: inherit;
-  font-size: 0.85rem;
-  text-align: left;
-}
-.pv-cite:hover {
-  background: #f5f6f8;
-}
-.pv-mark {
-  display: inline-grid;
-  width: 22px;
-  height: 22px;
-  place-items: center;
-  border-radius: 50%;
-  background: #eef0f2;
-  color: #808791;
-  font-size: 0.75rem;
-}
-.pv-mark.is-supported {
-  background: #eaf3ee;
-  color: #2f7a45;
-}
-.pv-mark.is-refuted {
-  background: #f8ecea;
-  color: #b0453a;
-}
-.pv-cite-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.pv-cite-value {
-  color: #4d545c;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.pv-cite.is-quote {
-  grid-template-columns: 22px minmax(0, 1fr);
-  align-items: start;
-}
-.pv-cite.is-quote .source-avatar {
-  width: 22px;
-  height: 22px;
-  font-size: 0.58rem;
-}
-.pv-quote {
-  display: grid;
-  min-width: 0;
-  gap: 1px;
-}
-.pv-quote q {
-  display: -webkit-box;
-  overflow: hidden;
-  color: #30353c;
-  font-style: italic;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
 }
-.pv-quote small {
-  color: #8b9097;
-  font-size: 0.72rem;
+
+/*
+ * The scale: facts for the post on the left pan, against it on the right,
+ * resting on a plank that tips toward the heavier side (--tilt: -1, 0, 1).
+ */
+.pv-weighed {
+  display: grid;
+  gap: 0;
+  margin: 6px 0 0;
+}
+.pv-pans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding: 0 4%;
+}
+.pv-pan-side {
+  display: grid;
+  align-content: end;
+  gap: 8px;
+  transition: transform 600ms var(--ease);
+}
+.pv-pan-side.is-for {
+  --pan: var(--positive);
+  transform: translateY(calc(var(--tilt) * -7px));
+}
+.pv-pan-side.is-against {
+  --pan: var(--negative);
+  transform: translateY(calc(var(--tilt) * 7px));
+}
+.pv-pan-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--pan);
+  font-family: var(--font-code);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pv-pan-label b {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.pv-pan-side,
+.pv-pan-side ul,
+.pv-pan-side li {
+  min-width: 0;
+}
+.pv-pan-side ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pv-weight {
+  --mark: var(--positive);
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid color-mix(in srgb, var(--pan) 35%, var(--border));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--shadow-ink) 5%, transparent);
+}
+.pv-weight[data-status='refuted'] {
+  --mark: var(--negative);
+}
+button.pv-weight:hover,
+button.pv-weight:focus-visible {
+  border-color: var(--pan);
+}
+.pv-weight .source-avatar {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  font-size: 0.55rem;
+}
+.pv-weight-mark {
+  flex: none;
+  color: var(--mark);
+  font-weight: 700;
+}
+.pv-weight-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pv-weight-value {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+.pv-plank {
+  position: relative;
+  height: 22px;
+  margin: 10px 0 0;
+}
+.pv-plank::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--positive) 0 49.5%,
+    var(--side) 49.5% 50.5%,
+    var(--negative) 50.5% 100%
+  );
+  transform: rotate(calc(var(--tilt) * 0.9deg));
+  transition: transform 600ms var(--ease);
+}
+.pv-fulcrum {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-right: 9px solid transparent;
+  border-bottom: 14px solid var(--side);
+  border-left: 9px solid transparent;
+  transform: translateX(-50%);
+}
+.pv-weighed figcaption {
+  color: var(--meta);
+  font-size: 0.78rem;
+  text-align: center;
 }
 .pv-card-foot {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
+  justify-content: flex-end;
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid #eef0f2;
-  color: #80858c;
-  font-size: 0.8rem;
-}
-.pv-card:not(.is-arbiter) .pv-card-foot {
-  justify-content: flex-start;
+  padding-top: 4px;
 }
 .pv-card-foot .text-button {
   padding: 2px 0;
-  font-size: 0.82rem;
+  color: var(--side);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .pv-foot {
-  display: grid;
-  gap: 6px;
-  margin-top: 18px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  color: #80858c;
+  margin: 14px 0 0;
+  color: var(--meta);
   font-size: 0.8rem;
+  line-height: 1.6;
 }
-.pv-foot p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
+.pv-foot > svg {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: -2px;
 }
 .pv-foot .text-button {
+  display: inline-flex;
+  margin-left: 6px;
   padding: 0;
   font-size: 0.8rem;
+  vertical-align: baseline;
 }
 /*
  * Perspectives while its reports are written (PerspectivesFlow, `is-live`):
@@ -1374,7 +1694,7 @@
  * rest in the pile, packets stay hidden and the beam stays level.
  */
 .pv-flow {
-  --cp-accent: #138a84;
+  --cp-accent: var(--positive);
 }
 .pv-status {
   margin-bottom: 12px;
@@ -1384,7 +1704,7 @@
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.7rem;
   font-weight: 550;
   letter-spacing: 0.055em;
@@ -1405,14 +1725,14 @@
   transition: border-color 400ms var(--ease);
 }
 .pv-flow .pv-card.is-writing {
-  border-color: #b8dad7;
+  border-color: var(--side);
 }
 .pv-card.is-waiting .pv-kicker {
   opacity: 0.7;
 }
 .pv-pending-note {
   margin: 0;
-  color: #80858c;
+  color: var(--meta);
   font-size: 0.8rem;
   line-height: 1.5;
   text-align: center;
@@ -1430,7 +1750,7 @@
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
   background: var(--cp-accent);
-  box-shadow: 0 0 0 3px rgb(19 138 132 / 14%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 14%, transparent);
   opacity: 0;
 }
 .pv-fork .pv-packet {
@@ -1459,7 +1779,7 @@
   position: absolute;
   inset: 30px 2px 8px;
   border-radius: 5px;
-  background: #e3e8ec;
+  background: var(--border);
 }
 .pv-hold-lip {
   position: absolute;
@@ -1468,13 +1788,13 @@
   bottom: 0;
   left: 0;
   height: 17px;
-  border-top: 1px solid #eef1f4;
+  border-top: 1px solid var(--border);
   border-radius: 2px 2px 7px 7px;
-  background: linear-gradient(#d3d9df, #b9c2cb);
+  background: linear-gradient(var(--border), var(--border-strong));
   clip-path: polygon(0 0, 100% 0, 98.5% 100%, 1.5% 100%);
 }
 .pv-hold.is-empty::before {
-  border: 1.5px dashed #d3d9df;
+  border: 1.5px dashed var(--border);
   background: transparent;
 }
 .pv-hold.is-empty .pv-hold-lip {
@@ -1486,10 +1806,10 @@
   right: 8px;
   bottom: 22px;
   padding: 1px 7px;
-  border: 1px solid #cfd6dd;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: #fff;
-  color: #566273;
+  background: var(--surface);
+  color: var(--muted);
   font-size: 0.66rem;
   font-weight: 600;
   animation: cp-fade-in 0.4s calc(var(--n) * 0.9s + 0.8s) both;
@@ -1520,13 +1840,13 @@
   gap: 6px;
   padding-left: 6px;
   overflow: hidden;
-  border: 1px solid #cfd6dd;
+  border: 1px solid var(--border-strong);
   border-radius: 5px;
-  background: #fff;
+  background: var(--surface);
   box-shadow:
-    0 1px 2px rgb(29 35 43 / 8%),
-    0 4px 10px rgb(29 35 43 / 5%);
-  color: #30353c;
+    0 1px 2px color-mix(in srgb, var(--shadow-ink) 8%, transparent),
+    0 4px 10px color-mix(in srgb, var(--shadow-ink) 5%, transparent);
+  color: var(--ink-soft);
   font-size: 0.72rem;
   font-weight: 550;
   line-height: 1;
@@ -1546,17 +1866,17 @@
   height: 17px;
   place-items: center;
   border-radius: 50%;
-  background: #eef0f2;
-  color: #808791;
+  background: var(--surface-subtle);
+  color: var(--meta);
   font-size: 0.62rem;
 }
 .pv-pass-mark.is-supported {
-  background: #eaf3ee;
-  color: #2f7a45;
+  background: var(--positive-surface);
+  color: var(--positive);
 }
 .pv-pass-mark.is-refuted {
-  background: #f8ecea;
-  color: #b0453a;
+  background: var(--negative-surface);
+  color: var(--negative);
 }
 .pv-pass-name {
   overflow: hidden;
@@ -1566,16 +1886,16 @@
 .pv-pass-stub {
   align-self: stretch;
   padding: 7px 4px;
-  border-left: 1.5px dashed #cfd6dd;
+  border-left: 1.5px dashed var(--border-strong);
 }
 .pv-pass-stub > span {
   display: block;
   height: 100%;
   background: repeating-linear-gradient(
     90deg,
-    #3a414b 0 1px,
+    var(--ink-soft) 0 1px,
     transparent 1px 2.5px,
-    #3a414b 2.5px 3.5px,
+    var(--ink-soft) 2.5px 3.5px,
     transparent 3.5px 5px
   );
   opacity: 0.6;
@@ -1596,7 +1916,7 @@
   width: 48px;
   height: 3px;
   border-radius: 2px;
-  background: #c5cdd5;
+  background: var(--border-strong);
 }
 .pv-beam {
   position: absolute;
@@ -1605,7 +1925,7 @@
   left: calc(50% - var(--reach) - var(--pan) / 2);
   height: 3px;
   border-radius: 2px;
-  background: #b9c2cb;
+  background: var(--border-strong);
 }
 .pv-balance.is-weighing .pv-beam {
   animation: pv-weigh 5.2s 1.3s ease-in-out infinite;
@@ -1617,7 +1937,7 @@
   width: 22px;
   height: 20px;
   translate: -50% 0;
-  background: #c5cdd5;
+  background: var(--border-strong);
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 .pv-pan {
@@ -1656,10 +1976,10 @@
   align-items: center;
   gap: 6px;
   padding: 0 9px;
-  border: 1px solid #d9c08a;
+  border: 1px solid var(--warning-border);
   border-radius: 2px 6px 5px 5px;
-  background: #f3e5c0;
-  color: #6f5a30;
+  background: var(--warning-surface);
+  color: var(--bronze-dark);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1672,17 +1992,17 @@
   left: -1px;
   width: 40px;
   height: 7px;
-  border: 1px solid #d9c08a;
+  border: 1px solid var(--warning-border);
   border-bottom: 0;
   border-radius: 4px 4px 0 0;
-  background: #f3e5c0;
+  background: var(--warning-surface);
 }
 .pv-folder .source-avatar {
   width: 20px;
   height: 20px;
 }
 .pv-folder.is-empty {
-  border: 1.5px dashed #d3d9df;
+  border: 1.5px dashed var(--border);
   background: transparent;
 }
 .pv-folder.is-empty::before {
@@ -1777,17 +2097,17 @@
   }
   56% {
     top: 17.25px;
-    left: calc(50% + 0.75px);
+    left: calc(50% - 4px);
   }
   70% {
     top: calc(100% - 5px);
-    left: calc(50% + 0.75px);
+    left: calc(50% - 4px);
     opacity: 1;
   }
   80%,
   100% {
     top: calc(100% - 5px);
-    left: calc(50% + 0.75px);
+    left: calc(50% - 4px);
     opacity: 0;
   }
 }
@@ -1806,17 +2126,17 @@
   }
   56% {
     top: 17.25px;
-    left: calc(50% + 0.75px);
+    left: calc(50% + 4px);
   }
   70% {
     top: calc(100% - 5px);
-    left: calc(50% + 0.75px);
+    left: calc(50% + 4px);
     opacity: 1;
   }
   80%,
   100% {
     top: calc(100% - 5px);
-    left: calc(50% + 0.75px);
+    left: calc(50% + 4px);
     opacity: 0;
   }
 }
@@ -1862,12 +2182,12 @@
   20%,
   100% {
     translate: 0 0;
-    border-color: #cfd6dd;
+    border-color: var(--border-strong);
   }
   6%,
   13% {
     translate: 0 -3px;
-    border-color: #9fd0cc;
+    border-color: var(--positive-border);
   }
 }
 @keyframes pv-weigh {
@@ -1889,6 +2209,12 @@
   }
 }
 @media (max-width: 760px) {
+  .pv-side-label {
+    display: none;
+  }
+  .pv-debated {
+    padding-inline: 18px;
+  }
   .pv-cases {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -1898,22 +2224,41 @@
   }
   .pv-fork,
   .pv-merge {
-    height: 24px;
+    height: 26px;
   }
-  /* One column: the branches become a single line down. */
-  .pv-fork::after,
-  .pv-merge::before,
-  .pv-arrow.is-right {
+  /* One column: the fork is one line down; both colours still reach the arbiter. */
+  .pv-branch,
+  .pv-fork .pv-arrow.is-oppose {
     display: none;
   }
-  .pv-fork::before,
-  .pv-merge::after {
-    top: 0;
+  .pv-fork::before {
     bottom: 5px;
     height: auto;
+    border-color: var(--positive);
   }
-  .pv-arrow.is-left {
-    left: calc(50% + 0.75px);
+  .pv-fork .pv-arrow.is-support {
+    left: 50%;
+  }
+  .pv-drop {
+    top: 0;
+  }
+  .pv-kicker {
+    flex-wrap: wrap;
+  }
+  .pv-lean {
+    margin-left: 46px;
+  }
+  .pv-pans {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 0;
+  }
+  .pv-pan-side.is-for,
+  .pv-pan-side.is-against {
+    transform: none;
+  }
+  .pv-weight-value {
+    display: none;
   }
   /* One line down: the tags simply drop in from above the card. */
   .pv-packet {
@@ -1933,7 +2278,7 @@
 
 /*
  * Results switch: on the results page the step bar sticks to the top, so
- * Claims & evidence and Perspectives are always one click apart. Each step
+ * Your input, Results and Perspectives are always one click apart. Each step
  * shows its phase (check when done, pulsing ring while being prepared) apart
  * from which one is open (dark dot). Switching slides the content toward the
  * step it belongs to (features/discussion/flight.ts); the bar stays put.
@@ -1948,7 +2293,7 @@
   top: 0;
   padding: 8px 0;
   border-bottom: 1px solid transparent;
-  background: rgb(255 255 255 / 92%);
+  background: color-mix(in srgb, var(--background) 92%, transparent);
   backdrop-filter: blur(8px);
   transition:
     border-color 200ms,
@@ -1956,7 +2301,8 @@
 }
 .dcp-switch.is-stuck {
   border-bottom-color: var(--border);
-  box-shadow: 0 8px 16px -14px rgb(20 24 28 / 30%);
+  box-shadow: 0 8px 16px -14px
+    color-mix(in srgb, var(--shadow-ink) 30%, transparent);
 }
 @media (min-width: 761px) {
   .dcp-switch {
@@ -1965,31 +2311,36 @@
   }
 }
 .dcp-switch nav.workflow {
+  position: static;
   margin: 0 auto;
+  background: none;
+  backdrop-filter: none;
+}
+/* The bar only needs a backing once content scrolls under it. */
+.dcp-switch:not(.is-stuck) {
+  background: transparent;
+  backdrop-filter: none;
+}
+/* Keep the breadcrumb and title where the other stages put them: the grid
+   gap and the bar's padding would otherwise push both down. */
+.discussion-review > .dcp-switch {
+  margin-top: -4px;
+}
+.discussion-review > .dcp-switch + .page-heading.stage-heading {
+  margin-top: -13px;
 }
 .dcp-switch .workflow .workflow-step:not(:disabled) {
   cursor: pointer;
 }
-/* Open beats done: the open step keeps its dark dot, with a check once done. */
-.dcp-switch .workflow .workflow-step.current > span {
-  border-color: #292c30;
-  background: #292c30;
-  color: #fff;
-}
 .dcp-switch .workflow .workflow-step.is-live > span {
   position: relative;
-  border-color: #138a84;
-  color: #138a84;
-}
-.dcp-switch .workflow .workflow-step.current.is-live > span {
-  border-color: #292c30;
-  color: #fff;
+  color: var(--positive);
 }
 .dcp-switch .workflow .workflow-step.is-live > span::after {
   content: '';
   position: absolute;
-  inset: -5px;
-  border: 1.5px solid #138a84;
+  inset: -5px -4px;
+  border: 1.5px solid var(--positive);
   border-radius: 50%;
   animation: dcp-step-ring 1.8s ease-out infinite;
 }
@@ -2062,14 +2413,4 @@
 /* No double hairline when nothing sits between the status block and the nav. */
 .discussion-review .discussion-status:has(+ .bottom-nav) {
   border-bottom: 0;
-}
-@media (max-width: 760px) {
-  /* Phones show only the open step's label; a step in progress shows its too. */
-  .dcp-switch .workflow .workflow-step.is-live:not(.current) b {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
-  }
 }

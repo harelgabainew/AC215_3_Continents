@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
+import { CircleHelp } from 'lucide-react';
 import type { DiscussionJob, SourceRecord } from '@/api/discussion-contracts';
+import AuthorAvatar from '@/features/input/AuthorAvatar';
 
 export function needsRecovery(source: SourceRecord) {
   return (
@@ -16,6 +18,43 @@ export function needsRecovery(source: SourceRecord) {
   );
 }
 
+/** What could not be finished, named by the claim's own words. */
+function openChecks(s: SourceRecord) {
+  const statements = s.analysis?.argument?.statements ?? [];
+  const checks = [
+    ...(s.analysis?.executions ?? [])
+      .filter((e) =>
+        ['needs_clarification', 'provider_error'].includes(e.status),
+      )
+      .map((e) => ({
+        id: e.statement_id,
+        claim:
+          statements.find((st) => st.id === e.statement_id)?.text ??
+          e.statement_id,
+        reason: e.reason,
+      })),
+    ...(s.analysis?.claim_results ?? [])
+      .filter((r) => r.verdict === 'INSUFFICIENT_EVIDENCE')
+      .map((r) => ({
+        id: r.claim.claim_id,
+        claim: r.claim.claim_text,
+        reason: r.explanation,
+      })),
+  ];
+  // A failed request or unreadable argument has no claim to name.
+  if (!checks.length)
+    return [
+      {
+        id: 'error',
+        claim: '',
+        reason: s.error_code
+          ? 'The factual check did not finish.'
+          : 'The argument could not be read.',
+      },
+    ];
+  return checks;
+}
+
 export default function DiscussionRecovery({
   job,
   busy,
@@ -29,89 +68,79 @@ export default function DiscussionRecovery({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [excluded, setExcluded] = useState<string[]>([]);
   const selected = sources.filter((s) => !excluded.includes(s.source.id));
+  const count = sources.reduce((n, s) => n + openChecks(s).length, 0);
+  const several = sources.length > 1;
   return (
-    <section
-      className="source-card preparation-source recovery-review"
-      aria-label="Optional recovery"
-    >
-      <h2>Some checks need another look</h2>
-      <p>
-        Your available evidence is below. Continue now, or add a correction and
-        try the selected comments once. After that attempt, the cases will use
-        whatever evidence is available.
-      </p>
-      {sources.map((s) => (
-        <details
-          className="live-disclosure"
-          key={s.source.id}
-          open={sources.length === 1}
-        >
-          <summary>{s.source.author}: unresolved checks</summary>
-          <blockquote>{s.source.text}</blockquote>
-          {s.error_code && (
-            <p>
-              The factual check could not be completed. You can retry it once or
-              continue with the available evidence.
-            </p>
-          )}
-          <ul>
-            {s.analysis?.executions
-              ?.filter((e) =>
-                ['needs_clarification', 'provider_error'].includes(e.status),
-              )
-              .map((e) => (
-                <li key={e.statement_id}>
-                  {e.statement_id}: {e.reason}
-                </li>
-              ))}
-            {s.analysis?.claim_results
-              .filter((r) => r.verdict === 'INSUFFICIENT_EVIDENCE')
-              .map((r) => (
-                <li key={r.claim.claim_id}>
-                  {r.claim.claim_id}: {r.explanation}
-                </li>
-              ))}
-          </ul>
-          <label className="recovery-selection">
-            <input
-              type="checkbox"
-              checked={!excluded.includes(s.source.id)}
-              onChange={(e) =>
-                setExcluded(
-                  e.target.checked
-                    ? excluded.filter((id) => id !== s.source.id)
-                    : [...excluded, s.source.id],
-                )
-              }
-            />
-            <span>Try this comment once</span>
-          </label>
-          <label htmlFor={`recovery-${s.source.id}`}>
-            Correction or context for {s.source.author} (optional)
-          </label>
-          <textarea
-            id={`recovery-${s.source.id}`}
-            maxLength={2000}
-            value={answers[s.source.id] ?? ''}
-            onChange={(e) =>
-              setAnswers({ ...answers, [s.source.id]: e.target.value })
-            }
-            placeholder="For example, the intended measure, dates or calculation..."
-          />
-          <p className="small-label">
-            This is your interpretation. The original comment and completed
-            factual checks stay unchanged.
+    <section className="recovery-review" aria-label="Optional recovery">
+      <div className="recovery-head">
+        <span className="recovery-icon" aria-hidden="true">
+          <CircleHelp size={18} />
+        </span>
+        <div>
+          <h2>
+            {count === 1
+              ? 'One check couldn’t be finished'
+              : `${count} checks couldn’t be finished`}
+          </h2>
+          <p>
+            Everything else is ready below. Re-check{' '}
+            {count === 1 ? 'it' : 'them'} once, with an optional hint, or
+            continue without {count === 1 ? 'it' : 'them'}.
           </p>
-        </details>
-      ))}
-      <div className="row">
-        <button
-          className="primary"
-          disabled={busy}
-          onClick={() => void onAction({ kind: 'continue' })}
-        >
-          Continue with available evidence
-        </button>
+        </div>
+      </div>
+      <ul className="recovery-items">
+        {sources.map((s) => {
+          const on = !excluded.includes(s.source.id);
+          return (
+            <li
+              key={s.source.id}
+              className="recovery-item"
+              data-selected={on || undefined}
+            >
+              <div className="recovery-who">
+                <AuthorAvatar name={s.source.author} />
+                <strong>{s.source.author}</strong>
+                {several && (
+                  <label className="recovery-pick">
+                    <input
+                      type="checkbox"
+                      checked={on}
+                      onChange={(e) =>
+                        setExcluded(
+                          e.target.checked
+                            ? excluded.filter((id) => id !== s.source.id)
+                            : [...excluded, s.source.id],
+                        )
+                      }
+                    />
+                    Re-check
+                  </label>
+                )}
+              </div>
+              <ul className="recovery-checks">
+                {openChecks(s).map((c) => (
+                  <li key={c.id}>
+                    {c.claim && <q>{c.claim}</q>} <span>{c.reason}</span>
+                  </li>
+                ))}
+              </ul>
+              {on && (
+                <textarea
+                  aria-label={`Hint for ${s.source.author} (optional)`}
+                  maxLength={2000}
+                  value={answers[s.source.id] ?? ''}
+                  onChange={(e) =>
+                    setAnswers({ ...answers, [s.source.id]: e.target.value })
+                  }
+                  placeholder="Optional hint, such as the measure or dates meant…"
+                />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="recovery-actions">
         <button
           className="secondary"
           disabled={busy || !selected.length}
@@ -129,9 +158,20 @@ export default function DiscussionRecovery({
             })
           }
         >
-          Try selected comments once
+          Re-check once
+        </button>
+        <button
+          className="primary"
+          disabled={busy}
+          onClick={() => void onAction({ kind: 'continue' })}
+        >
+          Continue without {count === 1 ? 'it' : 'them'}
         </button>
       </div>
+      <p className="recovery-note">
+        A hint only guides the re-check. Original comments and finished checks
+        stay as they are, and the cases then use whatever evidence is available.
+      </p>
     </section>
   );
 }

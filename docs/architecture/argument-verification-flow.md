@@ -85,9 +85,10 @@ reuses this executor for each eligible source. The input screen no longer offers
    explicit unsupported state. The optional service has one shared ten-second
    stage budget and cannot discard or change completed factual results.
 9. The relationship card summarizes a completed historical model fit. The
-   statistical context panel leads with the historical finding, then shows the
-   fitted sample and per-input direction where available. The
-   relationship info button explains the factual gate and interpretation limits.
+   statistical context panel diagrams the inputs and output, with the fitted
+   sample and per-input direction where available. Model details holds the
+   comparison to the claim when a signed fit is available. The relationship
+   info button explains the factual gate and interpretation limits.
    The API retains `assessment_status=not_assessed` for the stated inference.
 
 ## Workflow diagram
@@ -157,8 +158,9 @@ Editing the parent hides its old results and reruns the full
 analysis. Canceling an edit restores the original result.
 
 Each relationship also shows **Statistical context**. A completed diagnostic has
-a separate evidence disclosure for the fitted window, transformations, controls,
-selection history, limitations and reproducibility IDs. Unsupported, unavailable,
+a **Model details** disclosure for the fitted window, transformations, controls,
+comparison to the claim where available, selection history, limitations and
+reproducibility IDs. Unsupported, unavailable,
 blocked and error states explain why no statistical conclusion is available while
 leaving every individual claim's own factual result visible.
 

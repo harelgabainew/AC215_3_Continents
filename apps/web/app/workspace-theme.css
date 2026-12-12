@@ -1,0 +1,39 @@
+/* The workspace uses the landing page's paper, ink, bronze and verdict colors. */
+:root {
+  --background: #faf8f5;
+  --surface: #fff;
+  --surface-subtle: #f7f4ee;
+  --parchment: #f2ede4;
+  --foreground: #1b1a18;
+  --ink-soft: #3e3830;
+  --muted: #59554e;
+  --meta: #6f6558;
+  --border: #e2ddd3;
+  --border-strong: #c9bcaa;
+  --bronze: #8c6d32;
+  --bronze-dark: #755521;
+  --selection: #263d32;
+
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--parchment);
+  --focus: var(--positive);
+  --focus-shadow: color-mix(in srgb, var(--focus) 17%, transparent);
+  --shadow-ink: #423522;
+
+  --positive: #2d5a43;
+  --positive-surface: #ebf2ee;
+  --positive-border: #b7c7ba;
+  --negative: #9e473b;
+  --negative-surface: #f6ecea;
+  --negative-border: #deb8ae;
+  --warning: var(--bronze-dark);
+  --warning-surface: #f4efe4;
+  --warning-border: #dbc49c;
+
+  --font-body:
+    'Plus Jakarta Sans', var(--font-geist-sans), system-ui, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-code:
+    'JetBrains Mono', var(--font-geist-mono), ui-monospace, monospace;
+}

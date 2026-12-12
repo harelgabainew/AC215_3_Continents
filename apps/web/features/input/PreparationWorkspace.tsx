@@ -51,8 +51,8 @@ export default function PreparationWorkspace({
         aria-current={!showEvidence ? 'step' : undefined}
         onClick={() => setView('input')}
       >
-        <span>1</span>
-        <b>Input & clarification</b>
+        <span aria-hidden="true">1</span>
+        <b>Your input</b>
       </button>
       <button
         className={`workflow-step ${showEvidence ? 'current' : ''}`}
@@ -60,8 +60,8 @@ export default function PreparationWorkspace({
         disabled={!canReview}
         onClick={() => setView('evidence')}
       >
-        <span>2</span>
-        <b>Claim & evidence</b>
+        <span aria-hidden="true">2</span>
+        <b>Results</b>
       </button>
     </nav>
   );

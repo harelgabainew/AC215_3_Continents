@@ -51,8 +51,8 @@ const SERVING_CONFIG = {
     // serve them without the extension and without a trailing slash.
     cleanUrls: true,
     trailingSlashBehavior: "REMOVE",
-    // No rewrite to /index.html: the export has one route (/) and the app does
-    // no client-side routing, so unknown paths get the exported 404.html.
+    // The landing page and workspace are separate exports. Keep unknown paths
+    // on the exported 404.html.
 };
 
 class DeployError extends Error {}

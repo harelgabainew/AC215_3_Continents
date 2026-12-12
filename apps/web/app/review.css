@@ -1,15 +1,5 @@
-/* Claims & evidence review. Uses the composer's cards (composer.css); the
+/* Results review. Uses the composer's cards (composer.css); the
    ".argument-workspace" prefix outranks the older rules later in globals.css. */
-/* Durable Claim sessions own navigation separately from the legacy workspace
-   reducer. Evidence must not inherit the input hero's narrow width/large title. */
-.workspace.step-0 .argument-workspace .page-heading {
-  max-width: none;
-  margin: 53px 0 30px;
-}
-.workspace.step-0 .argument-workspace .page-heading h1 {
-  font-size: 2.2rem;
-  letter-spacing: -1.1px;
-}
 .claim-assessment .assessment-report {
   display: grid;
   gap: 16px;
@@ -17,23 +7,12 @@
   padding: 20px;
 }
 .claim-assessment .assessment-report .discussion-narrative p {
-  color: #30353c;
+  color: var(--ink-soft);
   line-height: 1.7;
 }
 .claim-assessment .assessment-citations {
   flex-wrap: wrap;
   gap: 8px 16px;
-}
-.claim-assessment .assessment-evidence {
-  margin: 18px 0;
-}
-.claim-assessment .assessment-evidence > summary {
-  cursor: pointer;
-  font-size: 0.875rem;
-  color: #5f656d;
-}
-.claim-assessment .assessment-evidence[open] > summary {
-  margin-bottom: 20px;
 }
 .case-coverage .case-check-summary {
   display: flex;
@@ -52,13 +31,6 @@
   line-height: 1.65;
 }
 @media (max-width: 760px) {
-  .workspace.step-0 .argument-workspace .page-heading {
-    margin: 34px 0 24px;
-  }
-  .workspace.step-0 .argument-workspace .page-heading h1 {
-    font-size: 1.7rem;
-    letter-spacing: -0.7px;
-  }
   .claim-assessment .assessment-report .source-card-head {
     flex-wrap: wrap;
   }
@@ -73,10 +45,10 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 9px;
-  border: 1px solid #e1e3e6;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fafafa;
-  color: #5f646b;
+  background: var(--surface-subtle);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -86,8 +58,7 @@
 
 /* The original wording is the common source for every claim. */
 .argument-workspace {
-  --argument-line: #8894a3;
-  --argument-paper: #f6f8fa;
+  --argument-line: var(--bronze);
   --argument-gap: 24px;
   --argument-branch-height: 42px;
   max-width: 1064px;
@@ -97,11 +68,12 @@
   width: min(92%, 960px);
   margin: 0 auto;
   padding: 17px 22px 15px;
+  border-inline-start: 3px solid var(--bronze);
   border-radius: 14px;
 }
 .argument-workspace .argument-parent blockquote {
   margin: 13px 0 14px;
-  color: #242b36;
+  color: var(--foreground);
   font-size: clamp(1.05rem, 2.15vw, 1.32rem);
   font-weight: 500;
   line-height: 1.45;
@@ -111,7 +83,7 @@
 .argument-workspace .argument-parent mark {
   padding: 0 0.12em;
   border-radius: 4px;
-  background: #faebcd;
+  background: var(--warning-surface);
   color: inherit;
   box-decoration-break: clone;
 }
@@ -119,7 +91,8 @@
 .argument-workspace .argument-card-label,
 .argument-workspace .argument-data-title {
   margin: 0;
-  color: #566273;
+  color: var(--bronze-dark);
+  font-family: var(--font-code);
   font-size: 0.7rem;
   font-weight: 550;
   letter-spacing: 0.055em;
@@ -195,23 +168,28 @@
   height: 36px;
   place-items: center;
   border-radius: 50%;
-  background: #5c6675;
-  color: #fff;
+  background: var(--muted);
+  color: var(--surface);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1;
 }
 .argument-workspace .argument-verdict-icon.supported {
-  background: #247443;
+  background: var(--positive);
 }
 .argument-workspace .argument-verdict-icon.refuted {
-  background: #b32832;
+  background: var(--negative);
 }
 .argument-workspace .argument-verdict-icon.insufficient {
-  background: #955018;
+  background: var(--warning);
+}
+.argument-workspace .argument-verdict-icon.model-context {
+  border: 1px solid var(--warning-border);
+  background: var(--warning-surface);
+  color: var(--bronze-dark);
 }
 .argument-workspace .argument-verdict-icon:hover {
-  box-shadow: 0 0 0 3px #e6e9ed;
+  box-shadow: 0 0 0 3px var(--parchment);
 }
 .argument-verdict-control {
   position: relative;
@@ -229,17 +207,17 @@
   padding: 4px 9px;
   overflow-wrap: anywhere;
   transform: translateY(-50%);
-  border: 1px solid #d8e0e8;
+  border: 1px solid var(--border);
   border-radius: 7px;
-  background: #fff;
-  box-shadow: 0 3px 9px rgb(28 39 52 / 0.12);
-  color: #394658;
+  background: var(--surface);
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--shadow-ink) 12%, transparent);
+  color: var(--ink-soft);
   font-size: 0.78rem;
   line-height: 1.35;
 }
 .argument-workspace .argument-claims .claim-review h2 {
   margin: 10px 0 12px;
-  color: #242b36;
+  color: var(--foreground);
   font-size: clamp(1rem, 1.8vw, 1.2rem);
   font-weight: 520;
   letter-spacing: -0.018em;
@@ -283,16 +261,16 @@
 }
 .argument-workspace .argument-data-pair svg {
   margin-bottom: 5px;
-  color: #65717f;
+  color: var(--muted);
 }
 .argument-workspace .argument-data time {
   display: block;
-  color: #566273;
+  color: var(--muted);
   font-size: 0.78rem;
 }
 .argument-workspace .argument-data strong {
   display: block;
-  color: #242b36;
+  color: var(--foreground);
   font-size: 1.1rem;
   font-variant-numeric: tabular-nums;
   font-weight: 610;
@@ -301,7 +279,7 @@
 }
 .argument-workspace .argument-data .argument-data-units {
   margin: 3px 0 0;
-  color: #525e6c;
+  color: var(--muted);
   font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
@@ -327,9 +305,9 @@
   min-width: 0;
   justify-items: center;
   padding: 13px 11px 8px;
-  border: 1px solid #e8ca95;
+  border: 1px solid var(--warning-border);
   border-radius: 13px;
-  background: #fcf8ee;
+  background: var(--surface-subtle);
   text-align: center;
 }
 .argument-workspace .argument-link-route {
@@ -354,25 +332,25 @@
   min-height: 30px;
   place-items: center;
   padding: 2px 8px;
-  border: 1px solid #d5dbe2;
+  border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
-  color: #283747;
+  background: var(--surface);
+  color: var(--foreground);
   font-size: 0.85rem;
   font-weight: 650;
   text-decoration: none;
 }
 .argument-workspace .argument-link-claim:hover {
-  border-color: #a3b1bf;
-  background: #eef2f6;
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
 }
 .argument-workspace .argument-link-operator {
   max-width: 100%;
   padding: 5px 9px;
-  border: 1px solid #e9c78f;
+  border: 1px solid var(--warning-border);
   border-radius: 999px;
-  background: #faecd2;
-  color: #704b1d;
+  background: var(--warning-surface);
+  color: var(--bronze-dark);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.045em;
@@ -381,7 +359,7 @@
   text-transform: uppercase;
 }
 .argument-workspace .argument-link-join {
-  color: #685b48;
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -424,10 +402,117 @@
 .argument-workspace
   .argument-relationship-status
   > .review-info-trigger[data-popup-open] {
-  background: #f3e9d4;
+  background: var(--warning-surface);
 }
 .argument-workspace .argument-context-rail {
   display: none;
+}
+
+/* The model's result colours the relationship and its line to the context:
+   green when the claim input helped explain the outcome, red when it was
+   left out. */
+.argument-workspace .argument-relationship-card[data-tone='found'] {
+  border-color: var(--positive);
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--positive) 80%, var(--surface)),
+    var(--positive)
+  );
+  box-shadow: 0 14px 28px -18px var(--positive);
+}
+.argument-workspace [data-tone='found'] .argument-link-claim {
+  border-color: transparent;
+}
+.argument-workspace [data-tone='found'] .argument-link-operator {
+  border-color: color-mix(in srgb, var(--surface) 45%, transparent);
+  background: transparent;
+  color: var(--surface);
+}
+.argument-workspace [data-tone='found'] .argument-link-join {
+  color: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+.argument-workspace [data-tone='found'] .argument-verdict-icon.model-context {
+  border-color: transparent;
+  background: var(--surface);
+  color: var(--positive);
+}
+.argument-workspace
+  [data-tone='found']
+  .argument-relationship-status
+  > .review-info-trigger {
+  color: var(--surface);
+}
+.argument-workspace
+  [data-tone='found']
+  .argument-relationship-status
+  > .review-info-trigger:is(:hover, [data-popup-open]) {
+  background: color-mix(in srgb, var(--surface) 18%, transparent);
+}
+.argument-workspace .argument-relationship-card[data-tone='not-found'] {
+  border: 1.5px dashed color-mix(in srgb, var(--negative) 55%, var(--surface));
+  background: var(--negative-surface);
+}
+.argument-workspace [data-tone='not-found'] .argument-link-claim {
+  border-color: var(--negative-border);
+}
+.argument-workspace [data-tone='not-found'] .argument-link-operator {
+  border-color: var(--negative-border);
+  background: var(--surface);
+  color: var(--negative);
+}
+.argument-workspace
+  [data-tone='not-found']
+  .argument-verdict-icon.model-context {
+  border-color: var(--negative-border);
+  background: var(--surface);
+  color: var(--negative);
+}
+.argument-workspace
+  [data-tone='not-found']
+  .argument-relationship-status
+  > .review-info-trigger:is(:hover, [data-popup-open]) {
+  background: color-mix(in srgb, var(--negative) 10%, var(--surface));
+}
+.argument-workspace .argument-relationship-finding {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  margin: 6px 0 2px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.argument-workspace [data-tone='found'] .argument-relationship-finding {
+  color: var(--surface);
+}
+.argument-workspace [data-tone='not-found'] .argument-relationship-finding {
+  color: var(--negative);
+}
+.argument-relationship-finding strong {
+  font-weight: 650;
+}
+.argument-relationship-finding span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  opacity: 0.9;
+}
+.argument-relationship-finding svg {
+  display: inline-block;
+  flex: none;
+}
+.argument-workspace
+  .argument-claims-pair:has(.argument-relationship-card[data-tone='found']) {
+  --context-rail-style: solid;
+  --context-rail-color: var(--positive);
+}
+.argument-workspace
+  .argument-claims-pair:has(
+    .argument-relationship-card[data-tone='not-found']
+  ) {
+  --context-rail-style: dashed;
+  --context-rail-color: color-mix(in srgb, var(--negative) 55%, var(--surface));
 }
 .argument-workspace .argument-relationship-list {
   display: grid;
@@ -449,93 +534,571 @@
 .argument-workspace .ere-context-compact {
   position: relative;
   min-width: 0;
-  padding: 13px 17px;
+  padding: clamp(15px, 2.5vw, 25px);
   margin: 0;
   border-radius: 14px;
-  background: var(--argument-paper);
-}
-.argument-workspace .ere-context-compact .ere-head > h4 {
-  color: #505d6d;
-  font-weight: 600;
 }
 .ere-model-summary {
-  margin: 10px 0;
-  color: #303b48;
+  margin: 6px 0 0;
+  color: var(--ink-soft);
 }
-.ere-model-result {
-  padding: 13px 15px;
-  border: 1px solid #dce3e9;
-  border-inline-start: 3px solid #a46c34;
-  border-radius: 9px;
-  background: #fff;
-}
-.ere-model-result[data-tone='found'] {
-  border-inline-start-color: #579067;
-}
-.ere-model-result[data-tone='not-found'] {
-  border-inline-start-color: #b86760;
-}
-.argument-workspace .ere-context-compact .ere-model-result p,
-.argument-workspace .ere-context-compact .ere-input-findings p {
+.argument-workspace .ere-context-compact .ere-model-result p {
   margin: 4px 0 0;
   font-size: 0.875rem;
   line-height: 1.5;
 }
 .argument-workspace .ere-context-compact .ere-model-result .ere-model-takeaway {
   margin: 0;
-  color: #222b37;
+  color: var(--foreground);
   font-size: clamp(1rem, 1.65vw, 1.19rem);
   font-weight: 600;
   line-height: 1.4;
   text-wrap: pretty;
 }
-.ere-input-findings {
-  display: grid;
-  margin: 3px 0 0;
-  padding-inline-start: 19px;
-  list-style: disc;
-}
-.ere-input-findings li {
-  padding: 10px 1px;
-  border-bottom: 1px solid #dce3e9;
-}
-.ere-input-findings li::marker {
-  color: #566273;
-}
-.ere-input-heading {
+.ere-comparison {
+  --ere-comparison-ink: var(--warning);
+  --ere-comparison-line: var(--warning-border);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  font-size: 0.9rem;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--border);
 }
-.ere-input-heading strong {
+.ere-comparison[data-state='aligned'] {
+  --ere-comparison-ink: var(--positive);
+  --ere-comparison-line: var(--positive-border);
+}
+.ere-comparison[data-state='different'] {
+  --ere-comparison-ink: var(--negative);
+  --ere-comparison-line: var(--negative-border);
+}
+.ere-comparison[data-state='left-out'],
+.ere-comparison[data-state='no-estimate'] {
+  --ere-comparison-ink: var(--muted);
+  --ere-comparison-line: var(--border);
+}
+.ere-comparison-icon {
+  display: grid;
+  flex: none;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid var(--ere-comparison-line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ere-comparison-ink);
+}
+.ere-comparison-text > * {
+  display: block;
+}
+.ere-comparison-text > strong {
+  color: var(--ere-comparison-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ere-context .ere-comparison .ere-comparison-text p {
+  margin: 3px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.ere-comparison-text > ul {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+/* The relationship is the figure: claim input, link, output. */
+.ere-flow {
+  container-type: inline-size;
+  min-width: 0;
+  margin: clamp(10px, 2vw, 18px) 0 0;
+}
+.ere-flow-label {
+  color: var(--meta);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.ere-flow-body {
+  --ere-axis: horizontal;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.9fr) minmax(0, 1fr);
+}
+.ere-flow-connections {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ere-flow-inputs {
+  display: grid;
+  grid-column: 1 / 3;
+  grid-template-columns: subgrid;
+  gap: 22px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ere-flow-input {
+  --ere-link: var(--bronze);
+  display: grid;
+  grid-column: 1 / 3;
+  grid-template-columns: subgrid;
+  min-width: 0;
+}
+.ere-flow-input[data-status='omitted'] {
+  --ere-link: var(--border-strong);
+}
+/* Carries the link colour to the canvas. */
+.ere-flow-wire {
+  display: none;
+  color: var(--ere-link);
+}
+.ere-flow-node,
+.ere-flow-outcome {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  padding: 16px 20px 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--parchment) 55%, var(--surface));
+  overflow-wrap: anywhere;
+}
+.ere-flow-outcome {
+  grid-area: 1 / 3;
+  align-self: center;
+  border-color: var(--border-strong);
+  background: var(--surface);
+  box-shadow: 0 10px 26px -20px var(--shadow-ink);
+}
+.ere-flow[data-single] .ere-flow-outcome {
+  align-self: stretch;
+}
+/* A lone output lines up with its input; several inputs converge on it. */
+.ere-flow-end {
+  display: contents;
+}
+.ere-flow:not([data-single]) .ere-flow-end {
+  display: grid;
+  grid-area: 1 / 3;
+  align-self: center;
+  min-width: 0;
+}
+.ere-flow:not([data-single]) :is(.ere-flow-outcome, .ere-flow-controls) {
+  grid-area: auto;
+}
+.ere-flow-role {
+  margin-bottom: 7px;
+  color: var(--meta);
+  font-family: var(--font-code);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.ere-flow-name {
+  color: var(--foreground);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.12rem, 2.5cqw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.ere-flow-input[data-status='omitted'] .ere-flow-name {
+  color: var(--ink-soft);
+}
+.ere-flow-move {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.ere-flow-arrow {
+  display: grid;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bronze);
+  color: var(--surface);
+}
+.ere-flow-measure {
+  margin-top: 10px;
+  color: var(--meta);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.ere-flow-move + .ere-flow-measure {
+  margin: 3px 0 0 34px;
+}
+
+/* A lone input: the verdict sits on the line, its reading beneath. */
+.ere-flow-link {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  min-width: 0;
+  padding-inline: 14px;
+  text-align: center;
+}
+.ere-flow-said {
+  align-self: end;
+  margin-bottom: 10px;
+  color: var(--bronze-dark);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.ere-flow-badge {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 2px solid var(--ere-link);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--bronze-dark);
+}
+.ere-flow-how {
+  align-self: start;
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.ere-flow-how > span {
+  display: block;
+}
+.ere-flow-input[data-status='omitted'] :is(.ere-flow-said, .ere-flow-badge) {
+  color: var(--ink-soft);
+}
+.ere-flow[data-single] [data-status='omitted'] .ere-flow-badge {
+  justify-self: start;
+  margin-inline-start: calc(35% - 20px);
+}
+
+/* Several inputs: each link carries a compact verdict. */
+.ere-flow:not([data-single]) .ere-flow-link {
+  grid-template-rows: auto auto;
+  grid-template-columns: auto auto;
+  align-self: center;
+  justify-self: start;
+  justify-items: start;
+  column-gap: 8px;
+  margin-inline-start: 16px;
+  padding: 5px 13px 5px 5px;
+  border: 1.5px solid var(--ere-link);
+  border-radius: 20px;
+  background: var(--surface);
+  text-align: start;
+}
+.ere-flow:not([data-single]) .ere-flow-badge {
+  grid-area: 1 / 1 / 3;
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: var(--ere-link);
+  color: var(--surface);
+}
+.ere-flow:not([data-single]) .ere-flow-said {
+  grid-area: 1 / 2;
+  margin: 0;
+  font-size: 0.84rem;
+}
+.ere-flow:not([data-single]) .ere-flow-how {
+  grid-area: 2 / 2;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+/* Inputs held fixed feed the output; their list opens on request. */
+.ere-flow-controls {
+  grid-column: 3;
+  min-width: 0;
+}
+.ere-context .ere-flow-controls > summary {
+  gap: 6px;
+  min-height: 42px;
+  padding-inline-start: 26px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.ere-context .ere-flow-controls > summary::before {
+  content: none;
+}
+.ere-flow-controls > summary svg {
+  display: inline-block;
+  vertical-align: -3px;
+  transition: transform var(--motion) var(--ease);
+}
+.ere-flow-controls[open] > summary svg {
+  transform: rotate(180deg);
+}
+.ere-flow-stubs {
+  display: flex;
+  gap: 9px;
+  margin-inline-end: 4px;
+}
+.ere-flow-stub {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.ere-flow-others {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 0 0 0 26px;
+  list-style: none;
+}
+.ere-flow-others li {
+  display: grid;
+  color: var(--meta);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.ere-flow-others strong {
+  color: var(--foreground);
+  font-size: 0.85rem;
   font-weight: 600;
 }
-.ere-input-status {
-  color: #8f302b;
-  font-size: 0.77rem;
-  font-weight: 580;
+.ere-flow-others [data-status='omitted'] strong {
+  color: var(--ink-soft);
+  font-weight: 500;
 }
-.ere-input-status[data-retained='true'] {
-  color: #275f36;
+
+/* Narrow cards read top to bottom. */
+@container (max-width: 599px) {
+  .ere-flow-body {
+    --ere-axis: vertical;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ere-flow-inputs,
+  .ere-flow-input {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ere-flow-inputs {
+    gap: 14px;
+  }
+  .ere-flow-outcome {
+    grid-area: auto;
+  }
+  .ere-flow-controls {
+    grid-column: 1;
+  }
+  .ere-flow:not([data-single]) .ere-flow-end {
+    grid-area: auto;
+  }
+  .ere-flow[data-single] .ere-flow-link {
+    grid-template-rows: auto auto;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-content: center;
+    justify-items: start;
+    column-gap: 12px;
+    min-height: 104px;
+    margin-inline-start: 10px;
+    padding: 12px 0;
+    text-align: start;
+  }
+  .ere-flow[data-single] .ere-flow-badge,
+  .ere-flow[data-single] [data-status='omitted'] .ere-flow-badge {
+    grid-area: 1 / 1 / 3;
+    align-self: center;
+    margin: 0;
+  }
+  .ere-flow[data-single] .ere-flow-said {
+    grid-area: 1 / 2;
+    margin: 0;
+  }
+  .ere-flow[data-single] .ere-flow-how {
+    grid-area: 2 / 2;
+    margin: 2px 0 0;
+    text-wrap: pretty;
+  }
+  .ere-flow[data-single] .ere-flow-how > span {
+    display: inline;
+  }
+  .ere-flow[data-single] .ere-flow-how > span + span::before {
+    content: ' ';
+  }
+  .ere-flow:not([data-single]) :is(.ere-flow-node, .ere-flow-outcome) {
+    margin-inline-start: 26px;
+  }
+  .ere-flow:not([data-single]) .ere-flow-link {
+    margin: 8px 0 0 26px;
+  }
+  .ere-flow:not([data-single]) .ere-flow-outcome {
+    margin-top: 18px;
+  }
+  .ere-context .ere-flow-controls > summary,
+  .ere-flow-others {
+    padding-inline-start: 16px;
+  }
+  .ere-flow:not([data-single]) .ere-flow-controls {
+    margin-inline-start: 26px;
+  }
 }
-.ere-model-scope {
+
+.ere-context .ere-details > summary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 3px 16px;
-  margin: 9px 0 0;
+  width: fit-content;
+  min-height: 36px;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
-.argument-workspace .ere-context-compact .ere-model-scope p {
+.ere-context .ere-flow-controls > summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ere-context
+  :is(.ere-flow-controls, .ere-details)
+  > summary::-webkit-details-marker {
+  display: none;
+}
+.ere-context .ere-details > summary::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  transform: rotate(-45deg);
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: '';
+}
+.ere-context .ere-details[open] > summary::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+.ere-context :is(.ere-flow-controls, .ere-details) > summary:hover {
+  color: var(--foreground);
+}
+
+/* One footer line: the sample, then Model details at its end. */
+.ere-model-foot {
+  position: relative;
+  container-type: inline-size;
+  margin-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.ere-context .ere-model-summary .ere-model-scope {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   margin: 0;
-  color: #4f5b6a;
-  font-size: 0.77rem;
+  padding: 12px 130px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
   line-height: 1.5;
 }
-.argument-workspace .ere-model-scope p:first-child {
-  font-weight: 560;
+.ere-model-scope svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--meta);
+}
+.ere-context .ere-model-foot > .ere-details > summary {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  color: var(--foreground);
+}
+.ere-context .ere-model-foot > .ere-details[open] {
+  margin-top: 12px;
+}
+.ere-context .ere-model-foot > .ere-details > summary::before {
+  order: 1;
+  transform: rotate(-45deg) translate(-1px, -1px);
+}
+.ere-context .ere-model-foot > .ere-details[open] > summary::before {
+  transform: rotate(45deg) translate(-2px, -1px);
+}
+@container (max-width: 520px) {
+  .ere-context .ere-model-summary .ere-model-scope {
+    padding-right: 0;
+  }
+  .ere-context .ere-model-foot > .ere-details > summary {
+    position: static;
+    margin-top: 4px;
+  }
+}
+/* Model details: labeled groups, a small estimates table, the equation. */
+.ere-details .ere-table-scroll {
+  overflow-x: auto;
+}
+.ere-details .ere-estimates {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.ere-details .ere-estimates :is(th, td) {
+  padding: 7px 10px 7px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.ere-details .ere-estimates thead th {
+  color: var(--meta);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.ere-details .ere-estimates tbody th {
+  font-weight: 600;
+}
+.ere-details .ere-estimates td:last-child {
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+}
+.ere-context .ere-details .ere-equation {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.ere-details .ere-equation code {
+  font-family: var(--font-code);
+  overflow-wrap: anywhere;
+}
+.ere-context .ere-details p.small-label {
+  margin: 8px 0 0;
+  color: var(--meta);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+.ere-context .ere-details h5 {
+  margin: 20px 0 8px;
+  color: var(--meta);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .argument-workspace .ere-context-compact::before {
   position: absolute;
@@ -588,7 +1151,8 @@
     inset-inline-end: calc(-1 * var(--context-rail-width));
     display: block;
     grid-area: 3 / 1 / 4 / 2;
-    border-inline-end: 2px dotted var(--argument-line);
+    border-inline-end: 2px var(--context-rail-style, dotted)
+      var(--context-rail-color, var(--argument-line));
     pointer-events: none;
   }
   .argument-claims-pair:has(> .argument-context-rail)
@@ -598,7 +1162,8 @@
     inset-inline-start: 100%;
     inset-inline-end: auto;
     width: calc(var(--context-rail-width) + 1px);
-    border-top: 2px dotted var(--argument-line);
+    border-top: 2px var(--context-rail-style, dotted)
+      var(--context-rail-color, var(--argument-line));
     border-left: 0;
     content: '';
     pointer-events: none;
@@ -667,7 +1232,8 @@
     top: 50%;
     bottom: calc(-1 * var(--argument-gap));
     left: 50%;
-    border-left: 2px dotted var(--argument-line);
+    border-left: 2px var(--context-rail-style, dotted)
+      var(--context-rail-color, var(--argument-line));
     content: '';
   }
   .argument-workspace
@@ -816,7 +1382,7 @@
   min-height: 32px;
   align-items: center;
   gap: 5px;
-  color: #526173;
+  color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.3;
   text-align: left;
@@ -826,7 +1392,7 @@
 }
 .review-info-trigger:hover,
 .review-info-trigger[data-popup-open] {
-  color: #2e4359;
+  color: var(--ink-soft);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -840,18 +1406,18 @@
   max-height: min(400px, var(--available-height, 400px));
   padding: 13px 15px;
   overflow: auto;
-  border: 1px solid #d8e0e8;
+  border: 1px solid var(--border);
   border-radius: 11px;
-  background: #fff;
-  box-shadow: 0 8px 26px rgb(28 39 52 / 0.14);
-  color: #394658;
+  background: var(--surface);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--shadow-ink) 14%, transparent);
+  color: var(--ink-soft);
   font-size: 0.84rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .review-info-popup > h2 {
   padding-right: 28px;
-  color: #263444;
+  color: var(--foreground);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -884,10 +1450,10 @@
   )
   .verdict {
   padding: 3px 10px;
-  border: 1px solid #e1e3e6;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #f6f7f8;
-  color: #5f646b;
+  background: var(--surface-subtle);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.4;
@@ -897,36 +1463,36 @@
     .live-review .claim-conclusion
   )
   .verdict.supported {
-  border-color: #b8dcc0;
-  background: #eef7f0;
-  color: #2f6b3b;
+  border-color: var(--positive-border);
+  background: var(--positive-surface);
+  color: var(--positive);
 }
 :is(
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
   .verdict.refuted {
-  border-color: #efc2bb;
-  background: #fdf0ee;
-  color: #9b3b2f;
+  border-color: var(--negative-border);
+  background: var(--negative-surface);
+  color: var(--negative);
 }
 :is(
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
   .verdict.context {
-  border-color: #f0c89c;
-  background: #fff4e8;
-  color: #92560f;
+  border-color: var(--warning-border);
+  background: var(--warning-surface);
+  color: var(--warning);
 }
 :is(
     .discussion-results .discussion-fact-summary,
     .live-review .claim-conclusion
   )
   .verdict.opinion {
-  border-color: #cfd8e6;
-  background: #f1f4f9;
-  color: #47577a;
+  border-color: var(--border-strong);
+  background: var(--parchment);
+  color: var(--ink-soft);
 }
 
 /* Assessment hand-off, laid out like the input screens' submit bar. */
@@ -943,22 +1509,14 @@
 .argument-workspace .argument-perspectives .secondary {
   gap: 7px;
 }
-.argument-workspace .ere-context h4 {
-  margin: 0 0 6px;
-  color: #8b9097;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
 .argument-workspace .ere-context p {
   margin: 6px 0;
-  color: #4d545c;
+  color: var(--ink-soft);
   font-size: 0.88rem;
   line-height: 1.6;
 }
 .argument-workspace .ere-context .ere-conclusion strong {
-  color: #30353c;
+  color: var(--ink-soft);
   font-weight: 600;
 }
 /* Evidence drawer: verdict, then the data, then the collapsibles. */
@@ -970,7 +1528,7 @@
 /* A 300px flex basis became a 300px height once the row stacks on phones. */
 .live-review .claim-conclusion > p:last-child {
   flex: 1 1 auto;
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.95rem;
 }
 @media (max-width: 760px) {
@@ -986,7 +1544,7 @@
 }
 .live-review .live-evidence-head h3 {
   margin: 0;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1003,7 +1561,7 @@
   margin-top: 8px;
 }
 .live-review .live-source-title strong {
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.95rem;
   font-weight: 600;
 }
@@ -1015,7 +1573,7 @@
 }
 .live-review .value-pair .value-arrow {
   padding-bottom: 6px;
-  color: #b0b6bd;
+  color: var(--meta);
   font-size: 1.2rem;
 }
 .live-review .live-result {
@@ -1023,12 +1581,12 @@
   flex-wrap: wrap;
   gap: 4px 18px;
   margin: 0;
-  color: #7d8793;
+  color: var(--meta);
   font-size: 0.8rem;
 }
 .live-review .live-result strong {
   margin-left: 4px;
-  color: #30353c;
+  color: var(--ink-soft);
   font-weight: 600;
 }
 .live-review .evidence-card.live-evidence {
@@ -1036,13 +1594,13 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #fafbfc;
+  background: var(--surface-subtle);
 }
 .live-review > .demo-note {
   margin-top: 14px;
 }
 
-/* Plain-language verdict first; the method sits in a tooltip and details. */
+/* Fitted evidence and its method disclosure. */
 .ere-context .ere-head {
   display: flex;
   align-items: center;
@@ -1050,8 +1608,27 @@
   gap: 8px;
   margin-bottom: 6px;
 }
+/* The section name is a label; the finding below is the headline. */
 .ere-context .ere-head > h4 {
   margin: 0;
+  color: var(--bronze-dark);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.ere-head .review-info-trigger {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.ere-head .review-info-trigger:is(:hover, [data-popup-open]) {
+  background: var(--surface-subtle);
 }
 .ere-context .ere-help .status-badge::after {
   right: 0;
@@ -1068,22 +1645,12 @@
   flex: none;
 }
 .ere-context .ere-verdict strong {
-  color: #30353c;
+  color: var(--ink-soft);
   font-weight: 600;
-}
-.argument-workspace .ere-details > summary {
-  margin-top: 6px;
-  color: #5f656d;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-.argument-workspace .ere-details h5 {
-  margin: 14px 0 6px;
-  font-size: 0.8rem;
 }
 /* Discussion evidence: contributions as the same thread of cards as the input. */
 .discussion-results .source-card-author {
-  color: #25282c;
+  color: var(--foreground);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.5;
@@ -1097,7 +1664,7 @@
 }
 .discussion-results .discussion-target blockquote {
   margin: 10px 0 0;
-  color: #25282c;
+  color: var(--foreground);
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -1120,7 +1687,7 @@
 .discussion-results .contribution-thread > .source-card::after {
   content: '';
   position: absolute;
-  background: #e2e4e8;
+  background: var(--border);
 }
 /* Connector from the rail to this card. */
 .discussion-results .contribution-thread > .source-card::before {
@@ -1150,11 +1717,11 @@
 .discussion-live
   .discussion-results
   .discussion-contribution.source-card.is-main {
-  border-color: #dcdfe3;
+  border-color: var(--border);
 }
 .discussion-results .discussion-contribution h3.discussion-original {
   margin: 10px 0 0;
-  color: #25282c;
+  color: var(--foreground);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.65;
@@ -1168,29 +1735,29 @@
   gap: 10px;
   padding: 7px 10px;
   border-radius: 8px;
-  background: #f8f9fa;
+  background: var(--surface-subtle);
 }
 .discussion-results .discussion-fact-summary .id-link {
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.88rem;
   text-align: left;
 }
 .discussion-results .contribution-empty {
   margin: 10px 0 0;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.85rem;
 }
 .discussion-results .contribution-foot {
   margin-top: 12px;
 }
 .fact-pill.is-warning {
-  border-color: #f0c89c;
-  background: #fff4e8;
-  color: #92560f;
+  border-color: var(--warning-border);
+  background: var(--warning-surface);
+  color: var(--warning);
 }
 .discussion-results .source-id-tag {
   margin-left: auto;
-  color: #9a9ea5;
+  color: var(--meta);
   font-family: var(--font-mono), monospace;
   font-size: 0.7rem;
 }
@@ -1239,6 +1806,39 @@
 }
 
 /* Pending Single claim: the scene itself is in checkpoint.css. */
+:is(.live-pending, .discussion-review) .pending-cancellation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  width: min(92%, 960px);
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+:is(.live-pending, .discussion-review) .cancel-calculations {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--negative-border);
+  border-radius: 8px;
+  background: var(--negative-surface);
+  color: var(--negative);
+  font-weight: 650;
+}
+:is(.live-pending, .discussion-review)
+  .cancel-calculations:hover:not(:disabled) {
+  border-color: var(--negative);
+  background: var(--negative);
+  color: var(--surface);
+}
+:is(.live-pending, .discussion-review) .pending-cancellation-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--negative);
+}
 .live-pending .pending-actions {
   justify-content: space-between;
 }
@@ -1251,7 +1851,7 @@
 }
 .evidence-sheet .source-review .source-card-author {
   margin: 0;
-  color: #25282c;
+  color: var(--foreground);
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
@@ -1259,10 +1859,10 @@
 .evidence-sheet .source-review > blockquote.discussion-original {
   margin: 14px 0 0;
   padding: 12px 14px;
-  border-left: 2px solid #d5d8dd;
+  border-left: 2px solid var(--border);
   border-radius: 0 8px 8px 0;
-  background: #f8f9fa;
-  color: #25282c;
+  background: var(--surface-subtle);
+  color: var(--foreground);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -1276,7 +1876,7 @@
 }
 .evidence-sheet .review-section-title {
   margin: 0;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1295,7 +1895,7 @@
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #fff;
+  background: var(--surface);
 }
 .evidence-sheet .review-cards > .review-card {
   border-bottom: 1px solid var(--border);
@@ -1309,7 +1909,7 @@
 }
 .evidence-sheet .review-card-text {
   margin: 0;
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.92rem;
   line-height: 1.6;
 }
@@ -1323,74 +1923,67 @@
 }
 .evidence-sheet .review-note {
   margin: 0;
-  color: #5f656d;
+  color: var(--muted);
   font-size: 0.85rem;
   line-height: 1.6;
 }
 .evidence-sheet .review-note strong {
-  color: #30353c;
+  color: var(--ink-soft);
   font-weight: 600;
 }
 .evidence-sheet .review-empty {
   margin: 0;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.85rem;
 }
 .evidence-sheet .source-id-tag {
-  color: #9a9ea5;
+  color: var(--meta);
   font-family: var(--font-mono), monospace;
   font-size: 0.7rem;
 }
 .fact-pill.is-ok {
-  border-color: #b8dcc0;
-  background: #eef7f0;
-  color: #2f6b3b;
+  border-color: var(--positive-border);
+  background: var(--positive-surface);
+  color: var(--positive);
 }
 .evidence-sheet .review-cards .verdict {
   padding: 3px 10px;
-  border: 1px solid #e1e3e6;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #f6f7f8;
-  color: #5f646b;
+  background: var(--surface-subtle);
+  color: var(--muted);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.4;
   white-space: normal;
 }
 .evidence-sheet .review-cards .verdict.supported {
-  border-color: #b8dcc0;
-  background: #eef7f0;
-  color: #2f6b3b;
+  border-color: var(--positive-border);
+  background: var(--positive-surface);
+  color: var(--positive);
 }
 .evidence-sheet .review-cards .verdict.refuted {
-  border-color: #efc2bb;
-  background: #fdf0ee;
-  color: #9b3b2f;
+  border-color: var(--negative-border);
+  background: var(--negative-surface);
+  color: var(--negative);
 }
 .evidence-sheet .review-cards .verdict.context {
-  border-color: #f0c89c;
-  background: #fff4e8;
-  color: #92560f;
+  border-color: var(--warning-border);
+  background: var(--warning-surface);
+  color: var(--warning);
 }
-/* Statistical context inside a relationship card: present, but quiet. */
+/* In a relationship card, the diagram shares its surrounding surface. */
 .evidence-sheet .review-card .ere-context {
-  margin-top: 2px;
-  padding: 10px 12px;
-  border-color: var(--border);
-  border-radius: 8px;
-  background: #fafbfc;
-}
-.evidence-sheet .review-card .ere-context h4 {
-  margin: 0 0 4px;
-  color: #8b9097;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  margin-top: 10px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
 }
 .evidence-sheet .review-card .ere-context p {
   margin: 4px 0;
-  color: #4d545c;
+  color: var(--ink-soft);
   font-size: 0.85rem;
   line-height: 1.55;
 }
@@ -1400,7 +1993,7 @@
 .evidence-sheet .review-more ul {
   margin: 6px 0 8px 21px;
   padding-left: 16px;
-  color: #4d545c;
+  color: var(--ink-soft);
   font-size: 0.85rem;
 }
 .evidence-sheet .review-more .metadata {
@@ -1419,15 +2012,15 @@
   margin: 6px 0 8px 21px;
 }
 .evidence-sheet .input-option.is-flagged > summary {
-  color: #92560f;
+  color: var(--warning);
 }
 .evidence-sheet .input-option.is-flagged > summary::after {
   content: 'needs review';
   padding: 1px 8px;
-  border: 1px solid #f0c89c;
+  border: 1px solid var(--warning-border);
   border-radius: 999px;
-  background: #fff4e8;
-  color: #92560f;
+  background: var(--warning-surface);
+  color: var(--warning);
   font-size: 0.7rem;
 }
 .evidence-sheet .review-cards > .review-card {
@@ -1445,42 +2038,42 @@
   padding: 14px 16px 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .discussion-results .discussion-role.arbiter {
-  border-color: #dcdfe3;
+  border-color: var(--border);
 }
 .discussion-results .source-card-who .role-title {
   margin: 0;
   text-transform: none;
-  color: #25282c;
+  color: var(--foreground);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0;
 }
 .discussion-results .role-avatar.is-support {
-  background: #eef7f0;
-  color: #2f6b3b;
+  background: var(--positive-surface);
+  color: var(--positive);
 }
 .discussion-results .role-avatar.is-oppose {
-  background: #fdf0ee;
-  color: #9b3b2f;
+  background: var(--negative-surface);
+  color: var(--negative);
 }
 .discussion-results .role-avatar.is-arbiter {
-  background: #292c30;
-  color: #fff;
+  background: var(--foreground);
+  color: var(--surface);
 }
 .discussion-results .role-head .fact-pill {
   margin-left: auto;
 }
 .discussion-results .discussion-role .discussion-narrative p {
-  color: #30353c;
+  color: var(--ink-soft);
   font-size: 0.95rem;
   line-height: 1.65;
 }
 .discussion-results .discussion-role h4 {
   margin: 4px 0 0;
-  color: #8b9097;
+  color: var(--meta);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1570,7 +2163,7 @@
 }
 .preparation-evidence blockquote,
 .preparation-flow blockquote {
-  border-left: 2px solid #d5dde7;
+  border-left: 2px solid var(--border);
   padding-left: 14px;
   color: var(--muted);
   margin: 12px 0 18px;
@@ -1599,7 +2192,7 @@
   border-bottom: 1px solid var(--border);
 }
 .preparation-evidence a {
-  color: #526e8d;
+  color: var(--bronze-dark);
   text-decoration: underline;
 }
 .preparation-flow .row {
@@ -1613,8 +2206,8 @@
 }
 
 .evidence-coverage {
-  border: 1px solid #e0e5ec;
-  background: #fafbfc;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
   border-radius: 12px;
   padding: 22px 24px;
   margin: 0 0 18px;
@@ -1623,7 +2216,7 @@
   font-size: 0.69rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #7b8795;
+  color: var(--meta);
   margin: 0 0 8px;
 }
 .evidence-coverage h2 {
@@ -1635,7 +2228,7 @@
 }
 .evidence-coverage p {
   font-size: 0.81rem;
-  color: #6c7d91;
+  color: var(--meta);
   line-height: 1.7;
   margin: 0 0 8px;
 }
@@ -1647,13 +2240,13 @@
   padding: 0;
   list-style: none;
   font-size: 0.75rem;
-  color: #65778e;
+  color: var(--meta);
 }
 .coverage-counts strong {
   font-size: 1.31rem;
   font-weight: 550;
   margin-right: 5px;
-  color: #354c61;
+  color: var(--ink-soft);
 }
 .classification-tags {
   display: flex;
@@ -1666,20 +2259,20 @@
 .classification-tags .fact-pill {
   white-space: normal;
   padding: 3px 9px;
-  background: #f6f8fb;
-  color: #526c86;
-  border-color: #dfe5ed;
+  background: var(--surface-subtle);
+  color: var(--bronze-dark);
+  border-color: var(--border);
   font-size: 0.69rem;
   line-height: 1.6;
 }
 .classification-tags .is-warning {
-  background: #fff8ec;
-  border-color: #e8d7b8;
-  color: #826122;
+  background: var(--warning-surface);
+  border-color: var(--warning-border);
+  color: var(--bronze-dark);
 }
 .classification-note {
   font-size: 0.75rem;
-  color: #728299;
+  color: var(--meta);
   line-height: 1.7;
   margin: 0 0 15px;
 }
@@ -1690,39 +2283,123 @@
   overflow: auto;
   font-size: 0.72rem;
   line-height: 1.6;
-  background: #f6f8fa;
+  background: var(--surface-subtle);
   border-radius: 7px;
   padding: 12px;
 }
 .unresolved-check h3 {
   margin-top: 20px;
 }
-.recovery-review label {
-  display: block;
-  margin: 12px 0 6px;
-  font-size: 0.85rem;
-}
 .claim-recovery-outcome {
   margin: 20px 0;
 }
-.recovery-review .recovery-selection {
+/* Optional re-check after the evidence: a calm card with one decision. */
+.recovery-review {
+  display: grid;
+  gap: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--warning-border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.recovery-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.recovery-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--warning-surface);
+  color: var(--warning);
+}
+.recovery-head h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.recovery-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.recovery-items {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recovery-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+.recovery-who {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 0.875rem;
 }
-.recovery-review input[type='checkbox'] {
+.recovery-who strong {
+  font-weight: 600;
+}
+.recovery-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.recovery-pick input[type='checkbox'] {
   width: auto;
   margin: 0;
 }
+.recovery-checks {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+.recovery-checks q {
+  color: var(--foreground);
+}
+.recovery-checks span {
+  color: var(--meta);
+}
+.recovery-item:not([data-selected]) .recovery-checks {
+  opacity: 0.55;
+}
 .recovery-review textarea {
-  min-height: 96px;
-  height: 96px;
+  min-height: 64px;
+  height: 64px;
+  font-size: 0.875rem;
 }
-.recovery-review blockquote {
-  margin: 12px 0;
-}
-.recovery-review .row {
+.recovery-actions {
+  display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.recovery-note {
+  margin: 0;
+  color: var(--meta);
+  font-size: 0.75rem;
+  line-height: 1.55;
 }
 @media (max-width: 600px) {
   .evidence-coverage {

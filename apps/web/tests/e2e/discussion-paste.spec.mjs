@@ -1,14 +1,19 @@
 import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 import { capabilities } from '../discussion-fixtures.mjs';
 
-async function open(page, modern = false) {
+async function visit(page, modern, path = '/app') {
   await page.route('**/api/v1/ready', (route) =>
     route.fulfill({ json: { ready: true, mode: 'live' } }),
   );
   await page.route('**/api/v1/discussions/capabilities', (route) =>
     route.fulfill({ json: { ...capabilities, preparation_enabled: modern } }),
   );
-  await page.goto('/');
+  await page.goto(path);
+}
+
+async function open(page, modern = false) {
+  await visit(page, modern);
   await page.getByRole('tab', { name: 'Discussion', exact: true }).click();
   return page.locator('.discussion-import');
 }
@@ -43,7 +48,7 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
     form.getByRole('button', { name: 'Review comments' }),
   ).toHaveCount(0);
   expect(sent).toEqual([]);
-  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await form.getByRole('button', { name: 'Analyze discussion' }).click();
   await expect.poll(() => sent.length).toBe(1);
   expect(sent[0]).toEqual({
     schema_version: 'discussion-1.0',
@@ -72,45 +77,46 @@ test('a pasted discussion is analyzed directly as one source-owned batch', async
   ).toBe(true);
 });
 
-test('comments without an original post request a shared topic and keep every source', async ({
+test('editing a saved comments-only discussion keeps every source', async ({
   page,
 }) => {
   const sent = await capture(page);
-  const form = await open(page, true);
-  await form
-    .getByLabel('Paste the post and comments')
-    .fill('Alice: Prices rose.\n\nBob: Wages rose too.');
-  await form.getByLabel('First contribution is the original post').uncheck();
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
+  const saved = JSON.parse(
+    await readFile(
+      new URL(
+        '../../../../packages/contracts/examples/discussion_job.reused.json',
+        import.meta.url,
+      ),
+      'utf8',
     ),
-  ).toBe(true);
-  await page.screenshot({
-    path: test.info().outputPath('comments-only-input.png'),
-    fullPage: true,
-  });
-  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  );
+  await page.route(`**/api/v1/discussions/${saved.job_id}`, (route) =>
+    route.fulfill({ json: saved }),
+  );
+  await visit(page, true, `/app?discussion=${saved.job_id}`);
+  await page
+    .getByRole('button', { name: 'Edit discussion and start a new job' })
+    .click();
+  const form = page.locator('.discussion-import');
+  await expect(form.getByLabel('Paste the post and comments')).toHaveValue(
+    saved.request.comments
+      .map((source) => `${source.author}: ${source.text}`)
+      .join('\n\n'),
+  );
+  await form.getByRole('button', { name: 'Analyze discussion' }).click();
   await expect.poll(() => sent.length).toBe(1);
   expect(sent[0]).toMatchObject({
     schema_version: 'discussion-2.0',
     evidence_first: true,
     main_post: null,
     focus: null,
-    suggest_focus: true,
-    facts_only: false,
-    comments: [
-      { author: 'Alice', text: 'Prices rose.', reply_to: null },
-      { author: 'Bob', text: 'Wages rose too.', reply_to: null },
-    ],
+    suggest_focus: false,
+    facts_only: true,
+    comments: saved.request.comments,
   });
-  expect(new Set(sent[0].comments.map((row) => row.id)).size).toBe(2);
   // Loading the bundled example restores its actual original post and replies.
   await form.getByRole('button', { name: 'Load example', exact: true }).click();
-  await expect(
-    form.getByLabel('First contribution is the original post'),
-  ).toBeChecked();
-  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await form.getByRole('button', { name: 'Analyze discussion' }).click();
   await expect.poll(() => sent.length).toBe(2);
   expect(sent[1]).toMatchObject({
     suggest_focus: false,
@@ -120,23 +126,37 @@ test('comments without an original post request a shared topic and keep every so
   expect(sent[1].comments).toHaveLength(4);
 });
 
-test('a discussion over the service limits is stopped in place, with the text kept', async ({
+test('the contribution warning appears only above the limit', async ({
   page,
 }) => {
   const sent = await capture(page);
-  const form = await open(page);
-  const raw = Array.from(
+  const form = await open(page, true);
+  const contributions = Array.from(
     { length: 7 },
     (_, i) => `Person ${i}: Comment ${i}.`,
-  ).join('\n\n');
-  const box = form.getByLabel('Paste the post and comments');
-  await box.fill(raw);
-  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
-  await expect(form.getByRole('alert')).toContainText(
-    'This discussion has 7 contributions',
   );
+  const raw = contributions.join('\n\n');
+  const box = form.getByLabel('Paste the post and comments');
+  const warning = form.getByRole('alert');
+  const submit = form.getByRole('button', { name: 'Analyze discussion' });
+  await expect(form.getByRole('checkbox')).toHaveCount(0);
+  await expect(form).not.toContainText(/contributions at a time/i);
+  await expect(warning).toHaveCount(0);
+  await box.fill(raw);
+  await expect(warning).toContainText('This discussion has 7 contributions');
+  await expect(submit).toBeDisabled();
   await expect(box).toHaveValue(raw);
   expect(sent).toEqual([]);
+
+  await box.fill(contributions.slice(0, 5).join('\n\n'));
+  await expect(warning).toHaveCount(0);
+  await submit.click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0]).toMatchObject({
+    main_post: { id: 'post', author: 'Person 0', text: 'Comment 0.' },
+    focus: { source_id: 'post' },
+  });
+  expect(sent[0].comments).toHaveLength(4);
 });
 
 test('the box draws a chat while typing and never changes the text', async ({
@@ -168,11 +188,23 @@ test('the box draws a chat while typing and never changes the text', async ({
   const [typed, drawn] = await Promise.all([
     box.evaluate((el) => {
       const s = getComputedStyle(el);
-      return [s.paddingLeft, s.paddingTop, s.fontSize, s.lineHeight];
+      return [
+        s.paddingLeft,
+        s.paddingTop,
+        s.fontFamily,
+        s.fontSize,
+        s.lineHeight,
+      ];
     }),
     form.locator('.chat-mirror').evaluate((el) => {
       const s = getComputedStyle(el);
-      return [s.paddingLeft, s.paddingTop, s.fontSize, s.lineHeight];
+      return [
+        s.paddingLeft,
+        s.paddingTop,
+        s.fontFamily,
+        s.fontSize,
+        s.lineHeight,
+      ];
     }),
   ]);
   expect(drawn).toEqual(typed);
@@ -196,7 +228,7 @@ test('the example is editable text and token overflow is stopped before any job'
     fullPage: true,
   });
   await box.fill(`Post author: ${'word '.repeat(241)}\n\nAlex: Fine.`);
-  await form.getByRole('button', { name: 'Analyze live discussion' }).click();
+  await form.getByRole('button', { name: 'Analyze discussion' }).click();
   await expect(form.getByRole('alert')).toContainText('240 tokens');
   expect(sent).toEqual([]);
 });

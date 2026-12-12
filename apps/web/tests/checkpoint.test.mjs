@@ -78,7 +78,7 @@ test('claim screening shows the submitted claim with an honest status', () => {
   assert.match(html, /<progress class="sr-only" aria-label="Analyzing claim">/);
   assert.doesNotMatch(html, /<progress[^>]*value=/);
   assert.doesNotMatch(text, /\d\s*%|Supported|Refuted|Approved|Suspicious/i);
-  assert.ok(html.includes('Cancel request'));
+  assert.ok(html.includes('Cancel calculations'));
   assert.ok(!html.includes('Try again'));
 });
 

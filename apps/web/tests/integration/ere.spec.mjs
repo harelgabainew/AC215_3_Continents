@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('versioned model context crosses Nginx, API and ERE without changing facts', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
@@ -50,7 +50,7 @@ test('passed facts attach HTTP ERE context without changing either verdict', asy
 }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('/app');
   await expect(
     page.getByText('Live analysis ready', { exact: true }),
   ).toBeVisible();
@@ -85,7 +85,9 @@ test('passed facts attach HTTP ERE context without changing either verdict', asy
     name: 'Statistical context for L1',
   });
   await expect(
-    context.getByText(/didn’t improve the model of .* enough to be kept/),
+    context
+      .getByRole('list', { name: 'Claim inputs' })
+      .getByText('Did not help explain', { exact: true }),
   ).toBeVisible();
   await context.getByText('Model details', { exact: true }).click();
   await expect(
@@ -118,7 +120,7 @@ for (const predictor of ['RSAFS', 'PCE']) {
   test(`on-demand ERE keeps facts separate from ${predictor === 'RSAFS' ? 'the fitted history' : 'a provider failure'}`, async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/app');
     await expect(
       page.getByText('Live analysis ready', { exact: true }),
     ).toBeVisible();
@@ -152,7 +154,9 @@ for (const predictor of ['RSAFS', 'PCE']) {
     if (predictor === 'RSAFS') {
       expect(relationship.ere_status).toBe('completed');
       await expect(
-        context.getByText(/Past values of .* helped the model explain/),
+        context
+          .getByRole('list', { name: 'Claim inputs' })
+          .getByText('direction unavailable', { exact: true }),
       ).toBeVisible();
       await context.getByText('Model details', { exact: true }).click();
       await expect(

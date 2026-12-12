@@ -178,7 +178,7 @@ function reports(statuses, roles = {}) {
   return j;
 }
 
-test('Claims & evidence is complete only once the evidence is assembled', () => {
+test('Results is complete only once the evidence is assembled', () => {
   const assembling = job([...Array(10).fill('completed'), 'running']);
   assembling.result = { roles: {} };
   assert.equal(evidenceDone(assembling), false);
