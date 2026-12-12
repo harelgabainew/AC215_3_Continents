@@ -1,5 +1,8 @@
 # Contributing to The Antagonist
 
+The backend line-coverage minimum is **70%**. GKE release and model-promotion
+procedures are documented in the [MS5 runbook](infra/runbooks/ms5-release-automation.md).
+
 Work in the `the-antagonist` repository. Use a focused branch and review the diff
 before publication to `main`. Keep changes within the agreed scope and distinguish
 implemented behavior from demos, historical results and planned capabilities.
@@ -9,14 +12,15 @@ implemented behavior from demos, historical results and planned capabilities.
 Run the relevant checks in the [test guide](tests/README.md). The Tests workflow
 runs on every branch/tag push, on pull requests and on manual dispatch. Every push,
 including the final `main` commit after a merge, runs all areas. Its first job,
-`changes`, selects which areas a pull request touched, and each PR test job runs only
-for its area: `lint`; `offline`, `ere-offline` and `backend-coverage` (backend);
+`changes`, selects which areas a pull request touched, and most PR test jobs run only
+for their area: `lint`; `offline`, `ere-offline` and `backend-coverage` (backend);
 `data-integrity`; `frontend-coverage`, `frontend-browser`, `frontend-integration`
 and `frontend-security` (frontend); and `infrastructure`, a matrix with one check
 per changed Pulumi directory, named `infrastructure (<dir>)`. `coverage-report` posts
-the coverage comment. Markdown-only PRs run no test jobs; their pushes still run all
-areas. Pushes, manual runs and PR changes to shared wiring (`test.yml`,
-`reranker-training.yml`, `pytest.ini`, `ruff.toml`,
+the coverage comment. `frontend-integration` runs on every PR, including Markdown-only PRs.
+`reranker-pipeline` tests the separate Vertex training/publishing package when its
+inputs change. Every push still runs all areas. Pushes, manual runs and PR changes to shared wiring (`test.yml`,
+`reranker-training.yml`, release workflows, `pytest.ini`, `ruff.toml`,
 `compose.yaml`, `.dockerignore` and the test-lane and coverage scripts) run every
 job. The final `tests-passed` job fails if any job failed and treats skipped jobs
 as passing; require only that check in branch protection. A push on a branch with

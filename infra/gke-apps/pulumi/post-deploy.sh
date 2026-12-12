@@ -15,7 +15,7 @@ NAMESPACE=antagonist
 components="$(pulumi stack output components --json --stack "$PULUMI_STACK")"
 has() { python3 -c 'import json,sys; sys.exit(0 if sys.argv[1] in json.loads(sys.argv[2]) else 1)' "$1" "$components"; }
 
-if [[ "$INGEST" == true ]] || { [[ "$SMOKE" == true ]] && { has rag || has ere; }; }; then
+if [[ "$INGEST" == true ]] || [[ "$SMOKE" == true ]]; then
   gcloud components install gke-gcloud-auth-plugin --quiet
   gcloud container clusters get-credentials antagonist-gke --region us-central1 \
     --project "$(pulumi config get gcp:project --stack "$PULUMI_STACK")"
@@ -30,6 +30,8 @@ if [[ "$INGEST" == true ]]; then
 fi
 
 if [[ "$SMOKE" == true ]]; then
+  kubectl -n "$NAMESPACE" rollout status deployment/api --timeout=10m
+  kubectl -n "$NAMESPACE" rollout status deployment/worker --timeout=10m
   python3 ../../../scripts/post_deploy_smoke.py --check api \
     --api-url "$(pulumi stack output gkeUrl --stack "$PULUMI_STACK")" \
     --web-url https://the-antagonist-513806.web.app

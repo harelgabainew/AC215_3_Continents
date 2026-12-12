@@ -1,0 +1,63 @@
+name: Train and publish reranker
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/pam/reranker-vertex-ai/**'
+      - 'experiments/harel/semantic-grounding-2026-10/retrieval.py'
+      - 'experiments/harel/semantic-grounding-2026-10/data/development.jsonl'
+      - 'experiments/harel/semantic-grounding-2026-10/data/manifest.json'
+      - 'ml/src/**'
+      - 'ml/pyproject.toml'
+      - 'packages/contracts/src/**'
+      - 'packages/contracts/pyproject.toml'
+      - 'configs/catalog.yaml'
+      - 'configs/chunking_policy.yaml'
+      - 'configs/fred_catalog.json'
+      - 'services/rag_api/catalog.py'
+      - 'services/rag_api/chunking.py'
+      - 'services/rag_api/cleaning.py'
+      - 'scripts/run_reranker_pipeline.py'
+      - '.github/workflows/deploy-reranker.yml'
+      - '!**/*.md'
+      - '!**/evidence/**'
+      - '!**/tests/**'
+      - '!**/*.pptx'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: reranker-code-release
+  cancel-in-progress: false
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_pulumi-up.yml
+    with:
+      working-directory: experiments/pam/reranker-vertex-ai/pulumi
+      free-disk-space: true
+    secrets: inherit
+  train:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require current tested main before starting a paid training run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/require_release_ci.py
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Submit and observe the existing full pipeline
+        run: python -m scripts.run_reranker_pipeline --project the-antagonist-513806
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reranker-pipeline-release
+          path: artifacts/reranker-release.json
+          if-no-files-found: warn

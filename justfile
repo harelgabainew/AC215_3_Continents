@@ -129,6 +129,12 @@ test-infra:
     npm --prefix apps/pulumi run --if-present test
     npm --prefix infra/ci/pulumi ci --ignore-scripts --no-audit --no-fund
     npm --prefix infra/ci/pulumi run --if-present test
+    npm --prefix infra/gke/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix infra/gke/pulumi run --if-present test
+    npm --prefix infra/gke-apps/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix infra/gke-apps/pulumi run --if-present test
+    npm --prefix experiments/pam/reranker-vertex-ai/pulumi ci --ignore-scripts --no-audit --no-fund
+    npm --prefix experiments/pam/reranker-vertex-ai/pulumi run --if-present test
 
 # Backend coverage is collected per locked component and combined by CI.
 coverage-api:
@@ -141,4 +147,4 @@ coverage-ere:
     docker compose --profile test run --build --rm -e SOURCE_REVISION -v ./artifacts/backend-coverage:/app/artifacts/backend-coverage ere-tests python scripts/run_backend_coverage.py ere
 
 coverage: coverage-api coverage-rag coverage-ere
-    uv run --project services/api --locked python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 50
+    uv run --project services/api --locked python scripts/combine_backend_coverage.py artifacts/backend-coverage --floor 70

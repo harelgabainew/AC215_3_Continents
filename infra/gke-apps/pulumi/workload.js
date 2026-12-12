@@ -79,7 +79,11 @@ function createWorkload({
                 },
             },
         },
-        { ...opts, dependsOn: [secret, account.binding, ...dependsOn] },
+        {
+            ...opts, dependsOn: [secret, account.binding, ...dependsOn],
+            // Model synchronization owns only this annotation, not images or env.
+            ...(name === "rag" ? { ignoreChanges: ['spec.template.metadata.annotations["antagonist/model-manifest"]'] } : {}),
+        },
     );
 
     const service = new k8s.core.v1.Service(

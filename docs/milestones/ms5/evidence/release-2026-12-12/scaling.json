@@ -1,0 +1,546 @@
+[
+  {
+    "time": "2026-12-12T12:17:41.594439+00:00",
+    "stage": "before",
+    "hpa": {
+      "min": 1,
+      "max": 3,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-12T01:00:15Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T02:10:59Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T01:00:15Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "3m",
+                "value": "3m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 1,
+        "desiredReplicas": 1
+      }
+    },
+    "deployment": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-12T01:00:00Z",
+          "lastUpdateTime": "2026-12-12T01:00:00Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-12-12T00:59:36Z",
+          "lastUpdateTime": "2026-12-12T11:48:07Z",
+          "message": "ReplicaSet \"api-597f67876d\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 6,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "pods": [
+      {
+        "name": "api-597f67876d-2ljv5",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-1dd51786-c4vm"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "time": "2026-12-12T12:17:45.131012+00:00",
+    "stage": "scaled_up",
+    "hpa": {
+      "min": 2,
+      "max": 3,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-12T01:00:15Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T02:10:59Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T01:00:15Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "3m",
+                "value": "3m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 1,
+        "desiredReplicas": 1
+      }
+    },
+    "deployment": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-12T01:00:00Z",
+          "lastUpdateTime": "2026-12-12T01:00:00Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-12-12T00:59:36Z",
+          "lastUpdateTime": "2026-12-12T11:48:07Z",
+          "message": "ReplicaSet \"api-597f67876d\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 6,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "pods": [
+      {
+        "name": "api-597f67876d-2ljv5",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-1dd51786-c4vm"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "time": "2026-12-12T12:18:02.699875+00:00",
+    "stage": "scaled_up",
+    "hpa": {
+      "min": 2,
+      "max": 3,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-12T12:17:57Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T02:10:59Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T12:17:57Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "3m",
+                "value": "3m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-12T12:17:44Z"
+      }
+    },
+    "deployment": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-12T00:59:36Z",
+          "lastUpdateTime": "2026-12-12T11:48:07Z",
+          "message": "ReplicaSet \"api-597f67876d\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-12-12T12:17:56Z",
+          "lastUpdateTime": "2026-12-12T12:17:56Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 7,
+      "readyReplicas": 2,
+      "replicas": 2,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 2
+    },
+    "pods": [
+      {
+        "name": "api-597f67876d-2ljv5",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-1dd51786-c4vm"
+      },
+      {
+        "name": "api-597f67876d-kvg5w",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-2fb3aa30-kx9s"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "time": "2026-12-12T12:18:05.209796+00:00",
+    "stage": "two_replicas_serving",
+    "hpa": {
+      "min": 2,
+      "max": 3,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-12T12:17:57Z",
+            "message": "recommended size matches current size",
+            "reason": "ReadyForNewScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T02:10:59Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T12:17:57Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "3m",
+                "value": "3m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-12T12:17:44Z"
+      }
+    },
+    "deployment": {
+      "availableReplicas": 2,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-12T00:59:36Z",
+          "lastUpdateTime": "2026-12-12T11:48:07Z",
+          "message": "ReplicaSet \"api-597f67876d\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-12-12T12:17:56Z",
+          "lastUpdateTime": "2026-12-12T12:17:56Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 7,
+      "readyReplicas": 2,
+      "replicas": 2,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 2
+    },
+    "pods": [
+      {
+        "name": "api-597f67876d-2ljv5",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-1dd51786-c4vm"
+      },
+      {
+        "name": "api-597f67876d-kvg5w",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-2fb3aa30-kx9s"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "time": "2026-12-12T12:18:09.780314+00:00",
+    "stage": "restored",
+    "hpa": {
+      "min": 1,
+      "max": 3,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-12T12:18:02Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T02:10:59Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T12:17:57Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "2m",
+                "value": "5m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-12T12:17:44Z"
+      }
+    },
+    "deployment": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-12T00:59:36Z",
+          "lastUpdateTime": "2026-12-12T11:48:07Z",
+          "message": "ReplicaSet \"api-597f67876d\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-12-12T12:17:56Z",
+          "lastUpdateTime": "2026-12-12T12:17:56Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 8,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "pods": [
+      {
+        "name": "api-597f67876d-2ljv5",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-1dd51786-c4vm"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  },
+  {
+    "time": "2026-12-12T12:18:12.871429+00:00",
+    "stage": "complete",
+    "hpa": {
+      "min": 1,
+      "max": 3,
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-12T12:18:02Z",
+            "message": "recent recommendations were higher than current one, applying the highest recent recommendation",
+            "reason": "ScaleDownStabilized",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T02:10:59Z",
+            "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+            "reason": "ValidMetricFound",
+            "status": "True",
+            "type": "ScalingActive"
+          },
+          {
+            "lastTransitionTime": "2026-12-12T12:17:57Z",
+            "message": "the desired count is within the acceptable range",
+            "reason": "DesiredWithinRange",
+            "status": "False",
+            "type": "ScalingLimited"
+          }
+        ],
+        "currentMetrics": [
+          {
+            "resource": {
+              "current": {
+                "averageUtilization": 0,
+                "averageValue": "2m",
+                "value": "5m"
+              },
+              "name": "cpu"
+            },
+            "type": "Resource"
+          }
+        ],
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "lastScaleTime": "2026-12-12T12:17:44Z"
+      }
+    },
+    "deployment": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-12T00:59:36Z",
+          "lastUpdateTime": "2026-12-12T11:48:07Z",
+          "message": "ReplicaSet \"api-597f67876d\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-12-12T12:17:56Z",
+          "lastUpdateTime": "2026-12-12T12:17:56Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 8,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    },
+    "pods": [
+      {
+        "name": "api-597f67876d-2ljv5",
+        "phase": "Running",
+        "ready": true,
+        "node": "gk3-antagonist-gke-nap-s54bs0kn-1dd51786-c4vm"
+      }
+    ],
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    }
+  }
+]

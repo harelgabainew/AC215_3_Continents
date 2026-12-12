@@ -1,5 +1,10 @@
 # Documentation index
 
+**December 12:** [MS5 engineering status](milestones/ms5/README.md),
+[actual GKE deployment and release procedures](../infra/runbooks/ms5-release-automation.md),
+and [coverage gaps](milestones/ms5/UNTESTED_CODE.md). Earlier checkpoint notes below
+are historical; use the MS5 evidence record for current execution status.
+
 **December 3 synchronization:** start with the [main/MS4 review](milestones/ms4/documents/MAIN_SYNC_REVIEW_2026-12-03.md).
 It covers the new UI and checkpoints, reranker automation and active cloud
 configuration, the comments-only input repair, and the retained submission package.

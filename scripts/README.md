@@ -1,5 +1,10 @@
 # Developer and validation commands
 
+MS5 release helpers: `wait_release_deployments.py` waits for exact-commit CI and
+applicable Cloud Run deploys; `run_reranker_pipeline.py` submits/resumes the deployed
+full Vertex specification; `sync_gke_reranker.py` verifies confirmed publication
+and the actual loaded GKE model. See the [runbook](../infra/runbooks/ms5-release-automation.md).
+
 `check_ms4_compose.py` renders the full local submission profile with placeholder
 credentials, checks its service/feature/credential-mount/port boundaries, and
 performs no provider calls. Run `just check-ms4-compose`; full CI runs it too.

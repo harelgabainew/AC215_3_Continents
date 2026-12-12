@@ -8263,6 +8263,21 @@
       "bytes": 192172
     },
     {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/model-sync-baseline.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "fde738f3142e025358dfd42730680892f8d67730ff32d1540e405596c38a37fd",
+      "bytes": 217
+    },
+    {
+      "path": "docs/milestones/ms5/evidence/release-2026-12-12/scaling.json",
+      "role": "historical-experiment-or-evidence",
+      "hash_mode": "lf-normalized",
+      "sha256": "114d2962f601efe0f3e1794d206a3420cefb8c7256364043778e3e798bb3070b",
+      "bytes": 15929,
+      "records": 6
+    },
+    {
       "path": "experiments/harel/argument-decomposition-2026-11-04/freeze.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
@@ -46788,8 +46803,8 @@
       "path": "experiments/pam/reranker-vertex-ai/pulumi/package.json",
       "role": "historical-experiment-or-evidence",
       "hash_mode": "lf-normalized",
-      "sha256": "8b1b6dbd17cd0c76c4b27955443a9df2e9a798b8b85aa6e3f79eaf54d525b16f",
-      "bytes": 364
+      "sha256": "32da14d2b2e5aa683e9990b5e02afa482996052d781af59dc3e10a6ddc9aa929",
+      "bytes": 426
     },
     {
       "path": "golden_dataset/arguments/edge-reference-corrections-v1.json",

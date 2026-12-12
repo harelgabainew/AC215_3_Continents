@@ -4,8 +4,9 @@
 The site calls this copy only while the Hosting stack's `apiUrlOverride` is set to its
 `gkeUrl` ([apps/pulumi](../../../apps/pulumi/README.md)); otherwise users stay on the Cloud
 Run services in the [current architecture](../../../docs/architecture/current-technical-architecture.md).
-While the site uses it, rerun this stack after each API, RAG or ERE deploy: it copies
-their live images only when it runs.
+The main-release workflow automatically runs this stack after successful exact-commit
+CI and applicable Cloud Run deployments. It copies their live images and waits for
+GKE rollout/readiness. See [release automation](../../runbooks/ms5-release-automation.md).
 
 Pulumi project `antagonist-gke-apps`, stack `dev`. It runs a second copy of the analysis
 API and the Discussion worker on the cluster from [infra/gke](../../gke/pulumi/README.md),
@@ -32,11 +33,11 @@ image, command and environment. It then overrides the Discussion database, queue
 and reconciler accounts and worker URL, optionally lowers the daily limit, and adds `K_SERVICE`, which the code
 reads as "running hosted". Provider keys are read from the Secret Manager versions the
 live services pin and written to Kubernetes Secrets; pods get no Secret Manager access.
-Rerun the stack after a production deploy to pick up the new image.
+The automatic GKE release runs the stack after relevant image deployments complete.
 
-## Isolation from production
+## Isolation from the Cloud Run stack
 
-- Nothing in production is created, changed or deleted. Cloud Run, Secret Manager and
+- The GKE stack does not modify the Cloud Run application resources. Cloud Run, Secret Manager and
   the production Discussion database, queue and reconciler are only read.
 - Every grant is an added IAM member. The only grants on existing resources are
   `roles/run.invoker` on Cloud Run `antagonist-rag` and `antagonist-ere` for the two new
@@ -56,7 +57,8 @@ pulumi preview
 pulumi up
 ```
 
-Or run the **Deploy GKE apps** workflow by hand on `main`.
+The **Deploy GKE apps** workflow runs on main pushes; manual dispatch remains
+available for recovery on the current tested main commit.
 
 The certificate becomes active 15 to 60 minutes after the hostname resolves to the
 Gateway's IP. Until then HTTPS requests fail, and so do Cloud Tasks and the reconciler.
@@ -101,9 +103,11 @@ pulumi config set rag cluster && pulumi up
 `rag: cluster` gives the GKE API and worker `RAG_API_URL=http://rag:8001` with a blank
 `RAG_AUTH`, and removes their invoker grants on Cloud Run RAG. Back out with `rag: cloudrun`.
 
-When index inputs change, rerun ingest after `deploy-data.yml`: the **Deploy GKE apps**
-workflow with `ingest` set, or step 1 above. After a reranker release, run
-`kubectl -n antagonist rollout restart deployment/rag`; the pipeline only rolls Cloud Run RAG.
+Index-input changes automatically select ingest after `deploy-data.yml`; manual
+recovery can set `ingest`. Confirmed reranker publications are observed by
+**Sync published reranker to GKE**, which rolls RAG only when its loaded manifest
+differs. The training pipeline still confirms Cloud Run first. The model-sync job
+owns the `antagonist/model-manifest` pod annotation; Pulumi ignores that annotation.
 
 ## Phase 4: check the bundle, then switch ERE
 

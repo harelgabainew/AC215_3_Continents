@@ -1,11 +1,11 @@
 # Deploys the GKE copy's workloads (infra/gke-apps/pulumi), then optionally runs the GKE
 # ingest job and smoke-checks the GKE API and in-cluster RAG (infra/gke-apps/pulumi/post-deploy.sh).
-# Started by hand only: no push trigger and no production workflow calls it. Run it after a
-# production API or data deploy to move the GKE copy to the same images, with ingest when
-# index inputs changed. It reuses _pulumi-up.yml unchanged; that workflow's concurrency group
-# is per working directory, so this never queues behind or blocks a production deploy.
+# Main releases wait for exact-SHA CI and every applicable Cloud Run deployment.
+# Manual dispatch remains available for recovery; index changes select ingest automatically.
 name: Deploy GKE apps
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       ingest:
@@ -21,10 +21,31 @@ permissions:
   actions: read
   id-token: write
 jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    outputs:
+      ingest: ${{ steps.wait.outputs.ingest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Wait for tested main and all applicable image deployments
+        id: wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          FORCE_INGEST: ${{ inputs.ingest }}
+        run: python -m scripts.wait_release_deployments
   apps:
+    needs: dependencies
     uses: ./.github/workflows/_pulumi-up.yml
     with:
       working-directory: infra/gke-apps/pulumi
       # Both inputs are booleans, so only "true" or "false" reaches the shell.
-      post-deploy: INGEST=${{ inputs.ingest }} SMOKE=${{ inputs.smoke }} bash post-deploy.sh
+      post-deploy: INGEST=${{ needs.dependencies.outputs.ingest }} SMOKE=${{ github.event_name == 'push' || inputs.smoke }} bash post-deploy.sh
     secrets: inherit
