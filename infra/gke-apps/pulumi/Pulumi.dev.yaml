@@ -17,7 +17,7 @@ config:
   antagonist-gke-apps:alertsEnabled: true
   # Bounded demo allowance authorized by Harel; usage history and per-job caps remain.
   antagonist-gke-apps:dailyBudgetMultiplier: 2
+  antagonist-gke-apps:maxDailyJobs: 40
   antagonist-gke-apps:notificationChannels:
     - projects/the-antagonist-513806/notificationChannels/12312799718804857950
-  # Phase 5: the site uses this copy, so it keeps production's Discussion limit.
-  # Set maxDailyJobs to cap it lower for testing.
+  # Removing maxDailyJobs restores the shared Cloud Run default (20).

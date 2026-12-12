@@ -59,8 +59,9 @@ not reserve their calls. `DISCUSSION_DAILY_BUDGET_MULTIPLIER` now supports a fin
 operator allowance (integer 1–10, default 1). Harel's earlier authorization to
 increase the demo allowance is applied as GKE `dailyBudgetMultiplier: 2`, equally
 on API and worker, for both Claim and Discussion: daily input/output allowances are 3,000,000/400,000 tokens and
-generation calls 60. Actual counters, the 20-job daily ceiling, per-job caps,
-concurrency and per-account/IP admission are preserved. No counters are reset.
+generation calls 60. The same bounded demo allowance raises the GKE daily job
+ceiling from 20 to 40 through the existing `maxDailyJobs` setting. Actual counters,
+per-job caps, concurrency and per-account/IP admission are preserved. No counters are reset.
 The operating configuration is included in both job fingerprints. Validation-only
 policies remain separately bounded. The UI shows quota failures during recovery
 and distinguishes missing analysis from finding no factual claim.
