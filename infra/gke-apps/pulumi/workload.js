@@ -7,6 +7,10 @@
 const pulumi = require("@pulumi/pulumi");
 const k8s = require("@pulumi/kubernetes");
 
+// GKE recommends allowing a minute for endpoint removal in addition to
+// connection draining. The server must still accept traffic during this wait.
+const DRAIN_PROPAGATION_SECONDS = 60;
+
 function createWorkload({
     namespace, provider, name, image, command, args, env, extraEnv = [], stringData, secretVersions, account,
     volumes, volumeMounts, podAnnotations = {}, dependsOn = [], settings,
@@ -32,6 +36,9 @@ function createWorkload({
     const readyPath = settings.readyPath || settings.healthPath;
     const startup = settings.startup || { periodSeconds: 5, failureThreshold: 24 };
     const fixed = settings.minReplicas === settings.maxReplicas;
+    const lifecycle = settings.drainSeconds
+        ? { preStop: { sleep: { seconds: settings.drainSeconds + DRAIN_PROPAGATION_SECONDS } } }
+        : undefined;
     const requests = {
         cpu: settings.cpu,
         memory: settings.memory,
@@ -70,6 +77,7 @@ function createWorkload({
                                 // Autopilot sets limits equal to requests.
                                 resources: { requests },
                                 volumeMounts,
+                                lifecycle,
                                 startupProbe: probe(readyPath, startup),
                                 readinessProbe: probe(readyPath, { periodSeconds: 10, failureThreshold: 3 }),
                                 livenessProbe: probe(settings.healthPath, { periodSeconds: 30, failureThreshold: 3 }),
@@ -121,6 +129,7 @@ function createWorkload({
         port: settings.port,
         healthPath: settings.healthPath,
         timeoutSeconds: settings.timeoutSeconds,
+        drainSeconds: settings.drainSeconds,
         secret,
         deployment,
         service,

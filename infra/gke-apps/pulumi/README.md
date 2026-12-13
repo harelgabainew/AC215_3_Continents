@@ -16,6 +16,25 @@ The `antagonist-gke-apps` project deploys the backend selected by [Firebase Host
 | ERE | Deployment `ere`, 1 vCPU / 1 GiB, 1 to 2 replicas; the live `antagonist-ere` image and env, with the live bundle folder of `the-antagonist-513806-ere-bundles` mounted read-only through Cloud Storage FUSE at the same path |
 | Entry | Global IP `antagonist-gke-gateway`, `antagonist-gke.endpoints.the-antagonist-513806.cloud.goog`, a Google-managed certificate, Gateway `public`; `/internal/` goes to the worker |
 
+## Gateway shutdown
+
+When a replica leaves the API or worker pool, the server must continue accepting
+requests while the Gateway removes its endpoint. The [backend policy](gateway.js)
+drains existing connections. The [pod lifecycle](workload.js) delays the stop
+signal with a native Kubernetes sleep for the drain duration plus 60 seconds
+of propagation time, following [GKE guidance](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/load-balancing).
+
+| Workload | Connection drain | Pre-stop delay | Total grace | Time left after delay |
+| --- | ---: | ---: | ---: | ---: |
+| API | 60 s | 120 s | 450 s | 330 s |
+| Worker | 120 s | 180 s | 600 s | 420 s |
+
+The [workload settings](index.js) keep the API and worker request timeouts at
+330 and 960 seconds. A long worker stage can still exceed the shutdown budget.
+Check lease recovery and task retries if interrupted. RAG and ERE have no
+Gateway hook. During an update, old replicas may take longer to exit.
+Check the [Gateway logs after scale-down](../../runbooks/gke-alerts.md#check-gateway-scale-down).
+
 ## Image and configuration sources
 
 The stack reads the Cloud Run image digests, entry points and configuration. It overrides service addresses, job storage, queue, worker identity and reconciler settings. The [stack configuration](Pulumi.dev.yaml) selects in-cluster RAG and ERE, enables alerts and sets the shared demo allowance. Pulumi resolves pinned provider secrets during deployment. An operator with read-only cluster access may lack permission to preview the stack.

@@ -246,7 +246,8 @@ const api = createWorkload({
     settings: {
         port: 8000, healthPath: "/api/v1/health", cpu: "1", memory: "1Gi",
         minReplicas: 1, maxReplicas: 3, scaleDownSeconds: 600,
-        gracePeriodSeconds: 330, timeoutSeconds: 330,
+        // The 120 s preStop hook leaves the original 330 s for API shutdown.
+        drainSeconds: 60, gracePeriodSeconds: 450, timeoutSeconds: 330,
     },
 });
 const worker = createWorkload({
@@ -258,9 +259,9 @@ const worker = createWorkload({
     settings: {
         port: 8000, healthPath: "/health", cpu: "1", memory: "1Gi",
         minReplicas: 1, maxReplicas: 2, scaleDownSeconds: 1200,
-        // Autopilot allows at most 600 s; Firestore leases and task retries
-        // cover a stage cut off by a scale-down or an upgrade.
-        gracePeriodSeconds: 600, timeoutSeconds: 960,
+        // The 180 s hook leaves 420 s of the 600 s grace period. Longer
+        // stages still rely on Firestore leases and task retries if interrupted.
+        drainSeconds: 120, gracePeriodSeconds: 600, timeoutSeconds: 960,
     },
 });
 const gateway = createGateway({ project, namespace, provider, settings, hostname, api, worker });

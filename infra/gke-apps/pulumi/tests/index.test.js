@@ -299,6 +299,30 @@ test("rag: cluster points both callers at in-cluster RAG and drops the Cloud Run
 
 const PHASE4 = { "antagonist-gke-apps:components": ["api", "worker", "chroma", "ingest", "rag", "ere"], "antagonist-gke-apps:rag": "cluster" };
 
+test("Gateway pods keep serving through endpoint removal and connection draining", async () => {
+    const { input } = await loadStack({ ...PHASE4, "antagonist-gke-apps:ere": "cluster" });
+    for (const [name, drain, grace, remaining] of [["api", 60, 450, 330], ["worker", 120, 600, 420]]) {
+        const policy = input(`${name}-backend-policy`).spec;
+        const spec = input(name, DEPLOYMENT).spec;
+        const pod = spec.template.spec;
+        assert.equal(policy.targetRef.name, name);
+        assert.deepEqual(policy.default.connectionDraining, { drainingTimeoutSec: drain });
+        assert.deepEqual(pod.containers[0].lifecycle, { preStop: { sleep: { seconds: drain + 60 } } });
+        assert.equal(pod.terminationGracePeriodSeconds, grace);
+        assert.equal(grace - pod.containers[0].lifecycle.preStop.sleep.seconds, remaining);
+        assert.deepEqual(spec.strategy.rollingUpdate, { maxUnavailable: 0, maxSurge: 1 });
+    }
+});
+
+test("internal RAG and ERE pods do not inherit the Gateway shutdown delay", async () => {
+    const { input, byName } = await loadStack({ ...PHASE4, "antagonist-gke-apps:ere": "cluster" });
+    for (const name of ["rag", "ere"]) {
+        const pod = input(name, DEPLOYMENT).spec.template.spec;
+        assert.equal(pod.containers[0].lifecycle, undefined);
+        assert.equal(byName(`${name}-backend-policy`), undefined);
+    }
+});
+
 test("phase 3 alone creates no ERE objects", async () => {
     const { byName, outputs } = await loadStack(PHASE3);
     assert.equal(byName("ere", DEPLOYMENT), undefined);

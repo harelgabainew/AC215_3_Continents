@@ -66,3 +66,24 @@ states before considering a replay.
    pod and the public API health check succeeds. Pod readiness alone cannot
    confirm that the gateway is routing traffic. Investigate repeated failures
    or growing queues even if an earlier attempt recovered.
+
+## Check Gateway scale-down
+
+On December 13, the [original scaling run](../../docs/milestones/ms5/evidence/release-2026-12-13/scaling.md)
+recorded one 503 after the API returned to one replica. Follow-up tracing
+matched the failed request's backend address to the removed pod. The server
+exited at 12:27:33 UTC, the request started at 12:27:38 and endpoint removal
+finished at 12:27:45. One other replica was healthy throughout the observed
+transition. Checking the ready count alone missed the failure.
+
+1. Confirm the [drain and shutdown settings](../gke-apps/pulumi/README.md#gateway-shutdown)
+   on both running deployments and their effective Google Cloud backend services.
+   Pods created before the change lack the delay on their first retirement.
+2. During a controlled scale-down, probe public health and browser preflight
+   until at least two minutes after the replica exits. Allow the autoscaler's
+   stabilization window and the pre-stop delay to finish. Confirm normal worker
+   reconciliation and check for interrupted tasks.
+3. For a 503, compare the load balancer's `httpRequest.serverIp` with the pod
+   deletion audit record and `detachNetworkEndpoints` request. Compare the
+   request timestamp with the server shutdown and detach completion times.
+   If the address is absent, timing alone cannot identify the failed endpoint.

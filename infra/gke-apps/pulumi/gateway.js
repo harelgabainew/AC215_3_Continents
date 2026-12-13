@@ -107,7 +107,11 @@ function createGateway({ project, namespace, provider, settings, hostname, api, 
                     kind: "GCPBackendPolicy",
                     metadata: { name: target.name, namespace },
                     spec: {
-                        default: { timeoutSec: target.timeoutSeconds, logging: { enabled: true, sampleRate: 1000000 } },
+                        default: {
+                            timeoutSec: target.timeoutSeconds,
+                            connectionDraining: { drainingTimeoutSec: target.drainSeconds },
+                            logging: { enabled: true, sampleRate: 1000000 },
+                        },
                         targetRef: { group: "", kind: "Service", name: target.serviceName },
                     },
                 },
