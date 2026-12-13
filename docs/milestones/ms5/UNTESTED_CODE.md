@@ -1,6 +1,7 @@
 # Untested code inventory
 
-For the latest local candidate, see the [December 12 fresh inventory](QA_COVERAGE_GAPS_2026-12-12.md).
+See the [December 13 CI inventory for `6feae85e`](evidence/release-2026-12-13/coverage.md)
+for the measured backend and shared code gaps. The [December 12 local inventory](QA_COVERAGE_GAPS_2026-12-12.md) covers a separate candidate.
 The measurements below are preserved for their original main revision.
 
 Derived from the existing CI coverage artifacts for main 264d50c4; no new test execution.

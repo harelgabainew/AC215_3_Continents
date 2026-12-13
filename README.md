@@ -73,7 +73,15 @@ The [test guide](tests/README.md) distinguishes isolated checks from [opt-in liv
 
 Every pull request runs browser-to-API integration. Changes on `main` trigger a GKE application rollout after CI and the applicable image releases succeed. Cluster foundation changes are managed separately. For manual recovery, `just deploy` dispatches the workflow for remote `main` through the authenticated GitHub CLI.
 
-[CI workflows](.github/workflows/) · [Deployment and rollback](infra/runbooks/ms5-release-automation.md) · [Monitoring and incident response](infra/runbooks/gke-alerts.md) · [Scaling, latency and cost evidence](docs/milestones/ms5/README.md)
+[CI workflows](.github/workflows/) · [Deployment and rollback](infra/runbooks/ms5-release-automation.md) · [Monitoring and incident response](infra/runbooks/gke-alerts.md) · [Replica scaling, measured latency and estimated GKE costs](docs/milestones/ms5/evidence/release-2026-12-13/README.md)
+
+## Known issues and limitations
+
+- **Offline mode** recognizes the bundled examples and needs network access for the first build. Use the hosted app or `just up-live` for new inputs.
+- **Incomplete evidence** can leave a claim unresolved. A Discussion can return all three reports with a [partial result](docs/milestones/ms5/evidence/release-2026-12-12/README.md) when a factual check still needs clarification.
+- **Statistical context** describes historical relationships. It cannot establish that one change caused another. Jev's confidence controls routing and does not measure factual truth.
+- **Model evaluation** uses development queries to validate reranker improvements. Accuracy on independent, unseen claims remains unverified.
+- **Availability** can briefly drop during deployment or [replica scale-down](docs/milestones/ms5/evidence/release-2026-12-13/scaling.md#health-checks-and-recovery). If a request is interrupted, check History for a saved result before resubmitting.
 
 ## Repository structure
 

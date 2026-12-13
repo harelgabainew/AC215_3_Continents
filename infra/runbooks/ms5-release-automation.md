@@ -93,11 +93,13 @@ global pointer or roll back Cloud Run.
   confirmed receipt, then dispatch `sync-gke-reranker.yml`. Keep the threshold.
 - Retain Actions URLs, exact SHA, coverage summary, Vertex job ID, model-sync
   receipt and selected GKE images/readiness. Exclude tokens, keys and personal data.
-- Scaling demonstration: capture the original HPA/deployment, temporarily raise
-  API minimum replicas from one to two, wait for two ready replicas and successful
-  public health requests, then restore original minimum/count in a finally block.
-  This proves replica scaling and service continuity, not CPU-load-driven
-  autoscaling or a capacity benchmark.
+- For the [controlled scaling demonstration](../../docs/milestones/ms5/evidence/release-2026-12-13/scaling.md),
+  start with one ready API replica. Raise the autoscaler minimum to two,
+  verify readiness and public health, then restore the original minimum in
+  a `finally` block. Allow the controller's stabilization window to elapse.
+  Verify both the configured minimum and the actual replica count. Keep
+  probing public health after scale-down. A [recorded 503](../../docs/milestones/ms5/evidence/release-2026-12-13/scaling.md#health-checks-and-recovery)
+  occurred after the deployment already showed one ready replica.
 - Authenticated checks: normal Google sign-in; explicit-date Claim and a small
   Discussion; inspect numerical receipts/final reports and reopen durable links.
   Record semantic limitations separately. These are bounded smoke checks.

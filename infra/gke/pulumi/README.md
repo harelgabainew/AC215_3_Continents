@@ -38,4 +38,6 @@ kubectl get ns antagonist
 
 ## Cost and retirement
 
-Use the [release evidence](../../../docs/milestones/ms5/evidence/release-2026-12-12/README.md) for recorded costs and measurement limits. The cluster is on the hosted request path. Retiring it requires a traffic transition, review of outstanding jobs and retention decisions for the application data first. Inspect the Pulumi preview for each stack in dependency order. Local `just teardown` stops Compose only.
+The [GKE cost estimate](../../../docs/milestones/ms5/evidence/release-2026-12-13/README.md#estimated-cost) uses measured resource requests, regional list prices and the cluster management fee. It excludes other services and billing credits.
+
+The cluster is on the hosted request path. Retiring it requires a traffic transition, review of outstanding jobs and retention decisions for the application data first. Inspect the Pulumi preview for each stack in dependency order. Local `just teardown` stops Compose only.
