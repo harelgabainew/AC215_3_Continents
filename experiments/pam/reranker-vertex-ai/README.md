@@ -3,13 +3,15 @@
 See the [retraining and promotion policy](RETRAINING.md) for data checks,
 loss validation, matched evaluation, Vertex registration and GKE synchronization.
 
-**December 12 current status:** full Vertex job `3405441017371951104` succeeded on
+**December 12 baseline.** Full Vertex job `3405441017371951104` succeeded on
 December 11 and published a confirmed release. Both Cloud Run and GKE loaded
 `cross-encoder-c870529a20a52977` at the December 12 baseline inspection.
-[MS5 automation](../../../infra/runbooks/ms5-release-automation.md) adds code/data
-triggers and GKE synchronization while preserving the existing strict positive
-MRR@5 gain gate. The historical statements below describe their dates; this
-development-data comparison is not independent held-out model acceptance.
+That release required positive MRR@5 gain. The [current release gate](#release-gate-and-rag-releases)
+requires at least 0.02 gain and 0.90 top-1 accuracy for each configuration,
+plus a comparison against the confirmed model on the same development queries.
+See [MS5 automation](../../../infra/runbooks/ms5-release-automation.md) for
+code and data triggers, GKE synchronization and recovery. The dated runs below
+measure performance on development data only.
 
 **Status: completed on Vertex AI · run by Pam · pipeline job `3861054446666514432`, November 12, 2026 (UTC).**
 All six training runs and the comparison succeeded. Every run is logged in W&B.
