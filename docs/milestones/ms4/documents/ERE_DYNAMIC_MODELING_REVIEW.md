@@ -1,5 +1,7 @@
 # ERE through the lens of Dynamic Modeling
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **Review date:** November 29, 2026  
 **Reviewed source:** `95c8ec376568dba8a514045e1c4b651d6b41eb9b` (`main`)  
 **Status:** Technical and statistical review for Harel; recommendations are proposals, not team decisions.  
@@ -41,7 +43,7 @@ The report distinguishes four evidence classes:
 
 No new FRED history was downloaded, no live argument was sent through Jev, and no cloud ERE endpoint or deployed bundle was checked in this review. The web was used to verify statistical documentation and FRED series semantics. The on-demand tests use mocked provider responses. The coursework results below were read from saved outputs, not rerun.
 
-Fresh local audit files are under [`artifacts/ere/dynamic-modeling-review-2026-11-29/`](../../../../artifacts/ere/dynamic-modeling-review-2026-11-29). This is an ignored local artifact directory, not a claim that those files are published to GitHub. Important numbers are included in this report so it remains understandable without that directory.
+Fresh local audit files are under `artifacts/ere/dynamic-modeling-review-2026-11-29/`. This is an ignored local artifact directory, not a claim that those files are published to GitHub. Important numbers are included in this report so it remains understandable without that directory.
 
 ## 3. Where ERE sits in the application
 
@@ -609,7 +611,7 @@ uv run --quiet --link-mode copy --project ml --extra ere --locked --isolated pyt
 uv run --quiet --link-mode copy --project ml --extra ere --locked --isolated python artifacts/ere/dynamic-modeling-review-2026-11-29/audit.py
 ```
 
-Local evidence: [numerical audit JSON](../../../../artifacts/ere/dynamic-modeling-review-2026-11-29/audit-results.json), [audit script](../../../../artifacts/ere/dynamic-modeling-review-2026-11-29/audit.py), [modeling test log](../../../../artifacts/ere/dynamic-modeling-review-2026-11-29/ml-tests-verified.txt), [service test log](../../../../artifacts/ere/dynamic-modeling-review-2026-11-29/service-tests-verified.txt), [replayed report](../../../../artifacts/ere/dynamic-modeling-review-2026-11-29/replay/report.json).
+Local evidence: numerical audit JSON (`audit-results.json`), audit script (`audit.py`), modeling test log (`ml-tests-verified.txt`), service test log (`service-tests-verified.txt`), replayed report (`replay/report.json`).
 
 The original report SHA256 is `5757538a943fbee1b554a6aaa731d3f5ab4bbe0503bdcc1f8dd249d1cb1fc676`. Original snapshot ID: `1622076668a96b251c7782c8c587f5716eff96125ef3396cb898fe0eea2525d9`. The new replay run ID is `c743afce395f0093387ead1cfc7437b48f7f270e838780e3e80570c9ccd639c1`. Different run identities are compatible with identical model reports because the manifest includes software/source provenance beyond the numerical result. Hash agreement establishes identity, not scientific validity.
 

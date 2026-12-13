@@ -1,95 +1,20 @@
-# Argument verification: implemented flow
+# Shared argument verification
 
-**December 12 reliability update:** the shared executor
-requests twenty metadata candidates while retaining exact-ID supplements and the
-existing five-candidate reranker scoring window. Derived year-over-year percentages
-use percentage units, independent of native thousands/millions scaling; contradictory
-derived-rate scaling is withheld. Explicit incomplete/uncertain extraction or
-overflow keeps Claim/Discussion results partial, including after recovery, without
-discarding completed factual checks. Ordinary `partial` graph status and an
-uncertified completeness flag alone do not imply an omitted claim. Recovery still
-does not generally add missing Discussion propositions.
+Claim and Discussion use the same executor for each eligible person's text. The input, extracted statements, individual checks and relationships remain distinct in the [analysis contract](../../packages/contracts/README.md#argument-contract-0100).
 
-Final prompts receive each source's extraction coverage, uncertainties and existing
-vintage warnings. They distinguish evidence about current revised observations from
-the truth of an original release, without reconstructing historical releases or
-assuming revisions caused a discrepancy. Structured argument logs identify the
-last reached stage, outcome code, candidate count, versions and durations without
-raw request text. No public contract, threshold, factual gate or ERE model changes.
+## From statement to receipt
 
-**December 12 follow-up:** known grounding blockers now produce
-specific clarification text from recorded issue details. The Jev question/compiler
-path (`jev-separated-layers-v3-bounded-ranges`) connects highest/lowest statements to
-the existing range verifier. This is a whole-interval check, never an endpoint
-substitute. It requires one unscaled measure, two source-resolved dates, clear
-boundary inclusion and tie semantics, and 2–120 monthly or quarterly observations.
-An explicitly excluded start advances one observation; bare `since` is unresolved.
-Ordinary extrema permit ties; explicit strict records do not. Year-over-year readings
-include prior-year observations for every month. Missing years, ambiguous measures,
-unbounded records and unsupported continuous paths remain unresolved. Non-range
-questions, the 0.65 grounding threshold, retry count and public schemas are unchanged.
-The small prompt-deduplication experiment did not meet its acceptance gate and was
-not adopted. See the [release validation record](../milestones/ms4/documents/SURGICAL_RELIABILITY_RELEASE_2026-12-12.md).
+1. **Extract.** Jev identifies the speaker’s assertions, spans, context and links. The [decision policy](../engineering/ms4-review-safeguards.md) uses a configurable selected-choice floor, default `0.65`. Uncertain type, assertion mode or negation stops the affected check before retrieval. Opinions, forecasts and unsupported alternatives do not receive historical verdicts.
+2. **Retrieve.** The executor requests 20 metadata candidates. Exact identifiers receive additional protection. The reranker scores a five-candidate window. The [RAG guide](../../services/rag_api/README.md) explains the compatible document representation and ordering modes.
+3. **Ground.** Typed choices bind the series, frequency, dates, units and operation. The compiler checks whether the requested transformation is supported. If required information remains ambiguous, the result identifies the missing detail.
+4. **Calculate.** Retrieve the dated observations from FRED and calculate each eligible result independently. A derived rate uses percentage units even when the native series uses thousands or millions. Invalid scaling blocks the calculation.
+5. **Evaluate the link.** The factual gate checks the required facts of a supported positive `all_of` relationship. Missing evidence blocks the gate. A refuted prerequisite can fail the argument as stated while leaving another statement’s verdict intact. Conditional, disjunctive or negated relationships have explicit limits.
 
-**Phase 6 addition:** after the existing factual gate, `ERE_MODEL_CONTEXT=true`
-selects the v3 mapper using each actual verified check's series. Jointly asserted
-premises may yield up to three distinct predictors; repeated series are deduplicated
-without losing premise IDs. Source boundaries, historical eligibility and all-of
-gates remain mandatory. The separate model history is never the two claim dates.
-The optional model estimate does not change `assessment_status=not_assessed` or
-factual results. See [Phase 6](../milestones/ms4/documents/PHASE6_IMPLEMENTATION_REPORT.md).
+Incomplete extraction, uncertainty and overflow remain visible after recovery. A graph labelled `partial` alone does not identify a missing claim. Reports receive coverage, unresolved interpretations and vintage warnings. Log records use stage names, codes, durations and counts without raw input.
 
-**Current implementation · reconciled November 12, 2026 · contract 0.10.0.** One person submits
-an argument through **Single claim**. It may contain zero to six extracted
-statements. The separate [Discussion Live workflow](discussion-verification-flow.md)
-reuses this executor for each eligible source. The input screen no longer offers the demo tabs.
+## Range checks
 
-0. When authentication is enabled, the browser signs in with Google through
-   Firebase and sends its ID token to the API. The API enforces token verification
-   and an email allowlist. Local unauthenticated operation is a separate
-   configuration, not evidence that the hosted API is public.
-1. The API captures one reference date/time zone. Backend-only Jev 1.14.0 calls
-   count statements, select verbatim source spans, identify context and represent
-   the speaker's asserted relationships. The source selection limit is 240 tokens;
-   overflow is explicit, never a silently truncated argument.
-2. For an asserted, non-negated historical numerical statement, Jev resolves
-   inherited subjects/dates from source-linked spans. Hypothetical, alternative,
-   forecast and non-numerical statements remain visible without factual fetching.
-3. RAG searches the pinned 1,000-series metadata catalog and uses the existing
-   trained reranker. Explicit IDs and reviewed metric definitions supplement the
-   candidates through actual indexed lookups. Retrieval relevance is not truth.
-4. Sequential Jev source/calculation questions populate each statement's meaning.
-   The deterministic compiler builds the existing `ClaimSpec`; it validates
-   dates, units, definitions, candidate membership and confidence before fetching.
-   Ambiguity remains a clarification request. Negation is not silently reversed.
-   As of November 19, explicit `last month` is a bounded candidate anchored to
-   the captured local reference date. Its original phrase and resolved month
-   boundaries remain inspectable; unsupported relative phrases are not guessed.
-   See [integration evidence](../milestones/ms4/evidence/relative-month-integration-2026-11-19/README.md).
-5. The existing FRED observation client fetches only required points. Each
-   production analysis requests a shared current vintage dated in FRED's time zone
-   (America/Chicago; a UTC date can be ahead of FRED's "today" and is rejected),
-   with a 256-request acquisition bound. User reference dates anchor interpretation, not historical
-   first releases. Missing values and incompatible vintages remain unresolved.
-6. The unchanged deterministic verifiers calculate each eligible statement's
-   result. A refuted claim does not stop the other claims. Per-claim dependency
-   errors preserve successful results; total dependency failure returns 503.
-7. A separate factual gate checks each supported positive `all_of` relationship.
-   A refuted required premise or factual conclusion fails that argument as stated;
-   it does not overwrite the conclusion's independent verdict. Missing evidence or
-   uncertain extraction blocks the gate. OR, conditional and negated relationships
-   remain explicitly unsupported for assessment.
-8. After a passed factual gate, a pure adapter checks whether the exact verified
-   metrics match the optional ERE profile. A matching request retrieves the frozen
-   in-sample predictor-selection report; other metrics or structures receive an
-   explicit unsupported state. The optional service has one shared ten-second
-   stage budget and cannot discard or change completed factual results.
-9. The relationship card summarizes a completed historical model fit. The
-   statistical context panel diagrams the inputs and output, with the fitted
-   sample and per-input direction where available. Model details holds the
-   comparison to the claim when a signed fit is available. The relationship
-   info button explains the factual gate and interpretation limits.
-   The API retains `assessment_status=not_assessed` for the stated inference.
+A highest or lowest claim requires one eligible unscaled measure, two resolved dates, explicit boundary and tie semantics, and 2–120 monthly or quarterly observations. The verifier checks the whole interval. Excluding the start advances one observation. Bare “since” leaves the boundary ambiguous. Strict records exclude ties. Year-over-year comparisons require prior-year values for every relevant observation. A comparison of the two endpoints cannot establish an interval maximum.
 
 ## Workflow diagram
 
@@ -115,125 +40,28 @@ flowchart TD
     M --> I
 ```
 
-A failed factual prerequisite does not change another subclaim's own verdict.
-Passing the gate does not establish that an asserted causal explanation is true.
-
 ## ERE eligibility and interpretation
 
-With `ERE_ON_DEMAND=true`, an asserted historical premise and conclusion with
-passed factual checks and two distinct grounded FRED series can request a
-fresh fit. The service uses its default window (January 2000 through the latest
-complete period, subject to common coverage) rather than the dates in those
-checks. It returns `ere_live` instead of the frozen report envelope.
+A passed factual gate permits an eligibility check. With `ERE_MODEL_CONTEXT=true` the v3 adapter maps the actual verified series to a historical target and up to three distinct predictors. Repeated series retain the relevant premise identifiers. The model uses an aligned historical window, separate from the two dates used in an individual numerical check.
 
-The initial profile supports one asserted premise and one conclusion. The premise
-must verify an explicit percentage change of `CPIAUCSL` between adjacent months;
-the conclusion must compare `UNRATE` levels between two ordered months. Each check
-must have exactly one series, level input and scale one, with
-no second metric, magnitude conversion or daily qualifier. This maps the CPI
-change to `monthly_percentage_change`; it does not rename ordinary year-over-year
-inflation or infer a different metric from the argument's words. Alternative
-series, multi-premise links and other metric definitions are unsupported. Either
-rise or decline predicates can use this signed metric; ERE still does not assess
-the direction of the asserted relationship.
+The v3 route takes priority over single-predictor on-demand v2. Frozen v1 reads the verified bundle for its narrower profile. A year-over-year inflation reading alone does not satisfy the original adjacent-month CPI and unemployment mapping. Missing history, an unsupported profile or a timeout leaves the factual results intact.
 
-The request's month-start window includes every period in both checks and must
-fit inside the frozen report's sample. The result describes that **full fitted
-sample**, not a new fit or a test of the requested subperiod. It shows selected
-lags, BIC selection history, controls, retained predictors and run/snapshot/report
-identities. Predictor retention is in-sample model-selection context. Causation
-is not established; effect direction and forecast uncertainty are not assessed.
-Broader coverage, held-out forecasts and causal assessment remain future work.
+The browser presents in-sample fit, sample information, available direction and limitations separately. A model estimate does not change `assessment_status=not_assessed` into a causal conclusion. See the [service profiles](../../services/ere/README.md).
 
 ## UI and contracts
 
-The original submission stays in one parent panel. Each subclaim has its own
-status and evidence action. Selecting C2 opens C2's interpretation, observations,
-calculation and provenance. For one link between two claims, the original
-argument branches into both claim cards and the extracted link sits between
-those cards. Larger arguments show every claim once and identify the premises
-and conclusion on each link. The evidence drawer also shows any inherited
-context. Relationship popovers explain the factual gate and model limitations.
-Editing the parent hides its old results and reruns the full
-analysis. Canceling an edit restores the original result.
-
-Each relationship also shows **Statistical context**. A completed diagnostic has
-a **Model details** disclosure for the fitted window, transformations, controls,
-comparison to the claim where available, selection history, limitations and
-reproducibility IDs. Unsupported, unavailable,
-blocked and error states explain why no statistical conclusion is available while
-leaving every individual claim's own factual result visible.
-
-`AnalysisResponse.argument`, `executions` and `relationships` link stable statement
-IDs to `claim_results`. No-result inputs have empty results, never dummy claims.
-Python validators and frontend guards check IDs, source spans, result ownership
-and factual-gate consistency. Optional `ere_request`/`ere_response` envelopes must
-match the actual claims, graph references, metrics and claim window. Completed
-frozen reports must cover that window. On-demand context is validated against
-the directed pair and its own fitted sample, not against the claim dates.
-Schema exports and generated frontend types move
-together. Historical one-result and 0.9.0 fixtures remain readable by Python;
-the current browser expects a coordinated 0.10.0 API.
+The [Claim](claim-preparation-flow.md) and [Discussion](discussion-preparation-flow.md) guides describe persistence and one recovery round. The web client renders the original text, source-level checks, calculation receipts and eligibility outcomes. The server supplies the baseline when a user resolves uncertainty.
 
 ## Implementation locations
 
-| Responsibility | Location |
-| --- | --- |
-| Shared graph/result contracts and exact ERE mapping | `packages/contracts/src/antagonist_contracts/{argument,models,ere,ere_mapping}.py` |
-| Prompts, source extraction/context, typed compilation | `ml/src/antagonist_ml/inference/{argument_extraction,argument_prompts,argument_context,jev_questions,jev_grounding,grounding_compiler}.py` |
-| Source components and explicit IDs | `ml/src/antagonist_ml/inference/{model_extraction,literal_dates,explicit_ids}.py` |
-| Backend provider | `services/api/src/antagonist_api/extraction/jev_client.py` |
-| Orchestration and factual gate | `services/api/src/antagonist_api/orchestration/{argument_pipeline,argument_gate}.py` |
-| Optional ERE adapter and client | `services/api/src/antagonist_api/orchestration/ere_adapter.py`; `services/api/src/antagonist_api/ere_client.py` |
-| Frozen report service and offline selection | `services/ere/`; `ml/src/antagonist_ml/ere/` |
-| Metadata and numbers | Existing `retrieval.py`, `observations.py`, `verification/` |
-| Browser view | `apps/web/features/workspace/{ArgumentWorkspace,ERERelationshipEvidence}.tsx`; existing `LiveClaimReview.tsx` evidence inspector |
+- [Executor and dependency handling](../../services/api/src/antagonist_api/orchestration/argument_pipeline.py)
+- [Factual gate](../../services/api/src/antagonist_api/orchestration/argument_gate.py)
+- [Typed compiler](../../ml/src/antagonist_ml/inference/grounding_compiler.py)
+- [Deterministic verifiers](../../services/api/src/antagonist_api/verification/)
+- [Runtime contract](../../packages/contracts/src/antagonist_contracts/models.py)
 
 ## Operations and retirement
 
-Set `JEV_API_KEY` and `FRED_API_KEY` on the backend; Compose loads them from the
-root `.env`. No browser key or experiment import is needed. Missing Jev credentials
-produce an explicit dependency failure. There is **no regex-grounding fallback**.
-Harel requested its removal after the initial plan proposed a flag-off fallback.
+Use the [live startup guide](../../infra/runbooks/startup.md) for provider credentials. Missing Jev credentials cause an explicit dependency failure. The retired grammar and regex grounder remain in [test references](../../tests/reference/README.md). They cannot serve as a production fallback.
 
-ERE is optional. For v3, start the Compose `ere` profile with
-`ERE_API_URL=http://ere:8003`, `ERE_MODEL_CONTEXT=true` and `FRED_API_KEY`.
-V3 takes priority over the single-predictor `ERE_ON_DEMAND` mode. Both modes
-fetch fresh FRED histories. Frozen v1 reads a verified bundle. Leaving the URL
-blank preserves factual verification. See [service setup](../../services/ere/README.md).
-
-The previous grammar, compositional text parser and single-result orchestrator
-were removed from runtime packages. Their reference copies under `tests/reference/`
-exist only for historical numerical/behavior regression comparisons. The
-calendar helpers, catalog policy and deterministic numerical verification remain
-production responsibilities. Historical experiments require their original checkout
-for exact reproduction; they are not rewritten to depend on the new runtime.
-
-Jev has three concurrent sessions, at most 64 calls per analysis, bounded HTTP
-reads and no automatic inference retries. Cancellation stops subsequent calls;
-an already-running provider request can finish up to its timeout. Retrieval
-and FRED acquisition check cancellation/deadlines between requests; the FRED
-current-only retry counts against the same acquisition budget. API analysis
-has a 310-second overall deadline; browser/proxy allow 330 seconds. Liveness
-makes no external calls; readiness runs a small live example, including Jev.
-Logs identify stages/model versions, timing and token usage without raw input or keys.
-ERE calls share at most ten seconds across relationships, within the remaining
-analysis budget; identical metric/profile/window requests reuse one response
-within the analysis with validated relationship IDs. Service errors, malformed
-responses, deadlines and cancellation become ERE status records without changing
-factual results. ERE availability is not a prerequisite for core factual readiness.
-
-Pam: provision both secrets, validate outbound Jev/RAG/FRED connectivity, monitor
-cost/latency/abstentions, and deploy API/frontend together. Rollback means reverting
-the release; a disabled Jev provider does not reactivate the old grounder.
-The [November 11 cloud record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-documents Firebase Hosting/sign-in, Cloud Run services, a live factual request,
-correlated logs and a successful Vertex ERE snapshot/selection/validation run.
-It does not include a cloud ERE diagnostic request. Cloud MiniLM reranking is off;
-W&B/Vertex MiniLM training and held-out evaluation remain unfinished. See
-[current deployment boundaries](current-technical-architecture.md#cloud-deployment).
-
-See [ERE application integration evidence](../milestones/ms3/evidence/ere-stage3-2026-11-06/README.md),
-[earlier argument integration evidence](../milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md)
-and [tests](../../tests/README.md). Selected smoke success is not a claim of perfect
-extraction accuracy or a new independent holdout score.
+For historical measurements, see the [reliability validation](../milestones/ms4/documents/SURGICAL_RELIABILITY_RELEASE_2026-12-12.md) and [prior implementation record](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/docs/architecture/argument-verification-flow.md).

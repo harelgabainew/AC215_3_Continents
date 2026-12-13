@@ -1,7 +1,6 @@
-# Reviewed, non-secret configuration
+# Configuration reference
 
-These files describe current runtime and explicit offline workflows. Keep secrets and machine-specific
-paths out of them.
+This directory contains reviewed, non-secret inputs. Use the [live environment guide](../infra/runbooks/credentials.md) for credentials and the [deployment guide](../infra/README.md) for stack settings.
 
 | Active file | Responsibility | Consumer |
 |---|---|---|
@@ -11,13 +10,10 @@ paths out of them.
 | `verifier_policy.yaml` | Versioned deterministic calculation and abstention policy | `services/api/src/antagonist_api/catalog.py` and verifier |
 | `chunking_policy.yaml` | Metadata document/chunk policy | `services/rag_api/chunking.py` and shared compatibility metadata |
 | `ere_pilot.yaml` | Experimental seven-series ADF/BIC selection profile; its validated frozen report supplies optional application context, with scientific release approval still pending | Offline `antagonist_ml.ere.runner` snapshot/select commands; exported profile validated by the report service |
+| [fred_catalog_schema.py](fred_catalog_schema.py) | Validate the shared catalog and its metadata | RAG, model export and the data-integrity checker |
+| [series_identifiers.py](series_identifiers.py) | Shared series identifier handling | The explicit-ID parser in ML and the Chroma adapter |
 
-The unused comment-only grounding, retrieval and limits scaffolds were removed;
-their original versions remain at the [archive tag](../archive/README.md).
-Embedding/index constants live in
-`services/rag_api/chroma_store.py`; executable contracts and individual clients
-currently define their own bounds. Runtime environment inputs are documented in
-[credentials and configuration](../infra/runbooks/credentials.md).
+## Catalog changes
 
 `stock_flow` labels are project metadata for ERE. `flow` means activity
 measured over a period, such as sales, output, receipts, or transactions.
@@ -33,30 +29,11 @@ with a JSON object mapping each affected FRED ID to `"stock"` or `"flow"`. The
 script lists missing IDs and leaves the existing catalog unchanged until all
 labels are valid.
 
-Harel and Martin share non-cloud implementation; Pam owns cloud deployment.
-The [MS3 plan](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes
-`argument_rules.yaml` and `ere.yaml` for bounded reasoning and ERE operation
-profiles. Those files and their consumers do not exist yet. Document active
-settings here when their implementation lands.
+Run the [data checks](../data/README.md#check-git-versioned-data) and verify compatibility with the index and reranker before releasing an updated catalog. The [index adapter](../services/rag_api/chroma_store.py) owns the embedding and collection settings.
 
-`ere_pilot.yaml` is a separate, executable **offline** profile, not the planned
-general ERE operation registry. The runner validates its exact supported shape:
-UNRATE target, CPI predictor, five fixed controls, monthly 2000–September 2025
-history and explicit ADF/BIC settings. Editing it does not enable new application
-coverage; unsupported profiles are rejected. See the [ML commands](../ml/README.md#offline-ere-pilot),
-[integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) and
-[stage 1 evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md).
-The API enables attachment with `ERE_API_URL`; the exact supported claim mapping
-is in shared contracts, not a new YAML rule inferred from the user's words.
-See [application evidence](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md).
+## Runtime controls
 
-The [Vertex AI bundle pipeline](../services/ere/vertexpipeline/README.md) also
-uses the fixed pilot profile for explicit snapshot/select/validate steps;
-validated bundles require separate promotion to serving. The
-[November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-documents that path, not broader metric support or forecasting validation.
-Firebase authentication (`AUTH_MODE=firebase`), CORS, private-service identity
-tokens (`RAG_AUTH`/`ERE_AUTH`) and frontend `/app-config.json` are environment/
-deployment inputs, not settings consumed from these YAML scaffolds. See the
-[API configuration](../services/api/README.md#authentication-and-service-configuration)
-and [web runtime configuration](../apps/web/README.md#runtime-configuration-and-sign-in).
+- The API and workers use `JEV_MIN_PROBABILITY` for the shared confidence floor. Keep them aligned with `jevMinProbability` on GKE. See [routing, bounds and abstention](../docs/engineering/ms4-review-safeguards.md).
+- [RAG](../services/rag_api/README.md#ranking-behavior) applies `RERANKER_MODE`. A missing or incompatible checkpoint can change ranking behavior even if retrieval is healthy.
+- `ere_pilot.yaml` freezes one experimental monthly CPI and unemployment profile. The [offline pilot](../ml/README.md#offline-ere-pilot) and [Vertex bundle pipeline](../services/ere/vertexpipeline/README.md) validate its supported shape. The [ERE service](../services/ere/README.md) documents separate on-demand requests.
+- [API authentication and service configuration](../services/api/README.md#authentication-and-service-configuration) and [browser configuration](../apps/web/README.md#runtime-configuration-and-sign-in) cover identity, allowed origins and provider connections.

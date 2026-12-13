@@ -1,14 +1,8 @@
-# ERE report bundle pipeline (Vertex AI Pipelines)
+# ERE report bundle pipeline
 
-**Current implementation · reconciled November 12, 2026.** The pipeline and
-offline step tests are implemented (stubbed Secret Manager/runner and a stage 1
-bundle rebuilt from committed evidence). Separately, Vertex AI run
-`4640159590015565824` succeeded on November 9, 2026; see the
-[cloud deployment evidence](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run).
-Its bundle was promoted and loaded by ERE; no cloud diagnostic request is
-recorded there. No cloud commands or tests were rerun for this documentation pass.
-Deployment and triggering are in
-[`services/ere/pulumi`](../pulumi/README.md) (the `antagonist-ere` stack).
+The [ERE Pulumi program](../pulumi/README.md) owns deployment and triggering. This pipeline produces a frozen diagnostic bundle. It is separate from [reranker training](../../../experiments/README.md) and from [on-demand analysis](../README.md).
+
+Run `just test-ere-pipeline` at the repository root for isolated step tests. Those tests stub Secret Manager and the runner and use committed evidence for bundle validation. The [November 9 Vertex run](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run) recorded successful job `4640159590015565824`. Bundle publication, serving and a successful user request are separate checks.
 
 The pipeline `ere-bundle` produces a **new** ERE report bundle entirely in Google
 Cloud with the existing [offline ERE pilot](../../../ml/README.md#offline-ere-pilot):

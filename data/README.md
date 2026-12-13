@@ -1,27 +1,18 @@
 # Data versions and recovery
 
-The [current inventory](../docs/data-inventory.md) maps the catalog, examples,
-evaluation sets, historical observations, model artifacts and indexes. Its
-[machine-readable baseline](inventory-2026-11-04.json) records local presence and
-provenance on November 4, 2026. An ignored file on one machine is not a remotely
-recoverable version.
+Use the [data inventory](../docs/data-inventory.md) for the purpose of each input and the [historical snapshot](inventory-2026-11-04.json) for original machine-specific observations.
 
 ## Which versioning system owns what
 
-| Data | Versioning and recovery |
-|---|---|
-| Small catalog/policy files, frozen development/golden data, fixtures and compact evidence | Git; reviewed changes are tied to commits and checked by [manifest.json](manifest.json) |
-| Chroma index backup | DVC pointer [index-backup.dvc](index-backup.dvc); private GCS stores the content; restoring the live volume is a separate deliberate operation |
-| Selected reranker | Existing checksum-verified private GitHub release; a local DVC candidate is prepared, pending authenticated remote publication |
-| Historical FRED experiment snapshots | Local DVC candidate prepared with original bytes and a source manifest; not a prepared MS3 training corpus, and remote publication is pending |
-| November 6 ERE pilot snapshot/report | Seven histories frozen locally with raw SHA256/vintage manifests; compact [reproduction evidence](../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md) is in Git; publication and independent restore of this original bulk bundle are not recorded |
-| Cloud ERE pipeline outputs | Separate snapshot/selection bundles written to the private pipeline GCS bucket; the [November 11 record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md#vertex-ai-pipeline-run) records a successful run and serving bundle load, not independent recovery or DVC candidate publication |
-| Downloadable encoder caches, duplicated model copies, browser logs, image archives and vulnerability databases | Rebuild/download as appropriate; excluded from curated dataset publication |
+| Material | Version and recovery |
+| --- | --- |
+| Catalog, policies, evaluation data, fixtures and compact evidence | Git and [the integrity manifest](manifest.json) |
+| Chroma backup | [DVC pointer](index-backup.dvc) with private GCS content. Test the restored volume independently. |
+| Reranker | [Training and publication](../experiments/README.md) produce a versioned release with a manifest. [Local model files](../artifacts/README.md) are separate. |
+| ERE inputs | [Offline pilot](../ml/README.md#offline-ere-pilot) and [pipeline bundles](../services/ere/vertexpipeline/README.md) preserve their respective samples and settings. Live requests can have different vintages. |
+| Saved user analyses | Private job storage. Do not add submitted content to the data manifest. |
 
-**Harel's November 4 direction:** install and verify locally now; Pam completes
-cloud authentication, publication and recovery later. Her
-[concrete handoff](../docs/team/PAM.md#data-versioning-handoff) lists candidate
-identities, required evidence and promotion steps.
+### Recorded index recovery
 
 The DVC pointer now describes the November 22 ERE catalog index: 1,000 series
 and 1,288 chunks. The new collection was built from the previous embeddings
@@ -81,28 +72,4 @@ individual Google Cloud authentication, an empty-cache download and isolated-vol
 restore. Use an explicit `-r gcs`; no default remote is currently configured.
 Do not put credentials in Git, Docker images, the registry or evidence reports.
 
-On Harel's machine, the November 4 GCS check lacked Application Default Credentials
-and received HTTP 401. DVC 3.67.1 still printed an in-sync message and exited zero
-after the errors when no local cache was present. That message is not acceptance:
-require an actual download, matching output hashes and a usable restored artifact.
-Publication of the prepared DVC candidates remains assigned to Pam until access
-and independent recovery succeed. This is separate from the verified local DVC
-recovery and the later ERE pipeline's GCS outputs; the latter do not establish
-recovery of the DVC candidates.
-
-Current snapshots are prepared from the stopped index, selected model and historical
-provider responses without modifying their originals. Do not run `dvc add artifacts`
-wholesale; that folder also contains duplicated/retired/smoke models and large
-diagnostic caches. Preserve historical remote objects; no garbage collection is
-part of this readiness work.
-
-MS3 argument development cases and captured Jev/FRED regression fixtures now
-exist under `golden_dataset/arguments/`, dated Harel experiments and
-`tests/fixtures/jev/`. The Git manifest inventories these separately from
-historical MS2 data. They are not a fresh independent extraction benchmark.
-The local seven-series ERE snapshot and fitted selection bundle now exist, with
-raw-byte provenance and compact Git evidence. A separate cloud
-snapshot → select → validate pipeline and manual bundle promotion are implemented, with the
-dated cloud evidence above. Independent bulk recovery, publication of the
-original local/DVC candidates, chronological held-out evaluation and forecasting
-artifacts remain open work in the [plan](../docs/milestones/ms3/PLAN_ms3_v2.md).
+Verify the resulting files and a real lookup. Earlier [recovery attempts and handoffs](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/data/README.md) include a DVC command that reported success despite a failed remote request. Do not use exit status as the only evidence of successful recovery.

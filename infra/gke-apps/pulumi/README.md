@@ -1,18 +1,8 @@
-# GKE apps stack
+# GKE application stack
 
-**Status: phases 2 to 5 of the GKE side-by-side copy, proposed December 11, 2026.**
-The site calls this copy only while the Hosting stack's `apiUrlOverride` is set to its
-`gkeUrl` ([apps/pulumi](../../../apps/pulumi/README.md)); otherwise users stay on the Cloud
-Run services in the [current architecture](../../../docs/architecture/current-technical-architecture.md).
-The main-release workflow automatically runs this stack after successful exact-commit
-CI and applicable Cloud Run deployments. It copies their live images and waits for
-GKE rollout/readiness. See [release automation](../../runbooks/ms5-release-automation.md).
+The `antagonist-gke-apps` project deploys the backend selected by [Firebase Hosting](../../../apps/pulumi/Pulumi.dev.yaml). The [foundation stack](../../gke/pulumi/README.md) owns the cluster and namespace. The [application workflow](../../../.github/workflows/deploy-gke-apps.yml) runs on main pushes and waits for the tested commit and its required image deployments.
 
-Pulumi project `antagonist-gke-apps`, stack `dev`. It runs a second copy of the analysis
-API and the Discussion worker on the cluster from [infra/gke](../../gke/pulumi/README.md),
-at its own HTTPS hostname, plus Chroma, an ingest job, RAG and ERE. The `components`
-setting lists the parts that exist; `rag` and `ere` (`cloudrun` or `cluster`) pick what the
-GKE API and worker call. A `cloudrun` backend is called with ID tokens.
+## Workloads
 
 | Part | What |
 | --- | --- |
@@ -26,47 +16,21 @@ GKE API and worker call. A `cloudrun` backend is called with ID tokens.
 | ERE | Deployment `ere`, 1 vCPU / 1 GiB, 1 to 2 replicas; the live `antagonist-ere` image and env, with the live bundle folder of `the-antagonist-513806-ere-bundles` mounted read-only through Cloud Storage FUSE at the same path |
 | Entry | Global IP `antagonist-gke-gateway`, `antagonist-gke.endpoints.the-antagonist-513806.cloud.goog`, a Google-managed certificate, Gateway `public`; `/internal/` goes to the worker |
 
-## How the copy follows production
+## Image and configuration sources
 
-The stack reads the live Cloud Run API and worker with a data source and copies their
-image, command and environment. It then overrides the Discussion database, queue, task
-and reconciler accounts and worker URL, optionally lowers the daily limit, and adds `K_SERVICE`, which the code
-reads as "running hosted". Provider keys are read from the Secret Manager versions the
-live services pin and written to Kubernetes Secrets; pods get no Secret Manager access.
-The automatic GKE release runs the stack after relevant image deployments complete.
+The stack reads the Cloud Run image digests, entry points and configuration. It overrides service addresses, job storage, queue, worker identity and reconciler settings. The [stack configuration](Pulumi.dev.yaml) selects in-cluster RAG and ERE, enables alerts and sets the shared demo allowance. Pulumi resolves pinned provider secrets during deployment. An operator with read-only cluster access may lack permission to preview the stack.
 
-## Isolation from the Cloud Run stack
-
-- The GKE stack does not modify the Cloud Run application resources. Cloud Run, Secret Manager and
-  the production Discussion database, queue and reconciler are only read.
-- Every grant is an added IAM member. The only grants on existing resources are
-  `roles/run.invoker` on Cloud Run `antagonist-rag` and `antagonist-ere` for the two new
-  accounts, while `rag` and `ere` are `cloudrun`, and object read on the reranker release
-  bucket for `antagonist-gke-rag` and on the ERE bundle bucket for `antagonist-gke-ere`.
-- GKE Chroma has its own index. The cluster's VPC cannot reach the production Chroma VM.
-- The Firestore grant is limited by an IAM condition to `antagonist-gke-discussion`.
-- `tests/index.test.js` checks these rules offline.
+The standby Cloud Run path uses a separate database and queue. Keep existing jobs on their original backend until they finish. Changing `apiUrlOverride` switches the browser destination without copying data.
 
 ## Deploy
+
+A normal release follows the [automated process](../../runbooks/ms5-release-automation.md). For manual recovery, `just deploy` dispatches the existing workflow for remote main. It cannot deploy local edits. To inspect the Pulumi program from this directory, use the authorized stack and review the preview before any infrastructure change.
 
 ```sh
 npm ci
 npm test
 pulumi stack select pamelafahimhlaing-gmail-com-org/dev
 pulumi preview
-pulumi up
-```
-
-The **Deploy GKE apps** workflow runs on main pushes; manual dispatch remains
-available for recovery on the current tested main commit.
-
-The certificate becomes active 15 to 60 minutes after the hostname resolves to the
-Gateway's IP. Until then HTTPS requests fail, and so do Cloud Tasks and the reconciler.
-
-```sh
-gcloud compute ssl-certificates describe "$(pulumi stack output certificate)" --global \
-  --format='value(managed.status,managed.domainStatus)'
-curl -sS "$(pulumi stack output gkeUrl)/api/v1/health"
 ```
 
 ## Checks
@@ -81,55 +45,16 @@ python3 ../../../scripts/post_deploy_smoke.py --check api \
   --api-url "$(pulumi stack output gkeUrl)" --web-url https://the-antagonist-513806.web.app
 ```
 
-End to end: run the web app locally with `/app-config.json` pointing at the GKE URL
-(Firebase allows sign-in from `localhost`), then run one analysis and one Discussion. The
-Discussion appears only in `antagonist-gke-discussion`.
-
-## Phase 3: fill the index, then switch RAG
+Check that the new API and worker image digests match the expected build. Wait for a successful Scheduler attempt recorded by the replacement worker. Inspect public health through the gateway, then check the RAG and ERE services from the cluster.
 
 ```sh
-# 1. Fill the GKE index (about as long as the Cloud Run ingest job)
-kubectl -n antagonist create job --from=cronjob/ingest ingest-initial
-kubectl -n antagonist wait --for=condition=complete job/ingest-initial --timeout=60m
-
-# 2. RAG must report ready with the same index and reranker as Cloud Run RAG
-kubectl -n antagonist rollout status deployment/rag --timeout=10m
+kubectl -n antagonist get hpa
 kubectl get --raw /api/v1/namespaces/antagonist/services/rag:8001/proxy/ready
-
-# 3. Switch the GKE callers, while no GKE Discussion is in progress (jobs pin RAG_API_URL)
-pulumi config set rag cluster && pulumi up
-```
-
-`rag: cluster` gives the GKE API and worker `RAG_API_URL=http://rag:8001` with a blank
-`RAG_AUTH`, and removes their invoker grants on Cloud Run RAG. Back out with `rag: cloudrun`.
-
-Index-input changes automatically select ingest after `deploy-data.yml`; manual
-recovery can set `ingest`. Confirmed reranker publications are observed by
-**Sync published reranker to GKE**, which rolls RAG only when its loaded manifest
-differs. The training pipeline still confirms Cloud Run first. The model-sync job
-owns the `antagonist/model-manifest` pod annotation; Pulumi ignores that annotation.
-
-## Phase 4: check the bundle, then switch ERE
-
-```sh
-# 1. ERE must report the same bundle (run_id, report_sha256) as Cloud Run ERE
-kubectl -n antagonist rollout status deployment/ere --timeout=10m
 kubectl get --raw /api/v1/namespaces/antagonist/services/ere:8003/proxy/api/v1/ready
-
-# 2. Switch the GKE callers, while no GKE Discussion is in progress (jobs pin ERE_API_URL)
-pulumi config set ere cluster && pulumi up
 ```
 
-`ere: cluster` gives the GKE API and worker `ERE_API_URL=http://ere:8003` with a blank
-`ERE_AUTH`, and removes their invoker grants on Cloud Run ERE. Back out with `ere: cloudrun`.
+Compare the loaded reranker against the confirmed publication. Check one signed-in Claim and Discussion separately when verifying end-user behavior. See [gateway failures and alerts](../../runbooks/gke-alerts.md).
 
-The pod mounts the folder the live service mounts, so a new ERE bundle reaches the GKE
-copy when this stack is rerun after the ERE deploy.
+## Ingestion and recovery
 
-## Teardown
-
-`pulumi destroy` removes everything here, including the test database, except Chroma's
-disk: StatefulSet claims outlive it. Delete it with
-`kubectl -n antagonist delete pvc data-chroma-0` before destroying the cluster. A deleted Cloud
-Tasks queue name cannot be reused for about seven days, and a deleted Cloud Endpoints
-name for 30 days.
+The suspended ingest CronJob supplies the template for a one-off job. Index input changes select ingestion automatically. For an intentional repair use the documented workflow input. Verify the index version and counts before sending evaluation traffic. Preserve the Chroma volume and job records during recovery. The [initial deployment procedure](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/infra/gke-apps/pulumi/README.md) records the original staged cutover.

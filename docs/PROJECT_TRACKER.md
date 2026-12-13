@@ -1,120 +1,24 @@
-# The Antagonist — living project tracker
-
-**November 30 local Phase 4 candidate:** [Implementation and offline verification](milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md) connects shared preparation to Discussion, clarification/partial evidence, inferred or selected topics, and private Claim dispatch definitions. Harel deferred real-provider validation; cloud acceptance and Phase 3 grounding quality remain open. The branch work is uncommitted/unpublished and default off. This does not change team assignments or historical audit status.
-
-**November 21 evaluation-set follow-up:** a [40-case synthetic acceptance candidate](../golden_dataset/discussions/acceptance-v1/README.md)
-is frozen with separate proposed annotations, two-reviewer/adjudication records,
-lexical overlap screening and offline scoring safeguards. No provider call was
-made; independent human labels, numerical evidence and acceptance execution remain
-open. See [the creation checks](milestones/ms4/evidence/discussion-acceptance-set-2026-11-21/README.md).
-
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](milestones/ms4/documents/STATUS_MS4.md).
-Discussion Live is published with passing CI; ERE research, independent evaluation,
-production monitoring, cloud validation and submission work remain partial/open.
-This does not change existing team assignments or the finished MS3 audit.
-
-**November 29 Discussion cloud deployment:** Pam enabled Discussion, dispatch and
-synthesis on the `dev` API stack through pull request #31. The
-[deployment record](milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md)
-has the apply and the observed cloud state. This ends the team-state/IAM blocker
-for the API stack only. Hosted acceptance checks, the semantic gate, reranker
-promotion and teammate acceptance are not recorded.
-
-**November 21 MS4 local release follow-up:** [Discussion Live](architecture/discussion-verification-flow.md)
-now matches the existing UI and has a real editable example. Its bounded local
-preview enables Jev/per-source verification, ERE and three Vertex report roles.
-[Current evidence](milestones/ms4/evidence/discussion-live-integration-2026-11-21/release-followup/README.md)
-records five actual jobs with 15/15 completed roles, separate review, residual
-wording/extraction limits and 90.0468% backend coverage. All historical attempts are
-preserved; no general or held-out quality claim is made. The
-[integration checklist](milestones/ms4/documents/DISCUSSION_LIVE_INTEGRATION_PLAN.md#16-implementation-checklist-and-acceptance-gates)
-and [cloud handoff](../infra/runbooks/discussion-cloud-handoff.md) distinguish
-published artifacts from the hosted deployment blocked by team-state/IAM access.
-Discussion · Demo remains. No new hosted release or teammate acceptance is recorded.
-
-**November 16 MS4 planning:** Harel requested the [full implementation plan](milestones/ms4/documents/PLAN_MS4.md)
-after the [three requirement batches](milestones/ms4/documents/MS4_NOTES.md). Its work-package
-table is the proposed MS4 work map; execution status remains PLANNED until actual
-work and evidence are recorded. The dated MS3 board and acceptance gaps below are
-preserved. This entry does not record new implementation, team sign-off or submission.
-
-**November 12 documentation reconciliation:** the
-[November 11 cloud evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-records deployed API/RAG/ERE, Chroma VM/ingestion, Firebase sign-in/Hosting, a live
-factual API result, correlated logs and a successful Vertex ERE bundle pipeline.
-This supersedes earlier cloud-not-yet-implemented statements below. Cloud MiniLM
-is off; held-out ERE forecasting, dashboards/alerts, independent recovery and an
-end-to-end cloud ERE diagnostic remain open.
-This reconciliation adds no new cloud run, acceptance or submission.
-
-**November 12 reranker training:** Pam's [training record](milestones/ms3/evidence/reranker-vertex-ai-2026-11-12/README.md)
-documents Vertex AI pipeline job `3861054446666514432`: six MiniLM reranker training
-runs (CPU and NVIDIA T4) tracked in W&B, plus a compare step. It is an experiment in
-`experiments/pam/reranker-vertex-ai`; the weights are not deployed and the cloud
-reranker stays off.
-
-**November 6 ERE integration:** the [stage 1 record](milestones/ms3/evidence/ere-stage1-2026-11-06/README.md)
-freezes seven FRED histories and reproduces Martin's notebook; the
-[stage 2 record](milestones/ms3/evidence/ere-stage2-2026-11-06/README.md) packages the
-internal report service. The [stage 3 record](milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
-documents optional application attachment and Statistical context UI under
-contract 0.10.0. Exact compatible passed gates receive an in-sample selection
-diagnostic; causal inference remains unassessed. Held-out forecasting, intervals,
-cloud execution and artifact publication were still open at that local handoff.
-Later cloud execution is recorded above; teammate approval and independent
-artifact recovery are not inferred from publication.
-
-**Publication/review handoff:** Harel requested publication of the integrated pilot
-and updated documentation to main, with a detailed commit message. The
-[Martin review file](milestones/ms3/ERE_MARTIN_REVIEW.md) records the review scope;
-Martin's acceptance is pending. Git publication, shared Sites publication, cloud
-release and remote artifact recovery remain separate operations.
-
-The [follow-up integration review](milestones/ms3/evidence/argument-integration-review-2026-11-04/README.md) records the documentation, Docker,
-regression/live checks and release review requested after the first integration.
-
-
-**November 4 implementation update:** Jev argument extraction, per-claim FRED
-verification, relationship factual gates and the single-person UI are implemented
-locally. The old runtime grounder is retired. See the
-[validation record](milestones/ms3/evidence/argument-integration-live-2026-11-04/README.md).
-Evaluated ERE forecasting, fresh independent acceptance evaluation and cloud release
-were open at that checkpoint; later cloud evidence is linked above. Neither record
-marks MS3 complete or implies teammate approval.
-
-
-**Updated November 12, 2026.** This is the current execution record. The
-[MS3 plan](milestones/ms3/PLAN_ms3_v2.md) defines proposed scope and acceptance;
-[architecture](architecture/current-technical-architecture.md) describes current code.
-No MS3 training, cloud deployment or application implementation is recorded as
-completed merely because the plan or this board exists.
-
-The original October 4 starter board and later MS2 updates are preserved
-[in the prior tracker](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/PROJECT_TRACKER.md).
-That record retains MS2-001–MS2-031, G0–G6, EXP-001–EXP-004, decisions, original
-statuses and unconfirmed reviews. It is history, not the active task board below.
+# Project status and evidence
 
 <a id="dashboard"></a>
-## 1. Current baseline
+## Release status
 
-| Field | Evidence-backed record |
-|---|---|
-| Repository | [harelgabainew/AC215_3_Continents](https://github.com/harelgabainew/AC215_3_Continents); local project `the-antagonist` |
-| Current phase | Jev factual workflow and optional ERE context implemented; cloud deployment/bundle pipeline and W&B-tracked Vertex MiniLM training recorded; evaluated forecasting and generated explanation remain open |
-| Planning baseline | `c0897de` published the integration plan; subsequent implementation evidence is linked above |
-| Live product in code | One person’s argument; Jev extraction/typed grounding, independent FRED verification, evidence selection, factual gates and optional exact-profile ERE context |
-| Retrieval/model | 1,000-series metadata catalog and chunked Chroma index; guarded MiniLM active locally with restored weights, off in the recorded cloud deployment |
-| Contract | 0.10.0; [canonical contract guide](../packages/contracts/README.md) |
-| Local runtime | Chroma → one-off ingestion → RAG → API → web, optional internal ERE; component locks and tests exist |
-| Cloud runtime | Cloud Run API/RAG/ERE, Chroma VM, ingestion job, Firebase auth/Hosting, GCS ERE bundle and succeeded Vertex snapshot/selection/validation pipeline; [dated evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) |
-| MS3 gaps | Independent extraction acceptance, broader ERE coverage, held-out forecasting/uncertainty, generated explanation, cloud reranker, operational/recovery acceptance and cloud ERE request |
-| Work allocation | Pam: cloud; Harel/Martin: shared remaining implementation; task leads/reviewers recorded as work begins |
-| MS3 plan audit | Finished by Harel, the sole plan audit reviewer. No Martin/Pam audit or team-discussion dependency remains; engineering reviews and decisions are separate |
-| Independent acceptance/submission | Only claims supported by specific records count. This tracker does not establish a Canvas receipt or unrecorded teammate approval |
+| Question | Where to verify |
+| --- | --- |
+| What can a user run? | [Local and hosted workflows](PROJECT_GUIDE.md) and [UI behavior](product/ui-decisions.md) |
+| What is deployed? | [Infrastructure and traffic routing](../infra/README.md) and [release workflow](../infra/runbooks/ms5-release-automation.md) |
+| What did the team measure? | [Submission checks and limitations](milestones/ms5/README.md), [QA results](milestones/ms5/FINAL_QA_2026-12-12.md) and [research record](research/README.md) |
+| How do we investigate failures? | [Runbooks](../infra/runbooks/README.md) and [GKE monitoring](../infra/runbooks/gke-alerts.md) |
+| Who owns a change? | [Recorded responsibilities](team/README.md) and [decisions](decisions/README.md) |
 
-The [root README](../README.md#testing-and-evaluation) preserves dated software/live
-checks, including October 20 provider failures. Those measurements were not rerun
-during the November 4 documentation pass.
+Record the tested revision, actual environment, inputs and remaining limitations with each release. Keep software checks, independent model evaluation and cloud observations separate. The [earlier dashboard and integration notes](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/docs/PROJECT_TRACKER.md) retain the original measurements and attributions.
+
+## Prior work and handoffs
+
+<details>
+<summary>MS3 work packages, decision history, handoff templates and submission register</summary>
+
+The status labels, deadlines and future plans below refer to their original milestones. For current release decisions, use the guides above.
 
 <a id="maintenance"></a>
 ## 2. How to maintain status
@@ -290,3 +194,5 @@ submission or teammate acceptance record. Original MS2 submission fields remain
 | Nov 4, 2026 | New plan published alone to main | [f1ca95c](https://github.com/harelgabainew/AC215_3_Continents/commit/f1ca95c980204439a7258d7d0b641edbd41e0105); no application implementation |
 | Nov 4, 2026 | Documentation alignment authorized after a repository-wide review | Source/link/diff and protected-record checks passed; no new runtime/model results or inferred team approval |
 | Nov 4, 2026 | Harel confirmed he is the sole MS3 plan audit reviewer and that his audit is Finished | No Martin/Pam audit or team-discussion prerequisite remains. Implementation ownership, code reviews and engineering decision gates are unchanged; no team agreement is fabricated |
+
+</details>

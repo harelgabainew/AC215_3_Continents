@@ -1,142 +1,86 @@
 # The Antagonist
 
-Evidence-grounded economic claim checking: submit a Claim or a multi-person
-Discussion, inspect independently verified facts, and read supporting, opposing
-and arbiter reports that cite the available evidence.
+**Check the numbers in an economic argument and see whether the conclusion follows.**
 
-**v1.0 consolidation candidate.** This branch organizes the existing application;
-it does not introduce a new model, change verdict thresholds or declare a new
-published release. The [hosted app](https://the-antagonist-513806.web.app),
-[documentation](docs/README.md) and [submission evidence](docs/milestones/ms5/README.md)
-are separate from local verification of this candidate.
+[Open the app](https://the-antagonist-513806.web.app) · [Run locally](#setup-and-installation) · [See the architecture](docs/architecture/system-overview.md) · [Review the submission](docs/milestones/ms5/README.md)
+
+Suppose someone says that consumer spending fell sharply in April 2020 and **therefore** industrial production fell. Both numbers can be right while the explanation remains unproven. The Antagonist shows the observations behind each statement and examines the relationship separately.
+
+| Choose | Try it with | What to inspect |
+| --- | --- | --- |
+| **Claim** | One person's argument about spending and industrial production | The economic series, dates, units, calculation and evidence for each statement. Then check what the relationship analysis can establish. |
+| **Discussion** | Four fictional speakers debating whether the U.S. should accelerate AI adoption | The supporting and opposing cases on productivity, employment and household costs. Follow citations to the original speakers and inspect the Arbiter's conclusions. |
+
+The [hosted app](https://the-antagonist-513806.web.app/app) uses Google sign-in. Use **History** to reopen recent accepted analyses in the same browser and account. The server checks ownership when a saved result opens.
 
 ## Setup and installation
 
-Install Docker with Linux containers and Compose, Python tooling via `uv`, and
-`just`. From the repository root:
+Install Docker with Linux containers and Compose, [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). From the repository root, run
 
-```powershell
+```sh
 just up
 ```
 
-Open **http://127.0.0.1:5175/app** and load the Claim or Discussion example.
-No `.env`, FRED/Jev key, Google credential or model download is required for this
-mode. `just up` explicitly selects offline fixtures even if your environment
-selects live providers. First builds need network access for locked dependencies;
-cached images can start with `ANTAGONIST_BUILD=false`.
+Open [the local workspace](http://127.0.0.1:5175/app), choose **Claim** or **Discussion**, and load the example. Submit it unchanged. Open a factual result to see its evidence, then return to **History** and reopen the analysis.
 
-The offline demo runs the actual API, worker, persistence and UI with bundled
-receipts. It supports exact example inputs; edited inputs abstain. It performs
-no new model inference and does not demonstrate live provider accuracy.
-See [offline scope and provenance](demo/offline/README.md).
+This mode runs the web app, API, worker and SQLite storage with [bundled examples](demo/offline/README.md). It recomputes the Claim checks from recorded observations. Unrecognized inputs receive an abstention. No provider keys, cloud credentials or model downloads are needed. The first build requires network access for dependencies. With images cached, set `ANTAGONIST_BUILD=false` to skip the build.
 
-```powershell
-just smoke
+```sh
 just status
+just smoke
 just teardown
 ```
 
-Teardown stops the local stack and retains named volumes and saved analyses.
-It does not delete cloud infrastructure.
+Teardown stops the local stack and retains saved analyses in named volumes.
 
 ### Live providers
 
-Follow the [startup runbook](infra/runbooks/startup.md) to configure FRED and Jev
-keys, an authorized Vertex project/ADC file and the released reranker.
-Then use explicit live commands:
+To check a new headline or discussion, use the hosted app or follow [live setup](infra/runbooks/startup.md). Local live mode requires FRED and Jev keys, an authorized Vertex AI project, Application Default Credentials and the released reranker files. It reports unavailable providers explicitly.
 
-```powershell
+```sh
 just up-live
 just status live
 just logs live
 just teardown live
 ```
 
-Live mode never silently substitutes offline fixtures after a provider failure.
-
-## Commands
-
-The [justfile](justfile) is the command authority. `Makefile` forwards compatibility
-targets to it; historical milestone aliases are hidden from `just --list`.
-
-| Command | Purpose |
-| --- | --- |
-| `just up` | Credential-free offline application and HTTP/persistence smoke |
-| `just up-live` | Complete local provider-backed application |
-| `just test` | Six offline backend lanes plus frontend build/quality checks |
-| `just test-e2e` | Existing browser/visual suite and isolated browser → API → ERE integration |
-| `just check-all` | Lint, lane registration, live Compose configuration, backend/frontend and Pulumi checks |
-| `just test-training` / `just test-training-pipeline` | Frozen training and active Vertex publication tests |
-| `just coverage` | Backend coverage with the 70% minimum |
-| `just deploy` | Dispatch the existing gated GKE release workflow for **remote main** |
-| `just teardown [offline\|live]` | Stop the selected local stack while retaining data |
-
-`just deploy` requires authenticated GitHub CLI access. It does not push this
-branch or deploy uncommitted files. Normal main merges already trigger the release
-workflow. [Release procedures](infra/runbooks/ms5-release-automation.md) describe
-the CI gate, image dependencies, Pulumi deployment, smoke checks and rollback.
-
 ## Architecture
 
-The [system overview](docs/architecture/system-overview.md) contains the maintained
-deployment and request-sequence diagrams. [Technical architecture](docs/architecture/current-technical-architecture.md)
-and [verification flow](docs/architecture/argument-verification-flow.md) cover the
-implemented boundaries and dated deployment records.
+1. **Interpret the text.** Jev identifies statements and attributes them to speakers. When confidence is too low, the system can request clarification or abstain.
+2. **Find the measure.** Retrieval and a trained reranker rank candidate economic indicators. The verifier checks the series, units, dates and requested operation.
+3. **Check the facts.** The API retrieves observations from Federal Reserve Economic Data (FRED) and computes each eligible result independently. The calculation remains available if a later step fails.
+4. **Examine the relationship.** When the necessary facts pass, the Economic Relationship Engine (ERE) can add statistical context. A fit to historical data cannot establish causation.
+5. **Explain the evidence.** Claim produces an assessment. Discussion builds supporting and opposing cases from the same evidence, then the Arbiter identifies agreements and unresolved questions.
 
-1. Jev extracts source-owned statements and structured interpretations.
-2. RAG retrieves and reranks economic indicator metadata.
-3. Typed grounding selects an eligible calculation; deterministic code checks
-   FRED observations and preserves the calculation receipt.
-4. Eligible passed factual gates can attach ERE statistical context.
-5. Claim assessment or Discussion agents generate reports from bounded evidence;
-   unresolved interpretation and missing evidence remain visible.
+Firebase hosts the web app and handles sign-in. A Google Kubernetes Engine (GKE) gateway routes requests to FastAPI and worker services. Cloud Tasks schedules work, Firestore stores job state and results, and Chroma indexes indicator metadata.
 
-Retrieval scores are not truth probabilities. ERE fits are in-sample statistical
-context, not causal proof or a replacement factual verdict. Passing software tests
-does not establish model accuracy. See [confidence and security safeguards](docs/engineering/ms4-review-safeguards.md).
-
-## Repository structure
-
-| Directory | Responsibility |
-| --- | --- |
-| `apps/web/` | React frontend, browser tests and Nginx proxy |
-| `services/` | API/workers, RAG, ERE, authentication/data infrastructure |
-| `ml/`, `configs/` | Shared inference/statistical code and canonical runtime configuration |
-| `packages/contracts/` | Shared schemas, examples and generated frontend types |
-| `demo/offline/` | Credential-free fixture application |
-| `tests/`, `golden_dataset/` | Offline regression, integration and evaluation data |
-| `experiments/` | Two actively consumed training workspaces; see their index |
-| `infra/`, `.github/workflows/` | Pulumi, GKE, CI/CD and operational runbooks |
-| `docs/milestones/` | Submission deliverables, pinned review records and dated evidence |
-| `archive/` | Links to preserved research at the pre-cleanup tag |
-
-Component Dockerfiles build different deployable services; Compose overlays select
-offline, live, evaluation or scoped development behavior. These are intentional
-boundaries. Versioned contracts and ERE readers preserve saved-report compatibility.
-They are not discarded as filename duplicates.
+[Deployment and sequence diagrams](docs/architecture/system-overview.md) · [Claim walkthrough](docs/PROJECT_GUIDE.md) · [Discussion flow](docs/architecture/discussion-verification-flow.md) · [Confidence and access controls](docs/engineering/ms4-review-safeguards.md)
 
 ## Testing and evaluation
 
-Start with [tests/README.md](tests/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-Offline suites use recorded providers; `tests/e2e` provider tests remain opt-in.
-`just test-e2e` runs the offline browser suites, not those live-provider tests.
-Every PR has an API integration job; main release deployment waits for exact-SHA
-CI. Backend coverage is enforced at 70%.
+| Command | Checks |
+| --- | --- |
+| `just test` | Six backend test groups and frontend quality checks |
+| `just test-e2e` | Browser workflows, visual checks and isolated browser-to-API integration |
+| `just check-all` | Lint, test registration, live Compose configuration, `just test` and mocked Pulumi tests |
+| `just test-training` and `just test-training-pipeline` | Frozen training recipe and Vertex training and publication pipeline |
+| `just coverage` | Combined API, RAG and ERE backend coverage against a 70% minimum |
+| `python scripts/check_data_integrity.py` | Registered data, fixtures, evidence and DVC pointer checks |
 
-Data/fixture changes must pass `python scripts/check_data_integrity.py`. Refresh
-the inventory only after reviewing intentional changes. Index data uses DVC;
-raw model weights and credentials belong outside Git and container build contexts.
-See [data management](data/README.md) and [model artifacts](artifacts/README.md).
+The [test guide](tests/README.md) distinguishes isolated checks from [opt-in live tests](tests/e2e/README.md). For model quality, see the [evaluation records](docs/research/README.md) and [dataset limitations](golden_dataset/README.md). Code coverage measures execution of software, not accuracy on new claims.
 
-## Submission and history
+## Deployment
 
-- [MS5 engineering, evidence and course requirements](docs/milestones/ms5/README.md)
-- [MS4 application design and sequence diagram](docs/milestones/ms4/application-design/README.md)
-- [MS4 presentation](docs/milestones/ms4/presentation/README.md)
-- [All milestone records](docs/milestones/README.md), including the finished MS3 audit
-- [Historical research and earlier README](archive/README.md)
-- [Team responsibilities](docs/team/README.md)
+Every pull request runs browser-to-API integration. Changes on `main` trigger a GKE application rollout after CI and the applicable image releases succeed. Cluster foundation changes are managed separately. For manual recovery, `just deploy` dispatches the workflow for remote `main` through the authenticated GitHub CLI.
 
-Old measurements, authorship and failures retain their original context. The
-archive tag preserves removed research; this consolidation does not rewrite Git
-history or claim new scientific results.
+[CI workflows](.github/workflows/) · [Deployment and rollback](infra/runbooks/ms5-release-automation.md) · [Monitoring and incident response](infra/runbooks/gke-alerts.md) · [Scaling, latency and cost evidence](docs/milestones/ms5/README.md)
+
+## Repository structure
+
+| Area | Start here |
+| --- | --- |
+| Application | [Web](apps/web/README.md), [API and workers](services/api/README.md), [shared contracts](packages/contracts/README.md) |
+| Evidence and models | [Retrieval](services/rag_api/README.md), [ERE](services/ere/README.md), [ML](ml/README.md), [configuration](configs/README.md) |
+| Reproduction | [Offline examples](demo/offline/README.md), [data and recovery](data/README.md), [training workspaces](experiments/README.md) |
+| Engineering | [Infrastructure](infra/README.md), [scripts](scripts/README.md), [contributing](CONTRIBUTING.md) |
+| Project records | [Documentation](docs/README.md), [submission evidence](docs/milestones/ms5/README.md), [milestone deliverables](docs/milestones/README.md), [team](docs/team/README.md), [archive](archive/README.md) |

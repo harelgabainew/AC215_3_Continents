@@ -1,7 +1,8 @@
-# Data layer Google Cloud deployment (Pulumi)
+# Cloud Run data infrastructure
 
-Pulumi JavaScript program (project `antagonist-data`) that owns the Google Cloud
-infrastructure for the RAG data layer:
+This stack owns the VM-backed Chroma service and ingestion job for the Cloud Run environment. The [GKE application stack](../../../infra/gke-apps/pulumi/README.md) manages the separate Chroma workload used by the public application. Verify the target environment before running ingestion or restore.
+
+## Resources
 
 - a private VPC and firewall ([network.js](network.js));
 - the Chroma vector store, the same `chromadb/chroma` image as the compose `chroma`
@@ -15,8 +16,7 @@ infrastructure for the RAG data layer:
 Deployment evidence: the `dev` stack Chroma VM was observed running on November
 11, 2026; ingest execution `antagonist-ingest-xd2v6` succeeded November 10. See
 the [cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md),
-not a fresh VM/job check. The image contains the embedding model, not the trained
-MiniLM reranker; the recorded RAG service had reranking off.
+which preserves that run's image identities and access checks.
 
 ## Access model
 

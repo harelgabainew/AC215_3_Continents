@@ -18,7 +18,7 @@ Source baseline: `1aeaaf6d5c2efc37efa9e65972a4076b472ce797`.
 | Research artifacts | Seven raw histories, manifest, profile, report and earlier parity record exist locally | Start with reproducible data already available |
 | Application | Optional statistical context after factual gates; bounded requests and strict schemas | Add a distinct report type without changing factual results |
 
-The saved pilot uses January 2000 through September 2025 observations at the November 5, 2026 data vintage. Its fitted sample has 302 observations, three selected lags, and CPI is removed. That is a recorded selection outcome, not evidence that inflation has no relationship with unemployment. See the [service guide](../../../../services/ere/README.md), [selection code](../../../../ml/src/antagonist_ml/ere/selection.py), and [saved report](../../../../artifacts/ere/martin-pilot-2026-11-06/selection/report.json).
+The saved pilot uses January 2000 through September 2025 observations at the November 5, 2026 data vintage. Its fitted sample has 302 observations, three selected lags, and CPI is removed. That is a recorded selection outcome, not evidence that inflation has no relationship with unemployment. See the [service guide](../../../../services/ere/README.md), [selection code](../../../../ml/src/antagonist_ml/ere/selection.py), and [saved report](../../ms3/evidence/ere-stage1-2026-11-06/selection-report.json).
 
 The older W5 text describing a service that never computes features applies to frozen v1. On-demand v2 now aggregates and fits data. This proposal uses the current code as its implementation baseline.
 
@@ -258,6 +258,6 @@ Repository sources used to establish the baseline and extension points:
 - [MS4 ERE proposal](PLAN_MS4.md#ere), [status record](STATUS_MS4.md), and [historical method decision](../../ms3/ere-method-decision.md).
 - [Feature policy](../../../../ml/src/antagonist_ml/ere/features.py), [selection](../../../../ml/src/antagonist_ml/ere/selection.py), [runner](../../../../ml/src/antagonist_ml/ere/runner.py), [artifact loader](../../../../ml/src/antagonist_ml/ere/artifacts.py), and [on-demand acquisition/aggregation](../../../../ml/src/antagonist_ml/ere/live.py).
 - [ERE service](../../../../services/ere/README.md), [routing handoff](../../../team/ERE_ROUTING_HANDOFF.md), [contracts](../../../../packages/contracts/src/antagonist_contracts/ere.py), and [frontend evidence component](../../../../apps/web/features/workspace/ERERelationshipEvidence.tsx).
-- [Saved pilot report](../../../../artifacts/ere/martin-pilot-2026-11-06/selection/report.json) and [history manifest](../../../../artifacts/ere/martin-pilot-2026-11-06/history/manifest.json).
+- [Saved pilot report](../../ms3/evidence/ere-stage1-2026-11-06/selection-report.json) and [history manifest](../../ms3/evidence/ere-stage1-2026-11-06/snapshot-manifest.json).
 
 Coursework sources are outside this repository, under the shared school folder: `Dynamic Modeling/Assignment 4/Assignment04_GH.ipynb`; `assignment7/Assignment07_GH.ipynb`; `assignment8/Assignment08_GH.ipynb` and `work/part_c.py`; `assignment9/Assignment09_GH.ipynb` and `work/part_a.py`; and `assignment10/Assignment10.pdf`, `Assignment10_GH.ipynb`, `work/analysis.py`, and frozen raw downloads. They provide methods and recorded examples; the implementation must carry its own required data and provenance.

@@ -1,5 +1,7 @@
 # Proposed MS4 grounding recovery implementation
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **November 30, 2026. Plan for review; implementation has not started.**
 
 Baseline: `95c8ec376568dba8a514045e1c4b651d6b41eb9b`. This proposal adds a bounded, source-linked planning step to the existing application. It targets ordinary numerical claims and compound statements in both Single claim and Discussion, while retaining the numerical verifier, retrieval service, discussion job store, existing screen layout and evidence-backed report roles.
@@ -12,7 +14,7 @@ The [MS4 deadline](https://harvard-iacs.github.io/2026-AC215/milestone4/) is Dec
 
 ## 1. Evidence and the integration boundary
 
-The [grounding investigation](../../../../experiments/harel/grounding-recovery-2026-11-29/README.md), [discussion investigation](../../../../experiments/harel/discussion-recovery-2026-11-29/README.md) and [working prototype](../../../../experiments/harel/discussion-ledger-2026-11-29/README.md) establish development evidence, not application acceptance. The prototype exercised ten discussions and 35 sources; its clarification answers were simulations. Its lexical retrieval and independent JSON store must not be mistaken for production RAG and job persistence.
+The grounding investigation (`grounding-recovery-2026-11-29/README.md`), discussion investigation (`discussion-recovery-2026-11-29/README.md`) and working prototype (`discussion-ledger-2026-11-29/README.md`) establish development evidence, not application acceptance. The prototype exercised ten discussions and 35 sources; its clarification answers were simulations. Its lexical retrieval and independent JSON store must not be mistaken for production RAG and job persistence.
 
 Current code imposes three relevant constraints:
 

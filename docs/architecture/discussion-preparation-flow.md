@@ -1,11 +1,10 @@
-# Discussion preparation: opt-in version 2
+# Discussion preparation and recovery
 
-Implemented November 30, 2026 and published to the working branch; default off for cloud rollout and not deployed by this work.
-Harel requested offline validation only. See the [implementation report](../milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md) and [deployment runbook](../../infra/runbooks/preparation-rollout.md).
+The hosted and live Compose profiles enable Discussion preparation. The capability response identifies the available actions. The worker keeps completed evidence while a user chooses whether to resolve uncertain statements.
 
 ## Contracts and flow
 
-### December 1 local correction: evidence before recovery
+### Evidence before recovery
 
 New browser requests add `evidence_first: true` to `discussion-2.0`. Pasted
 comments submit directly; author/boundary editing is optional. A missing topic
@@ -91,30 +90,18 @@ not restart that deadline. Actions are bounded to 24 per job; source context kee
 its existing limit. No edit resets paid reservations or grants another allowance.
 The default v2 generation allocation is eight preparation/topic calls plus three
 reserved report calls, within existing job/daily token and request limits. Exhaustion
-can prevent new cases after an edit; facts remain inspectable. Concurrent source
-execution is intentionally deferred to Phase 7.
+can prevent new cases after an edit; facts remain inspectable. The worker processes sources sequentially.
 
 Failed preparation, unknown context, unsupported operations and provider errors
 remain distinct from supported/refuted numerical findings. Interrupted paid work
 is not silently retried. Browser stale polls and server stale actions cannot replace
 newer evidence. Downloaded receipts include private submitted source text.
 
-The local UI restoration reuses the approved evidence cards, coverage and drawers
-for preparation results. Completed/partial Claim executions and terminal outcomes
-reopen on evidence, even with zero numerical receipts. Discussion's input and
-evidence tabs remain independently navigable once a result exists. Clarification
-remains optional when reviewing available evidence; refreshing a completed result
-does not return it to the preparation gate. See the
-[restoration record](../milestones/ms4/documents/PHASE34_UI_FLOW_RESTORATION.md) for local
-validation and remaining grounding limitations. This is not cloud rollout evidence.
+Clarification is optional once evidence is available. The browser can return directly to a saved result. The [restoration checks](../milestones/ms4/documents/PHASE34_UI_FLOW_RESTORATION.md) and [original implementation report](../milestones/ms4/documents/PHASE4_IMPLEMENTATION_REPORT.md) preserve the test conditions.
 
 ## Admission errors and daily limits
 
-Submission is admitted before any Jev, FRED or generation call. An HTTP 429 with
-`DISCUSSION_DAILY_LIMIT` means the application's shared daily submission counter
-has reached its configured allowance (normally 20); it is not a provider quota or
-permission error. Its `Retry-After` reaches the next 00:00 UTC reset. Claim
-preparation reports its equivalent limit as `DAILY_CAPACITY`.
+Before provider work, the server checks shared daily admission. `DISCUSSION_DAILY_LIMIT` and Claim's `DAILY_CAPACITY` indicate application capacity. The base job limit is 20. The [GKE stack](../../infra/gke-apps/pulumi/Pulumi.dev.yaml) selects 40. Daily retry hints point to the next 00:00 UTC boundary.
 
 `USER_JOB_LIMIT` means this owner already has an open Discussion, including one
 waiting for clarification. `DISCUSSION_CAPACITY` means all concurrent Discussion
@@ -138,15 +125,6 @@ finite validation policies still apply. API/worker fingerprints include this set
 
 ## Execution and ownership
 
-Local Discussion uses its existing SQLite worker. Local Claim has its separate
-polling entrypoint. Hosted Claim uses `/internal/preparations/run` on the same
-private Cloud Run worker and Cloud Tasks queue as Discussion. The authenticated
-reconciler scans both durable outboxes. Task payloads contain only opaque session,
-revision, work and configuration identities; the worker derives ownership from
-storage and validates Google task identity/audience before execution.
+Locally, the two workflows use separate polling workers. Hosted Claim and Discussion share the GKE worker image and task queue. The scheduler calls the authenticated reconciliation route to check both outboxes. The worker validates task identity and derives the owner from stored state. See [job execution](../../services/api/src/antagonist_api/jobs/README.md).
 
-Pulumi flags `discussionPreparationEnabled` and `claimPreparationEnabled` default
-false and require infrastructure/authentication, dispatch, an unpaused reconciler,
-reviewed hosted generation configuration and adequate timeout. API and worker
-receive matching public configuration. Packaging tests cannot verify deployed IAM,
-credentials, quota, model quality or provider latency.
+Keep API and worker configuration aligned. Bare feature flags are off by default. The [live profile](../../compose.live.yaml) and [hosted service configuration](../../services/api/pulumi/Pulumi.dev.yaml) enable both workflows. Cloud Run reconciliation is paused while the GKE scheduler serves the application.

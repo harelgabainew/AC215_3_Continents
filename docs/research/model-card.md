@@ -39,7 +39,7 @@ The [early raw-text golden evaluation](evaluation-report.md#october-18-joint-rev
 is an archived pre-integration baseline: one correct decided claim and 173
 interpretation abstentions across 174 original sentences. Later
 [compositional integration](../../golden_dataset/integration-report-2026-10-18.md)
-recorded 163/174; the [October 20 check](../../README.md#latest-command-check-october-20-2026)
+recorded 163/174; the [October 20 check](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/README.md#historical-command-check-october-20-2026)
 recorded 159/174 with four HTTP 503 errors. These measure reused full-pipeline
 coverage, not reranker top-1 accuracy or untouched generalization. The selected
 runtime weights remained unchanged through those application changes. A separate [locked CPU

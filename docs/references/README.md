@@ -1,14 +1,13 @@
 # References and source authority
 
-The sources below support the current documentation and MS3 planning. Technical
-sources used for the November 4 plan/audit were checked during that review; this
-index is not a claim that every external service or future SDK was tested. Recheck
-version-sensitive instructions when selecting dependencies or deploying.
+Use the [submission guide](../milestones/ms5/README.md) to match current engineering requirements to the evidence. Earlier reviews used the source versions available at the time. Recheck provider instructions before changing a deployment.
 
 ## Course and supplied feedback
 
 | Source | Use and limit |
 |---|---|
+| [Official MS5 brief](https://harvard-iacs.github.io/2026-AC215/milestone5/) | Final deliverables and evaluation criteria |
+| [MS4 design and review](../milestones/ms4/README.md) | Submission materials and the original design decisions |
 | [Official MS3 brief](https://harvard-iacs.github.io/2026-AC215/milestone3/) | Training, workflow, serving, monitoring and API obligations; deadline November 12, 10 PM ET. Product/model choices are the team's design. |
 | [Official MS2 brief](https://harvard-iacs.github.io/2026-AC215/milestone2/) | Historical milestone context; original requirement checks retain their recorded dates. |
 | [Javier's supplied technical feedback](../milestones/ms3/audit/audit-harel.md#r1-21) and [API demonstration observation](../milestones/ms3/audit/audit-harel.md#r1-22) | Harel supplied the October 28 email/grading text. The explicit written request is a short note on forecasting's contribution; the broader three-layer implementation goal is Harel's product direction. |

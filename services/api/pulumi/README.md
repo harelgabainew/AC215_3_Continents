@@ -1,34 +1,12 @@
-# API Cloud Run deployment (Pulumi)
+# API and worker deployment
 
-**Phase 6 prepared configuration:** `ereModelContext=true` requires an ERE stack
-exporting `modelContextEnabled=true`; it supplies the same flag to API/private
-workers. Default is false. The generation context default and dev candidate
-configuration are 131072; this source change has not been applied. Existing
-resources, secrets and IAM remain. See the
-[ordered rollout/rollback](../../../infra/runbooks/phase6-model-rollout.md).
+This stack publishes the application image and configures Cloud Run services. The [GKE stack](../../../infra/gke-apps/pulumi/README.md) reads their deployed digests, command and configuration to deploy the serving API and worker. Cloud Run retains separate job resources. Its reconciler is paused while GKE serves the site.
 
-**December 1 Phase 5 configuration:** optional `phase5ReportsEnabled` and
-`claimAssessmentEnabled` (both false by default) set `PHASE5_REPORTS_ENABLED` and
-`CLAIM_ASSESSMENT_ENABLED` on the API and private workers. The first requires
-Discussion infrastructure, Discussion and synthesis; the second also requires
-Claim preparation and its existing dispatch/provider prerequisites. Configuration
-tests verify matching values and rejected incomplete settings. No stack config
-was changed and no preview/apply was run for Phase 5. Dockerfiles/dependencies are
-unchanged; publish tested API/frontend images together with generated contracts.
-See the [local validation report](../../../docs/milestones/ms4/documents/PHASE5_IMPLEMENTATION_REPORT.md).
+## Application profile
 
-Optional Discussion infrastructure is documented in the
-[Discussion operations runbook](../../../infra/runbooks/discussion.md). It is
-disabled by default and adds no resources to existing stacks until explicitly
-configured. Use `npm ci && npm test` here for configuration/resource-graph checks
-with mocks; these checks require no cloud credentials and do not deploy.
-The [existing-team cloud handoff](../../../infra/runbooks/discussion-cloud-handoff.md)
-records actual backend access requirements, exact rollback identities and the
-sequence for the shared project; it does not claim that a preview or apply ran.
-Since November 29, 2026 the `dev` stack has these resources, with Discussion,
-dispatch and synthesis enabled; see the
-[deployment record](../../../docs/milestones/ms4/evidence/discussion-cloud-deploy-2026-11-29/README.md).
-To turn it off, set the switches to `false`. Never remove `discussionInfrastructure`.
+The [checked-in stack](Pulumi.dev.yaml) enables Discussion infrastructure, dispatch, synthesis, Claim and Discussion preparation, case reports, Claim assessment and ERE model context. Model context requires the [ERE stack](../../ere/pulumi/README.md) to expose compatible support. See [release order](../../../infra/runbooks/phase6-model-rollout.md).
+
+Use `npm ci` and `npm test` here for mocked resource checks. Validate the real deployment through the [release workflow](../../../infra/runbooks/ms5-release-automation.md). The [historical handoff](../../../infra/runbooks/discussion-cloud-handoff.md) describes the earlier Cloud Run cutover.
 
 The `imageDigest` setting accepts a full tested `registry/image@sha256:...`
 reference and bypasses rebuilding during promotion. Otherwise `releaseTag` and
@@ -40,11 +18,7 @@ resource removal before enabling the override; the handoff explains the required
 state-aware retention transition. A dirty-tree manifest remains necessary for
 an uncommitted build even when a Git revision label is set.
 
-Pulumi JavaScript program that deploys [services/api](../README.md) to Google Cloud Run.
-Deployment evidence: `dev` stack `/health`, `/ready` and `/analyze` checks were
-recorded November 11, 2026 in the [cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md),
-not rerun for this guide. That record identifies image digests, not source build
-commits, and the downstream cloud RAG had `RERANKER_MODE=off`.
+## Cloud Run resources
 
 `pulumi up` creates:
 
@@ -197,6 +171,6 @@ Stack files (`Pulumi.<stack>.yaml`) contain configuration and encrypted secret
 values. Commit secret values only in their Pulumi-encrypted form.
 `pulumi destroy` removes the service, secrets, service account and repository.
 
-## Phase 4 preparation switches
+## Preparation switches
 
-`discussionPreparationEnabled` and `claimPreparationEnabled` default false. Both use the existing private worker, queue, reconciler and named database. Enabled preparation requires dispatch, an unpaused reconciler and hosted generation configuration, independently of role synthesis. `discussionStandby: true` allows a paused reconciler while users are served by another copy ([infra/gke-apps](../../../infra/gke-apps/pulumi/README.md)); `dev` is a standby since December 11, 2026, and needs `discussionReconcilerPaused: false` again before users return. API and worker share flags and preparation budgets. Follow the [preview/activation/rollback runbook](../../../infra/runbooks/preparation-rollout.md); current verification is offline, with no cloud apply.
+The Pulumi defaults for `discussionPreparationEnabled` and `claimPreparationEnabled` are false. Enable each only with compatible task infrastructure and matching API and worker configuration. The [rollout guide](../../../infra/runbooks/preparation-rollout.md) distinguishes the active scheduler from standby. Earlier flag-specific measurements are in the [original stack guide](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/services/api/pulumi/README.md).

@@ -5,10 +5,14 @@ Import `antagonist_api`, never `src`
 uses `package = false`; Docker and the local development command expose
 `services/api/src` through `PYTHONPATH`.
 
+See the [API guide](../README.md) for endpoints, authorization, limits and ownership. Start in the route matching the browser's request, then follow the saved job or synchronous path.
+
 | Implemented location under `antagonist_api/` | Responsibility |
 |---|---|
 | `main.py` | Routes, deadlines/cancellation, liveness/readiness, dependency errors, sign-in dependency on ready/examples/analyze and optional CORS (`CORS_ALLOWED_ORIGINS`); health and generated schema docs remain public |
-| `auth.py` | Optional `AUTH_MODE=firebase`: verifies the Firebase ID token (RS256 against Google's cached public keys; issuer/audience `FIREBASE_PROJECT_ID`; expiry) and admits verified Google accounts under `AUTH_ACCESS_POLICY=public`, or requires `AUTH_ALLOWED_EMAILS` membership under the default `allowlist` policy; 401/403/503 with no token text in logs. Unset in Compose and tests |
+| [auth.py](antagonist_api/auth.py) | Hosted Firebase identity verification and access policy. Public sign-in still requires a valid identity for protected routes. |
+| [routes/preparations.py](antagonist_api/routes/preparations.py) and [routes/discussions.py](antagonist_api/routes/discussions.py) | Claim sessions, multi-speaker jobs and revision-aware actions |
+| [orchestration/preparation.py](antagonist_api/orchestration/preparation.py) | Preparation and review before numerical verification |
 | `extraction/jev_client.py` | Backend-only bounded Jev System One requests and validated responses |
 | `orchestration/argument_pipeline.py` | Parent context, Jev extraction, independent per-claim grounding/FRED verification and partial failures |
 | `orchestration/argument_gate.py` | Factual prerequisites for asserted relationships; no ERE/causality verdict |
@@ -23,16 +27,6 @@ uses `package = false`; Docker and the local development command expose
 | `discussion/engine.py`, `discussion/generation.py` | Source attribution/binding, all-source evidence, optional case/arbiter calls and validated reports |
 | `orchestration/verification_context.py`, `bounded_http.py` | Shared submission context, cumulative reservations, absolute deadlines and cancellable provider transport |
 
-The former single-result `analysis_pipeline.py` was retired; its historical test
-copy is under `tests/reference/`. Production imports neither that copy nor experiments.
-Remaining empty models/config/dependencies and multimodal placeholders do not
-establish additional capabilities. Discussion is implemented through the specific
-modules above; see the [API guide](../README.md),
-[argument flow](../../../docs/architecture/argument-verification-flow.md) and
-[Discussion Live flow](../../../docs/architecture/discussion-verification-flow.md).
-Shared metric mapping lives in `antagonist_contracts.ere_mapping`; the optional
-report service lives in `services/ere`. The
-[November 11 cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-documents API/RAG/ERE deployment, an authenticated factual result and an API/RAG
-log trace, with RAG reranking off. Held-out ERE evaluation, forecasting and
-trained-reranker cloud serving are not established by that record.
+The [job store](antagonist_api/jobs/README.md) persists progress. Follow the [Claim](../../../docs/architecture/claim-preparation-flow.md) or [Discussion](../../../docs/architecture/discussion-preparation-flow.md) guide to see where clarification, recovery and report generation occur. The [synchronous route](../../../docs/architecture/argument-verification-flow.md) is also available.
+
+Keep the retired [test reference](../../../tests/reference/README.md), personal experiments and golden answers outside runtime imports.

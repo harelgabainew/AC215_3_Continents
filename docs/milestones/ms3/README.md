@@ -80,8 +80,7 @@ unfilled until actual forecasting decisions and participants are recorded.
 Implemented service/stack/pipeline guides now exist; future forecasting evaluation
 documents still require their own measured evidence.
 
-The [November 3 plan](PLAN_ms3.md) remains the unchanged source for
-[Harel's completed living audit](audit/README.md), pinned there to its exact commit.
+Read the [November 3 plan at its audited commit](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/docs/milestones/ms3/PLAN_ms3.md) to follow its original [analysis pipeline](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/services/api/src/antagonist_api/orchestration/analysis_pipeline.py) and [grounding code](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/ml/src/antagonist_ml/inference/grounding.py). The local plan retains the exact bytes used for [Harel’s completed audit](audit/README.md). Both source paths have since been retired.
 The [October 23 plan](PLAN.md) remains available as the earlier planning baseline.
 No other individual audits are required. The [discussion and decision record](audit/team-discussion.md)
 is optional; its use must reflect actual discussions and decisions.

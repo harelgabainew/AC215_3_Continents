@@ -1,4 +1,6 @@
-# ERE diagnostic service
+# Economic Relationship Engine
+
+The API calls ERE after a relationship passes its factual prerequisites. The [configured API](../api/pulumi/Pulumi.dev.yaml) and [live Compose profile](../../compose.live.yaml) prioritize v3. ERE adds historical statistical context. Its output cannot reverse a completed factual result.
 
 ## Versioned multi-predictor v3
 
@@ -26,10 +28,7 @@ fits and bounded acquisition protect the service. See
 [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md) records its
 authenticated fit, missing-data refusal, revision and completed application checks.
 
-**MS4 status, November 21:** Discussion Live reuses this frozen diagnostic after
-eligible factual gates; two real-provider local discussion cases reached it.
-No new MS4 temporal/predictive improvement has been trained, evaluated or promoted.
-See [W5 and its remaining scientific work](../../docs/milestones/ms4/documents/STATUS_MS4.md).
+## Frozen report compatibility
 
 The existing v1 service loads one hash-verified report produced by the
 [offline ERE runner](../../ml/README.md#offline-ere-pilot), either locally or in
@@ -78,8 +77,8 @@ checks still apply.
 
 The report identifies the input series, aggregation frequency, vintage, fitted
 dates, transforms, lags and whether the explanatory series was retained.
-Retention does not establish a causal effect. No forecasting, holdout, data
-cache or fit cache is used. This endpoint has not been deployed to Cloud Run.
+Retention alone cannot establish a causal effect. This endpoint does not forecast, test a holdout or cache data or fits.
+cache or fit cache is used. For current service flags see [ERE deployment](pulumi/README.md).
 
 ## Run locally
 
@@ -145,8 +144,7 @@ that must be refused, and finds the request's `X-Request-ID` as ERE's
 `correlation_id` in Cloud Logging. It needs `gcloud`, the Pulumi stacks (or
 `ERE_URL`/`API_SA`), and `roles/iam.serviceAccountTokenCreator` for your user on
 the API runtime service account; it never changes IAM and prints the grant command
-if impersonation is refused. It does not exercise the API's metadata-server token
-path, which runs only inside Cloud Run.
+if impersonation is refused. This check covers the Cloud Run identity path. Verify the GKE workload independently through [hosted checks](../../infra/runbooks/ms5-release-automation.md).
 
 The `tests` Docker target includes the lightweight service, artifact, contract
 and API-client checks, including v2 fits with mocked FRED. It needs no provider credentials:
@@ -233,25 +231,6 @@ strings, caller headers, credentials or artifact paths.
 
 ## Integration boundary
 
-The upstream application must check factual prerequisites before making this
-request. A caller-supplied statement ID is correlation metadata, not evidence of
-a supported factual claim. The service cannot independently establish that gate.
-The current app commonly uses year-over-year CPI, which intentionally does not
-match this monthly-growth profile. Serving this report does not broaden those
-grounding semantics. The application now attaches compatible results to passed
-factual gates and displays them separately as Statistical context.
+The API owns the factual gate and series mapping. ERE receives a model request with correlation identifiers. It does not independently verify the speaker's claim. The frozen CPI/UNRATE profile requires the specific monthly growth measure. A year-over-year CPI claim does not satisfy it by default.
 
-`services/api/src/antagonist_api/ere_client.py` supplies a validated service
-client used by `orchestration/ere_adapter.py`. All relationships share a ten-second
-stage budget bounded by the remaining analysis deadline, with cancellation and
-response validation. Set `ERE_API_URL=http://ere:8003` on the API and start the
-`ere` Compose profile to enable it. A blank URL leaves ERE unavailable while
-factual checks continue. `AnalysisResponse` and the frontend now use 0.10.0;
-the standalone service contract remains `ere-service-1.0`.
-
-See the [integration plan](../../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) and
-[stage 1 reproduction record](../../docs/milestones/ms3/evidence/ere-stage1-2026-11-06/README.md).
-Offline contract/service tests and live HTTP checks have separate evidence; a
-working report endpoint is not held-out model validation, trained-reranker cloud
-inference or completion of all MS3 training requirements. The November 11 record
-above provides the separate cloud deployment/pipeline evidence.
+[The shared verifier](../../docs/architecture/argument-verification-flow.md) validates the response within the remaining analysis budget. A missing endpoint, unsupported profile or fit failure preserves completed calculations. See the [offline pilot](../../ml/README.md#offline-ere-pilot), [original service checks](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/services/ere/README.md) and [release evidence](../../docs/milestones/ms5/evidence/release-2026-12-12/README.md).

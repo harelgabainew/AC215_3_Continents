@@ -1,5 +1,7 @@
 # Phase 3: grounding diagnosis and real clarification
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **Prepared for Harel · November 30, 2026 · Review document, not production implementation**
 
 Baseline: `feat/ms4-frontend-cleanup`, commit `26f6b89cf8ce22f08f473eec8748c59299be50f7`.
@@ -199,7 +201,7 @@ Case 021 can retrieve real GDP and its published growth-rate series today, yet `
 
 ### Grounding recovery experiment
 
-The [November 29 grounding experiment](../../../../experiments/harel/grounding-recovery-2026-11-29/README.md) separates a source-aware interpretation proposal from deterministic compilation. Its 24 official excerpts and 18 development controls are useful regression material.
+The November 29 grounding experiment (`grounding-recovery-2026-11-29/README.md`) separates a source-aware interpretation proposal from deterministic compilation. Its 24 official excerpts and 18 development controls are useful regression material.
 
 The source-aware planner initially marked **1/24** ready. An offline diagnostic then merged probability mass for **equivalent date choices with the same period and granularity**, keeping the chosen period and other gates unchanged. That produced **10 ready, nine requiring calculation support, five labeled clarification**. This was replay analysis, not a fresh inference run or a calibrated improvement in accuracy. The source-context arm also changed retrieval inputs, so it did not isolate a pure prompt effect.
 
@@ -209,9 +211,9 @@ What to carry forward: candidate normalization before asking Jev; exact quantity
 
 ### Discussion recovery and alternative ledger
 
-The [Discussion investigation](../../../../experiments/harel/discussion-recovery-2026-11-29/README.md) exposed the same failures inside multi-source work: an ambiguous headline, overlapping compound predicates, unresolved reply references and loss of useful work when later work hit a budget boundary.
+The Discussion investigation (`discussion-recovery-2026-11-29/README.md`) exposed the same failures inside multi-source work: an ambiguous headline, overlapping compound predicates, unresolved reply references and loss of useful work when later work hit a budget boundary.
 
-The [alternative ledger](../../../../experiments/harel/discussion-ledger-2026-11-29/README.md) is the stronger implementation prototype: source-owned predicates, a proposal plus focused Jev review, execution receipts, clarification answers and dependency-aware reuse. Its final development run retained 31 predicates across ten discussions: 20 current-data verdicts, seven needing clarification, two unsupported revision assertions, one unavailable future observation and one unendorsed quotation. Simulated answers resolved the seven ambiguous predicates, resulting in 27 current-data checks. These are saved development outcomes, not a general accuracy estimate.
+The alternative ledger (`discussion-ledger-2026-11-29/README.md`) is the stronger implementation prototype: source-owned predicates, a proposal plus focused Jev review, execution receipts, clarification answers and dependency-aware reuse. Its final development run retained 31 predicates across ten discussions: 20 current-data verdicts, seven needing clarification, two unsupported revision assertions, one unavailable future observation and one unendorsed quotation. Simulated answers resolved the seven ambiguous predicates, resulting in 27 current-data checks. These are saved development outcomes, not a general accuracy estimate.
 
 In D04 the simulated answer resolved the unemployment reference and preserved four unrelated checks byte-for-byte with no new FRED requests. D06 preserved three unaffected checks. Those are useful acceptance-test designs for Phase 3.5.
 

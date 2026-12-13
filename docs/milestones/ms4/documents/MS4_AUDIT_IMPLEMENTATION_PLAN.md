@@ -1,5 +1,7 @@
 # MS4 product and reliability implementation plan
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **November 30, 2026 · Detailed proposal for Harel's review. Implementation is not authorized by this document.**
 
 **Baseline:** local `main` at `95c8ec376568dba8a514045e1c4b651d6b41eb9b`.  
@@ -25,7 +27,7 @@ Every **recommended default** below is a proposal Harel can change. A decision m
 | [Original MS4 plan](PLAN_MS4.md) | Preserve the course requirements and existing work. This is a proposed audit-driven execution layer, not a declaration that old tasks are complete. |
 | [Grounding recovery proposal](GROUNDING_RECOVERY_IMPLEMENTATION_PLAN.md) | Retain bounded planning, exact attribution, typed compilation and independent facts. This proposal **replaces its proposed limits** of unchanged layout and edit/recheck-only recovery with input-page clarification and revision-aware continuation. Its five-generation-call estimate is insufficient for import plus repeated clarification. |
 | [Dynamic-modeling plan](ERE_DYNAMIC_MODELING_PLAN.md) and [review](ERE_DYNAMIC_MODELING_REVIEW.md) | Preserve as scientific workstreams. Neither becomes an implemented forecasting or causality capability through UI work. |
-| [Grounding](../../../../experiments/harel/grounding-recovery-2026-11-29/README.md), [Discussion](../../../../experiments/harel/discussion-recovery-2026-11-29/README.md), [ledger experiments](../../../../experiments/harel/discussion-ledger-2026-11-29/README.md) | Reuse development cases and lessons. Implement production-owned code; never import experimental stores, golden answers or experiment modules into the application. |
+| Grounding (`grounding-recovery-2026-11-29/README.md`), Discussion (`discussion-recovery-2026-11-29/README.md`), ledger experiments (`discussion-ledger-2026-11-29/README.md`) | Reuse development cases and lessons. Implement production-owned code; never import experimental stores, golden answers or experiment modules into the application. |
 | Completed MS3/MS4 audits and November 30 findings | Preserve as dated evidence. Do not rewrite observations to make them agree with this proposal. |
 
 ## 1. Product outcome and boundaries

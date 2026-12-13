@@ -1,23 +1,21 @@
-# Developer and validation commands
+# Repository tools
 
-MS5 release helpers: `wait_release_deployments.py` carries changes forward from
-the last successful GKE release, dispatches missing current-main dependencies,
-and waits for exact-commit CI and
-applicable Cloud Run deploys; `run_reranker_pipeline.py` submits/resumes the deployed
-full Vertex specification; `sync_gke_reranker.py` verifies confirmed publication
-and the actual loaded GKE model. See the [runbook](../infra/runbooks/ms5-release-automation.md).
+Use the [justfile](../justfile) for ordinary tasks. Run scripts from the repository root under their component's locked environment. Provider-backed tools can incur usage. Check their documented inputs and outputs before running them.
 
-`check_live_compose.py` renders the full local provider profile with placeholder
-credentials, checks its service/feature/credential-mount/port boundaries, and
-performs no provider calls. Run `just check-live-compose`; full CI runs it too.
+## Setup and release tools
 
-Phase 5 adds `review_phase5_offline.py` for controlled case/coverage review and
-`evaluate_phase5_live.py` for explicitly opted-in, bounded local API/provider
-validation. The latter requires `--allow-live`, a budget ledger and a new output
-directory; it does not replace independent evaluation. Preserve ledger history,
-avoid ordinary workers competing with its operator, and restore them afterward.
-See the [Option A validation record](../docs/milestones/ms4/documents/PHASE5_OPTION_A_IMPLEMENTATION.md)
-for the exact scope, observed failures and remaining limits.
+| Entry point | Responsibility |
+| --- | --- |
+| `start_app.py` and `offline_compose.py` | Select the offline demo or the explicitly requested local provider profile |
+| `check_live_compose.py` | Render the full provider profile with placeholders and validate its configuration |
+| `test_lanes.py` and `test_e2e.py` | Check test registration and run the browser/integration stacks |
+| `run_backend_coverage.py` and `combine_backend_coverage.py` | Collect compatible reports and enforce the backend floor |
+| `check_data_integrity.py` | Check registered inputs and detect extra, missing or changed data |
+| `require_release_ci.py` and `wait_release_deployments.py` | Gate deployments on current main, CI and required upstream releases |
+| `run_reranker_pipeline.py` and `sync_gke_reranker.py` | Launch training and reconcile a confirmed model publication |
+| `post_deploy_smoke.py` | Run configured service probes after deployment |
+
+## Evaluation and reproducibility
 
 Run commands from the repository root. Python commands that import project
 packages use `uv run --project services/api --locked python scripts/<name>.py`,
@@ -63,44 +61,13 @@ That date reproduces the documented comparison context; choose and record the
 intended context for a new evaluation. See the [golden evaluation guide](../golden_dataset/README.md#evaluate-the-live-application-without-changing-labels)
 for prerequisites and score meanings.
 The evaluator now calls the production Jev argument path; its October parser
-scores remain historical, not current accuracy. Multiple/uncertain statements or
-links abstain rather than being graded as one decided sentence.
+scores describe the old parser. It abstains on multiple or uncertain statements or links that cannot be evaluated as a single sentence.
 
-The standard HTTP smoke/evaluation helpers do not attach Firebase user tokens
-or Cloud Run identity tokens. Their default URLs target local unauthenticated
-Compose services, not the protected hosted deployment. For cloud checks use the
-component testers and their authentication prerequisites; the
-[November 11 cloud record](../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-records executed checks separately. No smoke command alone establishes a result.
+## Preparation tools
 
-Live smoke scripts can save recorded evidence with `--output`. Such files are
-test records, never application fallback data. The unused MS2 exporter and retired
-parser smokes are preserved through [the archive](../archive/README.md).
-The offline ERE snapshot/select entrypoint is a package
-module, `antagonist_ml.ere.runner`, rather than a top-level script; its
-[locked commands](../ml/README.md#offline-ere-pilot) use `--project ml --extra ere`.
-Snapshot acquisition needs FRED access; selection consumes a hash-checked local
-snapshot without network access. Choose fresh output directories for immutable
-runs. Do not use the API environment for these scientific dependencies.
+`freeze_preparation_evaluation.py` reads the original diagnosis evidence and protects existing freezes. `generate_preparation_fixtures.py` and `generate_discussion_preparation_fixtures.py` author controlled test material. Treat generated fixtures as reviewed inputs.
 
-The [ERE integration plan](../docs/milestones/ms3/ERE_INTEGRATION_PLAN.md) still
-describes remaining held-out evaluation and forecasting work. The offline command
-prepares the bundle; the optional report service and application adapter expose
-compatible diagnostics. See the [stage 3 record](../docs/milestones/ms3/evidence/ere-stage3-2026-11-06/README.md)
-for application validation and the earlier stage records for their original scope.
-The implemented [Vertex AI wrapper](../services/ere/vertexpipeline/README.md)
-now runs snapshot → select → validate and writes candidate bundles to Cloud
-Storage; promotion to the report service is a separate `bundleRun` setting.
-November 11 evidence records one successful pipeline and deployment, not
-held-out ERE quality or trained-reranker cloud inference (`RERANKER_MODE=off`).
-
-The reranker helpers use only Python's standard library. Checkpoint export is a
-separate `antagonist_ml.training.export_reranker` module. See the
-[reranker report](../docs/milestones/ms2/reranker-active.md)
-for exact commands, required local files and before/after ordering.
-
-MS2 parser-specific smokes are retired; originals are linked from the archive.
-`evaluate_baseline.py` explicitly evaluates the test-only MS2 reference grounder.
+`evaluate_preparation_live.py`, `evaluate_preparation_integrated.py` and `evaluate_preparation_legacy_baselines.py` are explicit evaluation entry points. The last targets the original application image. The absence of a Python importer is expected for a command-line tool. Keep original admission and provider budgets associated with their own runs.
 
 ## Discussion trace export and runtime artifact boundary
 

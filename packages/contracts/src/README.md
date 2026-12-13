@@ -1,18 +1,12 @@
-# Contract source package
+# Python contract package
 
-`antagonist_contracts` is an installed Python package with a `src/` layout
-([D08](../../../docs/decisions/D08-python-package-naming.md)). Import the package
-name, never `src`.
+Import `antagonist_contracts` from the installed component environment. The [package layout decision](../../../docs/decisions/D08-python-package-naming.md) explains the `src/` structure.
 
-`antagonist_contracts/models.py` is the executable analysis-contract authority
-(version `0.10.0`); it incorporates source-linked argument types from
-`argument.py`, standalone/attached diagnostic types from `ere.py`, and the pure
-exact-profile mapping in `ere_mapping.py`. The standalone ERE envelopes remain
-`ere-service-1.0`; a completed diagnostic is context, not a relationship verdict.
-`__init__.py` exports them, and leaf modules such as `analyze_request.py`,
-`claim_spec.py` and `analysis_response.py` provide focused re-exports.
-`snapshot_manifest.py` remains a comment-only future scaffold; it is not an
-implemented snapshot contract.
+| Boundary | Source |
+| --- | --- |
+| Analysis request, evidence and result | [models.py](antagonist_contracts/models.py) and [argument.py](antagonist_contracts/argument.py) |
+| Claim session, answers and assessment | [preparation.py](antagonist_contracts/preparation.py) and [assessment.py](antagonist_contracts/assessment.py) |
+| Discussion, roles and source review | [discussion.py](antagonist_contracts/discussion.py), [cases.py](antagonist_contracts/cases.py) and [discussion_preparation.py](antagonist_contracts/discussion_preparation.py) |
+| Statistical context | [ere.py](antagonist_contracts/ere.py), [ere_model.py](antagonist_contracts/ere_model.py) and the [model mapping](antagonist_contracts/ere_model_mapping.py) |
 
-Use the [contract update workflow](../README.md) when changing models, JSON
-schema exports, generated frontend types or runtime validation.
+The [public package](antagonist_contracts/__init__.py) and focused import modules preserve existing import paths. `provenance.py` and `snapshot_manifest.py` contain planning comments only. Use the [contract workflow](../README.md) for changes to models, schemas, client types or runtime checks.

@@ -1,11 +1,6 @@
-# GKE foundation stack
+# GKE foundation
 
-**Status: phase 1 of the GKE side-by-side copy, proposed December 11, 2026.**
-This stack is not part of the live application. The Cloud Run services remain the
-production path; see the [current architecture](../../../docs/architecture/current-technical-architecture.md).
-
-Pulumi project `antagonist-gke`, stack `dev`. It creates the foundation for a second,
-side-by-side copy of the backend on GKE Autopilot:
+Pulumi project `antagonist-gke` provisions the Autopilot cluster that serves the hosted application. The manual [foundation workflow](../../../.github/workflows/deploy-gke.yml) manages the network, cluster and namespace. The [application stack](../../gke-apps/pulumi/README.md) handles ordinary releases.
 
 | Resource | Name |
 | --- | --- |
@@ -16,17 +11,9 @@ side-by-side copy of the backend on GKE Autopilot:
 | Autopilot cluster | `antagonist-gke`, regional `us-central1`, private nodes, Regular channel, upgrades Saturday and Sunday 06:00 to 12:00 UTC |
 | Namespace | `antagonist` |
 
-## Isolation from production
+## Network boundary
 
-- Only new resources. The stack reads no other stack and changes nothing in
-  `antagonist-data-2`, the Chroma VM, Cloud Run or their service accounts.
-- The cluster has its own VPC, so Cloud NAT serves GKE only and GKE pods cannot
-  reach the production Chroma VM.
-- Grants are added members (`IAMMember`, `RepositoryIamMember`); no policy or
-  binding is replaced.
-- The only API declared is `container.googleapis.com`, with `disableOnDestroy: false`,
-  so `pulumi destroy` never disables an API that production uses.
-- `tests/index.test.js` checks each of these rules offline.
+The cluster has its own VPC and Cloud NAT. The GKE application uses an in-cluster Chroma service. The Cloud Run data network and VM have separate ownership. IAM membership changes are additive. The foundation test suite checks the resource graph without cloud credentials.
 
 ## Deploy
 
@@ -49,20 +36,6 @@ $(pulumi stack output credentialsCommand)
 kubectl get ns antagonist
 ```
 
-Phase 1 checks:
+## Cost and retirement
 
-```sh
-# Outbound internet through Cloud NAT
-kubectl run nat-check -n antagonist --rm -it --restart=Never \
-  --image=curlimages/curl -- curl -sI https://api.stlouisfed.org
-```
-
-The `kubeconfig` output calls `gke-gcloud-auth-plugin` and holds no credentials.
-The Pulumi Kubernetes provider uses a short-lived access token fetched on each run.
-
-## Cost and teardown
-
-The free tier's monthly credit covers one Autopilot cluster's management fee per
-billing account. With no workloads, the remaining costs are Cloud NAT and its
-address. Remove everything with `pulumi destroy`; the cluster has
-`deletionProtection: false`.
+Use the [release evidence](../../../docs/milestones/ms5/evidence/release-2026-12-12/README.md) for recorded costs and measurement limits. The cluster is on the hosted request path. Retiring it requires a traffic transition, review of outstanding jobs and retention decisions for the application data first. Inspect the Pulumi preview for each stack in dependency order. Local `just teardown` stops Compose only.

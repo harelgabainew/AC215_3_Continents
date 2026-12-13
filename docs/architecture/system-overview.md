@@ -1,107 +1,99 @@
 # System overview
 
-Current code and checked-in deployment topology, December 12, 2026. This page
-describes the application; it is not a new cloud availability or model-quality
-measurement. Detailed and historical records remain in the
-[technical architecture](current-technical-architecture.md).
+The [technical architecture](current-technical-architecture.md) describes the service boundaries. The diagrams show the configured hosted path and the steps that create a result. [Release evidence](../milestones/ms5/README.md) records individual checks.
 
 ## Hosted deployment
 
 ```mermaid
 flowchart TD
-    User[Browser] --> Web[Firebase Hosting: React UI]
-    User --> Auth[Firebase Google sign-in]
-    Web -->|Bearer token and HTTPS| Gateway[GKE HTTPS gateway]
-    Gateway --> API[FastAPI: identity, limits, job admission]
-    API --> Store[(Firestore: owner-scoped jobs and reports)]
+    User[Browser] -->|Load web app| Web[Firebase Hosting]
+    User -->|Google sign-in| Auth[Firebase Authentication]
+    User -->|HTTPS and ID token| Gateway[GKE Gateway]
+    Gateway -->|Public API routes| API[FastAPI]
+    API --> Store[(Firestore jobs and reports)]
     API --> Queue[Cloud Tasks]
-    Queue --> Worker[Private discussion worker]
+    Queue -->|OIDC task| Gateway
+    Scheduler[Cloud Scheduler] -->|OIDC reconciliation| Gateway
+    Gateway -->|Internal routes| Worker[Worker checks service identity]
     Worker --> Store
-    API --> Pipeline[Shared argument and preparation pipeline]
-    Worker --> Pipeline
-    Pipeline --> Jev[Jev: extraction and typed interpretation]
-    Pipeline --> RAG[RAG: retrieval and active reranking]
-    RAG --> Chroma[(Chroma metadata index)]
+    Worker --> Queue
+    Worker --> Pipeline[Shared verifier and report generation]
+    API -->|Direct analysis| Pipeline
+    Pipeline --> Jev[Jev]
+    Pipeline --> RAG[RAG with active reranking]
+    RAG --> Chroma[(Chroma metadata)]
     Pipeline --> FRED[FRED observations]
-    Pipeline --> ERE[ERE statistical context after factual gates]
-    Pipeline --> Vertex[Vertex Gemini: evidence-grounded reports]
-    Train[Vertex training and release gate] --> Models[(GCS model release)]
+    Pipeline --> ERE[ERE statistical service]
+    ERE -->|Model history| FRED
+    Pipeline --> Vertex[Gemini on Vertex AI]
+    Train[Vertex training and release gate] --> Models[(Published GCS release)]
     Models --> RAG
-    CI[GitHub CI and Pulumi release] --> Gateway
-    CloudRun[Cloud Run image and configuration source] --> CI
 ```
 
-API, worker, RAG, ERE and Chroma run in GKE. Cloud Run services remain the image
-and configuration source for the release workflow. See
-[release automation](../../infra/runbooks/ms5-release-automation.md) and
-[monitoring](../../infra/runbooks/gke-alerts.md). Authentication, rate limits and
-owner checks are enforced by the API; cloud history payloads live in Firestore.
+The API, worker, RAG, Chroma and ERE run on GKE. The [Pulumi release](../../infra/runbooks/ms5-release-automation.md) reads service images and configuration from Cloud Run. The browser keeps an account- and API-specific list of saved IDs. The server authorizes every job read.
 
 ## Claim and Discussion request flow
 
 ```mermaid
 sequenceDiagram
     actor User
-    participant UI
-    participant API as API / durable worker
+    participant UI as Web app
+    participant API
+    participant Store as Firestore
+    participant Queue as Cloud Tasks
+    participant Worker
     participant Jev
     participant RAG
-    participant Verify as Deterministic verifier
     participant FRED
     participant ERE
-    participant Reports as Vertex report generator
-    participant Store as Job store
+    participant Reports as Vertex AI
     User->>UI: Submit Claim or Discussion
-    UI->>API: Authenticated request and idempotency key
-    API->>API: Validate ownership, limits and input
-    API->>Store: Persist source text and job state
-    loop Each source contribution
-        API->>Jev: Extract source-owned statements and interpretation
-        loop Each eligible factual subclaim
-            API->>RAG: Retrieve indicator metadata candidates
-            API->>Jev: Resolve typed fields with bounded evidence
-            alt Supported interpretation and sufficient confidence
-                API->>Verify: Typed calculation and series selection
-                Verify->>FRED: Fetch dated observations
-                FRED-->>Verify: Source observations
-                Verify-->>API: Verdict and calculation receipt
-                opt Passed factual gates and eligible statistical request
-                    API->>ERE: Source-owned quantities and model request
-                    ERE-->>API: Statistical context or explicit unavailability
-                end
-            else Ambiguous or unsupported interpretation
-                API->>API: Preserve unresolved or abstained result
+    UI->>API: ID token, request and idempotency key
+    API->>API: Check owner, request and limits
+    API->>Store: Save input, state and pending work
+    API-->>UI: Session or job ID
+    API->>Queue: Dispatch work
+    Queue->>Worker: Authenticated task via gateway
+    loop Claim or each Discussion source
+        opt Discussion
+            Worker->>Jev: Classify stance, ownership and relevance
+        end
+        Worker->>Jev: Extract statements and relationships
+        loop Each eligible factual statement
+            Worker->>RAG: Retrieve indicator metadata
+            Worker->>Jev: Resolve typed interpretation
+            alt Supported interpretation
+                Worker->>FRED: Fetch required observations
+                Worker->>Worker: Calculate and record verdict
+            else Ambiguous or unsupported
+                Worker->>Worker: Record unresolved result
             end
         end
+        opt Passed factual gate and eligible relationship
+            Worker->>ERE: Request statistical context
+            ERE-->>Worker: Fit or explicit limitation
+        end
+        Worker->>Store: Save completed evidence
     end
-    API-->>UI: Facts, progress and unresolved items
-    opt User supplies optional clarification
-        UI->>API: One recovery round
-        API->>API: Preserve completed facts and resolve eligible gaps
+    UI->>API: Poll owner-scoped state
+    API-->>UI: Evidence and open questions
+    opt One recovery round
+        UI->>API: Submit clarification
+        API->>Queue: Schedule eligible recovery
+        Queue->>Worker: Resume from saved evidence
     end
-    API->>Reports: Bounded evidence for assessment or Support, Oppose and Arbiter
-    Reports-->>API: Cited reports or recorded generation failure
-    API->>Store: Persist results and terminal state
-    UI->>API: Poll or reload owner-scoped job
-    API-->>UI: Saved evidence, reports and limitations
+    opt Enabled and requested report stages
+        Worker->>Reports: Claim assessment or Discussion cases and arbiter
+        Reports-->>Worker: Candidate reports
+        Worker->>Store: Save validated results or reasons for failure
+    end
+    UI->>API: Reopen or poll
+    API->>Store: Read authorized result
+    API-->>UI: Available reports, facts and limitations
 ```
 
-Normative or out-of-scope statements do not become numerical facts merely because
-they are submitted. Retrieval rank is not a truth probability. ERE provides
-in-sample statistical context, not causal evidence. Report failure or ERE failure
-does not reverse completed deterministic checks. Partial and abstained outcomes
-remain visible. Exact routing and recovery semantics are in
-[argument verification](argument-verification-flow.md) and
-[Discussion verification](discussion-verification-flow.md).
+The sequence groups the separate stage dispatches. Users can cancel active work. The worker preserves completed factual receipts if an optional model or report fails. See [job execution](../../services/api/src/antagonist_api/jobs/README.md) for leases, dispatch recovery and budgets.
 
-## Local modes and diagram history
+## Local execution
 
-`just up` selects the internal-network fixture API and actual UI, with SQLite
-history and bundled receipts. It performs no live Jev, FRED, RAG-model or Vertex
-calls. `just up-live` selects the complete provider-backed Compose profile.
-Both use named volumes; `just teardown` preserves them.
-
-The [MS4 application design](../milestones/ms4/application-design/README.md)
-includes the submitted architecture, data flow and runtime sequence. Those
-diagrams retain their original Cloud Run topology and date; this GKE overview is
-the current entry point. Historical diagram content is not silently rewritten.
+`just up` uses SQLite, local workers and recorded examples. `just up-live` selects the provider-backed Compose stack. The [MS4 design](../milestones/ms4/application-design/README.md) preserves the earlier Cloud Run deployment.

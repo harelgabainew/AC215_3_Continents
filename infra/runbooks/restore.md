@@ -1,25 +1,10 @@
 # Index and model recovery
 
-The repository stores pinned metadata, policies, code and training evidence.
-Chroma vectors, downloaded encoders and trained model artifacts are generated
-state. Normal live analysis does not persist observation histories. Chroma now
-has a DVC-managed backup in private Google Cloud Storage; encoder and reranker
-weights are restored separately.
+The [inventory](../../docs/data-inventory.md) separates metadata, Chroma vectors, numerical observations, model releases and validation data. Identify the target environment before restoring anything. A local Compose volume, the Cloud Run data stack and the GKE persistent volume are separate stores.
 
-The [November 4 inventory](../../docs/data-inventory.md) distinguishes the historical
-pointer below from the stopped local volume inspected then and prepared data versions.
-The [data guide](../../data/README.md) explains Git source-data integrity checks.
-Harel's November 4 inspection lacked ADC, so authenticated GCS recovery was
-unverified there. Do not treat that inspection or the October rehearsal as
-current access evidence.
+For GKE index recovery, use [ingestion and readiness](../gke-apps/pulumi/README.md#ingestion-and-recovery). For a published reranker, verify the confirmed manifest and use [model recovery](ms5-release-automation.md#recovery-and-evidence). For ERE, identify the specific bundle and follow the [promotion procedure](../../services/ere/pulumi/README.md#deploy-and-promote).
 
-**November 12 scope note:** the [November 11 cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-records a separate ERE pipeline bundle in GCS and a serving bundle-load event.
-It does not establish publication or independent restore of the prepared DVC
-index/model/history candidates, or recovery of the original November 6 pilot.
-Cloud ERE promotion/rollback is implemented in the
-[ERE stack guide](../../services/ere/pulumi/README.md#deploy-and-promote);
-it is not the DVC procedure below.
+The [earlier restoration notes](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/infra/runbooks/restore.md) preserve the original access limitations. A checked-in pointer cannot establish that remote data can be downloaded with a particular account.
 
 ## DVC setup and access
 

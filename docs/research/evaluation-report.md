@@ -18,7 +18,7 @@ latest implemented coverage. Preserve it and its original responses.
 | Recorded run | Result | Interpretation |
 |---|---|---|
 | [October 18 compositional integration](../../golden_dataset/integration-report-2026-10-18.md) | 163/174 exact label matches (93.68%); zero request errors | Reviewed grounding/verification extensions exercised through the real stack; unchanged MiniLM weights |
-| [October 20 command check](../../README.md#latest-command-check-october-20-2026) | 159/174 (91.38%); four HTTP 503 errors | Later provider/realtime behavior affected the run; remaining label/eligibility mismatches persist |
+| [October 20 command check](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/README.md#historical-command-check-october-20-2026) | 159/174 (91.38%); four HTTP 503 errors | Later provider/realtime behavior affected the run; remaining label/eligibility mismatches persist |
 
 These are different dated executions on reused team-authored claims, not fresh
 measurements or independent generalization estimates. Improved application

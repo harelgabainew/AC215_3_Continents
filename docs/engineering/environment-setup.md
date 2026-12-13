@@ -1,27 +1,8 @@
-# Environment setup
+# Development environment
 
-Use Docker Desktop with Linux containers for the complete stack and reproducible
-checks. The current images use Python 3.13 for the API/ML, Python 3.14 for RAG, and
-Node 22.23.3 for the frontend build. Python dependencies use the committed uv locks;
-frontend dependencies use `apps/web/package-lock.json` and `npm ci`. See the
-component Dockerfiles for exact pinned image versions/digests.
+Use Docker with Linux containers and Compose, uv and just from the repository root. The service-specific lockfiles select dependencies. The frontend uses the checked-in npm lockfile. For a quick demonstration, follow the [offline guide](../../demo/offline/README.md). For live inputs, follow [provider setup](../../infra/runbooks/startup.md).
 
-**Current setup · reconciled December 12, 2026.** Dated host/test
-findings below remain historical validation, not tests rerun by this documentation
-pass. Jev runs from the API environment. ERE has a locked scientific extra in
-`ml`, a lightweight serving project in `services/ere`, and an isolated KFP project
-in `services/ere/vertexpipeline`. They are not installed into one shared environment.
-
-The [cloud stack guides](../../infra/README.md#cloud-operations) cover the
-implemented Pulumi deployment, Firebase sign-in, private service identity and
-Vertex ERE snapshot/select/validate workflow. The
-[November 11 evidence](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-records cloud execution, not a fresh check: cloud RAG had reranking off, and the
-pipeline was in-sample ERE selection, not MiniLM training or held-out forecasting.
-That November snapshot does not describe today's deployment. Use the
-[current architecture](../architecture/current-technical-architecture.md) and
-[release runbook](../../infra/runbooks/ms5-release-automation.md) for current
-training, model publication and GKE behavior.
+The [component map](../architecture/README.md) explains how requests move through the services. The [cloud release](../../infra/runbooks/ms5-release-automation.md) is separate from a developer's Compose stack.
 
 ## Complete local stack
 
@@ -34,13 +15,7 @@ For real provider calls, configure the ignored `.env`, Jev/FRED access, Vertex A
 and the released reranker as described in the
 [startup runbook](../../infra/runbooks/startup.md), then run `just up-live`.
 
-The optional root [justfile](../../justfile) wraps these commands: `just up`,
-`just status`, `just test`, `just smoke`, and `just down`. `just test` runs every
-offline backend test lane in Docker (API, RAG, ML, ML ERE, ERE service and ERE
-pipeline steps; the Compose test services have no network) and then builds the
-frontend. Use `just --dry-run up` to inspect the startup command. Compose remains the runtime, and uv/npm remain the
-dependency managers. Installation instructions are in the
-[root README](../../README.md#setup-and-installation).
+Use `just status`, `just smoke` and `just teardown` for the offline stack. Append `live` to select the live stack. The [justfile](../../justfile) invokes the component tools. Inspect a recipe with `just --dry-run up` before starting it.
 
 ## Frontend development
 
@@ -79,9 +54,6 @@ For Python changes, use `uv run --project services/api --locked ...` (or the
 relevant ML/RAG project) instead of an unrelated global environment. Contract
 changes also require [schema and frontend type regeneration](../../packages/contracts/README.md).
 
-Local validation does not replace the planned independent setup rehearsal on
-another machine.
-
 ## Lint and the full offline check
 
 Python lint uses the root `ruff.toml`, which CI also reads. Only `ruff check` is
@@ -97,21 +69,13 @@ uvx ruff@0.17.6 check .
 lane or to two. `just test-infra` runs the Pulumi program tests, which need Node and
 no cloud credentials. Run them in Linux/WSL for CI parity; the ERE bundle test
 creates a symlink, which requires additional privileges on native Windows.
-Before opening a pull request, `just check-all` (or
-`make check-all`) runs lint, the lane check, `just test` and the Pulumi tests: the
-offline checks CI runs, not the browser, integration, security, data-integrity or live checks. The
-[test guide](../../tests/README.md) lists each check and its evidence limits.
+
+`just check-all` runs lint, test-lane validation, live Compose configuration checks, the six backend lanes, web checks and the mocked Pulumi suites. See the [test guide](../../tests/README.md) for separate training, browser, integration, data, security and provider checks.
 
 ## Python environment boundaries and training
 
-Use the component projects: `services/api`, `services/rag_api`, `services/ere`,
-`services/ere/vertexpipeline`, `ml`, and
-`experiments/harel/semantic-grounding-2026-10` for the selected reranker's CPU
-training. Each has its own checked-in `uv.lock`; use `uv sync --project <path>
---locked` or `uv run --project <path> --locked ...`. The empty root
-`pyproject.toml` placeholder was removed. There is no root installation or
-single shared environment: the API/ML/training use Python 3.13, while RAG uses
-Python 3.14. ERE serving and pipeline compilation also use Python 3.13.
+Use `uv sync --project <path> --locked` or `uv run --project <path> --locked ...` with the component's lockfile. The API, ML, ERE service and ERE pipeline use Python 3.13. RAG uses Python 3.14. See [training workspaces](../../experiments/README.md) for the separate frozen recipe and Vertex publication pipeline.
+
 Contracts are a library locked by consuming projects, not another
 runtime service. The frontend uses npm and its own lockfile.
 

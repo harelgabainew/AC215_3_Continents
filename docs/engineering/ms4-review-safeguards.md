@@ -1,9 +1,8 @@
-# Milestone 4 review safeguards
+# Routing, access and saved reports
 
-Maintained December 12, 2026. The initial changes reached GKE in
-[release c502e05c](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49010767545).
-The [closure report](../milestones/ms5/MS4_REVIEW_CLOSURE_2026-12-12.md) preserves
-the preceding local checks and its then-unresolved deployment permission limit.
+Use these checks when changing confidence controls, authentication, rate limits or report fields. The [test guide](../../tests/README.md) separates offline checks from the [recorded hosted runs](../milestones/ms5/README.md).
+
+The initial changes reached GKE in [release c502e05c](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49010767545). The [original review](../milestones/ms5/MS4_REVIEW_CLOSURE_2026-12-12.md) preserves the earlier local checks and the permission limit at that time.
 
 ## Confidence and routing
 

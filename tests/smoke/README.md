@@ -1,11 +1,12 @@
 # Local stack smoke checks
 
-`test_services_start.py` is an executable, opt-in live check of the running local
-Compose stack (it was a comment-only scaffold in earlier revisions). Start the stack,
-then opt in:
+Use `just up` followed by `just smoke` for the credential-free fixture path. This exercises recorded inputs. To run real provider checks, configure [live startup](../../infra/runbooks/startup.md), then use `just up-live` and `just smoke live`. Live checks can consume provider quota.
+
+## Optional HTTP service suite
+
+Run [the service checks](test_services_start.py) separately against the running local live stack.
 
 ```powershell
-docker compose up --build -d
 $env:ANTAGONIST_LIVE_TESTS = '1'
 uv run --project services/api --locked python -m pytest -q tests/smoke
 Remove-Item Env:ANTAGONIST_LIVE_TESTS
@@ -20,19 +21,6 @@ when `ANTAGONIST_ERE_URL` is set, and that responses contain no configured secre
 values. Addresses default to the Compose host ports and can be overridden with
 `ANTAGONIST_BASE_URL`, `ANTAGONIST_API_URL` and `ANTAGONIST_RAG_URL`. It sends no
 Firebase or service authorization header, so it is for an unauthenticated local
-stack, not the hosted service. It is not a clean-checkout acceptance rehearsal:
-starting containers with `make run` alone is not an acceptance result either.
+stack. See [the live end-to-end guide](../e2e/README.md) for a request through the browser-facing proxy.
 
-Checks of the deployed dev services are separate: `scripts/post_deploy_smoke.py`, run
-by the `smoke` jobs in the deploy workflows (see the
-[post-deploy smoke section](../README.md#post-deploy-smoke-checks)).
-
-The executable live checks are in [scripts](../../scripts/README.md), including
-`smoke_test.py` and `smoke_arguments.py`. The [startup runbook](../../infra/runbooks/startup.md)
-distinguishes process health, completed ingestion and full API readiness;
-`just smoke` runs the existing live smoke script.
-
-The [recovery runbook](../../infra/runbooks/restore.md) records the limits of the
-dated index restore rehearsal. A new independent full-stack setup and a dedicated
-secret-sentinel rehearsal are not established by this smoke test. Record actual
-results when those checks are performed.
+[Deployment checks](../README.md#post-deploy-smoke-checks) run against different services and identities. Verify saved jobs and authenticated access separately.

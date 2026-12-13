@@ -1,21 +1,11 @@
-# Product documentation
+# Product guide
 
-The [root README](../../README.md#architecture) describes the
-implemented product. [UI decisions](ui-decisions.md) records the live/demo boundary
-and durable interface choices; the [SRS](../SRS.md) tracks requirements and phase.
+Use [the walkthrough](../PROJECT_GUIDE.md) to try an example. [UI decisions](ui-decisions.md) explains what the user can infer from each view. The [requirements](../SRS.md) connect that behavior to implementation and checks.
 
-Claim and Discussion use Jev extraction, independent factual checks, bounded
-evidence and optional ERE statistical context. Claim assessments and Discussion
-Support, Refute and Arbiter reports are implemented. See the
-[current architecture](../architecture/current-technical-architecture.md) for
-the Firebase/GKE deployment and active cloud reranking, and the
-[MS5 evidence](../milestones/ms5/README.md) for dated verification and remaining
-limits. The [November 11 record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-and [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md) preserve earlier behavior and
-planning; they do not supersede current implementation. Model-quality acceptance
-remains separate from passing software tests.
+| Task | Design | Implementation |
+| --- | --- | --- |
+| Check a person's argument | [Claim flow](../architecture/claim-verification-flow.md) | [Web workspace](../../apps/web/README.md) |
+| Compare speakers | [Discussion flow](../architecture/discussion-verification-flow.md) | [API jobs](../../services/api/src/antagonist_api/jobs/README.md) |
+| Interpret evidence | [Facts and statistical context](../architecture/argument-verification-flow.md) | [Response contracts](../../packages/contracts/README.md) |
 
-The original Evidence Forum prototypes are historical external references under the
-[archive policy](../archive/README.md). They are not automatically approved current
-specifications. Keep changes to product meaning in the plan/requirements and
-accepted UI decisions; keep implementation details in component guides.
+Use the [release guide](../milestones/ms5/README.md) to see which paths have been exercised. Earlier Evidence Forum prototypes are retained as [design history](../archive/README.md).

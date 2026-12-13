@@ -1,19 +1,16 @@
 # Milestone 4
 
-**December 3 update:** [Main/MS4 synchronization, changes and tests](documents/MAIN_SYNC_REVIEW_2026-12-03.md).
-This is the current integration entry point. It distinguishes retained backend
-capabilities, the teammate UI/reranker changes and local/CI verification from the
-December 1 hosted release. The reviewed local PowerPoint is included unchanged;
-its screenshots, test results and shadow-reranking descriptions are dated evidence.
+[Application design and sequence diagram](application-design/README.md) · [Presentation and rehearsal notes](presentation/README.md) · [Submission readiness](documents/SUBMISSION_READINESS_REVIEW_2026-12-01.md)
 
-**Submission presentation:** [MS4 deck and rehearsal notes](presentation/README.md),
-using the supplied MS3 PowerPoint design. See the [current application design](application-design/README.md)
-and [submission readiness review](documents/SUBMISSION_READINESS_REVIEW_2026-12-01.md).
+This directory preserves the MS4 submission. Use the [current architecture](../../architecture/README.md) and [MS5 engineering evidence](../ms5/README.md) for the running system. The original deck records the UI, test results and reranking mode at presentation time.
 
+## Design and testing records
 
-Harel authorized the audit fixes, merge and Pulumi release on December 1, 2026.
-The release is merged and deployed. The release record separates local tests,
-exact-commit CI and the bounded hosted checks from remaining quality limitations.
+The [application design history](application-design/design-record-2026-11-26-and-v3.md) identifies the different deck revisions. The [CI and testing record](ci-and-testing/README.md) preserves the original measurements. See the [current test guide](../../../tests/README.md) for today's commands and coverage requirement.
+
+## Release and audit
+
+Harel authorized the audit fixes, merge and Pulumi release on December 1, 2026. The [subsequent synchronization review](documents/MAIN_SYNC_REVIEW_2026-12-03.md) distinguishes that release from the changes incorporated on December 3.
 
 - [Change summary: main versus our candidate](documents/CHANGE_SUMMARY.md)
 - [Release fixes, validation and deployment](documents/RELEASE_RECORD.md)
@@ -26,12 +23,4 @@ exact-commit CI and the bounded hosted checks from remaining quality limitations
 - [Validation evidence](evidence/merge-audit-2026-12-01/README.md)
 - [Corrected release and hosted validation](evidence/release-2026-12-01/README.md)
 
-All 45 previously loose Markdown documents are now in `documents/`, with their
-original names. The former root README is retained there as the chronological
-[implementation record](documents/README.md). Earlier dated statements in that
-record describe their original checkpoints, not current release status.
-
-`audit/`, `evidence/`, `previews/` and `ci-and-testing/` retain their existing
-structure and assets. HTML prototypes and dated publication lists remain in this
-directory. No research plans, failed-run receipts or historical evidence were
-discarded. Use the document register to distinguish current guides from history.
+The [implementation record](documents/README.md) preserves the original chronology. Use the [document register](documents/DOCUMENT_REGISTER.md) to locate the individual plans, prototypes and measurements.

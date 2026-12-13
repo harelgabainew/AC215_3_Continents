@@ -1,4 +1,8 @@
-# Discussion job execution
+# Job execution and storage
+
+The [hosted API and worker](../../../../../infra/gke-apps/pulumi/README.md) share a Firestore database. Firebase authenticates the owner. Cloud Tasks and Scheduler call worker routes through the gateway with separate identities. The local stack uses SQLite and polling. See [Claim preparation](../../../../../docs/architecture/claim-preparation-flow.md) for the separate session lifecycle.
+
+## Discussion stages
 
 For new `discussion-2.0` requests with `evidence_first: true`, the initial sequence
 below runs before optional recovery. After assembly, unresolved factual checks
@@ -11,15 +15,14 @@ topic inference) to the existing initial/report allowance. Recovery protects the
 remaining role output reservations. Daily counters, input/call bounds and leases
 remain cumulative.
 
-These production modules implement an optional discussion job boundary. They do
-not establish deployed cloud availability or independent model acceptance.
-`DISCUSSION_ENABLED` and `DISCUSSION_SYNTHESIS_ENABLED` default to false.
+## Transactions and reservations
+
+The API enables Discussion and synthesis by profile through `DISCUSSION_ENABLED` and `DISCUSSION_SYNTHESIS_ENABLED`. Both default to false in the absence of configuration.
 
 `repository.py` owns admission, UID-scoped idempotency, immutable inputs, source
 checkpoints, leases, cumulative provider reservations, cancellation and outbox
 state. `storage.py` supplies the same transactional document interface through
-SQLite locally and authenticated Firestore REST on Cloud Run. Provider work is
-outside transactions. `runtime.py` runs exactly one bounded stage.
+SQLite locally and authenticated Firestore REST in the hosted environment. Provider work runs outside transactions.
 
 The sequence is `classify:<source>`, `verify:<source>` for each ordered source,
 then `assemble`, `support`, `oppose`, `arbiter`. The domain implementation is
@@ -93,11 +96,12 @@ timestamp supports TTL, and application reads enforce expiry before physical
 cleanup. There are no child subcollections to orphan. SQLite removes expired job
 documents in the local dispatcher loop.
 
+## Delivery and recovery
+
 Cloud Tasks payloads contain only job/stage IDs, input revision and dispatch
 generation. Deterministic task names make enqueue/ack gaps recoverable. An
 authenticated scheduled reconciliation pass recovers pending intents and expired
-leases. Cloud task and scheduler identities are distinct OIDC principals. The
-worker is also private under Cloud Run IAM; `/health` calls no providers.
+leases. Task and scheduler identities are distinct OIDC principals. GKE routes worker traffic through the gateway. The standby Cloud Run worker also uses IAM. The worker health route calls no providers.
 
 Local commands, using the API project's locked environment:
 
@@ -139,7 +143,9 @@ normal workers do not consume or retain provider error bodies. The evaluation
 recorder can explicitly inject a bounded, redacted diagnostic observer. It is
 never enabled through environment configuration.
 
-Vertex authentication supports a local `authorized_user` ADC file and Cloud Run
+## Vertex credentials
+
+Vertex authentication supports a local `authorized_user` ADC file and hosted
 workload metadata. google-auth parses/refreshes local user credentials through a
 bounded, single-attempt HTTP bridge; quota project headers are preserved. Auth
 refresh has a ten-second maximum within the remaining stage time. Other ADC

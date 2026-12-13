@@ -1,9 +1,6 @@
 # GKE monitoring policies
 
-Defined in `infra/gke-apps/pulumi/monitoring.js`, with `alertsEnabled` and
-`notificationChannels` in the stack configuration. Enabling alerts without an
-existing channel in the same project fails validation. No recipients are created
-or changed by this program.
+The [application stack](../gke-apps/pulumi/Pulumi.dev.yaml) enables both [monitoring policies](../gke-apps/pulumi/monitoring.js). The program validates an existing notification channel in the same project. It does not create recipients.
 
 | Policy | Actual signal | Limit |
 | --- | --- | --- |
@@ -14,6 +11,13 @@ Error notifications are rate limited to one per five minutes. No submitted text
 is included by the policy. Both policies use the existing operator-selected
 channel. Inspect correlation IDs, queue state, worker readiness and job reason
 codes; preserve saved job documents when investigating failures.
+
+## Deployment and delivery evidence
+
+The [GKE release](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49010767545) deployed both policies. A Cloud Monitoring read confirmed that both were enabled and used the existing email channel. The operator received a service error message for the December 13 incident described below. Delivery of the dispatch-delay notification remains unverified.
+
+<details>
+<summary>Original December 12 access and rollout record</summary>
 
 December 12 inspection found three existing policies: an enabled **Cloud Run**
 error alert and two disabled Cloud Run Discussion policies. None covered GKE.
@@ -26,6 +30,10 @@ passed, and a direct Cloud Monitoring read confirmed both GKE policies enabled
 and attached to the existing enabled email channel. No email delivery test was
 sent; policy activation and end-to-end email receipt are separate evidence.
 
+</details>
+
+## Preview and verify
+
 With the existing authorized deployment identity, preview only the policies:
 
 ```powershell
@@ -35,12 +43,7 @@ pulumi preview --stack pamelafahimhlaing-gmail-com-org/antagonist-gke-apps/dev `
   --target 'urn:pulumi:dev::antagonist-gke-apps::gcp:monitoring/alertPolicy:AlertPolicy::gke-service-errors'
 ```
 
-Inspect the plan before applying. The policies should be the only cloud-resource
-changes; the stack's exported alert IDs also change. After application, read back
-enabled state, exact GKE filters and channel association. A separately coordinated
-synthetic alert plus an operator-confirmed receipt is required to claim end-to-end
-notification delivery. Do not intentionally break production or publish a user's
-source text as an alert test.
+Inspect the proposed policies and exported IDs before applying. Read back their enabled state, cluster, namespace and channel after deployment. Record any controlled test separately from organic incidents. Never disrupt the service to trigger an alert or publish source text from a job.
 
 ## Triage a scheduled reconciliation error
 

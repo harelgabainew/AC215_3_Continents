@@ -1,5 +1,7 @@
 # Discussion Live: local release follow-up
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **Later publication:** Application main `56a0c2d` passed all GitHub Tests jobs.
 The [publication QA](../../main-release-qa-2026-11-21/README.md) records the subsequent
 Nginx/libxml2 security fix. Earlier no-push statements and image identities below
@@ -106,7 +108,7 @@ US$5 cap**, including conservative reservations for uncertain attempts. This is
 not the final bill and excludes Jev and infrastructure charges. The database and
 ledger were never reset. Explicit finite continuation policies preserve previous
 counters and two prior policy definitions; after the batch there are zero active
-evaluation jobs. The [SQLite backup](jobs-after-v6.sqlite3), original ledger and
+evaluation jobs. The SQLite backup (`jobs-after-v6.sqlite3`), original ledger and
 all worker receipts remain local evidence. The paid evaluation stack is stopped
 after read-only screenshots; its named volume is preserved.
 

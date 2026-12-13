@@ -1,51 +1,24 @@
-# ERE Google Cloud deployment (Pulumi)
+# ERE deployment
 
-**Phase 6 prepared configuration:** `modelContext=true` requires `onDemand=true`
-for FRED access, exports `modelContextEnabled` and selects `/api/v3/ready` as the
-startup probe. Existing bundle/pipeline resources remain in state. This is a
-source/configuration change, not a deployed capability. Follow the
-[ordered rollout/rollback](../../../infra/runbooks/phase6-model-rollout.md).
+[Pulumi.dev.yaml](Pulumi.dev.yaml) selects a promoted bundle, `onDemand: true` and `modelContext: true`. The API and worker use the v3 path for eligible relationships. The [GKE application stack](../../../infra/gke-apps/pulumi/README.md) applies the service image and configuration to the in-cluster deployment.
 
-### Optional on-demand web rollout (not deployed)
+The service needs FRED access for historical fits. Retain compatible readers during promotion. The [model rollout guide](../../../infra/runbooks/phase6-model-rollout.md) describes sequencing and rollback.
 
-Keep the existing promoted bundle and v1 startup probe so the frozen path
-remains available. In the ERE stack, set `onDemand` to `true` and review the
-preview before any deployment. This adds a runtime `FRED_API_KEY` reference
-to the stack's existing FRED secret and `secretAccessor` for the ERE runtime
-identity only. It does not grant new invocation access.
+<a id="optional-on-demand-web-rollout-not-deployed"></a>
+### On-demand compatibility
 
-For an approved rollout:
+The older v2 path supports a single predictor. The deployed model-context profile prioritizes v3. For a v2-only environment, verify authenticated readiness and an eligible request before routing callers. Readiness alone does not demonstrate numerical acquisition. See the [v2 rollout record](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/services/ere/pulumi/README.md).
 
-1. Deploy the ERE revision first. Check authenticated `/api/v2/ready` and a
-   real fit; readiness alone does not contact FRED.
-2. Deploy a compatible Analysis API and web build from the same source revision
-   with `ereOnDemand` still off. Check the existing frozen flow. If updating RAG
-   to this branch as well, restore the matching
-   [DVC index](../../../infra/runbooks/restore.md) before switching RAG traffic.
-3. Set `ereOnDemand` to `true` on the API stack and redeploy it (and its
-   Discussion Live worker if enabled). Submit an eligible claim through the
-   hosted app and check both factual verdicts and the fitted sample.
+## Cloud Run and pipeline resources
 
-To roll back on-demand routing, disable `ereOnDemand` on the API stack first.
-This restores v1 routing. The ERE stack can then disable `onDemand` if needed.
-
-Pulumi JavaScript program (project `antagonist-ere`) that owns all Google Cloud
-infrastructure for ERE:
+The `antagonist-ere` Pulumi project manages these resources.
 
 - the [Vertex AI pipeline](../vertexpipeline/README.md) that produces report
   bundles in a private Cloud Storage bucket ([pipeline.js](pipeline.js));
 - the private [ERE report service](../README.md) on Cloud Run that serves one
   promoted bundle ([service.js](service.js)).
 
-[index.js](index.js) holds configuration and wiring.
-Deployment evidence: `dev` pipeline run `4640159590015565824` succeeded November
-9, 2026 and the service logged its promoted bundle load. See the
-[November 11 cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-No cloud ERE diagnostic request is recorded there; this guide is not a fresh
-deployment/readiness check. Snapshot/select/validate produces in-sample context,
-not held-out forecasts or W&B/Vertex MiniLM training. Pipeline GCS publication
-does not establish independent recovery or publication of the separate DVC
-candidates. Image source build commits were not recorded.
+The [pipeline record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md) covers the earlier snapshot, selection and validation run. [Hosted results](../../../docs/milestones/ms5/evidence/release-2026-12-12/README.md) record the model context observed for a Claim.
 
 ## What `pulumi up` creates
 

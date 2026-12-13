@@ -10,7 +10,7 @@ This is reused, team-authored **single-claim development regression data**. It
 is not independent argument-extraction evaluation or an ERE training dataset.
 The [MS3 draft](../docs/milestones/ms3/PLAN_ms3_v2.md) proposes separate datasets
 for those tasks while retaining these regressions. The October 18 integration
-report records 163/174; the [October 20 command check](../README.md#latest-command-check-october-20-2026)
+report records 163/174; the [October 20 command check](https://github.com/harelgabainew/AC215_3_Continents/blob/0dc571633e6d042c8a032e385db939a6a3936d94/README.md#historical-command-check-october-20-2026)
 records a later 159/174 with four provider errors. Keep these dated runs distinct.
 
 | File | What it is |

@@ -49,8 +49,8 @@ The following describes source inspected on October 23. It is not a new producti
 Useful implementation references:
 
 - [Verification flow](../../architecture/claim-verification-flow.md)
-- [Analysis orchestration](../../../services/api/src/antagonist_api/orchestration/analysis_pipeline.py)
-- [Grounding implementation](../../../ml/src/antagonist_ml/inference/grounding.py)
+- [Analysis orchestration](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/services/api/src/antagonist_api/orchestration/analysis_pipeline.py)
+- [Grounding implementation](https://github.com/harelgabainew/AC215_3_Continents/blob/7e1eab07bfe02373d790da2467838245cfef8327/ml/src/antagonist_ml/inference/grounding.py)
 - [Existing reranker training workflow](../../../experiments/harel/semantic-grounding-2026-10/TRAINING.md)
 - [Compose services](../../../compose.yaml)
 - [Frontend guide](../../../apps/web/README.md)

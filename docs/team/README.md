@@ -1,13 +1,6 @@
 # Team responsibilities and handoffs
 
-**November 21 current status:** [MS4 completed work, original-plan gaps and teammate deployment request](../milestones/ms4/documents/STATUS_MS4.md).
-Discussion Live is published with passing CI; ERE research, independent evaluation,
-production monitoring, cloud validation and submission work remain partial/open.
-This does not change existing team assignments or the finished MS3 audit.
-
-**Current working allocation · reconciled November 12, 2026.** Harel requested the MS3 plan
-and documentation alignment. This allocation records that direction; it does not
-invent Pam's or Martin's individual sign-off or availability.
+Use the [release evidence](../milestones/ms5/README.md) for operational status. The latest allocation recorded here comes from the November 12 reconciliation requested by Harel. It does not establish individual sign-off, a new assignment or a completed review.
 
 | Teammate | MS3 responsibility | Main handoff |
 |---|---|---|
@@ -15,41 +8,19 @@ invent Pam's or Martin's individual sign-off or availability.
 | **Harel and Martin, shared** | Argument extraction/grounding, deterministic integration, ERE research/data/model/evaluation, contracts, explanation, frontend and application tests | Locked executable code, validated inputs/outputs, artifacts, tests and documentation for cloud integration |
 | **All** | Shared interfaces, review, operational understanding and recorded scope decisions | One teammate can use and explain another workstream's output |
 
-Choose a lead and reviewer for each work package as work begins; shared ownership
-is not an instruction for both people to edit the same file simultaneously. The
-[plan](../milestones/ms3/PLAN_ms3_v2.md#12-work-packages-and-concrete-acceptance) defines
-work packages and dependencies; the [tracker](../PROJECT_TRACKER.md#task-board)
-records actual progress. Do not infer current assignments from old MS2 TODO labels.
+Keep a lead and reviewer for each work package. The [MS3 plan](../milestones/ms3/PLAN_ms3_v2.md#12-work-packages-and-concrete-acceptance) and its [task board](../PROJECT_TRACKER.md#task-board) preserve original dependencies.
 
 Personal handoff history remains in [Harel](HAREL.md), [Martin](MARTIN.md) and
 [Pam](PAM.md). [D01](../decisions/D01-api-verifier-ownership.md) records the original
 MS2 API/verifier proposal, not a new exclusive assignment for MS3.
 
-Martin's current [ERE integration review handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md)
-documents the notebook-to-application changes and exact review questions.
-Review is pending; the completed integration does not imply teammate acceptance.
+[Martin's ERE handoff](../milestones/ms3/ERE_MARTIN_REVIEW.md) records the review questions separately from implementation.
 
 ## What everyone should understand
 
-The implemented path is browser → analysis API → Jev argument extraction →
-per-claim metadata retrieval/reranking → Jev selections and typed compilation →
-exact FRED observations → independent deterministic verification → factual gates
-and selected evidence display. Chroma is a separate server in Compose. MiniLM
-ranks candidates; it does not determine truth. Discussion/screenshot inputs are
-currently demos. Exact compatible passed gates can receive the optional frozen
-ERE diagnostic as Statistical context; it establishes no causal relationship.
-The [November 11 record](../milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-documents cloud services, Firebase sign-in/Hosting, live factual API checks,
-correlated logging and the successful Vertex ERE bundle pipeline. Cloud RAG
-disables MiniLM; local active-reranker evidence is not cloud inference evidence.
-Held-out forecasting, generated explanation, W&B/Vertex MiniLM training and
-independent operational/recovery acceptance remain open.
+Trace one input through [Claim](../architecture/claim-verification-flow.md) or [Discussion](../architecture/discussion-verification-flow.md). Identify which steps call providers, which compute a value from FRED and which explain the evidence. Explain what a user sees if a step abstains, a worker retries or the optional ERE service is unavailable.
 
-Use the [architecture](../architecture/current-technical-architecture.md),
-[verification flow](../architecture/claim-verification-flow.md),
-[contracts](../../packages/contracts/README.md) and [startup runbook](../../infra/runbooks/startup.md).
-The active plan explains the separate MS3 extension; historical model language in
-older notes is not the current runtime inventory.
+Use the [deployment diagram](../architecture/system-overview.md) to trace a hosted request from Firebase through the GKE gateway. Check [startup](../../infra/runbooks/startup.md) for differences between recorded fixtures and live services.
 
 ## Work boundaries
 

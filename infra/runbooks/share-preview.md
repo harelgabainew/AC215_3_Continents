@@ -1,12 +1,6 @@
-# Sharing the temporary OpenAI Sites preview
+# Historical temporary preview
 
-**Current-use note · November 12, 2026.** This is the dated temporary Sites
-preview procedure, not the current cloud deployment guide. Firebase Hosting,
-Cloud Run API/RAG/ERE, Google sign-in and a live factual API result are recorded
-in the [November 11 cloud evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-That record does not establish a newer Sites publication or current tunnel
-availability. The original November 5 publication and November 6 compatibility
-warning below remain unchanged.
+Use [Firebase Hosting](../../apps/pulumi/README.md) for the public application. The following Sites and tunnel procedure belongs to the November 2026 preview. It records a previous publication and does not establish present availability. See the [original handoff](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/infra/runbooks/share-preview.md).
 
 The verified existing Site is **Antagonist**, owned by Harel, with public audience:
 https://evidence-forum-antagonist.harelgabai.chatgpt.site

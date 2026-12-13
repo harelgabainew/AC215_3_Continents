@@ -1,5 +1,7 @@
 # Phase 0 frontend baseline — November 30, 2026
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **Completed locally.** This is the evidence index for execution-plan steps 0.1–0.2,
 not another product audit. No application behavior, dependencies, contract,
 configuration or existing screenshot references changed. No commit, push or
@@ -97,9 +99,9 @@ unavailable synthesis roles. No broader grounding, economic accuracy or agent qu
 claim follows from these screenshots. The [capture helper](capture-baseline.mjs)
 records the exact inputs/fixtures and intercepts every `/api/v1` request.
 
-Reuse the [existing November 30 audit captures](../../audit/evidence/2026-11-30-code-review/screenshots/)
+Reuse the existing November 30 audit captures (`2026-11-30-code-review/screenshots/`)
 for Discussion evidence, its extraction drawer and expanded statistical context;
-they remain untouched. The corresponding [audit evidence index](../../audit/evidence/2026-11-30-code-review/README.md)
+they remain untouched. The corresponding audit evidence index (`2026-11-30-code-review/README.md`)
 retains its original findings and limitations.
 
 The first capture-helper attempt expected capitalized `Unavailable`, while the

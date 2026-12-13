@@ -1,23 +1,8 @@
-# Metadata retrieval
+# Economic indicator retrieval
 
-**Phase 6 compatibility and evaluation:** the original v2 checkpoint can now score
-reconstructed genuine v2 chunks while returned/grounded documents stay v3.
-`legacy-v2-nearest-chunk-1` selects a compatible original chunk for each retrieved
-chunk. Hash, tokenizer, catalog and embedding checks remain strict. Actual off /
-shadow / active inference showed improvements and regressions; local review uses
-**shadow**. Cloud image/configuration and actual search verification are recorded
-in the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md). See the
-[comparison](../../docs/milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md).
-Structured `reranker_outcome`, `reranker_shadow`, `reranker_active` and
-`reranker_unavailable` logs distinguish skips, unavailable capacity and actual
-proposed/applied orders without submitted text. Older descriptions below cover
-the existing active policy, not a recommendation to promote it.
+RAG ranks candidate FRED indicators by metadata. The [argument verifier](../../docs/architecture/argument-verification-flow.md) chooses an eligible calculation and obtains the observations separately. Retrieval scores cannot establish whether a claim is true.
 
-**MS4 release status, November 21:** Discussion Live reuses this retrieval service.
-The approved reranker image is published, but the recorded cloud deployment still
-has reranking off. Restoration needs the existing-stack owner and live search
-validation; follow the [cloud handoff](../../infra/runbooks/discussion-cloud-handoff.md).
-Local/CI checks do not establish cloud activation or new held-out retrieval quality.
+## Catalog and index
 
 The pinned `configs/fred_catalog.json` contains metadata for 1,000 popular FRED
 series. Explicit `scripts/refresh_fred_catalog.py` refreshes it using a FRED key;
@@ -64,26 +49,17 @@ using a candidate.
 
 ## Cloud deployment and access
 
-The [RAG stack](pulumi/README.md) deploys a private Cloud Run service using the
-data stack's image and Chroma VM connection. Its `cloudrun` image bakes in the
-frozen embedding model for offline loading; it does not include the trained
-cross-encoder checkpoint. The stack defaults `rerankerMode` to `off`, unlike
-Compose's `active` default. The
-[November 11 deployment record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-also observed `RERANKER_MODE=off`: metadata retrieval and an API verdict were
-checked, not trained-reranker cloud inference.
+The [RAG stack](pulumi/README.md) supplies the image and configuration. The hosted API and worker use in-cluster RAG with its own persistent Chroma service. The [GKE application stack](../../infra/gke-apps/pulumi/README.md) owns the one-off ingest template. Local Compose uses the Chroma server and its own volume.
 
-Cloud Run IAM, not a Firebase middleware inside this service, enforces private
-invocation. The API's `RAG_AUTH=google-id-token` obtains a metadata-server ID token
-for the HTTPS `RAG_API_URL` audience; the API runtime account needs
-`roles/run.invoker`. Local Compose uses its internal HTTP address without that
-mode. Do not send Firebase user tokens to this service.
+## Ranking behavior
+
+The hosted profile applies **active** ordering. The full local provider profile uses **shadow** to record candidate ordering without applying it. The [comparison](../../docs/milestones/ms4/documents/PHASE6_RERANKER_COMPARISON.md) records both gains and regressions.
+
+The original v2 checkpoint can score reconstructed v2 chunks while grounding uses the v3 documents. `legacy_cleaning_v2.py` supplies scoring text through `reranker_documents.py`. Preserve the catalog, tokenizer, embedding and representation checks. Structured outcome logs distinguish skipped, proposed, applied and unavailable reranking.
 
 ## Reranker releases from Cloud Storage
 
-Status: implemented and covered by offline tests only (fake bucket, metadata
-server, model load and the FastAPI test client). It has not run in the cloud, and
-no release bucket exists yet.
+Use the [release automation guide](../../infra/runbooks/ms5-release-automation.md) for the active publication and synchronization procedure. The following loader behavior covers both standalone and published-model configurations.
 
 With `RERANKER_RELEASE_URI` unset (the default) nothing changes: no Google API is
 called. When it is set to `gs://BUCKET` or
@@ -188,65 +164,7 @@ from an old revision's.
 
 ### New revision after a release
 
-After the release pipeline writes `current.json` (always last), it forces a new
-Cloud Run revision of this service instead of calling the service:
-
-1. It reads the service through the Cloud Run Admin API v2, sets the template
-   label `reranker-publish` to its job name (at most 63 characters of
-   `[a-z0-9-]`) and writes the service back. Changing the template creates a new
-   revision; the label has no other effect.
-2. Every new instance runs the startup check above, so the new revision loads
-   `current.json` once, before its port opens. Cloud Run sends traffic to the
-   revision only after its startup probe passes, then moves it to the latest
-   revision (100%). Requests in flight on the old revision finish there, and old
-   instances stop afterwards.
-3. The pipeline verifies with an authenticated `GET /ready` (Cloud Run Invoker)
-   that `reranker.release.manifest_sha256` equals the hash it published and
-   `reranker.release.error_type` is `null`. During the rollout `/ready` can still
-   be answered by an old instance, so it may need to poll until
-   `reranker.release.revision` is the new revision and the hash matches.
-
-If the new instance fails to load the release, the startup check records an
-`error_type`, keeps the baked model or none, and the revision still becomes
-ready; `/ready` is the only signal, so the pipeline must check it. The pipeline
-rolls back only when the new revision reports a rejection of the release itself
-(`invalid_pointer`, `manifest_hash_mismatch`, `pointer_mismatch`,
-`artifact_rejected`, `release_too_large`); a transient error that outlasted the
-startup retries fails the pipeline step without a rollback.
-
-The pipeline's service account needs, from the pipeline stack: `roles/run.developer`
-and `roles/run.invoker` on this service, and `roles/iam.serviceAccountUser` on this
-stack's runtime service account (writing a revision acts as it). The
-[Pulumi program](pulumi/README.md#automatic-reranker-releases-optional)
-ignores the `reranker-publish` label, so Pulumi does not remove it.
-
-A new revision replaces all instances, so no instance is left on an older release.
-Within one revision, an instance whose startup check failed after its retries
-keeps the baked model (or none) while another may serve the release; with
-`maxInstances` above 1 in `active` mode, the same query can then be ranked by
-different models. `/ready` answers from one instance only, so the pipeline's
-check cannot rule this out. Logs: `reranker_release_loaded` and
-`reranker_release_unavailable` from each instance's startup check.
-
-Limits and trust:
-
-- Whoever can write the release location chooses the served model. The
-  `validate_artifact` gate checks compatibility and integrity, not quality or
-  approval; the pipeline's MRR@5 gate decides what is published. There is no
-  separately approved hash, unlike the image's `RERANKER_MANIFEST_SHA256` build
-  check. Keep write access to the pipeline's service account.
-- This path loads gated models without the manual image build and parity steps
-  of the [cloud handoff](../../infra/runbooks/discussion-cloud-handoff.md). It
-  does not replace that runbook's review of the approved v1 image.
-- Cloud Run's `/tmp` is in memory. The release files stay there while the release
-  serves, next to the baked model and the embedding model. During a swap the old
-  and new release files and both loaded models are held at once.
-- Each new instance loads the baked model first and then checks the pointer
-  before the port opens. Failure keeps the baked model or none.
-- Rolling back to the image's model: point `current.json` at a published copy of
-  that export and start a new revision (the pipeline's label update), or remove
-  the URI and redeploy. Running instances keep their release until they are
-  replaced.
+The loader reads the release at startup. A changed pointer alone cannot update running processes. Confirm publication and compare the serving manifest against the published hash. The [GKE synchronization workflow](../../.github/workflows/sync-gke-reranker.yml) can leave matching deployments in place. A matching check does not exercise replacement. For Cloud Run rollout and rollback options, see [the RAG stack](pulumi/README.md#automatic-reranker-releases-optional).
 
 ## Candidate reranker
 
@@ -359,22 +277,5 @@ date windows, decimal validation and consistent FRED realtime intervals. The
 proposed RAG `/data` endpoint is deferred; `fred.get_data` remains only an
 exploration-notebook helper and is not used by verification or training.
 The root `.env` supplies `FRED_API_KEY` to the analysis API, not to RAG ingestion.
-The argument pipeline reuses this retrieval service for extracted claims.
-The separate [ERE snapshot runner](../../ml/README.md#offline-ere-pilot) now
-acquires numerical histories explicitly; its cloud wrapper is recorded in the
-November 11 evidence above. Neither path turns the metadata index into a
-time-series dataset.
 
-Ingestion writes through the Chroma server, so it no longer needs exclusive
-access to the volume. To pick up new images:
-
-```powershell
-docker compose down
-docker compose up --build -d
-```
-
-Do not use `down -v`: retaining the volumes preserves the previous index and
-cached model weights. A subsequent ingestion reuses the completed chunk index.
-The change preserves metadata and encoder fingerprints used by the model
-artifacts; no model retraining is required solely for this document-format change.
-Retrieval-quality improvement still requires a controlled recall comparison.
+The [ERE runner](../../ml/README.md#offline-ere-pilot) acquires numerical histories separately. The Chroma collection stores metadata. For a live local rebuild follow the [startup guide](../../infra/runbooks/startup.md) and preserve the data volume. See [earlier deployment and loader measurements](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/services/rag_api/README.md).

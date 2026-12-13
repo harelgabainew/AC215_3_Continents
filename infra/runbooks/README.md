@@ -1,24 +1,20 @@
-# Operating runbooks
+# Operations
 
-- [Startup](startup.md): complete local stack, ports, health and readiness.
-- [Troubleshooting](troubleshooting.md): common failures and recovery.
-- [Credentials](credentials.md): server-side key setup and handling.
-- [Shared preview](share-preview.md): the existing OpenAI Sites link, temporary backend connection and restart procedure.
-- [Index/model recovery](restore.md): rebuilding generated state and locating model instructions.
-- [Internal ERE service](../../services/ere/README.md): optional profile, verified read-only bundle, readiness and exact-profile diagnostics.
-- Cloud deployment and operations: [data](../../services/data/pulumi/README.md),
-  [RAG](../../services/rag_api/pulumi/README.md),
-  [ERE](../../services/ere/pulumi/README.md),
-  [auth](../../services/auth/pulumi/README.md),
-  [API](../../services/api/pulumi/README.md) and
-  [web](../../apps/pulumi/README.md). The
-  [November 11 evidence](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-  records deployment, API/RAG log access and an ERE snapshot/select/validate run;
-  it is not a new verification or independent DVC restore.
+## Start and diagnose
 
-For MS3, Pam owns cloud deployment; Harel and Martin share the remaining
-implementation and supply the application/model handoff. See the
-[MS3 plan](../../docs/milestones/ms3/PLAN_ms3_v2.md). MiniLM cloud training,
-W&B tracking and dashboards/alerts remain unfinished. The runbooks and stack
-guides distinguish local operation, implemented cloud procedures and dated
-evidence; they do not establish a new independent full-stack setup rehearsal.
+| Task | Guide |
+| --- | --- |
+| Try the built-in examples without credentials | [Offline application](../../demo/offline/README.md) |
+| Start local services against providers | [Startup and checks](startup.md) · [Credential setup](credentials.md) |
+| Investigate startup, provider or network failures | [Troubleshooting](troubleshooting.md) |
+| Investigate a worker error or queue delay | [GKE monitoring and triage](gke-alerts.md) |
+| Restore the index or model artifacts | [Recovery](restore.md) |
+
+## Deploy and verify
+
+1. Review [cloud responsibilities](../README.md) and [the release process](ms5-release-automation.md).
+2. Distinguish the manually managed [cluster](../gke/pulumi/README.md) from [automatic application deployments](../gke-apps/pulumi/README.md).
+3. For a changed provider, follow the [preparation](preparation-rollout.md), [Discussion](discussion.md) or [ERE](phase6-model-rollout.md) checks before enabling callers.
+4. Compare observations against the [dated release receipts](../../docs/milestones/ms5/README.md). Verify access with a signed-in account separately from the public smoke checks.
+
+The [Cloud Run handoff](discussion-cloud-handoff.md) and [temporary preview](share-preview.md) describe specific alternate environments. The deployed web app uses the GKE gateway.

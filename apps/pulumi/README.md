@@ -1,17 +1,6 @@
-# Web Firebase Hosting deployment (Pulumi)
+# Firebase Hosting
 
-Deployment evidence: https://the-antagonist-513806.web.app served the app and its
-`/app-config.json` pointed to the API on November 11, 2026. The
-[cloud record](../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md)
-also shows Google sign-in and readiness, not a browser verdict screenshot.
-These are dated observations, not a fresh availability check.
-
-Pulumi JavaScript program (project `antagonist-web`) that deploys
-[apps/web](../web/README.md) to Firebase Hosting on the project's existing default
-site `the-antagonist-513806`, served at:
-
-- https://the-antagonist-513806.web.app
-- https://the-antagonist-513806.firebaseapp.com
+[The hosted application](https://the-antagonist-513806.web.app) serves the [web frontend](../web/README.md) and runtime configuration. [Pulumi.dev.yaml](Pulumi.dev.yaml) sets `apiUrlOverride` to the GKE HTTPS gateway. When the override is absent the stack uses the Cloud Run API URL. Changing the destination does not transfer saved job records between backends.
 
 [index.js](index.js) holds configuration and resources;
 [deploy-hosting.mjs](deploy-hosting.mjs) uploads the site through the Firebase
@@ -35,7 +24,7 @@ Hosting REST API. The Firebase CLI is not used.
 
    ```json
    {
-     "apiBaseUrl": "https://antagonist-api-….run.app",
+     "apiBaseUrl": "https://antagonist-gke.endpoints.the-antagonist-513806.cloud.goog",
      "firebase": {
        "apiKey": "…",
        "authDomain": "the-antagonist-513806.web.app",
@@ -45,9 +34,7 @@ Hosting REST API. The Firebase CLI is not used.
    }
    ```
 
-   The web app reads exactly this shape at startup. `apiBaseUrl` is the API
-   stack's URL without a trailing slash. All of it is public: the API key only
-   identifies the project to Firebase.
+   The API origin comes from the override or the API stack. These public Firebase identifiers do not grant access to another user's jobs.
 
 No Hosting site is created: Firebase was already added to the project outside
 Pulumi, and the default site exists. `pulumi destroy` removes nothing from

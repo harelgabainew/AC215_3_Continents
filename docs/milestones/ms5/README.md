@@ -1,43 +1,30 @@
-# MS5 engineering and deployment
+# Engineering submission guide
 
-**MS4 review fixes:** [implementation and verification report](MS4_REVIEW_CLOSURE_2026-12-12.md).
-Confidence safeguards, offline startup and API/history checks are verified locally.
-GKE alert deployment is blocked by the current deployment identity's secret-read permission.
+[Open the app](https://the-antagonist-513806.web.app) · [Run the offline example](../../../demo/offline/README.md) · [System diagrams](../../architecture/system-overview.md) · [Requirements](https://harvard-iacs.github.io/2026-AC215/milestone5/)
 
-**Prior feedback:** [MS2 feedback reconciliation](MS2_FEEDBACK_REVIEW_2026-12-12.md)
-compares the supplied submission commit with main and records the remaining
-evidence, presentation and final-packaging checks.
+## What to verify
 
-**Latest local QA:** [final-submission review](FINAL_QA_2026-12-12.md) and
-[fresh coverage gaps](QA_COVERAGE_GAPS_2026-12-12.md). Coverage is 93.22% for the
-local candidate; its AI-demo and container-security changes are not yet deployed.
-The release table below preserves the earlier main/cloud evidence.
+| Requirement | Implementation | Evidence and limits |
+| --- | --- | --- |
+| Backend tests and coverage | [CI workflow](../../../.github/workflows/test.yml) requires 70% across API, RAG and ERE. | [CI for 3c8b4b5b](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49096601266) passed 23 jobs. Backend line coverage was 5,507 of 5,886 lines, **93.56%**. |
+| Browser and API integration | The integration job runs on every PR. Nginx forwards requests to FastAPI and ERE with isolated sources. | [Test guide](../../../tests/README.md) separates recorded providers, browser checks and opt-in live tests. |
+| Kubernetes deployment | Main pushes wait for CI and applicable image releases, then apply [GKE applications](../../../infra/gke-apps/pulumi/README.md). | [API deployment](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49096601185) and [GKE deployment](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/49096601190) passed for the same commit. |
+| Scaling | API HPA supports one to three replicas. | [Interactive replay](evidence/release-2026-12-12/scaling.html) · [Original observations](evidence/release-2026-12-12/scaling.json). Changing the HPA minimum demonstrated 1 → 2 → 1. This was a controlled scaling test. |
+| Monitoring | Pulumi configures queue dispatch delay and API or worker error alerts. | [Alert verification and incident guide](../../../infra/runbooks/gke-alerts.md) distinguishes the initial local permission failure from successful deployment and receipt of a worker error notification. |
+| Model training and refresh | CI tests the training pipeline. Relevant changes can trigger Vertex training and a gated GKE refresh. | [Execution records](evidence/release-2026-12-12/README.md) describe the 12-task run and matching deployed manifest. A changed-manifest replacement was tested offline. |
+| Authenticated user flows | The hosted browser uses Firebase sign-in and the GKE API. | [Recorded Claim and Discussion](evidence/release-2026-12-12/README.md) include reload checks. The [Discussion receipt](evidence/release-2026-12-12/discussion-summary.json) records all three reports and a partial factual outcome. |
 
-Maintained record, December 12, 2026. These changes address engineering gaps in the
-[official MS5 requirements](https://harvard-iacs.github.io/2026-AC215/milestone5/).
-They do not establish completion of the course video, blog, forms or submission.
+## Reading the evidence
 
-| Requirement | Implementation | Verification status |
-|---|---|---|
-| Backend coverage at least 70% | CI gate, combiner defaults, local recipe | Main CI passed: 93.18%; 60% fails and exactly 70% passes boundary tests |
-| API integration on every PR | Browser -> Nginx -> actual FastAPI/ERE, recorded providers | PR #51, main and the initial documentation/evidence-only revision of PR #52 passed |
-| Separate training tests in CI | Locked CPU Docker job and reranker Pulumi matrix | 72 pipeline/package tests and two mock infrastructure tests passed locally and in CI |
-| Main releases deploy to GKE | Wait for exact-SHA full CI and applicable service deployments; carry changes since the last successful GKE release | Automatic main-push deployment, missing-service dispatch and live readiness checks passed |
-| Code/data-triggered training and model refresh | Existing full Vertex pipeline; confirmed publication and GKE manifest checks | Main-push training, all 12 Vertex tasks, publication and automatic post-training sync passed; identical model correctly required no restart |
-| Scaling and authenticated Claim/Discussion | Bounded live demonstration and hosted checks | API 1 -> 2 -> 1, health 200 throughout; Claim and all Discussion stages completed; unresolved checks remain explicit |
-| Actual deployment and coverage gaps | Runbook and dated untested-code inventory | Live topology checked after release e659e740 and model publication, including Cloud Run standby and the enabled GKE reconciler; original 264d50c4 coverage inventory retained |
+The December 12 scaling and signed-in checks have their own baselines in the [release record](evidence/release-2026-12-12/README.md). The December 13 release at [3c8b4b5b](https://github.com/harelgabainew/AC215_3_Continents/commit/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9) added a bounded metadata credential retry. During that rollout, public health probes returned 503 for about two minutes. The worker's scheduled call recovered on retry. The successful deployment checks describe final readiness, not uninterrupted availability.
 
-See the [live release evidence](evidence/release-2026-12-12/README.md),
-[release runbook](../../../infra/runbooks/ms5-release-automation.md) and
-[coverage gaps](UNTESTED_CODE.md). The hosted website uses GKE: API, worker, Chroma,
-RAG and ERE in namespace `antagonist`, with active reranking. Cloud Run remains
-the image/configuration source read by the GKE Pulumi stack.
+Code coverage does not measure general model accuracy. The reranker gate uses development data. ERE supplies in-sample context. A generated report can pass structural validation while semantic evaluation remains open.
 
-Coverage measures exercised code. The existing model gate uses development data;
-it is neither held-out semantic acceptance nor a comparison with the deployed
-incumbent. ERE remains statistical context, not causal evidence. The finished
-MS3 audit and its original target are preserved.
+## Supporting materials
 
-The full cloud run reproduced the deployed model, so its automatic GKE check
-exercised the no-change path. Changed-manifest rollout and failure/race handling
-are covered by offline tests; this receipt does not claim a live model replacement.
+- [Release and rollback](../../../infra/runbooks/ms5-release-automation.md) · [Uncovered code](UNTESTED_CODE.md)
+- [MS2 feedback](MS2_FEEDBACK_REVIEW_2026-12-12.md) · [MS4 review closure](MS4_REVIEW_CLOSURE_2026-12-12.md) · [Safeguards](../../engineering/ms4-review-safeguards.md)
+- [Local QA](FINAL_QA_2026-12-12.md) · [Coverage gaps](QA_COVERAGE_GAPS_2026-12-12.md) · [Earlier verification table](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/docs/milestones/ms5/README.md)
+- [Application design and sequence diagram](../ms4/application-design/README.md) · [MS4 slides](../ms4/presentation/README.md) · [All milestones](../README.md)
+
+This guide covers repository engineering and its evidence. It does not certify submission of the course video, blog or forms.

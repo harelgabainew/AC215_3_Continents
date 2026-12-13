@@ -79,4 +79,4 @@ Disputed/pending cases keep those statuses. Passing the recorded-review check
 does not automatically approve the factual oracles, model run or release.
 
 See [the creation evidence](../../../docs/milestones/ms4/evidence/discussion-acceptance-set-2026-11-21/README.md)
-and [MS4 remaining work](../../../docs/milestones/ms4/STATUS_MS4.md).
+and [MS4 remaining work](../../../docs/milestones/ms4/documents/STATUS_MS4.md).

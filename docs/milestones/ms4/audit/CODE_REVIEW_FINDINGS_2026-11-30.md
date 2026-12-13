@@ -1,11 +1,13 @@
 # MS4 audit: code, behavior and verification findings
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 **Reviewer of product requirements:** Harel, sole reviewer.  
 **Investigation:** coding agent, November 30, 2026.  
 **Source:** local `main`, `95c8ec376568dba8a514045e1c4b651d6b41eb9b`.  
 **Status:** investigation findings for discussion; no implementation plan or fixes approved by this document.
 
-This report follows [Harel's observations](audit-harel.md). It separates his requested product changes from implementation findings. Application code, configuration, experiment results and the earlier grounding/dynamic-modeling proposals were not changed. New evidence is in [the evidence directory](evidence/2026-11-30-code-review/README.md).
+This report follows [Harel's observations](audit-harel.md). It separates his requested product changes from implementation findings. Application code, configuration, experiment results and the earlier grounding/dynamic-modeling proposals were not changed. New evidence is in the evidence directory (`2026-11-30-code-review/README.md`).
 
 ## What the investigation establishes
 
@@ -67,7 +69,7 @@ The saved Discussion D02 experiment is particularly informative: another partici
 
 The earlier experiments also contain compound/shared-span extraction failures, vintage-sensitive results and budget failures. Consequently, one headline-specific wording fix would leave other failure modes untouched. The experimental ledger demonstrates retained checks and bounded clarification, but it remains development evidence with simulated answers in some cases, not production acceptance.
 
-Sources: [grounding questions](../../../../ml/src/antagonist_ml/inference/jev_questions.py), [grounding compiler](../../../../ml/src/antagonist_ml/inference/grounding_compiler.py), [grounding investigation](../../../../experiments/harel/grounding-recovery-2026-11-29/README.md), [Discussion investigation](../../../../experiments/harel/discussion-recovery-2026-11-29/README.md), [experimental ledger](../../../../experiments/harel/discussion-ledger-2026-11-29/README.md). These experiments were inspected, not rerun or integrated here.
+Sources: [grounding questions](../../../../ml/src/antagonist_ml/inference/jev_questions.py), [grounding compiler](../../../../ml/src/antagonist_ml/inference/grounding_compiler.py), grounding investigation (`grounding-recovery-2026-11-29/README.md`), Discussion investigation (`discussion-recovery-2026-11-29/README.md`), experimental ledger (`discussion-ledger-2026-11-29/README.md`). These experiments were inspected, not rerun or integrated here.
 
 ## F03 — The factual gate exists and must retain its precise meaning
 
@@ -84,7 +86,7 @@ A relationship has a gate over its required factual statements. For a supported 
 
 A fresh controlled probe changed the premise to `REFUTED`. The gate became `failed`; the independently supported conclusion remained `SUPPORTED`. Removing the premise result produced `unresolved`. This is the correct distinction for the product: a false premise does not logically prove that its conclusion is false. There is no global rule that one bad fact erases every unrelated claim in a longer argument or discussion.
 
-Sources: [gate implementation](../../../../services/api/src/antagonist_api/orchestration/argument_gate.py), [fresh controlled results](evidence/2026-11-30-code-review/controlled-probes.json).
+Sources: [gate implementation](../../../../services/api/src/antagonist_api/orchestration/argument_gate.py), fresh controlled results (`controlled-probes.json`).
 
 ## F04 — ERE profile selection explains the reported refusal
 
@@ -150,7 +152,7 @@ Evidence about where time goes:
 
 The UI progress bar counts completed stages, not elapsed or estimated remaining time. A short classification and a long generation each count as one step. Processing details expose stage identifiers and technical outcomes; that explains part of Harel's confusion. It needs understandable progress semantics, but exact copy and layout remain undecided.
 
-Sources: [repository scheduling](../../../../services/api/src/antagonist_api/jobs/repository.py), [Jev client](../../../../services/api/src/antagonist_api/extraction/jev_client.py), [progress UI](../../../../apps/web/features/discussion/DiscussionLiveWorkspace.tsx), [historical timing/outputs analysis](evidence/2026-11-30-code-review/historical-agent-review.json).
+Sources: [repository scheduling](../../../../services/api/src/antagonist_api/jobs/repository.py), [Jev client](../../../../services/api/src/antagonist_api/extraction/jev_client.py), [progress UI](../../../../apps/web/features/discussion/DiscussionLiveWorkspace.tsx), historical timing/outputs analysis (`historical-agent-review.json`).
 
 ## F07 — Agent inspection: input, instructions, output and limits
 
@@ -172,11 +174,11 @@ The active implementation is [discussion/generation.py](../../../../services/api
 
 The prompt explicitly distinguishes opinions from failed checks, source quotations from verified evidence, unsupported engine structure from invalid reasoning, and ERE from causality. These safeguards should be preserved. They are instructions and partial automated checks, not proof that every sentence follows them.
 
-**Fresh controlled counterexample:** the source says “Jobs should be prioritized.” A synthetic generator returned “The post argues that jobs should not be prioritized.” with that source's correct citation ID. The actual production validator accepted it as `completed`, with `semantic_status=not_evaluated`. A separate wrong-source-citation control was rejected. This demonstrates a specific semantic gap; it does not estimate how often the real model makes this mistake. See [probe code](evidence/2026-11-30-code-review/review_probes.py) and [results](evidence/2026-11-30-code-review/controlled-probes.json).
+**Fresh controlled counterexample:** the source says “Jobs should be prioritized.” A synthetic generator returned “The post argues that jobs should not be prioritized.” with that source's correct citation ID. The actual production validator accepted it as `completed`, with `semantic_status=not_evaluated`. A separate wrong-source-citation control was rejected. This demonstrates a specific semantic gap; it does not estimate how often the real model makes this mistake. See probe code (`review_probes.py`) and results (`controlled-probes.json`).
 
 **Actual saved output review:** six real-provider development discussions contain seventeen completed roles. Their system prompt matches the current source. Visible summary-plus-conclusion lengths range from **127 to 193 words**, median **156**, excluding expanded contribution assessments. D02 repeats the headline's unresolved status and the other participants' contextual points in each role's summary and conclusion. D01 similarly repeats the unemployment finding. This is substantive evidence for Harel's repetition concern, rather than an inference from component length alone.
 
-The wording also frequently uses “Participant post/c1” and series IDs. This is traceable but costly for readers. The current prompt permits up to six global paragraphs per role, and the renderer displays summary and conclusion separately. Both output design and screen hierarchy contribute to verbosity. The [saved input packets for D02](evidence/2026-11-30-code-review/D02-current-agent-inputs.json) allow inspection of exactly what each role is given; [the historical output analysis](evidence/2026-11-30-code-review/historical-agent-review.json) includes the displayed prose.
+The wording also frequently uses “Participant post/c1” and series IDs. This is traceable but costly for readers. The current prompt permits up to six global paragraphs per role, and the renderer displays summary and conclusion separately. Both output design and screen hierarchy contribute to verbosity. The saved input packets for D02 (`D02-current-agent-inputs.json`) allow inspection of exactly what each role is given; the historical output analysis (`historical-agent-review.json`) includes the displayed prose.
 
 Claim does not invoke any of these roles, and its response contract has no case/arbiter field. Its “Compare the cases” destination explicitly says that generated cases are for Discussion. Harel's requested two-sentence Claim assessment is a new output requirement, not a broken invocation of an existing Claim agent. Its authority and behavior for incomplete evidence need to be agreed before implementation.
 
@@ -204,7 +206,7 @@ The fresh browser tests exercised the current built frontend at desktop and mobi
 
 The mobile Perspectives screenshot is about 2,200 pixels tall even with short fixture text. The arbiter follows both cases. Real outputs reviewed in F07 are considerably longer than those fixtures. The screenshots support the information-hierarchy concern; they do not establish a measured usability score.
 
-Screenshots: [Discussion input](evidence/2026-11-30-code-review/screenshots/desktop-discussion-input-example.png), [desktop evidence](evidence/2026-11-30-code-review/screenshots/desktop-discussion-evidence.png), [desktop Perspectives](evidence/2026-11-30-code-review/screenshots/desktop-discussion-completed.png), [mobile Perspectives](evidence/2026-11-30-code-review/screenshots/mobile-discussion-completed.png). These shorter paths duplicate the original browser artifacts to avoid Windows path-length access problems.
+Screenshots: Discussion input (`desktop-discussion-input-example.png`), desktop evidence (`desktop-discussion-evidence.png`), desktop Perspectives (`desktop-discussion-completed.png`), mobile Perspectives (`mobile-discussion-completed.png`). These shorter paths duplicate the original browser artifacts to avoid Windows path-length access problems.
 
 Sources: [input screen](../../../../apps/web/features/input/InputScreen.tsx), [Claim input](../../../../apps/web/features/input/SingleClaimInput.tsx), [Claim workspace](../../../../apps/web/features/workspace/ArgumentWorkspace.tsx), [Discussion result rendering](../../../../apps/web/features/discussion/DiscussionResultView.tsx).
 
@@ -225,13 +227,13 @@ The cross-encoder scores the first five records. Its policy preserves exact-ID/r
 
 Jev grounding receives candidate definitions and options. The question builder reconstructs metadata from the catalog; it does not treat neural ranking scores as truth probabilities. Reranking can change ordering and therefore influence interpretation, but it is not a deterministic “pick the first candidate and call it true” step. Typed grounding and numerical verification remain authoritative.
 
-**Fresh artifact check:** `artifacts/series-reranker-v1` identifies weights `cross-encoder-16cd8f0835fdc919`. Its manifest declares `sentence-notes120-overlap1-v2`; current runtime expects `sentence-notes120-overlap1-v3`. `validate_artifact` raises `ValueError: Incompatible reranker manifest`. The two actual-checkpoint tests error during setup for this reason; the other 112 RAG tests pass. See [exact mismatch](evidence/2026-11-30-code-review/reranker-artifact.json).
+**Fresh artifact check:** `artifacts/series-reranker-v1` identifies weights `cross-encoder-16cd8f0835fdc919`. Its manifest declares `sentence-notes120-overlap1-v2`; current runtime expects `sentence-notes120-overlap1-v3`. `validate_artifact` raises `ValueError: Incompatible reranker manifest`. The two actual-checkpoint tests error during setup for this reason; the other 112 RAG tests pass. See exact mismatch (`reranker-artifact.json`).
 
 The Python service defaults to `active` when no environment mode is set, whereas the cloud release configuration defaults to `off`. Cloud promotion requires a reviewed image/manifest/model identity. The November 29 deployment record says cloud reranking remained off; current cloud state has not been freshly confirmed. Thus this review establishes the code effect and local load blocker, **not** a measured current-cloud accuracy benefit from switching it on. Editing the manifest label alone would not validate the model against the new document representation.
 
 Harel has further reranker ideas but has not described them. They are recorded as future discussion only; no use case or priority has been invented.
 
-Sources: [reranker](../../../../services/rag_api/reranker.py), [release configuration](../../../../services/rag_api/pulumi/release-config.js), [question builder](../../../../ml/src/antagonist_ml/inference/jev_questions.py), [RAG test log](evidence/2026-11-30-code-review/rag-tests.log).
+Sources: [reranker](../../../../services/rag_api/reranker.py), [release configuration](../../../../services/rag_api/pulumi/release-config.js), [question builder](../../../../ml/src/antagonist_ml/inference/jev_questions.py), RAG test log (`rag-tests.log`).
 
 ## F10 — Fresh QA results and their limits
 
@@ -253,11 +255,11 @@ Early native ERE test attempts were environment failures: one interpreter lacked
 
 Harel's concern about QA is justified as an acceptance gap, but “there are no tests” would be false. The repository has extensive automated testing and currently successful CI. The missing assurance is that representative complete user tasks, real grounding recovery, readable faithful agent explanations and actual deployment capabilities have been accepted together. Historical development runs and synthetically mocked browser responses serve different purposes and must remain labeled.
 
-Evidence: [test logs and reproduction notes](evidence/2026-11-30-code-review/README.md), [GitHub check receipts](evidence/2026-11-30-code-review/github-checks.jsonl), [exact-SHA Tests run](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46236068468).
+Evidence: test logs and reproduction notes (`2026-11-30-code-review/README.md`), GitHub check receipts (`github-checks.jsonl`), [exact-SHA Tests run](https://github.com/harelgabainew/AC215_3_Continents/actions/runs/46236068468).
 
 ## F11 — Deployment verification remains an explicit open item
 
-Cloud reads stopped at credential reauthentication, before a resource response, including a final attempt against the correct project `the-antagonist-513806`, region `us-central1`. Harel said he would sign in and notify the agent. That statement is not confirmation of completed authentication. The final failure is preserved in [cloud-read.log](evidence/2026-11-30-code-review/cloud-read.log).
+Cloud reads stopped at credential reauthentication, before a resource response, including a final attempt against the correct project `the-antagonist-513806`, region `us-central1`. Harel said he would sign in and notify the agent. That statement is not confirmation of completed authentication. The final failure is preserved in `cloud-read.log`.
 
 Pending authenticated checks are the active API and worker revisions, effective ERE mode/service capability, and RAG reranker mode/model readiness. No cloud setting was changed and no deployment was attempted. Checked-in defaults and the November 29 deployment record are useful evidence, but neither is a fresh read of the deployed runtime. This limitation does not block the local findings above.
 

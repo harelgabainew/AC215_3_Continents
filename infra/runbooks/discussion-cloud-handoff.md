@@ -1,9 +1,8 @@
-# Discussion release in the existing team project
+# Cloud Run Discussion handoff
 
-**December 1 Phase 6 successor:** use the [model rollout guide](phase6-model-rollout.md)
-for v3 flags, reader/writer ordering, context allowance, current observed cloud
-revisions and independent rollback. Fresh cloud read access was verified; v3 and
-reranker shadow have not been deployed. Existing dated receipts below are retained.
+**Historical procedure.** The original deployment used Cloud Run and its own job database, queue and scheduler. The current web route uses GKE. Start with [Discussion operations](discussion.md), [release automation](ms5-release-automation.md) and the [active GKE configuration](../gke-apps/pulumi/README.md).
+
+Use this record to interpret older resource names and receipts. Its access assumptions, commands, approval state and rollout sequence apply to that historical environment. Confirm the target stack before any recovery work.
 
 ## December 1 candidate: evidence-first recovery and Phase 5
 

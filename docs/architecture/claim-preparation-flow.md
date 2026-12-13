@@ -1,9 +1,8 @@
-# Opt-in Claim preparation and clarification
+# Claim sessions and clarification
 
-**Implemented locally November 30, 2026; default off; live acceptance open.**
-See the [Phase 3 report](../milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md) for
-tests, real provider failures and the remaining review-policy gate. This page
-describes executable behavior, not a cloud deployment or approval.
+The live stack and hosted profile enable durable preparation. The bare feature switch defaults to off. [API routes](../../services/api/README.md#opt-in-claim-preparation) and the browser capability response determine which flow is available.
+
+## Evidence before clarification
 
 The browser checks `GET /api/v1/preparations/capabilities`. With preparation enabled
 and `single_claim_recovery: true`, new Claims create a durable preparation session
@@ -29,10 +28,8 @@ reviews the unresolved checks, and eligible numerical checks execute automatical
 The server retains completed factual receipts; the browser never supplies baseline
 evidence. Cancellation, failure and refresh retain that baseline. Split recovered
 checks that cannot safely replace an original statement appear in Recovery details.
-That recovery increment itself added no Single Claim agent. See the
-[December 1 follow-up and validation](../milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).
 
-## Optional assessment after evidence (Phase 5)
+## Optional assessment after evidence
 
 With `CLAIM_ASSESSMENT_ENABLED=true`, new sessions persist `assessment_enabled`
 and capabilities advertise `assessment`. The browser renders the Claim results
@@ -45,12 +42,7 @@ an authoritative Claim packet from original input, analysis, preparation/recover
 receipts and factual/ERE limits. The result is two cited sentences, not two invented
 Discussion cases. The UI also retains a computed factual summary.
 
-The December 12 UI integration limits automatic assessment to sessions submitted
-in the current workspace. Reopening a saved link or History entry reads the
-recorded result and polls existing work only. If a finished session has no
-assessment, **Generate assessment** explicitly requests it using the existing
-revision and idempotency guards. Older root `/?preparation=...` links redirect to
-`/app?preparation=...` without starting another verification.
+Automatic assessment is limited to sessions created in this workspace. Reopening a saved link reads recorded results and polls any work in progress. If a saved result has no assessment, **Generate assessment** explicitly requests one using the current revision and idempotency key. Older root links redirect to the corresponding workspace URL.
 
 One existing generation call is reserved for assessment; the eight-call session
 ceiling is unchanged. Refresh and repeated actions reuse the stored result for the
@@ -114,17 +106,5 @@ fact is committed independently before subsequent work; completed facts survive
 later errors. Provider usage and uncertain reservations remain cumulative.
 
 The worker reuses existing factual gates and the bounded optional ERE adapter.
-A passed factual gate is not evidence of causality. Unsupported/failed ERE
-remains separate from facts. The original Phase 3 increment had no Claim synthesis/report job; the Phase 5
-assessment described below now uses the same durable session. Phase 4 separately integrated
-the shared preparation engine into Discussion.
 
-The API, worker and browser must agree on schemas and configuration. A worker
-with changed code/configuration terminalizes queued work rather than publishing
-under the old identity. Explicit retry adopts the new identity while retaining
-usage and clearing current results. Refresh only retrieves server state. No
-automatic retry or cloud promotion is implied. Phase 4 added default-off private
-cloud task dispatch; see the [rollout runbook](../../infra/runbooks/preparation-rollout.md).
-
-See [API startup](../../services/api/README.md#opt-in-claim-preparation) for the
-Compose overlays, endpoints and default-off switch.
+An unavailable ERE result cannot reverse a factual check. The worker compares code and configuration identities before publishing. Explicit retry can adopt the new identity while retaining prior usage. See [rollout controls](../../infra/runbooks/preparation-rollout.md), [the original implementation report](../milestones/ms4/documents/PHASE3_IMPLEMENTATION_REPORT.md) and [recovery validation](../milestones/ms4/documents/SINGLE_CLAIM_RECOVERY_IMPLEMENTATION.md).

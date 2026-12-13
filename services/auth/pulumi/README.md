@@ -1,14 +1,6 @@
-# Auth Google Cloud deployment (Pulumi)
+# Firebase Authentication and account access
 
-Deployment evidence: the `dev` stack API's sign-in gate (401 without a token,
-200 with an allowlisted Firebase token) was recorded November 11, 2026 in the
-[cloud record](../../../docs/milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-This is not a new sign-in check or acceptance by every allowlisted account.
-
-Pulumi JavaScript program (project `antagonist-auth`) that sets up Firebase
-Authentication (Identity Platform) with **Google sign-in only**, and owns the access policy
-for Google accounts that may use the API. [index.js](index.js) holds configuration
-and resources.
+The `antagonist-auth` Pulumi program configures Google sign-in and publishes policy inputs for the API. The [deployed policy](Pulumi.dev.yaml) admits verified Google accounts. Job ownership, limits and CORS are separate API checks. See [access and persistence](../../../docs/engineering/ms4-review-safeguards.md).
 
 ## How sign-in and access work
 

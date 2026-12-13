@@ -1,8 +1,6 @@
-# MS5 release automation and live verification
+# Release, training and model synchronization
 
-Maintained December 12, 2026. Execution status is in the
-[MS5 record](../../docs/milestones/ms5/README.md). Workflow definitions alone do
-not prove successful cloud execution.
+The [submission evidence](../../docs/milestones/ms5/README.md) distinguishes recorded executions from workflow behavior. The [infrastructure map](../README.md) identifies the owner of each resource.
 
 ## Actual deployment
 
@@ -11,9 +9,9 @@ not prove successful cloud execution.
 | Website | https://the-antagonist-513806.web.app; Firebase Hosting and Google sign-in |
 | Browser API | https://antagonist-gke.endpoints.the-antagonist-513806.cloud.goog |
 | Kubernetes | Project `the-antagonist-513806`, cluster `antagonist-gke`, `us-central1`, namespace `antagonist` |
-| Workloads | API, Discussion worker, RAG, ERE deployments; persistent Chroma StatefulSet; ingest CronJob template |
+| Workloads | API, shared Claim and Discussion worker, RAG and ERE deployments; persistent Chroma StatefulSet; ingest CronJob template |
 | Scaling | API HPA 1-3 replicas; worker/ERE 1-2; RAG one replica |
-| Discussion state | Dedicated `antagonist-gke-discussion` Firestore database, task queue and reconciliation job |
+| Claim and Discussion state | Dedicated `antagonist-gke-discussion` Firestore database, task queue and reconciliation job |
 | Images/configuration | Existing Cloud Run services; GKE Pulumi reads their live immutable images and configuration |
 | Cloud Run standby | RAG minimum instances is zero and the old API Discussion reconciler is paused; GKE's separate reconciler remains enabled |
 | Model pointer | `gs://the-antagonist-513806-reranker-releases/current.json`; matching `published/<job>.json` must be confirmed |
@@ -44,6 +42,8 @@ Manual recovery: dispatch `deploy-gke-apps.yml` on current tested main. Set
 against the last successful GKE release; index changes across that interval
 select ingest automatically.
 Smoke checks reject unauthenticated access but do not replace signed-in checks.
+
+After the workflow finishes, check an authenticated Scheduler attempt in the new worker’s logs. Compare the external health response with backend connectivity during the change. The built-in smoke checks retry transient errors. Success does not establish an interruption-free transition. See [gateway triage](gke-alerts.md).
 
 ## Training and publication
 

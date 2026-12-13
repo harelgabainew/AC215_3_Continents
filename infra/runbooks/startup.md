@@ -91,5 +91,4 @@ model caches; avoid `--volumes` when preserving them.
 Plain base Compose and older Discussion recipes remain scoped diagnostics.
 `just up` runs the separate offline demonstration. The [ERE guide](../../services/ere/README.md)
 describes legacy frozen-profile modes; the full v3 profile needs no frozen bundle.
-Cloud deployment is separate: see the [release record](../../docs/milestones/ms4/documents/RELEASE_RECORD.md)
-and component Pulumi guides. See [troubleshooting](troubleshooting.md) for failures.
+For the hosted path, see [release automation](ms5-release-automation.md) and [troubleshooting](troubleshooting.md).

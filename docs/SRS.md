@@ -1,39 +1,26 @@
-# The Antagonist — Software Requirements Specification
+# Software requirements
 
-**November 12 reconciliation:** Firebase sign-in/Hosting, Cloud Run services,
-Chroma VM/ingestion, Cloud Logging and the Vertex ERE bundle pipeline are
-implemented, with [November 11 deployment evidence](milestones/ms3/evidence/cloud-deploy-2026-11-11/README.md).
-The cloud reranker is disabled. W&B/Vertex MiniLM training, forecasting evaluation
-and complete operational acceptance remain open; deployment is not MS3 completion.
+The product checks economic claims and compares arguments. A reader should be able to follow each reported result back to its source, see why a check was inconclusive and distinguish a computed fact from an interpretation.
 
-**Implementation update, November 6:** one person's argument uses Jev extraction,
-per-claim FRED verification and separate factual gates in contract 0.10.0.
-Compatible passed gates can receive optional frozen ERE predictor-selection
-context. This is an in-sample diagnostic; causal inference, evaluated forecasting
-remain unfinished. The later cloud slice is recorded above. See the [current flow](architecture/argument-verification-flow.md);
-MS2 requirement history and original acceptance evidence below retain their dates.
+## Current acceptance criteria
 
+| Requirement | Observable behavior | Verification |
+| --- | --- | --- |
+| Preserve the submitted argument | Claim keeps its context. Discussion keeps individual speakers and attributes statements to their sources. | [Preparation](architecture/claim-preparation-flow.md) and [Discussion](architecture/discussion-verification-flow.md) |
+| Report verifiable facts | Resolve a series, unit, period and operation before comparing observations. Surface ambiguity or insufficient evidence without manufacturing a verdict. | [Verification flow](architecture/claim-verification-flow.md) and [routing checks](engineering/ms4-review-safeguards.md) |
+| Keep interpretation separate | Supporting and opposing arguments refer to admitted evidence. Statistical context can be unavailable without invalidating a completed calculation. | [Argument flow](architecture/argument-verification-flow.md) and [ERE](../services/ere/README.md) |
+| Protect saved work | Authenticate hosted requests, scope saved jobs to their owner and enforce request and job limits. | [API](../services/api/README.md) and [job storage](../services/api/src/antagonist_api/jobs/README.md) |
+| Make the system reproducible | Run bundled examples without provider credentials. Declare which checks require providers, models or cloud resources. | [Startup](../infra/runbooks/startup.md) and [test guide](../tests/README.md) |
+| Operate the release | Gate a rollout on CI, check readiness, monitor worker errors and record scaling, cost and latency. | [Engineering evidence and caveats](milestones/ms5/README.md) |
 
-**Maintained reconciliation: November 12, 2026.** This page preserves the requirement
-IDs from the October 4 MS2 baseline while separating implemented behavior,
-unverified acceptance and proposed MS3 work. It is not evidence of new team
-approval or implementation. The [complete prior specification](https://github.com/harelgabainew/AC215_3_Continents/blob/f1ca95c980204439a7258d7d0b641edbd41e0105/docs/SRS.md) preserves
-original wording, dated updates, participants and source basis.
+Use the [shared contracts](../packages/contracts/README.md) for current wire formats and the [architecture guide](architecture/README.md) for service boundaries. Passing an example alone does not establish accuracy on unseen text.
 
-| Document field | Value |
-|---|---|
-| Document ID | ANT-SRS |
-| Baseline | Version 1.0, October 4, 2026; historical MS2 planning requirements |
-| Maintained view | November 12 reconciliation against code and dated records; no new runtime checks |
-| Implemented application | Single-person argument extraction, independent FRED verification, factual gates and optional ERE context, contract 0.10.0; local active MiniLM, cloud mode off; Firebase sign-in/Hosting and cloud services |
-| Proposed next phase | [MS3 plan](milestones/ms3/PLAN_ms3_v2.md); Harel-requested draft, not all-team ratification |
-| Team | Harel, Pam, Martin |
-| Related documents | [Guide](PROJECT_GUIDE.md), [tracker](PROJECT_TRACKER.md), [architecture](architecture/README.md), [setup](../README.md) |
+## Requirements history
 
-“Shall” remains a requirement, not a completion claim. Code establishes an
-implemented path; dated test/run evidence establishes what was checked then.
-Course requirements come from the official brief. Project safeguards, model
-choices and numerical gates are separate design decisions.
+<details>
+<summary>Original requirement IDs, acceptance criteria, phase labels and evaluation history</summary>
+
+The following baseline describes earlier product phases. Its proposed scope and status statements retain their original meaning. The [original revision](https://github.com/harelgabainew/AC215_3_Continents/blob/3c8b4b5b785beb95d4091023cc6ff2d6d06317d9/docs/SRS.md) includes the dated reconciliation notes.
 
 ## Contents
 
@@ -544,3 +531,5 @@ reconciliation does not itself implement the proposed MS3 contracts or methods.
 
 No live-service run, annotation completion, training, cloud deployment or human
 bias improvement was performed or established by this documentation update.
+
+</details>

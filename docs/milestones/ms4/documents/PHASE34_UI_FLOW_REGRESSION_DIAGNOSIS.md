@@ -1,5 +1,7 @@
 # Phase 3/4 UI and navigation regression diagnosis
 
+> **Evidence availability.** The local filenames cited below identify materials outside Git. The [archive guide](../../../../archive/README.md#local-evidence) lists the corresponding public records and their limits.
+
 November 30, 2026. Diagnosis requested by Harel after reviewing the running local
 app. **No application changes, rollback, deployment or new inference were performed
 for this diagnosis.** Earlier uncommitted local-limit changes remain untouched.
@@ -81,12 +83,12 @@ results, not the original user's browser tab or a new model run.
 
 Local captures (ignored artifacts; available in this checkout):
 
-- [Claim returned to input](../../../../artifacts/ui-flow-diagnosis/claim-partial-input.png)
-- [Saved Claim evidence in the replacement view](../../../../artifacts/ui-flow-diagnosis/claim-partial-evidence.png)
-- [All-blocked Claim with evidence tab disabled](../../../../artifacts/ui-flow-diagnosis/claim-blocked-no-evidence.png)
-- [Discussion waiting screen](../../../../artifacts/ui-flow-diagnosis/discussion-waiting.png)
-- [Discussion after clicking the enabled evidence tab](../../../../artifacts/ui-flow-diagnosis/discussion-evidence-tab-no-effect.png)
-- [Machine-readable observations](../../../../artifacts/ui-flow-diagnosis/observations.json)
+- Claim returned to input (`claim-partial-input.png`)
+- Saved Claim evidence in the replacement view (`claim-partial-evidence.png`)
+- All-blocked Claim with evidence tab disabled (`claim-blocked-no-evidence.png`)
+- Discussion waiting screen (`discussion-waiting.png`)
+- Discussion after clicking the enabled evidence tab (`discussion-evidence-tab-no-effect.png`)
+- Machine-readable observations (`observations.json`)
 
 Compared against the preserved [Phase 2 partial-result screenshot](../evidence/phase2-2026-11-30/screenshots/partial-desktop.png).
 Its input is different, so this is a presentation comparison, not a numerical
