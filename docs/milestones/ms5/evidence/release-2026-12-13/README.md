@@ -1,6 +1,6 @@
 # GKE scaling, latency and cost
 
-[Submission guide](../../README.md) · [Scaling commands and log](scaling.md) · [Coverage inventory](coverage.md)
+[Submission guide](../../README.md) · [Scaling commands and log](scaling.md) · [Scale-down fix and repeat trials](shutdown-verification.md) · [Coverage inventory](coverage.md)
 
 **Project** `the-antagonist-513806` · **Cluster** `antagonist-gke` · **Region** `us-central1` · **Namespace** `antagonist`
 

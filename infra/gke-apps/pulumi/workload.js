@@ -7,9 +7,9 @@
 const pulumi = require("@pulumi/pulumi");
 const k8s = require("@pulumi/kubernetes");
 
-// GKE recommends allowing a minute for endpoint removal in addition to
-// connection draining. The server must still accept traffic during this wait.
-const DRAIN_PROPAGATION_SECONDS = 60;
+// Allow a minute for Gateway routing changes on both arrival and departure.
+// On departure this is in addition to the backend connection drain.
+const GATEWAY_PROPAGATION_SECONDS = 60;
 
 function createWorkload({
     namespace, provider, name, image, command, args, env, extraEnv = [], stringData, secretVersions, account,
@@ -37,7 +37,7 @@ function createWorkload({
     const startup = settings.startup || { periodSeconds: 5, failureThreshold: 24 };
     const fixed = settings.minReplicas === settings.maxReplicas;
     const lifecycle = settings.drainSeconds
-        ? { preStop: { sleep: { seconds: settings.drainSeconds + DRAIN_PROPAGATION_SECONDS } } }
+        ? { preStop: { sleep: { seconds: settings.drainSeconds + GATEWAY_PROPAGATION_SECONDS } } }
         : undefined;
     const requests = {
         cpu: settings.cpu,
@@ -52,7 +52,9 @@ function createWorkload({
             spec: {
                 ...(fixed ? { replicas: settings.minReplicas } : {}),
                 selector: { matchLabels: { app: name } },
-                // Rolling updates never drop below the current count.
+                // Pod readiness can precede the first request routed by the
+                // Gateway. Keep the old replica available during this overlap.
+                ...(lifecycle ? { minReadySeconds: GATEWAY_PROPAGATION_SECONDS } : {}),
                 strategy: { type: "RollingUpdate", rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } },
                 template: {
                     metadata: {

@@ -74,9 +74,10 @@ recorded one 503 after the API returned to one replica. Follow-up tracing
 matched the failed request's backend address to the removed pod. The server
 exited at 12:27:33 UTC, the request started at 12:27:38 and endpoint removal
 finished at 12:27:45. One other replica was healthy throughout the observed
-transition. Checking the ready count alone missed the failure.
+transition. Checking the ready count alone missed the failure. See the
+[repeat trials and log correlations](../../docs/milestones/ms5/evidence/release-2026-12-13/shutdown-verification.md).
 
-1. Confirm the [drain and shutdown settings](../gke-apps/pulumi/README.md#gateway-shutdown)
+1. Confirm the [rollout overlap, drain and shutdown settings](../gke-apps/pulumi/README.md#gateway-shutdown)
    on both running deployments and their effective Google Cloud backend services.
    Pods created before the change lack the delay on their first retirement.
 2. During a controlled scale-down, probe public health and browser preflight
@@ -87,3 +88,7 @@ transition. Checking the ready count alone missed the failure.
    deletion audit record and `detachNetworkEndpoints` request. Compare the
    request timestamp with the server shutdown and detach completion times.
    If the address is absent, timing alone cannot identify the failed endpoint.
+4. For `failed_to_pick_backend` during a rollout, compare when the replacement
+   pod became ready with when it first served a request. Verify
+   `minReadySeconds` and `maxUnavailable` on the Deployment and inspect
+   the health of the Gateway backend before retiring more replicas.

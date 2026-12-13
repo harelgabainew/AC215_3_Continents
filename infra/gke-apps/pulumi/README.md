@@ -18,6 +18,13 @@ The `antagonist-gke-apps` project deploys the backend selected by [Firebase Host
 
 ## Gateway shutdown
 
+During a rolling update, the API and worker keep the old replica until its
+replacement has been ready for 60 seconds. The [Deployment availability
+setting](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#min-ready-seconds)
+works with `maxUnavailable: 0` and `maxSurge: 1`. This overlap allows time
+for the Gateway to route to a new endpoint. It adds about a minute per
+replacement and leaves the autoscaler limits unchanged.
+
 When a replica leaves the API or worker pool, the server must continue accepting
 requests while the Gateway removes its endpoint. The [backend policy](gateway.js)
 drains existing connections. The [pod lifecycle](workload.js) delays the stop
