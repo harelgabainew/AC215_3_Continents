@@ -1,5 +1,8 @@
 # Reranker Vertex AI
 
+See the [retraining and promotion policy](RETRAINING.md) for data checks,
+loss validation, matched evaluation, Vertex registration and GKE synchronization.
+
 **December 12 current status:** full Vertex job `3405441017371951104` succeeded on
 December 11 and published a confirmed release. Both Cloud Run and GKE loaded
 `cross-encoder-c870529a20a52977` at the December 12 baseline inspection.
@@ -188,16 +191,17 @@ generated: never edit it by hand. The wiring mirrors the
 | Task | Runs | Machine | Image |
 |---|---|---|---|
 | `guard` | first; every other task waits for it | 1 vCPU, 2 GB | CPU image |
+| `check-data` | after the guard, before any training | 1 vCPU, 4 GB | CPU image |
 | `train-cpu` ×3 | `cpu-3ep`, `cpu-6ep`, `cpu-3ep-repeat` | 8 vCPU, 16 GB | `reranker-cpu@sha256:c01cc1ee…` |
 | `train-gpu` ×3 | `gpu-3ep`, `gpu-6ep`, `gpu-3ep-repeat` | 4 vCPU, 15 GB, 1× `NVIDIA_TESLA_T4` | `reranker-gpu@sha256:d849429c…` |
 | `compare` | after all six | 1 vCPU, 2 GB | CPU image |
-| `gate` | after `compare` | 1 vCPU, 2 GB | CPU image |
+| `gate` | after `compare`, with production replay | 4 vCPU, 12 GB | CPU image |
 | `publish` | after `gate`, only when its decision is `publish` | 1 vCPU, 2 GB | CPU image |
 
 Pipeline job settings:
 - **Parameters:** `runs_root` (the bucket's `runs/`), `wandb_secret` (the Secret
   Manager version), `run_kind` (`smoke` = 4 queries per run, `full`), and for the
-  release steps `releases_root` (the releases bucket), `min_mrr_gain` (default 0)
+  release steps `releases_root` (the releases bucket), `min_mrr_gain` (default 0.02),
   `rag_service` (`projects/P/locations/R/services/S`) and `rag_url` (its origin);
   both empty = publish only.
 - **Service account:** `reranker-training@<project>`, with only these grants:
@@ -295,9 +299,9 @@ on-demand run never switches the monthly schedule off.
 
 The `dev` stack sets `paused: false` and `runKind: full`, so after `pulumi up`
 Cloud Scheduler submits a full pipeline job at 06:00 UTC on the 1st of every
-month (output `schedule`). Each run trains all six runs again (about 1 h 45 min;
-see the cost note under [Limitations](#limitations)) and, if the gate passes,
-publishes a release. Vertex names each job, so runs never share a directory,
+month (output `schedule`). The [data check](RETRAINING.md) can skip the six
+training runs. Eligible jobs train all six configurations, compare the winner
+with the confirmed release and publish only approved changes. Vertex names each job, so runs never share a directory,
 and the [guard](#one-job-at-a-time) stops a run that starts while another is
 still active. Scheduler
 retries are off (a retried POST would start a duplicate run).
@@ -374,14 +378,13 @@ gs://<project>-reranker-releases/current.json                                   
 ### Release gate and RAG releases
 
 [`gate.py`](vertexpipeline/reranker_pipeline_steps/gate.py) runs after `compare`:
-- **Fails** when any of the six runs has MRR@5 after training that is not more
-  than `min_mrr_gain` above its MRR@5 before training. It logs `gate_failed` and
-  `step_failed` at ERROR severity with error code `mrr_not_improved`, writes
-  `gate.json` with `decision: blocked`, and the pipeline job fails before publish.
+- **Blocks** a full release if any run gains less than 0.02 MRR@5 by default,
+  scores below 0.90 top-1 accuracy, or the winner regresses on either metric
+  in a [matched production comparison](RETRAINING.md). Invalid metrics stop the step.
 - **Passes** otherwise. The candidate is the run with the highest MRR@5 after
   training; ties go to the first run in [`runs.py`](vertexpipeline/reranker_pipeline_steps/runs.py),
   so CPU runs are preferred. Full runs get decision `publish`.
-- **Smoke runs never fail it.** They train and evaluate on four queries, so a run
+- **Smoke runs never publish.** They train and evaluate on four queries, so a run
   whose queries are already ranked first cannot gain. The gate records the gains,
   logs `gate_smoke_below_threshold` at WARNING for runs at or below the
   threshold, and writes `skip_smoke`; smoke runs never publish.
@@ -389,7 +392,7 @@ gs://<project>-reranker-releases/current.json                                   
 To find failed gates:
 
 ```bash
-gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.error_code="mrr_not_improved"' --project <project> --limit 10
+gcloud logging read 'jsonPayload.service="reranker-pipeline" AND (jsonPayload.error_code="quality_threshold_failed" OR jsonPayload.error_code="production_regression")' --project <project> --limit 10
 ```
 
 [`publish.py`](vertexpipeline/reranker_pipeline_steps/publish.py) then:
@@ -400,11 +403,13 @@ gcloud logging read 'jsonPayload.service="reranker-pipeline" AND jsonPayload.err
    catalog, document version or embedding revision do not match the current
    retrieval policy (error code `export_refused`) and writes the manifest the RAG
    service validates;
-3. writes `published/<job>.json` with `status: pending`, then `current.json`
+3. registers the approved manifest as a Vertex reference version. If it matches
+   the confirmed model, it preserves the pointer and skips the rollout.
+4. For a changed release, writes `published/<job>.json` with `status: pending`, then `current.json`
    last, and updates the record's `status` with the outcome: `published` (no RAG
    service), `confirmed`, `rejected`, `revision_failed`, `revision_unknown` or
    `unconfirmed`. Only `published` and `confirmed` records are rollback targets;
-4. rolls the RAG service onto the release (when `rag_service` is set), described next.
+5. rolls the RAG service onto the release (when `rag_service` is set), described next.
 
 `current.json` is `{"schema": 1, "model_version", "manifest_sha256", "prefix",
 "files", "pipeline_job", "candidate", "mrr_at_5_before", "mrr_at_5_after",
@@ -628,10 +633,9 @@ Field-level documentation is in the [API README](../../../services/api/README.md
   evaluation set. A production change needs held-out confirmation. The ceiling
   result suggests better candidates would help more than more epochs.
 - Smoke runs only check that everything runs; their metrics are not results.
-- The gate and publish steps, and the RAG service's release loading, are covered
-  by offline tests only. No pipeline job has run them in the cloud yet.
-- The W&B API key was shared in a chat during setup. Rotate it in W&B, then
-  `pulumi config set --secret wandbApiKey` and `pulumi up` to update Secret Manager.
+- The [December 12 cloud run](../../../docs/milestones/ms5/evidence/release-2026-12-12/README.md#completed-code-triggered-training-and-publication)
+  trained, evaluated and published the same weights. GKE verified the running
+  model. Replacement with different weights was exercised offline.
 - Cost: the full job used about 3.6 hours of 8-vCPU machines and 25 minutes of T4
   machines. The stack's standing costs are image storage in Artifact Registry and
   the bucket. `pulumi destroy` removes them, but only after the bucket is emptied,

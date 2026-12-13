@@ -6,7 +6,7 @@ on:
     branches: [main]
   schedule:
     # Covers models published by the existing monthly Vertex scheduler too.
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: read

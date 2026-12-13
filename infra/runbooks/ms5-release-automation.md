@@ -56,13 +56,14 @@ because the trainer imports it through the catalog loader. Existing Pulumi build
 pipeline. The workflow submits the deployed Scheduler request to Vertex, labelled
 with the source commit; retrying the workflow resumes its deterministic job ID.
 
-The existing pipeline prepares data, trains six CPU/GPU configurations, compares,
-gates and publishes. Its strict positive MRR@5 gain threshold is unchanged.
-Publication confirms Cloud Run readiness first. This development-set gate is
-not independent held-out acceptance or a comparison against the deployed model.
+The [retraining policy](../../experiments/pam/reranker-vertex-ai/RETRAINING.md)
+describes input checks, skipped jobs, training loss, the six CPU/GPU runs,
+the 0.02 MRR@5 gain and 0.90 top-1 floors, and a matched replay against
+the confirmed model. Approved versions have a Vertex registry reference.
+Changed releases require Cloud Run readiness confirmation before GKE sync.
 
 `Sync published reranker to GKE` runs after a successful training workflow and
-on a nominal 15-minute schedule, covering monthly publications too. It requires
+hourly at minute 7 UTC, covering monthly publications too. It requires
 current-main CI, checks the pointer against its confirmed publication and compares
 GKE's loaded model/manifest. A changed model rolls RAG by updating one pod-template
 annotation, then verifies the actual loaded manifest. Pending, rejected or
@@ -70,7 +71,7 @@ mismatched publications never authorize rollout; unchanged releases are no-ops.
 Pulumi ignores the annotation owned by model synchronization, keeping it separate
 from image/configuration updates.
 
-GitHub scheduled runs may be delayed; this is not a 15-minute delivery guarantee.
+GitHub scheduled runs may be delayed.
 See [GitHub schedule behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 Failures stay visible and the next sync retries. A training observation timeout
 retains the Vertex job for investigation; it does not cancel paid work. If GKE

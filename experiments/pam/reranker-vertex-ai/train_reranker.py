@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -76,7 +77,18 @@ def parameter_hash(model):
     return digest.hexdigest()
 
 
-def train_crossencoder(model, training: list[dict], output: Path, device: str, epochs: int) -> dict:
+def validate_loss(history, *, smoke):
+    """Check raw logged intervals and the final aggregate before saving weights."""
+    losses = [record["loss"] for record in history["history"] if "loss" in record]
+    for value in [*losses, history["metrics"].get("train_loss")]:
+        if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError("Missing or invalid training loss")
+    # A four-query smoke job can finish before the first logging interval.
+    if not smoke and (len(losses) < 2 or losses[-1] >= losses[0]):
+        raise ValueError("Full training requires at least two logged losses and a lower final loss")
+
+
+def train_crossencoder(model, training: list[dict], output: Path, device: str, epochs: int, *, smoke: bool) -> dict:
     """retrieval.train_crossencoder with `epochs` and report_to=["wandb"]; otherwise identical."""
     import torch
     from datasets import Dataset
@@ -86,16 +98,17 @@ def train_crossencoder(model, training: list[dict], output: Path, device: str, e
     args = CrossEncoderTrainingArguments(
         output_dir=str(output / "checkpoints"), num_train_epochs=epochs,
         per_device_train_batch_size=16, learning_rate=2e-5, warmup_ratio=0.1,
-        save_strategy="no", logging_steps=30, report_to=["wandb"], seed=SEED, data_seed=SEED,
+        save_strategy="no", logging_steps=30, logging_nan_inf_filter=False, report_to=["wandb"], seed=SEED, data_seed=SEED,
         fp16=device.startswith("cuda"), dataloader_num_workers=0,
     )
     loss = BinaryCrossEntropyLoss(model, pos_weight=torch.tensor(4.0, device=device))
     trainer = CrossEncoderTrainer(model=model, args=args, train_dataset=Dataset.from_list(training), loss=loss)
     started = time.perf_counter()
     result = trainer.train()
-    model.save_pretrained(str(output / "model"))
     history = {"seconds": time.perf_counter() - started, "metrics": result.metrics, "history": trainer.state.log_history}
     write_json(output / "training.json", history)
+    validate_loss(history, smoke=smoke)
+    model.save_pretrained(str(output / "model"))
     return history
 
 
@@ -202,7 +215,7 @@ def main(argv=None):
     cross = CrossEncoder(CROSS_MODEL, revision=REVISIONS[CROSS_MODEL], device=args.device, max_length=256, num_labels=1, local_files_only=args.local_files_only)
     before_parameters = parameter_hash(cross)
     before, _ = rerank(cross, corpus, evaluate, candidates, args.device, 5)
-    history = train_crossencoder(cross, pairs, args.output / "crossencoder", args.device, args.epochs)
+    history = train_crossencoder(cross, pairs, args.output / "crossencoder", args.device, args.epochs, smoke=args.smoke)
     after, _ = rerank(cross, corpus, evaluate, candidates, args.device, 5)
     after_parameters = parameter_hash(cross)
     if before_parameters == after_parameters:

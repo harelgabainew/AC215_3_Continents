@@ -1,8 +1,8 @@
 # PIPELINE DEFINITION
 # Name: reranker-vertex-ai
-# Description: Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat; an MRR@5 gate, then the best full run is published for the RAG service.
+# Description: Check input quality and novelty, compare CPU and T4 runs, replay against production and register approved reranker releases for RAG.
 # Inputs:
-#    min_mrr_gain: float [Default: 0.0]
+#    min_mrr_gain: float [Default: 0.02]
 #    rag_service: str [Default: '']
 #    rag_url: str [Default: '']
 #    releases_root: str
@@ -10,6 +10,24 @@
 #    runs_root: str
 #    wandb_secret: str
 components:
+  comp-check-data:
+    executorLabel: exec-check-data
+    inputDefinitions:
+      parameters:
+        job_name:
+          parameterType: STRING
+        min_mrr_gain:
+          parameterType: NUMBER_DOUBLE
+        releases_root:
+          parameterType: STRING
+        run_kind:
+          parameterType: STRING
+        runs_root:
+          parameterType: STRING
+    outputDefinitions:
+      parameters:
+        decision:
+          parameterType: STRING
   comp-compare:
     executorLabel: exec-compare
     inputDefinitions:
@@ -21,6 +39,212 @@ components:
   comp-condition-1:
     dag:
       tasks:
+        compare:
+          cachingOptions: {}
+          componentRef:
+            name: comp-compare
+          dependentTasks:
+          - train-cpu
+          - train-cpu-2
+          - train-cpu-3
+          - train-gpu
+          - train-gpu-2
+          - train-gpu-3
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+          taskInfo:
+            name: compare
+        condition-2:
+          componentRef:
+            name: comp-condition-2
+          dependentTasks:
+          - gate
+          inputs:
+            parameters:
+              pipelinechannel--check-data-decision:
+                componentInputParameter: pipelinechannel--check-data-decision
+              pipelinechannel--gate-decision:
+                taskOutputParameter:
+                  outputParameterKey: decision
+                  producerTask: gate
+              pipelinechannel--rag_service:
+                componentInputParameter: pipelinechannel--rag_service
+              pipelinechannel--rag_url:
+                componentInputParameter: pipelinechannel--rag_url
+              pipelinechannel--releases_root:
+                componentInputParameter: pipelinechannel--releases_root
+              pipelinechannel--runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+          taskInfo:
+            name: publish-if-full-run
+          triggerPolicy:
+            condition: inputs.parameter_values['pipelinechannel--gate-decision'] ==
+              'publish'
+        gate:
+          cachingOptions: {}
+          componentRef:
+            name: comp-gate
+          dependentTasks:
+          - compare
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              min_mrr_gain:
+                componentInputParameter: pipelinechannel--min_mrr_gain
+              releases_root:
+                componentInputParameter: pipelinechannel--releases_root
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+          taskInfo:
+            name: gate
+        train-cpu:
+          cachingOptions: {}
+          componentRef:
+            name: comp-train-cpu
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              run_kind:
+                componentInputParameter: pipelinechannel--run_kind
+              run_name:
+                runtimeValue:
+                  constant: cpu-3ep
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              wandb_secret:
+                componentInputParameter: pipelinechannel--wandb_secret
+          taskInfo:
+            name: cpu-3ep
+        train-cpu-2:
+          cachingOptions: {}
+          componentRef:
+            name: comp-train-cpu-2
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              run_kind:
+                componentInputParameter: pipelinechannel--run_kind
+              run_name:
+                runtimeValue:
+                  constant: cpu-6ep
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              wandb_secret:
+                componentInputParameter: pipelinechannel--wandb_secret
+          taskInfo:
+            name: cpu-6ep
+        train-cpu-3:
+          cachingOptions: {}
+          componentRef:
+            name: comp-train-cpu-3
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              run_kind:
+                componentInputParameter: pipelinechannel--run_kind
+              run_name:
+                runtimeValue:
+                  constant: cpu-3ep-repeat
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              wandb_secret:
+                componentInputParameter: pipelinechannel--wandb_secret
+          taskInfo:
+            name: cpu-3ep-repeat
+        train-gpu:
+          cachingOptions: {}
+          componentRef:
+            name: comp-train-gpu
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              run_kind:
+                componentInputParameter: pipelinechannel--run_kind
+              run_name:
+                runtimeValue:
+                  constant: gpu-3ep
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              wandb_secret:
+                componentInputParameter: pipelinechannel--wandb_secret
+          taskInfo:
+            name: gpu-3ep
+        train-gpu-2:
+          cachingOptions: {}
+          componentRef:
+            name: comp-train-gpu-2
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              run_kind:
+                componentInputParameter: pipelinechannel--run_kind
+              run_name:
+                runtimeValue:
+                  constant: gpu-6ep
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              wandb_secret:
+                componentInputParameter: pipelinechannel--wandb_secret
+          taskInfo:
+            name: gpu-6ep
+        train-gpu-3:
+          cachingOptions: {}
+          componentRef:
+            name: comp-train-gpu-3
+          inputs:
+            parameters:
+              job_name:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_name}}'
+              run_kind:
+                componentInputParameter: pipelinechannel--run_kind
+              run_name:
+                runtimeValue:
+                  constant: gpu-3ep-repeat
+              runs_root:
+                componentInputParameter: pipelinechannel--runs_root
+              wandb_secret:
+                componentInputParameter: pipelinechannel--wandb_secret
+          taskInfo:
+            name: gpu-3ep-repeat
+    inputDefinitions:
+      parameters:
+        pipelinechannel--check-data-decision:
+          parameterType: STRING
+        pipelinechannel--min_mrr_gain:
+          parameterType: NUMBER_DOUBLE
+        pipelinechannel--rag_service:
+          parameterType: STRING
+        pipelinechannel--rag_url:
+          parameterType: STRING
+        pipelinechannel--releases_root:
+          parameterType: STRING
+        pipelinechannel--run_kind:
+          parameterType: STRING
+        pipelinechannel--runs_root:
+          parameterType: STRING
+        pipelinechannel--wandb_secret:
+          parameterType: STRING
+  comp-condition-2:
+    dag:
+      tasks:
         publish:
           cachingOptions: {}
           componentRef:
@@ -30,6 +254,9 @@ components:
               job_name:
                 runtimeValue:
                   constant: '{{$.pipeline_job_name}}'
+              job_resource:
+                runtimeValue:
+                  constant: '{{$.pipeline_job_resource_name}}'
               rag_service:
                 componentInputParameter: pipelinechannel--rag_service
               rag_url:
@@ -42,6 +269,8 @@ components:
             name: publish
     inputDefinitions:
       parameters:
+        pipelinechannel--check-data-decision:
+          parameterType: STRING
         pipelinechannel--gate-decision:
           parameterType: STRING
         pipelinechannel--rag_service:
@@ -60,6 +289,8 @@ components:
           parameterType: STRING
         min_mrr_gain:
           parameterType: NUMBER_DOUBLE
+        releases_root:
+          parameterType: STRING
         runs_root:
           parameterType: STRING
     outputDefinitions:
@@ -77,6 +308,8 @@ components:
     inputDefinitions:
       parameters:
         job_name:
+          parameterType: STRING
+        job_resource:
           parameterType: STRING
         rag_service:
           parameterType: STRING
@@ -172,6 +405,31 @@ components:
           parameterType: STRING
 deploymentSpec:
   executors:
+    exec-check-data:
+      container:
+        args:
+        - --runs-root
+        - '{{$.inputs.parameters[''runs_root'']}}'
+        - --job-name
+        - '{{$.inputs.parameters[''job_name'']}}'
+        - --run-kind
+        - '{{$.inputs.parameters[''run_kind'']}}'
+        - --releases-root
+        - '{{$.inputs.parameters[''releases_root'']}}'
+        - --min-mrr-gain
+        - '{{$.inputs.parameters[''min_mrr_gain'']}}'
+        - --decision-path
+        - '{{$.outputs.parameters[''decision''].output_file}}'
+        command:
+        - python
+        - -m
+        - reranker_pipeline_steps.check_data
+        image: __RERANKER_CPU_IMAGE__
+        resources:
+          cpuLimit: 1.0
+          memoryLimit: 4.0
+          resourceCpuLimit: '1'
+          resourceMemoryLimit: 4G
     exec-compare:
       container:
         args:
@@ -198,6 +456,8 @@ deploymentSpec:
         - '{{$.inputs.parameters[''job_name'']}}'
         - --min-mrr-gain
         - '{{$.inputs.parameters[''min_mrr_gain'']}}'
+        - --releases-root
+        - '{{$.inputs.parameters[''releases_root'']}}'
         - --decision-path
         - '{{$.outputs.parameters[''decision''].output_file}}'
         command:
@@ -206,10 +466,10 @@ deploymentSpec:
         - reranker_pipeline_steps.gate
         image: __RERANKER_CPU_IMAGE__
         resources:
-          cpuLimit: 1.0
-          memoryLimit: 2.0
-          resourceCpuLimit: '1'
-          resourceMemoryLimit: 2G
+          cpuLimit: 4.0
+          memoryLimit: 12.0
+          resourceCpuLimit: '4'
+          resourceMemoryLimit: 12G
     exec-guard:
       container:
         args:
@@ -238,6 +498,8 @@ deploymentSpec:
         - '{{$.inputs.parameters[''rag_service'']}}'
         - --rag-url
         - '{{$.inputs.parameters[''rag_url'']}}'
+        - --job-resource
+        - '{{$.inputs.parameters[''job_resource'']}}'
         command:
         - python
         - -m
@@ -414,62 +676,18 @@ deploymentSpec:
           resourceCpuLimit: '4'
           resourceMemoryLimit: 15G
 pipelineInfo:
-  description: 'Reranker training: 3 vs 6 epochs, CPU vs T4, each with a noise repeat;
-    an MRR@5 gate, then the best full run is published for the RAG service.'
+  description: Check input quality and novelty, compare CPU and T4 runs, replay against
+    production and register approved reranker releases for RAG.
   name: reranker-vertex-ai
 root:
   dag:
     tasks:
-      compare:
+      check-data:
         cachingOptions: {}
         componentRef:
-          name: comp-compare
+          name: comp-check-data
         dependentTasks:
-        - train-cpu
-        - train-cpu-2
-        - train-cpu-3
-        - train-gpu
-        - train-gpu-2
-        - train-gpu-3
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            runs_root:
-              componentInputParameter: runs_root
-        taskInfo:
-          name: compare
-      condition-1:
-        componentRef:
-          name: comp-condition-1
-        dependentTasks:
-        - gate
-        inputs:
-          parameters:
-            pipelinechannel--gate-decision:
-              taskOutputParameter:
-                outputParameterKey: decision
-                producerTask: gate
-            pipelinechannel--rag_service:
-              componentInputParameter: rag_service
-            pipelinechannel--rag_url:
-              componentInputParameter: rag_url
-            pipelinechannel--releases_root:
-              componentInputParameter: releases_root
-            pipelinechannel--runs_root:
-              componentInputParameter: runs_root
-        taskInfo:
-          name: publish-if-full-run
-        triggerPolicy:
-          condition: inputs.parameter_values['pipelinechannel--gate-decision'] ==
-            'publish'
-      gate:
-        cachingOptions: {}
-        componentRef:
-          name: comp-gate
-        dependentTasks:
-        - compare
+        - guard
         inputs:
           parameters:
             job_name:
@@ -477,10 +695,44 @@ root:
                 constant: '{{$.pipeline_job_name}}'
             min_mrr_gain:
               componentInputParameter: min_mrr_gain
+            releases_root:
+              componentInputParameter: releases_root
+            run_kind:
+              componentInputParameter: run_kind
             runs_root:
               componentInputParameter: runs_root
         taskInfo:
-          name: gate
+          name: check-data
+      condition-1:
+        componentRef:
+          name: comp-condition-1
+        dependentTasks:
+        - check-data
+        inputs:
+          parameters:
+            pipelinechannel--check-data-decision:
+              taskOutputParameter:
+                outputParameterKey: decision
+                producerTask: check-data
+            pipelinechannel--min_mrr_gain:
+              componentInputParameter: min_mrr_gain
+            pipelinechannel--rag_service:
+              componentInputParameter: rag_service
+            pipelinechannel--rag_url:
+              componentInputParameter: rag_url
+            pipelinechannel--releases_root:
+              componentInputParameter: releases_root
+            pipelinechannel--run_kind:
+              componentInputParameter: run_kind
+            pipelinechannel--runs_root:
+              componentInputParameter: runs_root
+            pipelinechannel--wandb_secret:
+              componentInputParameter: wandb_secret
+        taskInfo:
+          name: train-if-needed
+        triggerPolicy:
+          condition: inputs.parameter_values['pipelinechannel--check-data-decision']
+            == 'train'
       guard:
         cachingOptions: {}
         componentRef:
@@ -492,142 +744,10 @@ root:
                 constant: '{{$.pipeline_job_resource_name}}'
         taskInfo:
           name: guard
-      train-cpu:
-        cachingOptions: {}
-        componentRef:
-          name: comp-train-cpu
-        dependentTasks:
-        - guard
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            run_kind:
-              componentInputParameter: run_kind
-            run_name:
-              runtimeValue:
-                constant: cpu-3ep
-            runs_root:
-              componentInputParameter: runs_root
-            wandb_secret:
-              componentInputParameter: wandb_secret
-        taskInfo:
-          name: cpu-3ep
-      train-cpu-2:
-        cachingOptions: {}
-        componentRef:
-          name: comp-train-cpu-2
-        dependentTasks:
-        - guard
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            run_kind:
-              componentInputParameter: run_kind
-            run_name:
-              runtimeValue:
-                constant: cpu-6ep
-            runs_root:
-              componentInputParameter: runs_root
-            wandb_secret:
-              componentInputParameter: wandb_secret
-        taskInfo:
-          name: cpu-6ep
-      train-cpu-3:
-        cachingOptions: {}
-        componentRef:
-          name: comp-train-cpu-3
-        dependentTasks:
-        - guard
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            run_kind:
-              componentInputParameter: run_kind
-            run_name:
-              runtimeValue:
-                constant: cpu-3ep-repeat
-            runs_root:
-              componentInputParameter: runs_root
-            wandb_secret:
-              componentInputParameter: wandb_secret
-        taskInfo:
-          name: cpu-3ep-repeat
-      train-gpu:
-        cachingOptions: {}
-        componentRef:
-          name: comp-train-gpu
-        dependentTasks:
-        - guard
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            run_kind:
-              componentInputParameter: run_kind
-            run_name:
-              runtimeValue:
-                constant: gpu-3ep
-            runs_root:
-              componentInputParameter: runs_root
-            wandb_secret:
-              componentInputParameter: wandb_secret
-        taskInfo:
-          name: gpu-3ep
-      train-gpu-2:
-        cachingOptions: {}
-        componentRef:
-          name: comp-train-gpu-2
-        dependentTasks:
-        - guard
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            run_kind:
-              componentInputParameter: run_kind
-            run_name:
-              runtimeValue:
-                constant: gpu-6ep
-            runs_root:
-              componentInputParameter: runs_root
-            wandb_secret:
-              componentInputParameter: wandb_secret
-        taskInfo:
-          name: gpu-6ep
-      train-gpu-3:
-        cachingOptions: {}
-        componentRef:
-          name: comp-train-gpu-3
-        dependentTasks:
-        - guard
-        inputs:
-          parameters:
-            job_name:
-              runtimeValue:
-                constant: '{{$.pipeline_job_name}}'
-            run_kind:
-              componentInputParameter: run_kind
-            run_name:
-              runtimeValue:
-                constant: gpu-3ep-repeat
-            runs_root:
-              componentInputParameter: runs_root
-            wandb_secret:
-              componentInputParameter: wandb_secret
-        taskInfo:
-          name: gpu-3ep-repeat
   inputDefinitions:
     parameters:
       min_mrr_gain:
-        defaultValue: 0.0
+        defaultValue: 0.02
         isOptional: true
         parameterType: NUMBER_DOUBLE
       rag_service:

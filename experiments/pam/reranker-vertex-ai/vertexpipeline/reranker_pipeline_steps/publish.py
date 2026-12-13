@@ -61,7 +61,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import common
+from . import common, registry
 
 POINTER_SCHEMA = 1
 # export_reranker.MODEL_FILES plus the manifest; the RAG service accepts exactly these.
@@ -292,6 +292,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m reranker_pipeline_steps.publish", description=__doc__.splitlines()[0])
     parser.add_argument("--runs-root", required=True, help="gs://BUCKET/path, no trailing slash")
     parser.add_argument("--job-name", required=True, help="Vertex pipeline job name (run directory)")
+    parser.add_argument("--job-resource", required=True, help="Vertex pipeline job resource for registry location")
     parser.add_argument("--releases-root", required=True, help="gs://BUCKET[/path] the RAG service reads; no trailing slash")
     parser.add_argument("--rag-service", default="", help="projects/P/locations/R/services/S of the RAG Cloud Run service")
     parser.add_argument("--rag-url", default="", help="Its origin (https://...run.app); both empty = publish only")
@@ -348,6 +349,25 @@ def main(argv=None):
             "mrr_at_5_after": gated["after"],
             "published_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         }
+        preflight = json.loads(Path(job_path, "check-data/inputs.json").read_text(encoding="utf-8"))
+        baseline = preflight["production"]
+        if preflight["decision"] != "train" or (baseline and not (gate.get("matched_comparison") or {}).get("passed")):
+            raise common.StepError("Missing approved production comparison", code="gate_not_passed")
+        current = releases / "current.json"
+        previous = current.read_bytes() if current.exists() else None
+        if (json.loads(previous) if previous is not None else None) != baseline:
+            raise common.StepError("Serving release changed since data validation", code="production_changed")
+        reference = registry.register(args.job_resource, f"{args.releases_root}/{version}", pointer["manifest_sha256"])
+        write_json(Path(job_path, "gate/registry.json"), reference)
+        if (current.read_bytes() if current.exists() else None) != previous:
+            raise common.StepError("Serving release changed during registration", code="production_changed")
+        validated = releases / "validated" / (pointer["manifest_sha256"] + ".json")
+        if baseline and baseline["manifest_sha256"] == pointer["manifest_sha256"]:
+            # Keep the confirmed job and Cloud Run revision intact. Remember the
+            # latest approved inputs even when training reproduced the same model.
+            write_json(validated, preflight["inputs"])
+            log.info("release_already_current", extra={"model_version": version})
+            return 0
         record_path = releases / "published" / f"{args.job_name}.json"
 
         def record(status):
@@ -358,8 +378,6 @@ def main(argv=None):
         # Last: the RAG service reads only this object to decide what to load.
         # No generation precondition (the FUSE mount has none); guard.py keeps
         # two jobs, and so two publish steps, from running at once.
-        current = releases / "current.json"
-        previous = current.read_bytes() if current.exists() else None
         write_json(current, pointer)
         log.info("release_published", extra={
             "release_uri": f"{args.releases_root}/{version}", "model_version": version, "candidate": candidate,
@@ -422,6 +440,7 @@ def main(argv=None):
                 code="rag_verify_failed",
             )
         record("confirmed")
+        write_json(validated, preflight["inputs"])
         log.info("rag_release_confirmed", extra=fields)
         return 0
 

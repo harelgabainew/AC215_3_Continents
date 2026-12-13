@@ -4,8 +4,8 @@
 // private runs bucket, the CPU and CUDA training images, a least-privilege
 // pipeline service account, the W&B key in Secret Manager, the image-substituted
 // pipeline spec, a Cloud Scheduler job that submits a PipelineJob on its monthly
-// schedule (or on demand while paused), and the releases bucket. A full run whose six runs all improve MRR@5
-// publishes its best run there and starts a RAG revision that loads it.
+// schedule (or on demand while paused), and the releases bucket. The input
+// check can skip training. Only approved, changed exports trigger a RAG revision.
 
 const crypto = require("crypto");
 const fs = require("fs");
@@ -310,7 +310,7 @@ function createPipeline({ project, region, repoRoot, apis, registry, settings, r
             project,
             region,
             name: "reranker-vertex-ai-run",
-            description: `Submits the reranker Vertex AI pipeline (${settings.runKind}); a full run that passes the MRR@5 gate publishes a RAG reranker release.`,
+            description: `Submits the reranker Vertex AI pipeline (${settings.runKind}) for input checks, evaluation and gated publication.`,
             schedule: settings.schedule,
             timeZone: settings.timeZone,
             paused: settings.paused,

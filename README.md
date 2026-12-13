@@ -67,7 +67,7 @@ Firebase hosts the web app and handles sign-in. A Google Kubernetes Engine (GKE)
 | `just coverage` | Combined API, RAG and ERE backend coverage against a 70% minimum |
 | `python scripts/check_data_integrity.py` | Registered data, fixtures, evidence and DVC pointer checks |
 
-The [test guide](tests/README.md) distinguishes isolated checks from [opt-in live tests](tests/e2e/README.md). For model quality, see the [evaluation records](docs/research/README.md) and [dataset limitations](golden_dataset/README.md). Code coverage measures execution of software, not accuracy on new claims.
+The [test guide](tests/README.md) distinguishes isolated checks from [opt-in live tests](tests/e2e/README.md). For model quality, see the [retraining and promotion policy](experiments/pam/reranker-vertex-ai/RETRAINING.md), [evaluation records](docs/research/README.md) and [dataset limitations](golden_dataset/README.md). Code coverage measures execution of software, not accuracy on new claims.
 
 ## Deployment
 

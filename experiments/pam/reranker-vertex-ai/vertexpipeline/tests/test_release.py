@@ -15,6 +15,19 @@ from reranker_pipeline_steps.runs import RUNS
 ROOT = "gs://bucket/runs"
 JOB = "reranker-vertex-ai-20261201"
 RELEASES = "gs://releases/reranker"
+RESOURCE = "projects/p/locations/us-central1/pipelineJobs/" + JOB
+
+
+@pytest.fixture(autouse=True)
+def fake_registry(monkeypatch):
+    monkeypatch.setattr(publish.registry, "register", lambda job, uri, sha: {"manifest_sha256": sha})
+
+
+def write_preflight(job, previous=None):
+    (job / "check-data").mkdir(exist_ok=True)
+    (job / "check-data/inputs.json").write_text(json.dumps({
+        "production": previous, "decision": "train", "inputs": {"stats": {"evaluation": 762}},
+    }))
 
 
 @pytest.fixture
@@ -30,15 +43,16 @@ def log_lines(capsys):
 def write_comparison(job, after, before=0.88, run_kind="full"):
     """after: {run: MRR@5 after training}; every run starts from `before`."""
     (job / "comparison").mkdir(parents=True)
-    runs = [{"run": name, "before": {"n": 762, "mrr_at_5": before}, "after": {"n": 762, "mrr_at_5": after[name]},
+    write_preflight(job)
+    runs = [{"run": name, "before": {"n": 762, "mrr_at_5": before}, "after": {"n": 762, "mrr_at_5": after[name], "top1_accuracy": 0.91},
              "weights_sha256": f"sha-{name}"} for name in RUNS]
     (job / "comparison/comparison.json").write_text(json.dumps({"run_kind": run_kind, "runs": runs}))
 
 
-def run_gate(tmp_path, min_gain="0"):
+def run_gate(tmp_path, min_gain="0.02"):
     decision = tmp_path / "outputs" / "decision"
     code = gate.main(["--runs-root", ROOT, "--job-name", JOB, "--min-mrr-gain", min_gain,
-                      "--decision-path", str(decision)])
+                      "--releases-root", RELEASES, "--decision-path", str(decision)])
     return code, decision
 
 
@@ -59,12 +73,13 @@ def test_gate_fails_with_error_when_any_run_does_not_improve(fuse, tmp_path, cap
     assert record["failed_runs"] == ["gpu-3ep"] and record["decision"] == "blocked" and record["candidate"] is None
     lines = log_lines(capsys)
     assert [(l["message"], l["severity"]) for l in lines[-2:]] == [("gate_failed", "ERROR"), ("step_failed", "ERROR")]
-    assert lines[-1]["error_code"] == "mrr_not_improved"
+    assert lines[-1]["error_code"] == "quality_threshold_failed"
 
 
-def test_gate_min_gain_is_strict(fuse, tmp_path):
-    write_comparison(fuse, {name: 0.89 for name in RUNS}, before=0.88)
-    assert run_gate(tmp_path, min_gain="0.01")[0] == 1
+@pytest.mark.parametrize(("after", "exit_code"), [(0.89999, 1), (0.90, 0)])
+def test_gate_min_gain_is_inclusive(fuse, tmp_path, after, exit_code):
+    write_comparison(fuse, {name: after for name in RUNS})
+    assert run_gate(tmp_path)[0] == exit_code
 
 
 def test_gate_lets_smoke_runs_pass_without_deploying(fuse, tmp_path):
@@ -85,9 +100,10 @@ def write_gated_run(job, candidate="gpu-6ep", weights=b"weights", manifest_sha=N
     model.mkdir(parents=True)
     (model / "model.safetensors").write_bytes(weights)
     (job / candidate / "manifest.json").write_text(json.dumps({"trained_weights_sha256": {"crossencoder": manifest_sha or sha}}))
+    write_preflight(job)
     (job / "gate").mkdir()
     (job / "gate/gate.json").write_text(json.dumps({
-        "passed": True, "decision": decision, "candidate": candidate,
+        "passed": True, "decision": decision, "candidate": candidate, "matched_comparison": {"passed": True},
         "runs": [{"run": candidate, "before": 0.88, "after": 0.916, "weights_sha256": manifest_sha or sha}],
     }))
     return sha
@@ -123,7 +139,90 @@ RAG = "https://antagonist-rag-abc123-uc.a.run.app"
 
 
 def run_publish(*extra):
-    return publish.main(["--runs-root", ROOT, "--job-name", JOB, "--releases-root", RELEASES, *extra])
+    return publish.main(["--job-resource", RESOURCE, "--runs-root", ROOT, "--job-name", JOB, "--releases-root", RELEASES, *extra])
+
+
+@pytest.mark.parametrize("score", [0.899, None, float("nan"), float("inf"), 1.1, True])
+def test_one_bad_top1_score_blocks_all_runs(fuse, tmp_path, score):
+    write_comparison(fuse, {name: 0.91 for name in RUNS})
+    path = fuse / "comparison/comparison.json"
+    payload = json.loads(path.read_text())
+    payload["runs"][-1]["after"]["top1_accuracy"] = score
+    path.write_text(json.dumps(payload))
+    code, decision = run_gate(tmp_path)
+    assert code == 1 and not decision.exists()
+
+
+@pytest.mark.parametrize("regression", ["top1_accuracy", "mrr_at_5", None])
+def test_compare_winner_on_current_queries_before_promotion(fuse, tmp_path, monkeypatch, regression):
+    weights = write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    assert run_publish() == 0
+    root = fuse.parents[2] / "releases/reranker"
+    current = json.loads((root / "current.json").read_text())
+    challenger = {"run": "gpu-6ep", "weights_sha256": weights}
+    baseline = {"mrr_at_5": 0.91, "top1_accuracy": 0.90}
+    candidate = dict(baseline)
+    if regression:
+        candidate[regression] -= 0.001
+
+    def replay(old, new, n):
+        assert old == root / current["prefix"] and new == fuse / "gpu-6ep/crossencoder/model"
+        assert n == 762
+        return {"production": baseline, "candidate": candidate}
+
+    monkeypatch.setattr(gate, "matched_scores", replay)
+    assert gate.compare_production(fuse, root, current, challenger, 762)["passed"] == (regression is None)
+
+
+def test_gate_blocks_winner_when_production_beats_it(fuse, tmp_path, monkeypatch):
+    write_comparison(fuse, {name: 0.91 for name in RUNS})
+    write_preflight(fuse, {"pipeline_job": "active"})
+    monkeypatch.setattr(gate, "compare_production", lambda *args: {"passed": False})
+    code, decision = run_gate(tmp_path)
+    assert code == 1 and not decision.exists()
+    assert json.loads((fuse / "gate/gate.json").read_text())["decision"] == "blocked"
+
+
+def test_same_confirmed_model_preserves_pointer_and_revision(fuse, monkeypatch):
+    write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    assert run_publish() == 0
+    root = fuse.parents[2] / "releases/reranker"
+    previous = (root / "current.json").read_bytes()
+    baseline = json.loads(previous)
+    (root / "published" / (JOB + ".json")).write_text(json.dumps({**baseline, "status": "confirmed"}))
+    write_preflight(fuse, baseline)
+    monkeypatch.setattr(publish, "start_revision", lambda *_: pytest.fail("unexpected new revision"))
+    assert run_rollout() == 0
+    assert (root / "current.json").read_bytes() == previous
+    assert (root / "validated" / (baseline["manifest_sha256"] + ".json")).is_file()
+
+
+def test_registry_failure_cannot_move_pointer(fuse, monkeypatch):
+    write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+
+    def fail(*args):
+        raise common.StepError("registry failed", code="registry_failed")
+
+    monkeypatch.setattr(publish.registry, "register", fail)
+    assert run_publish() == 1
+    assert not (fuse.parents[2] / "releases/reranker/current.json").exists()
+
+
+def test_pointer_changed_while_registering_blocks_rollout(fuse, monkeypatch):
+    write_gated_run(fuse)
+    fake_exporter(monkeypatch)
+    pointer = fuse.parents[2] / "releases/reranker/current.json"
+
+    def change(*args):
+        pointer.write_text('{"changed": true}')
+        return {}
+
+    monkeypatch.setattr(publish.registry, "register", change)
+    assert run_publish() == 1
+    assert json.loads(pointer.read_text()) == {"changed": True}
 
 
 def test_publish_exports_and_writes_the_pointer_last(fuse, monkeypatch, capsys):
@@ -194,7 +293,7 @@ def test_publish_reports_a_damaged_earlier_export_as_corrupt(fuse, monkeypatch, 
 def test_publish_names_a_bad_releases_root(fuse, monkeypatch, capsys):
     write_gated_run(fuse)
     fake_exporter(monkeypatch)
-    assert publish.main(["--runs-root", ROOT, "--job-name", JOB, "--releases-root", "gs://releases/"]) == 1
+    assert publish.main(["--job-resource", RESOURCE, "--runs-root", ROOT, "--job-name", JOB, "--releases-root", "gs://releases/"]) == 1
     failed = log_lines(capsys)[-1]
     assert failed["error_code"] == "invalid_releases_root" and "releases_root" in failed["error_message"]
 
@@ -264,6 +363,7 @@ def rollout_setup(fuse, monkeypatch, ready, fail=False, previous=None, errors=No
     if previous is not None:
         current.parent.mkdir(parents=True, exist_ok=True)
         current.write_text(previous)
+        write_preflight(fuse, json.loads(previous))
     run = FakeCloudRun(fail=fail, errors=errors, stuck=stuck)
     monkeypatch.setattr(publish, "run_api", run)
     monkeypatch.setattr(publish, "identity_token", lambda audience: "id-token-0123456789")
@@ -323,7 +423,7 @@ def test_ready_is_asked_again_while_traffic_moves(fuse, monkeypatch, capsys):
 
 
 def test_failed_revision_restores_the_pointer_and_fails(fuse, monkeypatch, capsys):
-    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000", "manifest_sha256": "0" * 64})
     _, requests, _, current = rollout_setup(fuse, monkeypatch, [], fail=True, previous=previous)
     assert run_rollout() == 1 and current.read_text() == previous and requests == []
     failed = log_lines(capsys)[-1]
@@ -332,7 +432,7 @@ def test_failed_revision_restores_the_pointer_and_fails(fuse, monkeypatch, capsy
 
 
 def test_a_refused_revision_write_restores_the_pointer(fuse, monkeypatch, capsys):
-    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000", "manifest_sha256": "0" * 64})
     conflict = publish.common.StepError("Cloud Run PATCH failed with HTTP 409.", code="rag_revision_failed")
     run, requests, _, current = rollout_setup(fuse, monkeypatch, [], previous=previous, errors={"PATCH": [conflict]})
     assert run_rollout() == 1 and current.read_text() == previous and run.patches == [] and requests == []
@@ -350,7 +450,7 @@ def test_transient_poll_errors_are_retried(fuse, monkeypatch, capsys):
 
 @pytest.mark.parametrize("case", ["timeout", "refused_poll"])
 def test_an_unknown_revision_state_keeps_the_pointer(fuse, monkeypatch, capsys, case):
-    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000", "manifest_sha256": "0" * 64})
     if case == "timeout":
         clock = iter(range(0, 100 * publish.ROLLOUT_TIMEOUT_SECONDS, publish.ROLLOUT_TIMEOUT_SECONDS // 3))
         monkeypatch.setattr(publish.time, "monotonic", lambda: next(clock))
@@ -369,7 +469,7 @@ def test_an_unknown_revision_state_keeps_the_pointer(fuse, monkeypatch, capsys, 
 
 
 def test_rejected_release_restores_pointer_and_rolls_back_to_it(fuse, monkeypatch, capsys):
-    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000"})
+    previous = json.dumps({"schema": 1, "model_version": "cross-encoder-0000000000000000", "manifest_sha256": "0" * 64})
     run, _, _, current = rollout_setup(fuse, monkeypatch, [ready_body("0" * 64, error_type="artifact_rejected")],
                                        previous=previous)
     assert run_rollout() == 1 and current.read_text() == previous

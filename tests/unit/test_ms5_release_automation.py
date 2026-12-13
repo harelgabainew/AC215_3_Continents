@@ -128,7 +128,10 @@ def test_gke_deploy_waits_before_pulumi_and_training_does_not_run_on_prs():
     training = workflow("deploy-reranker.yml")
     assert "pull_request" not in training["on"]
     assert training["jobs"]["train"]["needs"] == "pipeline"
-    assert workflow("sync-gke-reranker.yml")["on"]["schedule"]
+    sync = workflow("sync-gke-reranker.yml")["on"]
+    assert sync["schedule"] == [{"cron": "7 * * * *"}]
+    assert sync["workflow_run"]["workflows"] == [training["name"]]
+    assert sync["workflow_run"]["types"] == ["completed"]
 
 
 def test_training_triggers_include_transitive_catalog_code_without_retraining_for_evidence():

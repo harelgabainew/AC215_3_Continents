@@ -4,6 +4,7 @@
 !configs/catalog.yaml
 !configs/chunking_policy.yaml
 !configs/fred_catalog.json
+!configs/fred_catalog_schema.py
 !packages/
 !packages/contracts/
 !packages/contracts/**

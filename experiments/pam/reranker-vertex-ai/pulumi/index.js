@@ -33,8 +33,8 @@ const settings = {
     paused: config.getBoolean("paused") ?? true,
     // Bucket the RAG service reads releases from.
     releasesBucketName: config.get("releasesBucketName") || `${project}-reranker-releases`,
-    // Gate: every run's MRR@5 gain must be strictly greater than this.
-    minMrrGain: config.getNumber("minMrrGain") ?? 0,
+    // Minimum absolute improvement over the frozen, untrained baseline.
+    minMrrGain: config.getNumber("minMrrGain") ?? 0.02,
     // Optional fully qualified RAG stack (services/rag_api/pulumi), e.g.
     // `organization/antagonist-rag/dev`. Set: publish rolls that service onto each release.
     ragStack: config.get("ragStack"),
@@ -42,8 +42,8 @@ const settings = {
 if (!["smoke", "full"].includes(settings.runKind)) {
     throw new pulumi.RunError(`runKind must be smoke or full; got ${JSON.stringify(settings.runKind)}.`);
 }
-if (!(Number.isFinite(settings.minMrrGain) && settings.minMrrGain >= 0)) {
-    throw new pulumi.RunError("minMrrGain must be a number of at least 0.");
+if (!(Number.isFinite(settings.minMrrGain) && settings.minMrrGain >= 0.02 && settings.minMrrGain <= 1)) {
+    throw new pulumi.RunError("minMrrGain must be between 0.02 and 1.");
 }
 
 

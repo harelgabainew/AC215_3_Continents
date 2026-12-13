@@ -29,7 +29,15 @@ def run_script(*args):
 
 def test_frozen_dataset_and_smoke_are_disjoint(corpus):
     train, evaluate, excluded = prepare_rows(DATA, corpus)
-    assert len(train) == 1430
+    data = DATA
+    manifest = json.loads(data.with_name("manifest.json").read_text(encoding="utf-8"))
+    raw = [json.loads(line) for line in data.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    source = [row for row in raw if row["split"] == "train"]
+    assert len(source) == manifest["counts"]["train"]
+    expected = {r["id"] for r in source if r["status"] == "answerable" and len(r["relevant_series_ids"]) == 1}
+    assert {row["id"] for row in train} == expected
+    if manifest["development_sha256"] == "047cda8240d82e834ae6fb8ad12dd52391eec3dfe24ff7d28a4a9f2bfbb3e7b7":
+        assert len(train) == 1430
     assert not ({r["text"].casefold() for r in train} & {r["text"].casefold() for r in evaluate})
     assert all(r["split"] == "train" for r in train)
     assert all(r["split"] != "train" for r in evaluate)
