@@ -8,6 +8,7 @@ import logging
 import sys
 import time
 
+import httpx
 import jwt
 import pytest
 from cryptography.hazmat.primitives.asymmetric import rsa
@@ -17,7 +18,12 @@ from antagonist_api import discussion_worker as worker
 from antagonist_api.discussion_worker import TaskIdentity, create_worker_app
 from antagonist_api.jobs.repository import JobError, JobRepository, iso, utcnow
 from antagonist_api.jobs.settings import DiscussionSettings
-from antagonist_api.jobs.storage import SQLiteDocuments, StoreUnavailable
+from antagonist_api.jobs.storage import (
+    FirestoreDocuments,
+    MetadataAccessToken,
+    SQLiteDocuments,
+    StoreUnavailable,
+)
 from antagonist_contracts import DiscussionRequest
 
 WORKER_URL = "https://worker.example.run.app"
@@ -370,6 +376,45 @@ def test_authorized_reconcile_dispatches_pending_jobs_and_counts_them(tmp_path):
     assert sorted(dispatcher.sent) == sorted([first.job_id, second.job_id])
     assert ident.calls == [("Bearer scheduler", True)]
     assert client.post("/internal/discussions/reconcile").json() == {"dispatched": 0}
+
+
+@pytest.mark.parametrize("refreshed_ttl,expected_status", [(3561, 200), (60, 503)])
+def test_reconcile_during_gke_metadata_refresh(refreshed_ttl, expected_status):
+    # GKE can serve the old token while fetching its replacement in the background.
+    metadata_calls, firestore_calls = [], []
+
+    def metadata(request):
+        assert request.headers["Metadata-Flavor"] == "Google"
+        metadata_calls.append(request)
+        assert len(metadata_calls) <= 2
+        if len(metadata_calls) == 1:
+            return httpx.Response(200, json={"access_token": "old", "expires_in": 60})
+        return httpx.Response(200, json={"access_token": "replacement", "expires_in": refreshed_ttl})
+
+    def firestore(request):
+        assert request.url.path.endswith("/discussion_jobs/admission")
+        firestore_calls.append(request.headers["Authorization"])
+        return httpx.Response(200, json={"fields": {"payload": {"stringValue": '{"active":{}}'}}})
+
+    settings = hosted()
+    store = FirestoreDocuments("test-project", "(default)", settings.collection,
+                               token=MetadataAccessToken(httpx.MockTransport(metadata)),
+                               transport=httpx.MockTransport(firestore))
+    dispatcher = Dispatcher()
+    app = create_worker_app(settings, repository=JobRepository(store, settings), engine=Engine(),
+                            dispatcher=dispatcher, identity=identity(settings), preparation_enabled=False)
+    with TestClient(app) as client:
+        response = client.post("/internal/discussions/reconcile",
+                               headers={"Authorization": "Bearer " + token(email=RECONCILER_ACCOUNT)})
+    assert response.status_code == expected_status
+    assert len(metadata_calls) == 2
+    assert dispatcher.sent == []
+    if expected_status == 200:
+        assert response.json() == {"dispatched": 0}
+        assert firestore_calls == ["Bearer replacement"]
+    else:
+        assert response.json() == {"error": {"code": "DISCUSSION_UNAVAILABLE"}}
+        assert firestore_calls == []
 
 
 def test_reconcile_enqueue_outage_is_a_503(tmp_path):

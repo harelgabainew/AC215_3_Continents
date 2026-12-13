@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from pathlib import Path
 from threading import Lock
-from time import monotonic
+from time import monotonic, sleep
 from urllib.parse import quote
 
 import httpx
@@ -98,25 +98,41 @@ class SQLiteDocuments:
 
 
 class MetadataAccessToken:
-    """Cloud Run workload identity only; credentials never enter job documents."""
+    """Cloud Run and GKE workload identity. Credentials stay out of job documents."""
+    EXPIRY_MARGIN_SECONDS = 60
+    REFRESH_WAIT_SECONDS = 0.5
+
     def __init__(self, transport=None):
         self.transport = transport
         self.lock = Lock()
         self.value, self.until = None, 0
+
+    @staticmethod
+    def _fetch(client, timeout):
+        response = client.get("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token",
+                              headers={"Metadata-Flavor": "Google"}, timeout=timeout)
+        response.raise_for_status()
+        body = response.json()
+        token, ttl = body["access_token"], body["expires_in"]
+        if not isinstance(token, str) or not token or type(ttl) is not int or ttl <= 0:
+            raise ValueError("Invalid token response")
+        return token, ttl
 
     def __call__(self):
         with self.lock:
             if self.value and monotonic() < self.until:
                 return self.value
             try:
-                with httpx.Client(transport=self.transport, timeout=5, follow_redirects=False) as client:
-                    response = client.get("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token", headers={"Metadata-Flavor": "Google"})
-                    response.raise_for_status()
-                    body = response.json()
-                    token, ttl = body["access_token"], body["expires_in"]
-                    if not isinstance(token, str) or not token or type(ttl) is not int or ttl <= 60:
-                        raise ValueError("Invalid token response")
-                    self.value, self.until = token, monotonic() + min(ttl - 60, 3000)
+                with httpx.Client(transport=self.transport, follow_redirects=False) as client:
+                    token, ttl = self._fetch(client, timeout=5)
+                    if ttl <= self.EXPIRY_MARGIN_SECONDS:
+                        # GKE can return a near-expiry token while refreshing it in
+                        # the background. Retry only metadata, before any store or queue call.
+                        sleep(self.REFRESH_WAIT_SECONDS)
+                        token, ttl = self._fetch(client, timeout=1)
+                        if ttl <= self.EXPIRY_MARGIN_SECONDS:
+                            raise ValueError("Token too close to expiry")
+                    self.value, self.until = token, monotonic() + min(ttl - self.EXPIRY_MARGIN_SECONDS, 3000)
                     return token
             except (httpx.HTTPError, ValueError, KeyError, TypeError):
                 raise StoreUnavailable("Workload credentials are unavailable") from None

@@ -41,3 +41,25 @@ enabled state, exact GKE filters and channel association. A separately coordinat
 synthetic alert plus an operator-confirmed receipt is required to claim end-to-end
 notification delivery. Do not intentionally break production or publish a user's
 source text as an alert test.
+
+## Triage a scheduled reconciliation error
+
+Cloud Scheduler calls `POST /internal/discussions/reconcile` to find work that
+still needs dispatch. A failed sweep alone does not establish a failed analysis.
+Check the next Scheduler attempt, outstanding Cloud Tasks and the saved job
+states before considering a replay.
+
+1. Match the timestamp, pod and path in the worker logs. If the worker logged
+   a 503, check the same pod's credential lifetime in the GKE metadata server
+   logs in `kube-system`. Never copy credentials or request bodies into a report.
+   On December 13, 2026 at 01:37:04 UTC, GKE returned a token with 60 seconds
+   remaining during a background refresh. The worker rejected it at its safety
+   margin. The next scheduled retry succeeded at 01:37:15 UTC. The operator
+   received the service error email for this event.
+2. If the load balancer recorded `failed_to_connect_to_backend` and the worker
+   never logged the request, check pod replacements, service endpoints and
+   gateway backend health. Refreshing credentials cannot fix this path.
+3. After a rollout, confirm a successful Scheduler attempt reached a new worker
+   pod and the public API health check succeeds. Pod readiness alone cannot
+   confirm that the gateway is routing traffic. Investigate repeated failures
+   or growing queues even if an earlier attempt recovered.
