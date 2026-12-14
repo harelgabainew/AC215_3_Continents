@@ -20,42 +20,56 @@ other-links:
 
 When was the last time you fact-checked something you wanted to believe?
 
-The word ‘antagonist’ often brings to mind the villain in a story. It comes from the Greek for ‘opponent’ or ‘rival.’ Our stance is that, in a debate, an opponent can be our strongest ally when it comes to searching for truth.
+The word ‘antagonist’ often brings to mind the villain in a story. It comes from the Greek for ‘opponent’ or ‘rival.’ In a debate, an opponent can be our strongest ally in the search for truth.
 
 That’s what drew us to classical Greek dialectic. One person would defend an idea while another asked questions that could expose a contradiction or bring an unspoken assumption to light.
 
-The hard part is giving an opposing argument the same fair hearing we’d want for our own. An opinion that challenges our beliefs might prompt us to scrutinize the statistics and sources behind it, whereas one that confirms them might get reposted without us even opening the link. In short, confirmation bias is at the heart of almost every online debate and dinner table discussion.
+The hard part is giving an opposing argument the same fair hearing we’d want for our own. An opinion that challenges our beliefs might prompt us to scrutinize the statistics behind it. One that confirms them might get reposted without us even opening the link.
 
-This is exactly why we developed The Antagonist. We want to bring a spirit of inquiry to past, present and future economic debates. Users can paste a discussion into the app, which checks each stakeholder’s claims against public data and assesses how well the evidence supports their conclusions.
+That’s why we built **The Antagonist**. Paste in an economic debate and you can trace each person’s claims back to public data, then see how well the evidence supports their conclusions.
 
-Consider four people debating a question rather descriptive of 2026’s zeitgeist. Should the United States accelerate AI adoption or slow it down?
+## Four people, one disagreement
 
-![](discussion.png){fig-alt="In a debate about accelerating U.S. AI adoption, Maya and Leo cite productivity and unemployment in favor, while Nadia and Owen cite job losses and higher electricity prices against it."}
+Should the United States speed up AI adoption? We tried the question with four fictional speakers.
+
+![](discussion.png){fig-alt="Maya and Leo favor faster AI adoption. Nadia and Owen object, citing jobs and electricity costs."}
 
 Maya, a startup founder, sees rising labor productivity as a reason to move faster. Leo, an economist, supports faster adoption alongside worker retraining. Nadia, a worker advocate, cites a decline in employment and wants stronger protections in place first. Owen worries about the strain on household budgets as electricity prices rise.
 
+In our first live test, the app left both Nadia and Owen out of the opposing case.
+
+The app had confused uncertainty about one sentence with uncertainty about a speaker’s whole position. We separated those decisions. Now an unclear sentence can go unchecked without silencing the person who wrote it.
+
+## Did payroll employment fall?
+
 Let’s follow Nadia’s argument through the app. Whether employment fell is one question. Whether AI adoption had anything to do with it is another.
 
-The app starts with TypeSafe’s Jev, which identifies claims and their metadata. Jev specializes in structured judgments, assigning probabilities to predefined choices without generating free-form text. The app records each speaker’s position separately from their factual claims, preserving the original wording.
+Jev, the model we use to interpret the discussion, separates Nadia’s position from her factual claim. “Protecting workers should come first” expresses a priority. Her statement about payroll jobs gives us a measure and two months to compare.
 
-To find the right employment measure, our retrieval-augmented generation (RAG) pipeline searches a catalog of 1,000 indicators from Federal Reserve Economic Data (FRED), maintained by the Federal Reserve Bank of St. Louis.
+Even “employment” can be tricky. If you work for two companies, the [U.S. payroll survey counts two jobs](https://www.federalreserve.gov/boarddocs/speeches/2003/200311062/#:~:text=Hence%20a%20person%20who%20holds%20two%20jobs). The household survey counts one employed person.
 
-We use Google’s EmbeddingGemma 2 to match claims to indicators even when the wording differs. It converts claims and indicator descriptions into vectors, which Chroma, our vector database, compares using cosine similarity.
+The app searches a catalog of 1,000 indicators from [Federal Reserve Economic Data (FRED)](https://fred.stlouisfed.org/) and gives the five closest matches to a model we trained on Vertex AI. During development, we [tested the model](https://github.com/harelgabainew/AC215_3_Continents/blob/593de6dc3bdb572099a5dbf00b48250204afe2a7/experiments/pam/reranker-vertex-ai/evidence/vertex/3861054446666514432/comparison.md) on 762 synthetic claims. Given the same five options for each claim, it ranked the right indicator first **85.4%** of the time before training and **91.6%** afterward.
 
-The app then pairs Nadia’s claim with each of the five leading descriptions. A MiniLM cross-encoder scores each pair for relevance and reorders the results. We trained this reranker using Vertex AI. On a development set of 762 synthetic claims generated from FRED metadata, it ranked the intended indicator first 91.6% of the time.
+For Nadia, our code checked the dates and units, then subtracted October’s [payroll count](https://fred.stlouisfed.org/series/PAYEMS) from November’s. In the [data we retrieved on December 12, 2026](https://github.com/harelgabainew/AC215_3_Continents/blob/593de6dc3bdb572099a5dbf00b48250204afe2a7/docs/engineering/ai-economy-demo-2026-12-12.md#source-facts), U.S. nonfarm payrolls fell by **6,000 jobs** out of more than 159 million. How much weight would you give that change in a national debate about AI?
 
-In Nadia’s case, the app selects total nonfarm payroll employment, checks the dates and units, and retrieves the observations directly from FRED. Our code calculates the change and displays it alongside her original words. The analysis runs on Google Kubernetes Engine, with progress saved in Firestore so readers can return to the report later.
+## What if we change one number?
 
-Payroll employment did fall, as Nadia observed. Labor productivity in the nonfarm business sector also rose, as Maya pointed out. The data support Leo’s unemployment figure and Owen’s observation about rising electricity prices. The disagreement lies in what those trends imply for AI policy.
+The data supported one factual claim from each speaker. Then we [ran the discussion again](https://github.com/harelgabainew/AC215_3_Continents/blob/593de6dc3bdb572099a5dbf00b48250204afe2a7/docs/engineering/ai-economy-demo-2026-12-12.md#observed-results), changing only Leo’s November 2026 unemployment figure from **4% to 6%**.
 
-When an argument links two economic indicators, our Economic Relationship Engine (ERE) fits an autoregressive distributed lag (ARDL) model only if the underlying claims pass verification. It examines whether past values of one indicator help explain movements in another. To do so, it also takes into account the second indicator’s own history and other economic factors.
+![](leo-check.png){fig-alt="FRED shows 4% unemployment. The app supports Leo’s original 4% and refutes the altered 6%."}
 
-The app assigns the arguments for faster adoption to a supporting agent and the objections to an opposing agent. Both draw on the same evidence and present their cases to a third agent, the Arbiter, who also reviews the original checks.
+The app rejected the 6% figure. The other three checks held up, and Leo still favored faster adoption. Would the AI arguing his side defend a bad statistic?
 
-![](agent-flow.png){fig-alt="The supporting and opposing agents draw on the same factual checks and any statistical analysis. The Arbiter compares both arguments with the original evidence."}
+Two AI agents build the strongest cases they can for and against faster adoption. Both work from the same evidence. A third agent, the Arbiter, reviews their arguments alongside the original checks.
 
-The Arbiter’s assessment shows how both sides can argue in good faith and cite accurate figures while leaving the central question unanswered. The evidence confirms that productivity rose and employment fell, but what it cannot do is establish that AI caused either change.
+![](agent-flow.png){fig-alt="Two agents use the same evidence. The Arbiter checks both arguments against it."}
 
-We chose to build The Antagonist because we think that what we want to be true is actually what deserves to be scrutinized the most.
+The agent arguing Leo’s side acknowledged that his figure was wrong. So did the Arbiter. A reader could reject Leo’s statistic and still consider his proposal for retraining.
+
+## What the numbers can’t tell us
+
+The app marked the analysis **partial**. It had checked all four figures but couldn’t confidently interpret every part of the discussion.
+
+In other debates, our Economic Relationship Engine can examine whether past values of one indicator help explain changes in another. Here, nobody supplied a measure of AI adoption. The evidence supported both Maya’s productivity gain and Nadia’s payroll decline. It couldn’t establish that AI caused either change.
 
 If your first instinct was to dismiss the claim that AI had already cost workers their jobs, did you also ask whether it deserved credit for the productivity gains? Conversely, if you were quick to credit AI for those gains, would you be as quick to blame it for the job losses?
