@@ -1,0 +1,61 @@
+---
+title: "The Antagonist"
+subtitle: "Checking economic claims against public data"
+description: "Does AI deserve credit for rising productivity or blame for lost jobs? The Antagonist weighs both arguments against the same evidence."
+author:
+  - name: Harel Gabai
+  - name: Pamela Fahim-Hlaing
+  - name: Martin Mayer
+categories: [LLM, RAG, Vector search, Kubernetes]
+image: cover.jpg
+image-alt: "Four people debate around a computer chip in an ancient Greek marketplace, with the Acropolis in the distance."
+other-links:
+  - text: Code on GitHub
+    icon: github
+    href: https://github.com/harelgabainew/AC215_3_Continents
+  - text: Demo video
+    icon: play-btn
+    href: https://youtu.be/EqxSYUL_9zg
+---
+
+When was the last time you fact-checked something you wanted to believe?
+
+The word ‘antagonist’ often brings to mind the villain in a story. It comes from the Greek for ‘opponent’ or ‘rival.’ Our stance is that, in a debate, an opponent can be our strongest ally when it comes to searching for truth.
+
+That’s what drew us to classical Greek dialectic. One person would defend an idea while another asked questions that could expose a contradiction or bring an unspoken assumption to light.
+
+The hard part is giving an opposing argument the same fair hearing we’d want for our own. An opinion that challenges our beliefs might prompt us to scrutinize the statistics and sources behind it, whereas one that confirms them might get reposted without us even opening the link. In short, confirmation bias is at the heart of almost every online debate and dinner table discussion.
+
+This is exactly why we developed The Antagonist. We want to bring a spirit of inquiry to past, present and future economic debates. Users can paste a discussion into the app, which checks each stakeholder’s claims against public data and assesses how well the evidence supports their conclusions.
+
+Consider four people debating a question rather descriptive of 2026’s zeitgeist. Should the United States accelerate AI adoption or slow it down?
+
+![](discussion.png){fig-alt="In a debate about accelerating U.S. AI adoption, Maya and Leo cite productivity and unemployment in favor, while Nadia and Owen cite job losses and higher electricity prices against it."}
+
+Maya, a startup founder, sees rising labor productivity as a reason to move faster. Leo, an economist, supports faster adoption alongside worker retraining. Nadia, a worker advocate, cites a decline in employment and wants stronger protections in place first. Owen worries about the strain on household budgets as electricity prices rise.
+
+Let’s follow Nadia’s argument through the app. Whether employment fell is one question. Whether AI adoption had anything to do with it is another.
+
+The app starts with TypeSafe’s Jev, which identifies claims and their metadata. Jev specializes in structured judgments, assigning probabilities to predefined choices without generating free-form text. The app records each speaker’s position separately from their factual claims, preserving the original wording.
+
+To find the right employment measure, our retrieval-augmented generation (RAG) pipeline searches a catalog of 1,000 indicators from Federal Reserve Economic Data (FRED), maintained by the Federal Reserve Bank of St. Louis.
+
+We use Google’s EmbeddingGemma 2 to match claims to indicators even when the wording differs. It converts claims and indicator descriptions into vectors, which Chroma, our vector database, compares using cosine similarity.
+
+The app then pairs Nadia’s claim with each of the five leading descriptions. A MiniLM cross-encoder scores each pair for relevance and reorders the results. We trained this reranker using Vertex AI. On a development set of 762 synthetic claims generated from FRED metadata, it ranked the intended indicator first 91.6% of the time.
+
+In Nadia’s case, the app selects total nonfarm payroll employment, checks the dates and units, and retrieves the observations directly from FRED. Our code calculates the change and displays it alongside her original words. The analysis runs on Google Kubernetes Engine, with progress saved in Firestore so readers can return to the report later.
+
+Payroll employment did fall, as Nadia observed. Labor productivity in the nonfarm business sector also rose, as Maya pointed out. The data support Leo’s unemployment figure and Owen’s observation about rising electricity prices. The disagreement lies in what those trends imply for AI policy.
+
+When an argument links two economic indicators, our Economic Relationship Engine (ERE) fits an autoregressive distributed lag (ARDL) model only if the underlying claims pass verification. It examines whether past values of one indicator help explain movements in another. To do so, it also takes into account the second indicator’s own history and other economic factors.
+
+The app assigns the arguments for faster adoption to a supporting agent and the objections to an opposing agent. Both draw on the same evidence and present their cases to a third agent, the Arbiter, who also reviews the original checks.
+
+![](agent-flow.png){fig-alt="The supporting and opposing agents draw on the same factual checks and any statistical analysis. The Arbiter compares both arguments with the original evidence."}
+
+The Arbiter’s assessment shows how both sides can argue in good faith and cite accurate figures while leaving the central question unanswered. The evidence confirms that productivity rose and employment fell, but what it cannot do is establish that AI caused either change.
+
+We chose to build The Antagonist because we think that what we want to be true is actually what deserves to be scrutinized the most.
+
+If your first instinct was to dismiss the claim that AI had already cost workers their jobs, did you also ask whether it deserved credit for the productivity gains? Conversely, if you were quick to credit AI for those gains, would you be as quick to blame it for the job losses?
